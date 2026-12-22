@@ -1,0 +1,61 @@
+Pecharunt @ Leftovers
+Ability: Poison Puppeteer
+Level: 100
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+- Malignant Chain
+- Shadow Ball
+- Parting Shot
+- Protect
+
+Amoonguss @ Rocky Helmet
+Ability: Regenerator
+Level: 100
+EVs: 252 HP / 252 Def / 4 SpD
+Relaxed Nature
+- Spore
+- Rage Powder
+- Pollen Puff
+- Protect
+
+Eternatus @ Poisonium Z
+Ability: Pressure
+Level: 100
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Dynamax Cannon
+- Sludge Bomb
+- Flamethrower
+- Protect
+
+Venusaur @ Sitrus Berry
+Ability: Chlorophyll
+Level: 100
+Gigantamax: Yes
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Energy Ball
+- Sludge Bomb
+- Earth Power
+- Protect
+
+Okidogi @ Assault Vest
+Ability: Toxic Chain
+Level: 100
+Tera Type: Poison
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Gunk Shot
+- Drain Punch
+- Knock Off
+- Ice Punch
+
+Beedrill @ Beedrillite
+Ability: Sniper
+Level: 100
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Poison Jab
+- U-turn
+- Drill Run
+- Protect

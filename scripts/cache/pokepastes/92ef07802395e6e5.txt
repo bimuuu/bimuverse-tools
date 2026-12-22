@@ -1,0 +1,60 @@
+Raichu-Alola @ Aloraichium Z
+Ability: Surge Surfer
+Level: 100
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Psychic
+- Fake Out
+- Protect
+
+Luxray @ Sitrus Berry
+Ability: Intimidate
+Level: 100
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Wild Charge
+- Crunch
+- Ice Fang
+- Protect
+
+Miraidon @ Choice Specs
+Ability: Hadron Engine
+Level: 100
+Tera Type: Electric
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Electro Drift
+- Draco Meteor
+- Dazzling Gleam
+- Volt Switch
+
+Eelektross @ Eelektrossite
+Ability: Levitate
+Level: 100
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Thunderbolt
+- Flamethrower
+- Giga Drain
+- Protect
+
+Iron Hands @ Sitrus Berry
+Ability: Quark Drive
+Level: 100
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Drain Punch
+- Wild Charge
+- Ice Punch
+- Heavy Slam
+
+Tapu Koko @ Life Orb
+Ability: Electric Surge
+Level: 100
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Dazzling Gleam
+- Volt Switch
+- Protect

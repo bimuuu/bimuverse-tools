@@ -1,0 +1,228 @@
+{
+  "name": {
+    "literal": "Rocco"
+  },
+  "ai": {
+    "type": "rct",
+    "data": {
+      "moveBias": 1.2,
+      "switchBias": 0.6,
+      "statMoveBias": 0.8,
+      "itemBias": 0.9,
+      "maxSelectMargin": 0.15
+    }
+  },
+  "battleRules": {
+    "maxItemUses": 6
+  },
+  "bag": [
+    {
+      "item": "cobblemon:full_restore",
+      "quantity": 6
+    }
+  ],
+  "team": [
+    {
+      "species": "metagross",
+      "gender": "GENDERLESS",
+      "level": 100,
+      "nature": "adamant",
+      "ability": "clearbody",
+      "shiny": true,
+      "heldItem": [
+        "mega_showdown:metagrossite"
+      ],
+      "gimmicks": {
+        "mega": true
+      },
+      "moveset": [
+        "ironhead",
+        "zenheadbutt",
+        "stompingtantrum",
+        "protect"
+      ],
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 4
+      }
+    },
+    {
+      "species": "skarmory",
+      "gender": "MALE",
+      "level": 100,
+      "nature": "impish",
+      "ability": "sturdy",
+      "shiny": false,
+      "heldItem": [
+        "rocky_helmet"
+      ],
+      "moveset": [
+        "tailwind",
+        "ironhead",
+        "wideguard",
+        "roost"
+      ],
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 0,
+        "spd": 31,
+        "spe": 31
+      },
+      "evs": {
+        "hp": 252,
+        "atk": 0,
+        "def": 156,
+        "spa": 0,
+        "spd": 100,
+        "spe": 0
+      }
+    },
+    {
+      "species": "tyranitar",
+      "gender": "MALE",
+      "level": 100,
+      "nature": "adamant",
+      "ability": "sandstream",
+      "shiny": false,
+      "heldItem": [
+        "assault_vest"
+      ],
+      "moveset": [
+        "rockslide",
+        "crunch",
+        "stompingtantrum",
+        "icepunch"
+      ],
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 0,
+        "spd": 31,
+        "spe": 31
+      },
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 4
+      }
+    },
+    {
+      "species": "claydol",
+      "gender": "GENDERLESS",
+      "level": 100,
+      "nature": "bold",
+      "ability": "levitate",
+      "shiny": false,
+      "heldItem": [
+        "sitrus_berry"
+      ],
+      "moveset": [
+        "earthpower",
+        "icebeam",
+        "allyswitch",
+        "protect"
+      ],
+      "ivs": {
+        "hp": 31,
+        "atk": 0,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "evs": {
+        "hp": 252,
+        "atk": 0,
+        "def": 156,
+        "spa": 100,
+        "spd": 0,
+        "spe": 0
+      }
+    },
+    {
+      "species": "armaldo",
+      "gender": "MALE",
+      "level": 100,
+      "nature": "adamant",
+      "ability": "swiftswim",
+      "shiny": false,
+      "heldItem": [
+        "clear_amulet"
+      ],
+      "moveset": [
+        "rockslide",
+        "liquidation",
+        "knockoff",
+        "protect"
+      ],
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 0,
+        "spd": 31,
+        "spe": 31
+      },
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 4
+      }
+    },
+    {
+      "species": "cradily",
+      "gender": "MALE",
+      "level": 100,
+      "nature": "modest",
+      "ability": "stormdrain",
+      "shiny": false,
+      "heldItem": [
+        "leftovers"
+      ],
+      "moveset": [
+        "gigadrain",
+        "powergem",
+        "earthpower",
+        "protect"
+      ],
+      "ivs": {
+        "hp": 31,
+        "atk": 0,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "evs": {
+        "hp": 252,
+        "atk": 0,
+        "def": 100,
+        "spa": 156,
+        "spd": 0,
+        "spe": 0
+      }
+    }
+  ],
+  "battleFormat": "GEN_9_DOUBLES"
+}

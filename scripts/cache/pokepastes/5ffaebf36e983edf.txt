@@ -1,0 +1,61 @@
+Kingdra @ Waterium Z
+Ability: Swift Swim
+Level: 48
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Hydro Pump
+- Draco Meteor
+- Muddy Water
+- Protect
+
+Politoed @ Damp Rock
+Ability: Drizzle
+Level: 48
+EVs: 252 HP / 4 Def / 252 SpD
+Calm Nature
+- Icy Wind
+- Scald
+- Helping Hand
+- Protect
+
+Barraskewda @ Choice Band
+Ability: Swift Swim
+Level: 48
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Liquidation
+- Close Combat
+- Psychic Fangs
+- Flip Turn
+
+Inteleon @ Life Orb
+Ability: Sniper
+Level: 48
+Gigantamax: Yes
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Hydro Pump
+- Ice Beam
+- Dark Pulse
+- Protect
+
+Blastoise @ Blastoisinite
+Ability: Rain Dish
+Level: 48
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Water Pulse
+- Dark Pulse
+- Aura Sphere
+- Protect
+
+Araquanid @ Sitrus Berry
+Ability: Water Bubble
+Level: 48
+Tera Type: Water
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Liquidation
+- Leech Life
+- Wide Guard
+- Protect

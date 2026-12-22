@@ -1,0 +1,60 @@
+Magnezone @ Choice Specs
+Ability: Magnet Pull
+Level: 64
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Thunderbolt
+- Flash Cannon
+- Electroweb
+- Volt Switch
+
+Eelektross @ Eelektrossite
+Ability: Levitate
+Level: 64
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Thunderbolt
+- Flamethrower
+- Giga Drain
+- Protect
+
+Bellibolt @ Leftovers
+Ability: Electromorphosis
+Level: 64
+Tera Type: Water
+EVs: 252 HP / 4 Def / 252 SpD
+Bold Nature
+- Thunderbolt
+- Muddy Water
+- Slack Off
+- Protect
+
+Electivire @ Life Orb
+Ability: Motor Drive
+Level: 64
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Wild Charge
+- Ice Punch
+- Cross Chop
+- Protect
+
+Sandy Shocks @ Booster Energy
+Ability: Protosynthesis
+Level: 64
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Earth Power
+- Power Gem
+- Protect
+
+Zeraora @ Electrium Z
+Ability: Volt Absorb
+Level: 64
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Plasma Fists
+- Close Combat
+- Knock Off
+- Protect

@@ -1,0 +1,61 @@
+Galvantula @ Focus Sash
+Ability: Compound Eyes
+Level: 52
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Electroweb
+- Sticky Web
+- Bug Buzz
+- Protect
+
+Butterfree @ Focus Sash
+Ability: Compound Eyes
+Level: 52
+Gigantamax: Yes
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Sleep Powder
+- Rage Powder
+- Bug Buzz
+- Protect
+
+Scizor @ Scizorite
+Ability: Technician
+Level: 52
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Bullet Punch
+- Bug Bite
+- Swords Dance
+- Protect
+
+Volcarona @ Buginium Z
+Ability: Flame Body
+Level: 52
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Quiver Dance
+- Bug Buzz
+- Heat Wave
+- Protect
+
+Lokix @ Life Orb
+Ability: Tinted Lens
+Level: 52
+Tera Type: Bug
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- First Impression
+- Leech Life
+- Sucker Punch
+- Protect
+
+Vikavolt @ Life Orb
+Ability: Levitate
+Level: 52
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Thunderbolt
+- Bug Buzz
+- Energy Ball
+- Protect

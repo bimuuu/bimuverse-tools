@@ -1,0 +1,61 @@
+Tyranitar @ Tyranitarite
+Ability: Sand Stream
+Level: 56
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Rock Slide
+- Knock Off
+- High Horsepower
+- Protect
+
+Garganacl @ Leftovers
+Ability: Purifying Salt
+Level: 56
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- Salt Cure
+- Wide Guard
+- Recover
+- Protect
+
+Iron Boulder @ Booster Energy
+Ability: Quark Drive
+Level: 56
+Tera Type: Rock
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Mighty Cleave
+- Sacred Sword
+- Psycho Cut
+- Protect
+
+Terrakion @ Rockium Z
+Ability: Justified
+Level: 56
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Stone Edge
+- Close Combat
+- Rock Slide
+- Protect
+
+Coalossal @ Sitrus Berry
+Ability: Steam Engine
+Level: 56
+Gigantamax: Yes
+EVs: 252 HP / 252 Atk / 4 SpD
+Brave Nature
+- Stone Edge
+- Heat Crash
+- Body Press
+- Protect
+
+Iron Thorns @ Booster Energy
+Ability: Quark Drive
+Level: 56
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Rock Slide
+- Wild Charge
+- High Horsepower
+- Protect

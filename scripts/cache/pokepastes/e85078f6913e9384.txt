@@ -1,0 +1,61 @@
+Talonflame @ Covert Cloak
+Ability: Gale Wings
+Level: 48
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Brave Bird
+- Flare Blitz
+- Tailwind
+- Protect
+
+Togekiss @ Sitrus Berry
+Ability: Serene Grace
+Level: 48
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Air Slash
+- Dazzling Gleam
+- Follow Me
+- Protect
+
+Moltres @ Flyinium Z
+Ability: Pressure
+Level: 48
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Hurricane
+- Heat Wave
+- Tailwind
+- Protect
+
+Staraptor @ Staraptite
+Ability: Intimidate
+Level: 48
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Brave Bird
+- Close Combat
+- Double-Edge
+- Protect
+
+Corviknight @ Sitrus Berry
+Ability: Mirror Armor
+Level: 48
+Gigantamax: Yes
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- Brave Bird
+- Body Press
+- Tailwind
+- Protect
+
+Tornadus @ Covert Cloak
+Ability: Prankster
+Level: 48
+Tera Type: Flying
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Bleakwind Storm
+- Taunt
+- Tailwind
+- Protect

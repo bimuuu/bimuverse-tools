@@ -1,0 +1,61 @@
+Urshifu @ Black Glasses
+Ability: Unseen Fist
+Level: 100
+Gigantamax: Yes
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Wicked Blow
+- Close Combat
+- Sucker Punch
+- Protect
+
+Iron Hands @ Assault Vest
+Ability: Quark Drive
+Level: 100
+Tera Type: Fighting
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Fake Out
+- Drain Punch
+- Wild Charge
+- Ice Punch
+
+Lucario @ Lucarionite
+Ability: Justified
+Level: 100
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Aura Sphere
+- Flash Cannon
+- Vacuum Wave
+- Protect
+
+Annihilape @ Fightinium Z
+Ability: Defiant
+Level: 100
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Drain Punch
+- Rage Fist
+- Bulk Up
+- Protect
+
+Conkeldurr @ Flame Orb
+Ability: Guts
+Level: 100
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Close Combat
+- Mach Punch
+- Knock Off
+- Protect
+
+Medicham @ Life Orb
+Ability: Pure Power
+Level: 100
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Fake Out
+- High Jump Kick
+- Zen Headbutt
+- Bullet Punch

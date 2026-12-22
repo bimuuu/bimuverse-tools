@@ -1,0 +1,134 @@
+{
+  "name": {
+    "literal": "Team Rocket Scout"
+  },
+  "ai": {
+    "type": "rct",
+    "data": {
+      "moveBias": 1,
+      "switchBias": 0.5,
+      "statMoveBias": 1,
+      "itemBias": 0.8,
+      "maxSelectMargin": 0.18
+    }
+  },
+  "battleRules": {
+    "maxItemUses": 1
+  },
+  "bag": [
+    {
+      "item": "cobblemon:full_restore",
+      "quantity": 1
+    }
+  ],
+  "team": [
+    {
+      "moveset": [
+        "zenheadbutt",
+        "psychic",
+        "confusion",
+        "calmmind"
+      ],
+      "ivs": {
+        "spe": 18,
+        "spd": 18,
+        "spa": 18,
+        "def": 18,
+        "atk": 18,
+        "hp": 18
+      },
+      "evs": {
+        "spe": 252,
+        "spa": 252,
+        "hp": 6
+      },
+      "species": "beheeyem",
+      "gender": "MALE",
+      "level": 64,
+      "nature": "timid",
+      "ability": "analytic"
+    },
+    {
+      "moveset": [
+        "flamethrower",
+        "nightslash",
+        "venoshock",
+        "belch"
+      ],
+      "ivs": {
+        "spe": 18,
+        "spd": 18,
+        "spa": 18,
+        "def": 18,
+        "atk": 18,
+        "hp": 18
+      },
+      "evs": {
+        "spe": 252,
+        "spa": 252,
+        "hp": 6
+      },
+      "species": "skuntank",
+      "gender": "FEMALE",
+      "level": 65,
+      "nature": "rash",
+      "ability": "keeneye"
+    },
+    {
+      "moveset": [
+        "psybeam",
+        "confusion",
+        "ancientpower",
+        "extrasensory"
+      ],
+      "ivs": {
+        "spe": 18,
+        "spd": 18,
+        "spa": 18,
+        "def": 18,
+        "atk": 18,
+        "hp": 18
+      },
+      "evs": {
+        "spe": 252,
+        "spa": 252,
+        "hp": 6
+      },
+      "species": "claydol",
+      "gender": "MALE",
+      "level": 65,
+      "nature": "hardy",
+      "ability": "levitate"
+    },
+    {
+      "moveset": [
+        "bugbite",
+        "flameburst",
+        "incinerate",
+        "firelash"
+      ],
+      "ivs": {
+        "spe": 18,
+        "spd": 18,
+        "spa": 18,
+        "def": 18,
+        "atk": 18,
+        "hp": 18
+      },
+      "evs": {
+        "spe": 252,
+        "spa": 252,
+        "hp": 6
+      },
+      "heldItem": [
+        "oran_berry"
+      ],
+      "species": "heatmor",
+      "gender": "FEMALE",
+      "level": 64,
+      "nature": "timid",
+      "ability": "whitesmoke"
+    }
+  ],
+  "battleFormat": "GEN_9_SINGLES"
+}

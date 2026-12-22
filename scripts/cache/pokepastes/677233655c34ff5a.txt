@@ -1,0 +1,61 @@
+Gliscor @ Toxic Orb
+Ability: Poison Heal
+Level: 100
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- High Horsepower
+- Knock Off
+- Tailwind
+- Protect
+
+Gastrodon @ Sitrus Berry
+Ability: Storm Drain
+Level: 100
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Earth Power
+- Icy Wind
+- Recover
+- Protect
+
+Excadrill @ Excadrite
+Ability: Sand Rush
+Level: 100
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- High Horsepower
+- Iron Head
+- Rock Slide
+- Protect
+
+Landorus @ Groundium Z
+Ability: Sheer Force
+Level: 100
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Earth Power
+- Sludge Bomb
+- Rock Slide
+- Protect
+
+Sandaconda @ Sitrus Berry
+Ability: Sand Spit
+Level: 100
+Gigantamax: Yes
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- High Horsepower
+- Rock Slide
+- Glare
+- Protect
+
+Great Tusk @ Booster Energy
+Ability: Protosynthesis
+Level: 100
+Tera Type: Ground
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Headlong Rush
+- Close Combat
+- Ice Spinner
+- Protect

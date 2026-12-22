@@ -1,0 +1,60 @@
+Sableye @ Sablenite
+Ability: Prankster
+Level: 68
+EVs: 252 HP / 4 Def / 252 SpD
+Careful Nature
+- Fake Out
+- Will-O-Wisp
+- Foul Play
+- Protect
+
+Drifblim @ Sitrus Berry
+Ability: Unburden
+Level: 68
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Tailwind
+- Will-O-Wisp
+- Shadow Ball
+- Protect
+
+Dragapult @ Life Orb
+Ability: Clear Body
+Level: 68
+Tera Type: Ghost
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Darts
+- Phantom Force
+- U-turn
+- Protect
+
+Gholdengo @ Sitrus Berry
+Ability: Good as Gold
+Level: 68
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Nasty Plot
+- Protect
+
+Ceruledge @ Ghostium Z
+Ability: Flash Fire
+Level: 68
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Bitter Blade
+- Poltergeist
+- Close Combat
+- Protect
+
+Houndstone @ Sitrus Berry
+Ability: Fluffy
+Level: 68
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Last Respects
+- Body Press
+- Play Rough
+- Protect

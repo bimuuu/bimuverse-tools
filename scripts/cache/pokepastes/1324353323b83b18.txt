@@ -1,0 +1,60 @@
+Ninetales @ Heat Rock
+Ability: Drought
+Level: 100
+EVs: 252 SpA / 6 SpD / 252 Spe
+Timid Nature
+- Fire Blast
+- Solar Beam
+- Will-O-Wisp
+- Encore
+
+Scovillain @ Life Orb
+Ability: Chlorophyll
+Level: 100
+EVs: 252 SpA / 6 SpD / 252 Spe
+Modest Nature
+- Fire Blast
+- Giga Drain
+- Solar Beam
+- Growth
+
+Ceruledge @ Clear Amulet
+Ability: Weak Armor
+Level: 100
+EVs: 252 Atk / 6 SpD / 252 Spe
+Jolly Nature
+- Swords Dance
+- Bitter Blade
+- Poltergeist
+- Close Combat
+
+Iron Moth @ Booster Energy
+Ability: Quark Drive
+Level: 100
+Tera Type: Grass
+EVs: 252 SpA / 6 SpD / 252 Spe
+Timid Nature
+- Fiery Dance
+- Sludge Wave
+- Energy Ball
+- Psychic
+
+Blaziken @ Firium Z
+Ability: Speed Boost
+Level: 100
+EVs: 252 Atk / 6 SpD / 252 Spe
+Adamant Nature
+- Protect
+- Swords Dance
+- Flare Blitz
+- Close Combat
+
+Charizard @ Charizardite Y
+Ability: Blaze
+Level: 100
+EVs: 252 SpA / 6 SpD / 252 Spe
+Timid Nature
+- Fire Blast
+- Solar Beam
+- Focus Blast
+- Roost

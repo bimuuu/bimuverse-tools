@@ -1,0 +1,60 @@
+Drifblim @ Sitrus Berry
+Ability: Unburden
+Level: 84
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Tailwind
+- Will-O-Wisp
+- Shadow Ball
+- Protect
+
+Mismagius @ Ghostium Z
+Ability: Levitate
+Level: 84
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Shadow Ball
+- Mystical Fire
+- Dazzling Gleam
+- Protect
+
+Aegislash @ Spell Tag
+Ability: Stance Change
+Level: 84
+EVs: 252 HP / 252 SpA / 4 SpD
+Quiet Nature
+- Shadow Ball
+- Flash Cannon
+- King's Shield
+- Wide Guard
+
+Chandelure @ Chandelurite
+Ability: Flash Fire
+Level: 84
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Heat Wave
+- Shadow Ball
+- Trick Room
+- Protect
+
+Mimikyu @ Life Orb
+Ability: Disguise
+Level: 84
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Play Rough
+- Shadow Claw
+- Shadow Sneak
+- Swords Dance
+
+Polteageist @ White Herb
+Ability: Weak Armor
+Level: 84
+Tera Type: Ghost
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Shell Smash
+- Shadow Ball
+- Stored Power
+- Giga Drain

@@ -1,0 +1,60 @@
+Dragonite @ Lum Berry
+Ability: Multiscale
+Level: 100
+Tera Type: Normal
+EVs: 6 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Dragon Claw
+- Extreme Speed
+- Earthquake
+- Dragon Dance
+
+Dragapult @ Choice Band
+Ability: Infiltrator
+Level: 100
+EVs: 6 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Darts
+- Phantom Force
+- U-turn
+- Sucker Punch
+
+Hydreigon @ Choice Specs
+Ability: Levitate
+Level: 100
+EVs: 6 HP / 252 SpA / 252 Spe
+Timid Nature
+- Draco Meteor
+- Dark Pulse
+- Flash Cannon
+- U-turn
+
+Baxcalibur @ Loaded Dice
+Ability: Thermal Exchange
+Level: 100
+EVs: 6 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Glaive Rush
+- Icicle Spear
+- Earthquake
+- Dragon Dance
+
+Kommo-o @ Dragonium Z
+Ability: Soundproof
+Level: 100
+EVs: 6 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Drain Punch
+- Dragon Claw
+- Poison Jab
+- Dragon Dance
+
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 100
+EVs: 6 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Double-Edge
+- Earthquake
+- Dragon Claw
+- Dragon Dance

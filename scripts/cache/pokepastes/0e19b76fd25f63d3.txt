@@ -1,0 +1,61 @@
+Toxicroak @ Focus Sash
+Ability: Dry Skin
+Level: 72
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Fake Out
+- Gunk Shot
+- Drain Punch
+- Sucker Punch
+
+Weezing-Galar @ Sitrus Berry
+Ability: Neutralizing Gas
+Level: 72
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+- Clear Smog
+- Strange Steam
+- Will-O-Wisp
+- Protect
+
+Gengar @ Gengarite
+Ability: Cursed Body
+Level: 72
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Shadow Ball
+- Sludge Bomb
+- Icy Wind
+- Protect
+
+Nidoking @ Poisonium Z
+Ability: Sheer Force
+Level: 72
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Sludge Bomb
+- Earth Power
+- Ice Beam
+- Protect
+
+Garbodor @ Sitrus Berry
+Ability: Aftermath
+Level: 72
+Gigantamax: Yes
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Gunk Shot
+- Drain Punch
+- Seed Bomb
+- Protect
+
+Salazzle (F) @ Focus Sash
+Ability: Corrosion
+Level: 72
+Tera Type: Poison
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Fake Out
+- Sludge Bomb
+- Heat Wave
+- Protect

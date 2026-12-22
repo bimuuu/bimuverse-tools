@@ -1,0 +1,61 @@
+Pelipper @ Damp Rock
+Ability: Drizzle
+Level: 80
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Hurricane
+- Weather Ball
+- Wide Guard
+- Protect
+
+Urshifu-Rapid-Strike @ Focus Sash
+Ability: Unseen Fist
+Level: 80
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Surging Strikes
+- Close Combat
+- Aqua Jet
+- Protect
+
+Basculegion @ Sitrus Berry
+Ability: Swift Swim
+Level: 80
+Tera Type: Ghost
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Wave Crash
+- Last Respects
+- Aqua Jet
+- Protect
+
+Feraligatr @ Feraligite
+Ability: Sheer Force
+Level: 80
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Liquidation
+- Ice Punch
+- Dragon Dance
+- Protect
+
+Kingler @ Life Orb
+Ability: Sheer Force
+Level: 80
+Gigantamax: Yes
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Crabhammer
+- Knock Off
+- X-Scissor
+- Protect
+
+Ludicolo @ Waterium Z
+Ability: Swift Swim
+Level: 80
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Hydro Pump
+- Giga Drain
+- Ice Beam
+- Fake Out

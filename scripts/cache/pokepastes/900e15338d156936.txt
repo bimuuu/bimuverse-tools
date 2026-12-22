@@ -1,0 +1,61 @@
+Jumpluff @ Focus Sash
+Ability: Chlorophyll
+Level: 72
+EVs: 252 HP / 4 Def / 252 Spe
+Jolly Nature
+- Sleep Powder
+- Tailwind
+- Rage Powder
+- Protect
+
+Torkoal @ Heat Rock
+Ability: Drought
+Level: 72
+EVs: 252 HP / 252 SpA / 4 SpD
+Quiet Nature
+- Eruption
+- Heat Wave
+- Earth Power
+- Protect
+
+Camerupt @ Cameruptite
+Ability: Solid Rock
+Level: 72
+EVs: 252 HP / 252 SpA / 4 SpD
+Quiet Nature
+- Eruption
+- Earth Power
+- Heat Wave
+- Protect
+
+Chi-Yu @ Choice Specs
+Ability: Beads of Ruin
+Level: 72
+Tera Type: Fire
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Heat Wave
+- Dark Pulse
+- Overheat
+- Snarl
+
+Blaziken @ Firium Z
+Ability: Speed Boost
+Level: 72
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Flare Blitz
+- Close Combat
+- Knock Off
+- Protect
+
+Centiskorch @ Sitrus Berry
+Ability: Flash Fire
+Level: 72
+Gigantamax: Yes
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Fire Lash
+- Leech Life
+- Power Whip
+- Protect

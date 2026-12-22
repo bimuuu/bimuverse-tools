@@ -1,0 +1,60 @@
+Corviknight @ Leftovers
+Ability: Pressure
+Level: 84
+EVs: 252 HP / 252 Def / 6 SpD
+Impish Nature
+- Defog
+- Roost
+- Body Press
+- U-turn
+
+Kilowattrel @ Heavy-Duty Boots
+Ability: Volt Absorb
+Level: 84
+EVs: 6 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Hurricane
+- Volt Switch
+- Roost
+
+Dragonite @ Lum Berry
+Ability: Multiscale
+Level: 84
+EVs: 6 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Dragon Claw
+- Extreme Speed
+- Earthquake
+- Dragon Dance
+
+Altaria @ Altarianite
+Ability: Natural Cure
+Level: 84
+EVs: 6 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Double-Edge
+- Earthquake
+- Roost
+- Dragon Dance
+
+Staraptor @ Flyinium Z
+Ability: Reckless
+Level: 84
+EVs: 6 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Brave Bird
+- Close Combat
+- Double-Edge
+- U-turn
+
+Flamigo @ Choice Band
+Ability: Scrappy
+Level: 84
+Tera Type: Fighting
+EVs: 6 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Close Combat
+- Brave Bird
+- U-turn
+- Roost

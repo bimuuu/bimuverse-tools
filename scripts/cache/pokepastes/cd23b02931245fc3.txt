@@ -1,0 +1,61 @@
+Sneasler @ White Herb
+Ability: Unburden
+Level: 76
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dire Claw
+- Close Combat
+- Fake Out
+- Protect
+
+Amoonguss @ Sitrus Berry
+Ability: Regenerator
+Level: 76
+EVs: 252 HP / 252 Def / 4 SpD
+Relaxed Nature
+- Spore
+- Rage Powder
+- Sludge Bomb
+- Protect
+
+Naganadel @ Poisonium Z
+Ability: Beast Boost
+Level: 76
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Draco Meteor
+- Sludge Bomb
+- Flamethrower
+- Protect
+
+Gengar @ Life Orb
+Ability: Cursed Body
+Level: 76
+Gigantamax: Yes
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Shadow Ball
+- Sludge Bomb
+- Icy Wind
+- Protect
+
+Okidogi @ Assault Vest
+Ability: Toxic Chain
+Level: 76
+Tera Type: Dark
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Gunk Shot
+- Drain Punch
+- Knock Off
+- Ice Punch
+
+Glimmora @ Glimmoranite
+Ability: Toxic Debris
+Level: 76
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Power Gem
+- Sludge Wave
+- Earth Power
+- Protect

@@ -1,0 +1,61 @@
+Urshifu-Rapid-Strike @ Focus Sash
+Ability: Unseen Fist
+Level: 80
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Surging Strikes
+- Close Combat
+- Aqua Jet
+- Protect
+
+Hitmontop @ Sitrus Berry
+Ability: Intimidate
+Level: 80
+EVs: 252 HP / 4 Def / 252 SpD
+Careful Nature
+- Fake Out
+- Close Combat
+- Wide Guard
+- Feint
+
+Iron Valiant @ Booster Energy
+Ability: Quark Drive
+Level: 80
+Tera Type: Fairy
+EVs: 252 Atk / 4 SpA / 252 Spe
+Naive Nature
+- Moonblast
+- Close Combat
+- Knock Off
+- Protect
+
+Blaziken @ Blazikenite
+Ability: Speed Boost
+Level: 80
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Flare Blitz
+- Close Combat
+- Knock Off
+- Protect
+
+Machamp @ Life Orb
+Ability: No Guard
+Level: 80
+Gigantamax: Yes
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Dynamic Punch
+- Knock Off
+- Rock Slide
+- Protect
+
+Flamigo @ Fightinium Z
+Ability: Scrappy
+Level: 80
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Close Combat
+- Brave Bird
+- Tailwind
+- Wide Guard

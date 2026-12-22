@@ -1,0 +1,60 @@
+Glimmora @ Focus Sash
+Ability: Toxic Debris
+Level: 48
+EVs: 252 SpA / 6 SpD / 252 Spe
+Timid Nature
+- Stealth Rock
+- Mortal Spin
+- Power Gem
+- Earth Power
+
+Omastar @ Power Herb
+Ability: Weak Armor
+Level: 48
+EVs: 252 SpA / 6 SpD / 252 Spe
+Timid Nature
+- Shell Smash
+- Meteor Beam
+- Surf
+- Ice Beam
+
+Archeops @ Choice Band
+Ability: Defeatist
+Level: 48
+EVs: 252 Atk / 6 SpD / 252 Spe
+Jolly Nature
+- Head Smash
+- Dual Wingbeat
+- Earthquake
+- U-turn
+
+Iron Thorns @ Booster Energy
+Ability: Quark Drive
+Level: 48
+Tera Type: Electric
+EVs: 252 Atk / 6 SpD / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Stone Edge
+- Wild Charge
+- Earthquake
+
+Tyrantrum @ Rockium Z
+Ability: Rock Head
+Level: 48
+EVs: 252 Atk / 6 SpD / 252 Spe
+Jolly Nature
+- Head Smash
+- Close Combat
+- Earthquake
+- Dragon Dance
+
+Aerodactyl @ Aerodactylite
+Ability: Pressure
+Level: 48
+EVs: 252 Atk / 6 SpD / 252 Spe
+Jolly Nature
+- Stone Edge
+- Dual Wingbeat
+- Earthquake
+- Ice Fang

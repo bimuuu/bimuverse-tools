@@ -1,0 +1,60 @@
+Glimmora @ Focus Sash
+Ability: Toxic Debris
+Level: 68
+EVs: 252 HP / 252 Def / 6 SpD
+Timid Nature
+- Stealth Rock
+- Mortal Spin
+- Power Gem
+- Earth Power
+
+Toxapex @ Black Sludge
+Ability: Regenerator
+Level: 68
+EVs: 252 HP / 252 Def / 6 SpD
+Bold Nature
+- Toxic
+- Recover
+- Haze
+- Surf
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 68
+EVs: 6 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dire Claw
+- Close Combat
+- Acrobatics
+- Swords Dance
+
+Gengar @ Gengarite
+Ability: Cursed Body
+Level: 68
+EVs: 6 HP / 252 SpA / 252 Spe
+Timid Nature
+- Shadow Ball
+- Sludge Wave
+- Focus Blast
+- Destiny Bond
+
+Krookodile @ Black Glasses
+Ability: Intimidate
+Level: 68
+Tera Type: Ground
+EVs: 6 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Earthquake
+- Knock Off
+- Stone Edge
+- Taunt
+
+Nidoking @ Poisonium Z
+Ability: Sheer Force
+Level: 68
+EVs: 6 HP / 252 SpA / 252 Spe
+Timid Nature
+- Sludge Wave
+- Earth Power
+- Ice Beam
+- Flamethrower

@@ -1,0 +1,60 @@
+Indeedee @ Terrain Extender
+Ability: Psychic Surge
+Level: 100
+EVs: 6 HP / 252 SpA / 252 Spe
+Timid Nature
+- Psychic
+- Dazzling Gleam
+- Mystical Fire
+- Healing Wish
+
+Hatterene @ Life Orb
+Ability: Magic Bounce
+Level: 100
+EVs: 252 HP / 252 SpA / 6 SpD
+Quiet Nature
+- Psychic
+- Dazzling Gleam
+- Mystical Fire
+- Trick Room
+
+Slowking-Galar @ Assault Vest
+Ability: Regenerator
+Level: 100
+EVs: 252 HP / 252 SpA / 6 SpD
+Modest Nature
+- Psychic
+- Sludge Bomb
+- Flamethrower
+- Chilly Reception
+
+Espeon @ Psychium Z
+Ability: Magic Bounce
+Level: 100
+EVs: 6 HP / 252 SpA / 252 Spe
+Timid Nature
+- Psychic
+- Dazzling Gleam
+- Shadow Ball
+- Calm Mind
+
+Alakazam @ Alakazite
+Ability: Magic Guard
+Level: 100
+EVs: 6 HP / 252 SpA / 252 Spe
+Timid Nature
+- Psychic
+- Focus Blast
+- Shadow Ball
+- Nasty Plot
+
+Armarouge @ Weakness Policy
+Ability: Flash Fire
+Level: 100
+Tera Type: Psychic
+EVs: 6 HP / 252 SpA / 252 Spe
+Modest Nature
+- Armor Cannon
+- Expanding Force
+- Aura Sphere
+- Calm Mind

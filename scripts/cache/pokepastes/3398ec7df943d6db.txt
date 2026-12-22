@@ -1,0 +1,61 @@
+Gengar @ Life Orb
+Ability: Cursed Body
+Level: 72
+Gigantamax: Yes
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Shadow Ball
+- Sludge Bomb
+- Icy Wind
+- Protect
+
+Naganadel @ Poisonium Z
+Ability: Beast Boost
+Level: 72
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Draco Meteor
+- Sludge Bomb
+- Flamethrower
+- Protect
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 72
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dire Claw
+- Close Combat
+- Fake Out
+- Protect
+
+Glimmora @ Glimmoranite
+Ability: Toxic Debris
+Level: 72
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Power Gem
+- Sludge Wave
+- Earth Power
+- Protect
+
+Okidogi @ Assault Vest
+Ability: Toxic Chain
+Level: 72
+Tera Type: Dark
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Gunk Shot
+- Drain Punch
+- Knock Off
+- Ice Punch
+
+Scolipede @ Focus Sash
+Ability: Speed Boost
+Level: 72
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Megahorn
+- Poison Jab
+- Rock Slide
+- Protect

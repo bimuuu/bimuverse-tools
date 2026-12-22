@@ -1,0 +1,61 @@
+Hawlucha @ White Herb
+Ability: Unburden
+Level: 76
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Close Combat
+- Brave Bird
+- Swords Dance
+- Protect
+
+Machamp @ Life Orb
+Ability: No Guard
+Level: 76
+Gigantamax: Yes
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Dynamic Punch
+- Knock Off
+- Rock Slide
+- Protect
+
+Breloom @ Focus Sash
+Ability: Technician
+Level: 76
+Tera Type: Fighting
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Spore
+- Mach Punch
+- Bullet Seed
+- Protect
+
+Blaziken @ Blazikenite
+Ability: Speed Boost
+Level: 76
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Close Combat
+- Flare Blitz
+- Knock Off
+- Protect
+
+Flamigo @ Fightinium Z
+Ability: Scrappy
+Level: 76
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Close Combat
+- Brave Bird
+- Tailwind
+- Protect
+
+Crabominable @ Sitrus Berry
+Ability: Iron Fist
+Level: 76
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Ice Hammer
+- Drain Punch
+- Ice Punch
+- Protect

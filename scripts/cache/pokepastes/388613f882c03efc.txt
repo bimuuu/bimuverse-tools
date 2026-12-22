@@ -1,0 +1,60 @@
+Skarmory @ Rocky Helmet
+Ability: Sturdy
+Level: 100
+EVs: 252 HP / 252 Def / 6 SpD
+Impish Nature
+- Stealth Rock
+- Spikes
+- Body Press
+- Roost
+
+Gholdengo @ Choice Scarf
+Ability: Good as Gold
+Level: 100
+EVs: 252 SpA / 6 SpD / 252 Spe
+Timid Nature
+- Make It Rain
+- Shadow Ball
+- Focus Blast
+- Trick
+
+Heatran @ Firium Z
+Ability: Flash Fire
+Level: 100
+EVs: 6 HP / 252 SpA / 252 Spe
+Modest Nature
+- Magma Storm
+- Earth Power
+- Flash Cannon
+- Taunt
+
+Kingambit @ Black Glasses
+Ability: Supreme Overlord
+Level: 100
+Tera Type: Dark
+EVs: 252 HP / 252 Atk / 6 SpD
+Adamant Nature
+- Sucker Punch
+- Kowtow Cleave
+- Iron Head
+- Swords Dance
+
+Genesect @ Choice Band
+Ability: Download
+Level: 100
+EVs: 252 Atk / 6 SpD / 252 Spe
+Jolly Nature
+- U-turn
+- Iron Head
+- Extreme Speed
+- Blaze Kick
+
+Metagross @ Metagrossite
+Ability: Clear Body
+Level: 100
+EVs: 252 Atk / 6 SpD / 252 Spe
+Jolly Nature
+- Meteor Mash
+- Zen Headbutt
+- Earthquake
+- Bullet Punch

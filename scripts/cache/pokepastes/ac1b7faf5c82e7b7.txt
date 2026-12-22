@@ -1,0 +1,60 @@
+Hariyama @ Flame Orb
+Ability: Guts
+Level: 52
+EVs: 252 HP / 252 Atk / 6 SpD
+Adamant Nature
+- Close Combat
+- Facade
+- Knock Off
+- Bullet Punch
+
+Mienshao @ Choice Scarf
+Ability: Regenerator
+Level: 52
+EVs: 252 Atk / 6 SpD / 252 Spe
+Jolly Nature
+- Close Combat
+- U-turn
+- Knock Off
+- Stone Edge
+
+Quaquaval @ Life Orb
+Ability: Moxie
+Level: 52
+EVs: 252 Atk / 6 SpD / 252 Spe
+Jolly Nature
+- Aqua Step
+- Close Combat
+- Ice Spinner
+- Swords Dance
+
+Iron Valiant @ Booster Energy
+Ability: Quark Drive
+Level: 52
+Tera Type: Fairy
+EVs: 252 Atk / 6 SpA / 252 Spe
+Naive Nature
+- Close Combat
+- Moonblast
+- Knock Off
+- Swords Dance
+
+Terrakion @ Fightinium Z
+Ability: Justified
+Level: 52
+EVs: 252 Atk / 6 SpD / 252 Spe
+Jolly Nature
+- Close Combat
+- Stone Edge
+- Earthquake
+- Swords Dance
+
+Lopunny @ Lopunnite
+Ability: Limber
+Level: 52
+EVs: 252 Atk / 6 SpD / 252 Spe
+Jolly Nature
+- Fake Out
+- Close Combat
+- Return
+- Triple Axel

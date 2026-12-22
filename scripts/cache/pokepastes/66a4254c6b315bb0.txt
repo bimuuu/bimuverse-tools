@@ -1,0 +1,60 @@
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 100
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Double-Edge
+- Dragon Claw
+- Tailwind
+- Protect
+
+Gouging Fire @ Booster Energy
+Ability: Protosynthesis
+Level: 100
+Tera Type: Fairy
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Flare Blitz
+- Breaking Swipe
+- Dragon Dance
+- Protect
+
+Archaludon @ Sitrus Berry
+Ability: Stamina
+Level: 100
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Flash Cannon
+- Draco Meteor
+- Thunderbolt
+- Protect
+
+Haxorus @ Dragonium Z
+Ability: Mold Breaker
+Level: 100
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Claw
+- Close Combat
+- Poison Jab
+- Protect
+
+Drampa @ Throat Spray
+Ability: Berserk
+Level: 100
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Hyper Voice
+- Draco Meteor
+- Flamethrower
+- Protect
+
+Dialga-Origin @ Adamant Crystal
+Ability: Pressure
+Level: 100
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Roar of Time
+- Flash Cannon
+- Earth Power
+- Protect

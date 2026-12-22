@@ -1,0 +1,60 @@
+Tapu Koko @ Life Orb
+Ability: Electric Surge
+Level: 60
+Tera Type: Fairy
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Dazzling Gleam
+- Volt Switch
+- Protect
+
+Iron Hands @ Assault Vest
+Ability: Quark Drive
+Level: 60
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Fake Out
+- Drain Punch
+- Wild Charge
+- Ice Punch
+
+Regieleki @ Focus Sash
+Ability: Transistor
+Level: 60
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Electroweb
+- Thunderbolt
+- Volt Switch
+- Protect
+
+Zapdos @ Sitrus Berry
+Ability: Static
+Level: 60
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Heat Wave
+- Tailwind
+- Protect
+
+Ampharos @ Ampharosite
+Ability: Static
+Level: 60
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Thunderbolt
+- Dragon Pulse
+- Focus Blast
+- Protect
+
+Raichu-Alola @ Aloraichium Z
+Ability: Surge Surfer
+Level: 60
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Psychic
+- Fake Out
+- Protect

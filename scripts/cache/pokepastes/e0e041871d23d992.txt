@@ -1,0 +1,60 @@
+Sharpedo @ Sharpedonite
+Ability: Speed Boost
+Level: 100
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Liquidation
+- Crunch
+- Psychic Fangs
+- Protect
+
+Hoopa-Unbound @ Darkinium Z
+Ability: Magician
+Level: 100
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Dark Pulse
+- Psychic
+- Focus Blast
+- Protect
+
+Roaring Moon @ Booster Energy
+Ability: Protosynthesis
+Level: 100
+Tera Type: Flying
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Acrobatics
+- Knock Off
+- Tailwind
+- Protect
+
+Chien-Pao @ Focus Sash
+Ability: Sword of Ruin
+Level: 100
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Icicle Crash
+- Sucker Punch
+- Sacred Sword
+- Protect
+
+Houndoom @ Life Orb
+Ability: Flash Fire
+Level: 100
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Heat Wave
+- Dark Pulse
+- Nasty Plot
+- Protect
+
+Kingambit @ Sitrus Berry
+Ability: Defiant
+Level: 100
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Swords Dance

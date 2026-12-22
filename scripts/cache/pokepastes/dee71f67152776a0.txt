@@ -1,0 +1,60 @@
+Forretress @ Red Card
+Ability: Sturdy
+Level: 88
+EVs: 252 HP / 252 Def / 6 SpD
+Relaxed Nature
+- Spikes
+- Rapid Spin
+- Volt Switch
+- Body Press
+
+Magnezone @ Choice Specs
+Ability: Magnet Pull
+Level: 88
+EVs: 6 HP / 252 SpA / 252 Spe
+Modest Nature
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Body Press
+
+Heatran @ Air Balloon
+Ability: Flash Fire
+Level: 88
+EVs: 252 SpA / 6 SpD / 252 Spe
+Timid Nature
+- Magma Storm
+- Earth Power
+- Taunt
+- Stealth Rock
+
+Iron Treads @ Booster Energy
+Ability: Quark Drive
+Level: 88
+Tera Type: Ground
+EVs: 252 Atk / 6 SpD / 252 Spe
+Jolly Nature
+- Earthquake
+- Iron Head
+- Knock Off
+- Rapid Spin
+
+Aegislash @ Steelium Z
+Ability: Stance Change
+Level: 88
+EVs: 252 HP / 252 SpA / 6 SpD
+Quiet Nature
+- King's Shield
+- Flash Cannon
+- Shadow Ball
+- Sacred Sword
+
+Aggron @ Aggronite
+Ability: Sturdy
+Level: 88
+EVs: 252 HP / 252 Def / 6 SpD
+Impish Nature
+- Heavy Slam
+- Body Press
+- Earthquake
+- Thunder Wave

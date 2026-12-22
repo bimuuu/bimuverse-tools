@@ -1,0 +1,61 @@
+Pidgeot @ Pidgeotite
+Ability: Keen Eye
+Level: 100
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Hurricane
+- Heat Wave
+- Tailwind
+- Protect
+
+Mew @ Sitrus Berry
+Ability: Synchronize
+Level: 100
+EVs: 252 HP / 4 Def / 252 Spe
+Timid Nature
+- Fake Out
+- Tailwind
+- Helping Hand
+- Psychic
+
+Mewtwo @ Psychium Z
+Ability: Pressure
+Level: 100
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Psystrike
+- Aura Sphere
+- Ice Beam
+- Protect
+
+Snorlax @ Sitrus Berry
+Ability: Thick Fat
+Level: 100
+Gigantamax: Yes
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Double-Edge
+- High Horsepower
+- Curse
+- Protect
+
+Eternatus @ Black Sludge
+Ability: Pressure
+Level: 100
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Dynamax Cannon
+- Sludge Bomb
+- Flamethrower
+- Protect
+
+Iron Valiant @ Booster Energy
+Ability: Quark Drive
+Level: 100
+Tera Type: Fairy
+EVs: 252 Atk / 4 SpA / 252 Spe
+Naive Nature
+- Moonblast
+- Close Combat
+- Knock Off
+- Protect

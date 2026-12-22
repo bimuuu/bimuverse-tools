@@ -1,0 +1,60 @@
+Great Tusk @ Booster Energy
+Ability: Protosynthesis
+Level: 100
+EVs: 6 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Headlong Rush
+- Close Combat
+- Rapid Spin
+- Knock Off
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 100
+EVs: 6 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dire Claw
+- Close Combat
+- Acrobatics
+- Swords Dance
+
+Kommo-o @ Dragonium Z
+Ability: Bulletproof
+Level: 100
+EVs: 6 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Drain Punch
+- Dragon Tail
+- Iron Head
+- Dragon Dance
+
+Iron Hands @ Assault Vest
+Ability: Quark Drive
+Level: 100
+EVs: 252 HP / 252 Atk / 6 SpD
+Adamant Nature
+- Drain Punch
+- Thunder Punch
+- Ice Punch
+- Volt Switch
+
+Hawlucha @ White Herb
+Ability: Unburden
+Level: 100
+Tera Type: Flying
+EVs: 6 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Acrobatics
+- Close Combat
+- Swords Dance
+- Encore
+
+Lucario @ Lucarionite
+Ability: Inner Focus
+Level: 100
+EVs: 6 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Close Combat
+- Meteor Mash
+- Extreme Speed
+- Swords Dance

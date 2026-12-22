@@ -1,0 +1,60 @@
+Skarmory @ Rocky Helmet
+Ability: Sturdy
+Level: 40
+EVs: 252 HP / 252 Def / 6 SpD
+Impish Nature
+- Stealth Rock
+- Brave Bird
+- Roost
+- Whirlwind
+
+Kilowattrel @ Heavy-Duty Boots
+Ability: Volt Absorb
+Level: 40
+EVs: 6 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Hurricane
+- Volt Switch
+- Roost
+
+Staraptor @ Choice Scarf
+Ability: Reckless
+Level: 40
+EVs: 6 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Brave Bird
+- Close Combat
+- Double-Edge
+- U-turn
+
+Pidgeot @ Life Orb
+Ability: Keen Eye
+Level: 40
+Tera Type: Flying
+EVs: 6 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Brave Bird
+- U-turn
+- Quick Attack
+- Roost
+
+Charizard @ Charizardite Y
+Ability: Blaze
+Level: 40
+EVs: 6 HP / 252 SpA / 252 Spe
+Timid Nature
+- Hurricane
+- Flamethrower
+- Focus Blast
+- Roost
+
+Togekiss @ Flyinium Z
+Ability: Serene Grace
+Level: 40
+EVs: 6 HP / 252 SpA / 252 Spe
+Timid Nature
+- Air Slash
+- Dazzling Gleam
+- Aura Sphere
+- Nasty Plot

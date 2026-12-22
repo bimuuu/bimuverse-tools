@@ -1,0 +1,246 @@
+import type { Language } from '../types';
+
+export interface Translations {
+  appTitle: string;
+  navSpawns: string;
+  navTrainers: string;
+  navTypeChart: string;
+
+  // Spawn Lookup Page
+  spawnTitle: string;
+  spawnSubtitle: string;
+  searchPlaceholder: string;
+  filterRarity: string;
+  filterBiome: string;
+  filterCondition: string;
+  filterType: string;
+  allRarities: string;
+  allBiomes: string;
+  allConditions: string;
+  allTypes: string;
+  resetFilters: string;
+  activeFilters: string;
+  resultsCount: (shown: number, total: number) => string;
+  noResults: string;
+  noResultsHint: string;
+  labelBiome: string;
+  labelCondition: string;
+  labelForm: string;
+  loadMore: string;
+
+  // Trainer Scouting Page
+  trainerTitle: string;
+  trainerSubtitle: string;
+  modeLabel: string;
+  modeDefault: string;
+  modeToughGyms: string;
+  modeHellMode: string;
+  modeToughTriples: string;
+  modeHellModeTriples: string;
+  roleGym: string;
+  roleEliteFour: string;
+  roleChampion: string;
+  trainerListTitle: string;
+  selectTrainer: string;
+  teamWeaknessTitle: string;
+  teamWeaknessHint: string;
+  weakToLabel: string;
+  quadWeakBadge: string;
+  clickTypeHint: string;
+  itemLabel: string;
+  abilityLabel: string;
+  movesLabel: string;
+  levelLabel: string;
+  natureLabel: string;
+  baseStatsLabel: string;
+  viewPaste: string;
+  noTeamData: string;
+  teamMembers: (count: number) => string;
+
+  // Type Chart Page
+  typeChartTitle: string;
+  typeChartSubtitle: string;
+  dualCalcTitle: string;
+  dualCalcSubtitle: string;
+  primaryTypeLabel: string;
+  secondaryTypeLabel: string;
+  noneOption: string;
+  clearTypes: string;
+  tierQuadWeak: string;
+  tierWeak: string;
+  tierNeutral: string;
+  tierResist: string;
+  tierQuadResist: string;
+  tierImmune: string;
+  noTypesInTier: string;
+  matrixTitle: string;
+  matrixSubtitle: string;
+  matrixAxisAtk: string;
+  matrixAxisDef: string;
+  legendSuperEffective: string;
+  legendNotVeryEffective: string;
+  legendImmune: string;
+  legendNeutral: string;
+}
+
+const th: Translations = {
+  appTitle: 'Cobbleverse Toolkit',
+  navSpawns: 'คลังโปเกม่อน',
+  navTrainers: 'เทรนเนอร์',
+  navTypeChart: 'ตารางธาตุ',
+
+  spawnTitle: 'คลังโปเกม่อน & จุดเกิด',
+  spawnSubtitle: 'ค้นหาตำแหน่งเกิด ความหายาก ไบโอม และเงื่อนไขพิเศษใน Cobbleverse',
+  searchPlaceholder: 'ค้นหาชื่อโปเกม่อน...',
+  filterRarity: 'ความหายาก',
+  filterBiome: 'สถานที่ / ไบโอม',
+  filterCondition: 'เงื่อนไข',
+  filterType: 'ธาตุ',
+  allRarities: 'ทุกความหายาก',
+  allBiomes: 'ทุกสถานที่ / ไบโอม',
+  allConditions: 'ทุกเงื่อนไข',
+  allTypes: 'ทุกธาตุ',
+  resetFilters: 'ล้างตัวกรอง',
+  activeFilters: 'ตัวกรองที่ใช้อยู่',
+  resultsCount: (shown, total) => `แสดง ${shown} จาก ${total} รายการ`,
+  noResults: 'ไม่พบโปเกม่อนที่ตรงกับตัวกรอง',
+  noResultsHint: 'ลองปรับคำค้นหาหรือล้างตัวกรองบางรายการ',
+  labelBiome: 'ไบโอมจุดเกิด',
+  labelCondition: 'เงื่อนไขพิเศษ',
+  labelForm: 'ฟอร์มพิเศษ',
+  loadMore: 'โหลดเพิ่มเติม',
+
+  trainerTitle: 'เทรนเนอร์ที่ต้องรับมือ',
+  trainerSubtitle: 'ส่องทีม Gym Leaders, Elite Four และ Champion พร้อมธาตุที่ชนะทาง',
+  modeLabel: 'โหมดความยาก',
+  modeDefault: 'Default Cobbleverse',
+  modeToughGyms: 'Tough Gyms',
+  modeHellMode: 'Hell Mode',
+  modeToughTriples: 'Tough Triples',
+  modeHellModeTriples: 'Hell Mode Triples',
+  roleGym: 'Gym Leader',
+  roleEliteFour: 'Elite Four',
+  roleChampion: 'Champion',
+  trainerListTitle: 'ลำดับการต่อสู้',
+  selectTrainer: 'เลือกเทรนเนอร์',
+  teamWeaknessTitle: 'ธาตุที่ทีมนี้แพ้ทางบ่อย',
+  teamWeaknessHint: 'คลิกป้ายธาตุเพื่อไปค้นหาโปเกม่อนธาตุนั้นในหน้าคลังโปเกม่อน',
+  weakToLabel: 'แพ้ทาง',
+  quadWeakBadge: '×4',
+  clickTypeHint: 'คลิกเพื่อค้นหาในหน้าจุดเกิด',
+  itemLabel: 'ไอเทม',
+  abilityLabel: 'อบิลิตี้',
+  movesLabel: 'ท่าโจมตี',
+  levelLabel: 'เลเวล',
+  natureLabel: 'นิสัย',
+  baseStatsLabel: 'Base Stats',
+  viewPaste: 'เปิด PokePaste',
+  noTeamData: 'ไม่มีข้อมูลทีมสำหรับเทรนเนอร์นี้',
+  teamMembers: (count) => `${count} ตัว`,
+
+  typeChartTitle: 'ตารางธาตุ & วิเคราะห์ธาตุผสม',
+  typeChartSubtitle: 'คำนวณความแพ้ทาง-ต้านทางของธาตุเดี่ยว/ธาตุคู่ และตรวจสอบตารางธาตุ 18×18 มาตรฐาน',
+  dualCalcTitle: 'ตัวช่วยคำนวณธาตุคู่ (ฝ่ายรับ)',
+  dualCalcSubtitle: 'เลือก 1 หรือ 2 ธาตุ แล้วคลิกป้ายธาตุในผลลัพธ์เพื่อไปค้นหาโปเกม่อนธาตุนั้นในหน้าคลังโปเกม่อน',
+  primaryTypeLabel: 'ธาตุหลัก',
+  secondaryTypeLabel: 'ธาตุรอง (ถ้ามี)',
+  noneOption: 'ไม่มี',
+  clearTypes: 'ล้างการเลือก',
+  tierQuadWeak: 'แพ้หนัก (×4)',
+  tierWeak: 'แพ้ (×2)',
+  tierNeutral: 'ปกติ (×1)',
+  tierResist: 'ต้าน (×0.5)',
+  tierQuadResist: 'ต้านหนัก (×0.25)',
+  tierImmune: 'ไม่เข้า (×0)',
+  noTypesInTier: 'ไม่มี',
+  matrixTitle: 'ตารางธาตุรวม 18×18',
+  matrixSubtitle: 'แถวแนวนอน = ธาตุโจมตี · คอลัมน์แนวตั้ง = ธาตุป้องกัน (เลื่อนแนวนอนได้บนมือถือ)',
+  matrixAxisAtk: 'โจมตี ↓ / ป้องกัน →',
+  matrixAxisDef: 'ป้องกัน',
+  legendSuperEffective: '×2 ชนะทาง',
+  legendNotVeryEffective: '×0.5 ต้าน',
+  legendImmune: '×0 ไม่เข้า',
+  legendNeutral: '×1 ปกติ',
+};
+
+const en: Translations = {
+  appTitle: 'Cobbleverse Toolkit',
+  navSpawns: 'Spawn Lookup',
+  navTrainers: 'Trainers',
+  navTypeChart: 'Type Chart',
+
+  spawnTitle: 'Pokémon Spawn Lookup',
+  spawnSubtitle: 'Search spawn locations, rarity, biomes, and special conditions in Cobbleverse',
+  searchPlaceholder: 'Search Pokémon name...',
+  filterRarity: 'Rarity',
+  filterBiome: 'Location / Biome',
+  filterCondition: 'Condition',
+  filterType: 'Type',
+  allRarities: 'All Rarities',
+  allBiomes: 'All Locations / Biomes',
+  allConditions: 'All Conditions',
+  allTypes: 'All Types',
+  resetFilters: 'Reset',
+  activeFilters: 'Active Filters',
+  resultsCount: (shown, total) => `Showing ${shown} of ${total} Pokémon`,
+  noResults: 'No Pokémon match your filters',
+  noResultsHint: 'Try adjusting your search or clearing some filters',
+  labelBiome: 'Biomes',
+  labelCondition: 'Conditions',
+  labelForm: 'Special Forms',
+  loadMore: 'Load more',
+
+  trainerTitle: 'Trainer Scouting',
+  trainerSubtitle: 'Scout Gym Leaders, Elite Four, and Champion teams with type weakness counters',
+  modeLabel: 'Difficulty Mode',
+  modeDefault: 'Default Cobbleverse',
+  modeToughGyms: 'Tough Gyms',
+  modeHellMode: 'Hell Mode',
+  modeToughTriples: 'Tough Triples',
+  modeHellModeTriples: 'Hell Mode Triples',
+  roleGym: 'Gym Leader',
+  roleEliteFour: 'Elite Four',
+  roleChampion: 'Champion',
+  trainerListTitle: 'Battle Order',
+  selectTrainer: 'Select Trainer',
+  teamWeaknessTitle: 'Common Team Weaknesses',
+  teamWeaknessHint: 'Click a type badge to search matching Pokémon in Spawn Lookup',
+  weakToLabel: 'Weak to',
+  quadWeakBadge: '×4',
+  clickTypeHint: 'Click to find in Spawn Lookup',
+  itemLabel: 'Held Item',
+  abilityLabel: 'Ability',
+  movesLabel: 'Moves',
+  levelLabel: 'Lv.',
+  natureLabel: 'Nature',
+  baseStatsLabel: 'Base Stats',
+  viewPaste: 'Open PokePaste',
+  noTeamData: 'No team data available for this trainer',
+  teamMembers: (count) => `${count} Pokémon`,
+
+  typeChartTitle: 'Type Chart & Dual-Type Analyzer',
+  typeChartSubtitle: 'Analyze single or dual-type defensive matchups and view the standard 18×18 effectiveness matrix',
+  dualCalcTitle: 'Dual-Type Calculator (Defensive)',
+  dualCalcSubtitle: 'Pick 1 or 2 types, then click any result badge to find Pokémon of that type in Spawn Lookup',
+  primaryTypeLabel: 'Primary Type',
+  secondaryTypeLabel: 'Secondary Type (Optional)',
+  noneOption: 'None',
+  clearTypes: 'Clear',
+  tierQuadWeak: 'Quad Weak (×4)',
+  tierWeak: 'Weak (×2)',
+  tierNeutral: 'Neutral (×1)',
+  tierResist: 'Resists (×0.5)',
+  tierQuadResist: 'Quad Resists (×0.25)',
+  tierImmune: 'Immune (×0)',
+  noTypesInTier: 'None',
+  matrixTitle: '18×18 Type Effectiveness Matrix',
+  matrixSubtitle: 'Rows = Attacking type · Columns = Defending type (scroll horizontally on mobile)',
+  matrixAxisAtk: 'ATK ↓ / DEF →',
+  matrixAxisDef: 'DEF',
+  legendSuperEffective: '×2 Super Effective',
+  legendNotVeryEffective: '×0.5 Not Very Effective',
+  legendImmune: '×0 No Effect',
+  legendNeutral: '×1 Normal',
+};
+
+export const translations: Record<Language, Translations> = { th, en };

@@ -1,0 +1,60 @@
+Sableye @ Leftovers
+Ability: Prankster
+Level: 68
+EVs: 252 HP / 4 Def / 252 SpD
+Careful Nature
+- Fake Out
+- Will-O-Wisp
+- Foul Play
+- Protect
+
+Gengar @ Gengarite
+Ability: Cursed Body
+Level: 68
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Shadow Ball
+- Sludge Bomb
+- Icy Wind
+- Protect
+
+Annihilape @ Sitrus Berry
+Ability: Defiant
+Level: 68
+Tera Type: Ghost
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Rage Fist
+- Drain Punch
+- Bulk Up
+- Protect
+
+Gholdengo @ Ghostium Z
+Ability: Good as Gold
+Level: 68
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Nasty Plot
+- Protect
+
+Ceruledge @ Life Orb
+Ability: Flash Fire
+Level: 68
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Bitter Blade
+- Poltergeist
+- Close Combat
+- Protect
+
+Flutter Mane @ Booster Energy
+Ability: Protosynthesis
+Level: 68
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Moonblast
+- Shadow Ball
+- Icy Wind
+- Protect

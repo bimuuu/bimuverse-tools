@@ -1,0 +1,61 @@
+Tyranitar @ Tyranitarite
+Ability: Sand Stream
+Level: 40
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Rock Slide
+- Knock Off
+- High Horsepower
+- Protect
+
+Arcanine-Hisui @ Clear Amulet
+Ability: Intimidate
+Level: 40
+Tera Type: Normal
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Rock Slide
+- Flare Blitz
+- Extreme Speed
+- Protect
+
+Coalossal @ Sitrus Berry
+Ability: Steam Engine
+Level: 40
+Gigantamax: Yes
+EVs: 252 HP / 252 Atk / 4 SpD
+Brave Nature
+- Stone Edge
+- Heat Crash
+- Body Press
+- Protect
+
+Ogerpon-Cornerstone (F) @ Cornerstone Mask
+Ability: Sturdy
+Level: 40
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Ivy Cudgel
+- Horn Leech
+- Follow Me
+- Spiky Shield
+
+Aerodactyl @ Focus Sash
+Ability: Unnerve
+Level: 40
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Rock Slide
+- Dual Wingbeat
+- Tailwind
+- Protect
+
+Rhyperior @ Rockium Z
+Ability: Solid Rock
+Level: 40
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Rock Slide
+- High Horsepower
+- Stone Edge
+- Protect

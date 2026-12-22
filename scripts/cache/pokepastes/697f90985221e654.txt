@@ -1,0 +1,60 @@
+Scizor @ Scizorite
+Ability: Technician
+Level: 100
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Bullet Punch
+- Bug Bite
+- U-turn
+- Protect
+
+Pinsir @ Life Orb
+Ability: Moxie
+Level: 100
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- X-Scissor
+- Close Combat
+- Rock Slide
+- Protect
+
+Buzzwole @ Sitrus Berry
+Ability: Beast Boost
+Level: 100
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Leech Life
+- Drain Punch
+- Ice Punch
+- Protect
+
+Volcarona @ Buginium Z
+Ability: Flame Body
+Level: 100
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Quiver Dance
+- Bug Buzz
+- Heat Wave
+- Protect
+
+Slither Wing @ Booster Energy
+Ability: Protosynthesis
+Level: 100
+Tera Type: Fighting
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- First Impression
+- Close Combat
+- Flare Blitz
+- Protect
+
+Golisopod @ Sitrus Berry
+Ability: Emergency Exit
+Level: 100
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- First Impression
+- Liquidation
+- Knock Off
+- Protect

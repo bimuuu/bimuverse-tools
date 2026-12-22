@@ -1,0 +1,61 @@
+Landorus-Therian @ Life Orb
+Ability: Intimidate
+Level: 100
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Stomping Tantrum
+- Rock Slide
+- U-turn
+- Protect
+
+Gastrodon @ Sitrus Berry
+Ability: Storm Drain
+Level: 100
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Earth Power
+- Icy Wind
+- Recover
+- Protect
+
+Groudon @ Groundium Z
+Ability: Drought
+Level: 100
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Precipice Blades
+- Heat Crash
+- Rock Slide
+- Protect
+
+Garchomp @ Garchompite
+Ability: Rough Skin
+Level: 100
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Claw
+- Rock Slide
+- Stomping Tantrum
+- Protect
+
+Sandaconda @ Sitrus Berry
+Ability: Sand Spit
+Level: 100
+Gigantamax: Yes
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- High Horsepower
+- Rock Slide
+- Glare
+- Protect
+
+Great Tusk @ Booster Energy
+Ability: Protosynthesis
+Level: 100
+Tera Type: Ground
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Headlong Rush
+- Close Combat
+- Ice Spinner
+- Protect

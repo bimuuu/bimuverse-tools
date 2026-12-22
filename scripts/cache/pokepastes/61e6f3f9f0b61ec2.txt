@@ -1,0 +1,60 @@
+Miraidon @ Choice Specs
+Ability: Hadron Engine
+Level: 100
+Tera Type: Electric
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Electro Drift
+- Draco Meteor
+- Dazzling Gleam
+- Volt Switch
+
+Iron Hands @ Assault Vest
+Ability: Quark Drive
+Level: 100
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Fake Out
+- Drain Punch
+- Wild Charge
+- Ice Punch
+
+Tapu Koko @ Life Orb
+Ability: Electric Surge
+Level: 100
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Dazzling Gleam
+- Volt Switch
+- Protect
+
+Zeraora @ Zeraorite
+Ability: Volt Absorb
+Level: 100
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Plasma Fists
+- Close Combat
+- Knock Off
+- Protect
+
+Regieleki @ Sitrus Berry
+Ability: Transistor
+Level: 100
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Electroweb
+- Volt Switch
+- Protect
+
+Raichu-Alola @ Aloraichium Z
+Ability: Surge Surfer
+Level: 100
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Psychic
+- Fake Out
+- Protect

@@ -1,0 +1,60 @@
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 56
+EVs: 252 SpA / 6 SpD / 252 Spe
+Timid Nature
+- Sunny Day
+- Encore
+- Moonblast
+- Energy Ball
+
+Lilligant-Hisui @ Life Orb
+Ability: Chlorophyll
+Level: 56
+EVs: 252 Atk / 6 SpD / 252 Spe
+Jolly Nature
+- Victory Dance
+- Leaf Blade
+- Close Combat
+- Ice Spinner
+
+Sinistcha @ Leftovers
+Ability: Hospitality
+Level: 56
+EVs: 252 HP / 252 Def / 6 SpA
+Bold Nature
+- Matcha Gotcha
+- Shadow Ball
+- Strength Sap
+- Calm Mind
+
+Ogerpon @ Grassium Z
+Ability: Defiant
+Level: 56
+EVs: 252 Atk / 6 SpD / 252 Spe
+Jolly Nature
+- Ivy Cudgel
+- Knock Off
+- Play Rough
+- Swords Dance
+
+Kartana @ Choice Scarf
+Ability: Beast Boost
+Level: 56
+Tera Type: Grass
+EVs: 252 Atk / 6 SpD / 252 Spe
+Jolly Nature
+- Leaf Blade
+- Sacred Sword
+- Smart Strike
+- Knock Off
+
+Sceptile @ Sceptilite
+Ability: Overgrow
+Level: 56
+EVs: 252 SpA / 6 SpD / 252 Spe
+Timid Nature
+- Leaf Storm
+- Dragon Pulse
+- Focus Blast
+- Giga Drain

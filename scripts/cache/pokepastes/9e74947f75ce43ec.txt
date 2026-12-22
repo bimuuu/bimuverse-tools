@@ -1,0 +1,60 @@
+Shuckle @ Mental Herb
+Ability: Sturdy
+Level: 44
+EVs: 252 HP / 6 Def / 252 SpD
+Calm Nature
+- Sticky Web
+- Stealth Rock
+- Encore
+- Toxic
+
+Cradily @ Leftovers
+Ability: Storm Drain
+Level: 44
+EVs: 252 HP / 6 Def / 252 SpD
+Calm Nature
+- Recover
+- Giga Drain
+- Ancient Power
+- Toxic
+
+Gigalith @ Assault Vest
+Ability: Sand Stream
+Level: 44
+EVs: 252 HP / 252 Atk / 6 SpD
+Adamant Nature
+- Stone Edge
+- Earthquake
+- Heavy Slam
+- Explosion
+
+Barbaracle @ White Herb
+Ability: Tough Claws
+Level: 44
+Tera Type: Water
+EVs: 252 Atk / 6 SpD / 252 Spe
+Jolly Nature
+- Shell Smash
+- Razor Shell
+- Stone Edge
+- Cross Chop
+
+Nihilego @ Rockium Z
+Ability: Beast Boost
+Level: 44
+EVs: 252 SpA / 6 SpD / 252 Spe
+Timid Nature
+- Power Gem
+- Sludge Wave
+- Grass Knot
+- Thunderbolt
+
+Diancie @ Diancite
+Ability: Clear Body
+Level: 44
+EVs: 6 Atk / 252 SpA / 252 Spe
+Naive Nature
+- Diamond Storm
+- Moonblast
+- Earth Power
+- Mystical Fire

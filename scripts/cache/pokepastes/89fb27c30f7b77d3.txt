@@ -1,0 +1,60 @@
+Hippowdon @ Sitrus Berry
+Ability: Sand Stream
+Level: 96
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- High Horsepower
+- Slack Off
+- Yawn
+- Protect
+
+Nidoqueen (F) @ Life Orb
+Ability: Sheer Force
+Level: 96
+Tera Type: Ground
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Earth Power
+- Sludge Bomb
+- Ice Beam
+- Protect
+
+Excadrill @ Life Orb
+Ability: Sand Rush
+Level: 96
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- High Horsepower
+- Iron Head
+- Rock Slide
+- Protect
+
+Garchomp @ Garchompite
+Ability: Rough Skin
+Level: 96
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Claw
+- Stomping Tantrum
+- Rock Slide
+- Protect
+
+Rhyperior @ Sitrus Berry
+Ability: Solid Rock
+Level: 96
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- High Horsepower
+- Rock Slide
+- Ice Punch
+- Protect
+
+Mewtwo @ Psychium Z
+Ability: Pressure
+Level: 96
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Psystrike
+- Aura Sphere
+- Ice Beam
+- Protect

@@ -1,0 +1,62 @@
+Lunatone @ Sitrus Berry
+Ability: Levitate
+Level: 96
+EVs: 252 HP / 252 SpA / 4 SpD
+Quiet Nature
+IVs: 0 Spe
+- Power Gem
+- Psychic
+- Trick Room
+- Protect
+
+Solrock @ Sitrus Berry
+Ability: Levitate
+Level: 96
+EVs: 252 HP / 252 Def / 4 SpD
+Relaxed Nature
+- Trick Room
+- Rock Slide
+- Will-O-Wisp
+- Helping Hand
+
+Metagross @ Metagrossite
+Ability: Clear Body
+Level: 96
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Protect
+
+Latias (F) @ Psychium Z
+Ability: Levitate
+Level: 96
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Mist Ball
+- Draco Meteor
+- Tailwind
+- Protect
+
+Latios @ Life Orb
+Ability: Levitate
+Level: 96
+Tera Type: Psychic
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Luster Purge
+- Draco Meteor
+- Ice Beam
+- Protect
+
+Necrozma-Dusk-Mane @ Life Orb
+Ability: Prism Armor
+Level: 96
+EVs: 252 HP / 252 Atk / 4 Def
+Brave Nature
+IVs: 0 Spe
+- Sunsteel Strike
+- Photon Geyser
+- Trick Room
+- Protect

@@ -1,0 +1,61 @@
+Urshifu @ Black Glasses
+Ability: Unseen Fist
+Level: 100
+Gigantamax: Yes
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Wicked Blow
+- Close Combat
+- Sucker Punch
+- Protect
+
+Hitmontop @ Sitrus Berry
+Ability: Intimidate
+Level: 100
+EVs: 252 HP / 4 Def / 252 SpD
+Careful Nature
+- Fake Out
+- Close Combat
+- Wide Guard
+- Feint
+
+Koraidon @ Life Orb
+Ability: Orichalcum Pulse
+Level: 100
+Tera Type: Fire
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Collision Course
+- Flare Blitz
+- Dragon Claw
+- Protect
+
+Lucario @ Lucarionite
+Ability: Justified
+Level: 100
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Aura Sphere
+- Flash Cannon
+- Vacuum Wave
+- Protect
+
+Iron Hands @ Assault Vest
+Ability: Quark Drive
+Level: 100
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Fake Out
+- Drain Punch
+- Wild Charge
+- Ice Punch
+
+Annihilape @ Fightinium Z
+Ability: Defiant
+Level: 100
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Drain Punch
+- Rage Fist
+- Bulk Up
+- Protect

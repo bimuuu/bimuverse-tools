@@ -1,0 +1,61 @@
+Ninetales-Alola @ Light Clay
+Ability: Snow Warning
+Level: 100
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Aurora Veil
+- Blizzard
+- Moonblast
+- Protect
+
+Lapras @ Sitrus Berry
+Ability: Water Absorb
+Level: 100
+Gigantamax: Yes
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Freeze-Dry
+- Hydro Pump
+- Ice Beam
+- Protect
+
+Cloyster @ Icium Z
+Ability: Skill Link
+Level: 100
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Icicle Spear
+- Rock Blast
+- Shell Smash
+- Protect
+
+Abomasnow @ Abomasite
+Ability: Snow Warning
+Level: 100
+EVs: 252 HP / 252 SpA / 4 SpD
+Quiet Nature
+- Blizzard
+- Wood Hammer
+- Ice Shard
+- Protect
+
+Iron Bundle @ Booster Energy
+Ability: Quark Drive
+Level: 100
+Tera Type: Ice
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Freeze-Dry
+- Hydro Pump
+- Icy Wind
+- Protect
+
+Baxcalibur @ Life Orb
+Ability: Thermal Exchange
+Level: 100
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Glaive Rush
+- Icicle Crash
+- High Horsepower
+- Protect

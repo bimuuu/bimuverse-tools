@@ -1,0 +1,60 @@
+Cofagrigus @ Rocky Helmet
+Ability: Mummy
+Level: 100
+EVs: 252 HP / 252 Def / 6 SpD
+Bold Nature
+- Toxic Spikes
+- Will-O-Wisp
+- Hex
+- Pain Split
+
+Polteageist @ White Herb
+Ability: Weak Armor
+Level: 100
+EVs: 252 SpA / 6 SpD / 252 Spe
+Timid Nature
+- Shell Smash
+- Shadow Ball
+- Stored Power
+- Giga Drain
+
+Basculegion @ Choice Band
+Ability: Adaptability
+Level: 100
+EVs: 252 Atk / 6 SpD / 252 Spe
+Adamant Nature
+- Wave Crash
+- Last Respects
+- Aqua Jet
+- Crunch
+
+Flutter Mane @ Ghostium Z
+Ability: Protosynthesis
+Level: 100
+EVs: 252 SpA / 6 SpD / 252 Spe
+Timid Nature
+- Shadow Ball
+- Moonblast
+- Mystical Fire
+- Calm Mind
+
+Banette @ Banettite
+Ability: Insomnia
+Level: 100
+EVs: 252 HP / 252 Atk / 6 SpD
+Adamant Nature
+- Poltergeist
+- Sucker Punch
+- Will-O-Wisp
+- Destiny Bond
+
+Annihilape @ Leftovers
+Ability: Defiant
+Level: 100
+Tera Type: Water
+EVs: 252 HP / 6 Atk / 252 SpD
+Careful Nature
+- Bulk Up
+- Rage Fist
+- Drain Punch
+- Rest

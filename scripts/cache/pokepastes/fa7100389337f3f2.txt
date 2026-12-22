@@ -1,0 +1,61 @@
+Pelipper @ Damp Rock
+Ability: Drizzle
+Level: 48
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Weather Ball
+- Hurricane
+- Tailwind
+- Protect
+
+Urshifu-Rapid-Strike @ Mystic Water
+Ability: Unseen Fist
+Level: 48
+Gigantamax: Yes
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Surging Strikes
+- Close Combat
+- Aqua Jet
+- Protect
+
+Gyarados @ Gyaradosite
+Ability: Intimidate
+Level: 48
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Waterfall
+- Crunch
+- Dragon Dance
+- Protect
+
+Primarina @ Primarium Z
+Ability: Liquid Voice
+Level: 48
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Sparkling Aria
+- Moonblast
+- Hyper Voice
+- Protect
+
+Basculegion @ Life Orb
+Ability: Swift Swim
+Level: 48
+Tera Type: Ghost
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Wave Crash
+- Last Respects
+- Aqua Jet
+- Protect
+
+Swampert @ Life Orb
+Ability: Torrent
+Level: 48
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Waterfall
+- High Horsepower
+- Rock Slide
+- Protect

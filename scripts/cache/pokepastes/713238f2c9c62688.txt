@@ -1,0 +1,60 @@
+Weavile @ Life Orb
+Ability: Pressure
+Level: 98
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Triple Axel
+- Knock Off
+- Fake Out
+- Ice Shard
+
+Vanilluxe @ Sitrus Berry
+Ability: Snow Warning
+Level: 98
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Blizzard
+- Freeze-Dry
+- Flash Cannon
+- Protect
+
+Crabominable @ Crabominite
+Ability: Iron Fist
+Level: 98
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Ice Hammer
+- Drain Punch
+- Ice Punch
+- Protect
+
+Baxcalibur @ Icium Z
+Ability: Thermal Exchange
+Level: 98
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Glaive Rush
+- Icicle Crash
+- High Horsepower
+- Protect
+
+Kyurem-White @ Life Orb
+Ability: Turboblaze
+Level: 98
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Blizzard
+- Draco Meteor
+- Earth Power
+- Protect
+
+Frosmoth @ Heavy-Duty Boots
+Ability: Ice Scales
+Level: 98
+Tera Type: Ice
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Quiver Dance
+- Blizzard
+- Bug Buzz
+- Protect

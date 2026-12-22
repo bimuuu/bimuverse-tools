@@ -1,0 +1,60 @@
+Infernape @ Focus Sash
+Ability: Iron Fist
+Level: 68
+Tera Type: Fire
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Fake Out
+- Close Combat
+- Flare Blitz
+- Mach Punch
+
+Scrafty @ Sitrus Berry
+Ability: Intimidate
+Level: 68
+EVs: 252 HP / 4 Def / 252 SpD
+Careful Nature
+- Fake Out
+- Drain Punch
+- Knock Off
+- Protect
+
+Lucario @ Lucarionite
+Ability: Justified
+Level: 68
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Close Combat
+- Meteor Mash
+- Extreme Speed
+- Protect
+
+Gallade @ Fightinium Z
+Ability: Sharpness
+Level: 68
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Sacred Sword
+- Psycho Cut
+- Leaf Blade
+- Protect
+
+Hawlucha @ Sitrus Berry
+Ability: Unburden
+Level: 68
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Brave Bird
+- Close Combat
+- Swords Dance
+- Protect
+
+Falinks @ Sitrus Berry
+Ability: Defiant
+Level: 68
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- No Retreat
+- Close Combat
+- Megahorn
+- Protect

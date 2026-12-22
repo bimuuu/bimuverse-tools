@@ -1,0 +1,144 @@
+import React from 'react';
+import { Package, Sparkles } from 'lucide-react';
+import type { PokemonType, TrainerPokemon } from '../../types';
+import type { Translations } from '../../i18n/translations';
+import { getDefensiveWeaknesses } from '../../utils/typeEffectiveness';
+import { PokemonSprite, TypeBadge } from '../TypeBadge';
+
+interface TrainerPokemonCardProps {
+  mon: TrainerPokemon;
+  onWeaknessTypeClick: (type: PokemonType) => void;
+  t: Translations;
+}
+
+const STAT_BARS: { key: keyof NonNullable<TrainerPokemon['baseStats']>; label: string; color: string }[] = [
+  { key: 'hp', label: 'HP', color: 'bg-emerald-500' },
+  { key: 'atk', label: 'Atk', color: 'bg-orange-500' },
+  { key: 'def', label: 'Def', color: 'bg-amber-400' },
+  { key: 'spa', label: 'SpA', color: 'bg-sky-400' },
+  { key: 'spd', label: 'SpD', color: 'bg-teal-400' },
+  { key: 'spe', label: 'Spe', color: 'bg-pink-400' },
+];
+
+export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
+  mon,
+  onWeaknessTypeClick,
+  t,
+}) => {
+  const weaknesses = getDefensiveWeaknesses(mon.types);
+
+  return (
+    <article className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/80 p-4 transition-colors hover:border-slate-700">
+      {/* Header: Sprite, Name, Level, Types */}
+      <div className="flex items-start gap-3">
+        <div className="shrink-0 rounded-xl border border-slate-800 bg-slate-950/75 p-1.5">
+          <PokemonSprite src={mon.sprite} alt={mon.species} className="h-20 w-20" />
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center justify-between gap-2">
+            <h4 className="truncate text-sm font-bold text-white">{mon.species}</h4>
+            <span className="shrink-0 rounded-md bg-slate-800 px-1.5 py-0.5 text-[11px] font-bold text-slate-300">
+              {t.levelLabel} {mon.level}
+            </span>
+          </div>
+
+          <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+            {mon.types.map((type) => (
+              <TypeBadge key={type} type={type} />
+            ))}
+            {mon.role && (
+              <span className="rounded-md border border-slate-700/70 bg-slate-800/60 px-1.5 py-0.5 text-[10px] font-medium text-slate-300">
+                {mon.role}
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Held Item & Ability */}
+      <div className="grid grid-cols-2 gap-2 text-xs">
+        <div className="rounded-lg border border-slate-800/80 bg-slate-950/50 px-2.5 py-1.5">
+          <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+            <Package className="h-3 w-3" />
+            <span>{t.itemLabel}</span>
+          </div>
+          <div className="truncate font-medium text-amber-200 mt-0.5">
+            {mon.item || '—'}
+          </div>
+        </div>
+        <div className="rounded-lg border border-slate-800/80 bg-slate-950/50 px-2.5 py-1.5">
+          <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+            <Sparkles className="h-3 w-3" />
+            <span>{t.abilityLabel}</span>
+          </div>
+          <div className="truncate font-medium text-sky-200 mt-0.5">
+            {mon.ability || '—'}
+          </div>
+        </div>
+      </div>
+
+      {/* 4 Moves */}
+      <div>
+        <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+          {t.movesLabel}
+        </div>
+        <div className="grid grid-cols-2 gap-1.5">
+          {mon.moves.map((move, idx) => (
+            <div
+              key={`${move}-${idx}`}
+              className="truncate rounded-md border border-slate-800 bg-slate-950/60 px-2 py-1 text-xs font-medium text-slate-200"
+              title={move}
+            >
+              {move}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Compact Base Stats */}
+      {mon.baseStats && (
+        <div className="rounded-lg border border-slate-800/60 bg-slate-950/40 p-2">
+          <div className="mb-1 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+            <span>{t.baseStatsLabel}</span>
+            {mon.nature && <span className="normal-case text-slate-400">{mon.nature}</span>}
+          </div>
+          <div className="grid grid-cols-3 gap-x-3 gap-y-1">
+            {STAT_BARS.map(({ key, label, color }) => {
+              const val = mon.baseStats![key];
+              const pct = Math.min(100, Math.round((val / 160) * 100));
+              return (
+                <div key={key} className="flex items-center gap-1.5 text-[10px]">
+                  <span className="w-6 font-semibold text-slate-400">{label}</span>
+                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-800">
+                    <div className={`h-full rounded-full ${color}`} style={{ width: `${pct}%` }} />
+                  </div>
+                  <span className="w-5 text-right font-mono text-slate-300">{val}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Weaknesses (Cross-link to Page 1) */}
+      {weaknesses.length > 0 && (
+        <div className="border-t border-slate-800/80 pt-2.5">
+          <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-rose-400/90">
+            {t.weakToLabel}
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {weaknesses.map((w) => (
+              <TypeBadge
+                key={w.type}
+                type={w.type}
+                multiplier={w.multiplier}
+                onClick={onWeaknessTypeClick}
+                title={t.clickTypeHint}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+    </article>
+  );
+};

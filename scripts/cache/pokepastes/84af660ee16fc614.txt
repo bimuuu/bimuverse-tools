@@ -1,0 +1,61 @@
+Torkoal @ Heat Rock
+Ability: Drought
+Level: 76
+EVs: 252 HP / 252 SpA / 4 SpD
+Quiet Nature
+- Eruption
+- Heat Wave
+- Earth Power
+- Protect
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 76
+EVs: 252 HP / 4 Def / 252 SpD
+Careful Nature
+- Fake Out
+- Flare Blitz
+- Parting Shot
+- Knock Off
+
+Chi-Yu @ Choice Specs
+Ability: Beads of Ruin
+Level: 76
+Tera Type: Fire
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Heat Wave
+- Dark Pulse
+- Overheat
+- Snarl
+
+Camerupt @ Cameruptite
+Ability: Solid Rock
+Level: 76
+EVs: 252 HP / 252 SpA / 4 SpD
+Quiet Nature
+- Eruption
+- Earth Power
+- Heat Wave
+- Protect
+
+Centiskorch @ Sitrus Berry
+Ability: Flash Fire
+Level: 76
+Gigantamax: Yes
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Fire Lash
+- Leech Life
+- Power Whip
+- Protect
+
+Blaziken @ Firium Z
+Ability: Speed Boost
+Level: 76
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Flare Blitz
+- Close Combat
+- Knock Off
+- Protect

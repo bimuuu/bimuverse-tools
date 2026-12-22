@@ -1,0 +1,60 @@
+Togekiss @ Sitrus Berry
+Ability: Serene Grace
+Level: 88
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Air Slash
+- Dazzling Gleam
+- Follow Me
+- Protect
+
+Altaria @ Altarianite
+Ability: Natural Cure
+Level: 88
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Hyper Voice
+- Flamethrower
+- Roost
+- Protect
+
+Moltres @ Flyinium Z
+Ability: Pressure
+Level: 88
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Hurricane
+- Heat Wave
+- Tailwind
+- Protect
+
+Landorus-Therian @ Life Orb
+Ability: Intimidate
+Level: 88
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Stomping Tantrum
+- Rock Slide
+- U-turn
+- Protect
+
+Tornadus @ Covert Cloak
+Ability: Prankster
+Level: 88
+Tera Type: Flying
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Tailwind
+- Bleakwind Storm
+- Taunt
+- Protect
+
+Dragonite @ Lum Berry
+Ability: Multiscale
+Level: 88
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Extreme Speed
+- Dual Wingbeat
+- Fire Punch
+- Protect

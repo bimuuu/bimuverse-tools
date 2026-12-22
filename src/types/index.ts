@@ -1,0 +1,109 @@
+export type Language = 'th' | 'en';
+
+export type PageTab = 'spawns' | 'trainers' | 'type-chart';
+
+export type PokemonType =
+  | 'normal'
+  | 'fire'
+  | 'water'
+  | 'electric'
+  | 'grass'
+  | 'ice'
+  | 'fighting'
+  | 'poison'
+  | 'ground'
+  | 'flying'
+  | 'psychic'
+  | 'bug'
+  | 'rock'
+  | 'ghost'
+  | 'dragon'
+  | 'dark'
+  | 'steel'
+  | 'fairy';
+
+export type TrainerMode =
+  | 'default'
+  | 'tough-gyms'
+  | 'hell-mode'
+  | 'tough-triples'
+  | 'hell-mode-triples';
+
+export type Region = 'kanto' | 'johto' | 'hoenn' | 'sinnoh';
+
+export type TrainerRole = 'gym' | 'elite-four' | 'champion';
+
+export interface BaseStats {
+  hp: number;
+  atk: number;
+  def: number;
+  spa: number;
+  spd: number;
+  spe: number;
+}
+
+export interface SpawnEntry {
+  id: string;
+  dexId: number | null;
+  gen: number;
+  name: string;
+  types: PokemonType[];
+  rarity: string;
+  biomes: string[];
+  spawnRaw: string;
+  condition: string;
+  conditions: string[];
+  forms: string;
+  sprite: string;
+  artwork: string;
+}
+
+export interface TrainerPokemon {
+  species: string;
+  item: string;
+  ability: string;
+  level: number;
+  nature: string;
+  teraType: string;
+  shiny: boolean;
+  gigantamax: boolean;
+  moves: string[];
+  types: PokemonType[];
+  baseStats: BaseStats | null;
+  role: string;
+  sprite: string;
+}
+
+export interface TrainerEntry {
+  id: string;
+  mode: TrainerMode;
+  region: Region;
+  name: string;
+  order: number;
+  role: TrainerRole;
+  pasteUrl: string;
+  team: TrainerPokemon[];
+}
+
+export type TrainersDataset = Record<TrainerMode, TrainerEntry[]>;
+
+export interface WeaknessEntry {
+  type: PokemonType;
+  multiplier: 2 | 4;
+}
+
+export interface TeamWeaknessSummaryItem {
+  type: PokemonType;
+  weakCount: number;
+  quadCount: number;
+  totalWeight: number;
+}
+
+export interface DefensiveMatchupTiers {
+  quadWeak: PokemonType[];
+  weak: PokemonType[];
+  neutral: PokemonType[];
+  resist: PokemonType[];
+  quadResist: PokemonType[];
+  immune: PokemonType[];
+}

@@ -1,0 +1,60 @@
+Flutter Mane @ Booster Energy
+Ability: Protosynthesis
+Level: 88
+Tera Type: Fairy
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Moonblast
+- Shadow Ball
+- Icy Wind
+- Protect
+
+Sinistcha @ Sitrus Berry
+Ability: Hospitality
+Level: 88
+EVs: 252 HP / 4 Def / 252 SpD
+Calm Nature
+- Matcha Gotcha
+- Rage Powder
+- Strength Sap
+- Protect
+
+Gholdengo @ Ghostium Z
+Ability: Good as Gold
+Level: 88
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Nasty Plot
+- Protect
+
+Chandelure @ Chandelurite
+Ability: Flash Fire
+Level: 88
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Heat Wave
+- Shadow Ball
+- Trick Room
+- Protect
+
+Dragapult @ Sitrus Berry
+Ability: Clear Body
+Level: 88
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Darts
+- Phantom Force
+- U-turn
+- Protect
+
+Aegislash @ Spell Tag
+Ability: Stance Change
+Level: 88
+EVs: 252 HP / 252 SpA / 4 SpD
+Quiet Nature
+- Shadow Ball
+- Flash Cannon
+- King's Shield
+- Wide Guard

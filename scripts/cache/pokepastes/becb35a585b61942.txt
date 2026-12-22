@@ -1,0 +1,57 @@
+Mew @ Focus Sash
+Ability: Perfect Imitation
+Level: 100
+EVs: 6 Def / 252 SpA / 252 Spe
+Timid Nature
+- Transform
+
+Yveltal @ Heavy-Duty Boots
+Ability: Dark Aura
+Level: 100
+EVs: 248 HP / 72 SpD / 188 Spe
+Careful Nature
+- Knock Off
+- Sucker Punch
+- Roost
+- U-turn
+
+Mewtwo @ Mewtwonite X
+Ability: Pressure
+Level: 100
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Bulk Up
+- Zen Headbutt
+- Low Kick
+- Knock Off
+
+Nidoking @ Groundium Z
+Ability: Sheer Force
+Level: 100
+EVs: 4 Def / 252 SpA / 252 Spe
+Timid Nature
+- Earth Power
+- Sludge Wave
+- Ice Beam
+- Thunderbolt
+
+Dragonite @ Lum Berry
+Ability: Multiscale
+Level: 100
+Tera Type: Normal
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Extreme Speed
+- Earthquake
+- Fire Punch
+
+Snorlax @ Leftovers
+Ability: Thick Fat
+Level: 100
+EVs: 252 HP / 4 Def / 252 SpD
+Careful Nature
+- Curse
+- Body Slam
+- Earthquake
+- Rest

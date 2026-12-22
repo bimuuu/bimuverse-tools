@@ -1,0 +1,60 @@
+Glimmora @ Focus Sash
+Ability: Toxic Debris
+Level: 100
+EVs: 252 SpA / 6 SpD / 252 Spe
+Timid Nature
+- Stealth Rock
+- Mortal Spin
+- Power Gem
+- Earth Power
+
+Spiritomb @ Leftovers
+Ability: Infiltrator
+Level: 100
+EVs: 252 HP / 252 Def / 6 SpD
+Bold Nature
+- Will-O-Wisp
+- Hex
+- Rest
+- Sleep Talk
+
+Milotic @ Flame Orb
+Ability: Marvel Scale
+Level: 100
+EVs: 252 HP / 252 Def / 6 SpD
+Bold Nature
+- Scald
+- Recover
+- Ice Beam
+- Haze
+
+Lucario @ Lucarionite
+Ability: Inner Focus
+Level: 100
+EVs: 252 Atk / 6 SpD / 252 Spe
+Jolly Nature
+- Swords Dance
+- Close Combat
+- Meteor Mash
+- Extreme Speed
+
+Togekiss @ Fairium Z
+Ability: Serene Grace
+Level: 100
+EVs: 252 SpA / 6 SpD / 252 Spe
+Timid Nature
+- Nasty Plot
+- Air Slash
+- Dazzling Gleam
+- Aura Sphere
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 100
+Tera Type: Fire
+EVs: 252 Atk / 6 SpD / 252 Spe
+Jolly Nature
+- Swords Dance
+- Earthquake
+- Scale Shot
+- Fire Fang

@@ -1,0 +1,60 @@
+Koraidon @ Life Orb
+Ability: Orichalcum Pulse
+Level: 100
+Tera Type: Fire
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Collision Course
+- Flare Blitz
+- Dragon Claw
+- Protect
+
+Hariyama @ Sitrus Berry
+Ability: Thick Fat
+Level: 100
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Fake Out
+- Close Combat
+- Wide Guard
+- Knock Off
+
+Gallade @ Galladite
+Ability: Justified
+Level: 100
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Sacred Sword
+- Psycho Cut
+- Leaf Blade
+- Protect
+
+Urshifu @ Fightinium Z
+Ability: Unseen Fist
+Level: 100
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Wicked Blow
+- Close Combat
+- Sucker Punch
+- Protect
+
+Iron Hands @ Sitrus Berry
+Ability: Quark Drive
+Level: 100
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Drain Punch
+- Wild Charge
+- Ice Punch
+- Heavy Slam
+
+Zamazenta-Crowned @ Rusted Shield
+Ability: Dauntless Shield
+Level: 100
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- Iron Head
+- Body Press
+- Wide Guard
+- Protect

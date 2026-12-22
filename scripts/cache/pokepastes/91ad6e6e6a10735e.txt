@@ -1,0 +1,61 @@
+Ninetales @ Heat Rock
+Ability: Drought
+Level: 88
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Heat Wave
+- Solar Beam
+- Will-O-Wisp
+- Protect
+
+Charizard @ Life Orb
+Ability: Solar Power
+Level: 88
+Gigantamax: Yes
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Heat Wave
+- Air Slash
+- Solar Beam
+- Protect
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 88
+EVs: 252 HP / 4 Def / 252 SpD
+Careful Nature
+- Fake Out
+- Flare Blitz
+- Parting Shot
+- Knock Off
+
+Blaziken @ Blazikenite
+Ability: Speed Boost
+Level: 88
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Flare Blitz
+- Close Combat
+- Knock Off
+- Protect
+
+Gouging Fire @ Booster Energy
+Ability: Protosynthesis
+Level: 88
+Tera Type: Fire
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Flare Blitz
+- Breaking Swipe
+- Dragon Dance
+- Protect
+
+Heatran @ Firium Z
+Ability: Flash Fire
+Level: 88
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Heat Wave
+- Earth Power
+- Flash Cannon
+- Protect

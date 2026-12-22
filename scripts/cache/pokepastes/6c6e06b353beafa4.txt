@@ -1,0 +1,60 @@
+Iron Hands @ Assault Vest
+Ability: Quark Drive
+Level: 72
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Fake Out
+- Drain Punch
+- Wild Charge
+- Ice Punch
+
+Hitmontop @ Sitrus Berry
+Ability: Intimidate
+Level: 72
+EVs: 252 HP / 4 Def / 252 SpD
+Careful Nature
+- Fake Out
+- Close Combat
+- Wide Guard
+- Feint
+
+Lucario @ Lucarionite
+Ability: Justified
+Level: 72
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Close Combat
+- Meteor Mash
+- Extreme Speed
+- Protect
+
+Gallade @ Fightinium Z
+Ability: Sharpness
+Level: 72
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Sacred Sword
+- Psycho Cut
+- Leaf Blade
+- Protect
+
+Annihilape @ Sitrus Berry
+Ability: Defiant
+Level: 72
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Rage Fist
+- Drain Punch
+- Bulk Up
+- Protect
+
+Infernape @ Focus Sash
+Ability: Iron Fist
+Level: 72
+Tera Type: Fire
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Fake Out
+- Close Combat
+- Flare Blitz
+- Mach Punch

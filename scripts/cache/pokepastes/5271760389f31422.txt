@@ -1,0 +1,60 @@
+Dragalge @ Black Sludge
+Ability: Adaptability
+Level: 96
+EVs: 252 HP / 6 Def / 252 SpD
+Calm Nature
+- Toxic Spikes
+- Draco Meteor
+- Sludge Bomb
+- Flip Turn
+
+Dragonite @ Lum Berry
+Ability: Multiscale
+Level: 96
+EVs: 6 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Dragon Claw
+- Extreme Speed
+- Earthquake
+
+Kingdra @ Scope Lens
+Ability: Sniper
+Level: 96
+EVs: 6 HP / 252 SpA / 252 Spe
+Modest Nature
+- Draco Meteor
+- Hydro Pump
+- Ice Beam
+- Focus Energy
+
+Baxcalibur @ Loaded Dice
+Ability: Thermal Exchange
+Level: 96
+EVs: 6 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Glaive Rush
+- Icicle Spear
+- Earthquake
+- Dragon Dance
+
+Altaria @ Altarianite
+Ability: Natural Cure
+Level: 96
+EVs: 6 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Double-Edge
+- Earthquake
+- Roost
+- Dragon Dance
+
+Kommo-o @ Dragonium Z
+Ability: Soundproof
+Level: 96
+Tera Type: Steel
+EVs: 6 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Clanging Scales
+- Drain Punch
+- Flamethrower
+- Clangorous Soul

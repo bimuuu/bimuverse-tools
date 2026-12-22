@@ -1,0 +1,61 @@
+Crobat @ Sitrus Berry
+Ability: Infiltrator
+Level: 100
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Tailwind
+- Brave Bird
+- Cross Poison
+- Super Fang
+
+Muk-Alola @ Sitrus Berry
+Ability: Poison Touch
+Level: 100
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Knock Off
+- Poison Jab
+- Ice Punch
+- Protect
+
+Beedrill @ Beedrillite
+Ability: Sniper
+Level: 100
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Poison Jab
+- U-turn
+- Drill Run
+- Protect
+
+Dragalge @ Poisonium Z
+Ability: Adaptability
+Level: 100
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Sludge Bomb
+- Draco Meteor
+- Focus Blast
+- Protect
+
+Toxtricity @ Sitrus Berry
+Ability: Punk Rock
+Level: 100
+Gigantamax: Yes
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Overdrive
+- Sludge Bomb
+- Hyper Voice
+- Protect
+
+Okidogi @ Assault Vest
+Ability: Toxic Chain
+Level: 100
+Tera Type: Poison
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Gunk Shot
+- Drain Punch
+- Knock Off
+- Ice Punch

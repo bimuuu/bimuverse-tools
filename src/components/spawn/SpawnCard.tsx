@@ -1,0 +1,133 @@
+import React from 'react';
+import { MapPin, Sparkles, Clock, Layers } from 'lucide-react';
+import type { SpawnEntry, PokemonType } from '../../types';
+import type { Translations } from '../../i18n/translations';
+import { PokemonSprite, TypeBadge } from '../TypeBadge';
+
+const RARITY_STYLES: Record<string, string> = {
+  Common: 'border-slate-600/60 bg-slate-700/40 text-slate-200',
+  Uncommon: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300',
+  Rare: 'border-sky-500/40 bg-sky-500/15 text-sky-300',
+  'Ultra-Rare': 'border-amber-500/50 bg-amber-500/15 text-amber-300',
+  Legendary: 'border-fuchsia-500/50 bg-fuchsia-500/15 text-fuchsia-300',
+  Mythical: 'border-rose-500/50 bg-rose-500/15 text-rose-300',
+  Unknown: 'border-slate-700 bg-slate-800/60 text-slate-400',
+};
+
+interface SpawnCardProps {
+  entry: SpawnEntry;
+  onTypeClick: (type: PokemonType) => void;
+  t: Translations;
+}
+
+export const SpawnCard: React.FC<SpawnCardProps> = ({ entry, onTypeClick, t }) => {
+  const rarityClass = RARITY_STYLES[entry.rarity] || RARITY_STYLES.Unknown;
+
+  return (
+    <article className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 transition-all duration-150 hover:border-slate-700 hover:bg-slate-900">
+      {/* Top row: Sprite + Name + Rarity */}
+      <div className="flex items-start gap-3">
+        <div className="shrink-0 rounded-xl border border-slate-800 bg-slate-950/70 p-1.5">
+          <PokemonSprite src={entry.sprite} alt={entry.name} className="h-20 w-20" />
+        </div>
+
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              {entry.dexId && (
+                <span className="text-[11px] font-semibold text-slate-500">
+                  #{String(entry.dexId).padStart(4, '0')}
+                </span>
+              )}
+              <h3 className="truncate text-base font-bold text-white leading-tight">
+                {entry.name}
+              </h3>
+            </div>
+            <span
+              className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${rarityClass}`}
+            >
+              {entry.rarity}
+            </span>
+          </div>
+
+          {/* Types */}
+          {entry.types.length > 0 && (
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {entry.types.map((type) => (
+                <TypeBadge
+                  key={type}
+                  type={type}
+                  onClick={onTypeClick}
+                  title={`${t.filterType}: ${type}`}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Biomes */}
+      <div className="rounded-xl border border-slate-800/80 bg-slate-950/50 p-2.5">
+        <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          <MapPin className="h-3.5 w-3.5 text-emerald-400" />
+          <span>{t.labelBiome}</span>
+        </div>
+        {entry.biomes.length > 0 ? (
+          <div className="flex flex-wrap gap-1.5">
+            {entry.biomes.map((biome) => (
+              <span
+                key={biome}
+                className="rounded-md border border-slate-700/70 bg-slate-800/70 px-2 py-0.5 text-xs text-slate-200"
+              >
+                {biome}
+              </span>
+            ))}
+          </div>
+        ) : (
+          <span className="text-xs text-slate-500">—</span>
+        )}
+      </div>
+
+      {/* Conditions & Special Forms */}
+      {((entry.conditions && entry.conditions.length > 0) || entry.condition || entry.forms) && (
+        <div className="flex flex-col gap-1.5 pt-0.5 text-xs">
+          {((entry.conditions && entry.conditions.length > 0) || entry.condition) && (
+            <div className="flex items-start gap-2 text-slate-300">
+              <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-violet-400" />
+              <div className="flex flex-col gap-1">
+                {entry.conditions && entry.conditions.length > 0 && (
+                  <div className="flex flex-wrap gap-1">
+                    {entry.conditions.map((cond) => (
+                      <span
+                        key={cond}
+                        className="rounded-md border border-violet-500/35 bg-violet-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-violet-200"
+                      >
+                        {cond}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                {entry.condition && (
+                  <span className="text-[11px] text-slate-400">{entry.condition}</span>
+                )}
+              </div>
+            </div>
+          )}
+          {entry.forms && (
+            <div className="flex items-start gap-2 text-amber-200/90">
+              {entry.forms.includes(':') ? (
+                <Layers className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
+              ) : (
+                <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
+              )}
+              <div>
+                <span className="font-semibold text-amber-400/90">{t.labelForm}: </span>
+                <span>{entry.forms}</span>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </article>
+  );
+};

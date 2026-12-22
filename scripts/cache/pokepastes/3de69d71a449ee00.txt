@@ -1,0 +1,61 @@
+Gengar @ Life Orb
+Ability: Cursed Body
+Level: 100
+Gigantamax: Yes
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Shadow Ball
+- Sludge Bomb
+- Icy Wind
+- Protect
+
+Calyrex-Shadow @ Focus Sash
+Ability: As One (Spectrier)
+Level: 100
+Tera Type: Ghost
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Astral Barrage
+- Psyshock
+- Nasty Plot
+- Protect
+
+Dragapult @ Ghostium Z
+Ability: Clear Body
+Level: 100
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Darts
+- Phantom Force
+- U-turn
+- Protect
+
+Chandelure @ Chandelurite
+Ability: Flash Fire
+Level: 100
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Heat Wave
+- Shadow Ball
+- Trick Room
+- Protect
+
+Banette @ Life Orb
+Ability: Cursed Body
+Level: 100
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Poltergeist
+- Knock Off
+- Shadow Sneak
+- Protect
+
+Flutter Mane @ Booster Energy
+Ability: Protosynthesis
+Level: 100
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Moonblast
+- Shadow Ball
+- Icy Wind
+- Protect

@@ -1,0 +1,61 @@
+Ninetales @ Heat Rock
+Ability: Drought
+Level: 64
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Heat Wave
+- Solar Beam
+- Encore
+- Protect
+
+Amoonguss @ Sitrus Berry
+Ability: Regenerator
+Level: 64
+EVs: 252 HP / 252 Def / 4 SpD
+Relaxed Nature
+- Spore
+- Rage Powder
+- Pollen Puff
+- Protect
+
+Venusaur @ Life Orb
+Ability: Chlorophyll
+Level: 64
+Gigantamax: Yes
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Energy Ball
+- Sludge Bomb
+- Earth Power
+- Protect
+
+Sceptile @ Sceptilite
+Ability: Unburden
+Level: 64
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Leaf Storm
+- Dragon Pulse
+- Focus Blast
+- Protect
+
+Decidueye @ Decidium Z
+Ability: Overgrow
+Level: 64
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Spirit Shackle
+- Leaf Blade
+- U-turn
+- Protect
+
+Brute Bonnet @ Booster Energy
+Ability: Protosynthesis
+Level: 64
+Tera Type: Grass
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Spore
+- Seed Bomb
+- Sucker Punch
+- Protect

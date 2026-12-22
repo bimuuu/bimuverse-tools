@@ -1,0 +1,60 @@
+Poliwrath @ Sitrus Berry
+Ability: Water Absorb
+Level: 76
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Close Combat
+- Liquidation
+- Ice Punch
+- Helping Hand
+
+Mienshao @ Focus Sash
+Ability: Regenerator
+Level: 76
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Fake Out
+- Close Combat
+- U-turn
+- Wide Guard
+
+Medicham @ Medichamite
+Ability: Pure Power
+Level: 76
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Close Combat
+- Zen Headbutt
+- Bullet Punch
+- Protect
+
+Sneasler @ Fightinium Z
+Ability: Poison Touch
+Level: 76
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Close Combat
+- Dire Claw
+- Fake Out
+- Protect
+
+Conkeldurr @ Sitrus Berry
+Ability: Iron Fist
+Level: 76
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Drain Punch
+- Mach Punch
+- Knock Off
+- Ice Punch
+
+Iron Valiant @ Booster Energy
+Ability: Quark Drive
+Level: 76
+Tera Type: Fairy
+EVs: 252 Atk / 4 SpA / 252 Spe
+Naive Nature
+- Moonblast
+- Close Combat
+- Knock Off
+- Protect

@@ -1,0 +1,60 @@
+Abomasnow @ Abomasite
+Ability: Snow Warning
+Level: 98
+EVs: 252 HP / 252 SpA / 4 SpD
+Quiet Nature
+- Blizzard
+- Energy Ball
+- Ice Shard
+- Protect
+
+Froslass (F) @ Focus Sash
+Ability: Cursed Body
+Level: 98
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Blizzard
+- Shadow Ball
+- Icy Wind
+- Protect
+
+Avalugg-Hisui @ Sitrus Berry
+Ability: Strong Jaw
+Level: 98
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- Mountain Gale
+- Rock Slide
+- Body Press
+- Protect
+
+Weavile @ Icium Z
+Ability: Pressure
+Level: 98
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Triple Axel
+- Knock Off
+- Fake Out
+- Ice Shard
+
+Kyurem-Black @ Life Orb
+Ability: Teravolt
+Level: 98
+Tera Type: Electric
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Fusion Bolt
+- Icicle Spear
+- Dragon Claw
+- Protect
+
+Sandslash-Alola @ Focus Sash
+Ability: Slush Rush
+Level: 98
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Icicle Crash
+- Iron Head
+- Rapid Spin
+- Protect

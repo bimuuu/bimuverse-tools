@@ -1,0 +1,60 @@
+Whimsicott @ Focus Sash
+Ability: Prankster
+Level: 60
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Tailwind
+- Moonblast
+- Energy Ball
+- Encore
+
+Meowscarada @ Focus Sash
+Ability: Overgrow
+Level: 60
+Tera Type: Grass
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Flower Trick
+- Knock Off
+- U-turn
+- Protect
+
+Meganium @ Meganiumite
+Ability: Overgrow
+Level: 60
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Solar Beam
+- Weather Ball
+- Giga Drain
+- Protect
+
+Chesnaught @ Rocky Helmet
+Ability: Bulletproof
+Level: 60
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- Wood Hammer
+- Body Press
+- Spiky Shield
+- Leech Seed
+
+Kartana @ Grassium Z
+Ability: Beast Boost
+Level: 60
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Leaf Blade
+- Sacred Sword
+- Smart Strike
+- Protect
+
+Roserade @ Sitrus Berry
+Ability: Technician
+Level: 60
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Leaf Storm
+- Sludge Bomb
+- Sleep Powder
+- Protect

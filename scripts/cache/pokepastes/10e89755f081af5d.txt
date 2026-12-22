@@ -1,0 +1,60 @@
+Manectric @ Manectite
+Ability: Lightning Rod
+Level: 64
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Overheat
+- Snarl
+- Protect
+
+Pachirisu @ Sitrus Berry
+Ability: Volt Absorb
+Level: 64
+EVs: 252 HP / 4 Def / 252 Spe
+Jolly Nature
+- Follow Me
+- Nuzzle
+- Helping Hand
+- Protect
+
+Regieleki @ Focus Sash
+Ability: Transistor
+Level: 64
+Tera Type: Electric
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Electroweb
+- Thunderbolt
+- Volt Switch
+- Protect
+
+Zeraora @ Electrium Z
+Ability: Volt Absorb
+Level: 64
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Plasma Fists
+- Close Combat
+- Knock Off
+- Protect
+
+Raikou @ Sitrus Berry
+Ability: Pressure
+Level: 64
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Shadow Ball
+- Extrasensory
+- Protect
+
+Bellibolt @ Leftovers
+Ability: Electromorphosis
+Level: 64
+EVs: 252 HP / 4 Def / 252 SpD
+Bold Nature
+- Thunderbolt
+- Muddy Water
+- Slack Off
+- Protect

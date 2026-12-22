@@ -1,0 +1,60 @@
+Shiftry @ Focus Sash
+Ability: Wind Rider
+Level: 100
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Fake Out
+- Tailwind
+- Knock Off
+- Leaf Blade
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 100
+EVs: 252 HP / 4 Def / 252 SpD
+Careful Nature
+- Fake Out
+- Flare Blitz
+- Parting Shot
+- Knock Off
+
+Sharpedo @ Sharpedonite
+Ability: Speed Boost
+Level: 100
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Liquidation
+- Crunch
+- Psychic Fangs
+- Protect
+
+Absol @ Darkinium Z
+Ability: Justified
+Level: 100
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Knock Off
+- Sucker Punch
+- Play Rough
+- Protect
+
+Obstagoon @ Flame Orb
+Ability: Guts
+Level: 100
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Facade
+- Knock Off
+- Close Combat
+- Protect
+
+Roaring Moon @ Booster Energy
+Ability: Protosynthesis
+Level: 100
+Tera Type: Flying
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Acrobatics
+- Knock Off
+- Tailwind
+- Protect

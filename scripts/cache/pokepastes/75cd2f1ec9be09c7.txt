@@ -1,0 +1,60 @@
+Infernape @ Focus Sash
+Ability: Iron Fist
+Level: 64
+EVs: 252 Atk / 6 SpD / 252 Spe
+Jolly Nature
+- Stealth Rock
+- Close Combat
+- Flare Blitz
+- Mach Punch
+
+Toxicroak @ Life Orb
+Ability: Dry Skin
+Level: 64
+EVs: 252 Atk / 6 SpD / 252 Spe
+Jolly Nature
+- Swords Dance
+- Drain Punch
+- Gunk Shot
+- Sucker Punch
+
+Iron Valiant @ Booster Energy
+Ability: Quark Drive
+Level: 64
+EVs: 252 Atk / 6 SpA / 252 Spe
+Naive Nature
+- Close Combat
+- Moonblast
+- Knock Off
+- Thunderbolt
+
+Terrakion @ Choice Band
+Ability: Justified
+Level: 64
+Tera Type: Rock
+EVs: 252 Atk / 6 SpD / 252 Spe
+Jolly Nature
+- Close Combat
+- Stone Edge
+- Earthquake
+- Quick Attack
+
+Gallade @ Fightinium Z
+Ability: Sharpness
+Level: 64
+EVs: 252 Atk / 6 SpD / 252 Spe
+Jolly Nature
+- Swords Dance
+- Sacred Sword
+- Psycho Cut
+- Night Slash
+
+Medicham @ Medichamite
+Ability: Pure Power
+Level: 64
+EVs: 252 Atk / 6 SpD / 252 Spe
+Jolly Nature
+- Fake Out
+- High Jump Kick
+- Zen Headbutt
+- Ice Punch

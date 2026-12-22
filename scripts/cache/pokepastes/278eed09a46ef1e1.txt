@@ -1,0 +1,60 @@
+Sableye @ Leftovers
+Ability: Prankster
+Level: 64
+EVs: 252 HP / 6 Def / 252 SpD
+Careful Nature
+- Will-O-Wisp
+- Recover
+- Knock Off
+- Taunt
+
+Mismagius @ Life Orb
+Ability: Levitate
+Level: 64
+EVs: 6 HP / 252 SpA / 252 Spe
+Timid Nature
+- Shadow Ball
+- Mystical Fire
+- Power Gem
+- Nasty Plot
+
+Ceruledge @ Focus Sash
+Ability: Flash Fire
+Level: 64
+EVs: 6 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Bitter Blade
+- Poltergeist
+- Close Combat
+- Swords Dance
+
+Gengar @ Gengarite
+Ability: Cursed Body
+Level: 64
+EVs: 6 HP / 252 SpA / 252 Spe
+Timid Nature
+- Shadow Ball
+- Sludge Wave
+- Focus Blast
+- Nasty Plot
+
+Flutter Mane @ Booster Energy
+Ability: Protosynthesis
+Level: 64
+Tera Type: Fairy
+EVs: 6 HP / 252 SpA / 252 Spe
+Timid Nature
+- Shadow Ball
+- Moonblast
+- Mystical Fire
+- Calm Mind
+
+Mimikyu @ Ghostium Z
+Ability: Disguise
+Level: 64
+EVs: 6 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Play Rough
+- Shadow Claw
+- Shadow Sneak
+- Swords Dance

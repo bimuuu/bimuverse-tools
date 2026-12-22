@@ -1,0 +1,60 @@
+Tapu Koko @ Terrain Extender
+Ability: Electric Surge
+Level: 60
+EVs: 252 SpA / 6 SpD / 252 Spe
+Timid Nature
+- Thunderbolt
+- Dazzling Gleam
+- U-turn
+- Taunt
+
+Bellibolt @ Leftovers
+Ability: Electromorphosis
+Level: 60
+EVs: 252 HP / 252 Def / 6 SpA
+Bold Nature
+- Parabolic Charge
+- Muddy Water
+- Slack Off
+- Toxic
+
+Toxtricity @ Electrium Z
+Ability: Punk Rock
+Level: 60
+EVs: 252 SpA / 6 SpD / 252 Spe
+Timid Nature
+- Overdrive
+- Boomburst
+- Sludge Wave
+- Volt Switch
+
+Sandy Shocks @ Booster Energy
+Ability: Protosynthesis
+Level: 60
+EVs: 252 SpA / 6 SpD / 252 Spe
+Timid Nature
+- Thunderbolt
+- Earth Power
+- Power Gem
+- Stealth Rock
+
+Electivire @ Life Orb
+Ability: Motor Drive
+Level: 60
+Tera Type: Ice
+EVs: 252 Atk / 6 SpD / 252 Spe
+Jolly Nature
+- Wild Charge
+- Ice Punch
+- Earthquake
+- Cross Chop
+
+Manectric @ Manectite
+Ability: Lightning Rod
+Level: 60
+EVs: 252 SpA / 6 SpD / 252 Spe
+Timid Nature
+- Thunderbolt
+- Overheat
+- Hidden Power
+- Volt Switch

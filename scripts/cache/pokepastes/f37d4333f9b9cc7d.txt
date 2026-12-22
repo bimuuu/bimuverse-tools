@@ -1,0 +1,60 @@
+Mismagius @ Focus Sash
+Ability: Levitate
+Level: 84
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Shadow Ball
+- Dazzling Gleam
+- Mystical Fire
+- Protect
+
+Sinistcha @ Sitrus Berry
+Ability: Hospitality
+Level: 84
+EVs: 252 HP / 4 Def / 252 SpD
+Calm Nature
+- Matcha Gotcha
+- Rage Powder
+- Strength Sap
+- Protect
+
+Chandelure @ Chandelurite
+Ability: Flash Fire
+Level: 84
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Heat Wave
+- Shadow Ball
+- Trick Room
+- Protect
+
+Aegislash @ Ghostium Z
+Ability: Stance Change
+Level: 84
+EVs: 252 HP / 252 SpA / 4 SpD
+Quiet Nature
+- Shadow Ball
+- Flash Cannon
+- King's Shield
+- Wide Guard
+
+Polteageist @ White Herb
+Ability: Weak Armor
+Level: 84
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Shell Smash
+- Shadow Ball
+- Stored Power
+- Giga Drain
+
+Zoroark-Hisui @ Focus Sash
+Ability: Illusion
+Level: 84
+Tera Type: Ghost
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Hyper Voice
+- Shadow Ball
+- Nasty Plot
+- Protect

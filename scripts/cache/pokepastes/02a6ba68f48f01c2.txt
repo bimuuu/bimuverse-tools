@@ -1,0 +1,61 @@
+Miraidon @ Choice Specs
+Ability: Hadron Engine
+Level: 68
+Tera Type: Electric
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Electro Drift
+- Draco Meteor
+- Dazzling Gleam
+- Volt Switch
+
+Pachirisu @ Sitrus Berry
+Ability: Volt Absorb
+Level: 68
+EVs: 252 HP / 4 Def / 252 Spe
+Jolly Nature
+- Follow Me
+- Nuzzle
+- Helping Hand
+- Protect
+
+Iron Hands @ Assault Vest
+Ability: Quark Drive
+Level: 68
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Fake Out
+- Drain Punch
+- Wild Charge
+- Ice Punch
+
+Zeraora @ Electrium Z
+Ability: Volt Absorb
+Level: 68
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Plasma Fists
+- Close Combat
+- Knock Off
+- Protect
+
+Toxtricity @ Throat Spray
+Ability: Punk Rock
+Level: 68
+Gigantamax: Yes
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Overdrive
+- Sludge Bomb
+- Hyper Voice
+- Protect
+
+Manectric @ Manectite
+Ability: Lightning Rod
+Level: 68
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Overheat
+- Snarl
+- Protect

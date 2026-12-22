@@ -1,0 +1,61 @@
+Metagross @ Metagrossite
+Ability: Clear Body
+Level: 100
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Protect
+
+Aggron @ Sitrus Berry
+Ability: Rock Head
+Level: 100
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Heavy Slam
+- Head Smash
+- High Horsepower
+- Protect
+
+Melmetal @ Sitrus Berry
+Ability: Iron Fist
+Level: 100
+Gigantamax: Yes
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Double Iron Bash
+- Ice Punch
+- Thunder Punch
+- Protect
+
+Archaludon @ Steelium Z
+Ability: Stamina
+Level: 100
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Flash Cannon
+- Draco Meteor
+- Thunderbolt
+- Protect
+
+Zamazenta-Crowned @ Rusted Shield
+Ability: Dauntless Shield
+Level: 100
+Tera Type: Steel
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- Iron Head
+- Body Press
+- Wide Guard
+- Protect
+
+Magearna @ Life Orb
+Ability: Soul-Heart
+Level: 100
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Fleur Cannon
+- Flash Cannon
+- Trick Room
+- Protect

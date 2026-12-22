@@ -1,0 +1,62 @@
+Alakazam @ Alakazite
+Ability: Magic Guard
+Level: 100
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Expanding Force
+- Dazzling Gleam
+- Focus Blast
+- Protect
+
+Indeedee-F @ Psychic Seed
+Ability: Psychic Surge
+Level: 100
+EVs: 252 HP / 4 Def / 252 SpD
+Sassy Nature
+- Follow Me
+- Trick Room
+- Helping Hand
+- Expanding Force
+
+Espeon @ Life Orb
+Ability: Magic Bounce
+Level: 100
+Tera Type: Psychic
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Expanding Force
+- Dazzling Gleam
+- Shadow Ball
+- Protect
+
+Deoxys-Attack @ Psychium Z
+Ability: Pressure
+Level: 100
+EVs: 252 Atk / 4 SpA / 252 Spe
+Timid Nature
+- Psycho Boost
+- Superpower
+- Ice Beam
+- Protect
+
+Hatterene (F) @ Sitrus Berry
+Ability: Magic Bounce
+Level: 100
+Gigantamax: Yes
+EVs: 252 HP / 252 SpA / 4 SpD
+Quiet Nature
+IVs: 0 Spe
+- Expanding Force
+- Dazzling Gleam
+- Mystical Fire
+- Trick Room
+
+Iron Crown @ Booster Energy
+Ability: Quark Drive
+Level: 100
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Tachyon Cutter
+- Expanding Force
+- Focus Blast
+- Protect

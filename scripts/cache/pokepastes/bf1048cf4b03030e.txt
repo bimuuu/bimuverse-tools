@@ -1,0 +1,61 @@
+Diancie @ Diancite
+Ability: Clear Body
+Level: 48
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Moonblast
+- Power Gem
+- Earth Power
+- Protect
+
+Garganacl @ Leftovers
+Ability: Purifying Salt
+Level: 48
+Tera Type: Fairy
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- Salt Cure
+- Body Press
+- Wide Guard
+- Protect
+
+Aerodactyl @ Focus Sash
+Ability: Unnerve
+Level: 48
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Rock Slide
+- Dual Wingbeat
+- Tailwind
+- Protect
+
+Drednaw @ Sitrus Berry
+Ability: Strong Jaw
+Level: 48
+Gigantamax: Yes
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Liquidation
+- Rock Slide
+- Crunch
+- Protect
+
+Barbaracle @ Life Orb
+Ability: Tough Claws
+Level: 48
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Rock Slide
+- Razor Shell
+- Cross Chop
+- Protect
+
+Nihilego @ Rockium Z
+Ability: Beast Boost
+Level: 48
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Power Gem
+- Sludge Bomb
+- Thunderbolt
+- Protect
