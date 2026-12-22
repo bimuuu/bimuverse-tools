@@ -1,6 +1,7 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { ExternalLink, Trophy, Shield, Star } from 'lucide-react';
 import type {
+  EvolutionDataset,
   PokemonType,
   Region,
   TrainerEntry,
@@ -10,12 +11,15 @@ import type {
 } from '../types';
 import type { Translations } from '../i18n/translations';
 import { getTeamWeaknessSummary } from '../utils/typeEffectiveness';
+import { getEvolutionChain } from '../utils/evolution';
 import { TeamWeaknessSummary } from '../components/trainer/TeamWeaknessSummary';
 import { TrainerPokemonCard } from '../components/trainer/TrainerPokemonCard';
 
 interface TrainerScoutingPageProps {
   trainersData: TrainersDataset;
+  evolutionData: EvolutionDataset;
   onJumpToSpawnType: (type: PokemonType) => void;
+  onJumpToPokemon: (name: string) => void;
   t: Translations;
 }
 
@@ -28,7 +32,9 @@ const REGIONS: { id: Region; label: string }[] = [
 
 export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
   trainersData,
+  evolutionData,
   onJumpToSpawnType,
+  onJumpToPokemon,
   t,
 }) => {
   const [mode, setMode] = useState<TrainerMode>('default');
@@ -244,6 +250,8 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
                     <TrainerPokemonCard
                       key={`${activeTrainer.id}-${mon.species}-${idx}`}
                       mon={mon}
+                      evolutionChain={getEvolutionChain(evolutionData, mon.species)}
+                      onJumpToPokemon={onJumpToPokemon}
                       onWeaknessTypeClick={onJumpToSpawnType}
                       t={t}
                     />

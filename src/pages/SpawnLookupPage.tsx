@@ -1,14 +1,20 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { Search, X, RotateCcw, SlidersHorizontal } from 'lucide-react';
-import type { PokemonType, SpawnEntry } from '../types';
+import type { EvolutionDataset, EvolutionNode, PokemonType, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { ALL_TYPES } from '../utils/typeEffectiveness';
+import { getEvolutionChain } from '../utils/evolution';
 import { SpawnCard } from '../components/spawn/SpawnCard';
+import { EvolutionModal } from '../components/EvolutionModal';
 
 interface SpawnLookupPageProps {
   spawns: SpawnEntry[];
+  evolutionData: EvolutionDataset;
+  search: string;
+  onSearchChange: (q: string) => void;
   selectedType: PokemonType | '';
   onTypeChange: (type: PokemonType | '') => void;
+  onJumpToPokemon: (name: string) => void;
   t: Translations;
 }
 
@@ -17,15 +23,19 @@ const PAGE_SIZE = 48;
 
 export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   spawns,
+  evolutionData,
+  search,
+  onSearchChange,
   selectedType,
   onTypeChange,
+  onJumpToPokemon,
   t,
 }) => {
-  const [search, setSearch] = useState('');
   const [selectedRarity, setSelectedRarity] = useState('');
   const [selectedBiome, setSelectedBiome] = useState('');
   const [selectedCondition, setSelectedCondition] = useState('');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [evoModal, setEvoModal] = useState<{ root: EvolutionNode; currentName: string } | null>(null);
 
   // Reset pagination when filters change
   useEffect(() => {
@@ -75,7 +85,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   const hasFilters = Boolean(search || selectedRarity || selectedBiome || selectedCondition || selectedType);
 
   const resetAll = () => {
-    setSearch('');
+    onSearchChange('');
     setSelectedRarity('');
     setSelectedBiome('');
     setSelectedCondition('');
@@ -103,14 +113,14 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
             <input
               type="text"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => onSearchChange(e.target.value)}
               placeholder={t.searchPlaceholder}
               className="w-full rounded-xl border border-slate-700/80 bg-slate-950/90 py-2.5 pl-9 pr-9 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-emerald-500"
             />
             {search && (
               <button
                 type="button"
-                onClick={() => setSearch('')}
+                onClick={() => onSearchChange('')}
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-0.5 text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer"
                 aria-label="Clear search"
               >
@@ -199,7 +209,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
             {search && (
               <button
                 type="button"
-                onClick={() => setSearch('')}
+                onClick={() => onSearchChange('')}
                 className="inline-flex items-center gap-1 rounded-full border border-slate-600/70 bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-200 hover:bg-slate-700 cursor-pointer"
               >
                 <span>"{search}"</span>
@@ -293,11 +303,29 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
               <SpawnCard
                 key={entry.id}
                 entry={entry}
+                evolutionChain={getEvolutionChain(evolutionData, entry.name, entry.dexId)}
+                onOpenEvolution={(root, currentName) => setEvoModal({ root, currentName })}
                 onTypeClick={(type) => onTypeChange(type)}
                 t={t}
               />
             ))}
           </div>
+
+          {evoModal && (
+            <EvolutionModal
+              root={evoModal.root}
+              currentName={evoModal.currentName}
+              onClose={() => setEvoModal(null)}
+              onSelectPokemon={(name) => {
+                setEvoModal(null);
+                setSelectedRarity('');
+                setSelectedBiome('');
+                setSelectedCondition('');
+                onJumpToPokemon(name);
+              }}
+              t={t}
+            />
+          )}
 
           {visibleCount < filtered.length && (
             <div className="mt-8 flex justify-center">

@@ -1,12 +1,15 @@
 import React from 'react';
-import { Package, Sparkles } from 'lucide-react';
-import type { PokemonType, TrainerPokemon } from '../../types';
+import { Package, Sparkles, GitBranch } from 'lucide-react';
+import type { EvolutionNode, PokemonType, TrainerPokemon } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { getDefensiveWeaknesses } from '../../utils/typeEffectiveness';
+import { getCompactEvolutionPath, hasEvolution, toSpeciesSlug } from '../../utils/evolution';
 import { PokemonSprite, TypeBadge } from '../TypeBadge';
 
 interface TrainerPokemonCardProps {
   mon: TrainerPokemon;
+  evolutionChain: EvolutionNode | null;
+  onJumpToPokemon: (name: string) => void;
   onWeaknessTypeClick: (type: PokemonType) => void;
   t: Translations;
 }
@@ -22,10 +25,17 @@ const STAT_BARS: { key: keyof NonNullable<TrainerPokemon['baseStats']>; label: s
 
 export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
   mon,
+  evolutionChain,
+  onJumpToPokemon,
   onWeaknessTypeClick,
   t,
 }) => {
   const weaknesses = getDefensiveWeaknesses(mon.types);
+  const canEvolve = hasEvolution(evolutionChain);
+  const compactPath = canEvolve && evolutionChain
+    ? getCompactEvolutionPath(evolutionChain, mon.species)
+    : [];
+  const currentSlug = toSpeciesSlug(mon.species);
 
   return (
     <article className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/80 p-4 transition-colors hover:border-slate-700">
@@ -54,6 +64,34 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Compact Evolution Line */}
+      {compactPath.length > 1 && (
+        <div className="flex flex-wrap items-center gap-1 rounded-lg border border-slate-800/70 bg-slate-950/50 px-2.5 py-1.5 text-[11px]">
+          <GitBranch className="h-3 w-3 shrink-0 text-emerald-400 mr-0.5" />
+          <span className="text-slate-500 font-medium mr-0.5">{t.evolutionLineLabel}:</span>
+          {compactPath.map((node, idx) => {
+            const isCurrent = node.slug === currentSlug || node.slug === currentSlug.split('-')[0];
+            return (
+              <React.Fragment key={`evo-${node.slug}`}>
+                {idx > 0 && <span className="text-slate-600">→</span>}
+                <button
+                  type="button"
+                  onClick={() => onJumpToPokemon(node.name)}
+                  title={t.clickToFindPokemon}
+                  className={`transition-colors cursor-pointer hover:underline ${
+                    isCurrent
+                      ? 'font-bold text-emerald-300'
+                      : 'text-slate-300 hover:text-sky-300'
+                  }`}
+                >
+                  {node.name}
+                </button>
+              </React.Fragment>
+            );
+          })}
+        </div>
+      )}
 
       {/* Held Item & Ability */}
       <div className="grid grid-cols-2 gap-2 text-xs">

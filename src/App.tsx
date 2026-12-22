@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import spawnsData from './data/spawns.json';
 import trainersData from './data/trainers.json';
-import type { Language, PageTab, PokemonType, SpawnEntry, TrainersDataset } from './types';
+import evolutionData from './data/evolution-chains.json';
+import type { EvolutionDataset, Language, PageTab, PokemonType, SpawnEntry, TrainersDataset } from './types';
 import { translations } from './i18n/translations';
 import { Header } from './components/Header';
 import { SpawnLookupPage } from './pages/SpawnLookupPage';
@@ -10,6 +11,7 @@ import { TypeChartPage } from './pages/TypeChartPage';
 
 const typedSpawns = spawnsData as SpawnEntry[];
 const typedTrainers = trainersData as TrainersDataset;
+const typedEvolutions = evolutionData as EvolutionDataset;
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<PageTab>(() => {
@@ -29,6 +31,8 @@ export const App: React.FC = () => {
     const params = new URLSearchParams(window.location.search);
     return (params.get('type') as PokemonType) || '';
   });
+
+  const [spawnSearch, setSpawnSearch] = useState<string>('');
 
   useEffect(() => {
     localStorage.setItem('cobbleverse-lang', lang);
@@ -52,6 +56,13 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleJumpToPokemon = (name: string) => {
+    setSpawnTypeFilter('');
+    setSpawnSearch(name);
+    setActiveTab('spawns');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const t = translations[lang];
 
   return (
@@ -68,14 +79,20 @@ export const App: React.FC = () => {
         {activeTab === 'spawns' ? (
           <SpawnLookupPage
             spawns={typedSpawns}
+            evolutionData={typedEvolutions}
+            search={spawnSearch}
+            onSearchChange={setSpawnSearch}
             selectedType={spawnTypeFilter}
             onTypeChange={setSpawnTypeFilter}
+            onJumpToPokemon={handleJumpToPokemon}
             t={t}
           />
         ) : activeTab === 'trainers' ? (
           <TrainerScoutingPage
             trainersData={typedTrainers}
+            evolutionData={typedEvolutions}
             onJumpToSpawnType={handleJumpToSpawnType}
+            onJumpToPokemon={handleJumpToPokemon}
             t={t}
           />
         ) : (

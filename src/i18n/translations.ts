@@ -81,6 +81,15 @@ export interface Translations {
   legendNotVeryEffective: string;
   legendImmune: string;
   legendNeutral: string;
+
+  // Evolution Chain
+  viewEvolution: string;
+  evolutionTitle: string;
+  noEvolution: string;
+  evolutionCondition: string;
+  closeModal: string;
+  clickToFindPokemon: string;
+  evolutionLineLabel: string;
 }
 
 const th: Translations = {
@@ -161,6 +170,14 @@ const th: Translations = {
   legendNotVeryEffective: '×0.5 ต้าน',
   legendImmune: '×0 ไม่เข้า',
   legendNeutral: '×1 ปกติ',
+
+  viewEvolution: 'ดูสายวิวัฒนาการ',
+  evolutionTitle: 'สายวิวัฒนาการ',
+  noEvolution: 'ไม่วิวัฒนาการ',
+  evolutionCondition: 'เงื่อนไข',
+  closeModal: 'ปิด',
+  clickToFindPokemon: 'คลิกเพื่อค้นหาโปเกม่อนตัวนี้',
+  evolutionLineLabel: 'สาย',
 };
 
 const en: Translations = {
@@ -241,6 +258,14 @@ const en: Translations = {
   legendNotVeryEffective: '×0.5 Not Very Effective',
   legendImmune: '×0 No Effect',
   legendNeutral: '×1 Normal',
+
+  viewEvolution: 'Evolution Chain',
+  evolutionTitle: 'Evolution Chain',
+  noEvolution: 'Does not evolve',
+  evolutionCondition: 'Condition',
+  closeModal: 'Close',
+  clickToFindPokemon: 'Click to search this Pokémon',
+  evolutionLineLabel: 'Line',
 };
 
 export const translations: Record<Language, Translations> = { th, en };

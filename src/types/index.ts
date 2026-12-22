@@ -107,3 +107,17 @@ export interface DefensiveMatchupTiers {
   quadResist: PokemonType[];
   immune: PokemonType[];
 }
+
+export interface EvolutionNode {
+  slug: string;
+  name: string;
+  dexId: number | null;
+  sprite: string;
+  conditions: string[];
+  evolvesTo: EvolutionNode[];
+}
+
+export interface EvolutionDataset {
+  chains: Record<string, EvolutionNode>;
+  speciesToChain: Record<string, number>;
+}

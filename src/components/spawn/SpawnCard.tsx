@@ -1,7 +1,8 @@
 import React from 'react';
-import { MapPin, Sparkles, Clock, Layers } from 'lucide-react';
-import type { SpawnEntry, PokemonType } from '../../types';
+import { MapPin, Sparkles, Clock, Layers, GitBranch } from 'lucide-react';
+import type { EvolutionNode, SpawnEntry, PokemonType } from '../../types';
 import type { Translations } from '../../i18n/translations';
+import { hasEvolution } from '../../utils/evolution';
 import { PokemonSprite, TypeBadge } from '../TypeBadge';
 
 const RARITY_STYLES: Record<string, string> = {
@@ -16,12 +17,21 @@ const RARITY_STYLES: Record<string, string> = {
 
 interface SpawnCardProps {
   entry: SpawnEntry;
+  evolutionChain: EvolutionNode | null;
+  onOpenEvolution: (root: EvolutionNode, currentName: string) => void;
   onTypeClick: (type: PokemonType) => void;
   t: Translations;
 }
 
-export const SpawnCard: React.FC<SpawnCardProps> = ({ entry, onTypeClick, t }) => {
+export const SpawnCard: React.FC<SpawnCardProps> = ({
+  entry,
+  evolutionChain,
+  onOpenEvolution,
+  onTypeClick,
+  t,
+}) => {
   const rarityClass = RARITY_STYLES[entry.rarity] || RARITY_STYLES.Unknown;
+  const canEvolve = hasEvolution(evolutionChain);
 
   return (
     <article className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 transition-all duration-150 hover:border-slate-700 hover:bg-slate-900">
@@ -128,6 +138,22 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({ entry, onTypeClick, t }) =
           )}
         </div>
       )}
+
+      {/* Evolution Chain Trigger */}
+      <div className="mt-auto border-t border-slate-800/70 pt-2.5 flex items-center justify-end">
+        {canEvolve && evolutionChain ? (
+          <button
+            type="button"
+            onClick={() => onOpenEvolution(evolutionChain, entry.name)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 transition-colors hover:border-emerald-500/50 hover:bg-emerald-500/15 hover:text-emerald-200 cursor-pointer"
+          >
+            <GitBranch className="h-3.5 w-3.5" />
+            <span>{t.viewEvolution}</span>
+          </button>
+        ) : (
+          <span className="text-[11px] text-slate-500">{t.noEvolution}</span>
+        )}
+      </div>
     </article>
   );
 };
