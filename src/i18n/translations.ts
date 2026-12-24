@@ -93,7 +93,7 @@ export interface Translations {
 }
 
 const th: Translations = {
-  appTitle: 'Cobbleverse Toolkit',
+  appTitle: 'Bimuverse Tools',
   navSpawns: 'คลังโปเกม่อน',
   navTrainers: 'เทรนเนอร์',
   navTypeChart: 'ตารางธาตุ',
@@ -181,7 +181,7 @@ const th: Translations = {
 };
 
 const en: Translations = {
-  appTitle: 'Cobbleverse Toolkit',
+  appTitle: 'Bimuverse Tools',
   navSpawns: 'Spawn Lookup',
   navTrainers: 'Trainers',
   navTypeChart: 'Type Chart',

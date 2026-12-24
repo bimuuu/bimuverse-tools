@@ -23,7 +23,7 @@ export const App: React.FC = () => {
   });
 
   const [lang, setLang] = useState<Language>(() => {
-    const saved = localStorage.getItem('cobbleverse-lang');
+    const saved = localStorage.getItem('bimuverse-lang');
     return saved === 'en' ? 'en' : 'th';
   });
 
@@ -35,7 +35,7 @@ export const App: React.FC = () => {
   const [spawnSearch, setSpawnSearch] = useState<string>('');
 
   useEffect(() => {
-    localStorage.setItem('cobbleverse-lang', lang);
+    localStorage.setItem('bimuverse-lang', lang);
     document.documentElement.lang = lang;
   }, [lang]);
 
