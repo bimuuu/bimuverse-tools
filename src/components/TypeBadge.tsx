@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
-import type { PokemonType } from '../types';
-import { TYPE_COLORS } from '../utils/typeEffectiveness';
+import React, { useState } from "react";
+import type { PokemonType } from "../types";
+import { TYPE_COLORS } from "../utils/typeEffectiveness";
 
 interface TypeBadgeProps {
   type: PokemonType;
   multiplier?: 2 | 4;
   onClick?: (type: PokemonType) => void;
   title?: string;
-  size?: 'sm' | 'md';
+  size?: "sm" | "md";
 }
 
 export const TypeBadge: React.FC<TypeBadgeProps> = ({
@@ -15,11 +15,12 @@ export const TypeBadge: React.FC<TypeBadgeProps> = ({
   multiplier,
   onClick,
   title,
-  size = 'sm',
+  size = "sm",
 }) => {
   const color = TYPE_COLORS[type] || TYPE_COLORS.normal;
   const label = type.charAt(0).toUpperCase() + type.slice(1);
-  const sizeClass = size === 'sm' ? 'px-2 py-0.5 text-[11px]' : 'px-2.5 py-1 text-xs';
+  const sizeClass =
+    size === "sm" ? "px-2 py-0.5 text-[11px]" : "px-2.5 py-1 text-xs";
 
   const content = (
     <>
@@ -28,8 +29,8 @@ export const TypeBadge: React.FC<TypeBadgeProps> = ({
         <span
           className={`ml-1 rounded px-1 py-0 text-[10px] font-bold ${
             multiplier === 4
-              ? 'bg-rose-500/80 text-white'
-              : 'bg-white/15 text-white'
+              ? "bg-rose-500/80 text-white"
+              : "bg-white/15 text-white"
           }`}
         >
           ×{multiplier}
@@ -69,7 +70,7 @@ interface PokemonSpriteProps {
 export const PokemonSprite: React.FC<PokemonSpriteProps> = ({
   src,
   alt,
-  className = 'h-16 w-16',
+  className = "h-16 w-16",
 }) => {
   const [failed, setFailed] = useState(false);
 

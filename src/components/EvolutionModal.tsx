@@ -1,9 +1,9 @@
-import React, { useEffect } from 'react';
-import { X, ArrowRight, ArrowDown, GitBranch } from 'lucide-react';
-import type { EvolutionNode } from '../types';
-import type { Translations } from '../i18n/translations';
-import { PokemonSprite } from './TypeBadge';
-import { toSpeciesSlug } from '../utils/evolution';
+import React, { useEffect } from "react";
+import { X, ArrowRight, ArrowDown, GitBranch } from "lucide-react";
+import type { EvolutionNode } from "../types";
+import type { Translations } from "../i18n/translations";
+import { PokemonSprite } from "./TypeBadge";
+import { toSpeciesSlug } from "../utils/evolution";
 
 interface EvolutionModalProps {
   root: EvolutionNode;
@@ -28,7 +28,8 @@ const EvolutionNodeCard: React.FC<NodeViewProps> = ({
   t,
   isRoot = false,
 }) => {
-  const isCurrent = node.slug === currentSlug || node.slug === currentSlug.split('-')[0];
+  const isCurrent =
+    node.slug === currentSlug || node.slug === currentSlug.split("-")[0];
   const hasBranches = node.evolvesTo.length > 1;
 
   return (
@@ -60,17 +61,21 @@ const EvolutionNodeCard: React.FC<NodeViewProps> = ({
         title={t.clickToFindPokemon}
         className={`flex flex-col items-center gap-1 rounded-2xl border p-2.5 min-w-[104px] transition-all duration-150 cursor-pointer hover:scale-105 ${
           isCurrent
-            ? 'border-emerald-500/70 bg-emerald-500/15 ring-2 ring-emerald-500/30 shadow-md'
-            : 'border-slate-700/80 bg-slate-900/90 hover:border-sky-500/60 hover:bg-slate-800'
+            ? "border-emerald-500/70 bg-emerald-500/15 ring-2 ring-emerald-500/30 shadow-md"
+            : "border-slate-700/80 bg-slate-900/90 hover:border-sky-500/60 hover:bg-slate-800"
         }`}
       >
-        <PokemonSprite src={node.sprite} alt={node.name} className="h-16 w-16" />
+        <PokemonSprite
+          src={node.sprite}
+          alt={node.name}
+          className="h-16 w-16"
+        />
         <span className="text-xs font-bold text-white text-center leading-tight">
           {node.name}
         </span>
         {node.dexId && (
           <span className="text-[10px] font-mono text-slate-400">
-            #{String(node.dexId).padStart(4, '0')}
+            #{String(node.dexId).padStart(4, "0")}
           </span>
         )}
       </button>
@@ -80,8 +85,8 @@ const EvolutionNodeCard: React.FC<NodeViewProps> = ({
         <div
           className={`flex flex-col gap-2.5 ${
             hasBranches
-              ? 'border-l border-dashed border-slate-700/80 pl-2 sm:pl-3 ml-1'
-              : ''
+              ? "border-l border-dashed border-slate-700/80 pl-2 sm:pl-3 ml-1"
+              : ""
           }`}
         >
           {node.evolvesTo.map((child) => (
@@ -110,10 +115,10 @@ export const EvolutionModal: React.FC<EvolutionModalProps> = ({
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === "Escape") onClose();
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [onClose]);
 
   return (

@@ -1,14 +1,14 @@
-import React, { useMemo, useState } from 'react';
-import { RotateCcw, Shield, Grid3X3 } from 'lucide-react';
-import type { PokemonType } from '../types';
-import type { Translations } from '../i18n/translations';
+import React, { useMemo, useState } from "react";
+import { RotateCcw, Shield, Grid3X3 } from "lucide-react";
+import type { PokemonType } from "../types";
+import type { Translations } from "../i18n/translations";
 import {
   ALL_TYPES,
   TYPE_COLORS,
   getDefensiveMatchupTiers,
   getMatchupMultiplier,
-} from '../utils/typeEffectiveness';
-import { TypeBadge } from '../components/TypeBadge';
+} from "../utils/typeEffectiveness";
+import { TypeBadge } from "../components/TypeBadge";
 
 interface TypeChartPageProps {
   onJumpToSpawnType: (type: PokemonType) => void;
@@ -16,45 +16,45 @@ interface TypeChartPageProps {
 }
 
 const SHORT_LABEL: Record<PokemonType, string> = {
-  normal: 'NOR',
-  fire: 'FIR',
-  water: 'WAT',
-  electric: 'ELE',
-  grass: 'GRA',
-  ice: 'ICE',
-  fighting: 'FIG',
-  poison: 'POI',
-  ground: 'GRO',
-  flying: 'FLY',
-  psychic: 'PSY',
-  bug: 'BUG',
-  rock: 'ROC',
-  ghost: 'GHO',
-  dragon: 'DRA',
-  dark: 'DAR',
-  steel: 'STE',
-  fairy: 'FAI',
+  normal: "NOR",
+  fire: "FIR",
+  water: "WAT",
+  electric: "ELE",
+  grass: "GRA",
+  ice: "ICE",
+  fighting: "FIG",
+  poison: "POI",
+  ground: "GRO",
+  flying: "FLY",
+  psychic: "PSY",
+  bug: "BUG",
+  rock: "ROC",
+  ghost: "GHO",
+  dragon: "DRA",
+  dark: "DAR",
+  steel: "STE",
+  fairy: "FAI",
 };
 
 const TYPE_DOT_COLORS: Record<PokemonType, string> = {
-  normal: 'bg-stone-400',
-  fire: 'bg-orange-400',
-  water: 'bg-sky-400',
-  electric: 'bg-yellow-400',
-  grass: 'bg-emerald-400',
-  ice: 'bg-cyan-300',
-  fighting: 'bg-red-500',
-  poison: 'bg-purple-400',
-  ground: 'bg-amber-500',
-  flying: 'bg-indigo-300',
-  psychic: 'bg-pink-400',
-  bug: 'bg-lime-400',
-  rock: 'bg-yellow-600',
-  ghost: 'bg-violet-400',
-  dragon: 'bg-indigo-500',
-  dark: 'bg-zinc-400',
-  steel: 'bg-slate-300',
-  fairy: 'bg-rose-300',
+  normal: "bg-stone-400",
+  fire: "bg-orange-400",
+  water: "bg-sky-400",
+  electric: "bg-yellow-400",
+  grass: "bg-emerald-400",
+  ice: "bg-cyan-300",
+  fighting: "bg-red-500",
+  poison: "bg-purple-400",
+  ground: "bg-amber-500",
+  flying: "bg-indigo-300",
+  psychic: "bg-pink-400",
+  bug: "bg-lime-400",
+  rock: "bg-yellow-600",
+  ghost: "bg-violet-400",
+  dragon: "bg-indigo-500",
+  dark: "bg-zinc-400",
+  steel: "bg-slate-300",
+  fairy: "bg-rose-300",
 };
 
 function cap(type: PokemonType): string {
@@ -65,7 +65,10 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
   onJumpToSpawnType,
   t,
 }) => {
-  const [selectedTypes, setSelectedTypes] = useState<PokemonType[]>(['water', 'ground']);
+  const [selectedTypes, setSelectedTypes] = useState<PokemonType[]>([
+    "water",
+    "ground",
+  ]);
 
   const toggleType = (type: PokemonType) => {
     setSelectedTypes((prev) => {
@@ -81,7 +84,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
 
   const tiers = useMemo(
     () => getDefensiveMatchupTiers(selectedTypes),
-    [selectedTypes]
+    [selectedTypes],
   );
 
   const tierRows: {
@@ -93,52 +96,52 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
     textClass: string;
   }[] = [
     {
-      key: 'quadWeak',
+      key: "quadWeak",
       label: t.tierQuadWeak,
       types: tiers.quadWeak,
-      borderClass: 'border-rose-500/40',
-      bgClass: 'bg-rose-950/30',
-      textClass: 'text-rose-300',
+      borderClass: "border-rose-500/40",
+      bgClass: "bg-rose-950/30",
+      textClass: "text-rose-300",
     },
     {
-      key: 'weak',
+      key: "weak",
       label: t.tierWeak,
       types: tiers.weak,
-      borderClass: 'border-orange-500/35',
-      bgClass: 'bg-orange-950/25',
-      textClass: 'text-orange-300',
+      borderClass: "border-orange-500/35",
+      bgClass: "bg-orange-950/25",
+      textClass: "text-orange-300",
     },
     {
-      key: 'neutral',
+      key: "neutral",
       label: t.tierNeutral,
       types: tiers.neutral,
-      borderClass: 'border-slate-700/70',
-      bgClass: 'bg-slate-900/60',
-      textClass: 'text-slate-300',
+      borderClass: "border-slate-700/70",
+      bgClass: "bg-slate-900/60",
+      textClass: "text-slate-300",
     },
     {
-      key: 'resist',
+      key: "resist",
       label: t.tierResist,
       types: tiers.resist,
-      borderClass: 'border-emerald-500/35',
-      bgClass: 'bg-emerald-950/25',
-      textClass: 'text-emerald-300',
+      borderClass: "border-emerald-500/35",
+      bgClass: "bg-emerald-950/25",
+      textClass: "text-emerald-300",
     },
     {
-      key: 'quadResist',
+      key: "quadResist",
       label: t.tierQuadResist,
       types: tiers.quadResist,
-      borderClass: 'border-teal-500/40',
-      bgClass: 'bg-teal-950/30',
-      textClass: 'text-teal-300',
+      borderClass: "border-teal-500/40",
+      bgClass: "bg-teal-950/30",
+      textClass: "text-teal-300",
     },
     {
-      key: 'immune',
+      key: "immune",
       label: t.tierImmune,
       types: tiers.immune,
-      borderClass: 'border-slate-600/60',
-      bgClass: 'bg-slate-950/70',
-      textClass: 'text-slate-200',
+      borderClass: "border-slate-600/60",
+      bgClass: "bg-slate-950/70",
+      textClass: "text-slate-200",
     },
   ];
 
@@ -162,7 +165,9 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <Shield className="h-5 w-5 text-sky-400" />
-              <h2 className="text-lg font-bold text-white">{t.dualCalcTitle}</h2>
+              <h2 className="text-lg font-bold text-white">
+                {t.dualCalcTitle}
+              </h2>
             </div>
             <p className="mt-1 text-xs text-slate-400">{t.dualCalcSubtitle}</p>
           </div>
@@ -195,13 +200,13 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
                   isSelected
                     ? `${color.bg} ${color.text} ${color.border} ring-2 ring-white/50 shadow-md brightness-125 cursor-pointer`
                     : isDisabled
-                    ? 'border-slate-800/40 bg-slate-950/30 text-slate-600 opacity-45 cursor-not-allowed'
-                    : 'border-slate-800 bg-slate-950/70 text-slate-300 hover:border-slate-600 hover:bg-slate-800/70 hover:text-white cursor-pointer'
+                      ? "border-slate-800/40 bg-slate-950/30 text-slate-600 opacity-45 cursor-not-allowed"
+                      : "border-slate-800 bg-slate-950/70 text-slate-300 hover:border-slate-600 hover:bg-slate-800/70 hover:text-white cursor-pointer"
                 }`}
               >
                 <span
                   className={`h-2.5 w-2.5 shrink-0 rounded-full ${dotColor} ${
-                    isDisabled ? 'opacity-40' : ''
+                    isDisabled ? "opacity-40" : ""
                   }`}
                 />
                 <span className="truncate">{cap(type)}</span>
@@ -231,7 +236,9 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
               key={row.key}
               className={`flex flex-col gap-2 rounded-xl border p-3 sm:flex-row sm:items-center ${row.borderClass} ${row.bgClass}`}
             >
-              <div className={`w-40 shrink-0 text-xs font-bold ${row.textClass}`}>
+              <div
+                className={`w-40 shrink-0 text-xs font-bold ${row.textClass}`}
+              >
                 {row.label}
                 <span className="ml-1.5 text-[11px] font-medium opacity-75">
                   ({row.types.length})
@@ -249,7 +256,9 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
                     />
                   ))
                 ) : (
-                  <span className="text-xs text-slate-500">{t.noTypesInTier}</span>
+                  <span className="text-xs text-slate-500">
+                    {t.noTypesInTier}
+                  </span>
                 )}
               </div>
             </div>
@@ -322,17 +331,19 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
                     </th>
                     {ALL_TYPES.map((defType) => {
                       const mult = getMatchupMultiplier(atkType, defType);
-                      let cellClass = 'text-slate-700';
-                      let cellText = '·';
+                      let cellClass = "text-slate-700";
+                      let cellText = "·";
                       if (mult === 2) {
-                        cellClass = 'bg-emerald-500/20 text-emerald-300 font-bold';
-                        cellText = '2';
+                        cellClass =
+                          "bg-emerald-500/20 text-emerald-300 font-bold";
+                        cellText = "2";
                       } else if (mult === 0.5) {
-                        cellClass = 'bg-rose-500/15 text-rose-300 font-semibold';
-                        cellText = '½';
+                        cellClass =
+                          "bg-rose-500/15 text-rose-300 font-semibold";
+                        cellText = "½";
                       } else if (mult === 0) {
-                        cellClass = 'bg-slate-800 text-slate-200 font-bold';
-                        cellText = '0';
+                        cellClass = "bg-slate-800 text-slate-200 font-bold";
+                        cellText = "0";
                       }
                       return (
                         <td

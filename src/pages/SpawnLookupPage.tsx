@@ -1,24 +1,37 @@
-import React, { useMemo, useState, useEffect } from 'react';
-import { Search, X, RotateCcw, SlidersHorizontal } from 'lucide-react';
-import type { EvolutionDataset, EvolutionNode, PokemonType, SpawnEntry } from '../types';
-import type { Translations } from '../i18n/translations';
-import { ALL_TYPES } from '../utils/typeEffectiveness';
-import { getEvolutionChain } from '../utils/evolution';
-import { SpawnCard } from '../components/spawn/SpawnCard';
-import { EvolutionModal } from '../components/EvolutionModal';
+import React, { useMemo, useState, useEffect } from "react";
+import { Search, X, RotateCcw, SlidersHorizontal } from "lucide-react";
+import type {
+  EvolutionDataset,
+  EvolutionNode,
+  PokemonType,
+  SpawnEntry,
+} from "../types";
+import type { Translations } from "../i18n/translations";
+import { ALL_TYPES } from "../utils/typeEffectiveness";
+import { getEvolutionChain } from "../utils/evolution";
+import { SpawnCard } from "../components/spawn/SpawnCard";
+import { EvolutionModal } from "../components/EvolutionModal";
 
 interface SpawnLookupPageProps {
   spawns: SpawnEntry[];
   evolutionData: EvolutionDataset;
   search: string;
   onSearchChange: (q: string) => void;
-  selectedType: PokemonType | '';
-  onTypeChange: (type: PokemonType | '') => void;
+  selectedType: PokemonType | "";
+  onTypeChange: (type: PokemonType | "") => void;
   onJumpToPokemon: (name: string) => void;
   t: Translations;
 }
 
-const RARITY_ORDER = ['Common', 'Uncommon', 'Rare', 'Ultra-Rare', 'Legendary', 'Mythical', 'Unknown'];
+const RARITY_ORDER = [
+  "Common",
+  "Uncommon",
+  "Rare",
+  "Ultra-Rare",
+  "Legendary",
+  "Mythical",
+  "Unknown",
+];
 const PAGE_SIZE = 48;
 
 export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
@@ -31,11 +44,14 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   onJumpToPokemon,
   t,
 }) => {
-  const [selectedRarity, setSelectedRarity] = useState('');
-  const [selectedBiome, setSelectedBiome] = useState('');
-  const [selectedCondition, setSelectedCondition] = useState('');
+  const [selectedRarity, setSelectedRarity] = useState("");
+  const [selectedBiome, setSelectedBiome] = useState("");
+  const [selectedCondition, setSelectedCondition] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-  const [evoModal, setEvoModal] = useState<{ root: EvolutionNode; currentName: string } | null>(null);
+  const [evoModal, setEvoModal] = useState<{
+    root: EvolutionNode;
+    currentName: string;
+  } | null>(null);
 
   // Reset pagination when filters change
   useEffect(() => {
@@ -48,7 +64,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
     return [...set].sort(
       (a, b) =>
         (RARITY_ORDER.indexOf(a) === -1 ? 99 : RARITY_ORDER.indexOf(a)) -
-        (RARITY_ORDER.indexOf(b) === -1 ? 99 : RARITY_ORDER.indexOf(b))
+        (RARITY_ORDER.indexOf(b) === -1 ? 99 : RARITY_ORDER.indexOf(b)),
     );
   }, [spawns]);
 
@@ -71,25 +87,46 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return spawns.filter((entry) => {
-      if (q && !entry.name.toLowerCase().includes(q) && String(entry.dexId || '') !== q) {
+      if (
+        q &&
+        !entry.name.toLowerCase().includes(q) &&
+        String(entry.dexId || "") !== q
+      ) {
         return false;
       }
       if (selectedRarity && entry.rarity !== selectedRarity) return false;
       if (selectedBiome && !entry.biomes.includes(selectedBiome)) return false;
-      if (selectedCondition && !(entry.conditions || []).includes(selectedCondition)) return false;
+      if (
+        selectedCondition &&
+        !(entry.conditions || []).includes(selectedCondition)
+      )
+        return false;
       if (selectedType && !entry.types.includes(selectedType)) return false;
       return true;
     });
-  }, [spawns, search, selectedRarity, selectedBiome, selectedCondition, selectedType]);
+  }, [
+    spawns,
+    search,
+    selectedRarity,
+    selectedBiome,
+    selectedCondition,
+    selectedType,
+  ]);
 
-  const hasFilters = Boolean(search || selectedRarity || selectedBiome || selectedCondition || selectedType);
+  const hasFilters = Boolean(
+    search ||
+    selectedRarity ||
+    selectedBiome ||
+    selectedCondition ||
+    selectedType,
+  );
 
   const resetAll = () => {
-    onSearchChange('');
-    setSelectedRarity('');
-    setSelectedBiome('');
-    setSelectedCondition('');
-    onTypeChange('');
+    onSearchChange("");
+    setSelectedRarity("");
+    setSelectedBiome("");
+    setSelectedCondition("");
+    onTypeChange("");
   };
 
   const shown = filtered.slice(0, visibleCount);
@@ -120,7 +157,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
             {search && (
               <button
                 type="button"
-                onClick={() => onSearchChange('')}
+                onClick={() => onSearchChange("")}
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-0.5 text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer"
                 aria-label="Clear search"
               >
@@ -184,7 +221,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
           <div className="md:col-span-2">
             <select
               value={selectedType}
-              onChange={(e) => onTypeChange(e.target.value as PokemonType | '')}
+              onChange={(e) => onTypeChange(e.target.value as PokemonType | "")}
               aria-label={t.filterType}
               className="w-full rounded-xl border border-slate-700/80 bg-slate-950/90 px-3 py-2.5 text-sm text-white outline-none transition-colors focus:border-emerald-500 cursor-pointer"
             >
@@ -209,7 +246,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
             {search && (
               <button
                 type="button"
-                onClick={() => onSearchChange('')}
+                onClick={() => onSearchChange("")}
                 className="inline-flex items-center gap-1 rounded-full border border-slate-600/70 bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-200 hover:bg-slate-700 cursor-pointer"
               >
                 <span>"{search}"</span>
@@ -220,10 +257,12 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
             {selectedRarity && (
               <button
                 type="button"
-                onClick={() => setSelectedRarity('')}
+                onClick={() => setSelectedRarity("")}
                 className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/15 px-2.5 py-1 text-xs font-medium text-amber-200 hover:bg-amber-500/25 cursor-pointer"
               >
-                <span>{t.filterRarity}: {selectedRarity}</span>
+                <span>
+                  {t.filterRarity}: {selectedRarity}
+                </span>
                 <X className="h-3 w-3" />
               </button>
             )}
@@ -231,10 +270,12 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
             {selectedBiome && (
               <button
                 type="button"
-                onClick={() => setSelectedBiome('')}
+                onClick={() => setSelectedBiome("")}
                 className="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-xs font-medium text-emerald-200 hover:bg-emerald-500/25 cursor-pointer"
               >
-                <span>{t.filterBiome}: {selectedBiome}</span>
+                <span>
+                  {t.filterBiome}: {selectedBiome}
+                </span>
                 <X className="h-3 w-3" />
               </button>
             )}
@@ -242,10 +283,12 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
             {selectedCondition && (
               <button
                 type="button"
-                onClick={() => setSelectedCondition('')}
+                onClick={() => setSelectedCondition("")}
                 className="inline-flex items-center gap-1 rounded-full border border-violet-500/40 bg-violet-500/15 px-2.5 py-1 text-xs font-medium text-violet-200 hover:bg-violet-500/25 cursor-pointer"
               >
-                <span>{t.filterCondition}: {selectedCondition}</span>
+                <span>
+                  {t.filterCondition}: {selectedCondition}
+                </span>
                 <X className="h-3 w-3" />
               </button>
             )}
@@ -253,11 +296,12 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
             {selectedType && (
               <button
                 type="button"
-                onClick={() => onTypeChange('')}
+                onClick={() => onTypeChange("")}
                 className="inline-flex items-center gap-1 rounded-full border border-sky-500/40 bg-sky-500/15 px-2.5 py-1 text-xs font-medium text-sky-200 hover:bg-sky-500/25 cursor-pointer"
               >
                 <span>
-                  {t.filterType}: {selectedType.charAt(0).toUpperCase() + selectedType.slice(1)}
+                  {t.filterType}:{" "}
+                  {selectedType.charAt(0).toUpperCase() + selectedType.slice(1)}
                 </span>
                 <X className="h-3 w-3" />
               </button>
@@ -303,8 +347,14 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
               <SpawnCard
                 key={entry.id}
                 entry={entry}
-                evolutionChain={getEvolutionChain(evolutionData, entry.name, entry.dexId)}
-                onOpenEvolution={(root, currentName) => setEvoModal({ root, currentName })}
+                evolutionChain={getEvolutionChain(
+                  evolutionData,
+                  entry.name,
+                  entry.dexId,
+                )}
+                onOpenEvolution={(root, currentName) =>
+                  setEvoModal({ root, currentName })
+                }
                 onTypeClick={(type) => onTypeChange(type)}
                 t={t}
               />
@@ -318,9 +368,9 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
               onClose={() => setEvoModal(null)}
               onSelectPokemon={(name) => {
                 setEvoModal(null);
-                setSelectedRarity('');
-                setSelectedBiome('');
-                setSelectedCondition('');
+                setSelectedRarity("");
+                setSelectedBiome("");
+                setSelectedCondition("");
                 onJumpToPokemon(name);
               }}
               t={t}

@@ -1,5 +1,5 @@
-import React, { useMemo, useState, useEffect } from 'react';
-import { ExternalLink, Trophy, Shield, Star } from 'lucide-react';
+import React, { useMemo, useState, useEffect } from "react";
+import { ExternalLink, Trophy, Shield, Star } from "lucide-react";
 import type {
   EvolutionDataset,
   PokemonType,
@@ -8,12 +8,12 @@ import type {
   TrainerMode,
   TrainerRole,
   TrainersDataset,
-} from '../types';
-import type { Translations } from '../i18n/translations';
-import { getTeamWeaknessSummary } from '../utils/typeEffectiveness';
-import { getEvolutionChain } from '../utils/evolution';
-import { TeamWeaknessSummary } from '../components/trainer/TeamWeaknessSummary';
-import { TrainerPokemonCard } from '../components/trainer/TrainerPokemonCard';
+} from "../types";
+import type { Translations } from "../i18n/translations";
+import { getTeamWeaknessSummary } from "../utils/typeEffectiveness";
+import { getEvolutionChain } from "../utils/evolution";
+import { TeamWeaknessSummary } from "../components/trainer/TeamWeaknessSummary";
+import { TrainerPokemonCard } from "../components/trainer/TrainerPokemonCard";
 
 interface TrainerScoutingPageProps {
   trainersData: TrainersDataset;
@@ -24,10 +24,10 @@ interface TrainerScoutingPageProps {
 }
 
 const REGIONS: { id: Region; label: string }[] = [
-  { id: 'kanto', label: 'Kanto' },
-  { id: 'johto', label: 'Johto' },
-  { id: 'hoenn', label: 'Hoenn' },
-  { id: 'sinnoh', label: 'Sinnoh' },
+  { id: "kanto", label: "Kanto" },
+  { id: "johto", label: "Johto" },
+  { id: "hoenn", label: "Hoenn" },
+  { id: "sinnoh", label: "Sinnoh" },
 ];
 
 export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
@@ -37,16 +37,16 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
   onJumpToPokemon,
   t,
 }) => {
-  const [mode, setMode] = useState<TrainerMode>('default');
-  const [region, setRegion] = useState<Region>('kanto');
-  const [selectedTrainerId, setSelectedTrainerId] = useState<string>('');
+  const [mode, setMode] = useState<TrainerMode>("default");
+  const [region, setRegion] = useState<Region>("kanto");
+  const [selectedTrainerId, setSelectedTrainerId] = useState<string>("");
 
   const modes: { id: TrainerMode; label: string }[] = [
-    { id: 'default', label: t.modeDefault },
-    { id: 'tough-gyms', label: t.modeToughGyms },
-    { id: 'hell-mode', label: t.modeHellMode },
-    { id: 'tough-triples', label: t.modeToughTriples },
-    { id: 'hell-mode-triples', label: t.modeHellModeTriples },
+    { id: "default", label: t.modeDefault },
+    { id: "tough-gyms", label: t.modeToughGyms },
+    { id: "hell-mode", label: t.modeHellMode },
+    { id: "tough-triples", label: t.modeToughTriples },
+    { id: "hell-mode-triples", label: t.modeHellModeTriples },
   ];
 
   const regionalTrainers = useMemo(() => {
@@ -59,34 +59,40 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
   // Keep selected trainer valid when mode or region changes
   useEffect(() => {
     if (!regionalTrainers.length) {
-      setSelectedTrainerId('');
+      setSelectedTrainerId("");
       return;
     }
-    const stillExists = regionalTrainers.some((tr) => tr.id === selectedTrainerId);
+    const stillExists = regionalTrainers.some(
+      (tr) => tr.id === selectedTrainerId,
+    );
     if (!stillExists) {
       setSelectedTrainerId(regionalTrainers[0].id);
     }
   }, [regionalTrainers, selectedTrainerId]);
 
   const activeTrainer: TrainerEntry | undefined = useMemo(
-    () => regionalTrainers.find((tr) => tr.id === selectedTrainerId) || regionalTrainers[0],
-    [regionalTrainers, selectedTrainerId]
+    () =>
+      regionalTrainers.find((tr) => tr.id === selectedTrainerId) ||
+      regionalTrainers[0],
+    [regionalTrainers, selectedTrainerId],
   );
 
   const weaknessSummary = useMemo(
     () => (activeTrainer ? getTeamWeaknessSummary(activeTrainer.team) : []),
-    [activeTrainer]
+    [activeTrainer],
   );
 
   const roleLabel = (role: TrainerRole) => {
-    if (role === 'gym') return t.roleGym;
-    if (role === 'elite-four') return t.roleEliteFour;
+    if (role === "gym") return t.roleGym;
+    if (role === "elite-four") return t.roleEliteFour;
     return t.roleChampion;
   };
 
   const roleBadgeIcon = (role: TrainerRole) => {
-    if (role === 'champion') return <Trophy className="h-3.5 w-3.5 text-amber-400" />;
-    if (role === 'elite-four') return <Star className="h-3.5 w-3.5 text-violet-400" />;
+    if (role === "champion")
+      return <Trophy className="h-3.5 w-3.5 text-amber-400" />;
+    if (role === "elite-four")
+      return <Star className="h-3.5 w-3.5 text-violet-400" />;
     return <Shield className="h-3.5 w-3.5 text-sky-400" />;
   };
 
@@ -112,8 +118,8 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
             onClick={() => setMode(m.id)}
             className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
               mode === m.id
-                ? 'border-amber-500/70 bg-amber-500/20 text-amber-200 shadow-sm'
-                : 'border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700 hover:text-white'
+                ? "border-amber-500/70 bg-amber-500/20 text-amber-200 shadow-sm"
+                : "border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700 hover:text-white"
             }`}
           >
             {m.label}
@@ -130,8 +136,8 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
             onClick={() => setRegion(r.id)}
             className={`shrink-0 rounded-xl px-4 py-2 text-sm font-bold transition-all cursor-pointer ${
               region === r.id
-                ? 'bg-slate-100 text-slate-950 shadow'
-                : 'bg-slate-900/80 text-slate-300 hover:bg-slate-800 hover:text-white'
+                ? "bg-slate-100 text-slate-950 shadow"
+                : "bg-slate-900/80 text-slate-300 hover:bg-slate-800 hover:text-white"
             }`}
           >
             {r.label}
@@ -149,7 +155,7 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
               {t.selectTrainer}
             </label>
             <select
-              value={activeTrainer?.id || ''}
+              value={activeTrainer?.id || ""}
               onChange={(e) => setSelectedTrainerId(e.target.value)}
               className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm font-semibold text-white outline-none focus:border-amber-500"
             >
@@ -176,8 +182,8 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
                       onClick={() => setSelectedTrainerId(tr.id)}
                       className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left transition-all cursor-pointer ${
                         isActive
-                          ? 'bg-amber-500/20 text-amber-100 ring-1 ring-amber-500/50'
-                          : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+                          ? "bg-amber-500/20 text-amber-100 ring-1 ring-amber-500/50"
+                          : "text-slate-300 hover:bg-slate-800/80 hover:text-white"
                       }`}
                     >
                       <div className="flex items-center gap-2 min-w-0">
@@ -185,8 +191,12 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
                           {tr.order}
                         </span>
                         <div className="min-w-0">
-                          <div className="truncate text-sm font-semibold">{tr.name}</div>
-                          <div className="text-[10px] text-slate-400">{roleLabel(tr.role)}</div>
+                          <div className="truncate text-sm font-semibold">
+                            {tr.name}
+                          </div>
+                          <div className="text-[10px] text-slate-400">
+                            {roleLabel(tr.role)}
+                          </div>
                         </div>
                       </div>
                       {roleBadgeIcon(tr.role)}
@@ -218,7 +228,8 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
                       </span>
                     </div>
                     <p className="text-xs text-slate-400">
-                      {activeTrainer.region.toUpperCase()} · {t.teamMembers(activeTrainer.team.length)}
+                      {activeTrainer.region.toUpperCase()} ·{" "}
+                      {t.teamMembers(activeTrainer.team.length)}
                     </p>
                   </div>
                 </div>
@@ -250,7 +261,10 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
                     <TrainerPokemonCard
                       key={`${activeTrainer.id}-${mon.species}-${idx}`}
                       mon={mon}
-                      evolutionChain={getEvolutionChain(evolutionData, mon.species)}
+                      evolutionChain={getEvolutionChain(
+                        evolutionData,
+                        mon.species,
+                      )}
                       onJumpToPokemon={onJumpToPokemon}
                       onWeaknessTypeClick={onJumpToSpawnType}
                       t={t}

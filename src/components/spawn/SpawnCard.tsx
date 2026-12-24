@@ -1,18 +1,18 @@
-import React from 'react';
-import { MapPin, Sparkles, Clock, Layers, GitBranch } from 'lucide-react';
-import type { EvolutionNode, SpawnEntry, PokemonType } from '../../types';
-import type { Translations } from '../../i18n/translations';
-import { hasEvolution } from '../../utils/evolution';
-import { PokemonSprite, TypeBadge } from '../TypeBadge';
+import React from "react";
+import { MapPin, Sparkles, Clock, Layers, GitBranch } from "lucide-react";
+import type { EvolutionNode, SpawnEntry, PokemonType } from "../../types";
+import type { Translations } from "../../i18n/translations";
+import { hasEvolution } from "../../utils/evolution";
+import { PokemonSprite, TypeBadge } from "../TypeBadge";
 
 const RARITY_STYLES: Record<string, string> = {
-  Common: 'border-slate-600/60 bg-slate-700/40 text-slate-200',
-  Uncommon: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300',
-  Rare: 'border-sky-500/40 bg-sky-500/15 text-sky-300',
-  'Ultra-Rare': 'border-amber-500/50 bg-amber-500/15 text-amber-300',
-  Legendary: 'border-fuchsia-500/50 bg-fuchsia-500/15 text-fuchsia-300',
-  Mythical: 'border-rose-500/50 bg-rose-500/15 text-rose-300',
-  Unknown: 'border-slate-700 bg-slate-800/60 text-slate-400',
+  Common: "border-slate-600/60 bg-slate-700/40 text-slate-200",
+  Uncommon: "border-emerald-500/40 bg-emerald-500/15 text-emerald-300",
+  Rare: "border-sky-500/40 bg-sky-500/15 text-sky-300",
+  "Ultra-Rare": "border-amber-500/50 bg-amber-500/15 text-amber-300",
+  Legendary: "border-fuchsia-500/50 bg-fuchsia-500/15 text-fuchsia-300",
+  Mythical: "border-rose-500/50 bg-rose-500/15 text-rose-300",
+  Unknown: "border-slate-700 bg-slate-800/60 text-slate-400",
 };
 
 interface SpawnCardProps {
@@ -38,7 +38,11 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
       {/* Top row: Sprite + Name + Rarity */}
       <div className="flex items-start gap-3">
         <div className="shrink-0 rounded-xl border border-slate-800 bg-slate-950/70 p-1.5">
-          <PokemonSprite src={entry.sprite} alt={entry.name} className="h-20 w-20" />
+          <PokemonSprite
+            src={entry.sprite}
+            alt={entry.name}
+            className="h-20 w-20"
+          />
         </div>
 
         <div className="min-w-0 flex-1">
@@ -46,7 +50,7 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
             <div className="min-w-0">
               {entry.dexId && (
                 <span className="text-[11px] font-semibold text-slate-500">
-                  #{String(entry.dexId).padStart(4, '0')}
+                  #{String(entry.dexId).padStart(4, "0")}
                 </span>
               )}
               <h3 className="truncate text-base font-bold text-white leading-tight">
@@ -99,9 +103,12 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
       </div>
 
       {/* Conditions & Special Forms */}
-      {((entry.conditions && entry.conditions.length > 0) || entry.condition || entry.forms) && (
+      {((entry.conditions && entry.conditions.length > 0) ||
+        entry.condition ||
+        entry.forms) && (
         <div className="flex flex-col gap-1.5 pt-0.5 text-xs">
-          {((entry.conditions && entry.conditions.length > 0) || entry.condition) && (
+          {((entry.conditions && entry.conditions.length > 0) ||
+            entry.condition) && (
             <div className="flex items-start gap-2 text-slate-300">
               <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-violet-400" />
               <div className="flex flex-col gap-1">
@@ -118,20 +125,24 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
                   </div>
                 )}
                 {entry.condition && (
-                  <span className="text-[11px] text-slate-400">{entry.condition}</span>
+                  <span className="text-[11px] text-slate-400">
+                    {entry.condition}
+                  </span>
                 )}
               </div>
             </div>
           )}
           {entry.forms && (
             <div className="flex items-start gap-2 text-amber-200/90">
-              {entry.forms.includes(':') ? (
+              {entry.forms.includes(":") ? (
                 <Layers className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
               ) : (
                 <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
               )}
               <div>
-                <span className="font-semibold text-amber-400/90">{t.labelForm}: </span>
+                <span className="font-semibold text-amber-400/90">
+                  {t.labelForm}:{" "}
+                </span>
                 <span>{entry.forms}</span>
               </div>
             </div>
