@@ -167,7 +167,7 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
                         key={cond}
                         className="rounded-md border border-violet-500/35 bg-violet-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-violet-200"
                       >
-                        {cond}
+                        {t.conditionLabel(cond)}
                       </span>
                     ))}
                   </div>

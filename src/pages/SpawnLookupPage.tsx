@@ -269,7 +269,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
                 <option value="">{t.allOption}</option>
                 {conditions.map((c) => (
                   <option key={c} value={c}>
-                    {c}
+                    {t.conditionLabel(c)}
                   </option>
                 ))}
               </select>
@@ -389,7 +389,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
                 className="inline-flex items-center gap-1 rounded-full border border-violet-500/40 bg-violet-500/15 px-2.5 py-1 text-xs font-medium text-violet-200 hover:bg-violet-500/25 cursor-pointer"
               >
                 <span>
-                  {t.filterCondition}: {selectedCondition}
+                  {t.filterCondition}: {t.conditionLabel(selectedCondition)}
                 </span>
                 <X className="h-3 w-3" />
               </button>

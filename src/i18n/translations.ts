@@ -24,6 +24,7 @@ export interface Translations {
   genOption: (gen: number) => string;
   allBiomes: string;
   allConditions: string;
+  conditionLabel: (condition: string) => string;
   allTypes: string;
   allCategories: string;
   categoryNames: Record<PokemonCategory, string>;
@@ -142,6 +143,29 @@ function getThaiRarityLabel(rarity: string): string {
   return RARITY_TH_MAP[normalized] || rarity;
 }
 
+const CONDITION_TH_MAP: Record<string, string> = {
+  dawn: "รุ่งสาง",
+  day: "กลางวัน",
+  dusk: "พลบค่ำ",
+  fishing: "ตกปลา",
+  "fossil / resurrection": "ฟอสซิล / ชุบชีวิต",
+  "height / cave": "ความสูง / ในถ้ำ",
+  night: "กลางคืน",
+  rain: "ฝนตก",
+  storm: "พายุ",
+  structure: "สิ่งก่อสร้าง",
+  underwater: "ใต้น้ำ",
+  "weather clear": "อากาศแจ่มใส",
+};
+
+function getThaiConditionLabel(condition: string): string {
+  const key = String(condition || "")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ");
+  return CONDITION_TH_MAP[key] || condition;
+}
+
 const th: Translations = {
   appTitle: "Bimuverse Tools",
   navSpawns: "คลังโปเกม่อน",
@@ -165,6 +189,7 @@ const th: Translations = {
   genOption: (gen) => `Gen ${gen}`,
   allBiomes: "ทุกสถานที่ / ไบโอม",
   allConditions: "ทุกเงื่อนไข",
+  conditionLabel: getThaiConditionLabel,
   allTypes: "ทุกธาตุ",
   allCategories: "ทุกกลุ่ม",
   categoryNames: {
@@ -327,6 +352,7 @@ const en: Translations = {
   genOption: (gen) => `Gen ${gen}`,
   allBiomes: "All Locations / Biomes",
   allConditions: "All Conditions",
+  conditionLabel: (condition) => condition,
   allTypes: "All Types",
   allCategories: "All Categories",
   categoryNames: {
