@@ -34,6 +34,7 @@ export const TeamWeaknessSummary: React.FC<TeamWeaknessSummaryProps> = ({
           >
             <TypeBadge
               type={item.type}
+              label={t.typeNames[item.type]}
               size="md"
               onClick={onTypeClick}
               title={t.clickTypeHint}

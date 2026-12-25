@@ -1,4 +1,4 @@
-import type { Language } from "../types";
+import type { Language, PokemonType } from "../types";
 
 export interface Translations {
   appTitle: string;
@@ -30,6 +30,17 @@ export interface Translations {
   labelCondition: string;
   labelForm: string;
   bstLabel: string;
+  statLabels: {
+    bst: string;
+    hp: string;
+    atk: string;
+    def: string;
+    spa: string;
+    spd: string;
+    spe: string;
+  };
+  trainerRoleLabels: Record<string, string>;
+  typeNames: Record<PokemonType, string>;
   statRoles: {
     fastPhysical: string;
     fastSpecial: string;
@@ -134,12 +145,52 @@ const th: Translations = {
   labelBiome: "ไบโอมจุดเกิด",
   labelCondition: "เงื่อนไขพิเศษ",
   labelForm: "ฟอร์มพิเศษ",
-  bstLabel: "BST",
+  bstLabel: "พลังรวม (BST)",
+  statLabels: {
+    bst: "พลังรวม (BST)",
+    hp: "HP",
+    atk: "โจมตี",
+    def: "ป้องกัน",
+    spa: "โจมตีพิเศษ",
+    spd: "ป้องกันพิเศษ",
+    spe: "ความเร็ว",
+  },
+  trainerRoleLabels: {
+    Balanced: "สมดุล",
+    "Bulky Attacker": "ถึก·ตีแรง",
+    Defensive: "สายป้องกัน",
+    "Fast Physical": "สายเร็ว·กายภาพ",
+    "Fast Special": "สายเร็ว·พิเศษ",
+    "Physical Sweeper": "สายตีแรงกายภาพ",
+    "Special Sweeper": "สายตีแรงพิเศษ",
+    Speedster: "สายเร็ว",
+    "Tank / Wall": "สายถึก",
+  },
+  typeNames: {
+    normal: "ปกติ",
+    fire: "ไฟ",
+    water: "น้ำ",
+    electric: "ไฟฟ้า",
+    grass: "พืช",
+    ice: "น้ำแข็ง",
+    fighting: "ต่อสู้",
+    poison: "พิษ",
+    ground: "ดิน",
+    flying: "บิน",
+    psychic: "พลังจิต",
+    bug: "แมลง",
+    rock: "หิน",
+    ghost: "ผี",
+    dragon: "มังกร",
+    dark: "ความมืด",
+    steel: "เหล็ก",
+    fairy: "แฟรี่",
+  },
   statRoles: {
-    fastPhysical: "กายภาพเร็ว",
-    fastSpecial: "พิเศษเร็ว",
-    physical: "ตีแรงกายภาพ",
-    special: "ตีแรงพิเศษ",
+    fastPhysical: "สายเร็ว·กายภาพ",
+    fastSpecial: "สายเร็ว·พิเศษ",
+    physical: "สายตีแรงกายภาพ",
+    special: "สายตีแรงพิเศษ",
     fast: "สายเร็ว",
     tank: "สายถึก",
     bulky: "ถึก·ตีแรง",
@@ -170,7 +221,7 @@ const th: Translations = {
   movesLabel: "ท่าโจมตี",
   levelLabel: "เลเวล",
   natureLabel: "นิสัย",
-  baseStatsLabel: "Base Stats",
+  baseStatsLabel: "พลังพื้นฐาน",
   viewPaste: "เปิด PokePaste",
   noTeamData: "ไม่มีข้อมูลทีมสำหรับเทรนเนอร์นี้",
   teamMembers: (count) => `${count} ตัว`,
@@ -241,6 +292,46 @@ const en: Translations = {
   labelCondition: "Conditions",
   labelForm: "Special Forms",
   bstLabel: "BST",
+  statLabels: {
+    bst: "BST",
+    hp: "HP",
+    atk: "Atk",
+    def: "Def",
+    spa: "Sp.Atk",
+    spd: "Sp.Def",
+    spe: "Spe",
+  },
+  trainerRoleLabels: {
+    Balanced: "Balanced",
+    "Bulky Attacker": "Bulky Attacker",
+    Defensive: "Defensive",
+    "Fast Physical": "Fast Physical",
+    "Fast Special": "Fast Special",
+    "Physical Sweeper": "Physical Sweeper",
+    "Special Sweeper": "Special Sweeper",
+    Speedster: "Speedster",
+    "Tank / Wall": "Tank / Wall",
+  },
+  typeNames: {
+    normal: "Normal",
+    fire: "Fire",
+    water: "Water",
+    electric: "Electric",
+    grass: "Grass",
+    ice: "Ice",
+    fighting: "Fighting",
+    poison: "Poison",
+    ground: "Ground",
+    flying: "Flying",
+    psychic: "Psychic",
+    bug: "Bug",
+    rock: "Rock",
+    ghost: "Ghost",
+    dragon: "Dragon",
+    dark: "Dark",
+    steel: "Steel",
+    fairy: "Fairy",
+  },
   statRoles: {
     fastPhysical: "Fast Physical",
     fastSpecial: "Fast Special",

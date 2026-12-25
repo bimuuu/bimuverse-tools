@@ -4,6 +4,7 @@ import { TYPE_COLORS } from "../utils/typeEffectiveness";
 
 interface TypeBadgeProps {
   type: PokemonType;
+  label?: string;
   multiplier?: 2 | 4;
   onClick?: (type: PokemonType) => void;
   title?: string;
@@ -12,13 +13,14 @@ interface TypeBadgeProps {
 
 export const TypeBadge: React.FC<TypeBadgeProps> = ({
   type,
+  label: labelProp,
   multiplier,
   onClick,
   title,
   size = "sm",
 }) => {
   const color = TYPE_COLORS[type] || TYPE_COLORS.normal;
-  const label = type.charAt(0).toUpperCase() + type.slice(1);
+  const label = labelProp || type.charAt(0).toUpperCase() + type.slice(1);
   const sizeClass =
     size === "sm" ? "px-2 py-0.5 text-[11px]" : "px-2.5 py-1 text-xs";
 

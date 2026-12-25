@@ -89,8 +89,9 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
                 <TypeBadge
                   key={type}
                   type={type}
+                  label={t.typeNames[type]}
                   onClick={onTypeClick}
-                  title={`${t.filterType}: ${type}`}
+                  title={`${t.filterType}: ${t.typeNames[type]}`}
                 />
               ))}
             </div>

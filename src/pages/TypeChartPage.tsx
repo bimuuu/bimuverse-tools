@@ -57,10 +57,6 @@ const TYPE_DOT_COLORS: Record<PokemonType, string> = {
   fairy: "bg-rose-300",
 };
 
-function cap(type: PokemonType): string {
-  return type.charAt(0).toUpperCase() + type.slice(1);
-}
-
 export const TypeChartPage: React.FC<TypeChartPageProps> = ({
   onJumpToSpawnType,
   t,
@@ -209,7 +205,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
                     isDisabled ? "opacity-40" : ""
                   }`}
                 />
-                <span className="truncate">{cap(type)}</span>
+                <span className="truncate">{t.typeNames[type]}</span>
               </button>
             );
           })}
@@ -221,7 +217,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
             selectedTypes.map((type, idx) => (
               <React.Fragment key={`preview-${type}`}>
                 {idx > 0 && <span className="font-bold text-slate-500">+</span>}
-                <TypeBadge type={type} size="md" />
+                <TypeBadge type={type} label={t.typeNames[type]} size="md" />
               </React.Fragment>
             ))
           ) : (
@@ -250,6 +246,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
                     <TypeBadge
                       key={`${row.key}-${type}`}
                       type={type}
+                      label={t.typeNames[type]}
                       size="md"
                       onClick={onJumpToSpawnType}
                       title={t.clickTypeHint}
@@ -305,7 +302,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
                     <th
                       key={`h-${defType}`}
                       className="border-b border-slate-800 px-1 py-2 font-bold"
-                      title={cap(defType)}
+                      title={t.typeNames[defType]}
                     >
                       <span
                         className={`inline-block rounded border px-1.5 py-0.5 text-[10px] ${color.bg} ${color.text} ${color.border}`}
@@ -326,7 +323,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
                       <span
                         className={`inline-block w-full rounded border px-1.5 py-0.5 text-center text-[10px] font-bold ${atkColor.bg} ${atkColor.text} ${atkColor.border}`}
                       >
-                        {cap(atkType)}
+                        {t.typeNames[atkType]}
                       </span>
                     </th>
                     {ALL_TYPES.map((defType) => {
@@ -349,7 +346,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
                         <td
                           key={`c-${atkType}-${defType}`}
                           className={`border-b border-l border-slate-800/60 py-1.5 font-mono ${cellClass}`}
-                          title={`${cap(atkType)} → ${cap(defType)}: ×${mult}`}
+                          title={`${t.typeNames[atkType]} → ${t.typeNames[defType]}: ×${mult}`}
                         >
                           {cellText}
                         </td>

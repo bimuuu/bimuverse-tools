@@ -221,7 +221,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
               <option value="">{t.allTypes}</option>
               {ALL_TYPES.map((type) => (
                 <option key={type} value={type}>
-                  {type.charAt(0).toUpperCase() + type.slice(1)}
+                  {t.typeNames[type]}
                 </option>
               ))}
             </select>
@@ -293,8 +293,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
                 className="inline-flex items-center gap-1 rounded-full border border-sky-500/40 bg-sky-500/15 px-2.5 py-1 text-xs font-medium text-sky-200 hover:bg-sky-500/25 cursor-pointer"
               >
                 <span>
-                  {t.filterType}:{" "}
-                  {selectedType.charAt(0).toUpperCase() + selectedType.slice(1)}
+                  {t.filterType}: {t.typeNames[selectedType]}
                 </span>
                 <X className="h-3 w-3" />
               </button>

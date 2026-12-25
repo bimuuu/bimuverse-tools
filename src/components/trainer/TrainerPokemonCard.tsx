@@ -3,6 +3,7 @@ import { Package, Sparkles, GitBranch } from 'lucide-react';
 import type { EvolutionNode, Language, PokemonType, TrainerPokemon } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { getDefensiveWeaknesses } from '../../utils/typeEffectiveness';
+import { getBaseStatTotal } from '../../utils/statSummary';
 import { getCompactEvolutionPath, hasEvolution, toSpeciesSlug } from '../../utils/evolution';
 import { PokemonSprite, TypeBadge } from '../TypeBadge';
 import { BattleTermTooltip } from './BattleTermTooltip';
@@ -16,13 +17,13 @@ interface TrainerPokemonCardProps {
   t: Translations;
 }
 
-const STAT_BARS: { key: keyof NonNullable<TrainerPokemon['baseStats']>; label: string; color: string }[] = [
-  { key: 'hp', label: 'HP', color: 'bg-emerald-500' },
-  { key: 'atk', label: 'Atk', color: 'bg-orange-500' },
-  { key: 'def', label: 'Def', color: 'bg-amber-400' },
-  { key: 'spa', label: 'SpA', color: 'bg-sky-400' },
-  { key: 'spd', label: 'SpD', color: 'bg-teal-400' },
-  { key: 'spe', label: 'Spe', color: 'bg-pink-400' },
+const STAT_BARS: { key: keyof NonNullable<TrainerPokemon['baseStats']>; color: string }[] = [
+  { key: 'hp', color: 'bg-emerald-500' },
+  { key: 'atk', color: 'bg-orange-500' },
+  { key: 'def', color: 'bg-amber-400' },
+  { key: 'spa', color: 'bg-sky-400' },
+  { key: 'spd', color: 'bg-teal-400' },
+  { key: 'spe', color: 'bg-pink-400' },
 ];
 
 export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
@@ -57,11 +58,11 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
 
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
             {mon.types.map((type) => (
-              <TypeBadge key={type} type={type} />
+              <TypeBadge key={type} type={type} label={t.typeNames[type]} />
             ))}
             {mon.role && (
               <span className="rounded-md border border-slate-700/70 bg-slate-800/60 px-1.5 py-0.5 text-[10px] font-medium text-slate-300">
-                {mon.role}
+                {t.trainerRoleLabels[mon.role] || mon.role}
               </span>
             )}
           </div>
@@ -155,17 +156,32 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
       {/* Compact Base Stats */}
       {mon.baseStats && (
         <div className="rounded-lg border border-slate-800/60 bg-slate-950/40 p-2">
-          <div className="mb-1 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-            <span>{t.baseStatsLabel}</span>
+          <div className="mb-1 flex flex-wrap items-center justify-between gap-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+            <span className="flex items-center gap-1.5">
+              <span>{t.baseStatsLabel}</span>
+              <span className="normal-case rounded bg-slate-800/90 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-200">
+                {t.statLabels.bst} {getBaseStatTotal(mon.baseStats)}
+              </span>
+            </span>
             {mon.nature && <span className="normal-case text-slate-400">{mon.nature}</span>}
           </div>
-          <div className="grid grid-cols-3 gap-x-3 gap-y-1">
-            {STAT_BARS.map(({ key, label, color }) => {
+          <div
+            className={`grid gap-x-3 gap-y-1 ${
+              lang === 'th' ? 'grid-cols-2' : 'grid-cols-3'
+            }`}
+          >
+            {STAT_BARS.map(({ key, color }) => {
               const val = mon.baseStats![key];
               const pct = Math.min(100, Math.round((val / 160) * 100));
               return (
                 <div key={key} className="flex items-center gap-1.5 text-[10px]">
-                  <span className="w-6 font-semibold text-slate-400">{label}</span>
+                  <span
+                    className={`shrink-0 font-semibold text-slate-400 ${
+                      lang === 'th' ? 'w-14' : 'w-10'
+                    }`}
+                  >
+                    {t.statLabels[key]}
+                  </span>
                   <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-800">
                     <div className={`h-full rounded-full ${color}`} style={{ width: `${pct}%` }} />
                   </div>
@@ -188,6 +204,7 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
               <TypeBadge
                 key={w.type}
                 type={w.type}
+                label={t.typeNames[w.type]}
                 multiplier={w.multiplier}
                 onClick={onWeaknessTypeClick}
                 title={t.clickTypeHint}

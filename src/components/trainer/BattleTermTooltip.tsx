@@ -10,6 +10,7 @@ import {
   type BattleTermKind,
 } from '../../utils/battleTerms';
 import { TypeBadge } from '../TypeBadge';
+import { translations } from '../../i18n/translations';
 
 interface BattleTermTooltipProps {
   kind: BattleTermKind;
@@ -175,7 +176,12 @@ export const BattleTermTooltip: React.FC<BattleTermTooltipProps> = ({
           {/* Move Metadata Row */}
           {kind === 'move' && details && (
             <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-              {details.type && <TypeBadge type={details.type} />}
+              {details.type && (
+                <TypeBadge
+                  type={details.type}
+                  label={translations[lang].typeNames[details.type]}
+                />
+              )}
               {damageMeta && (
                 <span
                   className={`rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${damageMeta.style}`}
