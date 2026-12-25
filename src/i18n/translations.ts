@@ -16,6 +16,8 @@ export interface Translations {
   filterCondition: string;
   filterType: string;
   filterCategory: string;
+  filterCategoryShort: string;
+  allOption: string;
   allRarities: string;
   rarityLabel: (rarity: string) => string;
   allGens: string;
@@ -155,6 +157,8 @@ const th: Translations = {
   filterCondition: "เงื่อนไข",
   filterType: "ธาตุ",
   filterCategory: "กลุ่ม / ประเภท",
+  filterCategoryShort: "กลุ่ม",
+  allOption: "ทั้งหมด",
   allRarities: "ทุกความหายาก",
   rarityLabel: getThaiRarityLabel,
   allGens: "ทุก Gen",
@@ -315,6 +319,8 @@ const en: Translations = {
   filterCondition: "Condition",
   filterType: "Type",
   filterCategory: "Category",
+  filterCategoryShort: "Category",
+  allOption: "All",
   allRarities: "All Rarities",
   rarityLabel: (rarity) => rarity,
   allGens: "All Gens",

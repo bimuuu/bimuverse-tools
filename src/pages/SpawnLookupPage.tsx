@@ -160,7 +160,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
 
       {/* Filter Bar */}
       <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-end">
           {/* Search */}
           <div className="relative w-full lg:w-64 lg:shrink-0">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -169,7 +169,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
               value={search}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder={t.searchPlaceholder}
-              className="w-full rounded-xl border border-slate-700/80 bg-slate-950/90 py-2.5 pl-9 pr-9 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-emerald-500"
+              className="w-full rounded-xl border border-slate-700/80 bg-slate-950/90 py-2 pl-9 pr-9 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-emerald-500"
             />
             {search && (
               <button
@@ -185,99 +185,155 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
 
           {/* Subtle Divider between search and filter dropdowns */}
           <div
-            className="hidden h-7 w-px shrink-0 bg-slate-800 lg:block"
+            className="hidden h-9 w-px shrink-0 bg-slate-800 lg:block"
             aria-hidden="true"
           />
 
           {/* 5 Filter Dropdowns */}
           <div className="grid flex-1 grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+            {/* Rarity Dropdown */}
+            <div>
+              <label
+                htmlFor="filter-rarity"
+                className="mb-1 block text-[11px] font-medium text-slate-400"
+              >
+                {t.filterRarity}
+              </label>
+              <select
+                id="filter-rarity"
+                value={selectedRarity}
+                onChange={(e) => setSelectedRarity(e.target.value)}
+                aria-label={t.filterRarity}
+                className={`w-full rounded-xl border px-3 py-2 text-sm text-white outline-none transition-colors cursor-pointer ${
+                  selectedRarity
+                    ? "border-amber-500/60 bg-amber-500/10 focus:border-amber-400"
+                    : "border-slate-700/80 bg-slate-950/90 focus:border-amber-500"
+                }`}
+              >
+                <option value="">{t.allOption}</option>
+                {rarities.map((r) => (
+                  <option key={r} value={r}>
+                    {t.rarityLabel(r)}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-          {/* Rarity Dropdown */}
-          <div>
-            <select
-              value={selectedRarity}
-              onChange={(e) => setSelectedRarity(e.target.value)}
-              aria-label={t.filterRarity}
-              className="w-full rounded-xl border border-slate-700/80 bg-slate-950/90 px-3 py-2.5 text-sm text-white outline-none transition-colors focus:border-emerald-500 cursor-pointer"
-            >
-              <option value="">{t.allRarities}</option>
-              {rarities.map((r) => (
-                <option key={r} value={r}>
-                  {t.rarityLabel(r)}
-                </option>
-              ))}
-            </select>
-          </div>
+            {/* Generation Dropdown */}
+            <div>
+              <label
+                htmlFor="filter-gen"
+                className="mb-1 block text-[11px] font-medium text-slate-400"
+              >
+                {t.filterGen}
+              </label>
+              <select
+                id="filter-gen"
+                value={selectedGen}
+                onChange={(e) => setSelectedGen(e.target.value)}
+                aria-label={t.filterGen}
+                className={`w-full rounded-xl border px-3 py-2 text-sm text-white outline-none transition-colors cursor-pointer ${
+                  selectedGen
+                    ? "border-emerald-500/60 bg-emerald-500/10 focus:border-emerald-400"
+                    : "border-slate-700/80 bg-slate-950/90 focus:border-emerald-500"
+                }`}
+              >
+                <option value="">{t.allOption}</option>
+                {GENERATIONS.map((gen) => (
+                  <option key={gen} value={String(gen)}>
+                    {t.genOption(gen)}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-          {/* Generation Dropdown */}
-          <div>
-            <select
-              value={selectedGen}
-              onChange={(e) => setSelectedGen(e.target.value)}
-              aria-label={t.filterGen}
-              className="w-full rounded-xl border border-slate-700/80 bg-slate-950/90 px-3 py-2.5 text-sm text-white outline-none transition-colors focus:border-emerald-500 cursor-pointer"
-            >
-              <option value="">{t.allGens}</option>
-              {GENERATIONS.map((gen) => (
-                <option key={gen} value={String(gen)}>
-                  {t.genOption(gen)}
-                </option>
-              ))}
-            </select>
-          </div>
+            {/* Condition Dropdown */}
+            <div>
+              <label
+                htmlFor="filter-condition"
+                className="mb-1 block text-[11px] font-medium text-slate-400"
+              >
+                {t.filterCondition}
+              </label>
+              <select
+                id="filter-condition"
+                value={selectedCondition}
+                onChange={(e) => setSelectedCondition(e.target.value)}
+                aria-label={t.filterCondition}
+                className={`w-full rounded-xl border px-3 py-2 text-sm text-white outline-none transition-colors cursor-pointer ${
+                  selectedCondition
+                    ? "border-violet-500/60 bg-violet-500/10 focus:border-violet-400"
+                    : "border-slate-700/80 bg-slate-950/90 focus:border-violet-500"
+                }`}
+              >
+                <option value="">{t.allOption}</option>
+                {conditions.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-          {/* Condition Dropdown */}
-          <div>
-            <select
-              value={selectedCondition}
-              onChange={(e) => setSelectedCondition(e.target.value)}
-              aria-label={t.filterCondition}
-              className="w-full rounded-xl border border-slate-700/80 bg-slate-950/90 px-3 py-2.5 text-sm text-white outline-none transition-colors focus:border-emerald-500 cursor-pointer"
-            >
-              <option value="">{t.allConditions}</option>
-              {conditions.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </div>
+            {/* Type Dropdown */}
+            <div>
+              <label
+                htmlFor="filter-type"
+                className="mb-1 block text-[11px] font-medium text-slate-400"
+              >
+                {t.filterType}
+              </label>
+              <select
+                id="filter-type"
+                value={selectedType}
+                onChange={(e) =>
+                  onTypeChange(e.target.value as PokemonType | "")
+                }
+                aria-label={t.filterType}
+                className={`w-full rounded-xl border px-3 py-2 text-sm text-white outline-none transition-colors cursor-pointer ${
+                  selectedType
+                    ? "border-sky-500/60 bg-sky-500/10 focus:border-sky-400"
+                    : "border-slate-700/80 bg-slate-950/90 focus:border-sky-500"
+                }`}
+              >
+                <option value="">{t.allOption}</option>
+                {ALL_TYPES.map((type) => (
+                  <option key={type} value={type}>
+                    {t.typeNames[type]}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-          {/* Type Dropdown */}
-          <div>
-            <select
-              value={selectedType}
-              onChange={(e) => onTypeChange(e.target.value as PokemonType | "")}
-              aria-label={t.filterType}
-              className="w-full rounded-xl border border-slate-700/80 bg-slate-950/90 px-3 py-2.5 text-sm text-white outline-none transition-colors focus:border-emerald-500 cursor-pointer"
-            >
-              <option value="">{t.allTypes}</option>
-              {ALL_TYPES.map((type) => (
-                <option key={type} value={type}>
-                  {t.typeNames[type]}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Category Dropdown */}
-          <div>
-            <select
-              value={selectedCategory}
-              onChange={(e) =>
-                setSelectedCategory(e.target.value as PokemonCategory | "")
-              }
-              aria-label={t.filterCategory}
-              className="w-full rounded-xl border border-slate-700/80 bg-slate-950/90 px-3 py-2.5 text-sm text-white outline-none transition-colors focus:border-emerald-500 cursor-pointer"
-            >
-              <option value="">{t.allCategories}</option>
-              {ALL_CATEGORIES.map((cat) => (
-                <option key={cat} value={cat}>
-                  {t.categoryNames[cat]}
-                </option>
-              ))}
-            </select>
-          </div>
+            {/* Category Dropdown */}
+            <div>
+              <label
+                htmlFor="filter-category"
+                className="mb-1 block text-[11px] font-medium text-slate-400"
+              >
+                {t.filterCategoryShort}
+              </label>
+              <select
+                id="filter-category"
+                value={selectedCategory}
+                onChange={(e) =>
+                  setSelectedCategory(e.target.value as PokemonCategory | "")
+                }
+                aria-label={t.filterCategory}
+                className={`w-full rounded-xl border px-3 py-2 text-sm text-white outline-none transition-colors cursor-pointer ${
+                  selectedCategory
+                    ? "border-fuchsia-500/60 bg-fuchsia-500/10 focus:border-fuchsia-400"
+                    : "border-slate-700/80 bg-slate-950/90 focus:border-fuchsia-500"
+                }`}
+              >
+                <option value="">{t.allOption}</option>
+                {ALL_CATEGORIES.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {t.categoryNames[cat]}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
         </div>
 
@@ -359,7 +415,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
                 className="inline-flex items-center gap-1 rounded-full border border-fuchsia-500/40 bg-fuchsia-500/15 px-2.5 py-1 text-xs font-medium text-fuchsia-200 hover:bg-fuchsia-500/25 cursor-pointer"
               >
                 <span>
-                  {t.filterCategory}: {t.categoryNames[selectedCategory]}
+                  {t.filterCategoryShort}: {t.categoryNames[selectedCategory]}
                 </span>
                 <X className="h-3 w-3" />
               </button>
