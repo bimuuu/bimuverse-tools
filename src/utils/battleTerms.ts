@@ -1,4 +1,5 @@
 import battleTermsTh from '../data/battle_terms_th.json';
+import moveTypesData from '../data/move_types.json';
 import type { Language, PokemonType } from '../types';
 
 export type BattleTermKind = 'move' | 'item' | 'ability';
@@ -33,6 +34,7 @@ const ALIAS_MAP: Record<BattleTermKind, Record<string, string>> = {
 };
 
 const dict = battleTermsTh as Record<BattleTermKind, Record<string, string>>;
+const moveTypeMap = moveTypesData as Record<string, PokemonType>;
 
 // Build compact-key lookup maps so Showdown-style names like "shadowball" or "swiftswim"
 // resolve cleanly to both the Thai dictionary and the canonical PokéAPI slug.
@@ -112,6 +114,11 @@ export function formatBattleTermName(kind: BattleTermKind, rawName: string): str
     .filter(Boolean)
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join(' ');
+}
+
+export function getMoveType(rawName: string): PokemonType | null {
+  const slug = toBattleTermSlug('move', rawName);
+  return moveTypeMap[slug] || null;
 }
 
 export function getThaiEffect(kind: BattleTermKind, rawName: string): string | null {

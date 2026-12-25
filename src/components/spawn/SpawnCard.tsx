@@ -71,12 +71,22 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              {entry.dexId && (
-                <span className="text-[11px] font-semibold text-slate-500">
-                  #{String(entry.dexId).padStart(4, "0")}
-                </span>
-              )}
-              <h3 className="truncate text-base font-bold text-white leading-tight">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {entry.dexId && (
+                  <span className="text-[11px] font-semibold text-slate-500">
+                    #{String(entry.dexId).padStart(4, "0")}
+                  </span>
+                )}
+                {categories.map((cat) => (
+                  <span
+                    key={cat}
+                    className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-semibold leading-none ${CATEGORY_STYLES[cat]}`}
+                  >
+                    {t.categoryNames[cat]}
+                  </span>
+                ))}
+              </div>
+              <h3 className="truncate text-base font-bold text-white leading-tight mt-0.5">
                 {entry.name}
               </h3>
             </div>
@@ -102,42 +112,30 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
             </div>
           )}
 
-          {/* Quick Stat Summary: BST + Role + Special Categories */}
-          {((bst !== null && statRole) || categories.length > 0) && (
+          {/* Quick Stat Summary: BST + Role */}
+          {bst !== null && statRole && (
             <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-              {bst !== null && statRole && (
-                <>
-                  <span className="inline-flex items-center rounded-md border border-slate-700/80 bg-slate-950/80 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-slate-200">
-                    {t.bstLabel} {bst}
-                  </span>
-                  <span
-                    className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${ROLE_STYLES[statRole]}`}
-                  >
-                    {t.statRoles[statRole]}
-                  </span>
-                </>
-              )}
-              {categories.map((cat) => (
-                <span
-                  key={cat}
-                  className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${CATEGORY_STYLES[cat]}`}
-                >
-                  {t.categoryNames[cat]}
-                </span>
-              ))}
+              <span className="inline-flex items-center rounded-md border border-slate-700/80 bg-slate-950/80 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-slate-200">
+                {t.bstLabel} {bst}
+              </span>
+              <span
+                className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${ROLE_STYLES[statRole]}`}
+              >
+                {t.statRoles[statRole]}
+              </span>
             </div>
           )}
         </div>
       </div>
 
       {/* Biomes */}
-      <div className="rounded-xl border border-slate-800/80 bg-slate-950/50 p-2.5">
-        <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+      <div className="rounded-xl border border-slate-800/80 bg-slate-950/50 p-2">
+        <div className="mb-1 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
           <MapPin className="h-3.5 w-3.5 text-emerald-400" />
           <span>{t.labelBiome}</span>
         </div>
         {entry.biomes.length > 0 ? (
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-1">
             {entry.biomes.map((biome) => (
               <span
                 key={biome}

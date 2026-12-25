@@ -115,6 +115,7 @@ export interface Translations {
   viewEvolution: string;
   evolutionTitle: string;
   noEvolution: string;
+  noEvolutionShort: string;
   evolutionCondition: string;
   closeModal: string;
   clickToFindPokemon: string;
@@ -180,9 +181,9 @@ const th: Translations = {
   labelBiome: "ไบโอมจุดเกิด",
   labelCondition: "เงื่อนไขพิเศษ",
   labelForm: "ฟอร์มพิเศษ",
-  bstLabel: "พลังรวม (BST)",
+  bstLabel: "พลังรวม",
   statLabels: {
-    bst: "พลังรวม (BST)",
+    bst: "พลังรวม",
     hp: "HP",
     atk: "โจมตี",
     def: "ป้องกัน",
@@ -291,6 +292,7 @@ const th: Translations = {
   viewEvolution: "ดูสายวิวัฒนาการ",
   evolutionTitle: "สายวิวัฒนาการ",
   noEvolution: "ไม่วิวัฒนาการ",
+  noEvolutionShort: "ไม่วิวัฒนาการ",
   evolutionCondition: "เงื่อนไข",
   closeModal: "ปิด",
   clickToFindPokemon: "คลิกเพื่อค้นหาโปเกม่อนตัวนี้",
@@ -452,6 +454,7 @@ const en: Translations = {
   viewEvolution: "Evolution Chain",
   evolutionTitle: "Evolution Chain",
   noEvolution: "Does not evolve",
+  noEvolutionShort: "No Evolution",
   evolutionCondition: "Condition",
   closeModal: "Close",
   clickToFindPokemon: "Click to search this Pokémon",

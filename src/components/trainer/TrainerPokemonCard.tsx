@@ -5,7 +5,28 @@ import type { Translations } from '../../i18n/translations';
 import { getDefensiveWeaknesses } from '../../utils/typeEffectiveness';
 import { getBaseStatTotal } from '../../utils/statSummary';
 import { CATEGORY_STYLES, getPokemonCategories } from '../../utils/pokemonCategories';
-import { formatBattleTermName } from '../../utils/battleTerms';
+import { formatBattleTermName, getMoveType } from '../../utils/battleTerms';
+
+const TYPE_DOT_COLORS: Record<PokemonType, string> = {
+  normal: 'bg-stone-400',
+  fire: 'bg-orange-400',
+  water: 'bg-sky-400',
+  electric: 'bg-yellow-400',
+  grass: 'bg-emerald-400',
+  ice: 'bg-cyan-300',
+  fighting: 'bg-red-500',
+  poison: 'bg-purple-400',
+  ground: 'bg-amber-500',
+  flying: 'bg-indigo-300',
+  psychic: 'bg-pink-400',
+  bug: 'bg-lime-400',
+  rock: 'bg-yellow-600',
+  ghost: 'bg-violet-400',
+  dragon: 'bg-indigo-500',
+  dark: 'bg-zinc-400',
+  steel: 'bg-slate-300',
+  fairy: 'bg-rose-300',
+};
 import { getCompactEvolutionPath, hasEvolution, toSpeciesSlug } from '../../utils/evolution';
 import { PokemonSprite, TypeBadge } from '../TypeBadge';
 import { BattleTermTooltip } from './BattleTermTooltip';
@@ -82,33 +103,40 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
         </div>
       </div>
 
-      {/* Compact Evolution Line */}
-      {compactPath.length > 1 && (
-        <div className="flex flex-wrap items-center gap-1 rounded-lg border border-slate-800/70 bg-slate-950/50 px-2.5 py-1.5 text-[11px]">
-          <GitBranch className="h-3 w-3 shrink-0 text-emerald-400 mr-0.5" />
-          <span className="text-slate-500 font-medium mr-0.5">{t.evolutionLineLabel}:</span>
-          {compactPath.map((node, idx) => {
-            const isCurrent = node.slug === currentSlug || node.slug === currentSlug.split('-')[0];
-            return (
-              <React.Fragment key={`evo-${node.slug}`}>
-                {idx > 0 && <span className="text-slate-600">→</span>}
-                <button
-                  type="button"
-                  onClick={() => onJumpToPokemon(node.name)}
-                  title={t.clickToFindPokemon}
-                  className={`transition-colors cursor-pointer hover:underline ${
-                    isCurrent
-                      ? 'font-bold text-emerald-300'
-                      : 'text-slate-300 hover:text-sky-300'
-                  }`}
-                >
-                  {node.name}
-                </button>
-              </React.Fragment>
-            );
-          })}
-        </div>
-      )}
+      {/* Compact Evolution Line (always rendered for consistent card alignment) */}
+      <div className="flex min-h-[30px] flex-wrap items-center gap-1 rounded-lg border border-slate-800/70 bg-slate-950/50 px-2.5 py-1.5 text-[11px]">
+        {compactPath.length > 1 ? (
+          <>
+            <GitBranch className="h-3 w-3 shrink-0 text-emerald-400 mr-0.5" />
+            <span className="text-slate-500 font-medium mr-0.5">{t.evolutionLineLabel}:</span>
+            {compactPath.map((node, idx) => {
+              const isCurrent = node.slug === currentSlug || node.slug === currentSlug.split('-')[0];
+              return (
+                <React.Fragment key={`evo-${node.slug}`}>
+                  {idx > 0 && <span className="text-slate-600">→</span>}
+                  <button
+                    type="button"
+                    onClick={() => onJumpToPokemon(node.name)}
+                    title={t.clickToFindPokemon}
+                    className={`transition-colors cursor-pointer hover:underline ${
+                      isCurrent
+                        ? 'font-bold text-emerald-300'
+                        : 'text-slate-300 hover:text-sky-300'
+                    }`}
+                  >
+                    {node.name}
+                  </button>
+                </React.Fragment>
+              );
+            })}
+          </>
+        ) : (
+          <>
+            <GitBranch className="h-3 w-3 shrink-0 text-slate-600 mr-0.5" />
+            <span className="text-slate-500">{t.noEvolutionShort}</span>
+          </>
+        )}
+      </div>
 
       {/* Held Item & Ability */}
       <div className="grid grid-cols-2 gap-2 text-xs">
@@ -150,19 +178,27 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
           {t.movesLabel}
         </div>
         <div className="grid grid-cols-2 gap-1.5">
-          {mon.moves.map((move, idx) => (
-            <BattleTermTooltip
-              key={`${move}-${idx}`}
-              kind="move"
-              name={move}
-              lang={lang}
-              align={idx % 2 === 1 ? 'right' : 'left'}
-            >
-              <div className="truncate rounded-md border border-slate-800 bg-slate-950/60 px-2 py-1 text-xs font-medium text-slate-200 transition-colors hover:border-slate-600 hover:bg-slate-900">
-                {formatBattleTermName('move', move)}
-              </div>
-            </BattleTermTooltip>
-          ))}
+          {mon.moves.map((move, idx) => {
+            const moveType = getMoveType(move);
+            const dotColor = moveType ? TYPE_DOT_COLORS[moveType] : 'bg-slate-600';
+            return (
+              <BattleTermTooltip
+                key={`${move}-${idx}`}
+                kind="move"
+                name={move}
+                lang={lang}
+                align={idx % 2 === 1 ? 'right' : 'left'}
+              >
+                <div className="flex items-center gap-1.5 rounded-md border border-slate-800 bg-slate-950/60 px-2 py-1 text-xs font-medium text-slate-200 transition-colors hover:border-slate-600 hover:bg-slate-900">
+                  <span
+                    className={`h-2 w-2 shrink-0 rounded-full ${dotColor}`}
+                    aria-hidden="true"
+                  />
+                  <span className="truncate">{formatBattleTermName('move', move)}</span>
+                </div>
+              </BattleTermTooltip>
+            );
+          })}
         </div>
       </div>
 

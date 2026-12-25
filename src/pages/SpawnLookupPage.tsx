@@ -160,9 +160,9 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
 
       {/* Filter Bar */}
       <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
           {/* Search */}
-          <div className="relative">
+          <div className="relative w-full lg:w-64 lg:shrink-0">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
@@ -182,6 +182,15 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
               </button>
             )}
           </div>
+
+          {/* Subtle Divider between search and filter dropdowns */}
+          <div
+            className="hidden h-7 w-px shrink-0 bg-slate-800 lg:block"
+            aria-hidden="true"
+          />
+
+          {/* 5 Filter Dropdowns */}
+          <div className="grid flex-1 grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
 
           {/* Rarity Dropdown */}
           <div>
@@ -268,6 +277,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
                 </option>
               ))}
             </select>
+          </div>
           </div>
         </div>
 
