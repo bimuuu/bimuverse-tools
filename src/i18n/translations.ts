@@ -95,6 +95,14 @@ export interface Translations {
   typeChartSubtitle: string;
   dualCalcTitle: string;
   dualCalcSubtitle: string;
+  calcModeDefense: string;
+  calcModeOffense: string;
+  offenseCalcTitle: string;
+  offenseCalcSubtitle: string;
+  quickPokemonSearchPlaceholder: string;
+  quickPokemonNoMatch: string;
+  quickPokemonSelectedLabel: string;
+  openMatrixBtn: string;
   primaryTypeLabel: string;
   secondaryTypeLabel: string;
   noneOption: string;
@@ -105,6 +113,9 @@ export interface Translations {
   tierResist: string;
   tierQuadResist: string;
   tierImmune: string;
+  tierSuperEffective: string;
+  tierNotVeryEffective: string;
+  tierNoEffect: string;
   noTypesInTier: string;
   matrixTitle: string;
   matrixSubtitle: string;
@@ -299,6 +310,15 @@ const th: Translations = {
   dualCalcTitle: "ตัวช่วยคำนวณธาตุคู่ (ฝ่ายรับ)",
   dualCalcSubtitle:
     "เลือก 1 หรือ 2 ธาตุ แล้วคลิกป้ายธาตุในผลลัพธ์เพื่อไปค้นหาโปเกม่อนธาตุนั้นในหน้าคลังโปเกม่อน",
+  calcModeDefense: "ฝ่ายรับ",
+  calcModeOffense: "ฝ่ายบุก",
+  offenseCalcTitle: "ตัวช่วยคำนวณธาตุ (ฝ่ายบุก)",
+  offenseCalcSubtitle:
+    "เลือก 1 ธาตุ (ธาตุท่าโจมตี) เพื่อดูว่าโจมตีธาตุไหน ×2 / ×1 / ×0.5 / ×0 แล้วคลิกป้ายธาตุเพื่อไปค้นหาในหน้าคลังโปเกม่อน",
+  quickPokemonSearchPlaceholder: "ค้นหาชื่อโปเกม่อน (เช่น Garchomp)...",
+  quickPokemonNoMatch: "ไม่พบโปเกม่อนที่ค้นหา",
+  quickPokemonSelectedLabel: "เลือกจาก",
+  openMatrixBtn: "ดูตารางรวม",
   primaryTypeLabel: "ธาตุหลัก",
   secondaryTypeLabel: "ธาตุรอง (ถ้ามี)",
   noneOption: "ไม่มี",
@@ -309,6 +329,9 @@ const th: Translations = {
   tierResist: "ต้าน (×0.5)",
   tierQuadResist: "ต้านหนัก (×0.25)",
   tierImmune: "ไม่เข้า (×0)",
+  tierSuperEffective: "ชนะทาง (×2)",
+  tierNotVeryEffective: "ต้าน (×0.5)",
+  tierNoEffect: "ไม่เข้า (×0)",
   noTypesInTier: "ไม่มี",
   matrixTitle: "ตารางธาตุรวม 18×18",
   matrixSubtitle:
@@ -465,6 +488,15 @@ const en: Translations = {
   dualCalcTitle: "Dual-Type Calculator (Defensive)",
   dualCalcSubtitle:
     "Pick 1 or 2 types, then click any result badge to find Pokémon of that type in Spawn Lookup",
+  calcModeDefense: "Defense",
+  calcModeOffense: "Offense",
+  offenseCalcTitle: "Type Calculator (Offensive)",
+  offenseCalcSubtitle:
+    "Pick 1 attacking type to see ×2 / ×1 / ×0.5 / ×0 matchups, then click any badge to find Pokémon in Spawn Lookup",
+  quickPokemonSearchPlaceholder: "Quick search Pokémon (e.g. Garchomp)...",
+  quickPokemonNoMatch: "No matching Pokémon",
+  quickPokemonSelectedLabel: "Selected from",
+  openMatrixBtn: "Full Chart",
   primaryTypeLabel: "Primary Type",
   secondaryTypeLabel: "Secondary Type (Optional)",
   noneOption: "None",
@@ -475,6 +507,9 @@ const en: Translations = {
   tierResist: "Resists (×0.5)",
   tierQuadResist: "Quad Resists (×0.25)",
   tierImmune: "Immune (×0)",
+  tierSuperEffective: "Super Effective (×2)",
+  tierNotVeryEffective: "Not Very Effective (×0.5)",
+  tierNoEffect: "No Effect (×0)",
   noTypesInTier: "None",
   matrixTitle: "18×18 Type Effectiveness Matrix",
   matrixSubtitle:

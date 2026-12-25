@@ -98,6 +98,7 @@ export const App: React.FC = () => {
           />
         ) : (
           <TypeChartPage
+            spawns={typedSpawns}
             onJumpToSpawnType={handleJumpToSpawnType}
             t={t}
           />

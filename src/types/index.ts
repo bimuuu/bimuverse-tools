@@ -119,6 +119,13 @@ export interface DefensiveMatchupTiers {
   immune: PokemonType[];
 }
 
+export interface OffensiveMatchupTiers {
+  superEffective: PokemonType[];
+  neutral: PokemonType[];
+  notVeryEffective: PokemonType[];
+  noEffect: PokemonType[];
+}
+
 export interface EvolutionNode {
   slug: string;
   name: string;

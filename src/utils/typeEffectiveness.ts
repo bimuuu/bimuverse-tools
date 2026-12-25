@@ -1,5 +1,5 @@
 import typeChartJson from '../data/type-chart.json';
-import type { DefensiveMatchupTiers, PokemonType, TeamWeaknessSummaryItem, TrainerPokemon, WeaknessEntry } from '../types';
+import type { DefensiveMatchupTiers, OffensiveMatchupTiers, PokemonType, TeamWeaknessSummaryItem, TrainerPokemon, WeaknessEntry } from '../types';
 
 export const ALL_TYPES: PokemonType[] = [
   'normal', 'fire', 'water', 'electric', 'grass', 'ice',
@@ -100,6 +100,27 @@ export function getDefensiveMatchupTiers(defTypes: PokemonType[]): DefensiveMatc
     else if (mult <= 0.25) tiers.quadResist.push(atkType);
     else if (mult <= 0.5) tiers.resist.push(atkType);
     else tiers.neutral.push(atkType);
+  }
+
+  return tiers;
+}
+
+export function getOffensiveMatchupTiers(atkType: PokemonType | null): OffensiveMatchupTiers {
+  const tiers: OffensiveMatchupTiers = {
+    superEffective: [],
+    neutral: [],
+    notVeryEffective: [],
+    noEffect: [],
+  };
+
+  if (!atkType) return tiers;
+
+  for (const defType of ALL_TYPES) {
+    const mult = getMatchupMultiplier(atkType, defType);
+    if (mult === 0) tiers.noEffect.push(defType);
+    else if (mult >= 2) tiers.superEffective.push(defType);
+    else if (mult <= 0.5) tiers.notVeryEffective.push(defType);
+    else tiers.neutral.push(defType);
   }
 
   return tiers;
