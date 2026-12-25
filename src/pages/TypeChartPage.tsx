@@ -67,10 +67,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
   t,
 }) => {
   const [mode, setMode] = useState<CalcMode>("defense");
-  const [selectedTypes, setSelectedTypes] = useState<PokemonType[]>([
-    "water",
-    "ground",
-  ]);
+  const [selectedTypes, setSelectedTypes] = useState<PokemonType[]>([]);
   const [selectedPokemon, setSelectedPokemon] = useState<SpawnEntry | null>(
     null,
   );
