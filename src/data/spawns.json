@@ -30889,9 +30889,14 @@
       "ground",
       "fighting"
     ],
-    "rarity": "Ultra-Rare",
-    "biomes": [],
-    "spawnRaw": "",
+    "rarity": "Rare",
+    "biomes": [
+      "Savanna",
+      "Savanna Plateau",
+      "Badlands",
+      "Desert"
+    ],
+    "spawnRaw": "Savanna, Savanna Plateau, Badlands, Desert",
     "condition": "",
     "conditions": [],
     "forms": "",
@@ -30915,11 +30920,18 @@
       "fairy",
       "psychic"
     ],
-    "rarity": "Ultra-Rare",
-    "biomes": [],
-    "spawnRaw": "",
-    "condition": "",
-    "conditions": [],
+    "rarity": "Rare",
+    "biomes": [
+      "Cherry Grove",
+      "Flower Forest",
+      "Meadow",
+      "Sunflower Plains"
+    ],
+    "spawnRaw": "Cherry Grove, Flower Forest, Meadow, Sunflower Plains",
+    "condition": "Rain",
+    "conditions": [
+      "Rain"
+    ],
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/985.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/985.png",
@@ -30941,9 +30953,13 @@
       "grass",
       "dark"
     ],
-    "rarity": "Ultra-Rare",
-    "biomes": [],
-    "spawnRaw": "",
+    "rarity": "Rare",
+    "biomes": [
+      "Jungle",
+      "Sparse Jungle",
+      "Bamboo Jungle"
+    ],
+    "spawnRaw": "Jungle, Sparse Jungle, Bamboo Jungle",
     "condition": "",
     "conditions": [],
     "forms": "",
@@ -30967,11 +30983,16 @@
       "ghost",
       "fairy"
     ],
-    "rarity": "Ultra-Rare",
-    "biomes": [],
-    "spawnRaw": "",
-    "condition": "",
-    "conditions": [],
+    "rarity": "Rare",
+    "biomes": [
+      "Dark Forest",
+      "Deep Dark"
+    ],
+    "spawnRaw": "Dark Forest, Deep Dark",
+    "condition": "Night",
+    "conditions": [
+      "Night"
+    ],
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/987.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/987.png",
@@ -30993,9 +31014,12 @@
       "bug",
       "fighting"
     ],
-    "rarity": "Ultra-Rare",
-    "biomes": [],
-    "spawnRaw": "",
+    "rarity": "Rare",
+    "biomes": [
+      "Jungle",
+      "Crimson Forest"
+    ],
+    "spawnRaw": "Jungle, Crimson Forest",
     "condition": "",
     "conditions": [],
     "forms": "",
@@ -31019,9 +31043,13 @@
       "electric",
       "ground"
     ],
-    "rarity": "Ultra-Rare",
-    "biomes": [],
-    "spawnRaw": "",
+    "rarity": "Rare",
+    "biomes": [
+      "Badlands",
+      "Desert",
+      "Savanna"
+    ],
+    "spawnRaw": "Badlands, Desert, Savanna",
     "condition": "",
     "conditions": [],
     "forms": "",
@@ -31045,9 +31073,18 @@
       "ground",
       "steel"
     ],
-    "rarity": "Ultra-Rare",
-    "biomes": [],
-    "spawnRaw": "",
+    "rarity": "Rare",
+    "biomes": [
+      "Badlands",
+      "Desert",
+      "Meadow",
+      "Grove",
+      "Snowy Slopes",
+      "Jagged Peaks",
+      "Frozen Peaks",
+      "Stony Peaks"
+    ],
+    "spawnRaw": "Badlands, Desert, Meadow, Grove, Snowy Slopes, Jagged Peaks, Frozen Peaks, Stony Peaks",
     "condition": "",
     "conditions": [],
     "forms": "",
@@ -31071,9 +31108,17 @@
       "ice",
       "water"
     ],
-    "rarity": "Ultra-Rare",
-    "biomes": [],
-    "spawnRaw": "",
+    "rarity": "Rare",
+    "biomes": [
+      "Frozen Peaks",
+      "Ice Spikes",
+      "Snowy Plains",
+      "Frozen River",
+      "Jagged Peaks",
+      "Snowy Beach",
+      "Snowy Slopes"
+    ],
+    "spawnRaw": "Frozen Peaks, Ice Spikes, Snowy Plains, Frozen River, Jagged Peaks, Snowy Beach, Snowy Slopes",
     "condition": "",
     "conditions": [],
     "forms": "",
@@ -31097,11 +31142,15 @@
       "fighting",
       "electric"
     ],
-    "rarity": "Ultra-Rare",
-    "biomes": [],
-    "spawnRaw": "",
-    "condition": "",
-    "conditions": [],
+    "rarity": "Rare",
+    "biomes": [
+      "Desert"
+    ],
+    "spawnRaw": "Desert",
+    "condition": "Night",
+    "conditions": [
+      "Night"
+    ],
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/992.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/992.png",
@@ -31123,11 +31172,20 @@
       "dark",
       "flying"
     ],
-    "rarity": "Ultra-Rare",
-    "biomes": [],
-    "spawnRaw": "",
-    "condition": "",
-    "conditions": [],
+    "rarity": "Rare",
+    "biomes": [
+      "Meadow",
+      "Grove",
+      "Snowy Slopes",
+      "Jagged Peaks",
+      "Frozen Peaks",
+      "Stony Peaks"
+    ],
+    "spawnRaw": "Meadow, Grove, Snowy Slopes, Jagged Peaks, Frozen Peaks, Stony Peaks",
+    "condition": "Night",
+    "conditions": [
+      "Night"
+    ],
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/993.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/993.png",
@@ -31149,11 +31207,16 @@
       "fire",
       "poison"
     ],
-    "rarity": "Ultra-Rare",
-    "biomes": [],
-    "spawnRaw": "",
-    "condition": "",
-    "conditions": [],
+    "rarity": "Rare",
+    "biomes": [
+      "Windswept Hills",
+      "Windswept Gravelly Hills"
+    ],
+    "spawnRaw": "Windswept Hills, Windswept Gravelly Hills",
+    "condition": "Day",
+    "conditions": [
+      "Day"
+    ],
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/994.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/994.png",
@@ -31175,9 +31238,16 @@
       "rock",
       "electric"
     ],
-    "rarity": "Ultra-Rare",
-    "biomes": [],
-    "spawnRaw": "",
+    "rarity": "Rare",
+    "biomes": [
+      "Meadow",
+      "Grove",
+      "Snowy Slopes",
+      "Jagged Peaks",
+      "Frozen Peaks",
+      "Stony Peaks"
+    ],
+    "spawnRaw": "Meadow, Grove, Snowy Slopes, Jagged Peaks, Frozen Peaks, Stony Peaks",
     "condition": "",
     "conditions": [],
     "forms": "",
@@ -31470,10 +31540,19 @@
       "dark"
     ],
     "rarity": "Ultra-Rare",
-    "biomes": [],
-    "spawnRaw": "",
-    "condition": "",
-    "conditions": [],
+    "biomes": [
+      "Meadow",
+      "Grove",
+      "Snowy Slopes",
+      "Jagged Peaks",
+      "Frozen Peaks",
+      "Stony Peaks"
+    ],
+    "spawnRaw": "Meadow, Grove, Snowy Slopes, Jagged Peaks, Frozen Peaks, Stony Peaks",
+    "condition": "Night",
+    "conditions": [
+      "Night"
+    ],
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1005.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1005.png",
@@ -31495,11 +31574,15 @@
       "fairy",
       "fighting"
     ],
-    "rarity": "Ultra-Rare",
-    "biomes": [],
-    "spawnRaw": "",
-    "condition": "",
-    "conditions": [],
+    "rarity": "Rare",
+    "biomes": [
+      "All Plains biomes"
+    ],
+    "spawnRaw": "All Plains biomes",
+    "condition": "Storm",
+    "conditions": [
+      "Storm"
+    ],
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1006.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1006.png",
@@ -31521,9 +31604,11 @@
       "fighting",
       "dragon"
     ],
-    "rarity": "Legendary",
-    "biomes": [],
-    "spawnRaw": "",
+    "rarity": "Ultra-Rare",
+    "biomes": [
+      "Beach"
+    ],
+    "spawnRaw": "Beach",
     "condition": "",
     "conditions": [],
     "forms": "",
@@ -31547,9 +31632,11 @@
       "electric",
       "dragon"
     ],
-    "rarity": "Legendary",
-    "biomes": [],
-    "spawnRaw": "",
+    "rarity": "Ultra-Rare",
+    "biomes": [
+      "Beach"
+    ],
+    "spawnRaw": "Beach",
     "condition": "",
     "conditions": [],
     "forms": "",
@@ -31574,10 +31661,19 @@
       "dragon"
     ],
     "rarity": "Ultra-Rare",
-    "biomes": [],
-    "spawnRaw": "",
-    "condition": "",
-    "conditions": [],
+    "biomes": [
+      "Meadow",
+      "Grove",
+      "Snowy Slopes",
+      "Jagged Peaks",
+      "Frozen Peaks",
+      "Stony Peaks"
+    ],
+    "spawnRaw": "Meadow, Grove, Snowy Slopes, Jagged Peaks, Frozen Peaks, Stony Peaks",
+    "condition": "Rain",
+    "conditions": [
+      "Rain"
+    ],
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1009.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1009.png",
@@ -31600,10 +31696,14 @@
       "psychic"
     ],
     "rarity": "Ultra-Rare",
-    "biomes": [],
-    "spawnRaw": "",
-    "condition": "",
-    "conditions": [],
+    "biomes": [
+      "All Forest biomes"
+    ],
+    "spawnRaw": "All Forest biomes",
+    "condition": "Night",
+    "conditions": [
+      "Night"
+    ],
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1010.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1010.png",
@@ -31931,8 +32031,10 @@
       "dragon"
     ],
     "rarity": "Ultra-Rare",
-    "biomes": [],
-    "spawnRaw": "",
+    "biomes": [
+      "Basalt Deltas"
+    ],
+    "spawnRaw": "Basalt Deltas",
     "condition": "",
     "conditions": [],
     "forms": "",
@@ -31957,8 +32059,13 @@
       "dragon"
     ],
     "rarity": "Ultra-Rare",
-    "biomes": [],
-    "spawnRaw": "",
+    "biomes": [
+      "Savanna",
+      "Savanna Plateau",
+      "Desert",
+      "Badlands"
+    ],
+    "spawnRaw": "Savanna, Savanna Plateau, Desert, Badlands",
     "condition": "",
     "conditions": [],
     "forms": "",
@@ -31983,10 +32090,14 @@
       "psychic"
     ],
     "rarity": "Ultra-Rare",
-    "biomes": [],
-    "spawnRaw": "",
-    "condition": "",
-    "conditions": [],
+    "biomes": [
+      "Dark Forest"
+    ],
+    "spawnRaw": "Dark Forest",
+    "condition": "Night",
+    "conditions": [
+      "Night"
+    ],
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1022.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1022.png",
@@ -32009,10 +32120,14 @@
       "psychic"
     ],
     "rarity": "Ultra-Rare",
-    "biomes": [],
-    "spawnRaw": "",
-    "condition": "",
-    "conditions": [],
+    "biomes": [
+      "Lush Caves"
+    ],
+    "spawnRaw": "Lush Caves",
+    "condition": "Night",
+    "conditions": [
+      "Night"
+    ],
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1023.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1023.png",
