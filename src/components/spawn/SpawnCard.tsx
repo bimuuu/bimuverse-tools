@@ -54,7 +54,7 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
   const canEvolve = hasEvolution(evolutionChain);
   const bst = entry.baseStats ? getBaseStatTotal(entry.baseStats) : null;
   const statRole = entry.baseStats ? getStatRole(entry.baseStats) : null;
-  const categories = getPokemonCategories(entry.name);
+  const categories = getPokemonCategories(entry.name, entry.dexId);
 
   return (
     <article className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 transition-all duration-150 hover:border-slate-700 hover:bg-slate-900">
@@ -146,7 +146,9 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
             ))}
           </div>
         ) : (
-          <span className="text-xs text-slate-500">—</span>
+          <span className="text-xs italic text-slate-400">
+            {t.noNaturalSpawn}
+          </span>
         )}
       </div>
 

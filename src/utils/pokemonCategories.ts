@@ -107,7 +107,18 @@ function toBaseSlug(name: string): string {
   return slug;
 }
 
-export function getPokemonCategories(name: string): PokemonCategory[] {
+// Explicit National Dex IDs for Paradox Pokémon (Past + Future, including Koraidon/Miraidon)
+export const PARADOX_DEX_IDS = new Set<number>([
+  984, 985, 986, 987, 988, 989, // Scarlet Past
+  990, 991, 992, 993, 994, 995, // Violet Future
+  1005, 1007, 1009, 1020, 1021, // Roaring Moon, Koraidon, Walking Wake, Gouging Fire, Raging Bolt
+  1006, 1008, 1010, 1022, 1023, // Iron Valiant, Miraidon, Iron Leaves, Iron Boulder, Iron Crown
+]);
+
+export function getPokemonCategories(
+  name: string,
+  dexId?: number | null,
+): PokemonCategory[] {
   const fullSlug = String(name || '')
     .trim()
     .toLowerCase()
@@ -122,6 +133,10 @@ export function getPokemonCategories(name: string): PokemonCategory[] {
 
   const result: PokemonCategory[] = [];
   for (const cat of ALL_CATEGORIES) {
+    if (cat === 'paradox' && dexId != null && PARADOX_DEX_IDS.has(dexId)) {
+      result.push(cat);
+      continue;
+    }
     const set = categorySets[cat];
     if (set.has(fullSlug) || set.has(baseSlug)) {
       result.push(cat);

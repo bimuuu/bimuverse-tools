@@ -113,7 +113,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
       if (selectedType && !entry.types.includes(selectedType)) return false;
       if (
         selectedCategory &&
-        !getPokemonCategories(entry.name).includes(selectedCategory)
+        !getPokemonCategories(entry.name, entry.dexId).includes(selectedCategory)
       )
         return false;
       return true;

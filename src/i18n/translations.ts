@@ -34,6 +34,7 @@ export interface Translations {
   noResults: string;
   noResultsHint: string;
   labelBiome: string;
+  noNaturalSpawn: string;
   labelCondition: string;
   labelForm: string;
   bstLabel: string;
@@ -200,7 +201,7 @@ const th: Translations = {
     mythical: "มายา",
     "ultra-beast": "อัลตร้าบีสต์",
     paradox: "พาราด็อกซ์",
-    baby: "ทารก",
+    baby: "เบบี้",
   },
   resetFilters: "ล้างตัวกรอง",
   activeFilters: "ตัวกรองที่ใช้อยู่",
@@ -208,6 +209,7 @@ const th: Translations = {
   noResults: "ไม่พบโปเกม่อนที่ตรงกับตัวกรอง",
   noResultsHint: "ลองปรับคำค้นหาหรือล้างตัวกรองบางรายการ",
   labelBiome: "ไบโอมจุดเกิด",
+  noNaturalSpawn: "ไม่เกิดตามธรรมชาติ / พิเศษ",
   labelCondition: "เงื่อนไขพิเศษ",
   labelForm: "ฟอร์มพิเศษ",
   bstLabel: "พลังรวม",
@@ -371,6 +373,7 @@ const en: Translations = {
   noResults: "No Pokémon match your filters",
   noResultsHint: "Try adjusting your search or clearing some filters",
   labelBiome: "Biomes",
+  noNaturalSpawn: "No natural spawn / Special",
   labelCondition: "Conditions",
   labelForm: "Special Forms",
   bstLabel: "BST",
