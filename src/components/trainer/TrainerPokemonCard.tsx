@@ -4,6 +4,7 @@ import type { EvolutionNode, Language, PokemonType, TrainerPokemon } from '../..
 import type { Translations } from '../../i18n/translations';
 import { getDefensiveWeaknesses } from '../../utils/typeEffectiveness';
 import { getBaseStatTotal } from '../../utils/statSummary';
+import { CATEGORY_STYLES, getPokemonCategories } from '../../utils/pokemonCategories';
 import { getCompactEvolutionPath, hasEvolution, toSpeciesSlug } from '../../utils/evolution';
 import { PokemonSprite, TypeBadge } from '../TypeBadge';
 import { BattleTermTooltip } from './BattleTermTooltip';
@@ -35,6 +36,7 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
   t,
 }) => {
   const weaknesses = getDefensiveWeaknesses(mon.types);
+  const categories = getPokemonCategories(mon.species);
   const canEvolve = hasEvolution(evolutionChain);
   const compactPath = canEvolve && evolutionChain
     ? getCompactEvolutionPath(evolutionChain, mon.species)
@@ -65,6 +67,14 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
                 {t.trainerRoleLabels[mon.role] || mon.role}
               </span>
             )}
+            {categories.map((cat) => (
+              <span
+                key={cat}
+                className={`rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${CATEGORY_STYLES[cat]}`}
+              >
+                {t.categoryNames[cat]}
+              </span>
+            ))}
           </div>
         </div>
       </div>

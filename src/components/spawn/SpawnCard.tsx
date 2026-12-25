@@ -8,6 +8,10 @@ import {
   getStatRole,
   type StatRoleKey,
 } from "../../utils/statSummary";
+import {
+  CATEGORY_STYLES,
+  getPokemonCategories,
+} from "../../utils/pokemonCategories";
 import { PokemonSprite, TypeBadge } from "../TypeBadge";
 
 const ROLE_STYLES: Record<StatRoleKey, string> = {
@@ -50,6 +54,7 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
   const canEvolve = hasEvolution(evolutionChain);
   const bst = entry.baseStats ? getBaseStatTotal(entry.baseStats) : null;
   const statRole = entry.baseStats ? getStatRole(entry.baseStats) : null;
+  const categories = getPokemonCategories(entry.name);
 
   return (
     <article className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 transition-all duration-150 hover:border-slate-700 hover:bg-slate-900">
@@ -97,17 +102,29 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
             </div>
           )}
 
-          {/* Quick Stat Summary: BST + Role */}
-          {bst !== null && statRole && (
+          {/* Quick Stat Summary: BST + Role + Special Categories */}
+          {((bst !== null && statRole) || categories.length > 0) && (
             <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex items-center rounded-md border border-slate-700/80 bg-slate-950/80 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-slate-200">
-                {t.bstLabel} {bst}
-              </span>
-              <span
-                className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${ROLE_STYLES[statRole]}`}
-              >
-                {t.statRoles[statRole]}
-              </span>
+              {bst !== null && statRole && (
+                <>
+                  <span className="inline-flex items-center rounded-md border border-slate-700/80 bg-slate-950/80 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-slate-200">
+                    {t.bstLabel} {bst}
+                  </span>
+                  <span
+                    className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${ROLE_STYLES[statRole]}`}
+                  >
+                    {t.statRoles[statRole]}
+                  </span>
+                </>
+              )}
+              {categories.map((cat) => (
+                <span
+                  key={cat}
+                  className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${CATEGORY_STYLES[cat]}`}
+                >
+                  {t.categoryNames[cat]}
+                </span>
+              ))}
             </div>
           )}
         </div>

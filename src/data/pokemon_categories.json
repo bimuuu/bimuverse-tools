@@ -1,0 +1,102 @@
+{
+  "starter": [
+    "bulbasaur", "ivysaur", "venusaur",
+    "charmander", "charmeleon", "charizard",
+    "squirtle", "wartortle", "blastoise",
+    "chikorita", "bayleef", "meganium",
+    "cyndaquil", "quilava", "typhlosion",
+    "totodile", "croconaw", "feraligatr",
+    "treecko", "grovyle", "sceptile",
+    "torchic", "combusken", "blaziken",
+    "mudkip", "marshtomp", "swampert",
+    "turtwig", "grotle", "torterra",
+    "chimchar", "monferno", "infernape",
+    "piplup", "prinplup", "empoleon",
+    "snivy", "servine", "serperior",
+    "tepig", "pignite", "emboar",
+    "oshawott", "dewott", "samurott",
+    "chespin", "quilladin", "chesnaught",
+    "fennekin", "braixen", "delphox",
+    "froakie", "frogadier", "greninja",
+    "rowlet", "dartrix", "decidueye",
+    "litten", "torracat", "incineroar",
+    "popplio", "brionne", "primarina",
+    "grookey", "thwackey", "rillaboom",
+    "scorbunny", "raboot", "cinderace",
+    "sobble", "drizzile", "inteleon",
+    "sprigatito", "floragato", "meowscarada",
+    "fuecoco", "crocalor", "skeledirge",
+    "quaxly", "quaxwell", "quaquaval"
+  ],
+  "pseudo-legendary": [
+    "dratini", "dragonair", "dragonite",
+    "larvitar", "pupitar", "tyranitar",
+    "bagon", "shelgon", "salamence",
+    "beldum", "metang", "metagross",
+    "gible", "gabite", "garchomp",
+    "deino", "zweilous", "hydreigon",
+    "goomy", "sliggoo", "goodra",
+    "jangmo-o", "hakamo-o", "kommo-o",
+    "dreepy", "drakloak", "dragapult",
+    "frigibax", "arctibax", "baxcalibur"
+  ],
+  "fossil": [
+    "omanyte", "omastar",
+    "kabuto", "kabutops",
+    "aerodactyl",
+    "lileep", "cradily",
+    "anorith", "armaldo",
+    "cranidos", "rampardos",
+    "shieldon", "bastiodon",
+    "tirtouga", "carracosta",
+    "archen", "archeops",
+    "tyrunt", "tyrantrum",
+    "amaura", "aurorus",
+    "dracozolt", "arctozolt", "dracovish", "arctovish"
+  ],
+  "legendary": [
+    "articuno", "zapdos", "moltres", "mewtwo",
+    "raikou", "entei", "suicune", "lugia", "ho-oh",
+    "regirock", "regice", "registeel", "latias", "latios", "kyogre", "groudon", "rayquaza",
+    "uxie", "mesprit", "azelf", "dialga", "palkia", "heatran", "regigigas", "giratina", "cresselia",
+    "cobalion", "terrakion", "virizion", "tornadus", "thundurus", "reshiram", "zekrom", "landorus", "kyurem",
+    "xerneas", "yveltal", "zygarde",
+    "type-null", "silvally", "tapu-koko", "tapu-lele", "tapu-bulu", "tapu-fini",
+    "cosmog", "cosmoem", "solgaleo", "lunala", "necrozma",
+    "zacian", "zamazenta", "eternatus", "kubfu", "urshifu", "regieleki", "regidrago", "glastrier", "spectrier", "calyrex",
+    "enamorus",
+    "wo-chien", "chien-pao", "ting-lu", "chi-yu", "koraidon", "miraidon",
+    "okidogi", "munkidori", "fezandipiti", "ogerpon", "terapagos"
+  ],
+  "mythical": [
+    "mew",
+    "celebi",
+    "jirachi", "deoxys",
+    "phione", "manaphy", "darkrai", "shaymin", "arceus",
+    "victini", "keldeo", "meloetta", "genesect",
+    "diancie", "hoopa", "volcanion",
+    "magearna", "marshadow", "zeraora",
+    "meltan", "melmetal",
+    "zarude",
+    "pecharunt"
+  ],
+  "ultra-beast": [
+    "nihilego", "buzzwole", "pheromosa", "xurkitree", "celesteela", "kartana", "guzzlord",
+    "poipole", "naganadel", "stakataka", "blacephalon"
+  ],
+  "paradox": [
+    "great-tusk", "scream-tail", "brute-bonnet", "flutter-mane", "slither-wing", "sandy-shocks",
+    "iron-treads", "iron-bundle", "iron-hands", "iron-jugulis", "iron-moth", "iron-thorns",
+    "roaring-moon", "iron-valiant",
+    "walking-wake", "iron-leaves",
+    "koraidon", "miraidon",
+    "gouging-fire", "raging-bolt", "iron-boulder", "iron-crown"
+  ],
+  "baby": [
+    "pichu", "cleffa", "igglybuff", "togepi",
+    "tyrogue", "smoochum", "elekid", "magby",
+    "azurill", "wynaut",
+    "budew", "chingling", "bonsly", "mime-jr", "happiny", "munchlax", "riolu", "mantyke",
+    "toxel"
+  ]
+}

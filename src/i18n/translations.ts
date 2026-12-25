@@ -1,4 +1,4 @@
-import type { Language, PokemonType } from "../types";
+import type { Language, PokemonCategory, PokemonType } from "../types";
 
 export interface Translations {
   appTitle: string;
@@ -15,6 +15,7 @@ export interface Translations {
   filterBiome: string;
   filterCondition: string;
   filterType: string;
+  filterCategory: string;
   allRarities: string;
   rarityLabel: (rarity: string) => string;
   allGens: string;
@@ -22,6 +23,8 @@ export interface Translations {
   allBiomes: string;
   allConditions: string;
   allTypes: string;
+  allCategories: string;
+  categoryNames: Record<PokemonCategory, string>;
   resetFilters: string;
   activeFilters: string;
   resultsCount: (shown: number, total: number) => string;
@@ -150,6 +153,7 @@ const th: Translations = {
   filterBiome: "สถานที่ / ไบโอม",
   filterCondition: "เงื่อนไข",
   filterType: "ธาตุ",
+  filterCategory: "กลุ่ม / ประเภท",
   allRarities: "ทุกความหายาก",
   rarityLabel: getThaiRarityLabel,
   allGens: "ทุก Gen",
@@ -157,6 +161,17 @@ const th: Translations = {
   allBiomes: "ทุกสถานที่ / ไบโอม",
   allConditions: "ทุกเงื่อนไข",
   allTypes: "ทุกธาตุ",
+  allCategories: "ทุกกลุ่ม",
+  categoryNames: {
+    starter: "ตัวเริ่มต้น",
+    "pseudo-legendary": "กึ่งตำนาน",
+    fossil: "ฟอสซิล",
+    legendary: "ในตำนาน",
+    mythical: "มายา",
+    "ultra-beast": "อัลตร้าบีสต์",
+    paradox: "พาราด็อกซ์",
+    baby: "ทารก",
+  },
   resetFilters: "ล้างตัวกรอง",
   activeFilters: "ตัวกรองที่ใช้อยู่",
   resultsCount: (shown, total) => `แสดง ${shown} จาก ${total} รายการ`,
@@ -297,6 +312,7 @@ const en: Translations = {
   filterBiome: "Location / Biome",
   filterCondition: "Condition",
   filterType: "Type",
+  filterCategory: "Category",
   allRarities: "All Rarities",
   rarityLabel: (rarity) => rarity,
   allGens: "All Gens",
@@ -304,6 +320,17 @@ const en: Translations = {
   allBiomes: "All Locations / Biomes",
   allConditions: "All Conditions",
   allTypes: "All Types",
+  allCategories: "All Categories",
+  categoryNames: {
+    starter: "Starter",
+    "pseudo-legendary": "Pseudo-Legendary",
+    fossil: "Fossil",
+    legendary: "Legendary",
+    mythical: "Mythical",
+    "ultra-beast": "Ultra Beast",
+    paradox: "Paradox",
+    baby: "Baby",
+  },
   resetFilters: "Reset",
   activeFilters: "Active Filters",
   resultsCount: (shown, total) => `Showing ${shown} of ${total} Pokémon`,

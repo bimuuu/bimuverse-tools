@@ -16325,7 +16325,7 @@
       "normal",
       "flying"
     ],
-    "rarity": "Unknown",
+    "rarity": "Common",
     "biomes": [
       "Meadow",
       "Stony Peaks",
@@ -16361,7 +16361,7 @@
       "normal",
       "flying"
     ],
-    "rarity": "Unknown",
+    "rarity": "Common",
     "biomes": [
       "Meadow",
       "Stony Peaks",
@@ -16397,7 +16397,7 @@
       "normal",
       "flying"
     ],
-    "rarity": "Unknown",
+    "rarity": "Uncommon",
     "biomes": [
       "Meadow",
       "Stony Peaks",
@@ -21864,7 +21864,7 @@
       "rock",
       "dragon"
     ],
-    "rarity": "Unknown",
+    "rarity": "Rare",
     "biomes": [
       "Tyrunt's evolution"
     ],
@@ -21926,7 +21926,7 @@
       "rock",
       "ice"
     ],
-    "rarity": "Unknown",
+    "rarity": "Rare",
     "biomes": [
       "Amaura's evolution"
     ],
@@ -24271,7 +24271,7 @@
     "types": [
       "normal"
     ],
-    "rarity": "Unknown",
+    "rarity": "Legendary",
     "biomes": [
       "Type Null's evolution"
     ],
@@ -25316,7 +25316,7 @@
     "types": [
       "steel"
     ],
-    "rarity": "Unknown",
+    "rarity": "Mythical",
     "biomes": [
       "Evolves from Meltan when it is at level 70 and holding an anvil"
     ],
@@ -27624,7 +27624,7 @@
       "electric",
       "dragon"
     ],
-    "rarity": "Unknown",
+    "rarity": "Rare",
     "biomes": [
       "Fossil: Birch Tree",
       "Lush Den",
@@ -27665,7 +27665,7 @@
       "electric",
       "ice"
     ],
-    "rarity": "Unknown",
+    "rarity": "Rare",
     "biomes": [
       "Fossil: Frozen Pond",
       "Frozen Spike",
@@ -27704,7 +27704,7 @@
       "water",
       "dragon"
     ],
-    "rarity": "Unknown",
+    "rarity": "Rare",
     "biomes": [
       "Fossil: Birch Tree",
       "Lush Den",
@@ -27749,7 +27749,7 @@
       "water",
       "ice"
     ],
-    "rarity": "Unknown",
+    "rarity": "Rare",
     "biomes": [
       "Fossil: Frozen Pond",
       "Frozen Spike",
@@ -31011,7 +31011,7 @@
       "steel",
       "ghost"
     ],
-    "rarity": "Unknown",
+    "rarity": "Ultra-Rare",
     "biomes": [],
     "spawnRaw": "",
     "condition": "Gimmighoul evolves when, 999 Gimmighoul Coins are present in the inventory",

@@ -3,11 +3,16 @@ import { Search, X, RotateCcw, SlidersHorizontal } from "lucide-react";
 import type {
   EvolutionDataset,
   EvolutionNode,
+  PokemonCategory,
   PokemonType,
   SpawnEntry,
 } from "../types";
 import type { Translations } from "../i18n/translations";
 import { ALL_TYPES } from "../utils/typeEffectiveness";
+import {
+  ALL_CATEGORIES,
+  getPokemonCategories,
+} from "../utils/pokemonCategories";
 import { getEvolutionChain } from "../utils/evolution";
 import { SpawnCard } from "../components/spawn/SpawnCard";
 import { EvolutionModal } from "../components/EvolutionModal";
@@ -30,7 +35,6 @@ const RARITY_ORDER = [
   "Ultra-Rare",
   "Legendary",
   "Mythical",
-  "Unknown",
 ];
 const PAGE_SIZE = 48;
 const GENERATIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
@@ -48,6 +52,9 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   const [selectedRarity, setSelectedRarity] = useState("");
   const [selectedGen, setSelectedGen] = useState("");
   const [selectedCondition, setSelectedCondition] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<
+    PokemonCategory | ""
+  >("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [evoModal, setEvoModal] = useState<{
     root: EvolutionNode;
@@ -57,11 +64,20 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   // Reset pagination when filters change
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [search, selectedRarity, selectedGen, selectedCondition, selectedType]);
+  }, [
+    search,
+    selectedRarity,
+    selectedGen,
+    selectedCondition,
+    selectedType,
+    selectedCategory,
+  ]);
 
   const rarities = useMemo(() => {
     const set = new Set<string>();
-    for (const s of spawns) if (s.rarity) set.add(s.rarity);
+    for (const s of spawns) {
+      if (s.rarity && s.rarity.toLowerCase() !== "unknown") set.add(s.rarity);
+    }
     return [...set].sort(
       (a, b) =>
         (RARITY_ORDER.indexOf(a) === -1 ? 99 : RARITY_ORDER.indexOf(a)) -
@@ -95,6 +111,11 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
       )
         return false;
       if (selectedType && !entry.types.includes(selectedType)) return false;
+      if (
+        selectedCategory &&
+        !getPokemonCategories(entry.name).includes(selectedCategory)
+      )
+        return false;
       return true;
     });
   }, [
@@ -104,6 +125,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
     selectedGen,
     selectedCondition,
     selectedType,
+    selectedCategory,
   ]);
 
   const hasFilters = Boolean(
@@ -111,7 +133,8 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
     selectedRarity ||
     selectedGen ||
     selectedCondition ||
-    selectedType,
+    selectedType ||
+    selectedCategory,
   );
 
   const resetAll = () => {
@@ -120,6 +143,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
     setSelectedGen("");
     setSelectedCondition("");
     onTypeChange("");
+    setSelectedCategory("");
   };
 
   const shown = filtered.slice(0, visibleCount);
@@ -136,9 +160,9 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
 
       {/* Filter Bar */}
       <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg">
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
           {/* Search */}
-          <div className="relative md:col-span-4">
+          <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
@@ -160,7 +184,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
           </div>
 
           {/* Rarity Dropdown */}
-          <div className="md:col-span-2">
+          <div>
             <select
               value={selectedRarity}
               onChange={(e) => setSelectedRarity(e.target.value)}
@@ -177,7 +201,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
           </div>
 
           {/* Generation Dropdown */}
-          <div className="md:col-span-2">
+          <div>
             <select
               value={selectedGen}
               onChange={(e) => setSelectedGen(e.target.value)}
@@ -194,7 +218,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
           </div>
 
           {/* Condition Dropdown */}
-          <div className="md:col-span-2">
+          <div>
             <select
               value={selectedCondition}
               onChange={(e) => setSelectedCondition(e.target.value)}
@@ -211,7 +235,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
           </div>
 
           {/* Type Dropdown */}
-          <div className="md:col-span-2">
+          <div>
             <select
               value={selectedType}
               onChange={(e) => onTypeChange(e.target.value as PokemonType | "")}
@@ -222,6 +246,25 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
               {ALL_TYPES.map((type) => (
                 <option key={type} value={type}>
                   {t.typeNames[type]}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Category Dropdown */}
+          <div>
+            <select
+              value={selectedCategory}
+              onChange={(e) =>
+                setSelectedCategory(e.target.value as PokemonCategory | "")
+              }
+              aria-label={t.filterCategory}
+              className="w-full rounded-xl border border-slate-700/80 bg-slate-950/90 px-3 py-2.5 text-sm text-white outline-none transition-colors focus:border-emerald-500 cursor-pointer"
+            >
+              <option value="">{t.allCategories}</option>
+              {ALL_CATEGORIES.map((cat) => (
+                <option key={cat} value={cat}>
+                  {t.categoryNames[cat]}
                 </option>
               ))}
             </select>
@@ -299,6 +342,19 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
               </button>
             )}
 
+            {selectedCategory && (
+              <button
+                type="button"
+                onClick={() => setSelectedCategory("")}
+                className="inline-flex items-center gap-1 rounded-full border border-fuchsia-500/40 bg-fuchsia-500/15 px-2.5 py-1 text-xs font-medium text-fuchsia-200 hover:bg-fuchsia-500/25 cursor-pointer"
+              >
+                <span>
+                  {t.filterCategory}: {t.categoryNames[selectedCategory]}
+                </span>
+                <X className="h-3 w-3" />
+              </button>
+            )}
+
             <button
               type="button"
               onClick={resetAll}
@@ -363,6 +419,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
                 setSelectedRarity("");
                 setSelectedGen("");
                 setSelectedCondition("");
+                setSelectedCategory("");
                 onJumpToPokemon(name);
               }}
               t={t}

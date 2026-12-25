@@ -22,6 +22,16 @@ export type PokemonType =
   | 'steel'
   | 'fairy';
 
+export type PokemonCategory =
+  | 'starter'
+  | 'pseudo-legendary'
+  | 'fossil'
+  | 'legendary'
+  | 'mythical'
+  | 'ultra-beast'
+  | 'paradox'
+  | 'baby';
+
 export type TrainerMode =
   | 'default'
   | 'tough-gyms'
