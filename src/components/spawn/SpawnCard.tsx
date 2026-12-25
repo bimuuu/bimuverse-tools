@@ -78,7 +78,7 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
             <span
               className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${rarityClass}`}
             >
-              {entry.rarity}
+              {t.rarityLabel(entry.rarity)}
             </span>
           </div>
 

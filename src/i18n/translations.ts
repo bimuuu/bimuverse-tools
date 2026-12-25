@@ -16,6 +16,7 @@ export interface Translations {
   filterCondition: string;
   filterType: string;
   allRarities: string;
+  rarityLabel: (rarity: string) => string;
   allGens: string;
   genOption: (gen: number) => string;
   allBiomes: string;
@@ -117,6 +118,24 @@ export interface Translations {
   evolutionLineLabel: string;
 }
 
+const RARITY_TH_MAP: Record<string, string> = {
+  common: "ทั่วไป",
+  uncommon: "ค่อนข้างหายาก",
+  rare: "หายาก",
+  "ultra-rare": "หายากมาก",
+  legendary: "ในตำนาน",
+  mythical: "มายา",
+  unknown: "ไม่ทราบ",
+};
+
+function getThaiRarityLabel(rarity: string): string {
+  const normalized = String(rarity || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_-]+/g, "-");
+  return RARITY_TH_MAP[normalized] || rarity;
+}
+
 const th: Translations = {
   appTitle: "Bimuverse Tools",
   navSpawns: "คลังโปเกม่อน",
@@ -132,6 +151,7 @@ const th: Translations = {
   filterCondition: "เงื่อนไข",
   filterType: "ธาตุ",
   allRarities: "ทุกความหายาก",
+  rarityLabel: getThaiRarityLabel,
   allGens: "ทุก Gen",
   genOption: (gen) => `Gen ${gen}`,
   allBiomes: "ทุกสถานที่ / ไบโอม",
@@ -278,6 +298,7 @@ const en: Translations = {
   filterCondition: "Condition",
   filterType: "Type",
   allRarities: "All Rarities",
+  rarityLabel: (rarity) => rarity,
   allGens: "All Gens",
   genOption: (gen) => `Gen ${gen}`,
   allBiomes: "All Locations / Biomes",

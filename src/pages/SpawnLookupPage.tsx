@@ -170,7 +170,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
               <option value="">{t.allRarities}</option>
               {rarities.map((r) => (
                 <option key={r} value={r}>
-                  {r}
+                  {t.rarityLabel(r)}
                 </option>
               ))}
             </select>
@@ -254,7 +254,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
                 className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/15 px-2.5 py-1 text-xs font-medium text-amber-200 hover:bg-amber-500/25 cursor-pointer"
               >
                 <span>
-                  {t.filterRarity}: {selectedRarity}
+                  {t.filterRarity}: {t.rarityLabel(selectedRarity)}
                 </span>
                 <X className="h-3 w-3" />
               </button>
