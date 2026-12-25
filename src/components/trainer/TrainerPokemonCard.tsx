@@ -1,16 +1,18 @@
 import React from 'react';
 import { Package, Sparkles, GitBranch } from 'lucide-react';
-import type { EvolutionNode, PokemonType, TrainerPokemon } from '../../types';
+import type { EvolutionNode, Language, PokemonType, TrainerPokemon } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { getDefensiveWeaknesses } from '../../utils/typeEffectiveness';
 import { getCompactEvolutionPath, hasEvolution, toSpeciesSlug } from '../../utils/evolution';
 import { PokemonSprite, TypeBadge } from '../TypeBadge';
+import { BattleTermTooltip } from './BattleTermTooltip';
 
 interface TrainerPokemonCardProps {
   mon: TrainerPokemon;
   evolutionChain: EvolutionNode | null;
   onJumpToPokemon: (name: string) => void;
   onWeaknessTypeClick: (type: PokemonType) => void;
+  lang: Language;
   t: Translations;
 }
 
@@ -28,6 +30,7 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
   evolutionChain,
   onJumpToPokemon,
   onWeaknessTypeClick,
+  lang,
   t,
 }) => {
   const weaknesses = getDefensiveWeaknesses(mon.types);
@@ -95,23 +98,35 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
 
       {/* Held Item & Ability */}
       <div className="grid grid-cols-2 gap-2 text-xs">
-        <div className="rounded-lg border border-slate-800/80 bg-slate-950/50 px-2.5 py-1.5">
+        <div className="rounded-lg border border-slate-800/80 bg-slate-950/50 px-2.5 py-1.5 transition-colors hover:border-amber-500/40">
           <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
             <Package className="h-3 w-3" />
             <span>{t.itemLabel}</span>
           </div>
-          <div className="truncate font-medium text-amber-200 mt-0.5">
-            {mon.item || '—'}
-          </div>
+          {mon.item ? (
+            <BattleTermTooltip kind="item" name={mon.item} lang={lang} align="left">
+              <div className="truncate font-medium text-amber-200 mt-0.5 underline decoration-dotted decoration-amber-400/40 underline-offset-2">
+                {mon.item}
+              </div>
+            </BattleTermTooltip>
+          ) : (
+            <div className="truncate font-medium text-amber-200 mt-0.5">—</div>
+          )}
         </div>
-        <div className="rounded-lg border border-slate-800/80 bg-slate-950/50 px-2.5 py-1.5">
+        <div className="rounded-lg border border-slate-800/80 bg-slate-950/50 px-2.5 py-1.5 transition-colors hover:border-sky-500/40">
           <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
             <Sparkles className="h-3 w-3" />
             <span>{t.abilityLabel}</span>
           </div>
-          <div className="truncate font-medium text-sky-200 mt-0.5">
-            {mon.ability || '—'}
-          </div>
+          {mon.ability ? (
+            <BattleTermTooltip kind="ability" name={mon.ability} lang={lang} align="right">
+              <div className="truncate font-medium text-sky-200 mt-0.5 underline decoration-dotted decoration-sky-400/40 underline-offset-2">
+                {mon.ability}
+              </div>
+            </BattleTermTooltip>
+          ) : (
+            <div className="truncate font-medium text-sky-200 mt-0.5">—</div>
+          )}
         </div>
       </div>
 
@@ -122,13 +137,17 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
         </div>
         <div className="grid grid-cols-2 gap-1.5">
           {mon.moves.map((move, idx) => (
-            <div
+            <BattleTermTooltip
               key={`${move}-${idx}`}
-              className="truncate rounded-md border border-slate-800 bg-slate-950/60 px-2 py-1 text-xs font-medium text-slate-200"
-              title={move}
+              kind="move"
+              name={move}
+              lang={lang}
+              align={idx % 2 === 1 ? 'right' : 'left'}
             >
-              {move}
-            </div>
+              <div className="truncate rounded-md border border-slate-800 bg-slate-950/60 px-2 py-1 text-xs font-medium text-slate-200 transition-colors hover:border-slate-600 hover:bg-slate-900">
+                {move}
+              </div>
+            </BattleTermTooltip>
           ))}
         </div>
       </div>

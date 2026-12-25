@@ -2,6 +2,7 @@ import React, { useMemo, useState, useEffect } from "react";
 import { ExternalLink, Trophy, Shield, Star } from "lucide-react";
 import type {
   EvolutionDataset,
+  Language,
   PokemonType,
   Region,
   TrainerEntry,
@@ -20,6 +21,7 @@ interface TrainerScoutingPageProps {
   evolutionData: EvolutionDataset;
   onJumpToSpawnType: (type: PokemonType) => void;
   onJumpToPokemon: (name: string) => void;
+  lang: Language;
   t: Translations;
 }
 
@@ -35,6 +37,7 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
   evolutionData,
   onJumpToSpawnType,
   onJumpToPokemon,
+  lang,
   t,
 }) => {
   const [mode, setMode] = useState<TrainerMode>("default");
@@ -267,6 +270,7 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
                       )}
                       onJumpToPokemon={onJumpToPokemon}
                       onWeaknessTypeClick={onJumpToSpawnType}
+                      lang={lang}
                       t={t}
                     />
                   ))}

@@ -93,6 +93,7 @@ export const App: React.FC = () => {
             evolutionData={typedEvolutions}
             onJumpToSpawnType={handleJumpToSpawnType}
             onJumpToPokemon={handleJumpToPokemon}
+            lang={lang}
             t={t}
           />
         ) : (
