@@ -1,8 +1,19 @@
 @import "tailwindcss";
 
 @layer base {
+  :root,
+  html {
+    color-scheme: dark;
+  }
+
   body {
     font-family: 'Inter', 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
+  }
+
+  select option,
+  select optgroup {
+    background-color: #0f172a;
+    color: #f8fafc;
   }
 
   .pixelated {
