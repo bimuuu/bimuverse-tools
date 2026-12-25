@@ -75,6 +75,45 @@ export function toBattleTermSlug(kind: BattleTermKind, rawName: string): string 
   return compactToSlug[kind].get(compact) || cleaned;
 }
 
+const DISPLAY_NAME_OVERRIDES: Record<string, string> = {
+  'u-turn': 'U-turn',
+  'will-o-wisp': 'Will-O-Wisp',
+  'x-scissor': 'X-Scissor',
+  'power-up-punch': 'Power-Up Punch',
+  'freeze-dry': 'Freeze-Dry',
+  'baby-doll-eyes': 'Baby-Doll Eyes',
+  'heavy-duty-boots': 'Heavy-Duty Boots',
+  'soul-heart': 'Soul-Heart',
+  'well-baked-body': 'Well-Baked Body',
+  'double-edge': 'Double-Edge',
+  'v-create': 'V-create',
+  'as-one-glastrier': 'As One (Glastrier)',
+  'as-one-spectrier': 'As One (Spectrier)',
+};
+
+/**
+ * Formats compact/lowercase Move, Ability, or Item names (e.g. "rocktomb", "rockhead", "sturdy")
+ * into readable Title Case with spaces using the canonical slug map.
+ */
+export function formatBattleTermName(kind: BattleTermKind, rawName: string): string {
+  const trimmed = String(rawName || '').trim();
+  if (!trimmed) return '';
+
+  // Already formatted with uppercase letters or spaces — preserve original display casing
+  if (trimmed !== trimmed.toLowerCase() || /[\s()]/.test(trimmed)) {
+    return trimmed;
+  }
+
+  const slug = toBattleTermSlug(kind, trimmed);
+  if (DISPLAY_NAME_OVERRIDES[slug]) return DISPLAY_NAME_OVERRIDES[slug];
+
+  return slug
+    .split('-')
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ');
+}
+
 export function getThaiEffect(kind: BattleTermKind, rawName: string): string | null {
   const slug = toBattleTermSlug(kind, rawName);
   return dict[kind]?.[slug] || null;

@@ -60,11 +60,11 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
     <article className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 transition-all duration-150 hover:border-slate-700 hover:bg-slate-900">
       {/* Top row: Sprite + Name + Rarity */}
       <div className="flex items-start gap-3">
-        <div className="shrink-0 rounded-xl border border-slate-800 bg-slate-950/70 p-1.5">
+        <div className="shrink-0 rounded-xl border border-slate-800 bg-slate-950/70 p-0.5">
           <PokemonSprite
             src={entry.sprite}
             alt={entry.name}
-            className="h-20 w-20"
+            className="h-[92px] w-[92px]"
           />
         </div>
 
@@ -174,11 +174,28 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
                     ))}
                   </div>
                 )}
-                {entry.condition && (
-                  <span className="text-[11px] text-slate-400">
-                    {entry.condition}
-                  </span>
-                )}
+                {entry.condition &&
+                  (() => {
+                    const normText = (s: string) =>
+                      s.toLowerCase().replace(/[^a-z0-9]/g, "");
+                    const condTokens = (entry.conditions || []).map(normText);
+                    const rawNorm = normText(entry.condition);
+                    const isDuplicate =
+                      condTokens.length > 0 &&
+                      (condTokens.join("") === rawNorm ||
+                        condTokens.includes(rawNorm) ||
+                        entry.condition
+                          .split(/[,/]+/)
+                          .map((p) => normText(p))
+                          .filter(Boolean)
+                          .every((p) => condTokens.includes(p)));
+                    if (isDuplicate) return null;
+                    return (
+                      <span className="text-[11px] text-slate-400">
+                        {entry.condition}
+                      </span>
+                    );
+                  })()}
               </div>
             </div>
           )}

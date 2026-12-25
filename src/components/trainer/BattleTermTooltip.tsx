@@ -3,6 +3,7 @@ import { Loader2 } from 'lucide-react';
 import type { Language } from '../../types';
 import {
   fetchBattleTerm,
+  formatBattleTermName,
   getCachedBattleTerm,
   getLocalizedEffect,
   getThaiEffect,
@@ -169,7 +170,9 @@ export const BattleTermTooltip: React.FC<BattleTermTooltipProps> = ({
         >
           {/* Term Name (always EN) */}
           <div className="flex items-center justify-between gap-2">
-            <span className="truncate text-xs font-bold text-white">{name}</span>
+            <span className="truncate text-xs font-bold text-white">
+              {formatBattleTermName(kind, name)}
+            </span>
             {loading && <Loader2 className="h-3 w-3 shrink-0 animate-spin text-slate-400" />}
           </div>
 

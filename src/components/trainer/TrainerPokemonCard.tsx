@@ -5,6 +5,7 @@ import type { Translations } from '../../i18n/translations';
 import { getDefensiveWeaknesses } from '../../utils/typeEffectiveness';
 import { getBaseStatTotal } from '../../utils/statSummary';
 import { CATEGORY_STYLES, getPokemonCategories } from '../../utils/pokemonCategories';
+import { formatBattleTermName } from '../../utils/battleTerms';
 import { getCompactEvolutionPath, hasEvolution, toSpeciesSlug } from '../../utils/evolution';
 import { PokemonSprite, TypeBadge } from '../TypeBadge';
 import { BattleTermTooltip } from './BattleTermTooltip';
@@ -52,7 +53,17 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-2">
-            <h4 className="truncate text-sm font-bold text-white">{mon.species}</h4>
+            <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+              <h4 className="truncate text-sm font-bold text-white">{mon.species}</h4>
+              {categories.map((cat) => (
+                <span
+                  key={cat}
+                  className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[10px] font-semibold leading-none ${CATEGORY_STYLES[cat]}`}
+                >
+                  {t.categoryNames[cat]}
+                </span>
+              ))}
+            </div>
             <span className="shrink-0 rounded-md bg-slate-800 px-1.5 py-0.5 text-[11px] font-bold text-slate-300">
               {t.levelLabel} {mon.level}
             </span>
@@ -67,14 +78,6 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
                 {t.trainerRoleLabels[mon.role] || mon.role}
               </span>
             )}
-            {categories.map((cat) => (
-              <span
-                key={cat}
-                className={`rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${CATEGORY_STYLES[cat]}`}
-              >
-                {t.categoryNames[cat]}
-              </span>
-            ))}
           </div>
         </div>
       </div>
@@ -132,7 +135,7 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
           {mon.ability ? (
             <BattleTermTooltip kind="ability" name={mon.ability} lang={lang} align="right">
               <div className="truncate font-medium text-sky-200 mt-0.5 underline decoration-dotted decoration-sky-400/40 underline-offset-2">
-                {mon.ability}
+                {formatBattleTermName('ability', mon.ability)}
               </div>
             </BattleTermTooltip>
           ) : (
@@ -156,7 +159,7 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
               align={idx % 2 === 1 ? 'right' : 'left'}
             >
               <div className="truncate rounded-md border border-slate-800 bg-slate-950/60 px-2 py-1 text-xs font-medium text-slate-200 transition-colors hover:border-slate-600 hover:bg-slate-900">
-                {move}
+                {formatBattleTermName('move', move)}
               </div>
             </BattleTermTooltip>
           ))}
@@ -173,7 +176,11 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
                 {t.statLabels.bst} {getBaseStatTotal(mon.baseStats)}
               </span>
             </span>
-            {mon.nature && <span className="normal-case text-slate-400">{mon.nature}</span>}
+            {mon.nature && (
+              <span className="normal-case text-slate-400">
+                {t.natureLabel}: {mon.nature}
+              </span>
+            )}
           </div>
           <div
             className={`grid gap-x-3 gap-y-1 ${
