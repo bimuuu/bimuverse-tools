@@ -33,6 +33,7 @@ const RARITY_ORDER = [
   "Unknown",
 ];
 const PAGE_SIZE = 48;
+const GENERATIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 
 export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   spawns,
@@ -45,7 +46,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   t,
 }) => {
   const [selectedRarity, setSelectedRarity] = useState("");
-  const [selectedBiome, setSelectedBiome] = useState("");
+  const [selectedGen, setSelectedGen] = useState("");
   const [selectedCondition, setSelectedCondition] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [evoModal, setEvoModal] = useState<{
@@ -56,7 +57,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   // Reset pagination when filters change
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [search, selectedRarity, selectedBiome, selectedCondition, selectedType]);
+  }, [search, selectedRarity, selectedGen, selectedCondition, selectedType]);
 
   const rarities = useMemo(() => {
     const set = new Set<string>();
@@ -66,14 +67,6 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
         (RARITY_ORDER.indexOf(a) === -1 ? 99 : RARITY_ORDER.indexOf(a)) -
         (RARITY_ORDER.indexOf(b) === -1 ? 99 : RARITY_ORDER.indexOf(b)),
     );
-  }, [spawns]);
-
-  const biomes = useMemo(() => {
-    const set = new Set<string>();
-    for (const s of spawns) {
-      for (const b of s.biomes) set.add(b);
-    }
-    return [...set].sort((a, b) => a.localeCompare(b));
   }, [spawns]);
 
   const conditions = useMemo(() => {
@@ -95,7 +88,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
         return false;
       }
       if (selectedRarity && entry.rarity !== selectedRarity) return false;
-      if (selectedBiome && !entry.biomes.includes(selectedBiome)) return false;
+      if (selectedGen && entry.gen !== Number(selectedGen)) return false;
       if (
         selectedCondition &&
         !(entry.conditions || []).includes(selectedCondition)
@@ -108,7 +101,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
     spawns,
     search,
     selectedRarity,
-    selectedBiome,
+    selectedGen,
     selectedCondition,
     selectedType,
   ]);
@@ -116,7 +109,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   const hasFilters = Boolean(
     search ||
     selectedRarity ||
-    selectedBiome ||
+    selectedGen ||
     selectedCondition ||
     selectedType,
   );
@@ -124,7 +117,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   const resetAll = () => {
     onSearchChange("");
     setSelectedRarity("");
-    setSelectedBiome("");
+    setSelectedGen("");
     setSelectedCondition("");
     onTypeChange("");
   };
@@ -183,18 +176,18 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
             </select>
           </div>
 
-          {/* Biome / Location Dropdown */}
+          {/* Generation Dropdown */}
           <div className="md:col-span-2">
             <select
-              value={selectedBiome}
-              onChange={(e) => setSelectedBiome(e.target.value)}
-              aria-label={t.filterBiome}
+              value={selectedGen}
+              onChange={(e) => setSelectedGen(e.target.value)}
+              aria-label={t.filterGen}
               className="w-full rounded-xl border border-slate-700/80 bg-slate-950/90 px-3 py-2.5 text-sm text-white outline-none transition-colors focus:border-emerald-500 cursor-pointer"
             >
-              <option value="">{t.allBiomes}</option>
-              {biomes.map((b) => (
-                <option key={b} value={b}>
-                  {b}
+              <option value="">{t.allGens}</option>
+              {GENERATIONS.map((gen) => (
+                <option key={gen} value={String(gen)}>
+                  {t.genOption(gen)}
                 </option>
               ))}
             </select>
@@ -267,14 +260,14 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
               </button>
             )}
 
-            {selectedBiome && (
+            {selectedGen && (
               <button
                 type="button"
-                onClick={() => setSelectedBiome("")}
+                onClick={() => setSelectedGen("")}
                 className="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-xs font-medium text-emerald-200 hover:bg-emerald-500/25 cursor-pointer"
               >
                 <span>
-                  {t.filterBiome}: {selectedBiome}
+                  {t.filterGen}: {t.genOption(Number(selectedGen))}
                 </span>
                 <X className="h-3 w-3" />
               </button>
@@ -369,7 +362,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
               onSelectPokemon={(name) => {
                 setEvoModal(null);
                 setSelectedRarity("");
-                setSelectedBiome("");
+                setSelectedGen("");
                 setSelectedCondition("");
                 onJumpToPokemon(name);
               }}

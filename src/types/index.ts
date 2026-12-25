@@ -48,6 +48,7 @@ export interface SpawnEntry {
   gen: number;
   name: string;
   types: PokemonType[];
+  baseStats?: BaseStats | null;
   rarity: string;
   biomes: string[];
   spawnRaw: string;

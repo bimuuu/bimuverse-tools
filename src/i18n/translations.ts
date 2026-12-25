@@ -11,10 +11,13 @@ export interface Translations {
   spawnSubtitle: string;
   searchPlaceholder: string;
   filterRarity: string;
+  filterGen: string;
   filterBiome: string;
   filterCondition: string;
   filterType: string;
   allRarities: string;
+  allGens: string;
+  genOption: (gen: number) => string;
   allBiomes: string;
   allConditions: string;
   allTypes: string;
@@ -26,6 +29,17 @@ export interface Translations {
   labelBiome: string;
   labelCondition: string;
   labelForm: string;
+  bstLabel: string;
+  statRoles: {
+    fastPhysical: string;
+    fastSpecial: string;
+    physical: string;
+    special: string;
+    fast: string;
+    tank: string;
+    bulky: string;
+    balanced: string;
+  };
   loadMore: string;
 
   // Trainer Scouting Page
@@ -102,10 +116,13 @@ const th: Translations = {
   spawnSubtitle: "ค้นหาตำแหน่งเกิด ความหายาก ไบโอม และเงื่อนไขพิเศษใน Cobbleverse",
   searchPlaceholder: "ค้นหาชื่อโปเกม่อน...",
   filterRarity: "ความหายาก",
+  filterGen: "Gen",
   filterBiome: "สถานที่ / ไบโอม",
   filterCondition: "เงื่อนไข",
   filterType: "ธาตุ",
   allRarities: "ทุกความหายาก",
+  allGens: "ทุก Gen",
+  genOption: (gen) => `Gen ${gen}`,
   allBiomes: "ทุกสถานที่ / ไบโอม",
   allConditions: "ทุกเงื่อนไข",
   allTypes: "ทุกธาตุ",
@@ -117,6 +134,17 @@ const th: Translations = {
   labelBiome: "ไบโอมจุดเกิด",
   labelCondition: "เงื่อนไขพิเศษ",
   labelForm: "ฟอร์มพิเศษ",
+  bstLabel: "BST",
+  statRoles: {
+    fastPhysical: "กายภาพเร็ว",
+    fastSpecial: "พิเศษเร็ว",
+    physical: "ตีแรงกายภาพ",
+    special: "ตีแรงพิเศษ",
+    fast: "สายเร็ว",
+    tank: "สายถึก",
+    bulky: "ถึก·ตีแรง",
+    balanced: "สมดุล",
+  },
   loadMore: "โหลดเพิ่มเติม",
 
   trainerTitle: "เทรนเนอร์ที่ต้องรับมือ",
@@ -194,10 +222,13 @@ const en: Translations = {
     "Search spawn locations, rarity, biomes, and special conditions in Cobbleverse",
   searchPlaceholder: "Search Pokémon name...",
   filterRarity: "Rarity",
+  filterGen: "Gen",
   filterBiome: "Location / Biome",
   filterCondition: "Condition",
   filterType: "Type",
   allRarities: "All Rarities",
+  allGens: "All Gens",
+  genOption: (gen) => `Gen ${gen}`,
   allBiomes: "All Locations / Biomes",
   allConditions: "All Conditions",
   allTypes: "All Types",
@@ -209,6 +240,17 @@ const en: Translations = {
   labelBiome: "Biomes",
   labelCondition: "Conditions",
   labelForm: "Special Forms",
+  bstLabel: "BST",
+  statRoles: {
+    fastPhysical: "Fast Physical",
+    fastSpecial: "Fast Special",
+    physical: "Physical",
+    special: "Special",
+    fast: "Fast",
+    tank: "Tank",
+    bulky: "Bulky",
+    balanced: "Balanced",
+  },
   loadMore: "Load more",
 
   trainerTitle: "Trainer Scouting",

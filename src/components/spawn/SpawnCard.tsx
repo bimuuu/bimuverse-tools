@@ -3,7 +3,23 @@ import { MapPin, Sparkles, Clock, Layers, GitBranch } from "lucide-react";
 import type { EvolutionNode, SpawnEntry, PokemonType } from "../../types";
 import type { Translations } from "../../i18n/translations";
 import { hasEvolution } from "../../utils/evolution";
+import {
+  getBaseStatTotal,
+  getStatRole,
+  type StatRoleKey,
+} from "../../utils/statSummary";
 import { PokemonSprite, TypeBadge } from "../TypeBadge";
+
+const ROLE_STYLES: Record<StatRoleKey, string> = {
+  fastPhysical: "border-orange-500/40 bg-orange-500/15 text-orange-200",
+  fastSpecial: "border-sky-500/40 bg-sky-500/15 text-sky-200",
+  physical: "border-rose-500/40 bg-rose-500/15 text-rose-200",
+  special: "border-indigo-500/40 bg-indigo-500/15 text-indigo-200",
+  fast: "border-pink-500/40 bg-pink-500/15 text-pink-200",
+  tank: "border-emerald-500/40 bg-emerald-500/15 text-emerald-200",
+  bulky: "border-amber-500/40 bg-amber-500/15 text-amber-200",
+  balanced: "border-slate-600/60 bg-slate-800/70 text-slate-300",
+};
 
 const RARITY_STYLES: Record<string, string> = {
   Common: "border-slate-600/60 bg-slate-700/40 text-slate-200",
@@ -32,6 +48,8 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
 }) => {
   const rarityClass = RARITY_STYLES[entry.rarity] || RARITY_STYLES.Unknown;
   const canEvolve = hasEvolution(evolutionChain);
+  const bst = entry.baseStats ? getBaseStatTotal(entry.baseStats) : null;
+  const statRole = entry.baseStats ? getStatRole(entry.baseStats) : null;
 
   return (
     <article className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 transition-all duration-150 hover:border-slate-700 hover:bg-slate-900">
@@ -75,6 +93,20 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
                   title={`${t.filterType}: ${type}`}
                 />
               ))}
+            </div>
+          )}
+
+          {/* Quick Stat Summary: BST + Role */}
+          {bst !== null && statRole && (
+            <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex items-center rounded-md border border-slate-700/80 bg-slate-950/80 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-slate-200">
+                {t.bstLabel} {bst}
+              </span>
+              <span
+                className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${ROLE_STYLES[statRole]}`}
+              >
+                {t.statRoles[statRole]}
+              </span>
             </div>
           )}
         </div>
