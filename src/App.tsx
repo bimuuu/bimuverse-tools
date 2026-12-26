@@ -1,66 +1,79 @@
-import React, { useState, useEffect } from 'react';
-import spawnsData from './data/spawns.json';
-import trainersData from './data/trainers.json';
-import evolutionData from './data/evolution-chains.json';
-import type { EvolutionDataset, Language, PageTab, PokemonType, SpawnEntry, TrainersDataset } from './types';
-import { translations } from './i18n/translations';
-import { Header } from './components/Header';
-import { SpawnLookupPage } from './pages/SpawnLookupPage';
-import { TrainerScoutingPage } from './pages/TrainerScoutingPage';
-import { TypeChartPage } from './pages/TypeChartPage';
+import React, { useState, useEffect } from "react";
+import { MessageSquare } from "lucide-react";
+import spawnsData from "./data/spawns.json";
+import trainersData from "./data/trainers.json";
+import evolutionData from "./data/evolution-chains.json";
+import type {
+  EvolutionDataset,
+  Language,
+  PageTab,
+  PokemonType,
+  SpawnEntry,
+  TrainersDataset,
+} from "./types";
+import { translations } from "./i18n/translations";
+import { Header } from "./components/Header";
+import { SpawnLookupPage } from "./pages/SpawnLookupPage";
+import { TrainerScoutingPage } from "./pages/TrainerScoutingPage";
+import { TypeChartPage } from "./pages/TypeChartPage";
 
 const typedSpawns = spawnsData as SpawnEntry[];
 const typedTrainers = trainersData as TrainersDataset;
 const typedEvolutions = evolutionData as EvolutionDataset;
 
+const GITHUB_ISSUES_URL =
+  "https://github.com/bimuuu/bimuverse-tools/issues/new?title=%5BFeedback%5D%20";
+
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<PageTab>(() => {
     const params = new URLSearchParams(window.location.search);
-    const tab = params.get('tab');
-    if (tab === 'trainers') return 'trainers';
-    if (tab === 'type-chart') return 'type-chart';
-    return 'spawns';
+    const tab = params.get("tab");
+    if (tab === "trainers") return "trainers";
+    if (tab === "type-chart") return "type-chart";
+    return "spawns";
   });
 
   const [lang, setLang] = useState<Language>(() => {
-    const saved = localStorage.getItem('bimuverse-lang');
-    return saved === 'en' ? 'en' : 'th';
+    const saved = localStorage.getItem("bimuverse-lang");
+    return saved === "en" ? "en" : "th";
   });
 
-  const [spawnTypeFilter, setSpawnTypeFilter] = useState<PokemonType | ''>(() => {
-    const params = new URLSearchParams(window.location.search);
-    return (params.get('type') as PokemonType) || '';
-  });
+  const [spawnTypeFilter, setSpawnTypeFilter] = useState<PokemonType | "">(
+    () => {
+      const params = new URLSearchParams(window.location.search);
+      return (params.get("type") as PokemonType) || "";
+    },
+  );
 
-  const [spawnSearch, setSpawnSearch] = useState<string>('');
+  const [spawnSearch, setSpawnSearch] = useState<string>("");
 
   useEffect(() => {
-    localStorage.setItem('bimuverse-lang', lang);
+    localStorage.setItem("bimuverse-lang", lang);
     document.documentElement.lang = lang;
   }, [lang]);
 
   // Sync URL query params for shareability & back button support
   useEffect(() => {
     const params = new URLSearchParams();
-    params.set('tab', activeTab);
-    if (activeTab === 'spawns' && spawnTypeFilter) {
-      params.set('type', spawnTypeFilter);
+    params.set("tab", activeTab);
+    if (activeTab === "spawns" && spawnTypeFilter) {
+      params.set("type", spawnTypeFilter);
     }
     const nextUrl = `${window.location.pathname}?${params.toString()}`;
-    window.history.replaceState(null, '', nextUrl);
+    window.history.replaceState(null, "", nextUrl);
   }, [activeTab, spawnTypeFilter]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setSpawnTypeFilter(type);
-    setActiveTab('spawns');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setActiveTab("spawns");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleJumpToPokemon = (name: string) => {
-    setSpawnTypeFilter('');
+    setSpawnTypeFilter("");
     setSpawnSearch(name);
-    setActiveTab('spawns');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setActiveTab("spawns");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const t = translations[lang];
@@ -76,7 +89,7 @@ export const App: React.FC = () => {
       />
 
       <main className="flex-1 pb-12">
-        {activeTab === 'spawns' ? (
+        {activeTab === "spawns" ? (
           <SpawnLookupPage
             spawns={typedSpawns}
             evolutionData={typedEvolutions}
@@ -87,7 +100,7 @@ export const App: React.FC = () => {
             onJumpToPokemon={handleJumpToPokemon}
             t={t}
           />
-        ) : activeTab === 'trainers' ? (
+        ) : activeTab === "trainers" ? (
           <TrainerScoutingPage
             trainersData={typedTrainers}
             evolutionData={typedEvolutions}
@@ -104,6 +117,21 @@ export const App: React.FC = () => {
           />
         )}
       </main>
+
+      <footer className="border-t border-slate-800/80 bg-slate-950/90">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
+          <span className="text-xs text-slate-500">{t.appTitle}</span>
+          <a
+            href={GITHUB_ISSUES_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-emerald-500/50 hover:bg-slate-800 hover:text-emerald-200"
+          >
+            <MessageSquare className="h-3.5 w-3.5" />
+            <span>{t.feedbackLabel}</span>
+          </a>
+        </div>
+      </footer>
     </div>
   );
 };

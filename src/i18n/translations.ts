@@ -135,6 +135,9 @@ export interface Translations {
   closeModal: string;
   clickToFindPokemon: string;
   evolutionLineLabel: string;
+
+  // Footer
+  feedbackLabel: string;
 }
 
 const RARITY_TH_MAP: Record<string, string> = {
@@ -351,6 +354,8 @@ const th: Translations = {
   closeModal: "ปิด",
   clickToFindPokemon: "คลิกเพื่อค้นหาโปเกม่อนตัวนี้",
   evolutionLineLabel: "สาย",
+
+  feedbackLabel: "แจ้งปัญหา / เสนอแนะ",
 };
 
 const en: Translations = {
@@ -529,6 +534,8 @@ const en: Translations = {
   closeModal: "Close",
   clickToFindPokemon: "Click to search this Pokémon",
   evolutionLineLabel: "Line",
+
+  feedbackLabel: "Report Issue / Feedback",
 };
 
 export const translations: Record<Language, Translations> = { th, en };
