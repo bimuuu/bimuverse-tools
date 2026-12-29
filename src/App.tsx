@@ -51,7 +51,17 @@ export const App: React.FC = () => {
 
   const [formsDexId, setFormsDexId] = useState<number | null>(() => {
     const params = new URLSearchParams(window.location.search);
-    return Number(params.get("pokemon")) || null;
+    return params.get("tab") === "forms"
+      ? Number(params.get("pokemon")) || null
+      : null;
+  });
+
+  // Pokémon whose details are open on the spawn page
+  const [spawnDetailId, setSpawnDetailId] = useState<number | null>(() => {
+    const params = new URLSearchParams(window.location.search);
+    return (params.get("tab") ?? "spawns") === "spawns"
+      ? Number(params.get("pokemon")) || null
+      : null;
   });
 
   const [trainerId, setTrainerId] = useState<string>(
@@ -70,6 +80,9 @@ export const App: React.FC = () => {
     if (activeTab === "spawns" && spawnTypeFilter) {
       params.set("type", spawnTypeFilter);
     }
+    if (activeTab === "spawns" && spawnDetailId) {
+      params.set("pokemon", String(spawnDetailId));
+    }
     if (activeTab === "forms" && formsDexId) {
       params.set("pokemon", String(formsDexId));
     }
@@ -78,7 +91,7 @@ export const App: React.FC = () => {
     }
     const nextUrl = `${window.location.pathname}?${params.toString()}`;
     window.history.replaceState(null, "", nextUrl);
-  }, [activeTab, spawnTypeFilter, formsDexId, trainerId]);
+  }, [activeTab, spawnTypeFilter, spawnDetailId, formsDexId, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setSpawnTypeFilter(type);
@@ -122,6 +135,9 @@ export const App: React.FC = () => {
             onTypeChange={setSpawnTypeFilter}
             onJumpToPokemon={handleJumpToPokemon}
             onOpenForms={handleOpenForms}
+            detailDexId={spawnDetailId}
+            onDetailChange={setSpawnDetailId}
+            lang={lang}
             t={t}
           />
         ) : activeTab === "forms" ? (

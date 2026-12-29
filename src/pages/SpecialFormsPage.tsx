@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Search, X } from 'lucide-react';
+import { ArrowLeft, MapPin, Search, X } from 'lucide-react';
 import type { Language, PokemonType, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import {
@@ -10,7 +10,7 @@ import {
 } from '../utils/specialForms';
 import { PokemonSprite, TypeBadge } from '../components/TypeBadge';
 import { SpecialFormBadges } from '../components/forms/SpecialFormBadges';
-import { SpecialFormDetail } from '../components/forms/SpecialFormDetail';
+import { PokemonDetail } from '../components/pokemon/PokemonDetail';
 
 interface SpecialFormsPageProps {
   spawns: SpawnEntry[];
@@ -120,16 +120,42 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
       </div>
 
       {selected ? (
-        <SpecialFormDetail
-          key={selected.pokemon.dexId}
-          pokemon={selected.pokemon}
-          special={selected.special}
-          onBack={() => select(null)}
-          onViewSpawn={() => onJumpToPokemon(selected.pokemon.name)}
-          onTypeClick={onJumpToSpawnType}
-          lang={lang}
-          t={t}
-        />
+        <div className="mx-auto max-w-3xl">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => select(null)}
+              className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm font-semibold text-slate-300 hover:bg-slate-800 hover:text-white cursor-pointer"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              {t.formsBack}
+            </button>
+            <button
+              type="button"
+              onClick={() => onJumpToPokemon(selected.pokemon.name)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:border-emerald-500/50 hover:bg-emerald-500/15 cursor-pointer"
+            >
+              <MapPin className="h-3.5 w-3.5" />
+              {t.formsViewSpawn}
+            </button>
+          </div>
+          <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 sm:p-5">
+            {!selected.special && (
+              <p className="mb-4 rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-2.5 text-sm text-slate-300">
+                {t.formsNone}
+              </p>
+            )}
+            <PokemonDetail
+              key={selected.pokemon.dexId}
+              pokemon={selected.pokemon}
+              special={selected.special}
+              startOnSpecial
+              onTypeClick={onJumpToSpawnType}
+              lang={lang}
+              t={t}
+            />
+          </div>
+        </div>
       ) : results.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 px-6 py-12 text-center text-sm text-slate-400">
           {t.noResults}

@@ -3,10 +3,9 @@
 // Usage: node scripts/extract-battle-forms.mjs "<path to the instance's minecraft folder>"
 import fs from 'node:fs';
 import path from 'node:path';
-import vm from 'node:vm';
-import zlib from 'node:zlib';
 import { attachBattleForms, trainerKey } from './lib/attach-battle-forms.mjs';
 import { computeRole } from './lib/compute-role.mjs';
+import { fetchSprite, findFile, findPacks, loadShowdownTable, norm, readZipJson, slugify, spriteCache } from './lib/modpack.mjs';
 
 const ROOT = process.cwd();
 const TRAINERS_PATH = path.join(ROOT, 'src', 'data', 'trainers.json');
@@ -30,59 +29,11 @@ if (!mcDir) {
   process.exit(1);
 }
 
-/** Minimal zip reader: returns [{ name, data }] for the entries accepted by `filter`. */
-function readZip(buf, filter) {
-  const eocd = buf.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
-  const total = buf.readUInt16LE(eocd + 10);
-  let pos = buf.readUInt32LE(eocd + 16);
-  const out = [];
-  for (let i = 0; i < total; i++) {
-    const method = buf.readUInt16LE(pos + 10);
-    const size = buf.readUInt32LE(pos + 20);
-    const nameLen = buf.readUInt16LE(pos + 28);
-    const extraLen = buf.readUInt16LE(pos + 30);
-    const commentLen = buf.readUInt16LE(pos + 32);
-    const local = buf.readUInt32LE(pos + 42);
-    const name = buf.toString('utf8', pos + 46, pos + 46 + nameLen);
-    pos += 46 + nameLen + extraLen + commentLen;
-    if (!filter(name)) continue;
-    const start = local + 30 + buf.readUInt16LE(local + 26) + buf.readUInt16LE(local + 28);
-    const raw = buf.subarray(start, start + size);
-    out.push({ name, data: method === 8 ? zlib.inflateRawSync(raw) : raw });
-  }
-  return out;
-}
-
-function readZipJson(file, filter) {
-  return readZip(fs.readFileSync(file), (n) => n.endsWith('.json') && filter(n)).map(({ name, data }) => ({
-    name,
-    json: JSON.parse(data.toString('utf8').replace(/^\uFEFF/, '')),
-  }));
-}
-
-function findFile(dir, pattern) {
-  const full = path.join(mcDir, dir);
-  const hits = fs.readdirSync(full).filter((f) => pattern.test(f));
-  if (hits.length !== 1) throw new Error(`Expected one file matching ${pattern} in ${full}, found ${hits.length}`);
-  return path.join(full, hits[0]);
-}
-
-const norm = (s) => String(s || '').toLowerCase().replace(/^\w+:/, '').replace(/[^a-z0-9]/g, '');
-const slugify = (s) => s.toLowerCase().replace(/['’.]/g, '').replace(/[\s_]+/g, '-');
-
-// Highest priority first: datapacks override mods.
-const packs = [
-  findFile('datapacks', /^COBBLEVERSE-DP-.*\.zip$/),
-  findFile('mods', /^mega_showdown-.*\.jar$/),
-  findFile('mods', /^zamega-.*\.jar$/),
-  findFile('mods', /^Cobblemon-fabric-.*\.jar$/),
-];
-
 const stones = new Map(); // item id -> { pokemons, aspect }
 const speciesForms = new Map(); // species -> forms, highest priority first
 const speciesInfo = new Map(); // species -> { name, dexId }
 const itemNames = new Map(); // normalized item id -> English name
-for (const pack of packs) {
+for (const pack of findPacks(mcDir)) {
   const entries = readZipJson(
     pack,
     (n) => /^data\/cobblemon\/species(_additions)?\//.test(n) || /^data\/\w+\/mega_showdown\/mega\//.test(n) || /^assets\/\w+\/lang\/en_us\.json$/.test(n)
@@ -137,23 +88,6 @@ function describeForm(form, kind, label) {
   return entry;
 }
 
-async function requestSprite(slug) {
-  const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${slug}`);
-  if (!res.ok && res.status !== 404) throw new Error(`PokéAPI HTTP ${res.status} for ${slug}`);
-  const sprites = res.ok ? (await res.json()).sprites : null;
-  return sprites?.front_default || sprites?.other?.['official-artwork']?.front_default || '';
-}
-
-const spriteCache = new Map(); // slug -> Promise<url>, so parallel lookups share one request
-async function fetchSprite(slugs) {
-  for (const slug of slugs) {
-    if (!spriteCache.has(slug)) spriteCache.set(slug, requestSprite(slug));
-    const url = await spriteCache.get(slug);
-    if (url) return url;
-  }
-  return '';
-}
-
 async function buildMega(mon, src) {
   const heldItem = [].concat(src.heldItem || [])[0] || '';
   const stone = stones.get(norm(heldItem));
@@ -199,20 +133,8 @@ function buildTera(src) {
   return type ? { kind: 'tera', label: 'Tera', types: [type] } : null;
 }
 
-// Battle rules bundled with Cobblemon (Showdown): item and move definitions.
-const showdownZip = readZip(
-  fs.readFileSync(findFile('mods', /^Cobblemon-fabric-.*\.jar$/)),
-  (n) => n === 'data/cobblemon/showdown.zip'
-)[0].data;
-
-function loadShowdownTable(file, exportName) {
-  const [entry] = readZip(showdownZip, (n) => n === file);
-  const module = { exports: {} };
-  vm.runInNewContext(entry.data.toString('utf8'), { module }, { filename: file });
-  return module.exports[exportName];
-}
-const showdownItems = loadShowdownTable('data/items.js', 'Items');
-const showdownMoves = loadShowdownTable('data/moves.js', 'Moves');
+const showdownItems = loadShowdownTable(mcDir, 'data/items.js', 'Items');
+const showdownMoves = loadShowdownTable(mcDir, 'data/moves.js', 'Moves');
 
 // Generic Z-Move per type, e.g. Fire -> Inferno Overdrive. Generic ones have a placeholder power of 1.
 const genericZMoves = new Map(
@@ -270,7 +192,7 @@ function buildZMove(mon, src) {
 const unusableCrystals = [];
 
 const aio = new Map(
-  readZipJson(findFile('datapacks', /Doctors AIO Series.*\.zip$/), (n) => n.startsWith('data/rctmod/trainers/')).map(
+  readZipJson(findFile(mcDir, 'datapacks', /Doctors AIO Series.*\.zip$/), (n) => n.startsWith('data/rctmod/trainers/')).map(
     ({ name, json }) => [path.posix.basename(name, '.json'), json]
   )
 );

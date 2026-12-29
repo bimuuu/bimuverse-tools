@@ -1,5 +1,5 @@
-import React from "react";
-import { ChevronRight, MapPin, Sparkles, Clock, Layers, GitBranch } from "lucide-react";
+import React, { useRef } from "react";
+import { BarChart3, ChevronRight, MapPin, Sparkles, Clock, Layers, GitBranch } from "lucide-react";
 import type { EvolutionNode, SpawnEntry, PokemonType } from "../../types";
 import type { Translations } from "../../i18n/translations";
 import { hasEvolution } from "../../utils/evolution";
@@ -12,6 +12,7 @@ import {
   CATEGORY_STYLES,
   getPokemonCategories,
 } from "../../utils/pokemonCategories";
+import { prefetchPokemonDetails } from "../../utils/pokemonDetails";
 import { getSpecialForms } from "../../utils/specialForms";
 import { SpecialFormBadges } from "../forms/SpecialFormBadges";
 import { PokemonSprite, TypeBadge } from "../TypeBadge";
@@ -37,12 +38,16 @@ const RARITY_STYLES: Record<string, string> = {
   Unknown: "border-slate-700 bg-slate-800/60 text-slate-400",
 };
 
+/** How long the mouse must rest on a card before its details load. */
+const PREFETCH_DELAY_MS = 120;
+
 interface SpawnCardProps {
   entry: SpawnEntry;
   evolutionChain: EvolutionNode | null;
   onOpenEvolution: (root: EvolutionNode, currentName: string) => void;
   onTypeClick: (type: PokemonType) => void;
   onOpenForms: (dexId: number) => void;
+  onOpenDetail: (dexId: number) => void;
   t: Translations;
 }
 
@@ -52,8 +57,21 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
   onOpenEvolution,
   onTypeClick,
   onOpenForms,
+  onOpenDetail,
   t,
 }) => {
+  const prefetchTimer = useRef<number>();
+  const cancelPrefetch = () => window.clearTimeout(prefetchTimer.current);
+  const schedulePrefetch = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse" || !entry.dexId) return;
+    const { dexId } = entry;
+    cancelPrefetch();
+    prefetchTimer.current = window.setTimeout(
+      () => prefetchPokemonDetails(dexId),
+      PREFETCH_DELAY_MS,
+    );
+  };
+
   const rarityClass = RARITY_STYLES[entry.rarity] || RARITY_STYLES.Unknown;
   const canEvolve = hasEvolution(evolutionChain);
   const bst = entry.baseStats ? getBaseStatTotal(entry.baseStats) : null;
@@ -62,7 +80,12 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
   const categories = getPokemonCategories(entry.name, entry.dexId);
 
   return (
-    <article className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 transition-all duration-150 hover:border-slate-700 hover:bg-slate-900">
+    // The details button stretches over the card; other controls sit above it (z-10).
+    <article
+      onPointerEnter={schedulePrefetch}
+      onPointerLeave={cancelPrefetch}
+      className="relative flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 transition-all duration-150 hover:border-slate-700 hover:bg-slate-900"
+    >
       {/* Top row: Sprite + Name + Rarity */}
       <div className="flex items-start gap-3">
         <div className="shrink-0 rounded-xl border border-slate-800 bg-slate-950/70 p-0.5">
@@ -104,7 +127,7 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
 
           {/* Types */}
           {entry.types.length > 0 && (
-            <div className="mt-2 flex flex-wrap gap-1.5">
+            <div className="relative z-10 mt-2 flex w-fit flex-wrap gap-1.5">
               {entry.types.map((type) => (
                 <TypeBadge
                   key={type}
@@ -138,7 +161,7 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
               onClick={() => onOpenForms(entry.dexId!)}
               title={t.formsViewDetail}
               aria-label={`${t.formsViewDetail}: ${entry.name}`}
-              className="mt-1.5 inline-flex flex-wrap items-center gap-1 rounded-md text-left hover:brightness-125 cursor-pointer"
+              className="relative z-10 mt-1.5 inline-flex flex-wrap items-center gap-1 rounded-md text-left hover:brightness-125 cursor-pointer"
             >
               <SpecialFormBadges entry={specialForms} />
               <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
@@ -237,12 +260,25 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
       )}
 
       {/* Evolution Chain Trigger */}
-      <div className="mt-auto border-t border-slate-800/70 pt-2.5 flex items-center justify-end">
+      <div className="mt-auto border-t border-slate-800/70 pt-2.5 flex items-center justify-between gap-2">
+        {entry.dexId ? (
+          <button
+            type="button"
+            onClick={() => onOpenDetail(entry.dexId!)}
+            aria-label={`${t.detailOpen}: ${entry.name}`}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-2.5 py-1 text-[11px] font-semibold text-violet-200 cursor-pointer after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-violet-400"
+          >
+            <BarChart3 className="h-3.5 w-3.5" />
+            <span>{t.detailOpen}</span>
+          </button>
+        ) : (
+          <span />
+        )}
         {canEvolve && evolutionChain ? (
           <button
             type="button"
             onClick={() => onOpenEvolution(evolutionChain, entry.name)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 transition-colors hover:border-emerald-500/50 hover:bg-emerald-500/15 hover:text-emerald-200 cursor-pointer"
+            className="relative z-10 inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 transition-colors hover:border-emerald-500/50 hover:bg-emerald-500/15 hover:text-emerald-200 cursor-pointer"
           >
             <GitBranch className="h-3.5 w-3.5" />
             <span>{t.viewEvolution}</span>

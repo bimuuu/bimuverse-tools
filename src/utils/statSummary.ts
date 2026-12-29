@@ -33,3 +33,15 @@ export function getStatRole(stats: BaseStats): StatRoleKey {
   if (maxOff >= 90 && (hp >= 85 || maxDef >= 85)) return 'bulky';
   return 'balanced';
 }
+
+/** Lowest and highest actual stat at a level: IV 0–31, EV 0–252 and any nature. */
+export function getStatRange(key: keyof BaseStats, base: number, level: number): [number, number] {
+  if (key === 'hp') {
+    if (base === 1) return [1, 1]; // Shedinja
+    const hp = (extra: number) => Math.floor(((2 * base + extra) * level) / 100) + level + 10;
+    return [hp(0), hp(31 + 63)];
+  }
+  const stat = (extra: number, nature: number) =>
+    Math.floor(((Math.floor(((2 * base + extra) * level) / 100) + 5) * nature) / 10);
+  return [stat(0, 9), stat(31 + 63, 11)];
+}

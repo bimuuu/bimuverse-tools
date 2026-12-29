@@ -1,0 +1,1 @@
+{"ev":{"def":1,"spd":1},"catchRate":3,"height":0.1,"weight":999.9,"eggGroups":["undiscovered"],"maleRatio":-1,"forms":[{"types":["psychic"],"baseStats":{"hp":43,"atk":29,"def":131,"spa":29,"spd":131,"spe":37},"abilities":["sturdy"],"hidden":[],"learnset":0}],"learnsets":[{"level":[[1,"cosmicpower"],[1,"teleport"],[1,"splash"]],"tm":["cosmicpower"]}]}

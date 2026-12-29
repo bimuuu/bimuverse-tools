@@ -3,6 +3,7 @@ import { Search, X, RotateCcw, SlidersHorizontal } from "lucide-react";
 import type {
   EvolutionDataset,
   EvolutionNode,
+  Language,
   PokemonCategory,
   PokemonType,
   SpawnEntry,
@@ -15,6 +16,7 @@ import {
 } from "../utils/pokemonCategories";
 import { getEvolutionChain } from "../utils/evolution";
 import { SpawnCard } from "../components/spawn/SpawnCard";
+import { PokemonDetailModal } from "../components/pokemon/PokemonDetailModal";
 import { EvolutionModal } from "../components/EvolutionModal";
 
 interface SpawnLookupPageProps {
@@ -26,6 +28,10 @@ interface SpawnLookupPageProps {
   onTypeChange: (type: PokemonType | "") => void;
   onJumpToPokemon: (name: string) => void;
   onOpenForms: (dexId: number) => void;
+  /** Pokémon whose details are open, if any. */
+  detailDexId: number | null;
+  onDetailChange: (dexId: number | null) => void;
+  lang: Language;
   t: Translations;
 }
 
@@ -56,6 +62,9 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   onTypeChange,
   onJumpToPokemon,
   onOpenForms,
+  detailDexId,
+  onDetailChange,
+  lang,
   t,
 }) => {
   const [selectedRarity, setSelectedRarity] = useState("");
@@ -157,6 +166,9 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   };
 
   const shown = filtered.slice(0, visibleCount);
+  const detailPokemon = detailDexId
+    ? spawns.find((s) => s.dexId === detailDexId)
+    : undefined;
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
@@ -481,6 +493,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
                 }
                 onTypeClick={(type) => onTypeChange(type)}
                 onOpenForms={onOpenForms}
+                onOpenDetail={onDetailChange}
                 t={t}
               />
             ))}
@@ -515,6 +528,19 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
             </div>
           )}
         </>
+      )}
+
+      {detailPokemon && (
+        <PokemonDetailModal
+          pokemon={detailPokemon}
+          onClose={() => onDetailChange(null)}
+          onTypeClick={(type) => {
+            onDetailChange(null);
+            onTypeChange(type);
+          }}
+          lang={lang}
+          t={t}
+        />
       )}
     </section>
   );

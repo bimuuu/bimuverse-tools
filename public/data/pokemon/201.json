@@ -1,0 +1,1 @@
+{"ev":{"atk":1,"spa":1},"catchRate":225,"height":0.5,"weight":5,"eggGroups":["undiscovered"],"maleRatio":-1,"forms":[{"types":["psychic"],"baseStats":{"hp":48,"atk":72,"def":48,"spa":72,"spd":48,"spe":48},"abilities":["levitate"],"hidden":[],"learnset":0}],"learnsets":[{"level":[[1,"hiddenpower"]]}]}

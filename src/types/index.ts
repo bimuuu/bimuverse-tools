@@ -130,6 +130,55 @@ export interface SignatureZMove {
   onlyForms?: string[];
 }
 
+export type MoveCategory = 'physical' | 'special' | 'status';
+export type MoveSource = 'level' | 'tm' | 'tutor' | 'egg' | 'legacy' | 'special' | 'form_change';
+
+/** Move ids by how they are learned; level-up moves are [level, id]. */
+export type Learnset = { level: [number, string][] } & Partial<Record<Exclude<MoveSource, 'level'>, string[]>>;
+
+export interface PokemonDetailForm {
+  /** Missing on the normal form. */
+  label?: string;
+  types: PokemonType[];
+  baseStats: BaseStats | null;
+  abilities: string[];
+  hidden: string[];
+  sprite?: string;
+  /** Index into PokemonDetails.learnsets. */
+  learnset: number;
+}
+
+/** public/data/pokemon/<dex>.json */
+export interface PokemonDetails {
+  ev: Partial<BaseStats>;
+  catchRate: number;
+  height: number;
+  weight: number;
+  eggGroups: string[];
+  /** Share of males, or -1 when genderless. */
+  maleRatio: number;
+  forms: PokemonDetailForm[];
+  learnsets: Learnset[];
+}
+
+export interface MoveInfo {
+  name: string;
+  desc: string;
+  type: PokemonType;
+  category: MoveCategory;
+  pp: number;
+  power?: number;
+  /** Missing when the move cannot miss. */
+  accuracy?: number;
+  priority?: number;
+}
+
+/** public/data/battle-data.json */
+export interface BattleData {
+  moves: Record<string, MoveInfo>;
+  abilities: Record<string, { name: string; desc: string }>;
+}
+
 export interface SpecialFormEntry {
   name: string;
   forms: SpecialForm[];

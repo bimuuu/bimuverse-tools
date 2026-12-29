@@ -1,4 +1,10 @@
-import type { Language, PokemonCategory, PokemonType } from "../types";
+import type {
+  Language,
+  MoveCategory,
+  MoveSource,
+  PokemonCategory,
+  PokemonType,
+} from "../types";
 
 export interface Translations {
   appTitle: string;
@@ -121,6 +127,41 @@ export interface Translations {
   abilityUnchanged: string;
   zFixedDamage: string;
   clearSearch: string;
+
+  // Pokémon details
+  detailOpen: string;
+  detailTabStats: string;
+  detailTabMoves: string;
+  detailsLoading: string;
+  detailsFailed: string;
+  retry: string;
+  statRangeLabel: string;
+  statRangeNote: (level: number) => string;
+  matchupTitle: string;
+  hiddenAbility: string;
+  moreInfoTitle: string;
+  evYieldLabel: string;
+  catchRateLabel: string;
+  sizeLabel: string;
+  eggGroupLabel: string;
+  genderLabel: string;
+  genderless: string;
+  movesSourceLabel: string;
+  moveSources: Record<MoveSource | "all", string>;
+  moveSearchPlaceholder: string;
+  moveAllTypes: string;
+  moveAllCategories: string;
+  moveCategoryLabel: string;
+  moveCategories: Record<MoveCategory, string>;
+  moveSortLabel: string;
+  moveSorts: Record<"default" | "power" | "name", string>;
+  movesCount: (count: number) => string;
+  movesNone: string;
+  movePower: string;
+  moveAccuracy: string;
+  moveLevel: (level: number) => string;
+  movePriority: (priority: number) => string;
+  stabHint: string;
   viewPaste: string;
   noTeamData: string;
   teamMembers: (count: number) => string;
@@ -379,6 +420,49 @@ const th: Translations = {
   abilityUnchanged: "เหมือนร่างปกติ",
   zFixedDamage: "ลด HP ที่เหลือของศัตรู 75%",
   clearSearch: "ล้างคำค้นหา",
+
+  detailOpen: "ค่าพลังและท่า",
+  detailTabStats: "ค่าพลัง",
+  detailTabMoves: "ท่า",
+  detailsLoading: "กำลังโหลดข้อมูล",
+  detailsFailed: "โหลดข้อมูลไม่สำเร็จ",
+  retry: "ลองใหม่",
+  statRangeLabel: "ค่าจริงที่",
+  statRangeNote: (level) => `ตัวเลขขวาคือค่าจริงต่ำสุด–สูงสุดที่ Lv.${level} ขึ้นกับ IV, EV และนิสัย`,
+  matchupTitle: "จุดอ่อนและความต้านทาน",
+  hiddenAbility: "อบิลิตี้ซ่อน",
+  moreInfoTitle: "ข้อมูลเพิ่มเติม",
+  evYieldLabel: "EV ที่ได้เมื่อล้ม",
+  catchRateLabel: "อัตราจับ (สูงสุด 255)",
+  sizeLabel: "ขนาด",
+  eggGroupLabel: "กลุ่มไข่",
+  genderLabel: "เพศ",
+  genderless: "ไม่มีเพศ",
+  movesSourceLabel: "วิธีเรียนท่า",
+  moveSources: {
+    all: "ทั้งหมด",
+    level: "เลเวล",
+    tm: "TM",
+    tutor: "Tutor",
+    egg: "Egg",
+    legacy: "Legacy",
+    special: "Star",
+    form_change: "เปลี่ยนร่าง",
+  },
+  moveSearchPlaceholder: "ค้นหาชื่อท่า...",
+  moveAllTypes: "ทุกธาตุ",
+  moveAllCategories: "ทุกประเภท",
+  moveCategoryLabel: "ประเภทท่า",
+  moveCategories: { physical: "กายภาพ", special: "พิเศษ", status: "สถานะ" },
+  moveSortLabel: "เรียงตาม",
+  moveSorts: { default: "เรียงตามปกติ", power: "แรงมากไปน้อย", name: "ชื่อ A–Z" },
+  movesCount: (count) => `${count} ท่า`,
+  movesNone: "ไม่พบท่าที่ตรงกับตัวกรอง",
+  movePower: "แรง",
+  moveAccuracy: "แม่น",
+  moveLevel: (level) => `Lv.${level}`,
+  movePriority: (priority) => `ลำดับความเร็วท่า ${priority > 0 ? "+" : ""}${priority}`,
+  stabHint: "ธาตุตรงกับตัวเอง แรงขึ้น ×1.5",
   viewPaste: "เปิด PokePaste",
   noTeamData: "ไม่มีข้อมูลทีมสำหรับเทรนเนอร์นี้",
   teamMembers: (count) => `${count} ตัว`,
@@ -600,6 +684,49 @@ const en: Translations = {
   abilityUnchanged: "Same as normal form",
   zFixedDamage: "Cuts the target's remaining HP by 75%",
   clearSearch: "Clear search",
+
+  detailOpen: "Stats & moves",
+  detailTabStats: "Stats",
+  detailTabMoves: "Moves",
+  detailsLoading: "Loading data",
+  detailsFailed: "Could not load the data",
+  retry: "Try again",
+  statRangeLabel: "Actual at",
+  statRangeNote: (level) => `Numbers on the right are the lowest–highest actual stat at Lv.${level}, depending on IVs, EVs and nature`,
+  matchupTitle: "Weaknesses and resistances",
+  hiddenAbility: "Hidden",
+  moreInfoTitle: "More information",
+  evYieldLabel: "EV yield",
+  catchRateLabel: "Catch rate (max 255)",
+  sizeLabel: "Size",
+  eggGroupLabel: "Egg groups",
+  genderLabel: "Gender",
+  genderless: "Genderless",
+  movesSourceLabel: "How moves are learned",
+  moveSources: {
+    all: "All",
+    level: "Level",
+    tm: "TM",
+    tutor: "Tutor",
+    egg: "Egg",
+    legacy: "Legacy",
+    special: "Star",
+    form_change: "Form change",
+  },
+  moveSearchPlaceholder: "Search moves...",
+  moveAllTypes: "All types",
+  moveAllCategories: "All categories",
+  moveCategoryLabel: "Move category",
+  moveCategories: { physical: "Physical", special: "Special", status: "Status" },
+  moveSortLabel: "Sort by",
+  moveSorts: { default: "Default order", power: "Strongest first", name: "Name A–Z" },
+  movesCount: (count) => `${count} moves`,
+  movesNone: "No moves match the filters",
+  movePower: "Pow",
+  moveAccuracy: "Acc",
+  moveLevel: (level) => `Lv.${level}`,
+  movePriority: (priority) => `Priority ${priority > 0 ? "+" : ""}${priority}`,
+  stabHint: "Matches its own type: ×1.5 damage",
   viewPaste: "Open PokePaste",
   noTeamData: "No team data available for this trainer",
   teamMembers: (count) => `${count} Pokémon`,

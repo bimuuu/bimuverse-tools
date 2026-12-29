@@ -1,0 +1,1 @@
+{"ev":{"hp":1},"catchRate":3,"height":0.2,"weight":0.1,"eggGroups":["undiscovered"],"maleRatio":-1,"forms":[{"types":["psychic"],"baseStats":{"hp":43,"atk":29,"def":31,"spa":29,"spd":31,"spe":37},"abilities":["unaware"],"hidden":[],"learnset":0}],"learnsets":[{"level":[[1,"splash"],[1,"teleport"]]}]}
