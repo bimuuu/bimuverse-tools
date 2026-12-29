@@ -3,6 +3,7 @@ node_modules/
 
 # Build output
 dist/
+*.tsbuildinfo
 
 # Logs
 *.log
@@ -18,8 +19,9 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 
-# Raw data fetch caches (generated locally by scripts/)
-scripts/cache/
+# Data tooling: only used locally to generate src/data and public/data
+/scripts/
+/client-data/
 
 # AI READ THIS
 prompt/
