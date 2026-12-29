@@ -1,6 +1,6 @@
 import React from 'react';
 import { Package, Sparkles, GitBranch } from 'lucide-react';
-import type { BattleFormKind, EvolutionNode, Language, PokemonType, TrainerPokemon } from '../../types';
+import type { BattleFormKind, EvolutionNode, Language, PokemonType, TrainerPokemon, ZMoveOption } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { getDefensiveWeaknesses } from '../../utils/typeEffectiveness';
 import { getBaseStatTotal } from '../../utils/statSummary';
@@ -13,7 +13,26 @@ const FORM_ACTIVE_STYLES: Record<BattleFormKind, string> = {
   dynamax: 'border-rose-500/70 bg-rose-500/20 text-rose-200',
   gmax: 'border-rose-500/70 bg-rose-500/20 text-rose-200',
   tera: 'border-cyan-500/70 bg-cyan-500/20 text-cyan-200',
+  zmove: 'border-amber-500/70 bg-amber-500/20 text-amber-200',
 };
+
+function formatHits(hits: ZMoveOption['hits']): string {
+  if (!hits) return '';
+  return ` ×${Array.isArray(hits) ? hits.join('–') : hits}`;
+}
+
+/** Bonus a status move gains as a Z-Move, e.g. "Def +1". */
+function describeZBonus(z: ZMoveOption, t: Translations): string {
+  if (z.boost) {
+    return Object.entries(z.boost)
+      .map(([stat, n]) => {
+        const label = stat === 'accuracy' ? t.accuracyLabel : t.statLabels[stat as keyof typeof t.statLabels];
+        return `${label ?? stat} ${formatDelta(n)}`;
+      })
+      .join(', ');
+  }
+  return z.effect ? t.zEffects[z.effect] ?? z.effect : t.zNoBonus;
+}
 
 const TYPE_DOT_COLORS: Record<PokemonType, string> = {
   normal: 'bg-stone-400',
@@ -127,7 +146,7 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
         </div>
       </div>
 
-      {/* Battle form switcher (Mega / Dynamax / Tera) */}
+      {/* Battle form switcher (Mega / Dynamax / Tera / Z-Move) */}
       {forms.length > 0 && (
         <div role="group" aria-label={t.battleFormLabel} className="flex flex-wrap gap-1.5">
           <button
@@ -252,6 +271,36 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
             );
           })}
         </div>
+        {activeForm?.zMoves && (
+          <div className="mt-2 flex flex-col gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/5 p-2 text-[11px]">
+            {activeForm.zMoves.map((z) => (
+              <div key={z.slot}>
+                <div className="flex flex-wrap items-center gap-x-1.5 text-slate-400">
+                  <span>{formatBattleTermName('move', mon.moves[z.slot])}</span>
+                  <span aria-hidden="true">→</span>
+                  <span className={`h-2 w-2 shrink-0 rounded-full ${TYPE_DOT_COLORS[z.type]}`} aria-hidden="true" />
+                  <span className="font-semibold text-amber-200">{z.name}</span>
+                </div>
+                {z.zPower !== undefined ? (
+                  <div className="text-slate-400">
+                    {t.zPowerLabel}:{' '}
+                    <span className="font-mono text-slate-200">
+                      {z.power || '—'}
+                      {formatHits(z.hits)}
+                    </span>{' '}
+                    → <span className="font-mono font-bold text-emerald-400">{z.zPower}</span>
+                    {z.power && !z.hits ? (
+                      <span className="font-mono text-emerald-400"> ({formatDelta(z.zPower - z.power)})</span>
+                    ) : null}
+                  </div>
+                ) : (
+                  <div className="text-emerald-400">{describeZBonus(z, t)}</div>
+                )}
+              </div>
+            ))}
+            <div className="text-[10px] text-slate-500">{t.zMoveNote}</div>
+          </div>
+        )}
       </div>
 
       {/* Compact Base Stats */}

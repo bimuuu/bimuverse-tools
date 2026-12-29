@@ -395,6 +395,24 @@
     }
    ]
   },
+  "4": {
+   "species": "Nihilego",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Continental Crush",
+       "type": "rock",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
+  },
   "5": {
    "species": "Diancie",
    "forms": [
@@ -433,6 +451,24 @@
     }
    ]
   },
+  "4": {
+   "species": "Terrakion",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "All-Out Pummeling",
+       "type": "fighting",
+       "power": 120,
+       "zPower": 190
+      }
+     ]
+    }
+   ]
+  },
   "5": {
    "species": "Lopunny",
    "forms": [
@@ -459,6 +495,31 @@
   }
  },
  "tough-gyms|hoenn|3": {
+  "2": {
+   "species": "Toxtricity",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Gigavolt Havoc",
+       "type": "electric",
+       "power": 80,
+       "zPower": 160
+      },
+      {
+       "slot": 3,
+       "name": "Gigavolt Havoc",
+       "type": "electric",
+       "power": 70,
+       "zPower": 140
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Electivire",
    "forms": [
@@ -508,6 +569,24 @@
     }
    ]
   },
+  "4": {
+   "species": "Blaziken",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 2,
+       "name": "Inferno Overdrive",
+       "type": "fire",
+       "power": 120,
+       "zPower": 190
+      }
+     ]
+    }
+   ]
+  },
   "5": {
    "species": "Camerupt",
    "forms": [
@@ -542,6 +621,24 @@
      "label": "Tera",
      "types": [
       "ghost"
+     ]
+    }
+   ]
+  },
+  "4": {
+   "species": "Porygon-Z",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Breakneck Blitz",
+       "type": "normal",
+       "power": 80,
+       "zPower": 160
+      }
      ]
     }
    ]
@@ -595,6 +692,24 @@
     }
    ]
   },
+  "4": {
+   "species": "Staraptor",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Supersonic Skystrike",
+       "type": "flying",
+       "power": 120,
+       "zPower": 190
+      }
+     ]
+    }
+   ]
+  },
   "5": {
    "species": "Flamigo",
    "forms": [
@@ -633,6 +748,30 @@
     }
    ]
   },
+  "4": {
+   "species": "Metagross",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Shattered Psyche",
+       "type": "psychic",
+       "power": 80,
+       "zPower": 160
+      },
+      {
+       "slot": 3,
+       "name": "Z-Agility",
+       "type": "psychic",
+       "effect": "clearnegativeboost"
+      }
+     ]
+    }
+   ]
+  },
   "5": {
    "species": "Armarouge",
    "forms": [
@@ -655,6 +794,24 @@
      "label": "Tera",
      "types": [
       "water"
+     ]
+    }
+   ]
+  },
+  "4": {
+   "species": "Greninja",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Hydro Vortex",
+       "type": "water",
+       "power": 110,
+       "zPower": 185
+      }
      ]
     }
    ]
@@ -720,9 +877,45 @@
      ]
     }
    ]
+  },
+  "4": {
+   "species": "Greninja",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Black Hole Eclipse",
+       "type": "dark",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
   }
  },
  "tough-gyms|hoenn|10": {
+  "3": {
+   "species": "Flutter Mane",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Never-Ending Nightmare",
+       "type": "ghost",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Banette",
    "forms": [
@@ -792,6 +985,19 @@
      "types": [
       "ice"
      ]
+    },
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Subzero Slammer",
+       "type": "ice",
+       "power": 70,
+       "zPower": 140
+      }
+     ]
     }
    ]
   }
@@ -805,6 +1011,24 @@
      "label": "Tera",
      "types": [
       "fire"
+     ]
+    }
+   ]
+  },
+  "4": {
+   "species": "Latios",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Devastating Drake",
+       "type": "dragon",
+       "power": 130,
+       "zPower": 195
+      }
      ]
     }
    ]
@@ -835,6 +1059,24 @@
   }
  },
  "tough-gyms|hoenn|13": {
+  "2": {
+   "species": "Heatran",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Inferno Overdrive",
+       "type": "fire",
+       "power": 100,
+       "zPower": 180
+      }
+     ]
+    }
+   ]
+  },
   "3": {
    "species": "Kingambit",
    "forms": [
@@ -908,9 +1150,45 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10035.png"
     }
    ]
+  },
+  "5": {
+   "species": "Togekiss",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Supersonic Skystrike",
+       "type": "flying",
+       "power": 75,
+       "zPower": 140
+      }
+     ]
+    }
+   ]
   }
  },
  "tough-gyms|johto|2": {
+  "1": {
+   "species": "Kleavor",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Continental Crush",
+       "type": "rock",
+       "power": 65,
+       "zPower": 120
+      }
+     ]
+    }
+   ]
+  },
   "3": {
    "species": "Scizor",
    "forms": [
@@ -984,6 +1262,24 @@
      ]
     }
    ]
+  },
+  "5": {
+   "species": "Porygon-Z",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Breakneck Blitz",
+       "type": "normal",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
   }
  },
  "tough-gyms|johto|4": {
@@ -1019,6 +1315,31 @@
      "label": "Tera",
      "types": [
       "fairy"
+     ]
+    }
+   ]
+  },
+  "5": {
+   "species": "Mimikyu",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Never-Ending Nightmare",
+       "type": "ghost",
+       "power": 70,
+       "zPower": 140
+      },
+      {
+       "slot": 2,
+       "name": "Never-Ending Nightmare",
+       "type": "ghost",
+       "power": 40,
+       "zPower": 100
+      }
      ]
     }
    ]
@@ -1060,6 +1381,24 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10054.png"
     }
    ]
+  },
+  "5": {
+   "species": "Kommo-o",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "All-Out Pummeling",
+       "type": "fighting",
+       "power": 120,
+       "zPower": 190
+      }
+     ]
+    }
+   ]
   }
  },
  "tough-gyms|johto|6": {
@@ -1071,6 +1410,24 @@
      "label": "Tera",
      "types": [
       "water"
+     ]
+    }
+   ]
+  },
+  "4": {
+   "species": "Aegislash",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Never-Ending Nightmare",
+       "type": "ghost",
+       "power": 80,
+       "zPower": 160
+      }
      ]
     }
    ]
@@ -1109,6 +1466,24 @@
      "label": "Tera",
      "types": [
       "ground"
+     ]
+    }
+   ]
+  },
+  "4": {
+   "species": "Froslass",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Subzero Slammer",
+       "type": "ice",
+       "power": 110,
+       "zPower": 185
+      }
      ]
     }
    ]
@@ -1172,11 +1547,53 @@
      "types": [
       "steel"
      ]
+    },
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Devastating Drake",
+       "type": "dragon",
+       "power": 110,
+       "zPower": 185
+      },
+      {
+       "slot": 3,
+       "name": "Z-Clangorous Soul",
+       "type": "dragon"
+      }
+     ]
     }
    ]
   }
  },
  "tough-gyms|johto|9": {
+  "3": {
+   "species": "Espeon",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Shattered Psyche",
+       "type": "psychic",
+       "power": 90,
+       "zPower": 175
+      },
+      {
+       "slot": 3,
+       "name": "Z-Calm Mind",
+       "type": "psychic",
+       "effect": "clearnegativeboost"
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Alakazam",
    "forms": [
@@ -1214,6 +1631,24 @@
   }
  },
  "tough-gyms|johto|10": {
+  "3": {
+   "species": "Overqwil",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Acid Downpour",
+       "type": "poison",
+       "power": 60,
+       "zPower": 120
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Gengar",
    "forms": [
@@ -1252,6 +1687,30 @@
   }
  },
  "tough-gyms|johto|11": {
+  "2": {
+   "species": "Kommo-o",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Devastating Drake",
+       "type": "dragon",
+       "power": 60,
+       "zPower": 120
+      },
+      {
+       "slot": 3,
+       "name": "Z-Dragon Dance",
+       "type": "dragon",
+       "effect": "clearnegativeboost"
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Hawlucha",
    "forms": [
@@ -1324,6 +1783,31 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10057.png"
     }
    ]
+  },
+  "5": {
+   "species": "Urshifu",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Black Hole Eclipse",
+       "type": "dark",
+       "power": 75,
+       "zPower": 140
+      },
+      {
+       "slot": 2,
+       "name": "Black Hole Eclipse",
+       "type": "dark",
+       "power": 70,
+       "zPower": 140
+      }
+     ]
+    }
+   ]
   }
  },
  "tough-gyms|johto|13": {
@@ -1335,6 +1819,24 @@
      "label": "Tera",
      "types": [
       "normal"
+     ]
+    }
+   ]
+  },
+  "2": {
+   "species": "Hydreigon",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Devastating Drake",
+       "type": "dragon",
+       "power": 130,
+       "zPower": 195
+      }
      ]
     }
    ]
@@ -1373,6 +1875,32 @@
      "label": "Tera",
      "types": [
       "flying"
+     ]
+    }
+   ]
+  },
+  "4": {
+   "species": "Tyranitar",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Continental Crush",
+       "type": "rock",
+       "power": 100,
+       "zPower": 180
+      },
+      {
+       "slot": 3,
+       "name": "Z-Stealth Rock",
+       "type": "rock",
+       "boost": {
+        "def": 1
+       }
+      }
      ]
     }
    ]
@@ -1438,6 +1966,24 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10064.png"
     }
    ]
+  },
+  "5": {
+   "species": "Primarina",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Hydro Vortex",
+       "type": "water",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
   }
  },
  "tough-gyms|kanto|3": {
@@ -1475,6 +2021,24 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10055.png"
     }
    ]
+  },
+  "5": {
+   "species": "Zapdos",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Gigavolt Havoc",
+       "type": "electric",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
   }
  },
  "tough-gyms|kanto|4": {
@@ -1510,6 +2074,24 @@
      "label": "Tera",
      "types": [
       "dark"
+     ]
+    }
+   ]
+  },
+  "5": {
+   "species": "Serperior",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Bloom Doom",
+       "type": "grass",
+       "power": 130,
+       "zPower": 195
+      }
      ]
     }
    ]
@@ -1551,6 +2133,24 @@
      ]
     }
    ]
+  },
+  "5": {
+   "species": "Nidoking",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Acid Downpour",
+       "type": "poison",
+       "power": 95,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
   }
  },
  "tough-gyms|kanto|6": {
@@ -1585,6 +2185,24 @@
      "label": "Tera",
      "types": [
       "psychic"
+     ]
+    }
+   ]
+  },
+  "5": {
+   "species": "Latios",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Shattered Psyche",
+       "type": "psychic",
+       "power": 90,
+       "zPower": 175
+      }
      ]
     }
    ]
@@ -1626,6 +2244,24 @@
      ]
     }
    ]
+  },
+  "5": {
+   "species": "Heatran",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Inferno Overdrive",
+       "type": "fire",
+       "power": 100,
+       "zPower": 180
+      }
+     ]
+    }
+   ]
   }
  },
  "tough-gyms|kanto|8": {
@@ -1653,6 +2289,24 @@
     }
    ]
   },
+  "4": {
+   "species": "Landorus-Therian",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Tectonic Rage",
+       "type": "ground",
+       "power": 100,
+       "zPower": 180
+      }
+     ]
+    }
+   ]
+  },
   "5": {
    "species": "Ursaluna",
    "forms": [
@@ -1667,6 +2321,31 @@
   }
  },
  "tough-gyms|kanto|9": {
+  "3": {
+   "species": "Weavile",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Subzero Slammer",
+       "type": "ice",
+       "power": 85,
+       "zPower": 160
+      },
+      {
+       "slot": 2,
+       "name": "Subzero Slammer",
+       "type": "ice",
+       "power": 40,
+       "zPower": 100
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Glaceon",
    "forms": [
@@ -1705,6 +2384,30 @@
   }
  },
  "tough-gyms|kanto|10": {
+  "2": {
+   "species": "Kommo-o",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Devastating Drake",
+       "type": "dragon",
+       "power": 60,
+       "zPower": 120
+      },
+      {
+       "slot": 3,
+       "name": "Z-Dragon Dance",
+       "type": "dragon",
+       "effect": "clearnegativeboost"
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Hawlucha",
    "forms": [
@@ -1767,6 +2470,31 @@
     }
    ]
   },
+  "3": {
+   "species": "Mimikyu",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Never-Ending Nightmare",
+       "type": "ghost",
+       "power": 70,
+       "zPower": 140
+      },
+      {
+       "slot": 2,
+       "name": "Never-Ending Nightmare",
+       "type": "ghost",
+       "power": 40,
+       "zPower": 100
+      }
+     ]
+    }
+   ]
+  },
   "5": {
    "species": "Dragapult",
    "forms": [
@@ -1789,6 +2517,30 @@
      "label": "Tera",
      "types": [
       "normal"
+     ]
+    }
+   ]
+  },
+  "4": {
+   "species": "Kommo-o",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Devastating Drake",
+       "type": "dragon",
+       "power": 80,
+       "zPower": 160
+      },
+      {
+       "slot": 3,
+       "name": "Z-Dragon Dance",
+       "type": "dragon",
+       "effect": "clearnegativeboost"
+      }
      ]
     }
    ]
@@ -1843,6 +2595,24 @@
     }
    ]
   },
+  "3": {
+   "species": "Nidoking",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Tectonic Rage",
+       "type": "ground",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Dragonite",
    "forms": [
@@ -1865,6 +2635,24 @@
      "label": "Tera",
      "types": [
       "electric"
+     ]
+    }
+   ]
+  },
+  "4": {
+   "species": "Tyrantrum",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Continental Crush",
+       "type": "rock",
+       "power": 150,
+       "zPower": 200
+      }
      ]
     }
    ]
@@ -1895,6 +2683,24 @@
   }
  },
  "tough-gyms|sinnoh|2": {
+  "3": {
+   "species": "Ogerpon",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Bloom Doom",
+       "type": "grass",
+       "power": 100,
+       "zPower": 180
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Kartana",
    "forms": [
@@ -1945,6 +2751,24 @@
     }
    ]
   },
+  "4": {
+   "species": "Gallade",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "All-Out Pummeling",
+       "type": "fighting",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
+  },
   "5": {
    "species": "Medicham",
    "forms": [
@@ -1983,6 +2807,24 @@
     }
    ]
   },
+  "4": {
+   "species": "Manaphy",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Hydro Vortex",
+       "type": "water",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
+  },
   "5": {
    "species": "Sharpedo",
    "forms": [
@@ -2009,6 +2851,24 @@
   }
  },
  "tough-gyms|sinnoh|5": {
+  "3": {
+   "species": "Blacephalon",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Never-Ending Nightmare",
+       "type": "ghost",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Mimikyu",
    "forms": [
@@ -2058,6 +2918,30 @@
     }
    ]
   },
+  "4": {
+   "species": "Aegislash",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Z-King's Shield",
+       "type": "steel",
+       "effect": "clearnegativeboost"
+      },
+      {
+       "slot": 1,
+       "name": "Corkscrew Crash",
+       "type": "steel",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
+  },
   "5": {
    "species": "Aggron",
    "forms": [
@@ -2095,6 +2979,32 @@
     }
    ]
   },
+  "4": {
+   "species": "Weavile",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Subzero Slammer",
+       "type": "ice",
+       "power": 20,
+       "zPower": 120,
+       "hits": 3
+      },
+      {
+       "slot": 3,
+       "name": "Subzero Slammer",
+       "type": "ice",
+       "power": 40,
+       "zPower": 100
+      }
+     ]
+    }
+   ]
+  },
   "5": {
    "species": "Glalie",
    "forms": [
@@ -2128,6 +3038,24 @@
      "label": "Tera",
      "types": [
       "ice"
+     ]
+    }
+   ]
+  },
+  "4": {
+   "species": "Zeraora",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Gigavolt Havoc",
+       "type": "electric",
+       "power": 100,
+       "zPower": 180
+      }
      ]
     }
    ]
@@ -2170,6 +3098,30 @@
     }
    ]
   },
+  "4": {
+   "species": "Volcarona",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Z-Quiver Dance",
+       "type": "bug",
+       "effect": "clearnegativeboost"
+      },
+      {
+       "slot": 1,
+       "name": "Savage Spin-Out",
+       "type": "bug",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
+  },
   "5": {
    "species": "Scizor",
    "forms": [
@@ -2196,6 +3148,24 @@
   }
  },
  "tough-gyms|sinnoh|10": {
+  "4": {
+   "species": "Landorus",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Tectonic Rage",
+       "type": "ground",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
+  },
   "5": {
    "species": "Swampert",
    "forms": [
@@ -2241,6 +3211,24 @@
     }
    ]
   },
+  "4": {
+   "species": "Blaziken",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 2,
+       "name": "Inferno Overdrive",
+       "type": "fire",
+       "power": 120,
+       "zPower": 190
+      }
+     ]
+    }
+   ]
+  },
   "5": {
    "species": "Charizard",
    "forms": [
@@ -2267,6 +3255,30 @@
   }
  },
  "tough-gyms|sinnoh|12": {
+  "3": {
+   "species": "Espathra",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Z-Calm Mind",
+       "type": "psychic",
+       "effect": "clearnegativeboost"
+      },
+      {
+       "slot": 1,
+       "name": "Shattered Psyche",
+       "type": "psychic",
+       "power": 20,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Necrozma",
    "forms": [
@@ -2325,6 +3337,24 @@
      ],
      "ability": "adaptability",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10059.png"
+    }
+   ]
+  },
+  "4": {
+   "species": "Togekiss",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 2,
+       "name": "Twinkle Tackle",
+       "type": "fairy",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
     }
    ]
   },
@@ -2392,6 +3422,24 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10214.png"
     }
    ]
+  },
+  "5": {
+   "species": "Nihilego",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Continental Crush",
+       "type": "rock",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode|hoenn|2": {
@@ -2444,6 +3492,31 @@
      }
     }
    ]
+  },
+  "5": {
+   "species": "Terrakion",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "All-Out Pummeling",
+       "type": "fighting",
+       "power": 120,
+       "zPower": 190
+      },
+      {
+       "slot": 2,
+       "name": "All-Out Pummeling",
+       "type": "fighting",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode|hoenn|3": {
@@ -2490,6 +3563,24 @@
       "boosted": 285,
       "multiplier": 1.5
      }
+    }
+   ]
+  },
+  "5": {
+   "species": "Zeraora",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Gigavolt Havoc",
+       "type": "electric",
+       "power": 100,
+       "zPower": 180
+      }
+     ]
     }
    ]
   }
@@ -2545,6 +3636,24 @@
      ]
     }
    ]
+  },
+  "5": {
+   "species": "Talonflame",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Inferno Overdrive",
+       "type": "fire",
+       "power": 120,
+       "zPower": 190
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode|hoenn|5": {
@@ -2597,6 +3706,30 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10206.png"
     }
    ]
+  },
+  "3": {
+   "species": "Porygon-Z",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Breakneck Blitz",
+       "type": "normal",
+       "power": 80,
+       "zPower": 160
+      },
+      {
+       "slot": 3,
+       "name": "Z-Protect",
+       "type": "normal",
+       "effect": "clearnegativeboost"
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode|hoenn|6": {
@@ -2635,6 +3768,30 @@
      ],
      "ability": "pixilate",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10067.png"
+    }
+   ]
+  },
+  "2": {
+   "species": "Moltres",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Supersonic Skystrike",
+       "type": "flying",
+       "power": 110,
+       "zPower": 185
+      },
+      {
+       "slot": 2,
+       "name": "Z-Tailwind",
+       "type": "flying",
+       "effect": "crit2"
+      }
+     ]
     }
    ]
   },
@@ -2687,6 +3844,30 @@
       "boosted": 688,
       "multiplier": 1.5
      }
+    }
+   ]
+  },
+  "4": {
+   "species": "Espathra",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Shattered Psyche",
+       "type": "psychic",
+       "power": 80,
+       "zPower": 160
+      },
+      {
+       "slot": 2,
+       "name": "Z-Calm Mind",
+       "type": "psychic",
+       "effect": "clearnegativeboost"
+      }
+     ]
     }
    ]
   },
@@ -2750,6 +3931,24 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10294.png"
     }
    ]
+  },
+  "4": {
+   "species": "Milotic",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Hydro Vortex",
+       "type": "water",
+       "power": 110,
+       "zPower": 185
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode|hoenn|9": {
@@ -2774,6 +3973,24 @@
      ],
      "ability": "strongjaw",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10070.png"
+    }
+   ]
+  },
+  "1": {
+   "species": "Hoopa-Unbound",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Black Hole Eclipse",
+       "type": "dark",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
     }
    ]
   },
@@ -2850,6 +4067,24 @@
      }
     }
    ]
+  },
+  "4": {
+   "species": "Blacephalon",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Never-Ending Nightmare",
+       "type": "ghost",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode|hoenn|11": {
@@ -2899,6 +4134,24 @@
       "boosted": 816,
       "multiplier": 1.5
      }
+    }
+   ]
+  },
+  "4": {
+   "species": "Chien-Pao",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Subzero Slammer",
+       "type": "ice",
+       "power": 85,
+       "zPower": 160
+      }
+     ]
     }
    ]
   }
@@ -2953,6 +4206,24 @@
      }
     }
    ]
+  },
+  "3": {
+   "species": "Haxorus",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Devastating Drake",
+       "type": "dragon",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode|hoenn|13": {
@@ -2992,6 +4263,24 @@
       "multiplier": 1.5
      },
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10208.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Archaludon",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Corkscrew Crash",
+       "type": "steel",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
     }
    ]
   },
@@ -3045,6 +4334,24 @@
      ],
      "ability": "noguard",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10073.png"
+    }
+   ]
+  },
+  "4": {
+   "species": "Togekiss",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Supersonic Skystrike",
+       "type": "flying",
+       "power": 75,
+       "zPower": 140
+      }
+     ]
     }
    ]
   },
@@ -3112,6 +4419,24 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10198.png"
     }
    ]
+  },
+  "4": {
+   "species": "Kleavor",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Savage Spin-Out",
+       "type": "bug",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode|johto|3": {
@@ -3146,6 +4471,30 @@
      "label": "Tera",
      "types": [
       "normal"
+     ]
+    }
+   ]
+  },
+  "4": {
+   "species": "Porygon-Z",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Breakneck Blitz",
+       "type": "normal",
+       "power": 80,
+       "zPower": 160
+      },
+      {
+       "slot": 3,
+       "name": "Z-Protect",
+       "type": "normal",
+       "effect": "clearnegativeboost"
+      }
      ]
     }
    ]
@@ -3198,6 +4547,24 @@
      "label": "Tera",
      "types": [
       "ghost"
+     ]
+    }
+   ]
+  },
+  "3": {
+   "species": "Gholdengo",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Never-Ending Nightmare",
+       "type": "ghost",
+       "power": 80,
+       "zPower": 160
+      }
      ]
     }
    ]
@@ -3268,6 +4635,24 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10050.png"
     }
    ]
+  },
+  "4": {
+   "species": "Flamigo",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "All-Out Pummeling",
+       "type": "fighting",
+       "power": 120,
+       "zPower": 190
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode|johto|6": {
@@ -3307,6 +4692,24 @@
      ],
      "ability": "sandforce",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10072.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Tinkaton",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Corkscrew Crash",
+       "type": "steel",
+       "power": 160,
+       "zPower": 200
+      }
+     ]
     }
    ]
   },
@@ -3360,6 +4763,24 @@
       "multiplier": 1.5
      },
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10204.png"
+    }
+   ]
+  },
+  "4": {
+   "species": "Kyurem-White",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Subzero Slammer",
+       "type": "ice",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
     }
    ]
   },
@@ -3427,6 +4848,24 @@
      ]
     }
    ]
+  },
+  "4": {
+   "species": "Kingdra",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Devastating Drake",
+       "type": "dragon",
+       "power": 130,
+       "zPower": 195
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode|johto|9": {
@@ -3479,6 +4918,24 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10037.png"
     }
    ]
+  },
+  "4": {
+   "species": "Necrozma-Dusk-Mane",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Searing Sunraze Smash",
+       "type": "steel",
+       "power": 100,
+       "zPower": 200
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode|johto|10": {
@@ -3521,6 +4978,24 @@
     }
    ]
   },
+  "2": {
+   "species": "Eternatus",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Acid Downpour",
+       "type": "poison",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
+  },
   "3": {
    "species": "Overqwil",
    "forms": [
@@ -3558,6 +5033,24 @@
       "boosted": 768,
       "multiplier": 1.5
      }
+    }
+   ]
+  },
+  "4": {
+   "species": "Sneasler",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "All-Out Pummeling",
+       "type": "fighting",
+       "power": 120,
+       "zPower": 190
+      }
+     ]
     }
    ]
   },
@@ -3616,6 +5109,24 @@
      ],
      "ability": "sandstream",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10049.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Hydreigon",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Black Hole Eclipse",
+       "type": "dark",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
     }
    ]
   },
@@ -3686,6 +5197,24 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10217.png"
     }
    ]
+  },
+  "5": {
+   "species": "Garchomp",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Devastating Drake",
+       "type": "dragon",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode|kanto|1": {
@@ -3739,6 +5268,31 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10215.png"
     }
    ]
+  },
+  "5": {
+   "species": "Rhyperior",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Continental Crush",
+       "type": "rock",
+       "power": 75,
+       "zPower": 140
+      },
+      {
+       "slot": 2,
+       "name": "Continental Crush",
+       "type": "rock",
+       "power": 100,
+       "zPower": 180
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode|kanto|2": {
@@ -3778,6 +5332,24 @@
      ],
      "ability": "moldbreaker",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10041.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Primarina",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Oceanic Operetta",
+       "type": "water",
+       "power": 90,
+       "zPower": 195
+      }
+     ]
     }
    ]
   },
@@ -3844,6 +5416,24 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10219.png"
     }
    ]
+  },
+  "4": {
+   "species": "Kilowattrel",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Gigavolt Havoc",
+       "type": "electric",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode|kanto|4": {
@@ -3886,6 +5476,24 @@
     }
    ]
   },
+  "4": {
+   "species": "Lilligant-Hisui",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Bloom Doom",
+       "type": "grass",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
+  },
   "5": {
    "species": "Ogerpon-Hearthflame",
    "forms": [
@@ -3912,6 +5520,24 @@
       "multiplier": 1.5
      },
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10202.png"
+    }
+   ]
+  },
+  "1": {
+   "species": "Naganadel",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Acid Downpour",
+       "type": "poison",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
     }
    ]
   },
@@ -3988,6 +5614,24 @@
     }
    ]
   },
+  "4": {
+   "species": "Armarouge",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Shattered Psyche",
+       "type": "psychic",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
+  },
   "5": {
    "species": "Farigiraf",
    "forms": [
@@ -4052,9 +5696,45 @@
      ]
     }
    ]
+  },
+  "5": {
+   "species": "Heatran",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Inferno Overdrive",
+       "type": "fire",
+       "power": 95,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode|kanto|8": {
+  "0": {
+   "species": "Landorus-Therian",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Tectonic Rage",
+       "type": "ground",
+       "power": 75,
+       "zPower": 140
+      }
+     ]
+    }
+   ]
+  },
   "2": {
    "species": "Sandaconda",
    "forms": [
@@ -4142,6 +5822,24 @@
     }
    ]
   },
+  "3": {
+   "species": "Baxcalibur",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Subzero Slammer",
+       "type": "ice",
+       "power": 85,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Kyurem-Black",
    "forms": [
@@ -4206,6 +5904,32 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10059.png"
     }
    ]
+  },
+  "3": {
+   "species": "Annihilape",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "All-Out Pummeling",
+       "type": "fighting",
+       "power": 75,
+       "zPower": 140
+      },
+      {
+       "slot": 2,
+       "name": "Z-Bulk Up",
+       "type": "fighting",
+       "boost": {
+        "atk": 1
+       }
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode|kanto|11": {
@@ -4232,6 +5956,24 @@
      "label": "Tera",
      "types": [
       "ghost"
+     ]
+    }
+   ]
+  },
+  "2": {
+   "species": "Dragapult",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Never-Ending Nightmare",
+       "type": "ghost",
+       "power": 90,
+       "zPower": 175
+      }
      ]
     }
    ]
@@ -4293,6 +6035,24 @@
     }
    ]
   },
+  "2": {
+   "species": "Kommo-o",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Clangorous Soulblaze",
+       "type": "dragon",
+       "power": 110,
+       "zPower": 185
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Reshiram",
    "forms": [
@@ -4342,6 +6102,24 @@
       "multiplier": 1.5
      },
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10206.png"
+    }
+   ]
+  },
+  "4": {
+   "species": "Eternatus",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Acid Downpour",
+       "type": "poison",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
     }
    ]
   },
@@ -4397,6 +6175,24 @@
     }
    ]
   },
+  "4": {
+   "species": "Tyrantrum",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Continental Crush",
+       "type": "rock",
+       "power": 75,
+       "zPower": 140
+      }
+     ]
+    }
+   ]
+  },
   "5": {
    "species": "Iron Thorns",
    "forms": [
@@ -4444,6 +6240,24 @@
      ],
      "ability": "megasol",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10282.png"
+    }
+   ]
+  },
+  "4": {
+   "species": "Kartana",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Bloom Doom",
+       "type": "grass",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
     }
    ]
   },
@@ -4512,6 +6326,24 @@
      }
     }
    ]
+  },
+  "5": {
+   "species": "Gallade",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "All-Out Pummeling",
+       "type": "fighting",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode|sinnoh|4": {
@@ -4565,9 +6397,45 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10283.png"
     }
    ]
+  },
+  "5": {
+   "species": "Ludicolo",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Hydro Vortex",
+       "type": "water",
+       "power": 110,
+       "zPower": 185
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode|sinnoh|5": {
+  "1": {
+   "species": "Mismagius",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Never-Ending Nightmare",
+       "type": "ghost",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
+  },
   "3": {
    "species": "Chandelure",
    "forms": [
@@ -4654,6 +6522,24 @@
     }
    ]
   },
+  "4": {
+   "species": "Heatran",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Corkscrew Crash",
+       "type": "steel",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
+  },
   "5": {
    "species": "Iron Treads",
    "forms": [
@@ -4703,6 +6589,32 @@
       "boosted": 579,
       "multiplier": 1.5
      }
+    }
+   ]
+  },
+  "3": {
+   "species": "Weavile",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Subzero Slammer",
+       "type": "ice",
+       "power": 20,
+       "zPower": 120,
+       "hits": 3
+      },
+      {
+       "slot": 3,
+       "name": "Subzero Slammer",
+       "type": "ice",
+       "power": 40,
+       "zPower": 100
+      }
+     ]
     }
    ]
   },
@@ -4764,6 +6676,24 @@
      }
     }
    ]
+  },
+  "4": {
+   "species": "Iron Hands",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Gigavolt Havoc",
+       "type": "electric",
+       "power": 100,
+       "zPower": 180
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode|sinnoh|9": {
@@ -4802,6 +6732,30 @@
       "boosted": 627,
       "multiplier": 1.5
      }
+    }
+   ]
+  },
+  "3": {
+   "species": "Volcarona",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Z-Quiver Dance",
+       "type": "bug",
+       "effect": "clearnegativeboost"
+      },
+      {
+       "slot": 1,
+       "name": "Savage Spin-Out",
+       "type": "bug",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
     }
    ]
   },
@@ -4854,6 +6808,24 @@
       "boosted": 558,
       "multiplier": 1.5
      }
+    }
+   ]
+  },
+  "3": {
+   "species": "Groudon",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Tectonic Rage",
+       "type": "ground",
+       "power": 120,
+       "zPower": 190
+      }
+     ]
     }
    ]
   },
@@ -4917,9 +6889,45 @@
      ]
     }
    ]
+  },
+  "5": {
+   "species": "Infernape",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 2,
+       "name": "Inferno Overdrive",
+       "type": "fire",
+       "power": 120,
+       "zPower": 190
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode|sinnoh|12": {
+  "2": {
+   "species": "Necrozma-Dawn-Wings",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Menacing Moonraze Maelstrom",
+       "type": "ghost",
+       "power": 100,
+       "zPower": 200
+      }
+     ]
+    }
+   ]
+  },
   "3": {
    "species": "Cresselia",
    "forms": [
@@ -5010,6 +7018,24 @@
     }
    ]
   },
+  "3": {
+   "species": "Darkrai",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Black Hole Eclipse",
+       "type": "dark",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Kyogre",
    "forms": [
@@ -5074,6 +7100,24 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10215.png"
     }
    ]
+  },
+  "4": {
+   "species": "Glimmora",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Continental Crush",
+       "type": "rock",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
   }
  },
  "tough-triples|hoenn|2": {
@@ -5110,6 +7154,24 @@
      ],
      "ability": "scrappy",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10088.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Heracross",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "All-Out Pummeling",
+       "type": "fighting",
+       "power": 120,
+       "zPower": 190
+      }
+     ]
     }
    ]
   },
@@ -5160,6 +7222,24 @@
      "label": "Tera",
      "types": [
       "electric"
+     ]
+    }
+   ]
+  },
+  "3": {
+   "species": "Zeraora",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Gigavolt Havoc",
+       "type": "electric",
+       "power": 100,
+       "zPower": 180
+      }
      ]
     }
    ]
@@ -5216,6 +7296,24 @@
     }
    ]
   },
+  "4": {
+   "species": "Blaziken",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Inferno Overdrive",
+       "type": "fire",
+       "power": 120,
+       "zPower": 190
+      }
+     ]
+    }
+   ]
+  },
   "5": {
    "species": "Centiskorch",
    "forms": [
@@ -5253,6 +7351,30 @@
      ],
      "ability": "parentalbond",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10039.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Porygon-Z",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Breakneck Blitz",
+       "type": "normal",
+       "power": 80,
+       "zPower": 160
+      },
+      {
+       "slot": 3,
+       "name": "Z-Protect",
+       "type": "normal",
+       "effect": "clearnegativeboost"
+      }
+     ]
     }
    ]
   },
@@ -5316,6 +7438,24 @@
     }
    ]
   },
+  "4": {
+   "species": "Hawlucha",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Supersonic Skystrike",
+       "type": "flying",
+       "power": 120,
+       "zPower": 190
+      }
+     ]
+    }
+   ]
+  },
   "5": {
    "species": "Swellow",
    "forms": [
@@ -5353,6 +7493,24 @@
      ],
      "ability": "toughclaws",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10076.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Latias",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Shattered Psyche",
+       "type": "psychic",
+       "power": 95,
+       "zPower": 175
+      }
+     ]
     }
    ]
   },
@@ -5420,6 +7578,24 @@
     }
    ]
   },
+  "3": {
+   "species": "Greninja",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Hydro Vortex",
+       "type": "water",
+       "power": 110,
+       "zPower": 185
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Kyogre",
    "forms": [
@@ -5457,6 +7633,31 @@
      ],
      "ability": "strongjaw",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10070.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Absol",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Black Hole Eclipse",
+       "type": "dark",
+       "power": 65,
+       "zPower": 120
+      },
+      {
+       "slot": 1,
+       "name": "Black Hole Eclipse",
+       "type": "dark",
+       "power": 70,
+       "zPower": 140
+      }
+     ]
     }
    ]
   },
@@ -5520,6 +7721,24 @@
     }
    ]
   },
+  "3": {
+   "species": "Marshadow",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Soul-Stealing 7-Star Strike",
+       "type": "ghost",
+       "power": 90,
+       "zPower": 195
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Cofagrigus",
    "forms": [
@@ -5556,6 +7775,32 @@
      ],
      "ability": "refrigerate",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10074.png"
+    }
+   ]
+  },
+  "2": {
+   "species": "Weavile",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Subzero Slammer",
+       "type": "ice",
+       "power": 20,
+       "zPower": 120,
+       "hits": 3
+      },
+      {
+       "slot": 3,
+       "name": "Subzero Slammer",
+       "type": "ice",
+       "power": 40,
+       "zPower": 100
+      }
+     ]
     }
    ]
   },
@@ -5623,6 +7868,25 @@
     }
    ]
   },
+  "3": {
+   "species": "Dragapult",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Devastating Drake",
+       "type": "dragon",
+       "power": 50,
+       "zPower": 100,
+       "hits": 2
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Tyrantrum",
    "forms": [
@@ -5659,6 +7923,24 @@
      ],
      "ability": "filter",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10053.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Heatran",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Corkscrew Crash",
+       "type": "steel",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
     }
    ]
   },
@@ -5727,6 +8009,24 @@
     }
    ]
   },
+  "3": {
+   "species": "Noivern",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Supersonic Skystrike",
+       "type": "flying",
+       "power": 110,
+       "zPower": 185
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Corviknight",
    "forms": [
@@ -5783,6 +8083,30 @@
     }
    ]
   },
+  "3": {
+   "species": "Volcarona",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Z-Quiver Dance",
+       "type": "bug",
+       "effect": "clearnegativeboost"
+      },
+      {
+       "slot": 1,
+       "name": "Savage Spin-Out",
+       "type": "bug",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Lokix",
    "forms": [
@@ -5832,6 +8156,30 @@
      ],
      "ability": "parentalbond",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10039.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Bewear",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Breakneck Blitz",
+       "type": "normal",
+       "power": 120,
+       "zPower": 190
+      },
+      {
+       "slot": 3,
+       "name": "Z-Protect",
+       "type": "normal",
+       "effect": "clearnegativeboost"
+      }
+     ]
     }
    ]
   },
@@ -5898,6 +8246,24 @@
      }
     }
    ]
+  },
+  "4": {
+   "species": "Ceruledge",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Never-Ending Nightmare",
+       "type": "ghost",
+       "power": 110,
+       "zPower": 185
+      }
+     ]
+    }
+   ]
   }
  },
  "tough-triples|johto|5": {
@@ -5922,6 +8288,24 @@
      ],
      "ability": "purepower",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10054.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Sneasler",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "All-Out Pummeling",
+       "type": "fighting",
+       "power": 120,
+       "zPower": 190
+      }
+     ]
     }
    ]
   },
@@ -5992,6 +8376,24 @@
     }
    ]
   },
+  "4": {
+   "species": "Kingambit",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Corkscrew Crash",
+       "type": "steel",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
+  },
   "5": {
    "species": "Tinkaton",
    "forms": [
@@ -6023,6 +8425,24 @@
      "role": "Fast Special",
      "ability": "snowwarning",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10285.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Chien-Pao",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Subzero Slammer",
+       "type": "ice",
+       "power": 85,
+       "zPower": 160
+      }
+     ]
     }
    ]
   },
@@ -6090,6 +8510,24 @@
     }
    ]
   },
+  "3": {
+   "species": "Kingdra",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Devastating Drake",
+       "type": "dragon",
+       "power": 130,
+       "zPower": 195
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Hydrapple",
    "forms": [
@@ -6127,6 +8565,24 @@
      ],
      "ability": "shellarmor",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10071.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Gallade",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Shattered Psyche",
+       "type": "psychic",
+       "power": 70,
+       "zPower": 140
+      }
+     ]
     }
    ]
   },
@@ -6180,6 +8636,24 @@
      ],
      "ability": "adaptability",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10090.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Dragalge",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Acid Downpour",
+       "type": "poison",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
     }
    ]
   },
@@ -6248,6 +8722,24 @@
     }
    ]
   },
+  "4": {
+   "species": "Urshifu",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "All-Out Pummeling",
+       "type": "fighting",
+       "power": 120,
+       "zPower": 190
+      }
+     ]
+    }
+   ]
+  },
   "5": {
    "species": "Emboar",
    "forms": [
@@ -6285,6 +8777,24 @@
      ],
      "ability": "solarpower",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10048.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Hydreigon",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Black Hole Eclipse",
+       "type": "dark",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
     }
    ]
   },
@@ -6367,6 +8877,24 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10196.png"
     }
    ]
+  },
+  "4": {
+   "species": "Salamence",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Devastating Drake",
+       "type": "dragon",
+       "power": 130,
+       "zPower": 195
+      }
+     ]
+    }
+   ]
   }
  },
  "tough-triples|kanto|1": {
@@ -6391,6 +8919,31 @@
      ],
      "ability": "toughclaws",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10042.png"
+    }
+   ]
+  },
+  "2": {
+   "species": "Lycanroc-Dusk",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Continental Crush",
+       "type": "rock",
+       "power": 100,
+       "zPower": 180
+      },
+      {
+       "slot": 1,
+       "name": "Continental Crush",
+       "type": "rock",
+       "power": 40,
+       "zPower": 100
+      }
+     ]
     }
    ]
   },
@@ -6423,6 +8976,31 @@
   }
  },
  "tough-triples|kanto|2": {
+  "0": {
+   "species": "Kingdra",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Hydro Vortex",
+       "type": "water",
+       "power": 110,
+       "zPower": 185
+      },
+      {
+       "slot": 2,
+       "name": "Hydro Vortex",
+       "type": "water",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
+  },
   "3": {
    "species": "Inteleon",
    "forms": [
@@ -6486,6 +9064,24 @@
       "boosted": 250,
       "multiplier": 1.5
      }
+    }
+   ]
+  },
+  "3": {
+   "species": "Zapdos",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Gigavolt Havoc",
+       "type": "electric",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
     }
    ]
   },
@@ -6566,6 +9162,24 @@
     }
    ]
   },
+  "4": {
+   "species": "Decidueye",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Sinister Arrow Raid",
+       "type": "ghost",
+       "power": 80,
+       "zPower": 180
+      }
+     ]
+    }
+   ]
+  },
   "5": {
    "species": "Brute Bonnet",
    "forms": [
@@ -6601,6 +9215,24 @@
      ],
      "ability": "shadowtag",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10038.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Nidoking",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Acid Downpour",
+       "type": "poison",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
     }
    ]
   },
@@ -6641,6 +9273,32 @@
      "label": "Tera",
      "types": [
       "fairy"
+     ]
+    }
+   ]
+  },
+  "2": {
+   "species": "Reuniclus",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Shattered Psyche",
+       "type": "psychic",
+       "power": 80,
+       "zPower": 160
+      },
+      {
+       "slot": 2,
+       "name": "Z-Trick Room",
+       "type": "psychic",
+       "boost": {
+        "accuracy": 1
+       }
+      }
      ]
     }
    ]
@@ -6706,6 +9364,24 @@
      ],
      "ability": "drought",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10035.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Volcarona",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Inferno Overdrive",
+       "type": "fire",
+       "power": 95,
+       "zPower": 175
+      }
+     ]
     }
    ]
   },
@@ -6786,6 +9462,24 @@
      }
     }
    ]
+  },
+  "5": {
+   "species": "Mewtwo",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Shattered Psyche",
+       "type": "psychic",
+       "power": 100,
+       "zPower": 180
+      }
+     ]
+    }
+   ]
   }
  },
  "tough-triples|kanto|9": {
@@ -6801,6 +9495,28 @@
       "multiplier": 1.5
      },
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10204.png"
+    }
+   ]
+  },
+  "2": {
+   "species": "Cloyster",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Subzero Slammer",
+       "type": "ice",
+       "power": 25,
+       "zPower": 140,
+       "hits": [
+        2,
+        5
+       ]
+      }
+     ]
     }
    ]
   },
@@ -6854,6 +9570,24 @@
       "multiplier": 1.5
      },
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10201.png"
+    }
+   ]
+  },
+  "2": {
+   "species": "Urshifu-Rapid-Strike",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "All-Out Pummeling",
+       "type": "fighting",
+       "power": 120,
+       "zPower": 190
+      }
+     ]
     }
    ]
   },
@@ -6933,6 +9667,24 @@
     }
    ]
   },
+  "4": {
+   "species": "Mimikyu",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Let's Snuggle Forever",
+       "type": "fairy",
+       "power": 90,
+       "zPower": 190
+      }
+     ]
+    }
+   ]
+  },
   "5": {
    "species": "Flutter Mane",
    "forms": [
@@ -6976,6 +9728,24 @@
      "role": "Fast Special",
      "ability": "multiscale",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10281.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Garchomp",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Devastating Drake",
+       "type": "dragon",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
     }
    ]
   },
@@ -7034,6 +9804,24 @@
     }
    ]
   },
+  "3": {
+   "species": "Alakazam",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Shattered Psyche",
+       "type": "psychic",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Rhyperior",
    "forms": [
@@ -7069,6 +9857,24 @@
      ],
      "ability": "sandstream",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10049.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Aerodactyl",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Continental Crush",
+       "type": "rock",
+       "power": 75,
+       "zPower": 140
+      }
+     ]
     }
    ]
   },
@@ -7121,6 +9927,39 @@
      ],
      "ability": "megasol",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10282.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Ogerpon",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Bloom Doom",
+       "type": "grass",
+       "power": 100,
+       "zPower": 180
+      },
+      {
+       "slot": 1,
+       "name": "Bloom Doom",
+       "type": "grass",
+       "power": 75,
+       "zPower": 140
+      },
+      {
+       "slot": 3,
+       "name": "Z-Spiky Shield",
+       "type": "grass",
+       "boost": {
+        "def": 1
+       }
+      }
+     ]
     }
    ]
   },
@@ -7189,6 +10028,24 @@
     }
    ]
   },
+  "3": {
+   "species": "Gallade",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "All-Out Pummeling",
+       "type": "fighting",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Hawlucha",
    "forms": [
@@ -7226,6 +10083,24 @@
      ],
      "ability": "dragonize",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10283.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Ludicolo",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Hydro Vortex",
+       "type": "water",
+       "power": 110,
+       "zPower": 185
+      }
+     ]
     }
    ]
   },
@@ -7275,6 +10150,24 @@
      "role": "Special Sweeper",
      "ability": "infiltrator",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10291.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Aegislash",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Never-Ending Nightmare",
+       "type": "ghost",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
     }
    ]
   },
@@ -7356,6 +10249,24 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10208.png"
     }
    ]
+  },
+  "4": {
+   "species": "Kartana",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Corkscrew Crash",
+       "type": "steel",
+       "power": 70,
+       "zPower": 140
+      }
+     ]
+    }
+   ]
   }
  },
  "tough-triples|sinnoh|7": {
@@ -7376,6 +10287,24 @@
      "role": "Physical Sweeper",
      "ability": "ironfist",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10315.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Baxcalibur",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Subzero Slammer",
+       "type": "ice",
+       "power": 85,
+       "zPower": 160
+      }
+     ]
     }
    ]
   },
@@ -7407,6 +10336,24 @@
   }
  },
  "tough-triples|sinnoh|8": {
+  "0": {
+   "species": "Raichu-Alola",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Stoked Sparksurfer",
+       "type": "electric",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
+  },
   "2": {
    "species": "Miraidon",
    "forms": [
@@ -7491,6 +10438,24 @@
     }
    ]
   },
+  "3": {
+   "species": "Golisopod",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Savage Spin-Out",
+       "type": "bug",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Pheromosa",
    "forms": [
@@ -7524,6 +10489,24 @@
      "role": "Fast Physical",
      "ability": "piercingdrill",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10287.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Landorus",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Tectonic Rage",
+       "type": "ground",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
     }
    ]
   },
@@ -7573,6 +10556,24 @@
      "role": "Physical Sweeper",
      "ability": "moldbreaker",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10286.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Typhlosion-Hisui",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Inferno Overdrive",
+       "type": "fire",
+       "power": 95,
+       "zPower": 175
+      }
+     ]
     }
    ]
   },
@@ -7640,6 +10641,24 @@
     }
    ]
   },
+  "3": {
+   "species": "Deoxys-Attack",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Shattered Psyche",
+       "type": "psychic",
+       "power": 140,
+       "zPower": 200
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Hatterene",
    "forms": [
@@ -7693,6 +10712,24 @@
     }
    ]
   },
+  "3": {
+   "species": "Darkrai",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Black Hole Eclipse",
+       "type": "dark",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Lucario",
    "forms": [
@@ -7709,6 +10746,24 @@
   }
  },
  "hell-mode-triples|hoenn|1": {
+  "0": {
+   "species": "Glimmora",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Continental Crush",
+       "type": "rock",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
+  },
   "1": {
    "species": "Garganacl",
    "forms": [
@@ -7786,6 +10841,31 @@
     }
    ]
   },
+  "3": {
+   "species": "Terrakion",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "All-Out Pummeling",
+       "type": "fighting",
+       "power": 120,
+       "zPower": 190
+      },
+      {
+       "slot": 2,
+       "name": "All-Out Pummeling",
+       "type": "fighting",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Annihilape",
    "forms": [
@@ -7822,6 +10902,24 @@
      "label": "Tera",
      "types": [
       "electric"
+     ]
+    }
+   ]
+  },
+  "3": {
+   "species": "Zeraora",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Gigavolt Havoc",
+       "type": "electric",
+       "power": 100,
+       "zPower": 180
+      }
      ]
     }
    ]
@@ -7916,6 +11014,24 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10220.png"
     }
    ]
+  },
+  "5": {
+   "species": "Blaziken",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Inferno Overdrive",
+       "type": "fire",
+       "power": 120,
+       "zPower": 190
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode-triples|hoenn|5": {
@@ -7950,6 +11066,30 @@
      "label": "Tera",
      "types": [
       "normal"
+     ]
+    }
+   ]
+  },
+  "3": {
+   "species": "Porygon-Z",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Breakneck Blitz",
+       "type": "normal",
+       "power": 80,
+       "zPower": 160
+      },
+      {
+       "slot": 3,
+       "name": "Z-Protect",
+       "type": "normal",
+       "effect": "clearnegativeboost"
+      }
      ]
     }
    ]
@@ -8000,6 +11140,30 @@
      "role": "Fast Special",
      "ability": "multiscale",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10281.png"
+    }
+   ]
+  },
+  "4": {
+   "species": "Moltres",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Supersonic Skystrike",
+       "type": "flying",
+       "power": 110,
+       "zPower": 185
+      },
+      {
+       "slot": 2,
+       "name": "Z-Tailwind",
+       "type": "flying",
+       "effect": "crit2"
+      }
+     ]
     }
    ]
   },
@@ -8057,6 +11221,24 @@
     }
    ]
   },
+  "3": {
+   "species": "Latias",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Shattered Psyche",
+       "type": "psychic",
+       "power": 95,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Latios",
    "forms": [
@@ -8098,6 +11280,24 @@
     }
    ]
   },
+  "3": {
+   "species": "Greninja",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Hydro Vortex",
+       "type": "water",
+       "power": 110,
+       "zPower": 185
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Swampert",
    "forms": [
@@ -8132,6 +11332,24 @@
      "label": "Tera",
      "types": [
       "flying"
+     ]
+    }
+   ]
+  },
+  "3": {
+   "species": "Hoopa-Unbound",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Black Hole Eclipse",
+       "type": "dark",
+       "power": 80,
+       "zPower": 160
+      }
      ]
     }
    ]
@@ -8202,6 +11420,24 @@
     }
    ]
   },
+  "3": {
+   "species": "Marshadow",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Soul-Stealing 7-Star Strike",
+       "type": "ghost",
+       "power": 90,
+       "zPower": 195
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Golurk",
    "forms": [
@@ -8232,6 +11468,24 @@
      "label": "Tera",
      "types": [
       "ice"
+     ]
+    }
+   ]
+  },
+  "3": {
+   "species": "Chien-Pao",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Subzero Slammer",
+       "type": "ice",
+       "power": 85,
+       "zPower": 160
+      }
      ]
     }
    ]
@@ -8324,6 +11578,25 @@
      }
     }
    ]
+  },
+  "5": {
+   "species": "Dragapult",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Devastating Drake",
+       "type": "dragon",
+       "power": 50,
+       "zPower": 100,
+       "hits": 2
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode-triples|hoenn|13": {
@@ -8363,6 +11636,24 @@
     }
    ]
   },
+  "3": {
+   "species": "Heatran",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Corkscrew Crash",
+       "type": "steel",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Melmetal",
    "forms": [
@@ -8380,6 +11671,30 @@
   }
  },
  "hell-mode-triples|johto|1": {
+  "2": {
+   "species": "Moltres",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Supersonic Skystrike",
+       "type": "flying",
+       "power": 110,
+       "zPower": 185
+      },
+      {
+       "slot": 2,
+       "name": "Z-Tailwind",
+       "type": "flying",
+       "effect": "crit2"
+      }
+     ]
+    }
+   ]
+  },
   "3": {
    "species": "Staraptor",
    "forms": [
@@ -8483,6 +11798,24 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10046.png"
     }
    ]
+  },
+  "3": {
+   "species": "Kleavor",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Savage Spin-Out",
+       "type": "bug",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode-triples|johto|3": {
@@ -8535,6 +11868,30 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10206.png"
     }
    ]
+  },
+  "4": {
+   "species": "Porygon-Z",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Breakneck Blitz",
+       "type": "normal",
+       "power": 80,
+       "zPower": 160
+      },
+      {
+       "slot": 3,
+       "name": "Z-Protect",
+       "type": "normal",
+       "effect": "clearnegativeboost"
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode-triples|johto|4": {
@@ -8570,6 +11927,24 @@
      "label": "Tera",
      "types": [
       "fairy"
+     ]
+    }
+   ]
+  },
+  "3": {
+   "species": "Gholdengo",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Never-Ending Nightmare",
+       "type": "ghost",
+       "power": 80,
+       "zPower": 160
+      }
      ]
     }
    ]
@@ -8640,6 +12015,24 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10201.png"
     }
    ]
+  },
+  "5": {
+   "species": "Flamigo",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "All-Out Pummeling",
+       "type": "fighting",
+       "power": 120,
+       "zPower": 190
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode-triples|johto|6": {
@@ -8693,9 +12086,45 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10224.png"
     }
    ]
+  },
+  "4": {
+   "species": "Kingambit",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Corkscrew Crash",
+       "type": "steel",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode-triples|johto|7": {
+  "2": {
+   "species": "Kyurem-White",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Subzero Slammer",
+       "type": "ice",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
+  },
   "3": {
    "species": "Baxcalibur",
    "forms": [
@@ -8781,6 +12210,24 @@
     }
    ]
   },
+  "3": {
+   "species": "Kingdra",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Devastating Drake",
+       "type": "dragon",
+       "power": 130,
+       "zPower": 195
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Flapple",
    "forms": [
@@ -8806,6 +12253,24 @@
      "label": "Tera",
      "types": [
       "psychic"
+     ]
+    }
+   ]
+  },
+  "2": {
+   "species": "Necrozma-Dusk-Mane",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Searing Sunraze Smash",
+       "type": "steel",
+       "power": 100,
+       "zPower": 200
+      }
      ]
     }
    ]
@@ -8850,6 +12315,24 @@
   }
  },
  "hell-mode-triples|johto|10": {
+  "2": {
+   "species": "Eternatus",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Acid Downpour",
+       "type": "poison",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
+  },
   "3": {
    "species": "Venusaur",
    "forms": [
@@ -8939,6 +12422,24 @@
     }
    ]
   },
+  "3": {
+   "species": "Urshifu",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "All-Out Pummeling",
+       "type": "fighting",
+       "power": 120,
+       "zPower": 190
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Iron Hands",
    "forms": [
@@ -8963,6 +12464,24 @@
      "label": "Tera",
      "types": [
       "dark"
+     ]
+    }
+   ]
+  },
+  "3": {
+   "species": "Hydreigon",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Black Hole Eclipse",
+       "type": "dark",
+       "power": 80,
+       "zPower": 160
+      }
      ]
     }
    ]
@@ -9058,6 +12577,24 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10196.png"
     }
    ]
+  },
+  "4": {
+   "species": "Rayquaza",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 2,
+       "name": "Devastating Drake",
+       "type": "dragon",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode-triples|kanto|1": {
@@ -9109,6 +12646,31 @@
       "multiplier": 1.5
      },
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10215.png"
+    }
+   ]
+  },
+  "4": {
+   "species": "Terrakion",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Continental Crush",
+       "type": "rock",
+       "power": 100,
+       "zPower": 180
+      },
+      {
+       "slot": 2,
+       "name": "Continental Crush",
+       "type": "rock",
+       "power": 75,
+       "zPower": 140
+      }
+     ]
     }
    ]
   }
@@ -9164,6 +12726,24 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10041.png"
     }
    ]
+  },
+  "4": {
+   "species": "Primarina",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Oceanic Operetta",
+       "type": "water",
+       "power": 90,
+       "zPower": 195
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode-triples|kanto|3": {
@@ -9216,9 +12796,45 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10045.png"
     }
    ]
+  },
+  "5": {
+   "species": "Raichu-Alola",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Stoked Sparksurfer",
+       "type": "electric",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode-triples|kanto|4": {
+  "2": {
+   "species": "Flutter Mane",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Twinkle Tackle",
+       "type": "fairy",
+       "power": 95,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
+  },
   "3": {
    "species": "Venusaur",
    "forms": [
@@ -9272,6 +12888,24 @@
   }
  },
  "hell-mode-triples|kanto|5": {
+  "2": {
+   "species": "Naganadel",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Acid Downpour",
+       "type": "poison",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
+  },
   "3": {
    "species": "Gengar",
    "forms": [
@@ -9371,6 +13005,24 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10071.png"
     }
    ]
+  },
+  "4": {
+   "species": "Armarouge",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Shattered Psyche",
+       "type": "psychic",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode-triples|kanto|7": {
@@ -9410,6 +13062,24 @@
     }
    ]
   },
+  "4": {
+   "species": "Heatran",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Inferno Overdrive",
+       "type": "fire",
+       "power": 95,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
+  },
   "5": {
    "species": "Chi-Yu",
    "forms": [
@@ -9426,6 +13096,24 @@
   }
  },
  "hell-mode-triples|kanto|8": {
+  "0": {
+   "species": "Landorus-Therian",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Tectonic Rage",
+       "type": "ground",
+       "power": 75,
+       "zPower": 140
+      }
+     ]
+    }
+   ]
+  },
   "1": {
    "species": "Ursaluna-Bloodmoon",
    "forms": [
@@ -9490,6 +13178,24 @@
       "multiplier": 1.5
      },
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10204.png"
+    }
+   ]
+  },
+  "2": {
+   "species": "Calyrex-Ice",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Subzero Slammer",
+       "type": "ice",
+       "power": 120,
+       "zPower": 190
+      }
+     ]
     }
    ]
   },
@@ -9577,6 +13283,32 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10059.png"
     }
    ]
+  },
+  "5": {
+   "species": "Annihilape",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "All-Out Pummeling",
+       "type": "fighting",
+       "power": 75,
+       "zPower": 140
+      },
+      {
+       "slot": 2,
+       "name": "Z-Bulk Up",
+       "type": "fighting",
+       "boost": {
+        "atk": 1
+       }
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode-triples|kanto|11": {
@@ -9603,6 +13335,24 @@
      "label": "Tera",
      "types": [
       "ghost"
+     ]
+    }
+   ]
+  },
+  "3": {
+   "species": "Dragapult",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Never-Ending Nightmare",
+       "type": "ghost",
+       "power": 90,
+       "zPower": 175
+      }
      ]
     }
    ]
@@ -9661,6 +13411,24 @@
     }
    ]
   },
+  "3": {
+   "species": "Garchomp",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Devastating Drake",
+       "type": "dragon",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Duraludon",
    "forms": [
@@ -9699,6 +13467,24 @@
      ],
      "ability": "noguard",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10073.png"
+    }
+   ]
+  },
+  "2": {
+   "species": "Mewtwo",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Shattered Psyche",
+       "type": "psychic",
+       "power": 100,
+       "zPower": 180
+      }
+     ]
     }
    ]
   },
@@ -9767,6 +13553,31 @@
     }
    ]
   },
+  "3": {
+   "species": "Terrakion",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Continental Crush",
+       "type": "rock",
+       "power": 100,
+       "zPower": 180
+      },
+      {
+       "slot": 2,
+       "name": "Continental Crush",
+       "type": "rock",
+       "power": 75,
+       "zPower": 140
+      }
+     ]
+    }
+   ]
+  },
   "4": {
    "species": "Coalossal",
    "forms": [
@@ -9784,6 +13595,24 @@
   }
  },
  "hell-mode-triples|sinnoh|2": {
+  "2": {
+   "species": "Kartana",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Bloom Doom",
+       "type": "grass",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
+  },
   "3": {
    "species": "Meowscarada",
    "forms": [
@@ -9858,6 +13687,24 @@
      ],
      "ability": "adaptability",
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10059.png"
+    }
+   ]
+  },
+  "3": {
+   "species": "Gallade",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "All-Out Pummeling",
+       "type": "fighting",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
     }
    ]
   },
@@ -9939,6 +13786,24 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10203.png"
     }
    ]
+  },
+  "5": {
+   "species": "Ludicolo",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Hydro Vortex",
+       "type": "water",
+       "power": 110,
+       "zPower": 185
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode-triples|sinnoh|5": {
@@ -9950,6 +13815,24 @@
      "label": "Tera",
      "types": [
       "fairy"
+     ]
+    }
+   ]
+  },
+  "2": {
+   "species": "Gholdengo",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Never-Ending Nightmare",
+       "type": "ghost",
+       "power": 80,
+       "zPower": 160
+      }
      ]
     }
    ]
@@ -10040,9 +13923,45 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10208.png"
     }
    ]
+  },
+  "5": {
+   "species": "Heatran",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Corkscrew Crash",
+       "type": "steel",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode-triples|sinnoh|7": {
+  "2": {
+   "species": "Chien-Pao",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Subzero Slammer",
+       "type": "ice",
+       "power": 85,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
+  },
   "3": {
    "species": "Froslass",
    "forms": [
@@ -10135,6 +14054,24 @@
      }
     }
    ]
+  },
+  "5": {
+   "species": "Raichu-Alola",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Stoked Sparksurfer",
+       "type": "electric",
+       "power": 90,
+       "zPower": 175
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode-triples|sinnoh|9": {
@@ -10187,9 +14124,45 @@
      }
     }
    ]
+  },
+  "4": {
+   "species": "Kleavor",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 1,
+       "name": "Savage Spin-Out",
+       "type": "bug",
+       "power": 80,
+       "zPower": 160
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode-triples|sinnoh|10": {
+  "2": {
+   "species": "Groudon",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Tectonic Rage",
+       "type": "ground",
+       "power": 120,
+       "zPower": 190
+      }
+     ]
+    }
+   ]
+  },
   "3": {
    "species": "Garchomp",
    "forms": [
@@ -10289,6 +14262,24 @@
      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10210.png"
     }
    ]
+  },
+  "5": {
+   "species": "Infernape",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 2,
+       "name": "Inferno Overdrive",
+       "type": "fire",
+       "power": 120,
+       "zPower": 190
+      }
+     ]
+    }
+   ]
   }
  },
  "hell-mode-triples|sinnoh|12": {
@@ -10323,6 +14314,24 @@
      "label": "Tera",
      "types": [
       "psychic"
+     ]
+    }
+   ]
+  },
+  "3": {
+   "species": "Necrozma-Dawn-Wings",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Menacing Moonraze Maelstrom",
+       "type": "ghost",
+       "power": 100,
+       "zPower": 200
+      }
      ]
     }
    ]
@@ -10390,6 +14399,24 @@
      "label": "Tera",
      "types": [
       "water"
+     ]
+    }
+   ]
+  },
+  "3": {
+   "species": "Darkrai",
+   "forms": [
+    {
+     "kind": "zmove",
+     "label": "Z-Move",
+     "zMoves": [
+      {
+       "slot": 0,
+       "name": "Black Hole Eclipse",
+       "type": "dark",
+       "power": 80,
+       "zPower": 160
+      }
      ]
     }
    ]

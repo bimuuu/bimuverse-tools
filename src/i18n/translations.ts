@@ -91,6 +91,11 @@ export interface Translations {
   actualHpLabel: string;
   dynamaxNote: string;
   teraNote: string;
+  zMoveNote: string;
+  zPowerLabel: string;
+  zNoBonus: string;
+  zEffects: Record<string, string>;
+  accuracyLabel: string;
   viewPaste: string;
   noTeamData: string;
   teamMembers: (count: number) => string;
@@ -313,6 +318,14 @@ const th: Translations = {
   actualHpLabel: "HP จริง",
   dynamaxNote: "เพิ่มเฉพาะ HP ค่าอื่นเท่าเดิม",
   teraNote: "พลังพื้นฐานเท่าเดิม แต่ธาตุและจุดอ่อนเปลี่ยน",
+  zMoveNote: "พลังพื้นฐานเท่าเดิม ใช้ได้ 1 ครั้งต่อการต่อสู้ของทั้งทีม",
+  zPowerLabel: "พลังท่า",
+  zNoBonus: "ไม่มีผลเพิ่ม",
+  zEffects: {
+    clearnegativeboost: "ล้างค่าพลังที่ถูกลดทั้งหมดของตัวเอง",
+    crit2: "เพิ่มโอกาสติดคริติคอล",
+  },
+  accuracyLabel: "ความแม่นยำ",
   viewPaste: "เปิด PokePaste",
   noTeamData: "ไม่มีข้อมูลทีมสำหรับเทรนเนอร์นี้",
   teamMembers: (count) => `${count} ตัว`,
@@ -498,6 +511,14 @@ const en: Translations = {
   actualHpLabel: "Actual HP",
   dynamaxNote: "Only HP increases; other stats stay the same",
   teraNote: "Base stats stay the same; type and weaknesses change",
+  zMoveNote: "Base stats stay the same; one Z-Move per battle for the whole team",
+  zPowerLabel: "Power",
+  zNoBonus: "No extra effect",
+  zEffects: {
+    clearnegativeboost: "Resets the user's lowered stats",
+    crit2: "Raises critical-hit chance",
+  },
+  accuracyLabel: "Accuracy",
   viewPaste: "Open PokePaste",
   noTeamData: "No team data available for this trainer",
   teamMembers: (count) => `${count} Pokémon`,

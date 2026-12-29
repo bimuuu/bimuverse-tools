@@ -69,7 +69,23 @@ export interface SpawnEntry {
   artwork: string;
 }
 
-export type BattleFormKind = 'mega' | 'dynamax' | 'gmax' | 'tera';
+export type BattleFormKind = 'mega' | 'dynamax' | 'gmax' | 'tera' | 'zmove';
+
+/** A move the held Z-Crystal can turn into a Z-Move. */
+export interface ZMoveOption {
+  /** Index into the Pokémon's moves. */
+  slot: number;
+  name: string;
+  type: PokemonType;
+  /** Damaging moves only. */
+  power?: number;
+  zPower?: number;
+  /** Hits per use of the original move: fixed, or [min, max]. */
+  hits?: number | number[];
+  /** Status moves only: extra effect gained on top of the original move. */
+  boost?: Record<string, number>;
+  effect?: string;
+}
 
 /** A battle transformation available to a trainer Pokémon. Omitted fields stay as in the normal form. */
 export interface BattleForm {
@@ -82,6 +98,8 @@ export interface BattleForm {
   sprite?: string;
   /** Actual in-battle HP (level, IVs and EVs included), Dynamax / Gigantamax only. */
   hp?: { normal: number; boosted: number; multiplier: number };
+  /** Moves usable as a Z-Move, 'zmove' only. */
+  zMoves?: ZMoveOption[];
 }
 
 export interface TrainerPokemon {
