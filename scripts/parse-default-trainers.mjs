@@ -69,6 +69,13 @@ const DEFAULT_MAP = [
   { region: 'sinnoh', order: 13, role: 'champion', en: 'Cynthia', files: ['sinnoh_champion_camilla.json'] },
 ];
 
+// Species ids the datapack writes without separators.
+const SPECIES_NAMES = {
+  fluttermane: 'Flutter Mane',
+  mrmime: 'Mr. Mime',
+  porygonz: 'Porygon-Z',
+};
+
 function titleCase(str) {
   if (!str) return '';
   return str
@@ -104,7 +111,7 @@ for (const entry of DEFAULT_MAP) {
       const cleanItem = heldItem.replace(/^cobblemon:/, '').replace(/^minecraft:/, '');
       const cleanSpecies = String(mon.species || '').replace(/^cobblemon:/, '');
       team.push({
-        species: titleCase(cleanSpecies),
+        species: SPECIES_NAMES[cleanSpecies] || titleCase(cleanSpecies),
         rawSpecies: cleanSpecies,
         item: titleCase(cleanItem),
         ability: formatMoveOrAbility(mon.ability || ''),

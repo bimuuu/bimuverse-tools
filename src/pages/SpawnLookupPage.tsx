@@ -38,6 +38,13 @@ const RARITY_ORDER = [
   "Mythical",
 ];
 const PAGE_SIZE = 48;
+const normalizeName = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/é/g, "e")
+    .replace(/♀/g, "f")
+    .replace(/♂/g, "m")
+    .replace(/[\s.:'’-]/g, "");
 const GENERATIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 
 export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
@@ -97,10 +104,11 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
+    const nameQuery = normalizeName(q);
     return spawns.filter((entry) => {
       if (
         q &&
-        !entry.name.toLowerCase().includes(q) &&
+        !(nameQuery && normalizeName(entry.name).includes(nameQuery)) &&
         String(entry.dexId || "") !== q
       ) {
         return false;

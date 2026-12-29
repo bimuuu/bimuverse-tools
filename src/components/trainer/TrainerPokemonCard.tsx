@@ -56,6 +56,8 @@ interface TrainerPokemonCardProps {
   /** Index into mon.forms, or -1 for the normal form. */
   selectedForm: number;
   onSelectForm: (formIndex: number) => void;
+  /** True when anyone in the team has a form, so every card keeps the row and stays aligned. */
+  showFormRow: boolean;
   evolutionChain: EvolutionNode | null;
   onJumpToPokemon: (name: string) => void;
   onWeaknessTypeClick: (type: PokemonType) => void;
@@ -72,10 +74,13 @@ const STAT_BARS: { key: keyof NonNullable<TrainerPokemon['baseStats']>; color: s
   { key: 'spe', color: 'bg-pink-400' },
 ];
 
+const MAX_STAT = 220;
+
 export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
   mon: baseMon,
   selectedForm,
   onSelectForm,
+  showFormRow,
   evolutionChain,
   onJumpToPokemon,
   onWeaknessTypeClick,
@@ -90,7 +95,7 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
       ? getBaseStatTotal(mon.baseStats) - getBaseStatTotal(baseMon.baseStats)
       : 0;
   const formButtonClass = (activeClass: string | null) =>
-    `rounded-md border px-2 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+    `min-h-8 rounded-md border px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
       activeClass ?? 'border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-600 hover:text-white'
     }`;
   const weaknesses = getDefensiveWeaknesses(mon.types);
@@ -102,7 +107,13 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
   const currentSlug = toSpeciesSlug(mon.species);
 
   return (
-    <article className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/80 p-4 transition-colors hover:border-slate-700">
+    // Subgrid: each section shares its row with the card beside it, so sections line up
+    // whatever their height. The row span must equal the number of sections below.
+    <article
+      className={`flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/80 p-4 transition-colors hover:border-slate-700 md:grid md:grid-cols-1 md:grid-rows-subgrid ${
+        showFormRow ? 'md:row-span-7' : 'md:row-span-6'
+      }`}
+    >
       {/* Header: Sprite, Name, Level, Types */}
       <div className="flex items-start gap-3">
         <div className="shrink-0 rounded-xl border border-slate-800 bg-slate-950/75 p-1.5">
@@ -140,8 +151,13 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
       </div>
 
       {/* Battle form switcher (Mega / Dynamax / Tera / Z-Move) */}
+      {showFormRow && forms.length === 0 && (
+        <div className="flex min-h-8 items-center rounded-md border border-dashed border-slate-800 px-2.5 text-[11px] text-slate-400">
+          {t.noBattleForm}
+        </div>
+      )}
       {forms.length > 0 && (
-        <div role="group" aria-label={t.battleFormLabel} className="flex flex-wrap gap-1.5">
+        <div role="group" aria-label={t.battleFormLabel} className="flex flex-wrap content-start gap-1.5">
           <button
             type="button"
             aria-pressed={!activeForm}
@@ -172,7 +188,7 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
         {compactPath.length > 1 ? (
           <>
             <GitBranch className="h-3 w-3 shrink-0 text-emerald-400 mr-0.5" />
-            <span className="text-slate-500 font-medium mr-0.5">{t.evolutionLineLabel}:</span>
+            <span className="text-slate-400 font-medium mr-0.5">{t.evolutionLineLabel}:</span>
             {compactPath.map((node, idx) => {
               const isCurrent = node.slug === currentSlug || node.slug === currentSlug.split('-')[0];
               return (
@@ -197,7 +213,7 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
         ) : (
           <>
             <GitBranch className="h-3 w-3 shrink-0 text-slate-600 mr-0.5" />
-            <span className="text-slate-500">{t.noEvolutionShort}</span>
+            <span className="text-slate-400">{t.noEvolutionShort}</span>
           </>
         )}
       </div>
@@ -205,7 +221,7 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
       {/* Held Item & Ability */}
       <div className="grid grid-cols-2 gap-2 text-xs">
         <div className="rounded-lg border border-slate-800/80 bg-slate-950/50 px-2.5 py-1.5 transition-colors hover:border-amber-500/40">
-          <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+          <div className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
             <Package className="h-3 w-3" />
             <span>{t.itemLabel}</span>
           </div>
@@ -220,7 +236,7 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
           )}
         </div>
         <div className="rounded-lg border border-slate-800/80 bg-slate-950/50 px-2.5 py-1.5 transition-colors hover:border-sky-500/40">
-          <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+          <div className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
             <Sparkles className="h-3 w-3" />
             <span>{t.abilityLabel}</span>
           </div>
@@ -238,7 +254,7 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
 
       {/* 4 Moves */}
       <div>
-        <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+        <div className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
           {t.movesLabel}
         </div>
         <div className="grid grid-cols-2 gap-1.5">
@@ -291,15 +307,16 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
                 )}
               </div>
             ))}
-            <div className="text-[10px] text-slate-500">{t.zMoveNote}</div>
+            <div className="text-[11px] text-slate-400">{t.zMoveNote}</div>
           </div>
         )}
       </div>
 
       {/* Compact Base Stats */}
+      {!mon.baseStats && <div className="text-[11px] text-slate-400">{t.noStatData}</div>}
       {mon.baseStats && (
         <div className="rounded-lg border border-slate-800/60 bg-slate-950/40 p-2">
-          <div className="mb-1 flex flex-wrap items-center justify-between gap-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+          <div className="mb-1 flex flex-wrap items-center justify-between gap-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
             <span className="flex items-center gap-1.5">
               <span>{t.baseStatsLabel}</span>
               <span className="normal-case rounded bg-slate-800/90 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-200">
@@ -318,19 +335,17 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
             )}
           </div>
           <div
-            className={`grid gap-x-3 gap-y-1 ${
-              lang === 'th' || bstDelta !== 0 ? 'grid-cols-2' : 'grid-cols-3'
-            }`}
+            className="grid grid-cols-2 gap-x-3 gap-y-1"
           >
             {STAT_BARS.map(({ key, color }) => {
               const val = mon.baseStats![key];
               const delta = getStatDelta(baseMon.baseStats, mon.baseStats, key);
-              const pct = Math.min(100, Math.round((val / 160) * 100));
+              const pct = Math.min(100, Math.round((val / MAX_STAT) * 100));
               return (
-                <div key={key} className="flex items-center gap-1.5 text-[10px]">
+                <div key={key} className="flex items-center gap-1.5 text-[11px]">
                   <span
                     className={`shrink-0 font-semibold text-slate-400 ${
-                      lang === 'th' ? 'w-14' : 'w-10'
+                      lang === 'th' ? 'w-16' : 'w-11'
                     }`}
                   >
                     {t.statLabels[key]}
@@ -338,7 +353,7 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
                   <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-800">
                     <div className={`h-full rounded-full ${color}`} style={{ width: `${pct}%` }} />
                   </div>
-                  <span className="w-5 text-right font-mono text-slate-300">{val}</span>
+                  <span className="w-6 text-right font-mono text-slate-300">{val}</span>
                   {bstDelta !== 0 && (
                     <span
                       className={`w-6 shrink-0 text-right font-mono font-bold ${
@@ -362,11 +377,11 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
                   (+{activeForm.hp.boosted - activeForm.hp.normal}, ×{activeForm.hp.multiplier})
                 </span>
               </div>
-              <div className="text-[10px] text-slate-500">{t.dynamaxNote}</div>
+              <div className="text-[11px] text-slate-400">{t.dynamaxNote}</div>
             </div>
           )}
           {activeForm?.kind === 'tera' && (
-            <div className="mt-2 border-t border-slate-800/80 pt-1.5 text-[10px] text-slate-500">
+            <div className="mt-2 border-t border-slate-800/80 pt-1.5 text-[11px] text-slate-400">
               {t.teraNote}
             </div>
           )}
@@ -374,6 +389,7 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
       )}
 
       {/* Weaknesses (Cross-link to Page 1) */}
+      {weaknesses.length === 0 && <div />}
       {weaknesses.length > 0 && (
         <div className="border-t border-slate-800/80 pt-2.5">
           <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-rose-400/90">

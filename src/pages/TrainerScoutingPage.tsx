@@ -20,6 +20,8 @@ import { TrainerPokemonCard } from "../components/trainer/TrainerPokemonCard";
 interface TrainerScoutingPageProps {
   trainersData: TrainersDataset;
   evolutionData: EvolutionDataset;
+  selectedTrainerId: string;
+  onSelectTrainer: (id: string) => void;
   onJumpToSpawnType: (type: PokemonType) => void;
   onJumpToPokemon: (name: string) => void;
   lang: Language;
@@ -33,17 +35,44 @@ const REGIONS: { id: Region; label: string }[] = [
   { id: "sinnoh", label: "Sinnoh" },
 ];
 
+/** The trainer at `order` in a mode and region, or the first one there. */
+function findTrainer(
+  data: TrainersDataset,
+  mode: TrainerMode,
+  region: Region,
+  order?: number,
+): TrainerEntry | undefined {
+  const list = (data[mode] || [])
+    .filter((tr) => tr.region === region)
+    .sort((a, b) => a.order - b.order);
+  return list.find((tr) => tr.order === order) ?? list[0];
+}
+
 export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
   trainersData,
   evolutionData,
+  selectedTrainerId,
+  onSelectTrainer,
   onJumpToSpawnType,
   onJumpToPokemon,
   lang,
   t,
 }) => {
-  const [mode, setMode] = useState<TrainerMode>("default");
-  const [region, setRegion] = useState<Region>("kanto");
-  const [selectedTrainerId, setSelectedTrainerId] = useState<string>("");
+  // Mode and region follow from the selected trainer, so one id describes the whole view.
+  const activeTrainer: TrainerEntry | undefined = useMemo(
+    () =>
+      Object.values(trainersData)
+        .flat()
+        .find((tr) => tr.id === selectedTrainerId) ??
+      findTrainer(trainersData, "default", "kanto"),
+    [trainersData, selectedTrainerId],
+  );
+  const mode: TrainerMode = activeTrainer?.mode ?? "default";
+  const region: Region = activeTrainer?.region ?? "kanto";
+
+  const selectTrainer = (trainer: TrainerEntry | undefined) => {
+    if (trainer) onSelectTrainer(trainer.id);
+  };
 
   const modes: { id: TrainerMode; label: string }[] = [
     { id: "default", label: t.modeDefault },
@@ -59,27 +88,6 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
       .filter((tr) => tr.region === region)
       .sort((a, b) => a.order - b.order);
   }, [trainersData, mode, region]);
-
-  // Keep selected trainer valid when mode or region changes
-  useEffect(() => {
-    if (!regionalTrainers.length) {
-      setSelectedTrainerId("");
-      return;
-    }
-    const stillExists = regionalTrainers.some(
-      (tr) => tr.id === selectedTrainerId,
-    );
-    if (!stillExists) {
-      setSelectedTrainerId(regionalTrainers[0].id);
-    }
-  }, [regionalTrainers, selectedTrainerId]);
-
-  const activeTrainer: TrainerEntry | undefined = useMemo(
-    () =>
-      regionalTrainers.find((tr) => tr.id === selectedTrainerId) ||
-      regionalTrainers[0],
-    [regionalTrainers, selectedTrainerId],
-  );
 
   // Selected battle form per team slot (index into mon.forms). Stored with the
   // trainer id so switching trainers always starts from the normal forms.
@@ -151,7 +159,13 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
           <button
             key={m.id}
             type="button"
-            onClick={() => setMode(m.id)}
+            aria-pressed={mode === m.id}
+            onClick={() =>
+              // Same trainer in the other mode, to compare teams quickly.
+              selectTrainer(
+                findTrainer(trainersData, m.id, region, activeTrainer?.order),
+              )
+            }
             className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
               mode === m.id
                 ? "border-amber-500/70 bg-amber-500/20 text-amber-200 shadow-sm"
@@ -169,7 +183,8 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
           <button
             key={r.id}
             type="button"
-            onClick={() => setRegion(r.id)}
+            aria-pressed={region === r.id}
+            onClick={() => selectTrainer(findTrainer(trainersData, mode, r.id))}
             className={`shrink-0 rounded-xl px-4 py-2 text-sm font-bold transition-all cursor-pointer ${
               region === r.id
                 ? "bg-slate-100 text-slate-950 shadow"
@@ -192,7 +207,7 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
             </label>
             <select
               value={activeTrainer?.id || ""}
-              onChange={(e) => setSelectedTrainerId(e.target.value)}
+              onChange={(e) => onSelectTrainer(e.target.value)}
               className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm font-semibold text-white outline-none focus:border-amber-500"
             >
               {regionalTrainers.map((tr) => (
@@ -215,7 +230,7 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
                   <li key={tr.id}>
                     <button
                       type="button"
-                      onClick={() => setSelectedTrainerId(tr.id)}
+                      onClick={() => onSelectTrainer(tr.id)}
                       className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left transition-all cursor-pointer ${
                         isActive
                           ? "bg-amber-500/20 text-amber-100 ring-1 ring-amber-500/50"
@@ -298,6 +313,9 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
                       key={`${activeTrainer.id}-${mon.species}-${idx}`}
                       mon={mon}
                       selectedForm={selectedForms[idx] ?? -1}
+                      showFormRow={activeTrainer.team.some(
+                        (m) => m.forms?.length,
+                      )}
                       onSelectForm={(formIndex) => selectForm(idx, formIndex)}
                       evolutionChain={getEvolutionChain(
                         evolutionData,

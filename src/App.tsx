@@ -54,6 +54,10 @@ export const App: React.FC = () => {
     return Number(params.get("pokemon")) || null;
   });
 
+  const [trainerId, setTrainerId] = useState<string>(
+    () => new URLSearchParams(window.location.search).get("trainer") || "",
+  );
+
   useEffect(() => {
     localStorage.setItem("bimuverse-lang", lang);
     document.documentElement.lang = lang;
@@ -69,9 +73,12 @@ export const App: React.FC = () => {
     if (activeTab === "forms" && formsDexId) {
       params.set("pokemon", String(formsDexId));
     }
+    if (activeTab === "trainers" && trainerId) {
+      params.set("trainer", trainerId);
+    }
     const nextUrl = `${window.location.pathname}?${params.toString()}`;
     window.history.replaceState(null, "", nextUrl);
-  }, [activeTab, spawnTypeFilter, formsDexId]);
+  }, [activeTab, spawnTypeFilter, formsDexId, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setSpawnTypeFilter(type);
@@ -131,6 +138,8 @@ export const App: React.FC = () => {
           <TrainerScoutingPage
             trainersData={typedTrainers}
             evolutionData={typedEvolutions}
+            selectedTrainerId={trainerId}
+            onSelectTrainer={setTrainerId}
             onJumpToSpawnType={handleJumpToSpawnType}
             onJumpToPokemon={handleJumpToPokemon}
             lang={lang}

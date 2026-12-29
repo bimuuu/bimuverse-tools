@@ -89,6 +89,8 @@ export interface Translations {
   baseStatsLabel: string;
   battleFormLabel: string;
   normalForm: string;
+  noBattleForm: string;
+  noStatData: string;
   actualHpLabel: string;
   dynamaxNote: string;
   teraNote: string;
@@ -339,6 +341,8 @@ const th: Translations = {
   baseStatsLabel: "พลังพื้นฐาน",
   battleFormLabel: "ร่างต่อสู้",
   normalForm: "ร่างปกติ",
+  noBattleForm: "ไม่ใช้ร่างพิเศษในศึกนี้",
+  noStatData: "ไม่มีข้อมูลค่าพลัง",
   actualHpLabel: "HP จริง",
   dynamaxNote: "เพิ่มเฉพาะ HP ค่าอื่นเท่าเดิม",
   teraNote: "พลังพื้นฐานเท่าเดิม แต่ธาตุและจุดอ่อนเปลี่ยน",
@@ -558,6 +562,8 @@ const en: Translations = {
   baseStatsLabel: "Base Stats",
   battleFormLabel: "Battle form",
   normalForm: "Normal",
+  noBattleForm: "No special form in this battle",
+  noStatData: "No stat data",
   actualHpLabel: "Actual HP",
   dynamaxNote: "Only HP increases; other stats stay the same",
   teraNote: "Base stats stay the same; type and weaknesses change",
