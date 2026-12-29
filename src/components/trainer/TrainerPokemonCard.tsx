@@ -1,11 +1,19 @@
 import React from 'react';
 import { Package, Sparkles, GitBranch } from 'lucide-react';
-import type { EvolutionNode, Language, PokemonType, TrainerPokemon } from '../../types';
+import type { BattleFormKind, EvolutionNode, Language, PokemonType, TrainerPokemon } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { getDefensiveWeaknesses } from '../../utils/typeEffectiveness';
 import { getBaseStatTotal } from '../../utils/statSummary';
 import { CATEGORY_STYLES, getPokemonCategories } from '../../utils/pokemonCategories';
 import { formatBattleTermName, getMoveType } from '../../utils/battleTerms';
+import { applyForm, formatDelta, getStatDelta } from '../../utils/battleForms';
+
+const FORM_ACTIVE_STYLES: Record<BattleFormKind, string> = {
+  mega: 'border-violet-500/70 bg-violet-500/20 text-violet-200',
+  dynamax: 'border-rose-500/70 bg-rose-500/20 text-rose-200',
+  gmax: 'border-rose-500/70 bg-rose-500/20 text-rose-200',
+  tera: 'border-cyan-500/70 bg-cyan-500/20 text-cyan-200',
+};
 
 const TYPE_DOT_COLORS: Record<PokemonType, string> = {
   normal: 'bg-stone-400',
@@ -33,6 +41,9 @@ import { BattleTermTooltip } from './BattleTermTooltip';
 
 interface TrainerPokemonCardProps {
   mon: TrainerPokemon;
+  /** Index into mon.forms, or -1 for the normal form. */
+  selectedForm: number;
+  onSelectForm: (formIndex: number) => void;
   evolutionChain: EvolutionNode | null;
   onJumpToPokemon: (name: string) => void;
   onWeaknessTypeClick: (type: PokemonType) => void;
@@ -50,13 +61,26 @@ const STAT_BARS: { key: keyof NonNullable<TrainerPokemon['baseStats']>; color: s
 ];
 
 export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
-  mon,
+  mon: baseMon,
+  selectedForm,
+  onSelectForm,
   evolutionChain,
   onJumpToPokemon,
   onWeaknessTypeClick,
   lang,
   t,
 }) => {
+  const forms = baseMon.forms ?? [];
+  const activeForm = forms[selectedForm];
+  const mon = applyForm(baseMon, activeForm);
+  const bstDelta =
+    baseMon.baseStats && mon.baseStats
+      ? getBaseStatTotal(mon.baseStats) - getBaseStatTotal(baseMon.baseStats)
+      : 0;
+  const formButtonClass = (activeClass: string | null) =>
+    `rounded-md border px-2 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+      activeClass ?? 'border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-600 hover:text-white'
+    }`;
   const weaknesses = getDefensiveWeaknesses(mon.types);
   const categories = getPokemonCategories(mon.species);
   const canEvolve = hasEvolution(evolutionChain);
@@ -102,6 +126,34 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Battle form switcher (Mega / Dynamax / Tera) */}
+      {forms.length > 0 && (
+        <div role="group" aria-label={t.battleFormLabel} className="flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            aria-pressed={!activeForm}
+            onClick={() => onSelectForm(-1)}
+            className={formButtonClass(
+              activeForm ? null : 'border-slate-500 bg-slate-700/60 text-white'
+            )}
+          >
+            {t.normalForm}
+          </button>
+          {forms.map((form, idx) => (
+            <button
+              key={form.kind}
+              type="button"
+              aria-pressed={form === activeForm}
+              onClick={() => onSelectForm(idx)}
+              className={formButtonClass(form === activeForm ? FORM_ACTIVE_STYLES[form.kind] : null)}
+            >
+              {form.label}
+              {form.kind === 'tera' && form.types && ` ${t.typeNames[form.types[0]]}`}
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* Compact Evolution Line (always rendered for consistent card alignment) */}
       <div className="flex min-h-[30px] flex-wrap items-center gap-1 rounded-lg border border-slate-800/70 bg-slate-950/50 px-2.5 py-1.5 text-[11px]">
@@ -210,6 +262,11 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
               <span>{t.baseStatsLabel}</span>
               <span className="normal-case rounded bg-slate-800/90 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-200">
                 {t.statLabels.bst} {getBaseStatTotal(mon.baseStats)}
+                {bstDelta !== 0 && (
+                  <span className={bstDelta > 0 ? 'text-emerald-400' : 'text-rose-400'}>
+                    {' '}({formatDelta(bstDelta)})
+                  </span>
+                )}
               </span>
             </span>
             {mon.nature && (
@@ -220,11 +277,12 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
           </div>
           <div
             className={`grid gap-x-3 gap-y-1 ${
-              lang === 'th' ? 'grid-cols-2' : 'grid-cols-3'
+              lang === 'th' || bstDelta !== 0 ? 'grid-cols-2' : 'grid-cols-3'
             }`}
           >
             {STAT_BARS.map(({ key, color }) => {
               const val = mon.baseStats![key];
+              const delta = getStatDelta(baseMon.baseStats, mon.baseStats, key);
               const pct = Math.min(100, Math.round((val / 160) * 100));
               return (
                 <div key={key} className="flex items-center gap-1.5 text-[10px]">
@@ -239,10 +297,37 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
                     <div className={`h-full rounded-full ${color}`} style={{ width: `${pct}%` }} />
                   </div>
                   <span className="w-5 text-right font-mono text-slate-300">{val}</span>
+                  {bstDelta !== 0 && (
+                    <span
+                      className={`w-6 shrink-0 text-right font-mono font-bold ${
+                        delta > 0 ? 'text-emerald-400' : delta < 0 ? 'text-rose-400' : 'text-slate-600'
+                      }`}
+                    >
+                      {delta === 0 ? '–' : formatDelta(delta)}
+                    </span>
+                  )}
                 </div>
               );
             })}
           </div>
+          {activeForm?.hp && (
+            <div className="mt-2 border-t border-slate-800/80 pt-1.5 text-[11px] text-slate-400">
+              <div>
+                {t.actualHpLabel}:{' '}
+                <span className="font-mono text-slate-200">{activeForm.hp.normal}</span> →{' '}
+                <span className="font-mono font-bold text-emerald-400">{activeForm.hp.boosted}</span>{' '}
+                <span className="font-mono text-emerald-400">
+                  (+{activeForm.hp.boosted - activeForm.hp.normal}, ×{activeForm.hp.multiplier})
+                </span>
+              </div>
+              <div className="text-[10px] text-slate-500">{t.dynamaxNote}</div>
+            </div>
+          )}
+          {activeForm?.kind === 'tera' && (
+            <div className="mt-2 border-t border-slate-800/80 pt-1.5 text-[10px] text-slate-500">
+              {t.teraNote}
+            </div>
+          )}
         </div>
       )}
 

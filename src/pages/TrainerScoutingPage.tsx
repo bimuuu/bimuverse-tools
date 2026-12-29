@@ -13,6 +13,7 @@ import type {
 import type { Translations } from "../i18n/translations";
 import { getTeamWeaknessSummary } from "../utils/typeEffectiveness";
 import { getEvolutionChain } from "../utils/evolution";
+import { applyForm } from "../utils/battleForms";
 import { TeamWeaknessSummary } from "../components/trainer/TeamWeaknessSummary";
 import { TrainerPokemonCard } from "../components/trainer/TrainerPokemonCard";
 
@@ -80,9 +81,41 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
     [regionalTrainers, selectedTrainerId],
   );
 
+  // Selected battle form per team slot (index into mon.forms). Stored with the
+  // trainer id so switching trainers always starts from the normal forms.
+  const [formSelection, setFormSelection] = useState<{
+    trainerId: string;
+    slots: Record<number, number>;
+  }>({ trainerId: "", slots: {} });
+  const activeTrainerId = activeTrainer?.id ?? "";
+
+  const selectedForms = useMemo(
+    () =>
+      formSelection.trainerId === activeTrainerId ? formSelection.slots : {},
+    [formSelection, activeTrainerId],
+  );
+
+  // Forget the choice on leaving a trainer, so returning also starts from normal forms.
+  useEffect(() => {
+    setFormSelection({ trainerId: activeTrainerId, slots: {} });
+  }, [activeTrainerId]);
+
+  const selectForm = (slot: number, formIndex: number) =>
+    setFormSelection({
+      trainerId: activeTrainerId,
+      slots: { ...selectedForms, [slot]: formIndex },
+    });
+
   const weaknessSummary = useMemo(
-    () => (activeTrainer ? getTeamWeaknessSummary(activeTrainer.team) : []),
-    [activeTrainer],
+    () =>
+      activeTrainer
+        ? getTeamWeaknessSummary(
+            activeTrainer.team.map((mon, idx) =>
+              applyForm(mon, mon.forms?.[selectedForms[idx] ?? -1]),
+            ),
+          )
+        : [],
+    [activeTrainer, selectedForms],
   );
 
   const roleLabel = (role: TrainerRole) => {
@@ -264,6 +297,8 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
                     <TrainerPokemonCard
                       key={`${activeTrainer.id}-${mon.species}-${idx}`}
                       mon={mon}
+                      selectedForm={selectedForms[idx] ?? -1}
+                      onSelectForm={(formIndex) => selectForm(idx, formIndex)}
                       evolutionChain={getEvolutionChain(
                         evolutionData,
                         mon.species,

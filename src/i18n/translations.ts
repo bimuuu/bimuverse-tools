@@ -86,6 +86,11 @@ export interface Translations {
   levelLabel: string;
   natureLabel: string;
   baseStatsLabel: string;
+  battleFormLabel: string;
+  normalForm: string;
+  actualHpLabel: string;
+  dynamaxNote: string;
+  teraNote: string;
   viewPaste: string;
   noTeamData: string;
   teamMembers: (count: number) => string;
@@ -303,6 +308,11 @@ const th: Translations = {
   levelLabel: "เลเวล",
   natureLabel: "นิสัย",
   baseStatsLabel: "พลังพื้นฐาน",
+  battleFormLabel: "ร่างต่อสู้",
+  normalForm: "ร่างปกติ",
+  actualHpLabel: "HP จริง",
+  dynamaxNote: "เพิ่มเฉพาะ HP ค่าอื่นเท่าเดิม",
+  teraNote: "พลังพื้นฐานเท่าเดิม แต่ธาตุและจุดอ่อนเปลี่ยน",
   viewPaste: "เปิด PokePaste",
   noTeamData: "ไม่มีข้อมูลทีมสำหรับเทรนเนอร์นี้",
   teamMembers: (count) => `${count} ตัว`,
@@ -483,6 +493,11 @@ const en: Translations = {
   levelLabel: "Lv.",
   natureLabel: "Nature",
   baseStatsLabel: "Base Stats",
+  battleFormLabel: "Battle form",
+  normalForm: "Normal",
+  actualHpLabel: "Actual HP",
+  dynamaxNote: "Only HP increases; other stats stay the same",
+  teraNote: "Base stats stay the same; type and weaknesses change",
   viewPaste: "Open PokePaste",
   noTeamData: "No team data available for this trainer",
   teamMembers: (count) => `${count} Pokémon`,

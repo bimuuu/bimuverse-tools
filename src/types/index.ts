@@ -69,6 +69,21 @@ export interface SpawnEntry {
   artwork: string;
 }
 
+export type BattleFormKind = 'mega' | 'dynamax' | 'gmax' | 'tera';
+
+/** A battle transformation available to a trainer Pokémon. Omitted fields stay as in the normal form. */
+export interface BattleForm {
+  kind: BattleFormKind;
+  label: string;
+  types?: PokemonType[];
+  baseStats?: BaseStats;
+  ability?: string;
+  role?: string;
+  sprite?: string;
+  /** Actual in-battle HP (level, IVs and EVs included), Dynamax / Gigantamax only. */
+  hp?: { normal: number; boosted: number; multiplier: number };
+}
+
 export interface TrainerPokemon {
   species: string;
   item: string;
@@ -83,6 +98,7 @@ export interface TrainerPokemon {
   baseStats: BaseStats | null;
   role: string;
   sprite: string;
+  forms?: BattleForm[];
 }
 
 export interface TrainerEntry {

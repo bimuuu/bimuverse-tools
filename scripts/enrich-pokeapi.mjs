@@ -1,5 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { attachBattleForms } from './lib/attach-battle-forms.mjs';
+import { computeRole } from './lib/compute-role.mjs';
 
 const ROOT = process.cwd();
 const CACHE_PATH = path.join(ROOT, 'scripts', 'cache', 'pokeapi-cache.json');
@@ -106,22 +108,6 @@ function getApiSlug(name) {
 
 function titleCase(s) {
   return s.replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-}
-
-function computeRole(stats) {
-  if (!stats) return 'Balanced';
-  const { hp, atk, def, spa, spd, spe } = stats;
-  const maxOff = Math.max(atk, spa);
-  const maxDef = Math.max(def, spd);
-  if (spe >= 100 && atk >= 95 && atk >= spa) return 'Fast Physical';
-  if (spe >= 100 && spa >= 95 && spa > atk) return 'Fast Special';
-  if (atk >= 110 && atk >= spa + 15) return 'Physical Sweeper';
-  if (spa >= 110 && spa >= atk + 15) return 'Special Sweeper';
-  if (hp >= 90 && (def >= 95 || spd >= 95) && maxOff < 100) return 'Tank / Wall';
-  if (def >= 105 || spd >= 105) return 'Defensive';
-  if (spe >= 105) return 'Speedster';
-  if (maxOff >= 95 && maxDef >= 85) return 'Bulky Attacker';
-  return 'Balanced';
 }
 
 let cache = {};
@@ -274,7 +260,7 @@ async function main() {
   }
 
   fs.writeFileSync(path.join(OUT_DATA_DIR, 'spawns.json'), JSON.stringify(spawns), 'utf8');
-  fs.writeFileSync(path.join(OUT_DATA_DIR, 'trainers.json'), JSON.stringify(allTrainers), 'utf8');
+  fs.writeFileSync(path.join(OUT_DATA_DIR, 'trainers.json'), JSON.stringify(attachBattleForms(allTrainers)), 'utf8');
 
   const missingSprites = spawns.filter((s) => !s.sprite).length;
   console.log(`Wrote src/data/spawns.json (${spawns.length} entries, ${missingSprites} missing sprites)`);
