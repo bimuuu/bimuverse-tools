@@ -13,8 +13,9 @@ const MODE_FILES = [
   { mode: 'hell-mode-triples', file: 'Hell_Mode_Triples_PokePaste_Links.txt' },
 ];
 
-// Normalize known typos / localized names (e.g. Rudi -> Brawly)
-const TRAINER_NAME_MAP = {
+// Aliases used only to look up order/role in ROLE_ORDER.
+// Displayed names come from the COBBLEVERSE datapack (see datapackName).
+const ORDER_NAME_ALIASES = {
   Rudi: 'Brawly',
   'Tate&Liza': 'Tate & Liza',
 };
@@ -25,6 +26,18 @@ const ROLE_ORDER = {
   hoenn: ['Roxanne', 'Brawly', 'Wattson', 'Flannery', 'Norman', 'Winona', 'Tate & Liza', 'Wallace', 'Sidney', 'Phoebe', 'Glacia', 'Drake', 'Steven'],
   sinnoh: ['Roark', 'Gardenia', 'Maylene', 'Crasher Wake', 'Fantina', 'Byron', 'Candice', 'Volkner', 'Aaron', 'Bertha', 'Flint', 'Lucian', 'Cynthia'],
 };
+
+// Every mode shows the same names as the default mode (e.g. Falkner -> Valerio).
+// Run parse-default-trainers.mjs first to generate this file.
+const DEFAULT_TRAINERS = JSON.parse(
+  fs.readFileSync(path.join(ROOT, 'scripts', 'cache', 'default-trainers.json'), 'utf8')
+);
+
+function datapackName(region, order, rawName) {
+  const match = DEFAULT_TRAINERS.find((t) => t.region === region && t.order === order);
+  if (!match) throw new Error(`No datapack name for ${region} ${rawName}`);
+  return match.name;
+}
 
 function getRole(index) {
   if (index < 8) return 'gym';
@@ -51,13 +64,11 @@ function parseLinkFile(filePath) {
     const linkMatch = line.match(/^([^:]+):\s*<https?:\/\/pokepast\.es\/([a-z0-9]+)>/i);
     if (linkMatch && currentRegion) {
       const rawName = linkMatch[1].trim();
-      const name = TRAINER_NAME_MAP[rawName] || rawName;
       const pasteId = linkMatch[2].trim();
-      const orderIdx = ROLE_ORDER[currentRegion].indexOf(name);
+      const orderIdx = ROLE_ORDER[currentRegion].indexOf(ORDER_NAME_ALIASES[rawName] || rawName);
       trainers.push({
         region: currentRegion,
-        name,
-        rawName,
+        name: datapackName(currentRegion, orderIdx + 1, rawName),
         order: orderIdx === -1 ? 99 : orderIdx + 1,
         role: getRole(orderIdx === -1 ? 0 : orderIdx),
         pasteId,
