@@ -34,12 +34,12 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4 xl:grid-cols-3">
         {/* Brand */}
         <button
           type="button"
           onClick={() => onTabChange("spawns")}
-          className="flex items-center gap-2.5 text-left cursor-pointer group"
+          className="flex items-center gap-2.5 text-left cursor-pointer group lg:justify-self-start"
         >
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 shadow-lg shadow-emerald-950/60 transition-transform group-hover:scale-105">
             <svg
@@ -61,15 +61,16 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </button>
 
-        {/* Primary page nav: a full-width row of 4 on phones */}
-        <nav className="order-last grid w-full grid-cols-4 gap-1 rounded-xl border border-slate-800 bg-slate-900/90 p-1 md:order-none md:flex md:w-auto md:items-center">
+        {/* Primary page nav: a full-width row of 4 on small screens, centred on
+            desktop; from xl it spans the middle column of the card grid */}
+        <nav className="order-last grid w-full grid-cols-4 gap-1 rounded-xl border border-slate-800 bg-slate-900/90 p-1 lg:order-none lg:flex lg:w-auto lg:items-center xl:w-full">
           {TABS.map(({ id, icon: Icon, activeClass }) => (
             <button
               key={id}
               type="button"
               onClick={() => onTabChange(id)}
               aria-current={activeTab === id ? "page" : undefined}
-              className={`flex flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-1.5 text-center text-[11px] font-semibold leading-tight transition-all cursor-pointer md:flex-row md:gap-1.5 md:px-3 md:text-sm ${
+              className={`flex flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-1.5 text-center text-[11px] font-semibold leading-tight transition-all cursor-pointer md:flex-row md:gap-1.5 md:text-sm lg:flex-auto lg:whitespace-nowrap lg:px-3 xl:gap-1 xl:px-1 xl:text-[13px] ${
                 activeTab === id
                   ? `${activeClass} text-slate-950 shadow-sm`
                   : "text-slate-300 hover:bg-slate-800 hover:text-white"
@@ -83,7 +84,7 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* TH | EN Toggle */}
         <div
-          className="flex items-center rounded-xl border border-slate-800 bg-slate-900/90 p-1"
+          className="flex items-center rounded-xl border border-slate-800 bg-slate-900/90 p-1 lg:justify-self-end"
           role="group"
           aria-label="Language switcher"
         >

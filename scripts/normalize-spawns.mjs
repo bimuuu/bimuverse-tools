@@ -15,6 +15,12 @@ const PARADOX_NAMES = new Set([
   'koraidon', 'miraidon',
 ]);
 
+// Misspelled in the source table; the modpack's own names are used instead
+const NAME_FIXES = {
+  Vivillion: 'Vivillon',
+  Crabomibale: 'Crabominable',
+};
+
 function decodeEntities(str) {
   return str
     .replace(/&amp;/g, '&')
@@ -95,7 +101,8 @@ tables.forEach((tableMatch, tableIdx) => {
     const dexStr = tds[0] || '';
     const dexMatch = dexStr.match(/(\d+)/);
     const dexId = dexMatch ? Number(dexMatch[1]) : null;
-    const name = (tds[1] || '').trim();
+    const rawName = (tds[1] || '').trim();
+    const name = NAME_FIXES[rawName] ?? rawName;
     if (!name || name.toUpperCase() === 'POKÉMON') continue;
 
     if (PARADOX_NAMES.has(name.toLowerCase())) {

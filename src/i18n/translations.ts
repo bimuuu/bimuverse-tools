@@ -520,7 +520,7 @@ const th: Translations = {
 
 const en: Translations = {
   appTitle: "Bimuverse Tools",
-  navSpawns: "Spawn Lookup",
+  navSpawns: "Spawns",
   navForms: "Special Forms",
   navTrainers: "Trainers",
   navTypeChart: "Type Chart",

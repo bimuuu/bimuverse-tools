@@ -20908,10 +20908,10 @@
     }
   },
   {
-    "id": "666-vivillion",
+    "id": "666-vivillon",
     "dexId": 666,
     "gen": 6,
-    "name": "Vivillion",
+    "name": "Vivillon",
     "types": [
       "bug",
       "flying"
@@ -23195,10 +23195,10 @@
     }
   },
   {
-    "id": "740-crabomibale",
+    "id": "740-crabominable",
     "dexId": 740,
     "gen": 7,
-    "name": "Crabomibale",
+    "name": "Crabominable",
     "types": [
       "fighting",
       "ice"
