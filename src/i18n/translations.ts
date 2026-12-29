@@ -3,6 +3,7 @@ import type { Language, PokemonCategory, PokemonType } from "../types";
 export interface Translations {
   appTitle: string;
   navSpawns: string;
+  navForms: string;
   navTrainers: string;
   navTypeChart: string;
 
@@ -96,6 +97,28 @@ export interface Translations {
   zNoBonus: string;
   zEffects: Record<string, string>;
   accuracyLabel: string;
+
+  // Special Forms Page
+  formsTitle: string;
+  formsSubtitle: string;
+  formsFilters: Record<"mega" | "gmax" | "zmove", string>;
+  formsCount: (count: number) => string;
+  formsBack: string;
+  formsViewSpawn: string;
+  formsViewDetail: string;
+  formsNone: string;
+  formsNoneShort: string;
+  formsGeneralTitle: string;
+  formsGeneralItems: string[];
+  requiresLabel: string;
+  requiresMove: (move: string) => string;
+  onlyFormsLabel: string;
+  comparedWith: (form: string) => string;
+  gmaxMoveLabel: string;
+  gmaxHpNote: string;
+  abilityUnchanged: string;
+  zFixedDamage: string;
+  clearSearch: string;
   viewPaste: string;
   noTeamData: string;
   teamMembers: (count: number) => string;
@@ -194,6 +217,7 @@ function getThaiConditionLabel(condition: string): string {
 const th: Translations = {
   appTitle: "Bimuverse Tools",
   navSpawns: "คลังโปเกม่อน",
+  navForms: "ร่างพิเศษ",
   navTrainers: "เทรนเนอร์",
   navTypeChart: "ตารางธาตุ",
 
@@ -326,6 +350,31 @@ const th: Translations = {
     crit2: "เพิ่มโอกาสติดคริติคอล",
   },
   accuracyLabel: "ความแม่นยำ",
+
+  formsTitle: "ร่างพิเศษ",
+  formsSubtitle: "ค้นหาว่าโปเกม่อนตัวไหนมี Mega, Gigantamax หรือ Z-Move เฉพาะตัว และแรงขึ้นแค่ไหน",
+  formsFilters: { mega: "Mega / Primal", gmax: "Gigantamax", zmove: "Z-Move เฉพาะตัว" },
+  formsCount: (count) => `${count} ตัว`,
+  formsBack: "กลับไปรายการ",
+  formsViewSpawn: "ดูจุดเกิด",
+  formsViewDetail: "ดูร่างพิเศษ",
+  formsNone: "ตัวนี้ไม่มี Mega, Gigantamax หรือ Z-Move เฉพาะตัว",
+  formsNoneShort: "ไม่มีร่างพิเศษเฉพาะตัว",
+  formsGeneralTitle: "สิ่งที่โปเกม่อนแทบทุกตัวใช้ได้",
+  formsGeneralItems: [
+    "Dynamax: HP ×1.5 ถึง ×2 ตามเลเวล Dynamax ค่าอื่นเท่าเดิม ต้องอยู่ใกล้ Power Spot",
+    "Tera: เปลี่ยนธาตุและจุดอ่อน พลังพื้นฐานเท่าเดิม",
+    "Z-Move ตามธาตุ: ถือ Z-Crystal ที่ธาตุตรงกับท่าที่มี",
+  ],
+  requiresLabel: "ต้องใช้",
+  requiresMove: (move) => `ท่า ${move}`,
+  onlyFormsLabel: "เฉพาะ",
+  comparedWith: (form) => `เทียบกับร่าง ${form}`,
+  gmaxMoveLabel: "ท่า G-Max",
+  gmaxHpNote: "HP จริงในการต่อสู้ ×1.5 ถึง ×2 ตามเลเวล Dynamax ค่าอื่นเท่าเดิม",
+  abilityUnchanged: "เหมือนร่างปกติ",
+  zFixedDamage: "ลด HP ที่เหลือของศัตรู 75%",
+  clearSearch: "ล้างคำค้นหา",
   viewPaste: "เปิด PokePaste",
   noTeamData: "ไม่มีข้อมูลทีมสำหรับเทรนเนอร์นี้",
   teamMembers: (count) => `${count} ตัว`,
@@ -384,6 +433,7 @@ const th: Translations = {
 const en: Translations = {
   appTitle: "Bimuverse Tools",
   navSpawns: "Spawn Lookup",
+  navForms: "Special Forms",
   navTrainers: "Trainers",
   navTypeChart: "Type Chart",
 
@@ -519,6 +569,31 @@ const en: Translations = {
     crit2: "Raises critical-hit chance",
   },
   accuracyLabel: "Accuracy",
+
+  formsTitle: "Special Forms",
+  formsSubtitle: "See which Pokémon have a Mega, Gigantamax or signature Z-Move, and how much stronger they get",
+  formsFilters: { mega: "Mega / Primal", gmax: "Gigantamax", zmove: "Signature Z-Move" },
+  formsCount: (count) => `${count} Pokémon`,
+  formsBack: "Back to list",
+  formsViewSpawn: "View spawns",
+  formsViewDetail: "View special forms",
+  formsNone: "This Pokémon has no Mega, Gigantamax or signature Z-Move",
+  formsNoneShort: "No special form of its own",
+  formsGeneralTitle: "What almost every Pokémon can use",
+  formsGeneralItems: [
+    "Dynamax: HP ×1.5 to ×2 depending on Dynamax Level; other stats stay the same. Needs a nearby Power Spot",
+    "Tera: changes type and weaknesses; base stats stay the same",
+    "Type Z-Move: hold a Z-Crystal matching the type of a known move",
+  ],
+  requiresLabel: "Requires",
+  requiresMove: (move) => `${move} (move)`,
+  onlyFormsLabel: "Only",
+  comparedWith: (form) => `compared with ${form}`,
+  gmaxMoveLabel: "G-Max Move",
+  gmaxHpNote: "Actual battle HP ×1.5 to ×2 depending on Dynamax Level; other stats stay the same",
+  abilityUnchanged: "Same as normal form",
+  zFixedDamage: "Cuts the target's remaining HP by 75%",
+  clearSearch: "Clear search",
   viewPaste: "Open PokePaste",
   noTeamData: "No team data available for this trainer",
   teamMembers: (count) => `${count} Pokémon`,

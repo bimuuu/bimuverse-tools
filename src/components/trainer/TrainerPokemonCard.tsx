@@ -6,7 +6,7 @@ import { getDefensiveWeaknesses } from '../../utils/typeEffectiveness';
 import { getBaseStatTotal } from '../../utils/statSummary';
 import { CATEGORY_STYLES, getPokemonCategories } from '../../utils/pokemonCategories';
 import { formatBattleTermName, getMoveType } from '../../utils/battleTerms';
-import { applyForm, formatDelta, getStatDelta } from '../../utils/battleForms';
+import { applyForm, formatBoosts, formatDelta, getStatDelta } from '../../utils/battleForms';
 
 const FORM_ACTIVE_STYLES: Record<BattleFormKind, string> = {
   mega: 'border-violet-500/70 bg-violet-500/20 text-violet-200',
@@ -23,14 +23,7 @@ function formatHits(hits: ZMoveOption['hits']): string {
 
 /** Bonus a status move gains as a Z-Move, e.g. "Def +1". */
 function describeZBonus(z: ZMoveOption, t: Translations): string {
-  if (z.boost) {
-    return Object.entries(z.boost)
-      .map(([stat, n]) => {
-        const label = stat === 'accuracy' ? t.accuracyLabel : t.statLabels[stat as keyof typeof t.statLabels];
-        return `${label ?? stat} ${formatDelta(n)}`;
-      })
-      .join(', ');
-  }
+  if (z.boost) return formatBoosts(z.boost, t);
   return z.effect ? t.zEffects[z.effect] ?? z.effect : t.zNoBonus;
 }
 

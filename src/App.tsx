@@ -15,6 +15,7 @@ import { translations } from "./i18n/translations";
 import { Header } from "./components/Header";
 import { SpawnLookupPage } from "./pages/SpawnLookupPage";
 import { TrainerScoutingPage } from "./pages/TrainerScoutingPage";
+import { SpecialFormsPage } from "./pages/SpecialFormsPage";
 import { TypeChartPage } from "./pages/TypeChartPage";
 
 const typedSpawns = spawnsData as SpawnEntry[];
@@ -28,6 +29,7 @@ export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<PageTab>(() => {
     const params = new URLSearchParams(window.location.search);
     const tab = params.get("tab");
+    if (tab === "forms") return "forms";
     if (tab === "trainers") return "trainers";
     if (tab === "type-chart") return "type-chart";
     return "spawns";
@@ -47,6 +49,11 @@ export const App: React.FC = () => {
 
   const [spawnSearch, setSpawnSearch] = useState<string>("");
 
+  const [formsDexId, setFormsDexId] = useState<number | null>(() => {
+    const params = new URLSearchParams(window.location.search);
+    return Number(params.get("pokemon")) || null;
+  });
+
   useEffect(() => {
     localStorage.setItem("bimuverse-lang", lang);
     document.documentElement.lang = lang;
@@ -59,9 +66,12 @@ export const App: React.FC = () => {
     if (activeTab === "spawns" && spawnTypeFilter) {
       params.set("type", spawnTypeFilter);
     }
+    if (activeTab === "forms" && formsDexId) {
+      params.set("pokemon", String(formsDexId));
+    }
     const nextUrl = `${window.location.pathname}?${params.toString()}`;
     window.history.replaceState(null, "", nextUrl);
-  }, [activeTab, spawnTypeFilter]);
+  }, [activeTab, spawnTypeFilter, formsDexId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setSpawnTypeFilter(type);
@@ -74,6 +84,12 @@ export const App: React.FC = () => {
     setSpawnSearch(name);
     setActiveTab("spawns");
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleOpenForms = (dexId: number) => {
+    setFormsDexId(dexId);
+    setActiveTab("forms");
+    window.scrollTo({ top: 0 });
   };
 
   const t = translations[lang];
@@ -98,6 +114,17 @@ export const App: React.FC = () => {
             selectedType={spawnTypeFilter}
             onTypeChange={setSpawnTypeFilter}
             onJumpToPokemon={handleJumpToPokemon}
+            onOpenForms={handleOpenForms}
+            t={t}
+          />
+        ) : activeTab === "forms" ? (
+          <SpecialFormsPage
+            spawns={typedSpawns}
+            selectedDexId={formsDexId}
+            onSelect={setFormsDexId}
+            onJumpToSpawnType={handleJumpToSpawnType}
+            onJumpToPokemon={handleJumpToPokemon}
+            lang={lang}
             t={t}
           />
         ) : activeTab === "trainers" ? (

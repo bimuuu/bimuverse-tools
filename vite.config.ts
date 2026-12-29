@@ -22,6 +22,9 @@ export default defineConfig({
           if (id.includes("src/data/evolution-chains.json")) {
             return "data-evolutions";
           }
+          if (id.includes("src/data/special-forms.json")) {
+            return "data-special-forms";
+          }
         },
       },
     },

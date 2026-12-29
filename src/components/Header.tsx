@@ -1,5 +1,5 @@
 import React from "react";
-import { Compass, Swords, Grid3X3 } from "lucide-react";
+import { Compass, Sparkles, Swords, Grid3X3, type LucideIcon } from "lucide-react";
 import type { Language, PageTab } from "../types";
 import type { Translations } from "../i18n/translations";
 
@@ -11,6 +11,13 @@ interface HeaderProps {
   t: Translations;
 }
 
+const TABS: { id: PageTab; icon: LucideIcon; activeClass: string }[] = [
+  { id: "spawns", icon: Compass, activeClass: "bg-emerald-500" },
+  { id: "forms", icon: Sparkles, activeClass: "bg-violet-400" },
+  { id: "trainers", icon: Swords, activeClass: "bg-amber-500" },
+  { id: "type-chart", icon: Grid3X3, activeClass: "bg-sky-500" },
+];
+
 export const Header: React.FC<HeaderProps> = ({
   activeTab,
   onTabChange,
@@ -18,6 +25,13 @@ export const Header: React.FC<HeaderProps> = ({
   onLangChange,
   t,
 }) => {
+  const labels: Record<PageTab, string> = {
+    spawns: t.navSpawns,
+    forms: t.navForms,
+    trainers: t.navTrainers,
+    "type-chart": t.navTypeChart,
+  };
+
   return (
     <header className="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
@@ -47,44 +61,24 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </button>
 
-        {/* Primary 3-Page Nav */}
-        <nav className="flex items-center gap-1 rounded-xl border border-slate-800 bg-slate-900/90 p-1">
-          <button
-            type="button"
-            onClick={() => onTabChange("spawns")}
-            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold transition-all cursor-pointer ${
-              activeTab === "spawns"
-                ? "bg-emerald-500 text-slate-950 shadow-sm"
-                : "text-slate-300 hover:bg-slate-800 hover:text-white"
-            }`}
-          >
-            <Compass className="h-4 w-4" />
-            <span>{t.navSpawns}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onTabChange("trainers")}
-            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold transition-all cursor-pointer ${
-              activeTab === "trainers"
-                ? "bg-amber-500 text-slate-950 shadow-sm"
-                : "text-slate-300 hover:bg-slate-800 hover:text-white"
-            }`}
-          >
-            <Swords className="h-4 w-4" />
-            <span>{t.navTrainers}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onTabChange("type-chart")}
-            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold transition-all cursor-pointer ${
-              activeTab === "type-chart"
-                ? "bg-sky-500 text-slate-950 shadow-sm"
-                : "text-slate-300 hover:bg-slate-800 hover:text-white"
-            }`}
-          >
-            <Grid3X3 className="h-4 w-4" />
-            <span>{t.navTypeChart}</span>
-          </button>
+        {/* Primary page nav: a full-width row of 4 on phones */}
+        <nav className="order-last grid w-full grid-cols-4 gap-1 rounded-xl border border-slate-800 bg-slate-900/90 p-1 md:order-none md:flex md:w-auto md:items-center">
+          {TABS.map(({ id, icon: Icon, activeClass }) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => onTabChange(id)}
+              aria-current={activeTab === id ? "page" : undefined}
+              className={`flex flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-1.5 text-center text-[11px] font-semibold leading-tight transition-all cursor-pointer md:flex-row md:gap-1.5 md:px-3 md:text-sm ${
+                activeTab === id
+                  ? `${activeClass} text-slate-950 shadow-sm`
+                  : "text-slate-300 hover:bg-slate-800 hover:text-white"
+              }`}
+            >
+              <Icon className="h-4 w-4 shrink-0" />
+              <span>{labels[id]}</span>
+            </button>
+          ))}
         </nav>
 
         {/* TH | EN Toggle */}

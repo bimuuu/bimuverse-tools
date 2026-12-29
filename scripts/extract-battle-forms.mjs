@@ -1,4 +1,5 @@
-// Extracts Mega / Dynamax / Gigantamax / Tera / Z-Move data for every trainer from the installed modpack.
+// Extracts Mega / Dynamax / Gigantamax / Tera / Z-Move data for every trainer from the installed modpack,
+// plus the species-specific forms of every Pokémon (src/data/special-forms.json).
 // Usage: node scripts/extract-battle-forms.mjs "<path to the instance's minecraft folder>"
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,6 +11,8 @@ import { computeRole } from './lib/compute-role.mjs';
 const ROOT = process.cwd();
 const TRAINERS_PATH = path.join(ROOT, 'src', 'data', 'trainers.json');
 const DEFAULT_TRAINERS_DIR = path.join(ROOT, 'client-data', 'trainers');
+const SPAWNS_PATH = path.join(ROOT, 'src', 'data', 'spawns.json');
+const SPECIAL_FORMS_PATH = path.join(ROOT, 'src', 'data', 'special-forms.json');
 const OUT_PATH = path.join(ROOT, 'client-data', 'battle-forms.json');
 
 // Showdown: HP x (1.5 + 0.05 * dynamaxLevel). The trainer packs never set a level, so Cobblemon's default 0 applies.
@@ -77,29 +80,61 @@ const packs = [
 
 const stones = new Map(); // item id -> { pokemons, aspect }
 const speciesForms = new Map(); // species -> forms, highest priority first
+const speciesInfo = new Map(); // species -> { name, dexId }
+const itemNames = new Map(); // normalized item id -> English name
 for (const pack of packs) {
   const entries = readZipJson(
     pack,
-    (n) => /^data\/cobblemon\/species(_additions)?\//.test(n) || /^data\/\w+\/mega_showdown\/mega\//.test(n)
+    (n) => /^data\/cobblemon\/species(_additions)?\//.test(n) || /^data\/\w+\/mega_showdown\/mega\//.test(n) || /^assets\/\w+\/lang\/en_us\.json$/.test(n)
   );
   for (const { name, json } of entries) {
-    if (name.includes('/mega_showdown/mega/')) {
+    if (name.startsWith('assets/')) {
+      for (const [key, value] of Object.entries(json)) {
+        const id = key.match(/^item\.(?:mega_showdown|zamega)\.(\w+)$/)?.[1];
+        if (id && !itemNames.has(norm(id))) itemNames.set(norm(id), value);
+      }
+    } else if (name.includes('/mega_showdown/mega/')) {
       const aspect = json.aspect_conditions?.apply?.aspects?.[0]?.split('=')[1];
-      const stone = { pokemons: (json.pokemons || []).map(norm), aspect };
+      const required = json.aspect_conditions?.apply?.aspect?.required_aspects?.[0]?.[0];
+      const stone = { pokemons: (json.pokemons || []).map(norm), aspect, required };
       for (const id of [path.posix.basename(name, '.json'), json.showdown_id]) {
         if (id && !stones.has(norm(id))) stones.set(norm(id), stone);
       }
     } else {
       const key = norm(json.name || json.target);
+      if (json.nationalPokedexNumber && !speciesInfo.has(key)) {
+        speciesInfo.set(key, { name: json.name, dexId: json.nationalPokedexNumber });
+      }
       speciesForms.set(key, [...(speciesForms.get(key) || []), ...(json.forms || [])]);
     }
   }
 }
 
-function findMegaForm(species, aspect) {
-  return (speciesForms.get(norm(species)) || []).find(
-    (f) => f.baseStats && f.aspects?.length === 1 && norm(f.aspects[0]) === norm(aspect)
+function findForm(species, aspect) {
+  const candidates = (speciesForms.get(norm(species)) || []).filter(
+    (f) => f.baseStats && f.aspects?.some((a) => norm(a) === norm(aspect))
   );
+  // Prefer the plain form over cosmetic variants (costumes, colours).
+  return candidates.find((f) => f.aspects.length === 1) || candidates[0];
+}
+
+const titleAspect = (aspect) => aspect.split('_').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+
+/** Stats, role, types and ability of a transformed form, as defined by the modpack. */
+function describeForm(form, kind, label) {
+  const s = form.baseStats;
+  const baseStats = {
+    hp: s.hp,
+    atk: s.attack,
+    def: s.defence,
+    spa: s.special_attack,
+    spd: s.special_defence,
+    spe: s.speed,
+  };
+  const entry = { kind, label, baseStats, role: computeRole(baseStats) };
+  if (form.primaryType) entry.types = [form.primaryType, form.secondaryType].filter(Boolean);
+  if (form.abilities?.length) entry.ability = form.abilities[0].replace(/^h:/, '');
+  return entry;
 }
 
 async function requestSprite(slug) {
@@ -129,28 +164,11 @@ async function buildMega(mon, src) {
   }
   if (stone && !stone.pokemons.includes(norm(src.species))) return null;
   const aspect = stone?.aspect || 'mega';
-  const form = findMegaForm(src.species, aspect);
+  const form = findForm(src.species, aspect);
   if (!form) throw new Error(`No ${aspect} form found for ${src.species} (${heldItem})`);
 
-  const s = form.baseStats;
-  const baseStats = {
-    hp: s.hp,
-    atk: s.attack,
-    def: s.defence,
-    spa: s.special_attack,
-    spd: s.special_defence,
-    spe: s.speed,
-  };
-  const suffix = aspect.replace(/_/g, '-');
-  const entry = {
-    kind: 'mega',
-    label: aspect.split('_').map((w) => w[0].toUpperCase() + w.slice(1)).join(' '),
-    baseStats,
-    role: computeRole(baseStats),
-  };
-  if (form.primaryType) entry.types = [form.primaryType, form.secondaryType].filter(Boolean);
-  if (form.abilities?.length) entry.ability = form.abilities[0].replace(/^h:/, '');
-  const sprite = await fetchSprite([`${slugify(mon.species)}-${suffix}`]);
+  const entry = describeForm(form, 'mega', titleAspect(aspect));
+  const sprite = await fetchSprite([`${slugify(mon.species)}-${aspect.replace(/_/g, '-')}`]);
   if (sprite) entry.sprite = sprite;
   return entry;
 }
@@ -266,6 +284,112 @@ const fileIds = new Map(
   ])
 );
 
+// Transformations triggered by something other than a mega stone.
+const OTHER_FORMS = [
+  { species: 'rayquaza', aspect: 'mega', kind: 'mega', label: 'Mega', move: 'Dragon Ascent' },
+  { species: 'kyogre', aspect: 'primal', kind: 'primal', label: 'Primal', item: 'blue_orb' },
+  { species: 'groudon', aspect: 'primal', kind: 'primal', label: 'Primal', item: 'red_orb' },
+  { species: 'necrozma', aspect: 'ultra-fusion', kind: 'primal', label: 'Ultra', item: 'ultranecrozium_z', required: 'dusk-fusion' },
+];
+
+function itemName(id) {
+  const name = itemNames.get(norm(id));
+  if (!name) throw new Error(`No English name for item ${id}`);
+  return name;
+}
+
+/** Writes the forms unique to a species (Mega, Primal, Gigantamax, signature Z-Move), keyed by dex number. */
+async function writeSpecialForms() {
+  const result = new Map();
+  const entryFor = (species) => {
+    const info = speciesInfo.get(norm(species));
+    if (!info) throw new Error(`Unknown species ${species}`);
+    if (!result.has(info.dexId)) result.set(info.dexId, { name: info.name, forms: [], zMoves: [] });
+    return result.get(info.dexId);
+  };
+
+  const transformed = [...OTHER_FORMS];
+  for (const [id, stone] of stones) {
+    if (!itemNames.has(id)) continue; // advancement or alias, not an item
+    for (const species of stone.pokemons) {
+      if (transformed.some((x) => x.species === species && x.aspect === stone.aspect)) continue;
+      transformed.push({ species, aspect: stone.aspect, kind: 'mega', label: titleAspect(stone.aspect), item: id, required: stone.required });
+    }
+  }
+  const pending = transformed.map(async (x) => {
+    const form = findForm(x.species, x.aspect);
+    if (!form) throw new Error(`No ${x.aspect} form found for ${x.species}`);
+    const target = entryFor(x.species);
+    const entry = describeForm(form, x.kind, x.label);
+    if (x.item) entry.item = itemName(x.item);
+    if (x.move) entry.move = x.move;
+    if (x.required) {
+      // Transforms from a specific form, so stats must be compared with that one.
+      const base = findForm(x.species, x.required);
+      if (!base) throw new Error(`No ${x.required} form found for ${x.species}`);
+      entry.base = { label: base.name, baseStats: describeForm(base).baseStats };
+    }
+    target.forms.push(entry);
+    const sprite = await fetchSprite([`${slugify(target.name)}-${x.aspect.replace(/_/g, '-')}`]);
+    if (sprite) entry.sprite = sprite;
+  });
+
+  const gmaxMoves = Object.values(showdownMoves).filter((m) => typeof m.isMax === 'string');
+  for (const [species, forms] of speciesForms) {
+    const names = new Set(forms.filter((f) => /gmax/i.test(f.name)).map((f) => f.name));
+    for (const formName of names) {
+      const target = entryFor(species);
+      const variant = formName.replace(/-?Gmax$/, '');
+      const speciesName = variant ? `${target.name}-${variant}` : target.name;
+      const move = gmaxMoves.find((m) => norm(m.isMax) === norm(speciesName)) || gmaxMoves.find((m) => norm(m.isMax) === norm(target.name));
+      if (!move) throw new Error(`No G-Max move for ${speciesName}`);
+      const entry = {
+        kind: 'gmax',
+        label: variant ? `Gigantamax (${variant.replace(/-/g, ' ')})` : 'Gigantamax',
+        gmaxMove: { name: move.name, type: move.type.toLowerCase() },
+      };
+      target.forms.push(entry);
+      const slug = slugify(speciesName);
+      pending.push(
+        fetchSprite([`${slug}-gmax`, `${slug}-amped-gmax`, `${slug}-single-strike-gmax`]).then((sprite) => {
+          if (sprite) entry.sprite = sprite;
+        })
+      );
+    }
+  }
+
+  for (const crystal of Object.values(showdownItems)) {
+    if (!crystal.zMoveFrom) continue;
+    const from = showdownMoves[norm(crystal.zMoveFrom)];
+    const z = showdownMoves[norm(crystal.zMove)];
+    const users = crystal.itemUser.filter((u) => !/-(Totem|Busted)/.test(u));
+    // Longest matching species name wins, e.g. "Necrozma-Dusk-Mane" -> necrozma, "Tapu Koko" -> tapukoko.
+    const speciesOf = (user) =>
+      [...speciesInfo.keys()].filter((k) => norm(user).startsWith(k)).sort((p, q) => q.length - p.length)[0];
+    for (const species of new Set(users.map(speciesOf))) {
+      const target = entryFor(species);
+      const own = users.filter((u) => speciesOf(u) === species);
+      const entry = { item: itemName(crystal.name), from: from.name, name: z.name, type: z.type.toLowerCase() };
+      if (z.basePower) Object.assign(entry, { power: from.basePower, zPower: z.basePower });
+      if (z.category === 'Status' && z.boosts) entry.boost = z.boosts;
+      if (!own.some((u) => norm(u) === norm(target.name))) entry.onlyForms = own;
+      target.zMoves.push(entry);
+    }
+  }
+
+  await Promise.all(pending);
+  const order = ['mega', 'primal', 'gmax'];
+  for (const e of result.values()) {
+    e.forms.sort((p, q) => order.indexOf(p.kind) - order.indexOf(q.kind) || p.label.localeCompare(q.label));
+  }
+  const spawnIds = new Set(JSON.parse(fs.readFileSync(SPAWNS_PATH, 'utf8')).map((s) => s.dexId));
+  const missing = [...result].filter(([id]) => !spawnIds.has(id));
+  if (missing.length) throw new Error(`Not in spawns.json: ${missing.map(([, e]) => e.name).join(', ')}`);
+  const sorted = Object.fromEntries([...result].sort(([p], [q]) => p - q));
+  fs.writeFileSync(SPECIAL_FORMS_PATH, JSON.stringify(sorted), 'utf8');
+  console.log(`Wrote src/data/special-forms.json (${result.size} species)`);
+}
+
 const allTrainers = JSON.parse(fs.readFileSync(TRAINERS_PATH, 'utf8'));
 const out = {};
 const counts = {};
@@ -305,6 +429,8 @@ for (const [mode, trainers] of Object.entries(allTrainers)) {
 fs.writeFileSync(OUT_PATH, JSON.stringify(out, null, 1) + '\n', 'utf8');
 fs.writeFileSync(TRAINERS_PATH, JSON.stringify(attachBattleForms(allTrainers)), 'utf8');
 console.log('Wrote client-data/battle-forms.json and updated src/data/trainers.json', counts);
+await writeSpecialForms();
+
 const noSprite = [];
 for (const [slug, url] of spriteCache) if (!(await url)) noSprite.push(slug);
 if (noSprite.length) console.log('No PokéAPI sprite for:', noSprite.join(', '));

@@ -1,6 +1,6 @@
 export type Language = 'th' | 'en';
 
-export type PageTab = 'spawns' | 'trainers' | 'type-chart';
+export type PageTab = 'spawns' | 'forms' | 'trainers' | 'type-chart';
 
 export type PokemonType =
   | 'normal'
@@ -100,6 +100,40 @@ export interface BattleForm {
   hp?: { normal: number; boosted: number; multiplier: number };
   /** Moves usable as a Z-Move, 'zmove' only. */
   zMoves?: ZMoveOption[];
+}
+
+/** A form only certain species have. Omitted fields stay as in the normal form. */
+export interface SpecialForm {
+  kind: 'mega' | 'primal' | 'gmax';
+  label: string;
+  types?: PokemonType[];
+  baseStats?: BaseStats;
+  ability?: string;
+  role?: string;
+  sprite?: string;
+  /** What triggers it: a held item or a known move. Gigantamax has neither. */
+  item?: string;
+  move?: string;
+  /** Set when it transforms from a form other than the normal one, e.g. Zygarde Complete. */
+  base?: { label: string; baseStats: BaseStats };
+  gmaxMove?: { name: string; type: PokemonType };
+}
+
+export interface SignatureZMove {
+  item: string;
+  from: string;
+  name: string;
+  type: PokemonType;
+  power?: number;
+  zPower?: number;
+  boost?: Record<string, number>;
+  onlyForms?: string[];
+}
+
+export interface SpecialFormEntry {
+  name: string;
+  forms: SpecialForm[];
+  zMoves: SignatureZMove[];
 }
 
 export interface TrainerPokemon {

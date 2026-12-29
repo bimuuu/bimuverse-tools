@@ -25,6 +25,7 @@ interface SpawnLookupPageProps {
   selectedType: PokemonType | "";
   onTypeChange: (type: PokemonType | "") => void;
   onJumpToPokemon: (name: string) => void;
+  onOpenForms: (dexId: number) => void;
   t: Translations;
 }
 
@@ -47,6 +48,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   selectedType,
   onTypeChange,
   onJumpToPokemon,
+  onOpenForms,
   t,
 }) => {
   const [selectedRarity, setSelectedRarity] = useState("");
@@ -470,6 +472,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
                   setEvoModal({ root, currentName })
                 }
                 onTypeClick={(type) => onTypeChange(type)}
+                onOpenForms={onOpenForms}
                 t={t}
               />
             ))}

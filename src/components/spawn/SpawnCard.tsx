@@ -1,5 +1,5 @@
 import React from "react";
-import { MapPin, Sparkles, Clock, Layers, GitBranch } from "lucide-react";
+import { ChevronRight, MapPin, Sparkles, Clock, Layers, GitBranch } from "lucide-react";
 import type { EvolutionNode, SpawnEntry, PokemonType } from "../../types";
 import type { Translations } from "../../i18n/translations";
 import { hasEvolution } from "../../utils/evolution";
@@ -12,6 +12,8 @@ import {
   CATEGORY_STYLES,
   getPokemonCategories,
 } from "../../utils/pokemonCategories";
+import { getSpecialForms } from "../../utils/specialForms";
+import { SpecialFormBadges } from "../forms/SpecialFormBadges";
 import { PokemonSprite, TypeBadge } from "../TypeBadge";
 
 const ROLE_STYLES: Record<StatRoleKey, string> = {
@@ -40,6 +42,7 @@ interface SpawnCardProps {
   evolutionChain: EvolutionNode | null;
   onOpenEvolution: (root: EvolutionNode, currentName: string) => void;
   onTypeClick: (type: PokemonType) => void;
+  onOpenForms: (dexId: number) => void;
   t: Translations;
 }
 
@@ -48,12 +51,14 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
   evolutionChain,
   onOpenEvolution,
   onTypeClick,
+  onOpenForms,
   t,
 }) => {
   const rarityClass = RARITY_STYLES[entry.rarity] || RARITY_STYLES.Unknown;
   const canEvolve = hasEvolution(evolutionChain);
   const bst = entry.baseStats ? getBaseStatTotal(entry.baseStats) : null;
   const statRole = entry.baseStats ? getStatRole(entry.baseStats) : null;
+  const specialForms = getSpecialForms(entry.dexId);
   const categories = getPokemonCategories(entry.name, entry.dexId);
 
   return (
@@ -124,6 +129,20 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
                 {t.statRoles[statRole]}
               </span>
             </div>
+          )}
+
+          {/* Special forms: links to the Special Forms page */}
+          {specialForms && entry.dexId && (
+            <button
+              type="button"
+              onClick={() => onOpenForms(entry.dexId!)}
+              title={t.formsViewDetail}
+              aria-label={`${t.formsViewDetail}: ${entry.name}`}
+              className="mt-1.5 inline-flex flex-wrap items-center gap-1 rounded-md text-left hover:brightness-125 cursor-pointer"
+            >
+              <SpecialFormBadges entry={specialForms} />
+              <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+            </button>
           )}
         </div>
       </div>
