@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Wand2 } from 'lucide-react';
+import { Utensils, Wand2 } from 'lucide-react';
 import type {
   BaseStats,
   BattleData,
@@ -36,6 +36,7 @@ interface PokemonDetailProps {
   startForm?: string;
   onTypeClick: (type: PokemonType) => void;
   onOpenBuilds: (dexId: number, form?: string) => void;
+  onOpenFood: (dexId: number, form?: string) => void;
   lang: Language;
   t: Translations;
 }
@@ -105,6 +106,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
   startForm,
   onTypeClick,
   onOpenBuilds,
+  onOpenFood,
   lang,
   t,
 }) => {
@@ -184,14 +186,24 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
             ))}
           </div>
           {pokemon.dexId && (
-            <button
-              type="button"
-              onClick={() => onOpenBuilds(pokemon.dexId!, form && getTransforms(special).includes(form) ? form.label : variant.label)}
-              className="mt-2 inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-teal-500/50 bg-teal-500/15 px-2.5 text-xs font-semibold text-teal-100 hover:bg-teal-500/25 cursor-pointer"
-            >
-              <Wand2 className="h-3.5 w-3.5" />
-              {t.builds.open}
-            </button>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => onOpenBuilds(pokemon.dexId!, form && getTransforms(special).includes(form) ? form.label : variant.label)}
+                className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-teal-500/50 bg-teal-500/15 px-2.5 text-xs font-semibold text-teal-100 hover:bg-teal-500/25 cursor-pointer"
+              >
+                <Wand2 className="h-3.5 w-3.5" />
+                {t.builds.open}
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenFood(pokemon.dexId!, variant.label)}
+                className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-pink-400/50 bg-pink-400/15 px-2.5 text-xs font-semibold text-pink-100 hover:bg-pink-400/25 cursor-pointer"
+              >
+                <Utensils className="h-3.5 w-3.5" />
+                {t.food.open}
+              </button>
+            </div>
           )}
         </div>
       </div>

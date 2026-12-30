@@ -1,6 +1,6 @@
 export type Language = 'th' | 'en';
 
-export type PageTab = 'spawns' | 'forms' | 'builds' | 'drops' | 'trainers' | 'type-chart';
+export type PageTab = 'spawns' | 'forms' | 'builds' | 'drops' | 'food' | 'trainers' | 'type-chart';
 
 export type PokemonType =
   | 'normal'
@@ -298,6 +298,111 @@ export interface DropsData {
   items: Record<string, { name: string; th?: string; evolution?: boolean; noPasture?: boolean }>;
   pokemon: Record<string, DropTableEntry[]>;
   jobs: PastureJob[];
+}
+
+export type SpawnBucket = 'common' | 'uncommon' | 'rare' | 'ultra-rare' | 'boss';
+export type SpawnPosition = 'grounded' | 'surface' | 'submerged' | 'seafloor' | 'fishing';
+type Bounds = [min: number | null, max: number | null];
+
+/** Everything a spawn asks of a place. Lists name entries of `refs`; any one of them is enough. */
+export interface SpawnCondition {
+  /** Index in `biomeSets`. */
+  biomes?: number;
+  y?: Bounds;
+  x?: Bounds;
+  sky?: Bounds;
+  light?: Bounds;
+  see?: boolean;
+  rain?: boolean;
+  thunder?: boolean;
+  time?: string;
+  moon?: [number, number][];
+  slime?: boolean;
+  snack?: boolean;
+  near?: number[];
+  base?: number[];
+  structure?: number[];
+  fluid?: string;
+  lure?: Bounds;
+}
+
+export interface SpawnFormInfo {
+  dex: number;
+  label?: string;
+  types: PokemonType[];
+  eggs: string[];
+  evs: string[];
+}
+
+/** One Pokémon of a herd: form, weight, chance to be in the herd, chance to be the first one placed. */
+export type HerdMember = [form: number, weight: number, contain: number, first: number];
+
+export type SpawnDetail = [
+  bucket: SpawnBucket,
+  weight: number,
+  position: SpawnPosition,
+  biomeSet: number,
+  condition: number,
+  exceptions: number[],
+  multipliers: [condition: number, multiplier: number][],
+  /** A form, or the members of a herd. */
+  who: number | HerdMember[],
+  /** 1 for herds with an alpha. */
+  alpha?: 1,
+];
+
+export interface FoodItem {
+  name: string;
+  th?: string;
+  recipe?: [item: string, count: number][];
+  /** How many one recipe makes, when more than one. */
+  makes?: number;
+  mixer?: boolean;
+  /** Things to gather for one of these. */
+  cost: number;
+}
+
+/** What an ingredient added while cooking aims at. */
+export interface MealSeasoning {
+  type?: string[];
+  egg?: string[];
+  ev?: string[];
+  herd?: ('more' | 'less')[];
+}
+export interface BaitSeasoning {
+  type?: [target: string, value: number][];
+  egg?: [target: string, value: number][];
+  ev?: [target: string, value: number][];
+  rarity?: number;
+}
+
+/** public/data/spawn-food.json */
+export interface SpawnFoodData {
+  buckets: Record<'world' | 'snack' | 'fishing', Record<string, number>>;
+  rules: {
+    type: { main: number; seasoning: number; cut: number };
+    egg: { main: number; seasoning: number; cut: number };
+    evSeasoning: number;
+    herd: { main: number; seasoning: number; cut: number };
+    maxMeals: number;
+    /** Blocks around the player where a meal counts. */
+    distance: number;
+    minutes: number;
+    /** Pokémon one Poké Snack attracts before it is eaten up. */
+    snackSpawns: number;
+  };
+  biomes: { id: string; dim: 'overworld' | 'nether' | 'end'; name: string; th?: string }[];
+  biomeSets: number[][];
+  refs: { id: string; kind: 'block' | 'structure'; name?: string; th?: string; missing?: boolean; /** Where a structure is found; index in `biomeSets`. */ biomes?: number; also: number[] }[];
+  conditions: SpawnCondition[];
+  forms: SpawnFormInfo[];
+  details: SpawnDetail[];
+  items: Record<string, FoodItem>;
+  meals: { type: Record<string, string>; egg: Record<string, string>; ev: Record<string, string>; herd: Record<'more' | 'less', string> };
+  seasonings: [item: string, gives: MealSeasoning][];
+  baits: [item: string, gives: BaitSeasoning][];
+  snack: string;
+  bait: string;
 }
 
 export interface SpecialFormEntry {

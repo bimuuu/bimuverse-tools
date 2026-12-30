@@ -1,5 +1,6 @@
 import type { DropsData, DropTableEntry } from "../types";
 import type { DropGroup, DropWay } from "../utils/drops";
+import type { SpawnTime } from "../utils/spawnFood";
 import type { PastureJobKind } from "./pastureJobs";
 import type {
   Language,
@@ -8,6 +9,8 @@ import type {
   MoveSource,
   PokemonCategory,
   PokemonType,
+  SpawnFoodData,
+  SpawnPosition,
   StatusMoveKind,
 } from "../types";
 import type { RarityLimit } from "../utils/teamAdvisor";
@@ -18,6 +21,7 @@ export interface Translations {
   navForms: string;
   navBuilds: string;
   navDrops: string;
+  navFood: string;
   navTrainers: string;
   navTypeChart: string;
 
@@ -263,6 +267,65 @@ export interface Translations {
     notesTitle: string;
     notes: (pasture: DropsData["pasture"]) => string[];
   };
+  food: {
+    title: string;
+    subtitle: string;
+    /** Shortcut from a Pokémon's details. */
+    open: string;
+    pick: string;
+    clear: string;
+    empty: string;
+    emptyHint: string;
+    form: string;
+    findBy: string;
+    wild: string;
+    fishing: string;
+    place: string;
+    ordinarySpots: string;
+    specialSpots: string;
+    without: string;
+    oneIn: (n: string) => string;
+    times: (n: string) => string;
+    dayTimes: Record<SpawnTime, string>;
+    anyTime: string;
+    positions: Record<SpawnPosition, string>;
+    positionsInLava: string;
+    openSky: string;
+    shade: string;
+    underground: string;
+    deep: string;
+    height: (y: number) => string;
+    weather: Record<'rain' | 'thunder', string>;
+    inStructure: (name: string) => string;
+    nearBlock: (name: string) => string;
+    onBlock: (name: string) => string;
+    /** By phase number, from the full moon. */
+    moons: string[];
+    slimeChunk: string;
+    lure: (level: number) => string;
+    bestValue: string;
+    bestChance: string;
+    withRare: string;
+    runnerUp: string;
+    rare: string;
+    ways: Record<'meal' | 'snack' | 'bait', string>;
+    snackTotal: (n: number, chance: string) => string;
+    plain: (chance: string) => string;
+    ingredients: (n: number) => string;
+    inPot: string;
+    inMixer: string;
+    seasoningSlots: string;
+    makes: (n: number) => string;
+    others: string;
+    showAll: (n: number) => string;
+    noSpawn: (name: string) => string;
+    noSpawnHint: string;
+    nothingHelps: string;
+    nothingHelpsHint: string;
+    notesTitle: string;
+    /** `mealCap`: the most a meal can reach; none when fishing. */
+    notes: (rules: SpawnFoodData['rules'], mealCap?: string) => string[];
+  };
   builds: {
     open: string;
     openForTrainer: string;
@@ -384,6 +447,7 @@ const RARITY_TH_MAP: Record<string, string> = {
   "ultra-rare": "หายากมาก",
   legendary: "ในตำนาน",
   mythical: "มายา",
+  boss: "บอส / ฝูง",
   unknown: "ไม่ทราบ",
 };
 
@@ -424,6 +488,7 @@ const th: Translations = {
   navForms: "ร่างพิเศษ",
   navBuilds: "จัดเซ็ต",
   navDrops: "ของดรอป",
+  navFood: "อาหาร",
   navTrainers: "เทรนเนอร์",
   navTypeChart: "ตารางธาตุ",
 
@@ -731,6 +796,69 @@ const th: Translations = {
       "งานที่ต้องใช้ท่า ท่านั้นต้องอยู่ใน 4 ท่าที่ใช้อยู่",
     ],
   },
+  food: {
+    title: "อาหารช่วยหาโปเกม่อน",
+    subtitle: "เลือกตัวที่อยากเจอ แล้วดูว่าอาหารไหนเพิ่มโอกาสเกิดได้คุ้มสุด",
+    open: "อาหารช่วยหา",
+    pick: "โปเกม่อนที่อยากเจอ",
+    clear: "ล้างที่เลือก",
+    empty: "เลือกโปเกม่อนที่อยากเจอ",
+    emptyHint: "ค้นหาด้านบน หรือลองตัวอย่างเหล่านี้",
+    form: "ร่าง",
+    findBy: "วิธีหา",
+    wild: "เดินหาในไบโอม",
+    fishing: "ตกปลา",
+    place: "สถานที่ · โอกาสเกิด",
+    ordinarySpots: "หาได้ทั่วไป",
+    specialSpots: "ต้องมีเงื่อนไขพิเศษ",
+    without: "ไม่ใช้อาหาร",
+    oneIn: (n) => `ประมาณ 1 ใน ${n} ครั้งที่เกิด`,
+    times: (n) => `×${n}`,
+    dayTimes: { day: "กลางวัน", night: "กลางคืน", dusk: "พลบค่ำ", dawn: "รุ่งสาง" },
+    anyTime: "ได้ทั้งวัน",
+    positions: { grounded: "บนพื้น", surface: "ผิวน้ำ", submerged: "ใต้น้ำ", seafloor: "พื้นใต้น้ำ", fishing: "ตกปลา" },
+    positionsInLava: "ในลาวา",
+    openSky: "กลางแจ้ง",
+    shade: "ใต้ร่มไม้",
+    underground: "ใต้ดิน",
+    deep: "ลึกกว่า Y 0",
+    height: (y) => `ความสูงราว Y ${y}`,
+    weather: { rain: "ตอนฝนตก", thunder: "ตอนพายุฟ้าคะนอง" },
+    inStructure: (name) => `ใน${/^[A-Za-z]/.test(name) ? " " : ""}${name}`,
+    nearBlock: (name) => `ใกล้${/^[A-Za-z]/.test(name) ? " " : ""}${name}`,
+    onBlock: (name) => `บน${/^[A-Za-z]/.test(name) ? " " : ""}${name}`,
+    moons: ["คืนจันทร์เต็มดวง", "จันทร์ข้างแรม", "จันทร์ครึ่งดวงข้างแรม", "จันทร์เสี้ยวข้างแรม", "คืนเดือนมืด", "จันทร์เสี้ยวข้างขึ้น", "จันทร์ครึ่งดวงข้างขึ้น", "จันทร์ข้างขึ้น"],
+    slimeChunk: "ในสไลม์ชังก์",
+    lure: (level) => `เบ็ดที่มี Lure ระดับ ${level}`,
+    bestValue: "คุ้มสุด",
+    bestChance: "โอกาสสูงสุด",
+    withRare: "ถ้ามีของหายาก",
+    runnerUp: "ตัวเลือกรอง",
+    rare: "ใช้ของหายาก",
+    ways: { meal: "กินเอง", snack: "วางบนพื้น", bait: "ใส่เบ็ด" },
+    snackTotal: (n, chance) => `วางหนึ่งชิ้นเรียกได้ ${n} ตัว เจออย่างน้อยหนึ่งตัว ${chance}`,
+    plain: (chance) => `ไม่ใส่เครื่องปรุงได้ ${chance}`,
+    ingredients: (n) => `วัตถุดิบ ${n} ชิ้น`,
+    inPot: "ทำใน Campfire Pot",
+    inMixer: "ทำในเครื่องปั่น (Mixer)",
+    seasoningSlots: "ช่องเครื่องปรุง",
+    makes: (n) => `ทำหนึ่งครั้งได้ ${n} ชิ้น`,
+    others: "อาหารอื่นที่ช่วยได้",
+    showAll: (n) => `ดูทั้งหมด ${n} แบบ`,
+    noSpawn: (name) => `${name} ไม่เกิดเองตามธรรมชาติ`,
+    noSpawnHint: "อาหารจึงช่วยไม่ได้ ดูวิธีได้มาในหน้าคลัง",
+    nothingHelps: "ที่นี่ไม่ต้องใช้อาหาร",
+    nothingHelpsHint: "โอกาสสูงเกือบเต็มที่แล้ว อาหารเพิ่มได้ไม่ถึง 3%",
+    notesTitle: "คำนวณอย่างไร",
+    notes: (r, mealCap) => [
+      "% คือโอกาสที่การเกิดหนึ่งครั้งจะเป็นตัวที่เลือก คิดจากค่าน้ำหนักและกติกาในไฟล์ของ modpack",
+      "เกมสุ่มความหายากก่อน แล้วค่อยสุ่มตัวในกลุ่มนั้น",
+      ...(mealCap ? [`อาหารที่กินเปลี่ยนความหายากไม่ได้ ที่นี่จึงได้ไม่เกิน ${mealCap} มีแต่ Poké Snack ใส่แคร์รอตทองหรือแอปเปิ้ลทองที่ช่วยให้ตัวหายากออกบ่อยขึ้น`] : ["แคร์รอตทองหรือแอปเปิ้ลทองใน Poké Bait ช่วยให้ตัวหายากออกบ่อยขึ้น"]),
+      ...(mealCap ? [`อาหารที่กินมีผลกับตัวที่เกิดใกล้คุณไม่เกิน ${r.distance} บล็อก นาน ${r.minutes} นาที และกินซ้อนกันได้ ${r.maxMeals} อย่าง`] : []),
+      "\"คุ้มสุด\" คือได้ % เพิ่มมากสุดต่อวัตถุดิบหนึ่งชิ้น โดยไม่นับสูตรที่ใช้แอปเปิ้ลทองร่ายมนตร์",
+      "ตัวเลขคิดที่จุดเกิดแบบเดียว ถ้ารอบตัวมีทั้งพื้นดินและน้ำ โอกาสจริงจะต่ำกว่านี้",
+    ],
+  },
   builds: {
     open: "จัดเซ็ตไว้สู้",
     openForTrainer: "จัดเซ็ตสู้ทีมนี้",
@@ -884,6 +1012,7 @@ const en: Translations = {
   navForms: "Forms",
   navBuilds: "Builds",
   navDrops: "Drops",
+  navFood: "Food",
   navTrainers: "Trainers",
   navTypeChart: "Types",
 
@@ -1192,6 +1321,69 @@ const en: Translations = {
       `Someone must be close enough to keep the area loaded, and drops stop while ${p.maxItemsNearby} or more item stacks lie around`,
       `Put a chest within ${p.workRadius} blocks (${p.workHeight} up or down) and workers store what they bring. Drops land on the ground, so keep a Psychic type to gather them`,
       "For jobs that need a move, it must be one of the four moves in use",
+    ],
+  },
+  food: {
+    title: "Food for finding Pokémon",
+    subtitle: "Pick the Pokémon you want and see which food raises its spawn chance for the least effort",
+    open: "Food to find it",
+    pick: "Pokémon to find",
+    clear: "Clear",
+    empty: "Pick the Pokémon you want to find",
+    emptyHint: "Search above, or try one of these",
+    form: "Form",
+    findBy: "How",
+    wild: "Walking in a biome",
+    fishing: "Fishing",
+    place: "Place · spawn chance",
+    ordinarySpots: "Ordinary places",
+    specialSpots: "With special conditions",
+    without: "Without food",
+    oneIn: (n) => `About 1 in ${n} spawns`,
+    times: (n) => `×${n}`,
+    dayTimes: { day: "Day", night: "Night", dusk: "Dusk", dawn: "Dawn" },
+    anyTime: "Any time",
+    positions: { grounded: "On land", surface: "Water surface", submerged: "Underwater", seafloor: "Water floor", fishing: "Fishing" },
+    positionsInLava: "In lava",
+    openSky: "Open sky",
+    shade: "Under trees",
+    underground: "Underground",
+    deep: "Below Y 0",
+    height: (y) => `Around Y ${y}`,
+    weather: { rain: "While raining", thunder: "During a thunderstorm" },
+    inStructure: (name) => `In: ${name}`,
+    nearBlock: (name) => `Near: ${name}`,
+    onBlock: (name) => `On: ${name}`,
+    moons: ["Full moon", "Waning gibbous", "Last quarter", "Waning crescent", "New moon", "Waxing crescent", "First quarter", "Waxing gibbous"],
+    slimeChunk: "In a slime chunk",
+    lure: (level) => `Rod with Lure ${level}`,
+    bestValue: "Best value",
+    bestChance: "Highest chance",
+    withRare: "With a rare item",
+    runnerUp: "Next best",
+    rare: "Uses a rare item",
+    ways: { meal: "Eat it", snack: "Place it", bait: "Put on the rod" },
+    snackTotal: (n, chance) => `One snack attracts ${n}; at least one is it: ${chance}`,
+    plain: (chance) => `${chance} without seasoning`,
+    ingredients: (n) => `${n} ${n === 1 ? "ingredient" : "ingredients"}`,
+    inPot: "Made in a Campfire Pot",
+    inMixer: "Made in the Mixer",
+    seasoningSlots: "Seasoning slots",
+    makes: (n) => `One batch makes ${n}`,
+    others: "Other food that helps",
+    showAll: (n) => `Show all ${n}`,
+    noSpawn: (name) => `${name} does not spawn naturally`,
+    noSpawnHint: "Food cannot help here. See how to get it on the Spawns page.",
+    nothingHelps: "No food needed here",
+    nothingHelpsHint: "The chance is already close to its limit. Food would add less than 3%.",
+    notesTitle: "How this is worked out",
+    notes: (r, mealCap) => [
+      "The % is the chance that one spawn is the Pokémon you picked, from the weights and rules in the modpack's files.",
+      "The game picks a rarity first, then a Pokémon of that rarity.",
+      ...(mealCap ? [`Meals you eat cannot change the rarity, so they reach at most ${mealCap} here. Only a Poké Snack with golden carrots or golden apples makes rare Pokémon come more often.`] : ["Golden carrots or golden apples in Poké Bait make rare Pokémon bite more often."]),
+      ...(mealCap ? [`A meal counts for Pokémon that spawn within ${r.distance} blocks of you, for ${r.minutes} minutes. Up to ${r.maxMeals} work together.`] : []),
+      "\"Best value\" gains the most % for each ingredient. Recipes with enchanted golden apples are left out of it.",
+      "The numbers are for one kind of spot. With both land and water around you, the real chance is lower.",
     ],
   },
   builds: {

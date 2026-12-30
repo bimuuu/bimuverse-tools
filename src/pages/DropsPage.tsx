@@ -36,6 +36,7 @@ interface DropsPageProps {
   onJumpToSpawnType: (type: PokemonType) => void;
   onJumpToPokemon: (name: string) => void;
   onOpenBuilds: (dexId: number, form?: string) => void;
+  onOpenFood: (dexId: number, form?: string) => void;
   lang: Language;
   t: Translations;
 }
@@ -51,6 +52,7 @@ export const DropsPage: React.FC<DropsPageProps> = ({
   onJumpToSpawnType,
   onJumpToPokemon,
   onOpenBuilds,
+  onOpenFood,
   lang,
   t,
 }) => {
@@ -290,6 +292,7 @@ export const DropsPage: React.FC<DropsPageProps> = ({
           startTab="drops"
           startForm={opened.form}
           onOpenBuilds={onOpenBuilds}
+          onOpenFood={onOpenFood}
           onClose={() => setOpened(null)}
           onTypeClick={onJumpToSpawnType}
           lang={lang}

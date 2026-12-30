@@ -1,5 +1,5 @@
 import React from "react";
-import { Compass, Package, Sparkles, Swords, Wand2, Grid3X3, type LucideIcon } from "lucide-react";
+import { Compass, Package, Sparkles, Swords, Utensils, Wand2, Grid3X3, type LucideIcon } from "lucide-react";
 import type { Language, PageTab } from "../types";
 import type { Translations } from "../i18n/translations";
 
@@ -16,6 +16,7 @@ const TABS: { id: PageTab; icon: LucideIcon; activeClass: string }[] = [
   { id: "forms", icon: Sparkles, activeClass: "bg-violet-400" },
   { id: "builds", icon: Wand2, activeClass: "bg-teal-400" },
   { id: "drops", icon: Package, activeClass: "bg-lime-400" },
+  { id: "food", icon: Utensils, activeClass: "bg-pink-400" },
   { id: "trainers", icon: Swords, activeClass: "bg-amber-500" },
   { id: "type-chart", icon: Grid3X3, activeClass: "bg-sky-500" },
 ];
@@ -32,6 +33,7 @@ export const Header: React.FC<HeaderProps> = ({
     forms: t.navForms,
     builds: t.navBuilds,
     drops: t.navDrops,
+    food: t.navFood,
     trainers: t.navTrainers,
     "type-chart": t.navTypeChart,
   };
@@ -65,10 +67,10 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </button>
 
-        {/* Primary page nav: a full-width row of 6 on small screens, centred on
+        {/* Primary page nav: a full-width row of 7 on small screens, centred on
             desktop; from xl it spans the middle column of the card grid, too narrow
             there for icons */}
-        <nav className="order-last grid w-full grid-cols-6 gap-1 rounded-xl border border-slate-800 bg-slate-900/90 p-1 lg:order-none lg:flex lg:w-auto lg:items-center xl:w-full">
+        <nav className="order-last grid w-full grid-cols-7 gap-1 rounded-xl border border-slate-800 bg-slate-900/90 p-1 lg:order-none lg:flex lg:w-auto lg:items-center xl:w-full">
           {TABS.map(({ id, icon: Icon, activeClass }) => (
             <button
               key={id}

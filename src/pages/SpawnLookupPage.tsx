@@ -29,6 +29,7 @@ interface SpawnLookupPageProps {
   onTypeChange: (type: PokemonType | "") => void;
   onJumpToPokemon: (name: string) => void;
   onOpenBuilds: (dexId: number, form?: string) => void;
+  onOpenFood: (dexId: number, form?: string) => void;
   /** Pokémon whose details are open, if any. */
   detailDexId: number | null;
   onDetailChange: (dexId: number | null) => void;
@@ -56,6 +57,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   onTypeChange,
   onJumpToPokemon,
   onOpenBuilds,
+  onOpenFood,
   detailDexId,
   onDetailChange,
   lang,
@@ -535,6 +537,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
           pokemon={detailPokemon}
           startOnSpecial={detailOnSpecial}
           onOpenBuilds={onOpenBuilds}
+          onOpenFood={onOpenFood}
           onClose={() => onDetailChange(null)}
           onTypeClick={(type) => {
             onDetailChange(null);

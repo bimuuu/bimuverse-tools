@@ -14,6 +14,7 @@ import type {
 import { translations } from "./i18n/translations";
 import { Header } from "./components/Header";
 import { SpawnLookupPage } from "./pages/SpawnLookupPage";
+import { FoodPage, type FoodSelection } from "./pages/FoodPage";
 import { DropsPage, type DropsSelection } from "./pages/DropsPage";
 import { BuildsPage } from "./pages/BuildsPage";
 import { TrainerScoutingPage } from "./pages/TrainerScoutingPage";
@@ -41,6 +42,7 @@ export const App: React.FC = () => {
     if (tab === "forms") return "forms";
     if (tab === "builds") return "builds";
     if (tab === "drops") return "drops";
+    if (tab === "food") return "food";
     if (tab === "trainers") return "trainers";
     if (tab === "type-chart") return "type-chart";
     return "spawns";
@@ -90,6 +92,17 @@ export const App: React.FC = () => {
     };
   });
 
+  const [food, setFood] = useState<FoodSelection>(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("tab") !== "food") return {};
+    return {
+      dexId: Number(params.get("pokemon")) || undefined,
+      form: params.get("form") ?? undefined,
+      spot: params.get("place") ?? undefined,
+      fishing: params.has("fishing"),
+    };
+  });
+
   const [trainerId, setTrainerId] = useState<string>(
     () => new URLSearchParams(window.location.search).get("trainer") || "",
   );
@@ -119,12 +132,18 @@ export const App: React.FC = () => {
       if (drops.view === "jobs") params.set("view", "jobs");
       if (drops.item) params.set("item", drops.item);
     }
+    if (activeTab === "food" && food.dexId) {
+      params.set("pokemon", String(food.dexId));
+      if (food.form) params.set("form", food.form);
+      if (food.spot) params.set("place", food.spot);
+      if (food.fishing) params.set("fishing", "1");
+    }
     if (activeTab === "trainers" && trainerId) {
       params.set("trainer", trainerId);
     }
     const nextUrl = `${window.location.pathname}?${params.toString()}`;
     window.history.replaceState(null, "", nextUrl);
-  }, [activeTab, spawnTypeFilter, spawnDetailId, formsDexId, builds, drops, trainerId]);
+  }, [activeTab, spawnTypeFilter, spawnDetailId, formsDexId, builds, drops, food, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setSpawnTypeFilter(type);
@@ -151,6 +170,14 @@ export const App: React.FC = () => {
     openBuilds((current) => placeMember(current, { dexId, form }));
   };
 
+  const handleFindFood = (dexId: number, form?: string) => {
+    setSpawnDetailId(null);
+    setFormsDexId(null);
+    setFood({ dexId, form });
+    setActiveTab("food");
+    window.scrollTo({ top: 0 });
+  };
+
   const t = translations[lang];
 
   return (
@@ -174,6 +201,7 @@ export const App: React.FC = () => {
             onTypeChange={setSpawnTypeFilter}
             onJumpToPokemon={handleJumpToPokemon}
             onOpenBuilds={handleBuildPokemon}
+            onOpenFood={handleFindFood}
             detailDexId={spawnDetailId}
             onDetailChange={setSpawnDetailId}
             lang={lang}
@@ -187,6 +215,7 @@ export const App: React.FC = () => {
             onJumpToSpawnType={handleJumpToSpawnType}
             onJumpToPokemon={handleJumpToPokemon}
             onOpenBuilds={handleBuildPokemon}
+            onOpenFood={handleFindFood}
             lang={lang}
             t={t}
           />
@@ -207,6 +236,15 @@ export const App: React.FC = () => {
             onJumpToSpawnType={handleJumpToSpawnType}
             onJumpToPokemon={handleJumpToPokemon}
             onOpenBuilds={handleBuildPokemon}
+            onOpenFood={handleFindFood}
+            lang={lang}
+            t={t}
+          />
+        ) : activeTab === "food" ? (
+          <FoodPage
+            spawns={typedSpawns}
+            selection={food}
+            onChange={setFood}
             lang={lang}
             t={t}
           />

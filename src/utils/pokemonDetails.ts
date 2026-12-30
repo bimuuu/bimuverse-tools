@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import versionData from '../data/pokemon-details-version.json';
-import type { BattleData, BuildsData, CandidatesData, DropsData, PokemonDetails } from '../types';
+import type { BattleData, BuildsData, CandidatesData, DropsData, PokemonDetails, SpawnFoodData } from '../types';
 
 // Files under public/data, written by scripts/extract-pokemon-details.mjs. They are loaded on
 // demand, kept in memory for the visit and in Cache Storage between visits.
@@ -93,6 +93,7 @@ export const usePokemonDetails = (dexId: number) => useData<PokemonDetails>(deta
 export const useBattleData = (wanted = true) => useData<BattleData>(wanted ? BATTLE_DATA_PATH : null);
 export const useBuilds = (wanted = true) => useData<BuildsData>(wanted ? 'builds.json' : null);
 export const useDrops = (wanted = true) => useData<DropsData>(wanted ? 'drops.json' : null);
+export const useSpawnFood = () => useData<SpawnFoodData>('spawn-food.json');
 export const useCandidates = (wanted: boolean) => useData<CandidatesData>(wanted ? 'candidates.json' : null);
 
 /** Details of several Pokémon; each one is available as soon as it has loaded. */

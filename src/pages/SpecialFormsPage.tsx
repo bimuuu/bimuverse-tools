@@ -22,6 +22,7 @@ interface SpecialFormsPageProps {
   onJumpToSpawnType: (type: PokemonType) => void;
   onJumpToPokemon: (name: string) => void;
   onOpenBuilds: (dexId: number, form?: string) => void;
+  onOpenFood: (dexId: number, form?: string) => void;
   lang: Language;
   t: Translations;
 }
@@ -36,6 +37,7 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
   onJumpToSpawnType,
   onJumpToPokemon,
   onOpenBuilds,
+  onOpenFood,
   lang,
   t,
 }) => {
@@ -187,6 +189,7 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
           pokemon={selected}
           startOnSpecial
           onOpenBuilds={onOpenBuilds}
+          onOpenFood={onOpenFood}
           onClose={() => onSelect(null)}
           onTypeClick={(x) => {
             onSelect(null);
