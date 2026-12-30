@@ -1,5 +1,5 @@
 import React from 'react';
-import { BarChart3, Repeat, Sparkles, Star, Utensils } from 'lucide-react';
+import { BarChart3, Gem, Repeat, Sparkles, Star, Utensils } from 'lucide-react';
 import type { Language, LegendaryData, LegendaryEntry, LegendarySpawn, SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { AGAIN_STYLES, WAY_STYLES, getLevels, getStructureBiomes } from '../../utils/legendary';
@@ -15,6 +15,7 @@ interface LegendaryModalProps {
   onOpenStats: () => void;
   onOpenFood: (dexId: number) => void;
   onOpenShiny: (dexId: number) => void;
+  onOpenRaid: (dexId: number) => void;
   lang: Language;
   t: Translations;
 }
@@ -63,7 +64,7 @@ const WildSpawn: React.FC<{ spawn: LegendarySpawn; data: LegendaryData; lang: La
 };
 
 /** The steps to get one legendary, in the order a player does them. */
-export const LegendaryModal: React.FC<LegendaryModalProps> = ({ pokemon, entry, data, onClose, onOpenStats, onOpenFood, onOpenShiny, lang, t }) => {
+export const LegendaryModal: React.FC<LegendaryModalProps> = ({ pokemon, entry, data, onClose, onOpenStats, onOpenFood, onOpenShiny, onOpenRaid, lang, t }) => {
   const l = t.legendary;
   const levels = getLevels(entry);
   const places = entry.places ?? [];
@@ -149,7 +150,7 @@ export const LegendaryModal: React.FC<LegendaryModalProps> = ({ pokemon, entry, 
       ),
     });
   }
-  const notes = [...(entry.notes ?? []).map((n) => n[lang]), ...(entry.raid ? [l.raidNote] : [])];
+  const notes = (entry.notes ?? []).map((n) => n[lang]);
 
   return (
     <Modal label={`${l.open}: ${pokemon.name}`} closeLabel={t.closeModal} onClose={onClose}>
@@ -214,6 +215,20 @@ export const LegendaryModal: React.FC<LegendaryModalProps> = ({ pokemon, entry, 
               {l.shinyText(data.items[entry.shinyItem[0]].en, data.items[entry.shinyItem[1]].en)}
             </p>
             <ItemGuide items={[[entry.shinyItem[0], 1]]} data={data} known={places} lang={lang} t={t} />
+          </section>
+        )}
+
+        {entry.raid && (
+          <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-400/35 bg-rose-400/10 p-3">
+            <p className="text-sm text-slate-200">{l.raidNote}</p>
+            <button
+              type="button"
+              onClick={() => onOpenRaid(entry.dexId)}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-rose-400/50 bg-rose-400/15 px-3 text-xs font-semibold text-rose-100 hover:bg-rose-400/25 cursor-pointer"
+            >
+              <Gem className="h-3.5 w-3.5" />
+              {t.raid.open}
+            </button>
           </section>
         )}
 

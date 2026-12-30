@@ -5,6 +5,7 @@ const ACCENTS = {
   fuchsia: { focus: 'focus:border-fuchsia-400', active: 'border-fuchsia-400/60 bg-fuchsia-400/10' },
   lime: { focus: 'focus:border-lime-500', active: 'border-lime-500/60 bg-lime-500/10' },
   pink: { focus: 'focus:border-pink-400', active: 'border-pink-400/60 bg-pink-400/10' },
+  rose: { focus: 'focus:border-rose-400', active: 'border-rose-400/60 bg-rose-400/10' },
   teal: { focus: 'focus:border-teal-500', active: 'border-teal-500/60 bg-teal-500/10' },
 };
 

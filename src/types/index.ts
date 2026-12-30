@@ -3,7 +3,7 @@ export type Language = 'th' | 'en';
 /** Menus of the header. */
 export type NavGroup = 'pokemon' | 'battle' | 'items';
 
-export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'shiny' | 'journey' | 'trainers' | 'type-chart' | 'about';
+export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'shiny' | 'journey' | 'raid' | 'trainers' | 'type-chart' | 'about';
 
 export type PokemonType =
   | 'normal'
@@ -627,4 +627,80 @@ export interface JourneyData extends Pick<LegendaryData, 'structures' | 'items' 
   regions: JourneyRegion[];
   /** Levels the cap is above the next team. */
   above: number;
+}
+
+export type RaidKind = 'normal' | 'mega' | 'gmax' | 'dynamax' | 'tera';
+
+/** One item or group of similar items: [item id or group, % to get at least one, min, max]. */
+export type RaidLoot = [string, number, number, number];
+
+export interface RaidTier {
+  /** Level of the boss and of the Pokémon you get. */
+  level: number;
+  ivs: number;
+  players: number;
+  /** The boss's HP multiplier. */
+  hp: number;
+  money: number;
+  energy: number;
+  /** % of the boss's HP a player must take off to be rewarded. */
+  damage: number;
+  /** % of dens with these stars after a reset, and when a den is new. */
+  share: number;
+  first: number;
+  kinds: [RaidKind, number][];
+  rolls: [number, number];
+  loot: RaidLoot[];
+  tera?: [number, number];
+  mushrooms?: [number, number];
+}
+
+export interface RaidBoss {
+  dexId: number;
+  /** 1–7 stars */
+  tier: number;
+  kind: RaidKind;
+  /** Type of the crystal when the boss is not Tera. */
+  type: PokemonType | 'stellar';
+  types: PokemonType[];
+  sprite?: string;
+  form?: string;
+  /** Form in the details file, for the set builder. */
+  build?: string;
+  /** The form is only the boss's; the Pokémon you get has its normal one. */
+  battleOnly?: true;
+  moves: string[];
+  /** Moves the game picks when the raid starts. */
+  extra?: number;
+  /** % of the time it is a Tera or Dynamax boss instead. */
+  tera?: number;
+  dynamax?: number;
+  /** Tera types it cannot have. */
+  teraNot?: PokemonType[];
+  /** Its own extra items: [item id, %, amount]. */
+  loot?: [string, number, number?][];
+  /** % among bosses with the same stars. */
+  chance: number;
+}
+
+/** public/data/raid.json */
+export interface RaidData {
+  resetHours: number;
+  clears: number;
+  /** Energy to turn a Raid Shard into a den. */
+  energy: number;
+  hidden: number;
+  /** % more boss HP for each extra player. */
+  extraHp: number;
+  tiers: RaidTier[];
+  items: Record<string, { en: string; th?: string }>;
+  bosses: RaidBoss[];
+}
+
+/** What is chosen on the Raid Den page. */
+export interface RaidSelection {
+  tier?: number;
+  type?: PokemonType;
+  /** Boss whose details are open. */
+  dexId?: number;
 }

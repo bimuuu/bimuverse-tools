@@ -17,6 +17,7 @@ import type {
   Region,
   PokemonCategory,
   PokemonType,
+  RaidData,
   SpawnFoodData,
   SpawnPosition,
   StatusMoveKind,
@@ -35,6 +36,7 @@ export interface Translations {
   navShiny: string;
   navTrainers: string;
   navJourney: string;
+  navRaid: string;
   navTypeChart: string;
 
   // Spawn Lookup Page
@@ -566,6 +568,73 @@ export interface Translations {
     notesTitle: string;
     notes: (rate: string) => string[];
   };
+  raid: {
+    title: string;
+    subtitle: string;
+    open: string;
+    stars: string;
+    crystal: string;
+    startHint: string;
+    fight: string;
+    chooseType: string;
+    sevenHint: string;
+    teraHint: string;
+    oneOnly: string;
+    holdBall: string;
+    useTypes: string;
+    avoidTypes: string;
+    gives: (stars: number) => string;
+    level: string;
+    perfectIvs: string;
+    ivCount: (n: number) => string;
+    maxPlayers: string;
+    playerCount: (n: number) => string;
+    minDamage: string;
+    money: string;
+    found: string;
+    highlights: string;
+    allLoot: string;
+    lootHint: string;
+    teraShards: string;
+    maxMushrooms: string;
+    fromTera: string;
+    fromDynamax: string;
+    lootGroups: Record<
+      | "apricorns" | "balls" | "tumblestones" | "medicine" | "battleItems" | "mintLeaves" | "mintSeeds" | "feathers"
+      | "vitamins" | "berries" | "materials" | "candiesUp" | "candiesDown" | "gem",
+      string
+    >;
+    bosses: string;
+    bossesHint: string;
+    search: string;
+    count: (shown: number, total: number) => string;
+    more: (n: number) => string;
+    noResults: string;
+    noResultsHint: string;
+    kinds: Record<"mega" | "gmax", string>;
+    cardChance: (percent: string) => string;
+    versions: string;
+    otherWay: string;
+    meet: string;
+    chance: (stars: number, percent: string) => string;
+    oneIn: (n: string) => string;
+    crystalLabel: (percent: string) => string;
+    notTera: string;
+    chooseTera: string;
+    moves: string;
+    extraMoves: (n: number) => string;
+    safeTypes: string;
+    safeTypesKnown: string;
+    reward: string;
+    rewardLine: (name: string, level: number, ivs: number) => string;
+    getsNormal: string;
+    getsGmax: string;
+    getsTera: string;
+    ownLoot: string;
+    source: string;
+    rulesTitle: string;
+    rules: (data: RaidData) => string[];
+  };
   journey: {
     title: string;
     subtitle: string;
@@ -684,6 +753,7 @@ const th: Translations = {
   navShiny: "หา Shiny",
   navTrainers: "เทรนเนอร์",
   navJourney: "เส้นทาง",
+  navRaid: "Raid Den",
   navTypeChart: "ตารางธาตุ",
 
   spawnTitle: "คลังโปเกม่อน & จุดเกิด",
@@ -1329,6 +1399,95 @@ const th: Translations = {
       "ตัวเลขอ่านจากไฟล์และโค้ดของ modpack ยังไม่ได้ทดลองในเกมจริง เซิร์ฟเวอร์อาจตั้งค่าไม่เหมือนกัน",
     ],
   },
+  raid: {
+    title: "Raid Den",
+    subtitle: "เจอคริสตัลแล้วควรสู้ยังไง ได้อะไร และตัวที่อยากได้อยู่ระดับไหน",
+    open: "ดู Raid",
+    stars: "คริสตัลกี่ดาว",
+    crystal: "ธาตุของคริสตัล",
+    startHint: "เลือกดาวและธาตุของคริสตัลที่เจอ เพื่อดูวิธีสู้และของรางวัล หรือค้นหาตัวที่อยากได้ด้านล่าง",
+    fight: "วิธีสู้",
+    chooseType: "เลือกธาตุของคริสตัล เพื่อดูว่าควรใช้ท่าธาตุอะไร",
+    sevenHint: "7★ ส่วนใหญ่เป็น Mega, Gigantamax และตัวในตำนาน ซึ่งใช้ธาตุของตัวเอง กดที่บอสด้านล่างเพื่อดูว่าแพ้ธาตุอะไร",
+    teraHint: "บอสราว 9 ใน 10 ตัวเป็น Tera ให้ดูธาตุของคริสตัล ไม่ใช่ธาตุเดิมของโปเกม่อน",
+    oneOnly: "ใช้โปเกม่อนได้คนละ 1 ตัว เลือกตัวที่จะใช้ในทีมก่อนเริ่มสู้กับบอส",
+    holdBall: "ชนะแล้วถือ Poké Ball ไว้ในมือ แล้วกด Catch ในหน้าต่างที่ขึ้นมา จับได้แน่นอนและใช้บอล 1 ลูก",
+    useTypes: "ใช้ท่าธาตุเหล่านี้",
+    avoidTypes: "ท่าที่ทำดาเมจได้น้อย",
+    gives: (stars) => `Raid ${stars}★`,
+    level: "เลเวลบอสและตัวที่ได้",
+    perfectIvs: "IV เต็มแน่นอน",
+    ivCount: (n) => (n ? `${n} ค่า` : "ไม่มี"),
+    maxPlayers: "ผู้เล่นสูงสุด",
+    playerCount: (n) => `${n} คน`,
+    minDamage: "ต้องทำดาเมจอย่างน้อย",
+    money: "CobbleDollars",
+    found: "โอกาสเจอหลังรีเซ็ต",
+    highlights: "ของเด่นที่มีโอกาสได้",
+    allLoot: "ของในถุงรางวัลทั้งหมด",
+    lootHint: "% คือโอกาสได้อย่างน้อย 1 ครั้งต่อถุง",
+    teraShards: "Tera Shard ตามธาตุคริสตัล",
+    maxMushrooms: "Max Mushroom",
+    fromTera: "ทุกครั้งที่เป็น Tera",
+    fromDynamax: "เมื่อเป็น Dynamax",
+    lootGroups: {
+      apricorns: "Apricorn",
+      balls: "Poké Ball แบบต่าง ๆ",
+      tumblestones: "Tumblestone",
+      medicine: "ยาฟื้นฟู",
+      battleItems: "ไอเทมเพิ่มพลังตอนสู้ (X Attack ฯลฯ)",
+      mintLeaves: "ใบมินต์",
+      mintSeeds: "เมล็ดมินต์",
+      feathers: "ขนนกเพิ่ม EV",
+      vitamins: "วิตามินเพิ่ม EV",
+      berries: "เบอร์รี่",
+      materials: "วัตถุดิบ Minecraft",
+      candiesUp: "ลูกอมเพิ่ม IV",
+      candiesDown: "ลูกอมลด IV",
+      gem: "Gem ตามธาตุคริสตัล",
+    },
+    bosses: "บอสที่เจอได้",
+    bossesHint: "ตามดาวและธาตุที่เลือกไว้ด้านบน",
+    search: "ค้นหาตัวที่อยากได้",
+    count: (shown, total) => `พบ ${shown} จาก ${total} ตัว`,
+    more: (n) => `ดูเพิ่มอีก ${n} ตัว`,
+    noResults: "ไม่พบบอสที่ตรงกับที่เลือก",
+    noResultsHint: "บางตัวไม่มีใน Raid Den เช่น Mewtwo ลองดูที่หน้าตัวในตำนาน หรือล้างตัวกรอง",
+    kinds: { mega: "Mega", gmax: "Gigantamax" },
+    cardChance: (percent) => `${percent}% ของบอสระดับนี้`,
+    versions: "เลือกแบบของบอส",
+    otherWay: "วิธีได้แบบอื่น",
+    meet: "โอกาสเจอ",
+    chance: (stars, percent) => `${percent}% ของคริสตัล ${stars}★`,
+    oneIn: (n) => `นับทุกระดับดาว เฉลี่ยรีเซ็ตคริสตัลราว ${n} ครั้งจะเจอ 1 ครั้ง`,
+    crystalLabel: (percent) => `ธาตุของคริสตัล (เป็น Tera ${percent}%)`,
+    notTera: "ไม่ใช่ Tera",
+    chooseTera: "ด้านล่างเป็นแบบไม่ใช่ Tera ถ้าเจอคริสตัลแล้ว เลือกธาตุก่อนเพื่อดูธาตุที่แพ้จริง",
+    moves: "ท่าของบอส",
+    extraMoves: (n) => `และอีก ${n} ท่าที่เกมเลือกจากท่าโจมตีที่ตัวนี้เรียนได้`,
+    safeTypes: "ธาตุที่ทนท่าของบอสได้ดี",
+    safeTypesKnown: "ธาตุที่ทนท่าของบอสได้ดี (คิดจากท่าที่รู้แน่นอน)",
+    reward: "สิ่งที่ได้",
+    rewardLine: (name, level, ivs) => `${name} Lv. ${level}${ivs === 6 ? " IV เต็มทุกค่า" : ivs ? ` IV เต็มอย่างน้อย ${ivs} ค่า` : ""}`,
+    getsNormal: "ตัวที่ได้เป็นร่างปกติ ไม่ใช่ร่างที่สู้ใน Raid",
+    getsGmax: "ตัวที่ได้เป็นร่างปกติ และใช้ร่าง Gigantamax ได้",
+    getsTera: "ถ้าบอสเป็น Tera ตัวที่ได้จะมีธาตุ Tera เดียวกัน",
+    ownLoot: "ของเฉพาะบอสตัวนี้",
+    source: "คำนวณจากธาตุเท่านั้น ยังไม่คิดอบิลิตี้ เช่น Levitate",
+    rulesTitle: "กติกา Raid Den และที่มาของข้อมูล",
+    rules: (d) => [
+      `บอสและระดับดาวเปลี่ยนทุก ${d.resetHours} ชั่วโมงที่เล่น`,
+      "คริสตัลที่เพิ่งเกิดในพื้นที่ใหม่แทบไม่มี 6★ และ 7★ ต้องรอให้รีเซ็ตก่อน จดจุดไว้แล้วกลับมาดูใหม่",
+      `คริสตัลหนึ่งอันชนะได้รวม ${d.clears} ครั้งก่อนรีเซ็ต แต่ละคนชนะได้ครั้งเดียว ถ้าแพ้ลองใหม่ได้`,
+      `เลือดบอสเพิ่ม ${d.extraHp}% ต่อผู้เล่นที่เข้ามาเพิ่ม 1 คน ใครทำดาเมจไม่ถึงขั้นต่ำจะไม่ได้รางวัล`,
+      `ตัวที่ได้มีโอกาส ${d.hidden}% ที่จะมีอบิลิตี้ลับ และถ้าบอสเป็น Shiny ทุกคนที่ได้รางวัลจะได้ Shiny`,
+      "ถ้าตัวที่ได้เลเวลเกิน Level Cap แล้วใส่ไว้ในทีม หัวหน้ายิมจะไม่ยอมสู้",
+      `Raid Shard เก็บพลังงานจากการชนะ (1★ ได้ ${d.tiers[0].energy} ถึง 7★ ได้ ${d.tiers[6].energy}) ครบ ${d.energy} แล้วใช้สร้างคริสตัลของตัวเองได้`,
+      "ท่าและอบิลิตี้บางอย่างใช้ใน Raid ไม่ได้ เช่น Perish Song, Destiny Bond, Super Fang และ Wonder Guard",
+      "Tera Stellar หายากมาก บอสแบบนี้ยังแพ้ธาตุตามร่างเดิม",
+      "ข้อมูลอ่านจากไฟล์และค่าที่ตั้งไว้ใน COBBLEVERSE ยังไม่ได้ทดสอบในเกม เซิร์ฟเวอร์ที่ปรับค่าเองอาจต่างออกไป",
+    ],
+  },
   journey: {
     title: "เส้นทางการเล่น",
     subtitle: "ดูว่าต้องสู้ใครต่อ ใช้เลเวลได้ถึงเท่าไร และไปหาที่ไหน",
@@ -1414,6 +1573,7 @@ const en: Translations = {
   navShiny: "Shiny",
   navTrainers: "Trainers",
   navJourney: "Journey",
+  navRaid: "Raids",
   navTypeChart: "Types",
 
   spawnTitle: "Pokémon Spawn Lookup",
@@ -2046,6 +2206,95 @@ const en: Translations = {
       "You can still miss after that many tries, because every try is a new roll",
       "A shiny stays shiny when it evolves",
       "Read from the modpack's files and code, not tested in the game. Servers may use other settings",
+    ],
+  },
+  raid: {
+    title: "Raid Dens",
+    subtitle: "How to fight the crystal you found, what it gives, and where the Pokémon you want appears",
+    open: "View raid",
+    stars: "Stars of the crystal",
+    crystal: "Type of the crystal",
+    startHint: "Choose the stars and type of the crystal you found to see how to fight it and what it gives, or search below for the Pokémon you want",
+    fight: "How to fight",
+    chooseType: "Choose the type of the crystal to see which attacks to use",
+    sevenHint: "Most 7★ bosses are Mega, Gigantamax or legendary and keep their own types. Open a boss below to see its weaknesses",
+    teraHint: "About 9 in 10 bosses are Tera, so go by the type of the crystal, not the Pokémon’s usual types",
+    oneOnly: "Each player uses 1 Pokémon. Select it in your party before you challenge the boss",
+    holdBall: "After winning, hold a Poké Ball and choose Catch in the window that appears. The catch is certain and uses 1 ball",
+    useTypes: "Use attacks of these types",
+    avoidTypes: "Attacks that do little damage",
+    gives: (stars) => `${stars}★ raid`,
+    level: "Level, boss and yours",
+    perfectIvs: "Certain perfect IVs",
+    ivCount: (n) => (n ? String(n) : "None"),
+    maxPlayers: "Most players",
+    playerCount: (n) => String(n),
+    minDamage: "Damage you must do",
+    money: "CobbleDollars",
+    found: "Chance after a reset",
+    highlights: "Best things you may get",
+    allLoot: "Everything the pouch can hold",
+    lootHint: "% is the chance to get it at least once per pouch",
+    teraShards: "Tera Shards of the crystal’s type",
+    maxMushrooms: "Max Mushrooms",
+    fromTera: "Every Tera raid",
+    fromDynamax: "Dynamax raids",
+    lootGroups: {
+      apricorns: "Apricorns",
+      balls: "Poké Balls of many kinds",
+      tumblestones: "Tumblestones",
+      medicine: "Medicine",
+      battleItems: "Battle items (X Attack and so on)",
+      mintLeaves: "Mint leaves",
+      mintSeeds: "Mint seeds",
+      feathers: "Feathers (EVs)",
+      vitamins: "Vitamins (EVs)",
+      berries: "Berries",
+      materials: "Minecraft materials",
+      candiesUp: "Candies that raise IVs",
+      candiesDown: "Candies that lower IVs",
+      gem: "Gem of the crystal’s type",
+    },
+    bosses: "Possible bosses",
+    bossesHint: "For the stars and type chosen above",
+    search: "Search the Pokémon you want",
+    count: (shown, total) => `${shown} of ${total} Pokémon`,
+    more: (n) => `Show ${n} more`,
+    noResults: "No boss matches your choice",
+    noResultsHint: "Some Pokémon, such as Mewtwo, are not in Raid Dens. See the legendary page, or reset the filters",
+    kinds: { mega: "Mega", gmax: "Gigantamax" },
+    cardChance: (percent) => `${percent}% of these bosses`,
+    versions: "Version of the boss",
+    otherWay: "Other ways to get it",
+    meet: "Chance to find it",
+    chance: (stars, percent) => `${percent}% of ${stars}★ crystals`,
+    oneIn: (n) => `Counting all star levels, about 1 in ${n} crystal resets`,
+    crystalLabel: (percent) => `Type of the crystal (${percent}% are Tera)`,
+    notTera: "Not Tera",
+    chooseTera: "Shown below without Tera. If you found the crystal, choose its type to see the real weaknesses",
+    moves: "The boss’s moves",
+    extraMoves: (n) => `And ${n} more that the game picks from the attacks it can learn`,
+    safeTypes: "Types that take its moves well",
+    safeTypesKnown: "Types that take its moves well (from the moves known for certain)",
+    reward: "What you get",
+    rewardLine: (name, level, ivs) => `${name} Lv. ${level}${ivs === 6 ? " with all IVs perfect" : ivs ? ` with at least ${ivs} perfect ${ivs === 1 ? "IV" : "IVs"}` : ""}`,
+    getsNormal: "You get its normal form, not the one in the raid",
+    getsGmax: "You get its normal form, able to Gigantamax",
+    getsTera: "From a Tera boss, yours has the same Tera type",
+    ownLoot: "Only from this boss",
+    source: "Worked out from types only. Abilities such as Levitate are not counted",
+    rulesTitle: "Raid Den rules and where this comes from",
+    rules: (d) => [
+      `The boss and its stars change every ${d.resetHours} hours of play`,
+      "Crystals that have just appeared in a new area are almost never 6★ or 7★. Wait for a reset: note the place and come back",
+      `A crystal can be beaten ${d.clears} times in total before it resets, once per player. If you lose, you can try again`,
+      `The boss gets ${d.extraHp}% more HP for each extra player. Anyone below the minimum damage gets no reward`,
+      `Your Pokémon has its hidden ability ${d.hidden}% of the time. If the boss is shiny, everyone rewarded gets a shiny`,
+      "If your new Pokémon is above your Level Cap and in your party, gym leaders refuse to battle",
+      `A Raid Shard stores energy from wins (${d.tiers[0].energy} at 1★ up to ${d.tiers[6].energy} at 7★). At ${d.energy} you can use it to make a crystal of your own`,
+      "Some moves and abilities do not work in raids, such as Perish Song, Destiny Bond, Super Fang and Wonder Guard",
+      "Stellar Tera is very rare. Such a boss keeps the weaknesses of its usual types",
+      "Read from the files and settings of COBBLEVERSE, not tested in the game. Servers with their own settings may differ",
     ],
   },
   journey: {

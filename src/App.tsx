@@ -7,6 +7,7 @@ import type {
   Language,
   PageTab,
   PokemonType,
+  RaidSelection,
   Region,
   SpawnEntry,
   TrainersDataset,
@@ -22,6 +23,7 @@ import { SpecialFormsPage } from "./pages/SpecialFormsPage";
 import { LegendaryPage } from "./pages/LegendaryPage";
 import { ShinyPage } from "./pages/ShinyPage";
 import { JourneyPage } from "./pages/JourneyPage";
+import { RaidPage } from "./pages/RaidPage";
 import { AboutPage } from "./pages/AboutPage";
 import { TypeChartPage } from "./pages/TypeChartPage";
 import {
@@ -29,6 +31,7 @@ import {
   saveJourney,
   type JourneySelection,
 } from "./utils/journey";
+import { readRaid, writeRaid } from "./utils/raid";
 import {
   placeMember,
   readSelection,
@@ -52,6 +55,7 @@ export const App: React.FC = () => {
     if (tab === "food") return "food";
     if (tab === "shiny") return "shiny";
     if (tab === "journey") return "journey";
+    if (tab === "raid") return "raid";
     if (tab === "trainers") return "trainers";
     if (tab === "type-chart") return "type-chart";
     if (tab === "about") return "about";
@@ -60,12 +64,14 @@ export const App: React.FC = () => {
 
   const [lang, setLang] = useState<Language>(() => {
     const saved = localStorage.getItem("bimuverse-lang");
-    return saved === "en" ? "en" : "th";
+    return saved === "th" ? "th" : "en";
   });
 
   const [spawnTypeFilter, setSpawnTypeFilter] = useState<PokemonType | "">(
     () => {
       const params = new URLSearchParams(window.location.search);
+      // The raid page has a type of its own.
+      if (params.get("tab") === "raid") return "";
       return (params.get("type") as PokemonType) || "";
     },
   );
@@ -93,6 +99,10 @@ export const App: React.FC = () => {
     readJourney(new URLSearchParams(window.location.search)),
   );
   useEffect(() => saveJourney(journey), [journey]);
+
+  const [raid, setRaid] = useState<RaidSelection>(() =>
+    readRaid(new URLSearchParams(window.location.search)),
+  );
 
   const [shinyId, setShinyId] = useState<number | null>(() => {
     const params = new URLSearchParams(window.location.search);
@@ -167,6 +177,9 @@ export const App: React.FC = () => {
       params.set("region", journey.region);
       if (journey.mode !== "default") params.set("mode", journey.mode);
     }
+    if (activeTab === "raid") {
+      writeRaid(params, raid);
+    }
     if (activeTab === "builds") {
       writeSelection(params, builds);
     }
@@ -185,7 +198,7 @@ export const App: React.FC = () => {
     }
     const nextUrl = `${window.location.pathname}?${params.toString()}`;
     window.history.replaceState(null, "", nextUrl);
-  }, [activeTab, spawnTypeFilter, spawnDetailId, formsDexId, legendaryId, shinyId, journey, builds, drops, food, trainerId]);
+  }, [activeTab, spawnTypeFilter, spawnDetailId, formsDexId, legendaryId, shinyId, journey, raid, builds, drops, food, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setSpawnTypeFilter(type);
@@ -211,6 +224,7 @@ export const App: React.FC = () => {
     setSpawnDetailId(null);
     setFormsDexId(null);
     setLegendaryId(null);
+    setRaid((current) => ({ ...current, dexId: undefined }));
   };
   const handleBuildPokemon = (dexId: number, form?: string) => {
     closeDetails();
@@ -221,6 +235,13 @@ export const App: React.FC = () => {
     closeDetails();
     setLegendaryId(dexId);
     setActiveTab("legendary");
+    window.scrollTo({ top: 0 });
+  };
+
+  const handleOpenRaid = (dexId: number) => {
+    closeDetails();
+    setRaid({ dexId });
+    setActiveTab("raid");
     window.scrollTo({ top: 0 });
   };
 
@@ -309,6 +330,7 @@ export const App: React.FC = () => {
             onOpenBuilds={handleBuildPokemon}
             onOpenFood={handleFindFood}
             onOpenShiny={handleFindShiny}
+            onOpenRaid={handleOpenRaid}
             lang={lang}
             t={t}
           />
@@ -370,6 +392,19 @@ export const App: React.FC = () => {
               handleOpenPage("legendary");
               setLegendaryRegion(region);
             }}
+            lang={lang}
+            t={t}
+          />
+        ) : activeTab === "raid" ? (
+          <RaidPage
+            spawns={typedSpawns}
+            selection={raid}
+            onChange={setRaid}
+            onJumpToSpawnType={handleJumpToSpawnType}
+            onOpenBuilds={handleBuildPokemon}
+            onOpenFood={handleFindFood}
+            onOpenShiny={handleFindShiny}
+            onOpenLegendary={handleOpenLegendary}
             lang={lang}
             t={t}
           />

@@ -4,6 +4,7 @@ import {
   Compass,
   Crown,
   Flag,
+  Gem,
   Grid3X3,
   Info,
   MessageSquare,
@@ -50,6 +51,7 @@ const GROUPS: { id: NavGroup; pages: Page[] }[] = [
       { id: "journey", icon: Flag, activeClass: "bg-indigo-400" },
       { id: "builds", icon: Wand2, activeClass: "bg-teal-400" },
       { id: "trainers", icon: Swords, activeClass: "bg-amber-500" },
+      { id: "raid", icon: Gem, activeClass: "bg-rose-400" },
       { id: "type-chart", icon: Grid3X3, activeClass: "bg-sky-500" },
     ],
   },
@@ -166,8 +168,8 @@ export const Header: React.FC<HeaderProps> = ({
                   />
                 </button>
                 {isOpen && (
-                  <div className={`absolute inset-x-0 top-full z-50 mt-1.5 grid ${pages.length === 3 ? "grid-cols-3" : "grid-cols-2"} gap-1 rounded-xl border border-slate-700 bg-slate-900 p-1 shadow-2xl shadow-black/60`}>
-                    {pages.map(({ id: page, icon: PageIcon, activeClass }) => (
+                  <div className={`absolute inset-x-0 top-full z-50 mt-1.5 grid ${pages.length % 2 ? "grid-cols-6" : "grid-cols-2"} gap-1 rounded-xl border border-slate-700 bg-slate-900 p-1 shadow-2xl shadow-black/60`}>
+                    {pages.map(({ id: page, icon: PageIcon, activeClass }, i) => (
                       <button
                         key={page}
                         type="button"
@@ -176,7 +178,7 @@ export const Header: React.FC<HeaderProps> = ({
                           setOpen(null);
                           onTabChange(page);
                         }}
-                        className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-center text-[13px] font-semibold leading-tight cursor-pointer ${
+                        className={`${pages.length % 2 ? (i < 3 ? "col-span-2" : "col-span-3") : ""} flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-center text-[13px] font-semibold leading-tight cursor-pointer ${
                           activeTab === page
                             ? `${activeClass} text-slate-950`
                             : "text-slate-200 hover:bg-slate-800 hover:text-white"

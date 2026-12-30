@@ -19,13 +19,14 @@ interface LegendaryPageProps {
   onOpenBuilds: (dexId: number, form?: string) => void;
   onOpenFood: (dexId: number, form?: string) => void;
   onOpenShiny: (dexId: number) => void;
+  onOpenRaid: (dexId: number) => void;
   /** Region to start with. */
   initialRegion: LegendaryRegion | '';
   lang: Language;
   t: Translations;
 }
 
-export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDexId, onSelect, onJumpToSpawnType, onOpenBuilds, onOpenFood, onOpenShiny, initialRegion, lang, t }) => {
+export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDexId, onSelect, onJumpToSpawnType, onOpenBuilds, onOpenFood, onOpenShiny, onOpenRaid, initialRegion, lang, t }) => {
   const l = t.legendary;
   const { data, failed, retry } = useLegendary();
   const [search, setSearch] = useState('');
@@ -203,6 +204,7 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
           onOpenStats={() => setStatsId(selected.dexId)}
           onOpenFood={onOpenFood}
           onOpenShiny={onOpenShiny}
+          onOpenRaid={onOpenRaid}
           lang={lang}
           t={t}
         />

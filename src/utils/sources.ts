@@ -90,7 +90,7 @@ export const PACK_SOURCES: SourceText[] = [
     files: ['datapack', 'loot', 'johto', 'hoenn', 'sinnoh'],
     url: MODPACK_URL,
     text: { en: 'The modpack’s own changes to Pokémon and rewards, and the places of the four regions.', th: 'ส่วนที่ modpack ปรับโปเกม่อนและของรางวัลเอง และสถานที่ของทั้ง 4 ภาค' },
-    pages: ['spawns', 'legendary', 'journey', 'drops', 'food'],
+    pages: ['spawns', 'legendary', 'journey', 'raid', 'drops', 'food'],
   },
   {
     name: 'COBBLEVERSE RCT datapack',
@@ -120,8 +120,8 @@ export const PACK_SOURCES: SourceText[] = [
   {
     name: 'Cobblemon Raid Dens',
     files: ['raidDens'],
-    text: { en: 'Which legendaries can be raid bosses.', th: 'ตัวในตำนานตัวไหนเป็นบอสใน Raid Den ได้' },
-    pages: ['legendary'],
+    text: { en: 'Raid bosses, their moves, and the rules of the dens.', th: 'บอสใน Raid Den ท่าของบอส และกติกา' },
+    pages: ['raid', 'legendary'],
   },
   {
     name: 'Cobbreeding',
