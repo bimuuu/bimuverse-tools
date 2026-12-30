@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import type {
   BreedingSelection,
+  CatchSelection,
   EvolutionSelection,
   Language,
   MoneySelection,
@@ -20,6 +21,7 @@ import {
   ShinyPage,
   BreedingPage,
   EvolutionPage,
+  CatchingPage,
   JourneyPage,
   BuildsPage,
   TrainerScoutingPage,
@@ -36,12 +38,13 @@ import { listenToHistory, syncAddress } from "./utils/pageHistory";
 import { getPageLabels } from "./utils/pages";
 import { ScrollTopButton } from "./components/ScrollTopButton";
 import { readMoney, writeMoney } from "./utils/money";
-import { OpenItemContext } from "./utils/openItem";
+import { OpenCatchingContext, OpenItemContext } from "./utils/openItem";
 import {
   readJourney,
   saveJourney,
   type JourneySelection,
 } from "./utils/journey";
+import { readCatching, writeCatching } from "./utils/catching";
 import { readBreeding, writeBreeding } from "./utils/breeding";
 import { readEvolution, writeEvolution } from "./utils/evolutionWays";
 import { readRaid, writeRaid } from "./utils/raid";
@@ -54,7 +57,7 @@ import {
 } from "./utils/team";
 
 
-const TABS: PageTab[] = ["spawns", "forms", "legendary", "shiny", "breeding", "evolution", "journey", "builds", "trainers", "raid", "type-chart", "drops", "food", "items", "money", "about"];
+const TABS: PageTab[] = ["spawns", "forms", "legendary", "shiny", "breeding", "evolution", "catching", "journey", "builds", "trainers", "raid", "type-chart", "drops", "food", "items", "money", "about"];
 
 const readTab = (params: URLSearchParams): PageTab =>
   TABS.find((tab) => tab === params.get("tab")) ?? "spawns";
@@ -125,6 +128,10 @@ const App: React.FC = () => {
     readEvolution(initial),
   );
 
+  const [catching, setCatching] = useState<CatchSelection>(() =>
+    readCatching(initial),
+  );
+
   // Pokémon whose details are open on the spawn page
   const [spawnDetailId, setSpawnDetailId] = useState(() => readDex(initial, "spawns"));
 
@@ -166,6 +173,7 @@ const App: React.FC = () => {
         if (tab === "shiny") setShinyId(readDex(params, tab));
         if (tab === "breeding") setBreeding(readBreeding(params));
         if (tab === "evolution") setEvolution(readEvolution(params));
+        if (tab === "catching") setCatching(readCatching(params));
         if (tab === "journey") setJourney(readJourney(params));
         if (tab === "raid") setRaid(readRaid(params));
         if (tab === "drops") setDrops(readDrops(params));
@@ -200,6 +208,9 @@ const App: React.FC = () => {
     if (activeTab === "evolution") {
       writeEvolution(params, evolution);
     }
+    if (activeTab === "catching") {
+      writeCatching(params, catching);
+    }
     if (activeTab === "journey") {
       params.set("region", journey.region);
       if (journey.mode !== "default") params.set("mode", journey.mode);
@@ -230,7 +241,7 @@ const App: React.FC = () => {
       params.set("trainer", trainerId);
     }
     syncAddress(`${window.location.pathname}?${params.toString()}`);
-  }, [activeTab, filters, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, journey, raid, builds, drops, food, itemId, money, trainerId]);
+  }, [activeTab, filters, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, journey, raid, builds, drops, food, itemId, money, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setFilters((all) => ({ ...all, spawns: { type } }));
@@ -297,6 +308,13 @@ const App: React.FC = () => {
     window.scrollTo({ top: 0 });
   };
 
+  const handleOpenCatching = (dexId: number, form?: string) => {
+    closeDetails();
+    setCatching((current) => ({ dexId, form, own: current.own }));
+    setActiveTab("catching");
+    window.scrollTo({ top: 0 });
+  };
+
   const handleOpenItem = (id: string) => {
     setItemId(id);
     setActiveTab("items");
@@ -342,6 +360,7 @@ const App: React.FC = () => {
 
       <FiltersContext.Provider value={filtersContext}>
       <OpenItemContext.Provider value={handleOpenItem}>
+      <OpenCatchingContext.Provider value={handleOpenCatching}>
       <main className="flex-1 pb-12">
         <PageBoundary key={activeTab} t={t}>
         {activeTab === "spawns" ? (
@@ -469,6 +488,13 @@ const App: React.FC = () => {
             lang={lang}
             t={t}
           />
+        ) : activeTab === "catching" ? (
+          <CatchingPage
+            selection={catching}
+            onChange={setCatching}
+            lang={lang}
+            t={t}
+          />
         ) : activeTab === "journey" ? (
           <JourneyPage
             selection={journey}
@@ -519,6 +545,7 @@ const App: React.FC = () => {
         )}
         </PageBoundary>
       </main>
+      </OpenCatchingContext.Provider>
       </OpenItemContext.Provider>
       </FiltersContext.Provider>
       <ScrollTopButton label={t.backToTop} />

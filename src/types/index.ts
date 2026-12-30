@@ -3,7 +3,7 @@ export type Language = 'th' | 'en';
 /** Menus of the header. */
 export type NavGroup = 'pokemon' | 'battle' | 'items';
 
-export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'journey' | 'raid' | 'trainers' | 'type-chart' | 'about';
+export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'catching' | 'journey' | 'raid' | 'trainers' | 'type-chart' | 'about';
 
 export type PokemonType =
   | 'normal'
@@ -588,6 +588,45 @@ export interface MoneySelection {
   calc?: MoneyCalc;
   /** Item picked in the calculator. */
   sell?: string;
+}
+
+export type CatchHp = 'full' | 'half' | 'low' | 'one';
+/** `weak`: paralysis, burn or poison. */
+export type CatchStatus = 'none' | 'weak' | 'sleep';
+/** `mate`: the player's Pokémon has the other gender; `twin`: and is the same species. */
+export type CatchCondition = 'meal' | 'late' | 'dim' | 'dark' | 'water' | 'wilds' | 'moon' | 'fished' | 'caught' | 'mate' | 'twin';
+/** What the bonus of a ball depends on. */
+export type BallNeed = 'out' | 'fast' | 'heavy' | 'net' | 'nest' | 'level' | 'love' | 'moon' | 'dusk' | 'water' | 'wilds' | 'fished' | 'caught' | 'timer' | 'quick' | 'sleep' | 'beast' | 'always';
+export interface CatchBall {
+  id: string;
+  name: string;
+  th?: string;
+  /** Highest multiplier. */
+  x: number;
+  needs?: BallNeed;
+  /** Cheapest in a shop. */
+  price?: number;
+}
+/** public/data/catching.json */
+export interface CatchingData {
+  balls: CatchBall[];
+  /** By Pokédex number and form, where they differ from the Pokémon. */
+  forms: Record<number, Record<string, { rate?: number; weight?: number }>>;
+  beasts: number[];
+  /** Dish that raises the chance: `x` as cooked, `more` per Gold Nugget. */
+  meal: { id: string; name: string; th?: string; x: number; more: number };
+}
+/** What is chosen on the Catching page. Missing values are the usual ones. */
+export interface CatchSelection {
+  dexId?: number;
+  form?: string;
+  hp?: CatchHp;
+  status?: CatchStatus;
+  out?: boolean;
+  level?: number;
+  /** Highest level in the player's team. */
+  own?: number;
+  on?: CatchCondition[];
 }
 
 /** What is chosen on the Breeding page. */

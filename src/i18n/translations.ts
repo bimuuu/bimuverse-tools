@@ -1,6 +1,7 @@
 import type { ItemWayKind } from '../utils/itemFinder';
 import type { ShinyMethodId } from "../utils/shiny";
-import type { DropsData, DropTableEntry, MoneyCalc, MoneyView } from "../types";
+import type { CatchTipId } from "../utils/catching";
+import type { BallNeed, CatchCondition, CatchHp, CatchStatus, DropsData, DropTableEntry, MoneyCalc, MoneyView } from "../types";
 import type { SellGroup } from "../utils/money";
 import type { MoneyStage, MoneyUnit } from "../utils/money";
 import type { DropGroup, DropWay } from "../utils/drops";
@@ -48,6 +49,7 @@ export interface Translations {
   navShiny: string;
   navBreeding: string;
   navEvolution: string;
+  navCatching: string;
   navTrainers: string;
   navJourney: string;
   navRaid: string;
@@ -764,6 +766,50 @@ export interface Translations {
     rulesTitle: string;
     rules: string[];
   };
+  catching: {
+    title: string;
+    subtitle: string;
+    open: string;
+    pick: string;
+    clear: string;
+    examples: string;
+    examplesHint: string;
+    situation: string;
+    rate: (rate: number) => string;
+    hpLabel: string;
+    hp: Record<CatchHp, string>;
+    statusLabel: string;
+    status: Record<CatchStatus, string>;
+    whereLabel: string;
+    inBattle: string;
+    outBattle: string;
+    more: string;
+    level: string;
+    ownLevel: string;
+    conditions: Record<Exclude<CatchCondition, "meal">, string>;
+    meal: (name: string, times: number) => string;
+    reset: string;
+    recommended: string;
+    best: string;
+    cheapest: string;
+    bring: (count: number) => string;
+    bringNote: string;
+    onlyFirst: string;
+    cost: (total: string) => string;
+    each: (price: string) => string;
+    noShop: string;
+    needs: Record<BallNeed, string>;
+    outleveled: string;
+    tipsTitle: string;
+    tips: Record<Exclude<CatchTipId, "meal">, string>;
+    tipMeal: (name: string) => string;
+    with: (ball: string) => string;
+    allBalls: string;
+    flat: (times: number) => string;
+    sameAs: (names: string) => string;
+    sameStrong: (names: string) => string;
+    rules: string[];
+  };
   evolution: {
     title: string;
     subtitle: string;
@@ -992,6 +1038,7 @@ const th: Translations = {
   navShiny: "หา Shiny",
   navBreeding: "ผสมพันธุ์",
   navEvolution: "วิวัฒนาการ",
+  navCatching: "จับโปเกม่อน",
   navTrainers: "เทรนเนอร์",
   navJourney: "เส้นทาง",
   navRaid: "Raid Den",
@@ -1857,6 +1904,95 @@ const th: Translations = {
       "อ่านจากไฟล์และโค้ดของ modpack ยังไม่ได้ทดลองในเกมจริง เซิร์ฟเวอร์อาจตั้งค่าไม่เหมือนกัน",
     ],
   },
+  catching: {
+    title: "จับโปเกม่อน",
+    subtitle: "เลือกตัวที่อยากจับ แล้วดูว่าใช้บอลไหนดี โอกาสเท่าไร และควรเตรียมกี่ลูก",
+    open: "จับอย่างไร",
+    pick: "โปเกม่อนที่อยากจับ",
+    clear: "เริ่มใหม่",
+    examples: "เลือกโปเกม่อนที่อยากจับ",
+    examplesHint: "พิมพ์ชื่อในช่องด้านบน หรือลองกดตัวอย่าง",
+    situation: "สถานการณ์",
+    rate: (rate) => `อัตราจับ ${rate} จาก 255`,
+    hpLabel: "เลือดที่เหลือ",
+    hp: { full: "เต็ม", half: "ครึ่ง", low: "1 ใน 5", one: "1 HP" },
+    statusLabel: "สถานะ",
+    status: { none: "ปกติ", weak: "อัมพาต ไหม้ พิษ", sleep: "หลับ" },
+    whereLabel: "ปาบอลตอนไหน",
+    inBattle: "ระหว่างต่อสู้",
+    outBattle: "ไม่ได้ต่อสู้",
+    more: "เลเวลและเงื่อนไขอื่น",
+    level: "เลเวลของตัวที่จะจับ",
+    ownLevel: "เลเวลตัวเก่งสุดของเรา",
+    conditions: {
+      late: "สู้มาแล้ว 10 เทิร์น",
+      dim: "ที่มืด (แสง 1–7)",
+      dark: "มืดสนิท (แสง 0)",
+      water: "ตัวจมอยู่ในน้ำ",
+      wilds: "ป่าหรือทุ่งราบ",
+      moon: "คืนพระจันทร์เต็มดวง",
+      fished: "ตกขึ้นมาด้วยเบ็ด",
+      caught: "เคยจับชนิดนี้แล้ว",
+      mate: "ตัวเราคนละเพศ",
+      twin: "คนละเพศและชนิดเดียวกัน",
+    },
+    meal: (name, times) => `กิน ${name} ก่อน (×${times})`,
+    reset: "กลับเป็นค่าเริ่มต้น",
+    recommended: "บอลที่แนะนำ",
+    best: "โอกาสสูงสุด",
+    cheapest: "จ่ายน้อยสุด",
+    bring: (count) => `เตรียม ${count.toLocaleString("en-US")} ลูก`,
+    bringNote: "% คือโอกาสต่อการปา 1 ลูก จำนวนที่ให้เตรียมคือจำนวนที่มีโอกาสจับได้อย่างน้อย 90%",
+    onlyFirst: "ปาเป็นลูกแรกลูกเดียว",
+    cost: (total) => `รวม ${total} CobbleDollars`,
+    each: (price) => `ลูกละ ${price}`,
+    noShop: "ไม่มีขาย",
+    needs: {
+      out: "×1.5 เมื่อไม่ได้ต่อสู้",
+      fast: "×4 กับตัวที่ Speed พื้นฐาน 100 ขึ้นไป",
+      heavy: "×1.5 ตั้งแต่ 100 กก., ×2.5 ตั้งแต่ 200 กก., ×4 ตั้งแต่ 300 กก.",
+      net: "×3 กับธาตุน้ำหรือแมลง",
+      nest: "ดีขึ้นเมื่อเลเวลต่ำกว่า 30 สูงสุด ×4 ที่เลเวล 1",
+      level: "×2 เมื่อตัวที่เราใช้สู้เลเวลสูงกว่า, ×3 เมื่อเกิน 2 เท่า, ×4 เมื่อเกิน 4 เท่า",
+      love: "×2.5 เมื่อตัวที่เราใช้สู้คนละเพศ, ×8 ถ้าเป็นชนิดเดียวกันด้วย",
+      moon: "×4 ในคืนพระจันทร์เต็มดวง คืนใกล้เคียงได้ ×2.5 และ ×1.5",
+      dusk: "×3 เมื่อแสง 1–7, ×3.5 เมื่อมืดสนิท",
+      water: "×3.5 กับตัวที่จมอยู่ในน้ำ",
+      wilds: "×2.5 ในป่าหรือทุ่งราบ",
+      fished: "×4 กับตัวที่ตกขึ้นมาด้วยเบ็ด",
+      caught: "×3.5 กับชนิดที่เคยจับแล้ว",
+      timer: "เพิ่มขึ้นทุกเทิร์น สูงสุด ×4 ที่เทิร์น 10",
+      quick: "×5 ในเทิร์นแรก และได้โบนัสแค่ลูกแรก",
+      sleep: "×4 กับตัวที่หลับ",
+      beast: "×5 กับ Ultra Beast ตัวอื่นเหลือ ×0.1",
+      always: "จับได้แน่นอน",
+    },
+    outleveled: "เลเวลเราต่ำกว่าตัวนี้ 50 เลเวลขึ้นไป อัตราจับจึงเหลือ 1 ใน 10 ใช้ทีมที่เลเวลสูงขึ้น หรือปาตอนไม่ได้ต่อสู้",
+    tipsTitle: "ทำอย่างไรให้โอกาสสูงขึ้น",
+    tips: {
+      battle: "เริ่มต่อสู้ก่อนปาบอล",
+      one: "ลดเลือดให้เหลือ 1 HP เช่น ใช้ท่า False Swipe",
+      sleep: "ทำให้หลับ",
+      late: "สู้ให้ครบ 10 เทิร์น",
+      dim: "สู้ในที่มืด",
+    },
+    tipMeal: (name) => `กิน ${name} ก่อนจับ`,
+    with: (ball) => `เมื่อใช้ ${ball}`,
+    allBalls: "ดูบอลทั้งหมดและเงื่อนไข",
+    flat: (times) => `×${times} เสมอ`,
+    sameAs: (names) => `โอกาสเท่ากับ Poké Ball: ${names}`,
+    sameStrong: (names) => `โอกาสเท่ากับ Great Ball หรือ Ultra Ball และไม่ถูกกว่า: ${names}`,
+    rules: [
+      "อ่านจากโค้ดและไฟล์ตั้งค่าของม็อด ยังไม่ได้ทดลองในเกมจริง เซิร์ฟเวอร์ที่ตั้งค่าต่างออกไปจะได้ไม่เท่ากัน",
+      "ตัวคูณไม่ใช่ % เช่น Ultra Ball ×2 ไม่ได้ทำให้ % เพิ่มเป็น 2 เท่าพอดี",
+      "ปาตอนไม่ได้ต่อสู้ โอกาสลดลงครึ่งหนึ่งก่อนคิดเป็น %",
+      "แช่แข็งได้โบนัสเท่ากับหลับ แต่ Dream Ball นับเฉพาะตัวที่หลับ โปเกม่อนบางตัวทำให้หลับไม่ได้",
+      "ตัวที่เลเวลต่ำกว่า 9 จับง่ายขึ้นอีก",
+      "Golden Candied Razz Berry คิดที่ ×1.5 ถ้าใส่ Gold Nugget เป็นเครื่องปรุง จะได้เพิ่มอีก 0.5 ต่อชิ้น สูงสุด 3 ชิ้น",
+      "ไม่ได้รวมการจับแบบคริติคอล ซึ่งมีโอกาสเกิดเมื่อจับได้เกิน 30 ชนิดแล้ว โอกาสจริงจึงอาจสูงกว่านี้เล็กน้อย",
+      "ไม่รวมบอสใน Raid Den ซึ่งใช้ระบบจับแยกต่างหาก",
+    ],
+  },
   evolution: {
     title: "วิวัฒนาการ",
     subtitle: "ดูว่าโปเกม่อนวิวัฒนาการอย่างไร หาไอเทมได้จากไหน หรือเลือกจากไอเทมที่มี",
@@ -2116,6 +2252,7 @@ const en: Translations = {
   navShiny: "Shiny",
   navBreeding: "Breeding",
   navEvolution: "Evolution",
+  navCatching: "Catching",
   navTrainers: "Trainers",
   navJourney: "Journey",
   navRaid: "Raids",
@@ -2968,6 +3105,95 @@ const en: Translations = {
       "With several pairs in one block, the game picks one at random for each egg, so only put in the pair you want",
       "Egg numbers are averages, not a guarantee: every egg is a new roll",
       "Read from the modpack's files and code, not tested in the game. Servers may use other settings",
+    ],
+  },
+  catching: {
+    title: "Catching",
+    subtitle: "Pick a Pokémon to see which ball to use, your chance, and how many to bring",
+    open: "How to catch",
+    pick: "Pokémon to catch",
+    clear: "Start over",
+    examples: "Choose a Pokémon to catch",
+    examplesHint: "Type a name above, or try one of these",
+    situation: "Situation",
+    rate: (rate) => `Catch rate ${rate} of 255`,
+    hpLabel: "HP left",
+    hp: { full: "Full", half: "Half", low: "1/5", one: "1 HP" },
+    statusLabel: "Status",
+    status: { none: "None", weak: "Paralysis, burn, poison", sleep: "Asleep" },
+    whereLabel: "When you throw",
+    inBattle: "In battle",
+    outBattle: "Outside battle",
+    more: "Level and other conditions",
+    level: "Its level",
+    ownLevel: "Your highest level",
+    conditions: {
+      late: "Turn 10 or later",
+      dim: "Dim (light 1–7)",
+      dark: "Pitch dark (light 0)",
+      water: "It is underwater",
+      wilds: "Forest or plains",
+      moon: "Full moon at night",
+      fished: "Reeled in with a rod",
+      caught: "Caught this kind before",
+      mate: "Mine is the other gender",
+      twin: "Other gender, same species",
+    },
+    meal: (name, times) => `Eat a ${name} first (×${times})`,
+    reset: "Back to normal",
+    recommended: "Recommended balls",
+    best: "Best chance",
+    cheapest: "Costs least",
+    bring: (count) => `Bring ${count.toLocaleString("en-US")}`,
+    bringNote: "The % is for one throw. The number to bring gives you at least a 90% chance of the catch",
+    onlyFirst: "First throw only",
+    cost: (total) => `${total} CobbleDollars in all`,
+    each: (price) => `${price} each`,
+    noShop: "Not sold",
+    needs: {
+      out: "×1.5 outside battle",
+      fast: "×4 on Pokémon with a base Speed of 100 or more",
+      heavy: "×1.5 from 100 kg, ×2.5 from 200 kg, ×4 from 300 kg",
+      net: "×3 on Water and Bug types",
+      nest: "Better the further below level 30, up to ×4 at level 1",
+      level: "×2 if your Pokémon in battle has a higher level, ×3 if over twice as high, ×4 if over four times",
+      love: "×2.5 if your Pokémon in battle has the other gender, ×8 if it is the same species too",
+      moon: "×4 on a full moon night, ×2.5 and ×1.5 on the nights around it",
+      dusk: "×3 in light level 1–7, ×3.5 in light level 0",
+      water: "×3.5 on Pokémon that are underwater",
+      wilds: "×2.5 in forests and plains",
+      fished: "×4 on Pokémon reeled in with a rod",
+      caught: "×3.5 on a species you have caught before",
+      timer: "Rises every turn, up to ×4 on turn 10",
+      quick: "×5 on the first turn, and only for the first one thrown",
+      sleep: "×4 on sleeping Pokémon",
+      beast: "×5 on Ultra Beasts, ×0.1 on all others",
+      always: "Never fails",
+    },
+    outleveled: "Your team is 50 or more levels below this Pokémon, which cuts the catch rate to a tenth. Use a stronger team, or throw outside battle",
+    tipsTitle: "How to raise the chance",
+    tips: {
+      battle: "Start a battle before you throw",
+      one: "Bring it down to 1 HP, for example with False Swipe",
+      sleep: "Put it to sleep",
+      late: "Hold out until turn 10",
+      dim: "Fight in a dim place",
+    },
+    tipMeal: (name) => `Eat a ${name} first`,
+    with: (ball) => `With a ${ball}`,
+    allBalls: "All balls and what they need",
+    flat: (times) => `Always ×${times}`,
+    sameAs: (names) => `Same chance as a Poké Ball: ${names}`,
+    sameStrong: (names) => `Same chance as a Great Ball or Ultra Ball, and no cheaper: ${names}`,
+    rules: [
+      "Read from the code and settings of the mods, not tested in the game. Servers with other settings differ",
+      "Multipliers are not percentages. An Ultra Ball is ×2, but that does not exactly double the chance",
+      "Outside battle the catch rate is halved before the chance is worked out",
+      "Freezing helps as much as sleep, but the Dream Ball only counts sleep. Some Pokémon cannot be put to sleep",
+      "Pokémon below level 9 are easier to catch",
+      "The Golden Candied Razz Berry counts as ×1.5. Each Gold Nugget used as seasoning adds 0.5, up to three",
+      "Critical captures are left out. They can happen once you have caught more than 30 species, so your real chance may be a little higher",
+      "Raid Den bosses are not covered. They are caught in a different way",
     ],
   },
   evolution: {

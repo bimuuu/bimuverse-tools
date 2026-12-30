@@ -60,6 +60,11 @@
       "version": "2.2.0",
       "project": "dlx62Wp3"
     },
+    "timCore": {
+      "file": "timcore-fabric-1.8.4-1.38.0.jar",
+      "version": "1.38.0",
+      "project": "lVP9aUaY"
+    },
     "pastureLoot": {
       "file": "PastureLoot-fabric-2.0.0+1.21.1.jar",
       "version": "2.0.0",

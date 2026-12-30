@@ -14,6 +14,7 @@ A fan-made companion site for the [COBBLEVERSE](https://modrinth.com/modpack/cob
 | --- | --- |
 | Spawns | Find where 1,025 Pokémon spawn, with their stats, moves and evolutions |
 | Forms | See which Pokémon have a Mega, Primal, Gigantamax or Z-Move form, and how their stats change |
+| Catching | Compare every Poké Ball for a Pokémon: the chance per throw, how many to bring and what they cost |
 | Legendary | Follow the steps to get each legendary: structures, items and summoning |
 | Shiny | Compare the ways to get a shiny and the chance of each |
 | Evolution | How each Pokémon evolves, where to get the items, and what an item can evolve |

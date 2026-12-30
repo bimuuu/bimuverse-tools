@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { Utensils, Wand2, Route, Star } from 'lucide-react';
+import React, { useContext, useState } from 'react';
+import { Utensils, Wand2, Route, Star, Target } from 'lucide-react';
+import { OpenCatchingContext } from '../../utils/openItem';
 import type {
   BaseStats,
   BattleData,
@@ -116,6 +117,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
   t,
 }) => {
   const { data: details, failed, retry } = usePokemonDetails(pokemon.dexId ?? 0);
+  const openCatching = useContext(OpenCatchingContext);
   const battle = useBattleData();
   const specialForms = special?.forms ?? [];
   const zMoves = special?.zMoves ?? [];
@@ -199,6 +201,14 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
               >
                 <Wand2 className="h-3.5 w-3.5" />
                 {t.builds.open}
+              </button>
+              <button
+                type="button"
+                onClick={() => openCatching(pokemon.dexId!, variant.label)}
+                className="inline-flex min-h-10 sm:min-h-8 items-center gap-1.5 rounded-lg border border-red-400/50 bg-red-400/15 px-2.5 text-xs font-semibold text-red-100 hover:bg-red-400/25 cursor-pointer"
+              >
+                <Target className="h-3.5 w-3.5" />
+                {t.catching.open}
               </button>
               <button
                 type="button"

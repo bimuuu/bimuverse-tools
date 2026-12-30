@@ -16,6 +16,7 @@ import {
   Sparkles,
   Star,
   Swords,
+  Target,
   Utensils,
   Wand2,
   type LucideIcon,
@@ -40,12 +41,18 @@ interface Page {
   activeClass: string;
 }
 
+/** Columns of a menu and how many each page takes, so that every row is full. */
+const menuGrid = (count: number) => (count === 4 ? "grid-cols-2" : count === 7 ? "grid-cols-12" : "grid-cols-6");
+const menuCell = (count: number, i: number) =>
+  count === 4 ? "" : count === 7 ? (i < 4 ? "col-span-3" : "col-span-4") : count === 5 && i > 2 ? "col-span-3" : "col-span-2";
+
 const GROUPS: { id: NavGroup; pages: Page[] }[] = [
   {
     id: "pokemon",
     pages: [
       { id: "spawns", icon: Compass, activeClass: "bg-emerald-500" },
       { id: "forms", icon: Sparkles, activeClass: "bg-violet-400" },
+      { id: "catching", icon: Target, activeClass: "bg-red-400" },
       { id: "legendary", icon: Crown, activeClass: "bg-fuchsia-400" },
       { id: "shiny", icon: Star, activeClass: "bg-yellow-300" },
       { id: "breeding", icon: Egg, activeClass: "bg-orange-400" },
@@ -177,7 +184,7 @@ export const Header: React.FC<HeaderProps> = ({
                   />
                 </button>
                 {isOpen && (
-                  <div className={`absolute inset-x-0 top-full z-50 mt-1.5 grid ${pages.length === 4 ? "grid-cols-2" : "grid-cols-6"} gap-1 rounded-xl border border-slate-700 bg-slate-900 p-1 shadow-2xl shadow-black/60`}>
+                  <div className={`absolute inset-x-0 top-full z-50 mt-1.5 grid ${menuGrid(pages.length)} gap-1 rounded-xl border border-slate-700 bg-slate-900 p-1 shadow-2xl shadow-black/60`}>
                     {pages.map(({ id: page, icon: PageIcon, activeClass }, i) => (
                       <button
                         key={page}
@@ -189,7 +196,7 @@ export const Header: React.FC<HeaderProps> = ({
                           setOpen(null);
                           onTabChange(page);
                         }}
-                        className={`${pages.length === 4 ? "" : pages.length === 5 && i > 2 ? "col-span-3" : "col-span-2"} flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-center text-[13px] font-semibold leading-tight cursor-pointer ${
+                        className={`${menuCell(pages.length, i)} flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-center text-[13px] font-semibold leading-tight cursor-pointer ${
                           activeTab === page
                             ? `${activeClass} text-slate-950`
                             : "text-slate-200 hover:bg-slate-800 hover:text-white"

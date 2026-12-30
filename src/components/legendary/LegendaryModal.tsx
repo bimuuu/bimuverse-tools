@@ -1,8 +1,9 @@
-import React from 'react';
-import { BarChart3, Gem, Repeat, Sparkles, Star, Utensils } from 'lucide-react';
+import React, { useContext } from 'react';
+import { BarChart3, Gem, Repeat, Sparkles, Star, Target, Utensils } from 'lucide-react';
 import type { Language, LegendaryData, LegendaryEntry, LegendarySpawn, SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { AGAIN_STYLES, WAY_STYLES, getLevels, getStructureBiomes } from '../../utils/legendary';
+import { OpenCatchingContext } from '../../utils/openItem';
 import { Modal } from '../Modal';
 import { PokemonSprite, TypeBadge } from '../TypeBadge';
 import { ItemGuide } from './ItemGuide';
@@ -67,6 +68,7 @@ const WildSpawn: React.FC<{ spawn: LegendarySpawn; data: LegendaryData; lang: La
 export const LegendaryModal: React.FC<LegendaryModalProps> = ({ pokemon, entry, data, onClose, onOpenStats, onOpenFood, onOpenShiny, onOpenRaid, lang, t }) => {
   const l = t.legendary;
   const levels = getLevels(entry);
+  const openCatching = useContext(OpenCatchingContext);
   const places = entry.places ?? [];
   const items: [string, number][] = [...(entry.extra ?? []).map((id): [string, number] => [id, 1]), ...(entry.need ?? [])];
   const steps: { title: string; body: React.ReactNode }[] = [];
@@ -179,6 +181,16 @@ export const LegendaryModal: React.FC<LegendaryModalProps> = ({ pokemon, entry, 
                 <BarChart3 className="h-3.5 w-3.5" />
                 {t.detailOpen}
               </button>
+              {entry.way !== 'other' && (
+                <button
+                  type="button"
+                  onClick={() => openCatching(entry.dexId)}
+                  className="inline-flex min-h-10 sm:min-h-8 items-center gap-1.5 rounded-lg border border-red-400/50 bg-red-400/15 px-2.5 text-xs font-semibold text-red-100 hover:bg-red-400/25 cursor-pointer"
+                >
+                  <Target className="h-3.5 w-3.5" />
+                  {t.catching.open}
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => onOpenShiny(entry.dexId)}

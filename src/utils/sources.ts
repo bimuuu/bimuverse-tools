@@ -89,7 +89,7 @@ export const PACK_SOURCES: SourceText[] = [
     name: 'Cobblemon',
     files: ['cobblemon'],
     text: { en: 'Stats, moves, abilities, evolutions, drops, spawns, items and the battle system.', th: 'ค่าพลัง ท่า อบิลิตี้ การวิวัฒนาการ ของดรอป การเกิด ไอเทม และระบบต่อสู้' },
-    pages: ['spawns', 'builds', 'drops', 'food', 'shiny', 'breeding', 'evolution', 'items'],
+    pages: ['spawns', 'catching', 'builds', 'drops', 'food', 'shiny', 'breeding', 'evolution', 'items'],
   },
   {
     name: 'COBBLEVERSE datapacks',
@@ -133,7 +133,7 @@ export const PACK_SOURCES: SourceText[] = [
     name: 'CobbleDollars',
     files: ['cobbledollars'],
     text: { en: 'What battles pay, the prices of the standard shop, and what merchants buy.', th: 'เงินที่ได้จากการสู้ ราคาของร้านมาตรฐาน และของที่พ่อค้ารับซื้อ' },
-    pages: ['money', 'items'],
+    pages: ['money', 'items', 'catching'],
   },
   {
     name: 'Cobbreeding',
@@ -144,8 +144,14 @@ export const PACK_SOURCES: SourceText[] = [
   {
     name: 'CobbleCuisine',
     files: ['cuisine'],
-    text: { en: 'Extra ingredients and dishes that change spawns.', th: 'วัตถุดิบและอาหารเพิ่มเติมที่มีผลต่อการเกิด' },
-    pages: ['food', 'shiny', 'items'],
+    text: { en: 'Extra ingredients and dishes that change spawns and catching.', th: 'วัตถุดิบและอาหารเพิ่มเติมที่มีผลต่อการเกิดและการจับ' },
+    pages: ['food', 'catching', 'shiny', 'items'],
+  },
+  {
+    name: 'Tim Core',
+    files: ['timCore'],
+    text: { en: 'Lets the bonus of the Quick Ball count only once per Pokémon.', th: 'ทำให้โบนัสของ Quick Ball ใช้ได้ครั้งเดียวต่อโปเกม่อนหนึ่งตัว' },
+    pages: ['catching'],
   },
   {
     name: 'TMCraft',
