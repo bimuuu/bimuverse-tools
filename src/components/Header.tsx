@@ -40,6 +40,7 @@ const GROUPS: { id: NavGroup; pages: Page[] }[] = [
       { id: "spawns", icon: Compass, activeClass: "bg-emerald-500" },
       { id: "forms", icon: Sparkles, activeClass: "bg-violet-400" },
       { id: "legendary", icon: Crown, activeClass: "bg-fuchsia-400" },
+      { id: "shiny", icon: Star, activeClass: "bg-yellow-300" },
     ],
   },
   {
@@ -55,7 +56,6 @@ const GROUPS: { id: NavGroup; pages: Page[] }[] = [
     pages: [
       { id: "drops", icon: Package, activeClass: "bg-lime-400" },
       { id: "food", icon: Utensils, activeClass: "bg-pink-400" },
-      { id: "shiny", icon: Star, activeClass: "bg-yellow-300" },
     ],
   },
 ];
@@ -164,7 +164,7 @@ export const Header: React.FC<HeaderProps> = ({
                   />
                 </button>
                 {isOpen && (
-                  <div className="absolute inset-x-0 top-full z-50 mt-1.5 grid grid-flow-col auto-cols-fr gap-1 rounded-xl border border-slate-700 bg-slate-900 p-1 shadow-2xl shadow-black/60">
+                  <div className={`absolute inset-x-0 top-full z-50 mt-1.5 grid ${pages.length === 3 ? "grid-cols-3" : "grid-cols-2"} gap-1 rounded-xl border border-slate-700 bg-slate-900 p-1 shadow-2xl shadow-black/60`}>
                     {pages.map(({ id: page, icon: PageIcon, activeClass }) => (
                       <button
                         key={page}
