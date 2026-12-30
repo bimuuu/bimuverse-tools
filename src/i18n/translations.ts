@@ -6,7 +6,11 @@ import type {
   Language,
   MoveCategory,
   ItemSource,
+  LegendaryRegion,
+  LegendaryStructure,
+  LegendaryWay,
   MoveSource,
+  NavGroup,
   PokemonCategory,
   PokemonType,
   SpawnFoodData,
@@ -19,6 +23,8 @@ export interface Translations {
   appTitle: string;
   navSpawns: string;
   navForms: string;
+  navLegendary: string;
+  navGroups: Record<NavGroup, string>;
   navBuilds: string;
   navDrops: string;
   navFood: string;
@@ -267,6 +273,62 @@ export interface Translations {
     notesTitle: string;
     notes: (pasture: DropsData["pasture"]) => string[];
   };
+  legendary: {
+    title: string;
+    subtitle: string;
+    /** Name of the card's button and of the shortcut from other pages. */
+    open: string;
+    search: string;
+    wayLabel: string;
+    ways: Record<LegendaryWay, string>;
+    regionLabel: string;
+    regions: Record<LegendaryRegion, string>;
+    anyRegion: string;
+    count: (shown: number, total: number) => string;
+    noResults: string;
+    noResultsHint: string;
+    levels: (min: number, max: number) => string;
+    shiny: (percent: number) => string;
+    raid: string;
+    raidNote: string;
+    places: Record<'nightmare' | 'temple' | 'machine' | 'breed' | 'evolve', string>;
+    dims: Record<LegendaryStructure['dim'], string>;
+    /** Steps, in order. */
+    unlock: string;
+    unlockText: Record<Exclude<LegendaryRegion, 'kanto'>, string>;
+    reopen: string;
+    terralithNote: string;
+    find: string;
+    findEither: string;
+    anyBiome: string;
+    apart: (blocks: string) => string;
+    useTable: (finder: string, table: string) => string;
+    noFinder: string;
+    seeker: (item: string) => string;
+    prepare: string;
+    call: Record<LegendaryWay, string>;
+    where: string;
+    whereForm: (form: string) => string;
+    everywhere: string;
+    moreBiomes: (n: number) => string;
+    time: Record<'day' | 'night', string>;
+    weather: Record<'rain' | 'thunder' | 'dry', string>;
+    sky: string;
+    noSky: string;
+    below: (y: number) => string;
+    near: (block: string) => string;
+    on: (block: string) => string;
+    water: string;
+    boost: Record<'rain' | 'thunder', (times: number) => string>;
+    recipe: string;
+    makes: (n: number) => string;
+    once: string;
+    later: (percent: number) => string;
+    gacha: string;
+    placeOf: (name: string, biomes: string) => string;
+    notes: string;
+    source: string;
+  };
   food: {
     title: string;
     subtitle: string;
@@ -320,6 +382,8 @@ export interface Translations {
     showAll: (n: number) => string;
     noSpawn: (name: string) => string;
     noSpawnHint: string;
+    /** For those without a legendary guide. */
+    noSpawnOther: string;
     nothingHelps: string;
     nothingHelpsHint: string;
     notesTitle: string;
@@ -486,6 +550,8 @@ const th: Translations = {
   appTitle: "Bimuverse Tools",
   navSpawns: "คลัง",
   navForms: "ร่างพิเศษ",
+  navLegendary: "ตัวในตำนาน",
+  navGroups: { pokemon: "โปเกม่อน", battle: "ต่อสู้", items: "หาของ" },
   navBuilds: "จัดเซ็ต",
   navDrops: "ของดรอป",
   navFood: "อาหาร",
@@ -796,6 +862,60 @@ const th: Translations = {
       "งานที่ต้องใช้ท่า ท่านั้นต้องอยู่ใน 4 ท่าที่ใช้อยู่",
     ],
   },
+  legendary: {
+    title: "ตัวในตำนานได้มาอย่างไร",
+    subtitle: "กดที่การ์ดเพื่อดูขั้นตอนทีละข้อ ตั้งแต่หาสถานที่จนถึงเรียกออกมา",
+    open: "วิธีได้มา",
+    search: "ค้นหาชื่อโปเกม่อน",
+    wayLabel: "วิธีได้มา",
+    ways: { summon: "เรียกที่แท่น", wild: "เกิดตามธรรมชาติ", place: "เกิดในสถานที่เฉพาะ", other: "ชุบชีวิต / ฟักไข่ / วิวัฒนาการ" },
+    regionLabel: "ต้องเปิดภาค",
+    regions: { kanto: "Kanto (ตั้งแต่เริ่ม)", johto: "Johto", hoenn: "Hoenn", sinnoh: "Sinnoh" },
+    anyRegion: "ตั้งแต่เริ่ม",
+    count: (shown, total) => `แสดง ${shown} จาก ${total} ตัว`,
+    noResults: "ไม่พบโปเกม่อนที่ตรงกับตัวกรอง",
+    noResultsHint: "ลองเปลี่ยนคำค้น หรือล้างตัวกรอง",
+    levels: (min, max) => (min === max ? `Lv. ${min}` : `Lv. ${min}-${max}`),
+    shiny: (percent) => `โอกาส Shiny ${percent}%`,
+    raid: "มีใน Raid Den",
+    raidNote: "อีกทาง: เป็นบอสที่สุ่มเจอใน Raid Den ได้ด้วย",
+    places: { nightmare: "Newmoon Island (มิติฝันร้าย)", temple: "Temple of Sinnoh", machine: "Resurrection Machine", breed: "Pasture Block", evolve: "วิวัฒนาการ" },
+    dims: { overworld: "Overworld", nether: "เนเธอร์", end: "The End", distortion: "Distortion World" },
+    unlock: "เปิดภาค",
+    unlockText: { johto: "ชนะแชมเปี้ยน Blue (Kanto)", hoenn: "ชนะแชมเปี้ยน Lance (Johto)", sinnoh: "ชนะแชมเปี้ยน Rocco (Hoenn)" },
+    reopen: "แล้วปิดและเปิดโลกหรือเซิร์ฟเวอร์ใหม่ 1 ครั้ง สถานที่ใหม่จะเกิดในพื้นที่ที่ยังไม่เคยไป",
+    terralithNote: "ไบโอมเหล่านี้มาพร้อมภาค Hoenn",
+    find: "หาสถานที่",
+    findEither: "ไปที่ใดที่หนึ่งก็ได้",
+    anyBiome: "ไบโอมใดก็ได้",
+    apart: (blocks) => `ห่างกันเฉลี่ย ${blocks} บล็อก`,
+    useTable: (finder, table) => `ใส่ ${finder} กับแผนที่เปล่า (Map) ใน ${table} จะได้แผนที่ไปยังสถานที่`,
+    noFinder: "ไม่มีเรดาร์สำหรับที่นี่ ต้องเดินสำรวจในไบโอมนี้",
+    seeker: (item) => `ถ้าขึ้นว่าหาไม่เจอ ให้ย้ายที่แล้วลองใหม่ หรือใส่ ${item} เพื่อค้นได้ไกลขึ้น`,
+    prepare: "เตรียมไอเทม",
+    call: { summon: "เรียกออกมา", wild: "ออกไปหา", place: "รอให้เกิด", other: "ทำตามนี้" },
+    where: "หาได้ที่",
+    whereForm: (form) => `ร่าง ${form}`,
+    everywhere: "ทุกไบโอมใน Overworld",
+    moreBiomes: (n) => `และอีก ${n} ไบโอมที่มาพร้อมภาค Hoenn`,
+    time: { day: "กลางวัน", night: "กลางคืน" },
+    weather: { rain: "ตอนฝนตก", thunder: "ตอนพายุฟ้าคะนอง", dry: "ตอนฝนไม่ตก" },
+    sky: "กลางแจ้ง",
+    noSky: "ในที่มองไม่เห็นฟ้า",
+    below: (y) => `ต่ำกว่า Y ${y}`,
+    near: (block) => `ใกล้ ${block}`,
+    on: (block) => `บน ${block}`,
+    water: "ในน้ำ",
+    boost: { rain: (n) => `ฝนตกเกิดง่ายขึ้น ${n} เท่า`, thunder: (n) => `พายุฟ้าคะนองเกิดง่ายขึ้น ${n} เท่า` },
+    recipe: "คราฟต์จาก",
+    makes: (n) => `ทำหนึ่งครั้งได้ ${n} ชิ้น`,
+    once: "ได้แน่นอนเฉพาะครั้งแรกที่ชนะ",
+    later: (percent) => `ครั้งต่อไปมีโอกาส ${percent}%`,
+    gacha: "มีในตู้กาชาของแพ็กเสริม Doctors ด้วย",
+    placeOf: (name, biomes) => `${name} อยู่ที่ ${biomes}`,
+    notes: "ควรรู้",
+    source: "ขั้นตอนอ่านจากไฟล์ของ modpack ยังไม่ได้ทดลองในเกมจริง",
+  },
   food: {
     title: "อาหารช่วยหาโปเกม่อน",
     subtitle: "เลือกตัวที่อยากเจอ แล้วดูว่าอาหารไหนเพิ่มโอกาสเกิดได้คุ้มสุด",
@@ -846,7 +966,8 @@ const th: Translations = {
     others: "อาหารอื่นที่ช่วยได้",
     showAll: (n) => `ดูทั้งหมด ${n} แบบ`,
     noSpawn: (name) => `${name} ไม่เกิดเองตามธรรมชาติ`,
-    noSpawnHint: "อาหารจึงช่วยไม่ได้ ดูวิธีได้มาในหน้าคลัง",
+    noSpawnHint: "อาหารจึงช่วยไม่ได้ กดปุ่มด้านล่างเพื่อดูวิธีได้มา",
+    noSpawnOther: "อาหารจึงช่วยไม่ได้ ดูวิธีได้มาในหน้าคลัง",
     nothingHelps: "ที่นี่ไม่ต้องใช้อาหาร",
     nothingHelpsHint: "โอกาสสูงเกือบเต็มที่แล้ว อาหารเพิ่มได้ไม่ถึง 3%",
     notesTitle: "คำนวณอย่างไร",
@@ -1010,6 +1131,8 @@ const en: Translations = {
   appTitle: "Bimuverse Tools",
   navSpawns: "Spawns",
   navForms: "Forms",
+  navLegendary: "Legendary",
+  navGroups: { pokemon: "Pokémon", battle: "Battle", items: "Items" },
   navBuilds: "Builds",
   navDrops: "Drops",
   navFood: "Food",
@@ -1323,6 +1446,60 @@ const en: Translations = {
       "For jobs that need a move, it must be one of the four moves in use",
     ],
   },
+  legendary: {
+    title: "How to get legendaries",
+    subtitle: "Open a card for the steps, from finding the place to calling it out",
+    open: "How to get",
+    search: "Search a Pokémon",
+    wayLabel: "How to get it",
+    ways: { summon: "Summoned at an altar", wild: "Spawns in the wild", place: "Spawns at one place", other: "Revived, hatched or evolved" },
+    regionLabel: "Region needed",
+    regions: { kanto: "Kanto (from the start)", johto: "Johto", hoenn: "Hoenn", sinnoh: "Sinnoh" },
+    anyRegion: "From the start",
+    count: (shown, total) => `Showing ${shown} of ${total}`,
+    noResults: "No Pokémon match these filters",
+    noResultsHint: "Try another name or reset the filters",
+    levels: (min, max) => (min === max ? `Lv. ${min}` : `Lv. ${min}-${max}`),
+    shiny: (percent) => `${percent}% shiny`,
+    raid: "In Raid Dens",
+    raidNote: "Another way: it can be the boss of a Raid Den",
+    places: { nightmare: "Newmoon Island (Nightmare Dimension)", temple: "Temple of Sinnoh", machine: "Resurrection Machine", breed: "Pasture Block", evolve: "Evolution" },
+    dims: { overworld: "Overworld", nether: "Nether", end: "The End", distortion: "Distortion World" },
+    unlock: "Unlock",
+    unlockText: { johto: "Beat champion Blue (Kanto)", hoenn: "Beat champion Lance (Johto)", sinnoh: "Beat champion Rocco (Hoenn)" },
+    reopen: "first, then close and reopen the world or server once. New places appear in areas nobody has visited yet",
+    terralithNote: "These biomes come with Hoenn",
+    find: "Find the place",
+    findEither: "Either place will do",
+    anyBiome: "Any biome",
+    apart: (blocks) => `about ${blocks} blocks apart`,
+    useTable: (finder, table) => `Put ${finder} and an empty Map in a ${table} to get a map to the place`,
+    noFinder: "There is no radar for this place: explore this biome",
+    seeker: (item) => `If nothing is found, move on and try again, or add a ${item} to search farther`,
+    prepare: "Get the items",
+    call: { summon: "Call it out", wild: "Look for it", place: "Wait for it", other: "Do this" },
+    where: "Where",
+    whereForm: (form) => `${form} form`,
+    everywhere: "Every Overworld biome",
+    moreBiomes: (n) => `and ${n} more that come with Hoenn`,
+    time: { day: "Day", night: "Night" },
+    weather: { rain: "In rain", thunder: "In a thunderstorm", dry: "When it is not raining" },
+    sky: "Open sky",
+    noSky: "Out of sight of the sky",
+    below: (y) => `Below Y ${y}`,
+    near: (block) => `Near ${block}`,
+    on: (block) => `On ${block}`,
+    water: "In water",
+    boost: { rain: (n) => `${n}× as likely in rain`, thunder: (n) => `${n}× as likely in thunderstorms` },
+    recipe: "Crafted from",
+    makes: (n) => `One craft makes ${n}`,
+    once: "Certain on the first win only",
+    later: (percent) => `${percent}% chance after that`,
+    gacha: "Also in the gacha machine of the Doctors add-on",
+    placeOf: (name, biomes) => `${name} is in ${biomes}`,
+    notes: "Good to know",
+    source: "Steps are read from the modpack's files and have not been tried in the game",
+  },
   food: {
     title: "Food for finding Pokémon",
     subtitle: "Pick the Pokémon you want and see which food raises its spawn chance for the least effort",
@@ -1373,7 +1550,8 @@ const en: Translations = {
     others: "Other food that helps",
     showAll: (n) => `Show all ${n}`,
     noSpawn: (name) => `${name} does not spawn naturally`,
-    noSpawnHint: "Food cannot help here. See how to get it on the Spawns page.",
+    noSpawnHint: "Food cannot help here. See below how to get it.",
+    noSpawnOther: "Food cannot help here. See how to get it on the Spawns page.",
     nothingHelps: "No food needed here",
     nothingHelpsHint: "The chance is already close to its limit. Food would add less than 3%.",
     notesTitle: "How this is worked out",

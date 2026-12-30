@@ -1,6 +1,17 @@
-import React from "react";
-import { Compass, Package, Sparkles, Swords, Utensils, Wand2, Grid3X3, type LucideIcon } from "lucide-react";
-import type { Language, PageTab } from "../types";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  ChevronDown,
+  Compass,
+  Crown,
+  Grid3X3,
+  Package,
+  Sparkles,
+  Swords,
+  Utensils,
+  Wand2,
+  type LucideIcon,
+} from "lucide-react";
+import type { Language, NavGroup, PageTab } from "../types";
 import type { Translations } from "../i18n/translations";
 
 interface HeaderProps {
@@ -11,14 +22,36 @@ interface HeaderProps {
   t: Translations;
 }
 
-const TABS: { id: PageTab; icon: LucideIcon; activeClass: string }[] = [
-  { id: "spawns", icon: Compass, activeClass: "bg-emerald-500" },
-  { id: "forms", icon: Sparkles, activeClass: "bg-violet-400" },
-  { id: "builds", icon: Wand2, activeClass: "bg-teal-400" },
-  { id: "drops", icon: Package, activeClass: "bg-lime-400" },
-  { id: "food", icon: Utensils, activeClass: "bg-pink-400" },
-  { id: "trainers", icon: Swords, activeClass: "bg-amber-500" },
-  { id: "type-chart", icon: Grid3X3, activeClass: "bg-sky-500" },
+interface Page {
+  id: PageTab;
+  icon: LucideIcon;
+  activeClass: string;
+}
+
+const GROUPS: { id: NavGroup; pages: Page[] }[] = [
+  {
+    id: "pokemon",
+    pages: [
+      { id: "spawns", icon: Compass, activeClass: "bg-emerald-500" },
+      { id: "forms", icon: Sparkles, activeClass: "bg-violet-400" },
+      { id: "legendary", icon: Crown, activeClass: "bg-fuchsia-400" },
+    ],
+  },
+  {
+    id: "battle",
+    pages: [
+      { id: "builds", icon: Wand2, activeClass: "bg-teal-400" },
+      { id: "trainers", icon: Swords, activeClass: "bg-amber-500" },
+      { id: "type-chart", icon: Grid3X3, activeClass: "bg-sky-500" },
+    ],
+  },
+  {
+    id: "items",
+    pages: [
+      { id: "drops", icon: Package, activeClass: "bg-lime-400" },
+      { id: "food", icon: Utensils, activeClass: "bg-pink-400" },
+    ],
+  },
 ];
 
 export const Header: React.FC<HeaderProps> = ({
@@ -31,6 +64,7 @@ export const Header: React.FC<HeaderProps> = ({
   const labels: Record<PageTab, string> = {
     spawns: t.navSpawns,
     forms: t.navForms,
+    legendary: t.navLegendary,
     builds: t.navBuilds,
     drops: t.navDrops,
     food: t.navFood,
@@ -38,13 +72,27 @@ export const Header: React.FC<HeaderProps> = ({
     "type-chart": t.navTypeChart,
   };
 
+  const [open, setOpen] = useState<NavGroup | null>(null);
+  const navRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const closeOutside = (e: PointerEvent) => {
+      if (!navRef.current?.contains(e.target as Node)) setOpen(null);
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    return () => document.removeEventListener("pointerdown", closeOutside);
+  }, [open]);
+
   return (
     <header className="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4 xl:grid-cols-3">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:grid lg:grid-cols-3 lg:gap-4">
         {/* Brand */}
         <button
           type="button"
-          onClick={() => onTabChange("spawns")}
+          onClick={() => {
+            setOpen(null);
+            onTabChange("spawns");
+          }}
           className="flex items-center gap-2.5 text-left cursor-pointer group lg:justify-self-start"
         >
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 shadow-lg shadow-emerald-950/60 transition-transform group-hover:scale-105">
@@ -67,26 +115,83 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </button>
 
-        {/* Primary page nav: a full-width row of 7 on small screens, centred on
-            desktop; from xl it spans the middle column of the card grid, too narrow
-            there for icons */}
-        <nav className="order-last grid w-full grid-cols-7 gap-1 rounded-xl border border-slate-800 bg-slate-900/90 p-1 lg:order-none lg:flex lg:w-auto lg:items-center xl:w-full">
-          {TABS.map(({ id, icon: Icon, activeClass }) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => onTabChange(id)}
-              aria-current={activeTab === id ? "page" : undefined}
-              className={`flex flex-col items-center justify-center gap-0.5 rounded-lg px-0.5 py-1.5 text-center text-[11px] font-semibold leading-tight transition-all cursor-pointer md:flex-row md:gap-1 md:text-[13px] lg:flex-auto lg:whitespace-nowrap lg:px-2 xl:min-h-8 xl:px-1 ${
-                activeTab === id
-                  ? `${activeClass} text-slate-950 shadow-sm`
-                  : "text-slate-300 hover:bg-slate-800 hover:text-white"
-              }`}
-            >
-              <Icon className="h-4 w-4 shrink-0 xl:hidden" />
-              <span>{labels[id]}</span>
-            </button>
-          ))}
+        {/* Three menus: a full-width row on small screens; from lg they span the
+            middle column of the card grid. The open menu is as wide as the row. */}
+        <nav
+          ref={navRef}
+          onKeyDown={(e) => {
+            if (e.key !== "Escape" || !open) return;
+            navRef.current
+              ?.querySelector<HTMLElement>('[aria-expanded="true"]')
+              ?.focus();
+            setOpen(null);
+          }}
+          onBlur={(e) => {
+            // Tabbing past the last page closes the menu.
+            if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget))
+              setOpen(null);
+          }}
+          className="relative order-last grid w-full grid-cols-3 gap-1 rounded-xl border border-slate-800 bg-slate-900/90 p-1 lg:order-none"
+        >
+          {GROUPS.map(({ id, pages }) => {
+            const current = pages.find((p) => p.id === activeTab);
+            const isOpen = open === id;
+            const Icon = current?.icon;
+            return (
+              <React.Fragment key={id}>
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpen(isOpen ? null : id)}
+                  className={`flex h-10 items-center justify-center gap-1.5 rounded-lg px-1.5 text-[13px] lg:gap-1 lg:px-1 xl:gap-1.5 xl:px-1.5 font-semibold transition-colors cursor-pointer ${
+                    current
+                      ? `${current.activeClass} text-slate-950 shadow-sm`
+                      : isOpen
+                        ? "bg-slate-800 text-white"
+                        : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                  }`}
+                >
+                  {Icon && <Icon className="hidden h-4 w-4 shrink-0 sm:block lg:hidden xl:block" />}
+                  <span className="min-w-0 text-left leading-tight">
+                    {current && (
+                      <span className="block text-[10px] font-medium leading-none opacity-80">
+                        {t.navGroups[id]}
+                      </span>
+                    )}
+                    <span className="block truncate">
+                      {current ? labels[current.id] : t.navGroups[id]}
+                    </span>
+                  </span>
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`}
+                  />
+                </button>
+                {isOpen && (
+                  <div className="absolute inset-x-0 top-full z-50 mt-1.5 grid grid-flow-col auto-cols-fr gap-1 rounded-xl border border-slate-700 bg-slate-900 p-1 shadow-2xl shadow-black/60">
+                    {pages.map(({ id: page, icon: PageIcon, activeClass }) => (
+                      <button
+                        key={page}
+                        type="button"
+                        aria-current={activeTab === page ? "page" : undefined}
+                        onClick={() => {
+                          setOpen(null);
+                          onTabChange(page);
+                        }}
+                        className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-center text-[13px] font-semibold leading-tight cursor-pointer ${
+                          activeTab === page
+                            ? `${activeClass} text-slate-950`
+                            : "text-slate-200 hover:bg-slate-800 hover:text-white"
+                        }`}
+                      >
+                        <PageIcon className="h-4 w-4 shrink-0" />
+                        {labels[page]}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </React.Fragment>
+            );
+          })}
         </nav>
 
         {/* TH | EN Toggle */}
@@ -95,28 +200,20 @@ export const Header: React.FC<HeaderProps> = ({
           role="group"
           aria-label="Language switcher"
         >
-          <button
-            type="button"
-            onClick={() => onLangChange("th")}
-            className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-all cursor-pointer ${
-              lang === "th"
-                ? "bg-slate-700 text-white"
-                : "text-slate-400 hover:text-slate-200"
-            }`}
-          >
-            TH
-          </button>
-          <button
-            type="button"
-            onClick={() => onLangChange("en")}
-            className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-all cursor-pointer ${
-              lang === "en"
-                ? "bg-slate-700 text-white"
-                : "text-slate-400 hover:text-slate-200"
-            }`}
-          >
-            EN
-          </button>
+          {(["th", "en"] as const).map((code) => (
+            <button
+              key={code}
+              type="button"
+              onClick={() => onLangChange(code)}
+              className={`rounded-lg px-2.5 py-1 text-xs font-bold uppercase transition-all cursor-pointer ${
+                lang === code
+                  ? "bg-slate-700 text-white"
+                  : "text-slate-400 hover:text-slate-200"
+              }`}
+            >
+              {code}
+            </button>
+          ))}
         </div>
       </div>
     </header>

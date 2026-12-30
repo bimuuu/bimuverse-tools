@@ -1,8 +1,9 @@
 import React, { useMemo, useState } from 'react';
-import { RotateCcw } from 'lucide-react';
+import { RotateCcw, Route } from 'lucide-react';
 import type { Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { useSpawnFood } from '../utils/pokemonDetails';
+import { hasLegendaryGuide } from '../utils/legendary';
 import { formatShare, getFoodAdvice, getSpots, getTargets, type FoodOption } from '../utils/spawnFood';
 import { FilterSelect } from '../components/FilterSelect';
 import { PokemonSprite } from '../components/TypeBadge';
@@ -23,6 +24,7 @@ interface FoodPageProps {
   spawns: SpawnEntry[];
   selection: FoodSelection;
   onChange: (selection: FoodSelection) => void;
+  onOpenLegendary: (dexId: number) => void;
   lang: Language;
   t: Translations;
 }
@@ -30,7 +32,7 @@ interface FoodPageProps {
 const EXAMPLES = [147, 133, 25, 448, 131, 443];
 const SHOWN = 6;
 
-export const FoodPage: React.FC<FoodPageProps> = ({ spawns, selection, onChange, lang, t }) => {
+export const FoodPage: React.FC<FoodPageProps> = ({ spawns, selection, onChange, onOpenLegendary, lang, t }) => {
   const f = t.food;
   const { data, failed, retry } = useSpawnFood();
   const [allFor, setAllFor] = useState('');
@@ -172,7 +174,21 @@ export const FoodPage: React.FC<FoodPageProps> = ({ spawns, selection, onChange,
       ) : !target || !spot || !advice ? (
         <div className="mt-4 rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 px-6 py-12 text-center">
           <p className="text-base font-bold text-slate-200">{f.noSpawn(pokemon.name)}</p>
-          <p className="mt-1 text-sm text-slate-400">{f.noSpawnHint}</p>
+          {hasLegendaryGuide(pokemon) ? (
+            <>
+              <p className="mt-1 text-sm text-slate-400">{f.noSpawnHint}</p>
+              <button
+                type="button"
+                onClick={() => onOpenLegendary(pokemon.dexId!)}
+                className="mt-4 inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-fuchsia-400/50 bg-fuchsia-400/15 px-4 text-sm font-semibold text-fuchsia-100 hover:bg-fuchsia-400/25 cursor-pointer"
+              >
+                <Route className="h-4 w-4" />
+                {t.legendary.open}
+              </button>
+            </>
+          ) : (
+            <p className="mt-1 text-sm text-slate-400">{f.noSpawnOther}</p>
+          )}
         </div>
       ) : (
         <div className="mt-4 flex flex-col gap-4">

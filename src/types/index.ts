@@ -1,6 +1,9 @@
 export type Language = 'th' | 'en';
 
-export type PageTab = 'spawns' | 'forms' | 'builds' | 'drops' | 'food' | 'trainers' | 'type-chart';
+/** Menus of the header. */
+export type NavGroup = 'pokemon' | 'battle' | 'items';
+
+export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'trainers' | 'type-chart';
 
 export type PokemonType =
   | 'normal'
@@ -484,4 +487,83 @@ export interface EvolutionNode {
 export interface EvolutionDataset {
   chains: Record<string, EvolutionNode>;
   speciesToChain: Record<string, number>;
+}
+
+/** How a legendary is obtained: summoned at an altar, wild, at one structure, or made (revived, hatched, evolved). */
+export type LegendaryWay = 'summon' | 'wild' | 'place' | 'other';
+export type LegendaryRegion = 'kanto' | 'johto' | 'hoenn' | 'sinnoh';
+export interface LocalText {
+  en: string;
+  th: string;
+}
+
+export interface LegendaryStructure {
+  name: string;
+  dim: 'overworld' | 'nether' | 'end' | 'distortion';
+  /** Empty when it can be in any Overworld biome. */
+  biomes: LocalText[];
+  /** Average distance between two of them, in blocks. */
+  apart: number;
+  /** Item that leads to it and the table it is used in; without them it has to be found by exploring. */
+  finder?: string;
+  table?: string;
+}
+
+export interface LegendaryItem {
+  en: string;
+  th?: string;
+  recipe?: [item: string, count: number][];
+  makes?: number;
+  /** `at`: structures named in the text. `once`: certain on the first win only; `later`: % after that. */
+  from?: (LocalText & { at?: string[]; once?: boolean; later?: number })[];
+  /** Also in a capsule of the gacha add-on. */
+  gacha?: boolean;
+}
+
+export interface LegendarySpawn {
+  dim: 'overworld' | 'nether' | 'end';
+  biomes?: LocalText[];
+  /** Every Overworld biome. */
+  everywhere?: boolean;
+  /** Terralith biomes that count too, added with Hoenn. */
+  more?: number;
+  /** Only in Terralith biomes. */
+  terralith?: boolean;
+  level: [number, number];
+  time?: 'day' | 'night';
+  weather?: 'rain' | 'thunder' | 'dry';
+  sky?: boolean;
+  below?: number;
+  near?: string;
+  on?: string;
+  water?: boolean;
+  boost?: ['rain' | 'thunder', number];
+  form?: string;
+}
+
+export interface LegendaryEntry {
+  dexId: number;
+  way: LegendaryWay;
+  /** Region that has to be open first. */
+  region: LegendaryRegion;
+  places?: string[];
+  need?: [item: string, count: number][];
+  /** Items for the steps in between. */
+  extra?: string[];
+  steps?: LocalText[];
+  level?: [number, number];
+  /** Shiny chance, %. */
+  shiny?: number;
+  raid?: boolean;
+  wild?: LegendarySpawn[];
+  notes?: LocalText[];
+}
+
+/** public/data/legendary.json */
+export interface LegendaryData {
+  list: LegendaryEntry[];
+  structures: Record<string, LegendaryStructure>;
+  items: Record<string, LegendaryItem>;
+  /** Item that widens the search of the map tables. */
+  seeker: string;
 }

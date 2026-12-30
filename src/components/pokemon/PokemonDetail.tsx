@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Utensils, Wand2 } from 'lucide-react';
+import { Utensils, Wand2, Route } from 'lucide-react';
 import type {
   BaseStats,
   BattleData,
@@ -17,6 +17,7 @@ import { useBattleData, useDrops, usePokemonDetails } from '../../utils/pokemonD
 import { getTransforms } from '../../utils/specialForms';
 import { getBaseStatTotal, getStatRange } from '../../utils/statSummary';
 import { getDefensiveMatchupTiers } from '../../utils/typeEffectiveness';
+import { hasLegendaryGuide } from '../../utils/legendary';
 import { PokemonSprite, TypeBadge } from '../TypeBadge';
 import { DropTables, PastureNotes } from '../drops/DropTables';
 import { PastureJobCard } from '../drops/PastureJobCard';
@@ -37,6 +38,7 @@ interface PokemonDetailProps {
   onTypeClick: (type: PokemonType) => void;
   onOpenBuilds: (dexId: number, form?: string) => void;
   onOpenFood: (dexId: number, form?: string) => void;
+  onOpenLegendary: (dexId: number) => void;
   lang: Language;
   t: Translations;
 }
@@ -107,6 +109,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
   onTypeClick,
   onOpenBuilds,
   onOpenFood,
+  onOpenLegendary,
   lang,
   t,
 }) => {
@@ -203,6 +206,16 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
                 <Utensils className="h-3.5 w-3.5" />
                 {t.food.open}
               </button>
+              {hasLegendaryGuide(pokemon) && (
+                <button
+                  type="button"
+                  onClick={() => onOpenLegendary(pokemon.dexId!)}
+                  className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-fuchsia-400/50 bg-fuchsia-400/15 px-2.5 text-xs font-semibold text-fuchsia-100 hover:bg-fuchsia-400/25 cursor-pointer"
+                >
+                  <Route className="h-3.5 w-3.5" />
+                  {t.legendary.open}
+                </button>
+              )}
             </div>
           )}
         </div>

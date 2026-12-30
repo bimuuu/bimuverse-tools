@@ -19,6 +19,7 @@ import { DropsPage, type DropsSelection } from "./pages/DropsPage";
 import { BuildsPage } from "./pages/BuildsPage";
 import { TrainerScoutingPage } from "./pages/TrainerScoutingPage";
 import { SpecialFormsPage } from "./pages/SpecialFormsPage";
+import { LegendaryPage } from "./pages/LegendaryPage";
 import { TypeChartPage } from "./pages/TypeChartPage";
 import {
   placeMember,
@@ -40,6 +41,7 @@ export const App: React.FC = () => {
     const params = new URLSearchParams(window.location.search);
     const tab = params.get("tab");
     if (tab === "forms") return "forms";
+    if (tab === "legendary") return "legendary";
     if (tab === "builds") return "builds";
     if (tab === "drops") return "drops";
     if (tab === "food") return "food";
@@ -65,6 +67,13 @@ export const App: React.FC = () => {
   const [formsDexId, setFormsDexId] = useState<number | null>(() => {
     const params = new URLSearchParams(window.location.search);
     return params.get("tab") === "forms"
+      ? Number(params.get("pokemon")) || null
+      : null;
+  });
+
+  const [legendaryId, setLegendaryId] = useState<number | null>(() => {
+    const params = new URLSearchParams(window.location.search);
+    return params.get("tab") === "legendary"
       ? Number(params.get("pokemon")) || null
       : null;
   });
@@ -125,6 +134,9 @@ export const App: React.FC = () => {
     if (activeTab === "forms" && formsDexId) {
       params.set("pokemon", String(formsDexId));
     }
+    if (activeTab === "legendary" && legendaryId) {
+      params.set("pokemon", String(legendaryId));
+    }
     if (activeTab === "builds") {
       writeSelection(params, builds);
     }
@@ -143,7 +155,7 @@ export const App: React.FC = () => {
     }
     const nextUrl = `${window.location.pathname}?${params.toString()}`;
     window.history.replaceState(null, "", nextUrl);
-  }, [activeTab, spawnTypeFilter, spawnDetailId, formsDexId, builds, drops, food, trainerId]);
+  }, [activeTab, spawnTypeFilter, spawnDetailId, formsDexId, legendaryId, builds, drops, food, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setSpawnTypeFilter(type);
@@ -164,15 +176,26 @@ export const App: React.FC = () => {
     setActiveTab("builds");
     window.scrollTo({ top: 0 });
   };
-  const handleBuildPokemon = (dexId: number, form?: string) => {
+  // Closes the details, which would be open again on the way back.
+  const closeDetails = () => {
     setSpawnDetailId(null);
     setFormsDexId(null);
+    setLegendaryId(null);
+  };
+  const handleBuildPokemon = (dexId: number, form?: string) => {
+    closeDetails();
     openBuilds((current) => placeMember(current, { dexId, form }));
   };
 
+  const handleOpenLegendary = (dexId: number) => {
+    closeDetails();
+    setLegendaryId(dexId);
+    setActiveTab("legendary");
+    window.scrollTo({ top: 0 });
+  };
+
   const handleFindFood = (dexId: number, form?: string) => {
-    setSpawnDetailId(null);
-    setFormsDexId(null);
+    closeDetails();
     setFood({ dexId, form });
     setActiveTab("food");
     window.scrollTo({ top: 0 });
@@ -202,6 +225,7 @@ export const App: React.FC = () => {
             onJumpToPokemon={handleJumpToPokemon}
             onOpenBuilds={handleBuildPokemon}
             onOpenFood={handleFindFood}
+            onOpenLegendary={handleOpenLegendary}
             detailDexId={spawnDetailId}
             onDetailChange={setSpawnDetailId}
             lang={lang}
@@ -214,6 +238,18 @@ export const App: React.FC = () => {
             onSelect={setFormsDexId}
             onJumpToSpawnType={handleJumpToSpawnType}
             onJumpToPokemon={handleJumpToPokemon}
+            onOpenBuilds={handleBuildPokemon}
+            onOpenFood={handleFindFood}
+            onOpenLegendary={handleOpenLegendary}
+            lang={lang}
+            t={t}
+          />
+        ) : activeTab === "legendary" ? (
+          <LegendaryPage
+            spawns={typedSpawns}
+            selectedDexId={legendaryId}
+            onSelect={setLegendaryId}
+            onJumpToSpawnType={handleJumpToSpawnType}
             onOpenBuilds={handleBuildPokemon}
             onOpenFood={handleFindFood}
             lang={lang}
@@ -237,6 +273,7 @@ export const App: React.FC = () => {
             onJumpToPokemon={handleJumpToPokemon}
             onOpenBuilds={handleBuildPokemon}
             onOpenFood={handleFindFood}
+            onOpenLegendary={handleOpenLegendary}
             lang={lang}
             t={t}
           />
@@ -245,6 +282,7 @@ export const App: React.FC = () => {
             spawns={typedSpawns}
             selection={food}
             onChange={setFood}
+            onOpenLegendary={handleOpenLegendary}
             lang={lang}
             t={t}
           />

@@ -16,6 +16,7 @@ interface PokemonDetailModalProps {
   onTypeClick: (type: PokemonType) => void;
   onOpenBuilds: (dexId: number, form?: string) => void;
   onOpenFood: (dexId: number, form?: string) => void;
+  onOpenLegendary: (dexId: number) => void;
   lang: Language;
   t: Translations;
 }

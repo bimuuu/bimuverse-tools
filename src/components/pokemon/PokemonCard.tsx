@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import { BarChart3 } from "lucide-react";
+import { BarChart3, type LucideIcon } from "lucide-react";
 import type { PokemonType, SpawnEntry } from "../../types";
 import type { Translations } from "../../i18n/translations";
 import {
@@ -38,6 +38,9 @@ interface PokemonCardProps {
   children?: React.ReactNode;
   /** What the page is about: spawns, special forms… */
   body: React.ReactNode;
+  /** Name of the details button when it does not open the stats. */
+  openLabel?: string;
+  openIcon?: LucideIcon;
   /** Bottom-right action, next to the details button. */
   action: React.ReactNode;
   t: Translations;
@@ -50,9 +53,11 @@ export const PokemonCard: React.FC<PokemonCardProps> = ({
   onOpenDetail,
   corner,
   children,
-  body,
-  action,
   t,
+  body,
+  openLabel = t.detailOpen,
+  openIcon: OpenIcon = BarChart3,
+  action,
 }) => {
   const prefetchTimer = useRef<number>();
   const cancelPrefetch = () => window.clearTimeout(prefetchTimer.current);
@@ -152,11 +157,11 @@ export const PokemonCard: React.FC<PokemonCardProps> = ({
           <button
             type="button"
             onClick={() => onOpenDetail(entry.dexId!)}
-            aria-label={`${t.detailOpen}: ${entry.name}`}
+            aria-label={`${openLabel}: ${entry.name}`}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-2.5 py-1 text-[11px] font-semibold text-violet-200 cursor-pointer after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-violet-400"
           >
-            <BarChart3 className="h-3.5 w-3.5" />
-            <span>{t.detailOpen}</span>
+            <OpenIcon className="h-3.5 w-3.5" />
+            <span>{openLabel}</span>
           </button>
         ) : (
           <span />

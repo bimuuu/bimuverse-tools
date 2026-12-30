@@ -2,6 +2,7 @@ import React from 'react';
 
 const ACCENTS = {
   violet: { focus: 'focus:border-violet-500', active: 'border-violet-500/60 bg-violet-500/10' },
+  fuchsia: { focus: 'focus:border-fuchsia-400', active: 'border-fuchsia-400/60 bg-fuchsia-400/10' },
   lime: { focus: 'focus:border-lime-500', active: 'border-lime-500/60 bg-lime-500/10' },
   pink: { focus: 'focus:border-pink-400', active: 'border-pink-400/60 bg-pink-400/10' },
   teal: { focus: 'focus:border-teal-500', active: 'border-teal-500/60 bg-teal-500/10' },
