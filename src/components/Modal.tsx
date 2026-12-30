@@ -42,7 +42,7 @@ export const Modal: React.FC<ModalProps> = ({ label, closeLabel, onClose, childr
             type="button"
             onClick={onClose}
             aria-label={closeLabel}
-            className="rounded-xl border border-slate-700 bg-slate-800 p-2 text-slate-200 hover:bg-slate-700 hover:text-white cursor-pointer"
+            className="rounded-xl border border-slate-700 bg-slate-800 p-3 sm:p-2 text-slate-200 hover:bg-slate-700 hover:text-white cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>

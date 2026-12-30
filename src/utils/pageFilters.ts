@@ -1,0 +1,39 @@
+import { createContext, useCallback, useContext } from 'react';
+import type { PageTab } from '../types';
+
+/** Search text and filters per page. They live in the app, so they survive a change of page and are part of the link. */
+export type PageFilters = Partial<Record<PageTab, Record<string, string>>>;
+
+const FILTERS: Partial<Record<PageTab, string[]>> = {
+  spawns: ['q', 'rarity', 'gen', 'condition', 'type', 'category'],
+  forms: ['q', 'kind', 'gen', 'type'],
+  legendary: ['q', 'way', 'region'],
+  raid: ['q'],
+  drops: ['q', 'group', 'way'],
+  items: ['q', 'group'],
+  'type-chart': ['types', 'mode'],
+};
+
+export function readFilters(tab: PageTab, params: URLSearchParams): Record<string, string> {
+  return Object.fromEntries((FILTERS[tab] ?? []).flatMap((name) => (params.get(name) ? [[name, params.get(name)!]] : [])));
+}
+
+export function writeFilters(tab: PageTab, params: URLSearchParams, filters: PageFilters): void {
+  for (const name of FILTERS[tab] ?? []) {
+    const value = filters[tab]?.[name];
+    if (value) params.set(name, value);
+  }
+}
+
+export const FiltersContext = createContext<{ filters: PageFilters; setFilter: (tab: PageTab, name: string, value: string) => void }>({
+  filters: {},
+  setFilter: () => undefined,
+});
+
+/** One filter of a page. A value from a link that is not in `allowed` counts as not set. */
+export function useFilter<T extends string = string>(tab: PageTab, name: string, allowed?: readonly T[]): [T | '', (value: T | '') => void] {
+  const { filters, setFilter } = useContext(FiltersContext);
+  const value = (filters[tab]?.[name] ?? '') as T | '';
+  const set = useCallback((next: T | '') => setFilter(tab, name, next), [setFilter, tab, name]);
+  return [!value || !allowed || allowed.includes(value) ? value : '', set];
+}

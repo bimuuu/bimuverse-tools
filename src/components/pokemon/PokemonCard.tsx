@@ -97,14 +97,14 @@ export const PokemonCard: React.FC<PokemonCardProps> = ({
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1.5">
                 {entry.dexId && (
-                  <span className="text-[11px] font-semibold text-slate-500">
+                  <span className="text-[12px] font-semibold text-slate-500">
                     #{String(entry.dexId).padStart(4, "0")}
                   </span>
                 )}
                 {categories.map((cat) => (
                   <span
                     key={cat}
-                    className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-semibold leading-none ${CATEGORY_STYLES[cat]}`}
+                    className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[12px] font-semibold leading-none ${CATEGORY_STYLES[cat]}`}
                   >
                     {t.categoryNames[cat]}
                   </span>
@@ -135,11 +135,11 @@ export const PokemonCard: React.FC<PokemonCardProps> = ({
           {/* Quick Stat Summary: BST + Role */}
           {bst !== null && statRole && (
             <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex items-center rounded-md border border-slate-700/80 bg-slate-950/80 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-slate-200">
+              <span className="inline-flex items-center rounded-md border border-slate-700/80 bg-slate-950/80 px-1.5 py-0.5 text-[12px] font-bold tabular-nums text-slate-200">
                 {t.bstLabel} {bst}
               </span>
               <span
-                className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${ROLE_STYLES[statRole]}`}
+                className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[12px] font-semibold ${ROLE_STYLES[statRole]}`}
               >
                 {t.statRoles[statRole]}
               </span>
@@ -158,7 +158,7 @@ export const PokemonCard: React.FC<PokemonCardProps> = ({
             type="button"
             onClick={() => onOpenDetail(entry.dexId!)}
             aria-label={`${openLabel}: ${entry.name}`}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-2.5 py-1 text-[11px] font-semibold text-violet-200 cursor-pointer after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-violet-400"
+            className="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-2.5 py-1 text-[12px] font-semibold text-violet-200 cursor-pointer after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-violet-400"
           >
             <OpenIcon className="h-3.5 w-3.5" />
             <span>{openLabel}</span>

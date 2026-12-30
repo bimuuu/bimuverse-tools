@@ -48,7 +48,7 @@ export const PokemonPicker: React.FC<PokemonPickerProps> = ({ spawns, label, sel
 
   return (
     <div ref={boxRef} className="relative">
-      <label htmlFor="builds-pokemon" className="mb-1 block text-[11px] font-medium text-slate-400">
+      <label htmlFor="builds-pokemon" className="mb-1 block text-[12px] font-medium text-slate-400">
         {label}
       </label>
       <Search className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 text-slate-400" />

@@ -22,6 +22,8 @@ import { PastureNotes } from '../components/drops/DropTables';
 import { ItemSourcesModal } from '../components/drops/ItemSourcesModal';
 import { PastureJobCard } from '../components/drops/PastureJobCard';
 import { PokemonDetailModal } from '../components/pokemon/PokemonDetailModal';
+import { useFilter } from '../utils/pageFilters';
+import { BackToClose } from '../utils/pageHistory';
 
 export interface DropsSelection {
   view: 'items' | 'jobs';
@@ -61,9 +63,9 @@ export const DropsPage: React.FC<DropsPageProps> = ({
   t,
 }) => {
   const { data, failed, retry } = useDrops();
-  const [search, setSearch] = useState('');
-  const [group, setGroup] = useState<DropGroup | ''>('');
-  const [way, setWay] = useState<DropWay | ''>('');
+  const [search, setSearch] = useFilter('drops', 'q');
+  const [group, setGroup] = useFilter('drops', 'group', DROP_GROUPS);
+  const [way, setWay] = useFilter('drops', 'way', DROP_WAYS);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [opened, setOpened] = useState<DropSource | null>(null);
   useEffect(() => setVisibleCount(PAGE_SIZE), [search, group, way]);
@@ -164,7 +166,7 @@ export const DropsPage: React.FC<DropsPageProps> = ({
       {failed ? (
         <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
           {t.detailsFailed}
-          <button type="button" onClick={retry} className="rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer">
+          <button type="button" onClick={retry} className="min-h-10 sm:min-h-0 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer">
             {t.retry}
           </button>
         </div>
@@ -202,7 +204,7 @@ export const DropsPage: React.FC<DropsPageProps> = ({
                   setGroup('');
                   setWay('');
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-semibold text-slate-200 transition-colors hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer"
+                className="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-semibold text-slate-200 transition-colors hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 {t.resetFilters}
@@ -239,7 +241,7 @@ export const DropsPage: React.FC<DropsPageProps> = ({
                         <span className="h-10" />
                       )}
                       <span className="min-w-0 flex-1 text-sm">
-                        <span className="block text-[11px] text-slate-400">{best ? `${t.drops.best} · ${t.rarityLabel(best.pokemon.rarity)}` : t.drops.ways.job}</span>
+                        <span className="block text-[12px] text-slate-400">{best ? `${t.drops.best} · ${t.rarityLabel(best.pokemon.rarity)}` : t.drops.ways.job}</span>
                         <span className="block truncate font-semibold text-slate-100">{best ? best.pokemon.name : job.group.text.text[lang].name}</span>
                       </span>
                       <span className="shrink-0 text-right text-xs text-slate-400">
@@ -290,6 +292,7 @@ export const DropsPage: React.FC<DropsPageProps> = ({
           t={t}
         />
       )}
+      {opened && <BackToClose onClose={() => setOpened(null)} />}
       {opened && (
         <PokemonDetailModal
           pokemon={opened.pokemon}

@@ -27,7 +27,7 @@ interface RaidBossModalProps {
   t: Translations;
 }
 
-const shortcut = 'inline-flex min-h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold cursor-pointer';
+const shortcut = 'inline-flex min-h-10 sm:min-h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold cursor-pointer';
 
 const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <section className="rounded-xl border border-slate-800 bg-slate-950/50 p-3">
@@ -62,9 +62,9 @@ export const RaidBossModal: React.FC<RaidBossModalProps> = ({ data, pokemon, bos
               {pokemon.name} {boss.form && <span className="text-base font-bold text-slate-300">{boss.form}</span>}
             </h2>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
-              <span className="rounded-md border border-amber-400/50 bg-amber-400/15 px-1.5 py-0.5 text-[11px] font-bold text-amber-200">{boss.tier}★</span>
+              <span className="rounded-md border border-amber-400/50 bg-amber-400/15 px-1.5 py-0.5 text-[12px] font-bold text-amber-200">{boss.tier}★</span>
               {(boss.kind === 'mega' || boss.kind === 'gmax') && (
-                <span className={`rounded-md border px-1.5 py-0.5 text-[11px] font-semibold ${KIND_STYLES[boss.kind]}`}>{r.kinds[boss.kind]}</span>
+                <span className={`rounded-md border px-1.5 py-0.5 text-[12px] font-semibold ${KIND_STYLES[boss.kind]}`}>{r.kinds[boss.kind]}</span>
               )}
               {boss.types.map((type) => (
                 <TypeBadge key={type} type={type} label={t.typeNames[type]} />

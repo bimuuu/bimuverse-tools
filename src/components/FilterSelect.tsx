@@ -22,7 +22,7 @@ export const FilterSelect: React.FC<{
   accent?: keyof typeof ACCENTS;
 }> = ({ id, label, value, onChange, options, allLabel, accent = 'violet' }) => (
   <div>
-    <label htmlFor={id} className="mb-1 block text-[11px] font-medium text-slate-400">
+    <label htmlFor={id} className="mb-1 block text-[12px] font-medium text-slate-400">
       {label}
     </label>
     <select

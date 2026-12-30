@@ -7,6 +7,7 @@ import { MoneyGoal } from '../components/money/MoneyGoal';
 import { MoneyWayModal } from '../components/money/MoneyWayModal';
 import { formatMoney, getMoneyWays, type MoneyStage, type MoneyWay, type MoneyWayId } from '../utils/money';
 import { useMoney } from '../utils/pokemonDetails';
+import { BackToClose } from '../utils/pageHistory';
 
 interface MoneyPageProps {
   trainersData: TrainersDataset;
@@ -32,7 +33,7 @@ export const MoneyPage: React.FC<MoneyPageProps> = (props) => {
       {failed ? (
         <div role="alert" className="flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
           {t.detailsFailed}
-          <button type="button" onClick={retry} className="rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer">
+          <button type="button" onClick={retry} className="min-h-10 sm:min-h-0 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer">
             {t.retry}
           </button>
         </div>
@@ -102,6 +103,7 @@ const Content: React.FC<MoneyPageProps & { data: MoneyData }> = ({ data, trainer
         </ul>
       </details>
 
+      {open && <BackToClose onClose={() => setOpen(null)} />}
       {open && <MoneyWayModal id={open} data={data} trainers={trainers} onClose={() => setOpen(null)} onOpenPage={onOpenPage} lang={lang} t={t} />}
     </div>
   );

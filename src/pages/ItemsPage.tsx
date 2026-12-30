@@ -6,6 +6,7 @@ import { useItems } from '../utils/pokemonDetails';
 import { ITEM_GROUPS, findItemId, getItemWays, searchItems } from '../utils/itemFinder';
 import { ItemModal } from '../components/items/ItemModal';
 import { getWayLine, type WayTexts } from '../components/items/WayDetails';
+import { useFilter } from '../utils/pageFilters';
 
 interface ItemsPageProps {
   spawns: SpawnEntry[];
@@ -25,8 +26,8 @@ const PAGE_SIZE = 48;
 export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSelect, onOpenDrops, onOpenEvolution, onOpenBreeding, onOpenMoney, onOpenLegendary, lang, t }) => {
   const i = t.items;
   const { data, failed, retry } = useItems();
-  const [search, setSearch] = useState('');
-  const [group, setGroup] = useState<ItemGroup | ''>('');
+  const [search, setSearch] = useFilter('items', 'q');
+  const [group, setGroup] = useFilter('items', 'group', ITEM_GROUPS);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   useEffect(() => setVisibleCount(PAGE_SIZE), [search, group]);
 
@@ -89,7 +90,7 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
       {failed ? (
         <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
           {t.detailsFailed}
-          <button type="button" onClick={retry} className="rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer">
+          <button type="button" onClick={retry} className="min-h-10 sm:min-h-0 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer">
             {t.retry}
           </button>
         </div>
@@ -110,7 +111,7 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
                   setSearch('');
                   setGroup('');
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-semibold text-slate-200 transition-colors hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer"
+                className="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-semibold text-slate-200 transition-colors hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 {t.resetFilters}
@@ -139,7 +140,7 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
                       <span className="block min-h-4 truncate text-xs text-slate-400">{(lang === 'th' && item.th) || i.groups[item.groups![0]]}</span>
                     </span>
                     <span className="w-full rounded-xl border border-slate-800/80 bg-slate-950/50 px-3 py-2">
-                      <span className={`block text-[11px] font-semibold ${best && best.kind !== 'gacha' ? 'text-amber-200' : 'text-slate-400'}`}>{best ? i.ways[best.kind] : ' '}</span>
+                      <span className={`block text-[12px] font-semibold ${best && best.kind !== 'gacha' ? 'text-amber-200' : 'text-slate-400'}`}>{best ? i.ways[best.kind] : ' '}</span>
                       <span className="line-clamp-2 min-h-10 text-sm leading-5 text-slate-200">{best ? getWayLine(best, texts) : i.none}</span>
                     </span>
                     <span className="mt-auto w-full border-t border-slate-800/70 pt-2.5 text-xs text-slate-400">{others.length ? i.moreWays(others.length) : ' '}</span>

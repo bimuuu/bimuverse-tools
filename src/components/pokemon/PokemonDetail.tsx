@@ -67,7 +67,7 @@ const optionClass = (active: boolean) =>
 
 const Requirement: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
   <div className="rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-2">
-    <div className="text-[11px] text-slate-400">{label}</div>
+    <div className="text-[12px] text-slate-400">{label}</div>
     <div className="mt-0.5 text-sm font-semibold text-amber-200">{children}</div>
   </div>
 );
@@ -85,7 +85,7 @@ const AbilityRow: React.FC<{
       <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-sky-200">
         {info?.name ?? formatBattleTermName('ability', id)}
         {hidden && (
-          <span className="rounded border border-slate-600 px-1.5 text-[10px] font-semibold text-slate-300">
+          <span className="rounded border border-slate-600 px-1.5 text-[12px] font-semibold text-slate-300">
             {t.hiddenAbility}
           </span>
         )}
@@ -170,7 +170,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
   const loadError = (onRetry: () => void) => (
     <div role="alert" className="flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
       {t.detailsFailed}
-      <button type="button" onClick={onRetry} className="rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer">
+      <button type="button" onClick={onRetry} className="min-h-10 sm:min-h-0 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer">
         {t.retry}
       </button>
     </div>
@@ -195,7 +195,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenBuilds(pokemon.dexId!, form && getTransforms(special).includes(form) ? form.label : variant.label)}
-                className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-teal-500/50 bg-teal-500/15 px-2.5 text-xs font-semibold text-teal-100 hover:bg-teal-500/25 cursor-pointer"
+                className="inline-flex min-h-10 sm:min-h-8 items-center gap-1.5 rounded-lg border border-teal-500/50 bg-teal-500/15 px-2.5 text-xs font-semibold text-teal-100 hover:bg-teal-500/25 cursor-pointer"
               >
                 <Wand2 className="h-3.5 w-3.5" />
                 {t.builds.open}
@@ -203,7 +203,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenFood(pokemon.dexId!, variant.label)}
-                className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-pink-400/50 bg-pink-400/15 px-2.5 text-xs font-semibold text-pink-100 hover:bg-pink-400/25 cursor-pointer"
+                className="inline-flex min-h-10 sm:min-h-8 items-center gap-1.5 rounded-lg border border-pink-400/50 bg-pink-400/15 px-2.5 text-xs font-semibold text-pink-100 hover:bg-pink-400/25 cursor-pointer"
               >
                 <Utensils className="h-3.5 w-3.5" />
                 {t.food.open}
@@ -211,7 +211,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenShiny(pokemon.dexId!)}
-                className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-yellow-300/50 bg-yellow-300/15 px-2.5 text-xs font-semibold text-yellow-100 hover:bg-yellow-300/25 cursor-pointer"
+                className="inline-flex min-h-10 sm:min-h-8 items-center gap-1.5 rounded-lg border border-yellow-300/50 bg-yellow-300/15 px-2.5 text-xs font-semibold text-yellow-100 hover:bg-yellow-300/25 cursor-pointer"
               >
                 <Star className="h-3.5 w-3.5" />
                 {t.shiny.open}
@@ -220,7 +220,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenLegendary(pokemon.dexId!)}
-                  className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-fuchsia-400/50 bg-fuchsia-400/15 px-2.5 text-xs font-semibold text-fuchsia-100 hover:bg-fuchsia-400/25 cursor-pointer"
+                  className="inline-flex min-h-10 sm:min-h-8 items-center gap-1.5 rounded-lg border border-fuchsia-400/50 bg-fuchsia-400/15 px-2.5 text-xs font-semibold text-fuchsia-100 hover:bg-fuchsia-400/25 cursor-pointer"
                 >
                   <Route className="h-3.5 w-3.5" />
                   {t.legendary.open}
@@ -373,7 +373,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
                       type="button"
                       aria-pressed={level === lv}
                       onClick={() => setLevel(lv)}
-                      className={`min-h-7 rounded-md border px-2 font-semibold cursor-pointer ${
+                      className={`min-h-10 sm:min-h-7 rounded-md border px-2 font-semibold cursor-pointer ${
                         level === lv ? 'border-slate-500 bg-slate-700 text-white' : 'border-slate-800 text-slate-400 hover:text-white'
                       }`}
                     >

@@ -97,7 +97,7 @@ export const PokemonMoves: React.FC<PokemonMovesProps> = ({ learnset, battleData
             type="button"
             aria-pressed={activeSource === s}
             onClick={() => update(() => setSource(s))}
-            className={`min-h-8 rounded-lg border px-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`min-h-10 sm:min-h-8 rounded-lg border px-2.5 text-xs font-semibold transition-colors cursor-pointer ${
               activeSource === s
                 ? 'border-violet-500/70 bg-violet-500/20 text-violet-100'
                 : 'border-slate-800 bg-slate-950/60 text-slate-300 hover:border-slate-600 hover:text-white'
@@ -162,7 +162,7 @@ export const PokemonMoves: React.FC<PokemonMovesProps> = ({ learnset, battleData
         <p className="py-6 text-center text-sm text-slate-400">{t.movesNone}</p>
       ) : (
         <div>
-          <div className="flex items-center gap-2 px-2.5 pb-1 text-[11px] text-slate-400" aria-hidden="true">
+          <div className="flex items-center gap-2 px-2.5 pb-1 text-[12px] text-slate-400" aria-hidden="true">
             <span className="flex-1">{t.movesCount(filtered.length)}</span>
             <span className="w-9 text-right">{t.movePower}</span>
             <span className="w-9 text-right">{t.moveAccuracy}</span>
@@ -187,13 +187,13 @@ export const PokemonMoves: React.FC<PokemonMovesProps> = ({ learnset, battleData
                         {stab && (
                           <span
                             title={t.stabHint}
-                            className="rounded border border-emerald-500/40 bg-emerald-500/15 px-1 text-[10px] font-bold text-emerald-300"
+                            className="rounded border border-emerald-500/40 bg-emerald-500/15 px-1 text-[12px] font-bold text-emerald-300"
                           >
                             STAB
                           </span>
                         )}
                       </span>
-                      <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-400">
+                      <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-slate-400">
                         <TypeBadge type={move.type} label={t.typeNames[move.type]} />
                         <span className={CATEGORY_STYLES[move.category]}>{t.moveCategories[move.category]}</span>
                         <span>

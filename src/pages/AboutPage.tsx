@@ -47,7 +47,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenPage, lang, t }) => 
             key={page}
             type="button"
             onClick={() => onOpenPage(page)}
-            className="min-h-8 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 font-semibold text-slate-200 hover:border-slate-500 hover:text-white cursor-pointer"
+            className="min-h-10 sm:min-h-8 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 font-semibold text-slate-200 hover:border-slate-500 hover:text-white cursor-pointer"
           >
             {pageLabels[page]}
           </button>

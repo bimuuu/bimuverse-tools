@@ -11,6 +11,8 @@ import { PokemonCard } from '../components/pokemon/PokemonCard';
 import { PokemonDetailModal } from '../components/pokemon/PokemonDetailModal';
 import { RaidBossModal } from '../components/raid/RaidBossModal';
 import { TierPanel } from '../components/raid/TierPanel';
+import { useFilter } from '../utils/pageFilters';
+import { BackToClose } from '../utils/pageHistory';
 
 interface RaidPageProps {
   spawns: SpawnEntry[];
@@ -31,7 +33,7 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange,
   const r = t.raid;
   const { tier, type, dexId } = selection;
   const { data, failed, retry } = useRaid();
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useFilter('raid', 'q');
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [statsId, setStatsId] = useState<number | null>(null);
   useEffect(() => setVisible(PAGE_SIZE), [search, tier, type]);
@@ -64,7 +66,7 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange,
       {failed ? (
         <div role="alert" className="flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
           {t.detailsFailed}
-          <button type="button" onClick={retry} className="rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer">
+          <button type="button" onClick={retry} className="min-h-10 sm:min-h-0 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer">
             {t.retry}
           </button>
         </div>
@@ -81,7 +83,7 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange,
         <>
           <div className="grid gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg lg:grid-cols-[1fr_16rem] lg:items-end">
             <div>
-              <p id="raid-stars" className="mb-1 text-[11px] font-medium text-slate-400">
+              <p id="raid-stars" className="mb-1 text-[12px] font-medium text-slate-400">
                 {r.stars}
               </p>
               <div role="group" aria-labelledby="raid-stars" className="grid grid-cols-4 gap-1.5 sm:grid-cols-7">
@@ -96,7 +98,7 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange,
                     }`}
                   >
                     <span className="text-sm font-bold">{n}★</span>
-                    <span className={`text-[11px] font-medium ${tier === n ? '' : 'text-slate-400'}`}>Lv. {data.tiers[n - 1].level}</span>
+                    <span className={`text-[12px] font-medium ${tier === n ? '' : 'text-slate-400'}`}>Lv. {data.tiers[n - 1].level}</span>
                   </button>
                 ))}
               </div>
@@ -151,7 +153,7 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange,
                   setSearch('');
                   onChange({});
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-semibold text-slate-200 transition-colors hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer"
+                className="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-semibold text-slate-200 transition-colors hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 {t.resetFilters}
@@ -182,11 +184,11 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange,
                           const same = list.filter((b) => b.tier === n);
                           return (
                             <div key={n} className="flex flex-wrap items-center gap-1.5">
-                              <span className="rounded-md border border-amber-400/50 bg-amber-400/15 px-1.5 py-0.5 text-[11px] font-bold text-amber-200">{n}★</span>
+                              <span className="rounded-md border border-amber-400/50 bg-amber-400/15 px-1.5 py-0.5 text-[12px] font-bold text-amber-200">{n}★</span>
                               {(['mega', 'gmax'] as const)
                                 .filter((k) => same.some((b) => b.kind === k))
                                 .map((k) => (
-                                  <span key={k} className={`rounded-md border px-1.5 py-0.5 text-[11px] font-semibold ${KIND_STYLES[k]}`}>
+                                  <span key={k} className={`rounded-md border px-1.5 py-0.5 text-[12px] font-semibold ${KIND_STYLES[k]}`}>
                                     {r.kinds[k]}
                                   </span>
                                 ))}
@@ -206,7 +208,7 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange,
                       <button
                         type="button"
                         onClick={() => setStatsId(id)}
-                        className="relative z-10 inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:border-violet-400/60 hover:text-violet-200 cursor-pointer"
+                        className="relative z-10 min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-2.5 py-1 text-[12px] font-semibold text-slate-300 hover:border-violet-400/60 hover:text-violet-200 cursor-pointer"
                       >
                         <BarChart3 className="h-3.5 w-3.5" />
                         {t.detailOpen}
@@ -259,6 +261,7 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange,
           t={t}
         />
       )}
+      {stats && <BackToClose onClose={() => setStatsId(null)} />}
       {stats && (
         <PokemonDetailModal
           pokemon={stats}

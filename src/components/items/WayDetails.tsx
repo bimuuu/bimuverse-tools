@@ -66,7 +66,7 @@ const Recipe: React.FC<{ recipe: ItemRecipe; texts: WayTexts; onOpenItem: (id: s
       <ul className="mt-1.5 flex flex-wrap gap-1.5">
         {recipe.parts.map(([id, n]) => {
           const text = `${n} × ${partName(texts, id)}`;
-          const box = 'inline-flex min-h-8 items-center rounded-lg border px-2.5 py-1 text-left text-xs font-semibold';
+          const box = 'inline-flex min-h-10 sm:min-h-8 items-center rounded-lg border px-2.5 py-1 text-left text-xs font-semibold';
           return (
             <li key={id}>
               {texts.data.items[id].groups ? (
@@ -162,7 +162,7 @@ export const WayDetails: React.FC<{ way: ItemWay; texts: WayTexts; onOpenItem: (
               );
             })}
           </ul>
-          <button type="button" onClick={onOpenDrops} className="mt-1.5 min-h-8 px-3 text-xs font-semibold text-lime-300 hover:text-lime-200 hover:underline cursor-pointer">
+          <button type="button" onClick={onOpenDrops} className="mt-1.5 min-h-10 sm:min-h-8 px-3 text-xs font-semibold text-lime-300 hover:text-lime-200 hover:underline cursor-pointer">
             {i.allDrops(way.count)}
           </button>
         </div>

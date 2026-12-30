@@ -55,13 +55,13 @@ const EvolutionNodeCard: React.FC<NodeViewProps> = ({
               {link.texts.map((text) => (
                 <span
                   key={text}
-                  className="rounded-md border border-slate-700 bg-slate-800/90 px-1.5 py-0.5 text-[11px] font-medium text-amber-200 leading-tight"
+                  className="rounded-md border border-slate-700 bg-slate-800/90 px-1.5 py-0.5 text-[12px] font-medium text-amber-200 leading-tight"
                 >
                   {text}
                 </span>
               ))}
               {link.more && (
-                <span className="text-[11px] leading-tight text-slate-400">
+                <span className="text-[12px] leading-tight text-slate-400">
                   {t.evolution.otherWays}
                 </span>
               )}
@@ -90,7 +90,7 @@ const EvolutionNodeCard: React.FC<NodeViewProps> = ({
           {node.name}
         </span>
         {node.dexId && (
-          <span className="text-[10px] font-mono text-slate-400">
+          <span className="text-[12px] font-mono text-slate-400">
             #{String(node.dexId).padStart(4, "0")}
           </span>
         )}

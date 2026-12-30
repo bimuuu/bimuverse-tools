@@ -13,6 +13,8 @@ import { ALL_TYPES } from '../utils/typeEffectiveness';
 import { FilterSelect } from '../components/FilterSelect';
 import { SpecialFormCard } from '../components/forms/SpecialFormCard';
 import { PokemonDetailModal } from '../components/pokemon/PokemonDetailModal';
+import { useFilter } from '../utils/pageFilters';
+import { FilterToggle } from '../components/FilterToggle';
 
 interface SpecialFormsPageProps {
   spawns: SpawnEntry[];
@@ -30,7 +32,7 @@ interface SpecialFormsPageProps {
 }
 
 const PAGE_SIZE = 48;
-const GENERATIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+const GENERATIONS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
 
 export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
   spawns,
@@ -45,10 +47,11 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
   lang,
   t,
 }) => {
-  const [search, setSearch] = useState('');
-  const [kind, setKind] = useState<SpecialFormFilter | ''>('');
-  const [gen, setGen] = useState('');
-  const [type, setType] = useState<PokemonType | ''>('');
+  const [search, setSearch] = useFilter('forms', 'q');
+  const [kind, setKind] = useFilter('forms', 'kind', SPECIAL_FORM_FILTERS);
+  const [gen, setGen] = useFilter('forms', 'gen', GENERATIONS);
+  const [type, setType] = useFilter('forms', 'type', ALL_TYPES);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   useEffect(() => setVisibleCount(PAGE_SIZE), [search, kind, gen, type]);
@@ -88,7 +91,8 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
 
       <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end">
-          <div className="relative w-full lg:w-64 lg:shrink-0">
+          <div className="flex items-center gap-2 lg:w-64 lg:shrink-0">
+          <div className="relative min-w-0 flex-1">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
@@ -110,9 +114,12 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
             )}
           </div>
 
+          <FilterToggle open={filtersOpen} onToggle={() => setFiltersOpen(!filtersOpen)} count={[kind, gen, type].filter(Boolean).length} controls="forms-filters" t={t} />
+          </div>
+
           <div className="hidden h-9 w-px shrink-0 bg-slate-800 lg:block" aria-hidden="true" />
 
-          <div className="grid flex-1 grid-cols-1 gap-2.5 sm:grid-cols-3">
+          <div id="forms-filters" className={`${filtersOpen ? 'grid' : 'hidden'} flex-1 grid-cols-2 gap-2.5 sm:grid sm:grid-cols-3`}>
             <FilterSelect
               id="forms-kind"
               label={t.formsFilterLabel}
@@ -126,7 +133,7 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
               label={t.filterGen}
               value={gen}
               onChange={setGen}
-              options={GENERATIONS.map((g) => ({ value: String(g), label: t.genOption(g) }))}
+              options={GENERATIONS.map((g) => ({ value: g, label: t.genOption(Number(g)) }))}
               allLabel={t.allOption}
             />
             <FilterSelect
@@ -147,7 +154,7 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
           <button
             type="button"
             onClick={resetAll}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-semibold text-slate-200 transition-colors hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer"
+            className="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-semibold text-slate-200 transition-colors hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             {t.resetFilters}

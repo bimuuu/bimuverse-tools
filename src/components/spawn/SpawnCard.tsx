@@ -48,7 +48,7 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
       t={t}
       corner={
         <span
-          className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${rarityClass}`}
+          className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[12px] font-semibold ${rarityClass}`}
         >
           {t.rarityLabel(entry.rarity)}
         </span>
@@ -57,7 +57,7 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
         <>
           {/* Biomes */}
           <div className="rounded-xl border border-slate-800/80 bg-slate-950/50 p-2">
-            <div className="mb-1 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <div className="mb-1 flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wider text-slate-400">
               <MapPin className="h-3.5 w-3.5 text-emerald-400" />
               <span>{t.labelBiome}</span>
             </div>
@@ -94,7 +94,7 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
                         {entry.conditions.map((cond) => (
                           <span
                             key={cond}
-                            className="rounded-md border border-violet-500/35 bg-violet-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-violet-200"
+                            className="rounded-md border border-violet-500/35 bg-violet-500/15 px-1.5 py-0.5 text-[12px] font-semibold text-violet-200"
                           >
                             {t.conditionLabel(cond)}
                           </span>
@@ -118,7 +118,7 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
                               .every((p) => condTokens.includes(p)));
                         if (isDuplicate) return null;
                         return (
-                          <span className="text-[11px] text-slate-400">
+                          <span className="text-[12px] text-slate-400">
                             {entry.condition}
                           </span>
                         );
@@ -150,13 +150,13 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
           <button
             type="button"
             onClick={() => onOpenEvolution(evolutionChain, entry.name)}
-            className="relative z-10 inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 transition-colors hover:border-emerald-500/50 hover:bg-emerald-500/15 hover:text-emerald-200 cursor-pointer"
+            className="relative z-10 min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-2.5 py-1 text-[12px] font-semibold text-emerald-300 transition-colors hover:border-emerald-500/50 hover:bg-emerald-500/15 hover:text-emerald-200 cursor-pointer"
           >
             <GitBranch className="h-3.5 w-3.5" />
             <span>{t.viewEvolution}</span>
           </button>
         ) : (
-          <span className="text-[11px] text-slate-500">{t.noEvolution}</span>
+          <span className="text-[12px] text-slate-500">{t.noEvolution}</span>
         )
       }
     >

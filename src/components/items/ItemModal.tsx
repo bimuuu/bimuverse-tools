@@ -53,7 +53,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ id, texts, onClose, onOpen
         {best ? (
           <section className={`rounded-xl border p-3 ${best.kind === 'gacha' ? 'border-slate-700' : 'border-amber-300/50 bg-amber-300/5'}`}>
             <h3 className="mb-2 flex flex-wrap items-center gap-2 text-sm font-bold text-white">
-              {best.kind !== 'gacha' && <span className="rounded bg-amber-300 px-1.5 py-0.5 text-[11px] text-slate-950">{i.best}</span>}
+              {best.kind !== 'gacha' && <span className="rounded bg-amber-300 px-1.5 py-0.5 text-[12px] text-slate-950">{i.best}</span>}
               {i.ways[best.kind]}
             </h3>
             <WayDetails way={best} {...details} />

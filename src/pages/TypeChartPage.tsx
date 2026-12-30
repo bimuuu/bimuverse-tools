@@ -10,6 +10,8 @@ import {
   getMatchupMultiplier,
 } from "../utils/typeEffectiveness";
 import { PokemonSprite, TypeBadge } from "../components/TypeBadge";
+import { useFilter } from "../utils/pageFilters";
+import { BackToClose } from "../utils/pageHistory";
 
 interface TypeChartPageProps {
   spawns: SpawnEntry[];
@@ -66,8 +68,19 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
   onJumpToSpawnType,
   t,
 }) => {
-  const [mode, setMode] = useState<CalcMode>("defense");
-  const [selectedTypes, setSelectedTypes] = useState<PokemonType[]>([]);
+  const [modeFilter, setModeFilter] = useFilter("type-chart", "mode", ["offense"]);
+  const mode: CalcMode = modeFilter || "defense";
+  const setMode = (next: CalcMode) => setModeFilter(next === "offense" ? next : "");
+  const [typesFilter, setTypesFilter] = useFilter("type-chart", "types");
+  const selectedTypes = useMemo(
+    () =>
+      [...new Set(typesFilter.split(","))]
+        .filter((x): x is PokemonType => ALL_TYPES.includes(x as PokemonType))
+        .slice(0, mode === "offense" ? 1 : 2),
+    [typesFilter, mode],
+  );
+  const setSelectedTypes = (next: PokemonType[] | ((prev: PokemonType[]) => PokemonType[])) =>
+    setTypesFilter((typeof next === "function" ? next(selectedTypes) : next).join(","));
   const [selectedPokemon, setSelectedPokemon] = useState<SpawnEntry | null>(
     null,
   );
@@ -283,7 +296,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
         <button
           type="button"
           onClick={() => setMatrixOpen(true)}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2 text-xs font-semibold text-emerald-200 transition-colors hover:border-emerald-400/70 hover:bg-emerald-500/20 cursor-pointer shrink-0"
+          className="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2 text-xs font-semibold text-emerald-200 transition-colors hover:border-emerald-400/70 hover:bg-emerald-500/20 cursor-pointer shrink-0"
         >
           <Grid3X3 className="h-4 w-4" />
           <span>{t.openMatrixBtn}</span>
@@ -312,7 +325,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-semibold text-slate-200 transition-colors hover:border-slate-600 hover:bg-slate-800 cursor-pointer"
+            className="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-semibold text-slate-200 transition-colors hover:border-slate-600 hover:bg-slate-800 cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>{t.clearTypes}</span>
@@ -327,7 +340,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
               type="button"
               onClick={() => handleModeChange("defense")}
               aria-pressed={mode === "defense"}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+              className={`min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                 mode === "defense"
                   ? "bg-sky-500/20 text-sky-200 ring-1 ring-sky-500/50"
                   : "text-slate-400 hover:text-slate-200"
@@ -340,7 +353,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
               type="button"
               onClick={() => handleModeChange("offense")}
               aria-pressed={mode === "offense"}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+              className={`min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                 mode === "offense"
                   ? "bg-amber-500/20 text-amber-200 ring-1 ring-amber-500/50"
                   : "text-slate-400 hover:text-slate-200"
@@ -454,7 +467,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
                 disabled={isDisabled}
                 aria-pressed={isSelected}
                 onClick={() => toggleType(type)}
-                className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs font-semibold transition-all duration-150 ${
+                className={`min-h-10 sm:min-h-0 inline-flex items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs font-semibold transition-all duration-150 ${
                   isSelected
                     ? `${color.bg} ${color.text} ${color.border} ring-2 ring-white/50 shadow-md brightness-125 cursor-pointer`
                     : isDisabled
@@ -541,6 +554,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
       </div>
 
       {/* 18x18 Matrix Modal */}
+      {matrixOpen && <BackToClose onClose={() => setMatrixOpen(false)} />}
       {matrixOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-3 sm:p-6 backdrop-blur-sm"
@@ -568,7 +582,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
               <button
                 type="button"
                 onClick={() => setMatrixOpen(false)}
-                className="inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 transition-colors hover:border-slate-600 hover:bg-slate-700 cursor-pointer"
+                className="min-h-10 sm:min-h-0 inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 transition-colors hover:border-slate-600 hover:bg-slate-700 cursor-pointer"
                 aria-label={t.closeModal}
               >
                 <X className="h-4 w-4" />

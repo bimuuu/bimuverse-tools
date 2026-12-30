@@ -22,14 +22,14 @@ export const TypeBadge: React.FC<TypeBadgeProps> = ({
   const color = TYPE_COLORS[type] || TYPE_COLORS.normal;
   const label = labelProp || type.charAt(0).toUpperCase() + type.slice(1);
   const sizeClass =
-    size === "sm" ? "px-2 py-0.5 text-[11px]" : "px-2.5 py-1 text-xs";
+    size === "sm" ? "px-2 py-0.5 text-[12px]" : "px-2.5 py-1 text-xs";
 
   const content = (
     <>
       <span className="font-semibold tracking-wide">{label}</span>
       {multiplier && (
         <span
-          className={`ml-1 rounded px-1 py-0 text-[10px] font-bold ${
+          className={`ml-1 rounded px-1 py-0 text-[12px] font-bold ${
             multiplier === 4
               ? "bg-rose-500/80 text-white"
               : "bg-white/15 text-white"
@@ -47,7 +47,7 @@ export const TypeBadge: React.FC<TypeBadgeProps> = ({
         type="button"
         onClick={() => onClick(type)}
         title={title}
-        className={`inline-flex items-center rounded-md border transition-all duration-150 cursor-pointer hover:scale-105 hover:brightness-125 active:scale-95 ${color.bg} ${color.text} ${color.border} ${sizeClass}`}
+        className={`relative inline-flex items-center rounded-md border transition-all duration-150 after:absolute after:-inset-x-0.5 after:-inset-y-2 sm:after:hidden cursor-pointer hover:scale-105 hover:brightness-125 active:scale-95 ${color.bg} ${color.text} ${color.border} ${sizeClass}`}
       >
         {content}
       </button>

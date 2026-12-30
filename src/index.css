@@ -16,6 +16,18 @@
     color: #f8fafc;
   }
 
+  /* Phones: iOS zooms into fields with text under 16px, and small links need room for a finger. */
+  @media (width < 40rem) {
+    input:not([type='checkbox']),
+    select {
+      font-size: 16px !important;
+    }
+    summary {
+      padding-block: 0.625rem;
+      margin-block: -0.625rem;
+    }
+  }
+
   .pixelated {
     image-rendering: pixelated;
     image-rendering: crisp-edges;

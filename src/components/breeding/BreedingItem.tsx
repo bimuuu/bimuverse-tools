@@ -29,7 +29,7 @@ export const BreedingItem: React.FC<BreedingItemProps> = ({ data, id, text, open
       </p>
       {text && <p className="mt-0.5 text-xs leading-relaxed text-slate-300">{text}</p>}
       <details open={open} className="mt-1 text-xs text-slate-400">
-        <summary className="min-h-7 cursor-pointer py-1 font-semibold text-slate-300 hover:text-white">{b.whereToGet}</summary>
+        <summary className="min-h-10 py-2.5 sm:min-h-7 cursor-pointer sm:py-1 font-semibold text-slate-300 hover:text-white">{b.whereToGet}</summary>
         <div className="space-y-1.5 pb-1 leading-relaxed">
           {item.shop && <p>{b.buy(item.shop.price, (lang === 'th' && item.shop.th) || item.shop.en)}</p>}
           {item.recipe && (

@@ -59,7 +59,7 @@ export const TierPanel: React.FC<TierPanelProps> = ({ data, tier, type, lang, t 
           <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {facts.map(([label, value]) => (
               <div key={label} className="rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-2">
-                <dt className="text-[11px] text-slate-400">{label}</dt>
+                <dt className="text-[12px] text-slate-400">{label}</dt>
                 <dd className="text-sm font-bold tabular-nums text-white">{value}</dd>
               </div>
             ))}

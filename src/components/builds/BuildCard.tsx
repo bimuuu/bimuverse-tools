@@ -54,9 +54,9 @@ export const BuildCard: React.FC<BuildCardProps> = ({ build, level, battle, data
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <span className={`text-sm font-semibold ${main ? 'text-teal-100' : 'text-amber-200'}`}>{data.items[id]?.name ?? id}</span>
         {main && (
-          <span className="rounded bg-teal-400 px-1.5 text-[10px] font-bold text-slate-950">{t.builds.mainItem}</span>
+          <span className="rounded bg-teal-400 px-1.5 text-[12px] font-bold text-slate-950">{t.builds.mainItem}</span>
         )}
-        <span className="text-[11px] text-slate-400">
+        <span className="text-[12px] text-slate-400">
           {data.items[id]?.sources.map((s) => t.builds.itemSources[s]).join(' · ')}
         </span>
       </div>
@@ -78,9 +78,9 @@ export const BuildCard: React.FC<BuildCardProps> = ({ build, level, battle, data
                   <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <span className="text-sm font-semibold text-white">{info.name}</span>
                     <TypeBadge type={move.type} label={t.typeNames[move.type]} />
-                    <span className="text-[11px] text-slate-400">{t.moveCategories[info.category]}</span>
+                    <span className="text-[12px] text-slate-400">{t.moveCategories[info.category]}</span>
                   </span>
-                  <span className="shrink-0 rounded border border-slate-700 px-1.5 py-0.5 text-[11px] font-semibold text-slate-300">
+                  <span className="shrink-0 rounded border border-slate-700 px-1.5 py-0.5 text-[12px] font-semibold text-slate-300">
                     {source === 'level' ? t.moveLevel(at ?? 1) : t.moveSources[source]}
                   </span>
                 </div>
@@ -129,7 +129,7 @@ export const BuildCard: React.FC<BuildCardProps> = ({ build, level, battle, data
                 <dt className="w-20 shrink-0 text-slate-400">{t.builds.ability}</dt>
                 <dd className="min-w-0 font-semibold text-sky-200">
                   {battle.abilities[build.ability.id]?.name ?? formatBattleTermName('ability', build.ability.id)}
-                  {build.ability.hidden && <span className="ml-1.5 text-[11px] font-normal text-slate-400">({t.hiddenAbility})</span>}
+                  {build.ability.hidden && <span className="ml-1.5 text-[12px] font-normal text-slate-400">({t.hiddenAbility})</span>}
                   <span className="block text-xs font-normal leading-relaxed text-slate-400">
                     {(lang === 'th' && getThaiEffect('ability', build.ability.id)) || battle.abilities[build.ability.id]?.desc}
                   </span>
@@ -151,10 +151,10 @@ export const BuildCard: React.FC<BuildCardProps> = ({ build, level, battle, data
               const ev = build.evs[key];
               return (
                 <div key={key} className={`rounded-lg border px-0.5 py-1.5 ${ev ? 'border-teal-500/40 bg-teal-500/5' : 'border-slate-800 bg-slate-950/50'}`}>
-                  <dt className="text-[11px] text-slate-400">{t.statLabels[key]}</dt>
+                  <dt className="text-[12px] text-slate-400">{t.statLabels[key]}</dt>
                   <dd className="font-mono text-sm font-bold text-white">
                     {build.stats[key]}
-                    <span className={`block text-[11px] font-semibold ${ev ? 'text-teal-300' : 'text-slate-500'}`}>{ev ? `+${ev}` : '–'}</span>
+                    <span className={`block text-[12px] font-semibold ${ev ? 'text-teal-300' : 'text-slate-500'}`}>{ev ? `+${ev}` : '–'}</span>
                   </dd>
                 </div>
               );

@@ -19,14 +19,13 @@ import { normalizeName } from "../utils/searchName";
 import { SpawnCard } from "../components/spawn/SpawnCard";
 import { PokemonDetailModal } from "../components/pokemon/PokemonDetailModal";
 import { EvolutionModal } from "../components/EvolutionModal";
+import { useFilter } from "../utils/pageFilters";
+import { BackToClose } from "../utils/pageHistory";
+import { FilterToggle } from "../components/FilterToggle";
 
 interface SpawnLookupPageProps {
   spawns: SpawnEntry[];
   evolutionData: EvolutionDataset;
-  search: string;
-  onSearchChange: (q: string) => void;
-  selectedType: PokemonType | "";
-  onTypeChange: (type: PokemonType | "") => void;
   onJumpToPokemon: (name: string) => void;
   onOpenBuilds: (dexId: number, form?: string) => void;
   onOpenFood: (dexId: number, form?: string) => void;
@@ -49,15 +48,11 @@ const RARITY_ORDER = [
   "Mythical",
 ];
 const PAGE_SIZE = 48;
-const GENERATIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
+const GENERATIONS = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
 
 export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   spawns,
   evolutionData,
-  search,
-  onSearchChange,
-  selectedType,
-  onTypeChange,
   onJumpToPokemon,
   onOpenBuilds,
   onOpenFood,
@@ -69,12 +64,13 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   lang,
   t,
 }) => {
-  const [selectedRarity, setSelectedRarity] = useState("");
-  const [selectedGen, setSelectedGen] = useState("");
-  const [selectedCondition, setSelectedCondition] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<
-    PokemonCategory | ""
-  >("");
+  const [search, onSearchChange] = useFilter("spawns", "q");
+  const [selectedRarity, setSelectedRarity] = useFilter("spawns", "rarity", RARITY_ORDER);
+  const [selectedGen, setSelectedGen] = useFilter("spawns", "gen", GENERATIONS);
+  const [selectedCondition, setSelectedCondition] = useFilter("spawns", "condition");
+  const [selectedType, onTypeChange] = useFilter("spawns", "type", ALL_TYPES);
+  const [selectedCategory, setSelectedCategory] = useFilter("spawns", "category", ALL_CATEGORIES);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [detailOnSpecial, setDetailOnSpecial] = useState(false);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [evoModal, setEvoModal] = useState<{
@@ -192,7 +188,8 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
       <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end">
           {/* Search */}
-          <div className="relative w-full lg:w-64 lg:shrink-0">
+          <div className="flex items-center gap-2 lg:w-64 lg:shrink-0">
+          <div className="relative min-w-0 flex-1">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
@@ -206,11 +203,20 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
                 type="button"
                 onClick={() => onSearchChange("")}
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-0.5 text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer"
-                aria-label="Clear search"
+                aria-label={t.clearSearch}
               >
                 <X className="h-4 w-4" />
               </button>
             )}
+          </div>
+
+          <FilterToggle
+            open={filtersOpen}
+            onToggle={() => setFiltersOpen(!filtersOpen)}
+            count={[selectedRarity, selectedGen, selectedCondition, selectedType, selectedCategory].filter(Boolean).length}
+            controls="spawn-filters"
+            t={t}
+          />
           </div>
 
           {/* Subtle Divider between search and filter dropdowns */}
@@ -220,12 +226,12 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
           />
 
           {/* 5 Filter Dropdowns */}
-          <div className="grid flex-1 grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+          <div id="spawn-filters" className={`${filtersOpen ? "grid" : "hidden"} flex-1 grid-cols-2 gap-2.5 sm:grid lg:grid-cols-5`}>
             {/* Rarity Dropdown */}
             <div>
               <label
                 htmlFor="filter-rarity"
-                className="mb-1 block text-[11px] font-medium text-slate-400"
+                className="mb-1 block text-[12px] font-medium text-slate-400"
               >
                 {t.filterRarity}
               </label>
@@ -253,7 +259,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
             <div>
               <label
                 htmlFor="filter-gen"
-                className="mb-1 block text-[11px] font-medium text-slate-400"
+                className="mb-1 block text-[12px] font-medium text-slate-400"
               >
                 {t.filterGen}
               </label>
@@ -270,8 +276,8 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
               >
                 <option value="">{t.allOption}</option>
                 {GENERATIONS.map((gen) => (
-                  <option key={gen} value={String(gen)}>
-                    {t.genOption(gen)}
+                  <option key={gen} value={gen}>
+                    {t.genOption(Number(gen))}
                   </option>
                 ))}
               </select>
@@ -281,7 +287,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
             <div>
               <label
                 htmlFor="filter-condition"
-                className="mb-1 block text-[11px] font-medium text-slate-400"
+                className="mb-1 block text-[12px] font-medium text-slate-400"
               >
                 {t.filterCondition}
               </label>
@@ -309,7 +315,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
             <div>
               <label
                 htmlFor="filter-type"
-                className="mb-1 block text-[11px] font-medium text-slate-400"
+                className="mb-1 block text-[12px] font-medium text-slate-400"
               >
                 {t.filterType}
               </label>
@@ -339,7 +345,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
             <div>
               <label
                 htmlFor="filter-category"
-                className="mb-1 block text-[11px] font-medium text-slate-400"
+                className="mb-1 block text-[12px] font-medium text-slate-400"
               >
                 {t.filterCategoryShort}
               </label>
@@ -379,7 +385,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
               <button
                 type="button"
                 onClick={() => onSearchChange("")}
-                className="inline-flex items-center gap-1 rounded-full border border-slate-600/70 bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-200 hover:bg-slate-700 cursor-pointer"
+                className="inline-flex items-center gap-1 min-h-10 sm:min-h-0 rounded-full border border-slate-600/70 bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-200 hover:bg-slate-700 cursor-pointer"
               >
                 <span>"{search}"</span>
                 <X className="h-3 w-3" />
@@ -390,7 +396,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedRarity("")}
-                className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/15 px-2.5 py-1 text-xs font-medium text-amber-200 hover:bg-amber-500/25 cursor-pointer"
+                className="inline-flex items-center gap-1 min-h-10 sm:min-h-0 rounded-full border border-amber-500/40 bg-amber-500/15 px-2.5 py-1 text-xs font-medium text-amber-200 hover:bg-amber-500/25 cursor-pointer"
               >
                 <span>
                   {t.filterRarity}: {t.rarityLabel(selectedRarity)}
@@ -403,7 +409,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedGen("")}
-                className="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-xs font-medium text-emerald-200 hover:bg-emerald-500/25 cursor-pointer"
+                className="inline-flex items-center gap-1 min-h-10 sm:min-h-0 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-xs font-medium text-emerald-200 hover:bg-emerald-500/25 cursor-pointer"
               >
                 <span>
                   {t.filterGen}: {t.genOption(Number(selectedGen))}
@@ -416,7 +422,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedCondition("")}
-                className="inline-flex items-center gap-1 rounded-full border border-violet-500/40 bg-violet-500/15 px-2.5 py-1 text-xs font-medium text-violet-200 hover:bg-violet-500/25 cursor-pointer"
+                className="inline-flex items-center gap-1 min-h-10 sm:min-h-0 rounded-full border border-violet-500/40 bg-violet-500/15 px-2.5 py-1 text-xs font-medium text-violet-200 hover:bg-violet-500/25 cursor-pointer"
               >
                 <span>
                   {t.filterCondition}: {t.conditionLabel(selectedCondition)}
@@ -429,7 +435,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
               <button
                 type="button"
                 onClick={() => onTypeChange("")}
-                className="inline-flex items-center gap-1 rounded-full border border-sky-500/40 bg-sky-500/15 px-2.5 py-1 text-xs font-medium text-sky-200 hover:bg-sky-500/25 cursor-pointer"
+                className="inline-flex items-center gap-1 min-h-10 sm:min-h-0 rounded-full border border-sky-500/40 bg-sky-500/15 px-2.5 py-1 text-xs font-medium text-sky-200 hover:bg-sky-500/25 cursor-pointer"
               >
                 <span>
                   {t.filterType}: {t.typeNames[selectedType]}
@@ -442,7 +448,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedCategory("")}
-                className="inline-flex items-center gap-1 rounded-full border border-fuchsia-500/40 bg-fuchsia-500/15 px-2.5 py-1 text-xs font-medium text-fuchsia-200 hover:bg-fuchsia-500/25 cursor-pointer"
+                className="inline-flex items-center gap-1 min-h-10 sm:min-h-0 rounded-full border border-fuchsia-500/40 bg-fuchsia-500/15 px-2.5 py-1 text-xs font-medium text-fuchsia-200 hover:bg-fuchsia-500/25 cursor-pointer"
               >
                 <span>
                   {t.filterCategoryShort}: {t.categoryNames[selectedCategory]}
@@ -454,7 +460,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
             <button
               type="button"
               onClick={resetAll}
-              className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-xs font-semibold text-slate-200 transition-colors hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer"
+              className="ml-auto min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-xs font-semibold text-slate-200 transition-colors hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               {t.resetFilters}
@@ -507,6 +513,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
             ))}
           </div>
 
+          {evoModal && <BackToClose onClose={() => setEvoModal(null)} />}
           {evoModal && (
             <EvolutionModal
               root={evoModal.root}
@@ -517,10 +524,6 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
               onClose={() => setEvoModal(null)}
               onSelectPokemon={(name) => {
                 setEvoModal(null);
-                setSelectedRarity("");
-                setSelectedGen("");
-                setSelectedCondition("");
-                setSelectedCategory("");
                 onJumpToPokemon(name);
               }}
               t={t}

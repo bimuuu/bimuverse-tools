@@ -13,7 +13,7 @@ export const SpecialFormBadges: React.FC<{ entry: SpecialFormEntry }> = ({ entry
     {getSpecialFormBadges(entry).map(({ filter, text }) => (
       <span
         key={filter}
-        className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-semibold leading-none ${BADGE_STYLES[filter]}`}
+        className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[12px] font-semibold leading-none ${BADGE_STYLES[filter]}`}
       >
         {text}
       </span>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import type {
   BreedingSelection,
   EvolutionSelection,
@@ -7,7 +7,6 @@ import type {
   PageTab,
   PokemonType,
   RaidSelection,
-  Region,
 } from "./types";
 import { translations } from "./i18n/translations";
 import { Header } from "./components/Header";
@@ -32,6 +31,10 @@ import {
   MoneyPage,
   AboutPage,
 } from "./pages/lazyPages";
+import { FiltersContext, readFilters, writeFilters, type PageFilters } from "./utils/pageFilters";
+import { listenToHistory, syncAddress } from "./utils/pageHistory";
+import { getPageLabels } from "./utils/pages";
+import { ScrollTopButton } from "./components/ScrollTopButton";
 import { readMoney, writeMoney } from "./utils/money";
 import { OpenItemContext } from "./utils/openItem";
 import {
@@ -51,145 +54,134 @@ import {
 } from "./utils/team";
 
 
-export const App: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<PageTab>(() => {
-    const params = new URLSearchParams(window.location.search);
-    const tab = params.get("tab");
-    if (tab === "forms") return "forms";
-    if (tab === "legendary") return "legendary";
-    if (tab === "builds") return "builds";
-    if (tab === "drops") return "drops";
-    if (tab === "food") return "food";
-    if (tab === "items") return "items";
-    if (tab === "money") return "money";
-    if (tab === "shiny") return "shiny";
-    if (tab === "breeding") return "breeding";
-    if (tab === "evolution") return "evolution";
-    if (tab === "journey") return "journey";
-    if (tab === "raid") return "raid";
-    if (tab === "trainers") return "trainers";
-    if (tab === "type-chart") return "type-chart";
-    if (tab === "about") return "about";
-    return "spawns";
+const TABS: PageTab[] = ["spawns", "forms", "legendary", "shiny", "breeding", "evolution", "journey", "builds", "trainers", "raid", "type-chart", "drops", "food", "items", "money", "about"];
+
+const readTab = (params: URLSearchParams): PageTab =>
+  TABS.find((tab) => tab === params.get("tab")) ?? "spawns";
+
+/** Pokémon that is open on a page. */
+const readDex = (params: URLSearchParams, tab: PageTab): number | null =>
+  readTab(params) === tab ? Number(params.get("pokemon")) || null : null;
+
+const readDrops = (params: URLSearchParams): DropsSelection => ({
+  view: params.get("view") === "jobs" ? "jobs" : "items",
+  item: (params.get("tab") === "drops" && params.get("item")) || undefined,
+});
+
+const readItem = (params: URLSearchParams): string | null =>
+  params.get("tab") === "items" ? params.get("item") : null;
+
+const readFood = (params: URLSearchParams): FoodSelection =>
+  params.get("tab") !== "food"
+    ? {}
+    : {
+        dexId: Number(params.get("pokemon")) || undefined,
+        form: params.get("form") ?? undefined,
+        spot: params.get("place") ?? undefined,
+        fishing: params.has("fishing"),
+      };
+
+const App: React.FC = () => {
+  const [initial] = useState(() => new URLSearchParams(window.location.search));
+  const [activeTab, setActiveTab] = useState<PageTab>(() => readTab(initial));
+
+  const [filters, setFilters] = useState<PageFilters>(() => {
+    const tab = readTab(initial);
+    return { [tab]: readFilters(tab, initial) };
   });
+  const filtersContext = useMemo(
+    () => ({
+      filters,
+      setFilter: (tab: PageTab, name: string, value: string) =>
+        setFilters((all) => ({ ...all, [tab]: { ...all[tab], [name]: value } })),
+    }),
+    [filters],
+  );
 
   const [lang, setLang] = useState<Language>(() => {
     const saved = localStorage.getItem("bimuverse-lang");
     return saved === "th" ? "th" : "en";
   });
 
-  const [spawnTypeFilter, setSpawnTypeFilter] = useState<PokemonType | "">(
-    () => {
-      const params = new URLSearchParams(window.location.search);
-      // The raid page has a type of its own.
-      if (params.get("tab") === "raid") return "";
-      return (params.get("type") as PokemonType) || "";
-    },
-  );
-
-  const [spawnSearch, setSpawnSearch] = useState<string>("");
-
-  const [formsDexId, setFormsDexId] = useState<number | null>(() => {
-    const params = new URLSearchParams(window.location.search);
-    return params.get("tab") === "forms"
-      ? Number(params.get("pokemon")) || null
-      : null;
-  });
-
-  const [legendaryId, setLegendaryId] = useState<number | null>(() => {
-    const params = new URLSearchParams(window.location.search);
-    return params.get("tab") === "legendary"
-      ? Number(params.get("pokemon")) || null
-      : null;
-  });
-
-  // Filter the legendary page starts with, when opened from the journey
-  const [legendaryRegion, setLegendaryRegion] = useState<Region | "">("");
+  const [formsDexId, setFormsDexId] = useState(() => readDex(initial, "forms"));
+  const [legendaryId, setLegendaryId] = useState(() => readDex(initial, "legendary"));
 
   const [journey, setJourney] = useState<JourneySelection>(() =>
-    readJourney(new URLSearchParams(window.location.search)),
+    readJourney(initial),
   );
   useEffect(() => saveJourney(journey), [journey]);
 
   const [raid, setRaid] = useState<RaidSelection>(() =>
-    readRaid(new URLSearchParams(window.location.search)),
+    readRaid(initial),
   );
 
-  const [shinyId, setShinyId] = useState<number | null>(() => {
-    const params = new URLSearchParams(window.location.search);
-    return params.get("tab") === "shiny"
-      ? Number(params.get("pokemon")) || null
-      : null;
-  });
+  const [shinyId, setShinyId] = useState(() => readDex(initial, "shiny"));
 
   const [breeding, setBreeding] = useState<BreedingSelection>(() =>
-    readBreeding(new URLSearchParams(window.location.search)),
+    readBreeding(initial),
   );
 
   const [evolution, setEvolution] = useState<EvolutionSelection>(() =>
-    readEvolution(new URLSearchParams(window.location.search)),
+    readEvolution(initial),
   );
 
   // Pokémon whose details are open on the spawn page
-  const [spawnDetailId, setSpawnDetailId] = useState<number | null>(() => {
-    const params = new URLSearchParams(window.location.search);
-    return (params.get("tab") ?? "spawns") === "spawns"
-      ? Number(params.get("pokemon")) || null
-      : null;
-  });
+  const [spawnDetailId, setSpawnDetailId] = useState(() => readDex(initial, "spawns"));
 
   const [builds, setBuilds] = useState<BuildsSelection>(() =>
-    readSelection(new URLSearchParams(window.location.search)),
+    readSelection(initial),
   );
   useEffect(() => {
     if (!builds.shared) saveTeam(builds.team);
   }, [builds.team, builds.shared]);
 
-  const [drops, setDrops] = useState<DropsSelection>(() => {
-    const params = new URLSearchParams(window.location.search);
-    return {
-      view: params.get("view") === "jobs" ? "jobs" : "items",
-      item: (params.get("tab") === "drops" && params.get("item")) || undefined,
-    };
-  });
+  const [drops, setDrops] = useState(() => readDrops(initial));
 
   // Item whose ways are open on the item page
-  const [itemId, setItemId] = useState<string | null>(() => {
-    const params = new URLSearchParams(window.location.search);
-    return params.get("tab") === "items" ? params.get("item") : null;
-  });
+  const [itemId, setItemId] = useState(() => readItem(initial));
 
   const [money, setMoney] = useState<MoneySelection>(() =>
-    readMoney(new URLSearchParams(window.location.search)),
+    readMoney(initial),
   );
 
-  const [food, setFood] = useState<FoodSelection>(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("tab") !== "food") return {};
-    return {
-      dexId: Number(params.get("pokemon")) || undefined,
-      form: params.get("form") ?? undefined,
-      spot: params.get("place") ?? undefined,
-      fishing: params.has("fishing"),
-    };
-  });
+  const [food, setFood] = useState(() => readFood(initial));
 
-  const [trainerId, setTrainerId] = useState<string>(
-    () => new URLSearchParams(window.location.search).get("trainer") || "",
-  );
+  const [trainerId, setTrainerId] = useState(() => initial.get("trainer") || "");
 
   useEffect(() => {
     localStorage.setItem("bimuverse-lang", lang);
     document.documentElement.lang = lang;
   }, [lang]);
 
-  // Sync URL query params for shareability & back button support
+  // Back and Forward show what the address describes. The team is not taken back: it is saved as it is now.
+  useEffect(
+    () =>
+      listenToHistory((params) => {
+        const tab = readTab(params);
+        setActiveTab(tab);
+        setFilters((all) => ({ ...all, [tab]: readFilters(tab, params) }));
+        if (tab === "spawns") setSpawnDetailId(readDex(params, tab));
+        if (tab === "forms") setFormsDexId(readDex(params, tab));
+        if (tab === "legendary") setLegendaryId(readDex(params, tab));
+        if (tab === "shiny") setShinyId(readDex(params, tab));
+        if (tab === "breeding") setBreeding(readBreeding(params));
+        if (tab === "evolution") setEvolution(readEvolution(params));
+        if (tab === "journey") setJourney(readJourney(params));
+        if (tab === "raid") setRaid(readRaid(params));
+        if (tab === "drops") setDrops(readDrops(params));
+        if (tab === "items") setItemId(readItem(params));
+        if (tab === "money") setMoney(readMoney(params));
+        if (tab === "food") setFood(readFood(params));
+        if (tab === "trainers") setTrainerId(params.get("trainer") || "");
+      }),
+    [],
+  );
+
+  // The address holds the page and its filters, so it can be shared.
   useEffect(() => {
     const params = new URLSearchParams();
     params.set("tab", activeTab);
-    if (activeTab === "spawns" && spawnTypeFilter) {
-      params.set("type", spawnTypeFilter);
-    }
+    writeFilters(activeTab, params, filters);
     if (activeTab === "spawns" && spawnDetailId) {
       params.set("pokemon", String(spawnDetailId));
     }
@@ -237,21 +229,21 @@ export const App: React.FC = () => {
     if (activeTab === "trainers" && trainerId) {
       params.set("trainer", trainerId);
     }
-    const nextUrl = `${window.location.pathname}?${params.toString()}`;
-    window.history.replaceState(null, "", nextUrl);
-  }, [activeTab, spawnTypeFilter, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, journey, raid, builds, drops, food, itemId, money, trainerId]);
+    syncAddress(`${window.location.pathname}?${params.toString()}`);
+  }, [activeTab, filters, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, journey, raid, builds, drops, food, itemId, money, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
-    setSpawnTypeFilter(type);
+    setFilters((all) => ({ ...all, spawns: { type } }));
+    setSpawnDetailId(null);
     setActiveTab("spawns");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0 });
   };
 
   const handleJumpToPokemon = (name: string) => {
-    setSpawnTypeFilter("");
-    setSpawnSearch(name);
+    setFilters((all) => ({ ...all, spawns: { q: name } }));
+    setSpawnDetailId(null);
     setActiveTab("spawns");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0 });
   };
 
   // Changes keep the rest of the selection, so a chosen opponent stays when a Pokémon is added.
@@ -329,12 +321,14 @@ export const App: React.FC = () => {
     }));
 
   const handleOpenPage = (tab: PageTab) => {
-    setLegendaryRegion("");
     setActiveTab(tab);
     window.scrollTo({ top: 0 });
   };
 
   const t = translations[lang];
+  useEffect(() => {
+    document.title = `${getPageLabels(t)[activeTab]} · ${t.appTitle}`;
+  }, [t, activeTab]);
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
@@ -346,15 +340,12 @@ export const App: React.FC = () => {
         t={t}
       />
 
+      <FiltersContext.Provider value={filtersContext}>
       <OpenItemContext.Provider value={handleOpenItem}>
       <main className="flex-1 pb-12">
         <PageBoundary key={activeTab} t={t}>
         {activeTab === "spawns" ? (
           <SpawnLookupPage
-            search={spawnSearch}
-            onSearchChange={setSpawnSearch}
-            selectedType={spawnTypeFilter}
-            onTypeChange={setSpawnTypeFilter}
             onJumpToPokemon={handleJumpToPokemon}
             onOpenBuilds={handleBuildPokemon}
             onOpenFood={handleFindFood}
@@ -383,7 +374,6 @@ export const App: React.FC = () => {
           <LegendaryPage
             selectedDexId={legendaryId}
             onSelect={setLegendaryId}
-            initialRegion={legendaryRegion}
             onJumpToSpawnType={handleJumpToSpawnType}
             onOpenBuilds={handleBuildPokemon}
             onOpenFood={handleFindFood}
@@ -491,7 +481,7 @@ export const App: React.FC = () => {
             onOpenLegendaries={(region) => {
               closeDetails();
               handleOpenPage("legendary");
-              setLegendaryRegion(region);
+              setFilters((all) => ({ ...all, legendary: { region } }));
             }}
             lang={lang}
             t={t}
@@ -530,6 +520,8 @@ export const App: React.FC = () => {
         </PageBoundary>
       </main>
       </OpenItemContext.Provider>
+      </FiltersContext.Provider>
+      <ScrollTopButton label={t.backToTop} />
 
       <footer className="border-t border-slate-800/80 bg-slate-950/90">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
@@ -537,7 +529,7 @@ export const App: React.FC = () => {
           <button
             type="button"
             onClick={() => handleOpenPage("about")}
-            className="min-h-8 text-xs font-medium text-slate-400 underline-offset-4 hover:text-slate-200 hover:underline cursor-pointer"
+            className="min-h-10 sm:min-h-8 text-xs font-medium text-slate-400 underline-offset-4 hover:text-slate-200 hover:underline cursor-pointer"
           >
             {t.aboutLabel}
           </button>

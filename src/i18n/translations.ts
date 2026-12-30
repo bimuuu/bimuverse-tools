@@ -76,6 +76,9 @@ export interface Translations {
   categoryNames: Record<PokemonCategory, string>;
   resetFilters: string;
   activeFilters: string;
+  /** Button that shows the filters on phones. */
+  filtersButton: string;
+  backToTop: string;
   resultsCount: (shown: number, total: number) => string;
   noResults: string;
   noResultsHint: string;
@@ -1015,6 +1018,8 @@ const th: Translations = {
   },
   resetFilters: "ล้างตัวกรอง",
   activeFilters: "ตัวกรองที่ใช้อยู่",
+  filtersButton: "ตัวกรอง",
+  backToTop: "กลับขึ้นบน",
   resultsCount: (shown, total) => `แสดง ${shown} จาก ${total} รายการ`,
   noResults: "ไม่พบโปเกม่อนที่ตรงกับตัวกรอง",
   noResultsHint: "ลองปรับคำค้นหาหรือล้างตัวกรองบางรายการ",
@@ -2128,6 +2133,8 @@ const en: Translations = {
   },
   resetFilters: "Reset",
   activeFilters: "Active Filters",
+  filtersButton: "Filters",
+  backToTop: "Back to top",
   resultsCount: (shown, total) => `Showing ${shown} of ${total} Pokémon`,
   noResults: "No Pokémon match your filters",
   noResultsHint: "Try adjusting your search or clearing some filters",

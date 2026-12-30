@@ -11,7 +11,7 @@ const MAX_COUNT = 99999;
 /** A whole number within limits. The text may be empty while typing; it counts as the lowest value. */
 const NumberField: React.FC<{ id: string; label: string; min: number; max: number; value: string; onChange: (value: string) => void }> = ({ id, label, min, max, value, onChange }) => (
   <div>
-    <label htmlFor={id} className="mb-1 block text-[11px] font-medium text-slate-400">
+    <label htmlFor={id} className="mb-1 block text-[12px] font-medium text-slate-400">
       {label}
     </label>
     <input

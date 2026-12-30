@@ -187,22 +187,22 @@ export const BattleTermTooltip: React.FC<BattleTermTooltipProps> = ({
               )}
               {damageMeta && (
                 <span
-                  className={`rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${damageMeta.style}`}
+                  className={`rounded-md border px-1.5 py-0.5 text-[12px] font-semibold ${damageMeta.style}`}
                 >
                   {lang === 'th' ? damageMeta.th : damageMeta.en}
                 </span>
               )}
-              <span className="rounded-md bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-300 tabular-nums">
+              <span className="rounded-md bg-slate-800 px-1.5 py-0.5 text-[12px] font-medium text-slate-300 tabular-nums">
                 {powerLabel}: {details.power ?? '—'}
               </span>
-              <span className="rounded-md bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-300 tabular-nums">
+              <span className="rounded-md bg-slate-800 px-1.5 py-0.5 text-[12px] font-medium text-slate-300 tabular-nums">
                 {accLabel}: {details.accuracy != null ? `${details.accuracy}%` : '—'}
               </span>
             </div>
           )}
 
           {/* 1-line Effect Description */}
-          <p className="mt-1.5 text-[11px] leading-snug text-slate-300">
+          <p className="mt-1.5 text-[12px] leading-snug text-slate-300">
             {effectText ? (
               effectText
             ) : loading && !thaiEffect ? (

@@ -179,7 +179,7 @@ export const MatchupList: React.FC<MatchupListProps> = ({
                     t={t}
                   />
                 ) : (
-                  <span className="flex min-h-8 items-center text-[11px] text-slate-500">{t.noBattleForm}</span>
+                  <span className="flex min-h-10 sm:min-h-8 items-center text-[12px] text-slate-500">{t.noBattleForm}</span>
                 )}
               </div>
               {expanded && (

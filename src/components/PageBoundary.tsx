@@ -21,7 +21,7 @@ export class PageBoundary extends Component<PageBoundaryProps, { failed: boolean
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
           <div role="alert" className="flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
             {t.detailsFailed}
-            <button type="button" onClick={() => window.location.reload()} className="rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer">
+            <button type="button" onClick={() => window.location.reload()} className="min-h-10 sm:min-h-0 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer">
               {t.retry}
             </button>
           </div>

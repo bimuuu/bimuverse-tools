@@ -33,7 +33,7 @@ export const DropTables: React.FC<{ tables: DropTableEntry[]; data: DropsData; l
             </caption>
           )}
           <thead>
-            <tr className="border-b border-slate-800 text-[11px] text-slate-400">
+            <tr className="border-b border-slate-800 text-[12px] text-slate-400">
               <th scope="col" className="py-1.5 pr-2 font-medium">{t.drops.item}</th>
               <th scope="col" className="w-24 px-2 py-1.5 text-right font-medium sm:w-32">{t.drops.ways.defeat}</th>
               <th scope="col" className="w-24 py-1.5 pl-2 text-right font-medium sm:w-32">{t.drops.ways.pasture}</th>

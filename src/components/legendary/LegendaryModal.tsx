@@ -174,7 +174,7 @@ export const LegendaryModal: React.FC<LegendaryModalProps> = ({ pokemon, entry, 
               <button
                 type="button"
                 onClick={onOpenStats}
-                className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-2.5 text-xs font-semibold text-violet-200 hover:border-violet-400/60 cursor-pointer"
+                className="inline-flex min-h-10 sm:min-h-8 items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-2.5 text-xs font-semibold text-violet-200 hover:border-violet-400/60 cursor-pointer"
               >
                 <BarChart3 className="h-3.5 w-3.5" />
                 {t.detailOpen}
@@ -182,7 +182,7 @@ export const LegendaryModal: React.FC<LegendaryModalProps> = ({ pokemon, entry, 
               <button
                 type="button"
                 onClick={() => onOpenShiny(entry.dexId)}
-                className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-yellow-300/50 bg-yellow-300/15 px-2.5 text-xs font-semibold text-yellow-100 hover:bg-yellow-300/25 cursor-pointer"
+                className="inline-flex min-h-10 sm:min-h-8 items-center gap-1.5 rounded-lg border border-yellow-300/50 bg-yellow-300/15 px-2.5 text-xs font-semibold text-yellow-100 hover:bg-yellow-300/25 cursor-pointer"
               >
                 <Star className="h-3.5 w-3.5" />
                 {t.shiny.open}

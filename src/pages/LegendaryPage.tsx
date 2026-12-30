@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { BarChart3, MapPin, Package, Repeat, RotateCcw, Route, Search, X } from 'lucide-react';
 import type { Language, LegendaryRegion, LegendaryWay, PokemonType, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
@@ -9,6 +9,8 @@ import { FilterSelect } from '../components/FilterSelect';
 import { LegendaryModal } from '../components/legendary/LegendaryModal';
 import { PokemonCard } from '../components/pokemon/PokemonCard';
 import { PokemonDetailModal } from '../components/pokemon/PokemonDetailModal';
+import { useFilter } from '../utils/pageFilters';
+import { BackToClose } from '../utils/pageHistory';
 
 interface LegendaryPageProps {
   spawns: SpawnEntry[];
@@ -20,18 +22,20 @@ interface LegendaryPageProps {
   onOpenFood: (dexId: number, form?: string) => void;
   onOpenShiny: (dexId: number) => void;
   onOpenRaid: (dexId: number) => void;
-  /** Region to start with. */
-  initialRegion: LegendaryRegion | '';
   lang: Language;
   t: Translations;
 }
 
-export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDexId, onSelect, onJumpToSpawnType, onOpenBuilds, onOpenFood, onOpenShiny, onOpenRaid, initialRegion, lang, t }) => {
+const PAGE_SIZE = 30;
+
+export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDexId, onSelect, onJumpToSpawnType, onOpenBuilds, onOpenFood, onOpenShiny, onOpenRaid, lang, t }) => {
   const l = t.legendary;
   const { data, failed, retry } = useLegendary();
-  const [search, setSearch] = useState('');
-  const [way, setWay] = useState<LegendaryWay | ''>('');
-  const [region, setRegion] = useState<LegendaryRegion | ''>(initialRegion);
+  const [search, setSearch] = useFilter('legendary', 'q');
+  const [way, setWay] = useFilter('legendary', 'way', LEGENDARY_WAYS);
+  const [region, setRegion] = useFilter('legendary', 'region', LEGENDARY_REGIONS);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  useEffect(() => setVisibleCount(PAGE_SIZE), [search, way, region]);
   const [statsId, setStatsId] = useState<number | null>(null);
 
   const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId, s])), [spawns]);
@@ -100,7 +104,7 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
       {failed ? (
         <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
           {t.detailsFailed}
-          <button type="button" onClick={retry} className="rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer">
+          <button type="button" onClick={retry} className="min-h-10 sm:min-h-0 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer">
             {t.retry}
           </button>
         </div>
@@ -113,7 +117,7 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
       ) : (
         <>
           <div className="my-4 flex min-h-7 items-center justify-between gap-2 text-xs font-medium text-slate-400">
-            <span>{l.count(results.length, data.list.length)}</span>
+            <span>{l.count(Math.min(visibleCount, results.length), results.length)}</span>
             {hasFilters && (
               <button
                 type="button"
@@ -122,7 +126,7 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
                   setWay('');
                   setRegion('');
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-semibold text-slate-200 transition-colors hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer"
+                className="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-semibold text-slate-200 transition-colors hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 {t.resetFilters}
@@ -137,7 +141,7 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {results.map((entry) => {
+              {results.slice(0, visibleCount).map((entry) => {
                 const levels = getLevels(entry);
                 const needs = entry.need?.map(([id, n]) => `${data.items[id].en}${n > 1 ? ` ×${n}` : ''}`).join(', ');
                 return (
@@ -151,10 +155,10 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
                     body={
                       <div className="flex flex-col gap-1.5 text-xs text-slate-300">
                         <div className="flex flex-wrap gap-1.5">
-                          <span className={`rounded-md border px-1.5 py-0.5 text-[11px] font-semibold ${WAY_STYLES[entry.way]}`}>{l.ways[entry.way]}</span>
-                          {levels && <span className="rounded-md border border-slate-700/80 bg-slate-950/80 px-1.5 py-0.5 text-[11px] font-semibold">{l.levels(...levels)}</span>}
+                          <span className={`rounded-md border px-1.5 py-0.5 text-[12px] font-semibold ${WAY_STYLES[entry.way]}`}>{l.ways[entry.way]}</span>
+                          {levels && <span className="rounded-md border border-slate-700/80 bg-slate-950/80 px-1.5 py-0.5 text-[12px] font-semibold">{l.levels(...levels)}</span>}
                           {entry.region !== 'kanto' && (
-                            <span className="rounded-md border border-slate-700/80 bg-slate-950/80 px-1.5 py-0.5 text-[11px] font-semibold">{l.regions[entry.region]}</span>
+                            <span className="rounded-md border border-slate-700/80 bg-slate-950/80 px-1.5 py-0.5 text-[12px] font-semibold">{l.regions[entry.region]}</span>
                           )}
                         </div>
                         <p className="flex items-start gap-2">
@@ -179,7 +183,7 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
                       <button
                         type="button"
                         onClick={() => setStatsId(entry.dexId)}
-                        className="relative z-10 inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:border-violet-400/60 hover:text-violet-200 cursor-pointer"
+                        className="relative z-10 min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-2.5 py-1 text-[12px] font-semibold text-slate-300 hover:border-violet-400/60 hover:text-violet-200 cursor-pointer"
                       >
                         <BarChart3 className="h-3.5 w-3.5" />
                         {t.detailOpen}
@@ -189,6 +193,18 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
                   />
                 );
               })}
+            </div>
+          )}
+
+          {visibleCount < results.length && (
+            <div className="mt-8 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                className="rounded-xl border border-slate-700 bg-slate-900 px-6 py-2.5 text-sm font-semibold text-slate-100 transition-colors hover:border-fuchsia-400/60 hover:bg-slate-800 cursor-pointer"
+              >
+                {t.loadMore} ({results.length - visibleCount})
+              </button>
             </div>
           )}
         </>
@@ -209,6 +225,7 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
           t={t}
         />
       )}
+      {stats && <BackToClose onClose={() => setStatsId(null)} />}
       {stats && (
         <PokemonDetailModal
           pokemon={stats}

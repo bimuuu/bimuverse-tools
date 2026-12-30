@@ -31,7 +31,7 @@ const Side: React.FC<{ target: EvolutionTarget; texts: StepTexts; current: boole
   >
     <PokemonSprite key={texts.spriteOf(target)} src={texts.spriteOf(target)} alt="" className="h-14 w-14" />
     <span className="text-sm font-bold leading-tight text-white">{texts.nameOf(...target)}</span>
-    <span className="text-[11px] text-slate-400">{texts.typesOf(target).map((type) => texts.t.typeNames[type]).join(' · ')}</span>
+    <span className="text-[12px] text-slate-400">{texts.typesOf(target).map((type) => texts.t.typeNames[type]).join(' · ')}</span>
   </button>
 );
 
@@ -89,7 +89,7 @@ export const EvolutionStepCard: React.FC<EvolutionStepCardProps> = ({ step, text
         <div className="space-y-1 text-xs leading-relaxed text-slate-300">
           {biomes.map((set) => (
             <details key={set}>
-              <summary className="min-h-7 cursor-pointer py-1 font-semibold hover:text-white">{e.allBiomes(data.biomeSets[set].length)}</summary>
+              <summary className="min-h-10 py-2.5 sm:min-h-7 cursor-pointer sm:py-1 font-semibold hover:text-white">{e.allBiomes(data.biomeSets[set].length)}</summary>
               <p className="pb-1 text-slate-400">{getBiomeNames(data, set, lang).join(', ')}</p>
             </details>
           ))}
@@ -97,7 +97,7 @@ export const EvolutionStepCard: React.FC<EvolutionStepCardProps> = ({ step, text
             const rows = step.looks!.filter(([g]) => g === group);
             return (
               <details key={group}>
-                <summary className="min-h-7 cursor-pointer py-1 font-semibold hover:text-white">{e.looks[group](rows.length)}</summary>
+                <summary className="min-h-10 py-2.5 sm:min-h-7 cursor-pointer sm:py-1 font-semibold hover:text-white">{e.looks[group](rows.length)}</summary>
                 <ul className="divide-y divide-slate-800 pb-1">
                   {rows.map(([, look, how]) => (
                     <li key={look} className="py-1.5">
@@ -116,7 +116,7 @@ export const EvolutionStepCard: React.FC<EvolutionStepCardProps> = ({ step, text
           })}
           {wild.length > 0 && (
             <details>
-              <summary className="min-h-7 cursor-pointer py-1 font-semibold hover:text-white">{e.wildTitle}</summary>
+              <summary className="min-h-10 py-2.5 sm:min-h-7 cursor-pointer sm:py-1 font-semibold hover:text-white">{e.wildTitle}</summary>
               {wild.map((way) => (
                 <div key={JSON.stringify(way)} className="space-y-1.5 pb-1 text-slate-400">
                   <p>{e.wildHint(nameOf(...step.from), nameOf(...step.to), getBiomeNames(data, way.wild!, lang).join(', '))}</p>

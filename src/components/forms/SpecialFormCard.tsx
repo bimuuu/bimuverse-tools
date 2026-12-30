@@ -25,12 +25,12 @@ const FormRow: React.FC<{ kind: SpecialFormFilter; label: string; detail: string
   children,
 }) => (
   <li className="flex items-center gap-2 text-xs">
-    <span className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${BADGE_STYLES[kind]}`}>
+    <span className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[12px] font-semibold ${BADGE_STYLES[kind]}`}>
       {label}
     </span>
     <span className="min-w-0 flex-1 text-slate-300">
       {detail}
-      {note && <span className="block text-[11px] text-emerald-400">{note}</span>}
+      {note && <span className="block text-[12px] text-emerald-400">{note}</span>}
     </span>
     {children && <span className="shrink-0 font-mono font-bold text-slate-200">{children}</span>}
   </li>
@@ -63,7 +63,7 @@ export const SpecialFormCard: React.FC<SpecialFormCardProps> = ({
       t={t}
       body={
         <div className="rounded-xl border border-slate-800/80 bg-slate-950/50 p-2">
-          <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          <div className="mb-1.5 flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wider text-slate-400">
             <Sparkles className="h-3.5 w-3.5 text-violet-400" />
             <span>{t.formsFilterLabel}</span>
           </div>
@@ -104,7 +104,7 @@ export const SpecialFormCard: React.FC<SpecialFormCardProps> = ({
         <button
           type="button"
           onClick={() => onViewSpawn(entry.name)}
-          className="relative z-10 inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 transition-colors hover:border-emerald-500/50 hover:bg-emerald-500/15 hover:text-emerald-200 cursor-pointer"
+          className="relative z-10 min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-2.5 py-1 text-[12px] font-semibold text-emerald-300 transition-colors hover:border-emerald-500/50 hover:bg-emerald-500/15 hover:text-emerald-200 cursor-pointer"
         >
           <MapPin className="h-3.5 w-3.5" />
           <span>{t.formsViewSpawn}</span>

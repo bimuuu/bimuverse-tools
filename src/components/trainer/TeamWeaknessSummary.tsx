@@ -24,7 +24,7 @@ export const TeamWeaknessSummary: React.FC<TeamWeaknessSummaryProps> = ({
           <ShieldAlert className="h-4 w-4 text-rose-400" />
           <h3 className="text-sm font-bold text-rose-200">{t.teamWeaknessTitle}</h3>
         </div>
-        <span className="text-[11px] text-rose-300/80">{t.teamWeaknessHint}</span>
+        <span className="text-[12px] text-rose-300/80">{t.teamWeaknessHint}</span>
       </div>
       <div className="flex flex-wrap gap-2">
         {summary.map((item) => (
@@ -42,7 +42,7 @@ export const TeamWeaknessSummary: React.FC<TeamWeaknessSummaryProps> = ({
             <span className="text-xs font-bold text-slate-200 pr-1">
               {item.weakCount}×
               {item.quadCount > 0 && (
-                <span className="ml-1 rounded bg-rose-500/25 px-1 py-0.5 text-[10px] text-rose-300">
+                <span className="ml-1 rounded bg-rose-500/25 px-1 py-0.5 text-[12px] text-rose-300">
                   {item.quadCount} {t.quadWeakBadge}
                 </span>
               )}

@@ -11,7 +11,7 @@ export const OpenItemButton: React.FC<{ id: string; t: Translations }> = ({ id, 
     <button
       type="button"
       onClick={() => openItem(id)}
-      className="mt-1 inline-flex min-h-7 items-center gap-1.5 text-xs font-semibold text-amber-200 underline-offset-2 hover:text-amber-100 hover:underline cursor-pointer"
+      className="mt-1 inline-flex min-h-10 sm:min-h-7 items-center gap-1.5 text-xs font-semibold text-amber-200 underline-offset-2 hover:text-amber-100 hover:underline cursor-pointer"
     >
       <PackageSearch className="h-3.5 w-3.5 shrink-0" />
       {t.items.open}

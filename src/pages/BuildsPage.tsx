@@ -214,7 +214,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
             t={t}
           />
           <div>
-            <label htmlFor="builds-level" className="mb-1 block text-[11px] font-medium text-slate-400">
+            <label htmlFor="builds-level" className="mb-1 block text-[12px] font-medium text-slate-400">
               {t.builds.level}
             </label>
             <input
@@ -314,7 +314,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
           <button
             type="button"
             onClick={retry}
-            className="rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer"
+            className="min-h-10 sm:min-h-0 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer"
           >
             {t.retry}
           </button>
@@ -572,7 +572,7 @@ const BuildResult: React.FC<BuildResultProps> = ({
                   <PokemonSprite src={c.sprite ?? pokemon.sprite} alt="" className="h-9 w-9 shrink-0 sm:h-10 sm:w-10" />
                   <span className="min-w-0 leading-tight [overflow-wrap:anywhere]">
                     {c.text}
-                    {c.needs && <span className="mt-0.5 block text-[11px] font-normal text-violet-200">{c.needs}</span>}
+                    {c.needs && <span className="mt-0.5 block text-[12px] font-normal text-violet-200">{c.needs}</span>}
                   </span>
                 </button>
               ))}

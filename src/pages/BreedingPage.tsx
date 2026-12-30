@@ -99,7 +99,7 @@ export const BreedingPage: React.FC<BreedingPageProps> = ({ spawns, selection, o
           <button
             type="button"
             onClick={() => sources.forEach((s) => s.failed && s.retry())}
-            className="rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer"
+            className="min-h-10 sm:min-h-0 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer"
           >
             {t.retry}
           </button>

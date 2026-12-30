@@ -12,7 +12,7 @@ const FORM_ACTIVE_STYLES: Record<BattleFormKind, string> = {
 };
 
 const buttonClass = (activeClass: string | null) =>
-  `min-h-8 rounded-md border px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+  `min-h-10 sm:min-h-8 rounded-md border px-2.5 py-1 text-[12px] font-semibold transition-colors cursor-pointer ${
     activeClass ?? 'border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-600 hover:text-white'
   }`;
 
