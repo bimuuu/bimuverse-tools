@@ -1,0 +1,80 @@
+# Bimuverse Tools
+
+A fan-made companion site for the [COBBLEVERSE](https://modrinth.com/modpack/cobbleverse) Minecraft modpack. Look up spawns, plan teams, prepare for trainers and raids, and find out how to get what you need. Available in English and Thai.
+
+**[Open the site](https://bimuuu.github.io/bimuverse-tools/)**
+
+[![Bimuverse Tools](public/og-image.png)](https://bimuuu.github.io/bimuverse-tools/)
+
+## What you can do
+
+### Pokémon
+
+| Page | What it helps with |
+| --- | --- |
+| Spawns | Find where 1,025 Pokémon spawn, with their stats, moves and evolutions |
+| Forms | See which Pokémon have a Mega, Primal, Gigantamax or Z-Move form, and how their stats change |
+| Legendary | Follow the steps to get each legendary: structures, items and summoning |
+| Shiny | Compare the ways to get a shiny and the chance of each |
+| Breeding | Plan a pair for the IVs, nature, ability, egg moves or shiny you want |
+
+### Battle
+
+| Page | What it helps with |
+| --- | --- |
+| Journey | See which gym comes next, its level cap and its rewards |
+| Builds | Get moves, items and EVs for a team of six, adjusted to the trainer you face |
+| Trainers | Scout the teams of gym leaders, the Elite Four and champions in five modes |
+| Raids | Check Raid Den bosses, their weaknesses and the loot by star level |
+| Types | Look up type matchups for attack and defense |
+
+### Items
+
+| Page | What it helps with |
+| --- | --- |
+| Drops | Find which Pokémon drop an item, and what they do in a Pasture Block |
+| Food | Choose meals, Poké Snacks and bait that raise the chance of a spawn |
+
+Most pages keep your selection in the address bar, so you can share a link to exactly what you are looking at.
+
+## Where the data comes from
+
+Most of the data is read from the files of the modpack itself. The site was made with COBBLEVERSE 1.8.1 for Minecraft 1.21.1. The Data sources page on the site lists every mod and datapack used, and marks the add-ons that are not part of COBBLEVERSE.
+
+- Chances and recommendations are calculated from the modpack's files and code. Not all of them have been tested in the game.
+- Servers can use other settings, so your numbers may differ.
+
+## Report a problem
+
+Found something wrong, or have an idea? [Open an issue](https://github.com/bimuuu/bimuverse-tools/issues/new). For wrong data, please include the Pokémon or item, what the site shows, and what you see in the game.
+
+## Run it locally
+
+You need [Node.js](https://nodejs.org) 22 or newer.
+
+```bash
+git clone https://github.com/bimuuu/bimuverse-tools.git
+cd bimuverse-tools
+npm install
+npm run dev
+```
+
+Then open the address shown in the terminal. `npm run build` checks the types and writes the finished site to `dist/`.
+
+Built with React, TypeScript, Vite and Tailwind CSS. Every push to `main` is deployed to GitHub Pages.
+
+| Folder | Contents |
+| --- | --- |
+| `src/pages`, `src/components` | Pages and the parts they are made of |
+| `src/utils` | Calculations, such as damage, spawn chances and breeding |
+| `src/i18n` | English and Thai texts |
+| `src/data` | Data included in the site |
+| `public/data` | Data loaded only when a page needs it |
+
+## Credits
+
+- [COBBLEVERSE](https://modrinth.com/modpack/cobbleverse) by [LUMYVERSE](https://www.lumyverse.com)
+- [Cobblemon](https://cobblemon.com) and the makers of the other mods and datapacks listed on the site
+- [PokéAPI](https://pokeapi.co) for Pokémon pictures, types and evolution lines
+
+This is an unofficial fan project. It is not affiliated with Mojang, Microsoft, Nintendo, Game Freak, The Pokémon Company, Cobblemon or LUMYVERSE. Pokémon and its names belong to their owners.
