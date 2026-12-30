@@ -111,17 +111,17 @@ export const MoneyCalculator: React.FC<MoneyCalculatorProps> = ({ data, trainers
 
   return (
     <section aria-labelledby="money-calc" className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg">
-      <h2 id="money-calc" className="text-lg font-bold text-white">
+      <h2 id="money-calc" className="sr-only">
         {m.calcTitle}
       </h2>
-      <div role="group" aria-label={m.calcTitle} className="mt-3 grid grid-cols-3 gap-1 rounded-xl border border-slate-800 bg-slate-950/60 p-1">
+      <div role="group" aria-label={m.calcTitle} className="grid grid-cols-3 gap-1 rounded-xl border border-slate-800 bg-slate-950/60 p-1">
         {CALCS.map((id) => (
           <button
             key={id}
             type="button"
             aria-pressed={calc === id}
             onClick={() => onCalcChange(id)}
-            className={`min-h-10 rounded-lg px-1 text-[13px] font-semibold leading-tight cursor-pointer ${calc === id ? 'bg-emerald-400 text-slate-950' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`}
+            className={`min-h-10 rounded-lg px-1 text-[13px] font-semibold leading-tight cursor-pointer ${calc === id ? 'bg-emerald-400/15 text-emerald-100 ring-1 ring-inset ring-emerald-400' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`}
           >
             {m.calcs[id]}
           </button>
@@ -194,7 +194,7 @@ export const MoneyCalculator: React.FC<MoneyCalculatorProps> = ({ data, trainers
               </div>
             </div>
           )}
-          <div aria-live="polite" className="grid grid-cols-3 items-stretch gap-2">
+          <div aria-live="polite" className="sticky bottom-0 z-10 -mx-4 bg-slate-900 px-4 py-2 grid grid-cols-3 items-stretch gap-2">
             <Result label={m.min} amount={payout.min} />
             <Result label={m.average} amount={payout.average} strong />
             <Result label={m.max} amount={payout.max} />
@@ -282,7 +282,7 @@ export const MoneyCalculator: React.FC<MoneyCalculatorProps> = ({ data, trainers
               ))}
             </div>
           </div>
-          <div aria-live="polite" className="flex flex-col gap-2">
+          <div aria-live="polite" className="sticky bottom-0 z-10 -mx-4 bg-slate-900 px-4 py-2 flex flex-col gap-2">
             <Result label={`${m.total}: ${data.items[itemId].name}`} amount={sale.total} strong />
             {sale.packedTotal > sale.total && (
               <p className="rounded-xl border border-amber-300/40 bg-amber-300/10 px-3 py-2 text-sm text-amber-100">

@@ -577,11 +577,14 @@ export interface MoneyData {
   great: number;
 }
 export type MoneyCalc = 'battle' | 'sell' | 'pasture';
+export type MoneyView = 'calc' | 'ways';
 /** What is chosen on the Money page. */
 export interface MoneySelection {
   goal?: number;
   /** Item the goal is the price of. */
   item?: string;
+  /** Without one, a goal opens the ways to earn it and anything else the calculator. */
+  view?: MoneyView;
   calc?: MoneyCalc;
   /** Item picked in the calculator. */
   sell?: string;

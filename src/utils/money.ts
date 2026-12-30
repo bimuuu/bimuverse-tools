@@ -1,4 +1,4 @@
-import type { MoneyData, MoneySelection, TrainerEntry } from '../types';
+import type { MoneyData, MoneySelection, MoneyView, TrainerEntry } from '../types';
 
 export interface Payout {
   min: number;
@@ -90,17 +90,22 @@ export function parseAmount(text: string): number {
 }
 export const formatMoney = (n: number): string => Math.round(n).toLocaleString('en-US');
 
+export const getMoneyView = ({ view, goal }: MoneySelection): MoneyView => view ?? (goal ? 'ways' : 'calc');
+
 export function readMoney(params: URLSearchParams): MoneySelection {
   if (params.get('tab') !== 'money') return {};
   const calc = params.get('calc');
+  const view = params.get('view');
   return {
     goal: parseAmount(params.get('goal') ?? '') || undefined,
     item: params.get('item') ?? undefined,
     sell: params.get('sell') ?? undefined,
+    view: view === 'calc' || view === 'ways' ? view : undefined,
     calc: calc === 'sell' || calc === 'pasture' ? calc : undefined,
   };
 }
-export function writeMoney(params: URLSearchParams, { goal, item, calc, sell }: MoneySelection): void {
+export function writeMoney(params: URLSearchParams, { goal, item, calc, sell, view }: MoneySelection): void {
+  if (view && view !== getMoneyView({ goal })) params.set('view', view);
   if (goal) params.set('goal', String(goal));
   if (goal && item) params.set('item', item);
   if (calc && calc !== 'battle') params.set('calc', calc);

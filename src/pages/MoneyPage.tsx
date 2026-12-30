@@ -1,11 +1,12 @@
 import React, { useMemo, useState } from 'react';
-import type { Language, MoneyData, MoneySelection, PageTab, TrainersDataset } from '../types';
+import { Calculator, Map } from 'lucide-react';
+import type { Language, MoneyData, MoneySelection, MoneyView, PageTab, TrainersDataset } from '../types';
 import type { Translations } from '../i18n/translations';
 import { MONEY_GUIDES } from '../i18n/moneyGuides';
 import { MoneyCalculator } from '../components/money/MoneyCalculator';
 import { MoneyGoal } from '../components/money/MoneyGoal';
 import { MoneyWayModal } from '../components/money/MoneyWayModal';
-import { formatMoney, getMoneyWays, type MoneyStage, type MoneyWay, type MoneyWayId } from '../utils/money';
+import { formatMoney, getMoneyView, getMoneyWays, type MoneyStage, type MoneyWay, type MoneyWayId } from '../utils/money';
 import { useMoney } from '../utils/pokemonDetails';
 import { BackToClose } from '../utils/pageHistory';
 
@@ -18,6 +19,10 @@ interface MoneyPageProps {
   t: Translations;
 }
 
+const VIEWS: [MoneyView, typeof Calculator][] = [
+  ['calc', Calculator],
+  ['ways', Map],
+];
 const STAGES: MoneyStage[] = ['early', 'middle', 'late'];
 
 export const MoneyPage: React.FC<MoneyPageProps> = (props) => {
@@ -56,6 +61,7 @@ const Content: React.FC<MoneyPageProps & { data: MoneyData }> = ({ data, trainer
   const trainers = trainersData.default;
   const ways = useMemo(() => getMoneyWays(data, trainers), [data, trainers]);
   const { goal } = selection;
+  const view = getMoneyView(selection);
 
   const card = ({ id, unit, min, max }: MoneyWay) => (
     <button
@@ -77,22 +83,50 @@ const Content: React.FC<MoneyPageProps & { data: MoneyData }> = ({ data, trainer
 
   return (
     <div className="flex flex-col gap-6">
-      <MoneyGoal selection={selection} onChange={(change) => onChange({ ...selection, ...change })} t={t} />
+      <div role="group" aria-label={m.title} className="-mb-2 grid grid-cols-2 gap-2 sm:gap-4">
+        {VIEWS.map(([id, Icon]) => {
+          const active = view === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onChange({ ...selection, view: id })}
+              className={`flex min-h-14 items-center gap-2.5 rounded-2xl border-2 px-3 py-2.5 text-left transition-colors cursor-pointer sm:gap-3 sm:px-4 sm:py-3.5 ${
+                active ? 'border-emerald-400 bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20' : 'border-slate-600 bg-slate-800/80 text-white hover:border-emerald-400 hover:bg-slate-800'
+              }`}
+            >
+              <Icon className={`h-6 w-6 shrink-0 sm:h-7 sm:w-7 ${active ? '' : 'text-emerald-300'}`} />
+              <span className="min-w-0">
+                <span className="block text-[15px] font-extrabold leading-tight sm:text-lg">{m.views[id]}</span>
+                <span className={`hidden text-sm sm:block ${active ? 'text-slate-900' : 'text-slate-300'}`}>{m.viewHints[id]}</span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
 
-      {STAGES.map((stage) => (
-        <section key={stage} aria-labelledby={`money-${stage}`}>
-          <h2 id={`money-${stage}`} className="mb-3 text-lg font-bold text-white">
-            {m.stages[stage]}
-          </h2>
-          <div className={grid}>{ways[stage].map(card)}</div>
-        </section>
-      ))}
-      <details className="rounded-2xl border border-slate-800 p-4">
-        <summary className="cursor-pointer text-sm font-semibold text-slate-200">{m.stages.added}</summary>
-        <div className={`mt-3 ${grid}`}>{ways.added.map(card)}</div>
-      </details>
+      {/* Both stay mounted, so nothing picked is lost on a look at the other one. */}
+      <div hidden={view !== 'calc'}>
+        <MoneyCalculator data={data} trainersData={trainersData} calc={selection.calc ?? 'battle'} onCalcChange={(calc) => onChange({ ...selection, calc })} sell={selection.sell} onSellChange={(sell) => onChange({ ...selection, sell })} lang={lang} t={t} />
+      </div>
 
-      <MoneyCalculator data={data} trainersData={trainersData} calc={selection.calc ?? 'battle'} onCalcChange={(calc) => onChange({ ...selection, calc })} sell={selection.sell} onSellChange={(sell) => onChange({ ...selection, sell })} lang={lang} t={t} />
+      <div className={view === 'ways' ? 'flex flex-col gap-6' : 'hidden'}>
+        <MoneyGoal selection={selection} onChange={(change) => onChange({ ...selection, ...change, view: 'ways' })} t={t} />
+
+        {STAGES.map((stage) => (
+          <section key={stage} aria-labelledby={`money-${stage}`}>
+            <h2 id={`money-${stage}`} className="mb-3 text-lg font-bold text-white">
+              {m.stages[stage]}
+            </h2>
+            <div className={grid}>{ways[stage].map(card)}</div>
+          </section>
+        ))}
+        <details className="rounded-2xl border border-slate-800 p-4">
+          <summary className="cursor-pointer text-sm font-semibold text-slate-200">{m.stages.added}</summary>
+          <div className={`mt-3 ${grid}`}>{ways.added.map(card)}</div>
+        </details>
+      </div>
 
       <details className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 text-sm text-slate-300">
         <summary className="cursor-pointer font-semibold text-slate-200">{t.items.rulesTitle}</summary>

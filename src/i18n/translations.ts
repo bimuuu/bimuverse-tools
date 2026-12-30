@@ -1,6 +1,6 @@
 import type { ItemWayKind } from '../utils/itemFinder';
 import type { ShinyMethodId } from "../utils/shiny";
-import type { DropsData, DropTableEntry, MoneyCalc } from "../types";
+import type { DropsData, DropTableEntry, MoneyCalc, MoneyView } from "../types";
 import type { SellGroup } from "../utils/money";
 import type { MoneyStage, MoneyUnit } from "../utils/money";
 import type { DropGroup, DropWay } from "../utils/drops";
@@ -358,6 +358,8 @@ export interface Translations {
     openPage: (page: string) => string;
     duration: (minutes: number) => string;
     calcTitle: string;
+    views: Record<MoneyView, string>;
+    viewHints: Record<MoneyView, string>;
     calcs: Record<MoneyCalc, string>;
     opponent: string;
     wild: string;
@@ -1370,6 +1372,8 @@ const th: Translations = {
     openPage: (page) => `ไปหน้า ${page}`,
     duration: (min) => (min < 60 ? `${min} นาที` : `${Number((min / 60).toFixed(1))} ชั่วโมง`),
     calcTitle: "คำนวณเงิน",
+    views: { calc: "คำนวณเงิน", ways: "วิธีหาเงิน" },
+    viewHints: { calc: "สู้หรือขายแล้วได้เท่าไร", ways: "ทำอะไรดีในแต่ละช่วงของเกม" },
     calcs: { battle: "สู้ชนะ", sell: "ขายของ", pasture: "เลี้ยง Gimmighoul" },
     opponent: "คู่ต่อสู้",
     wild: "โปเกม่อนป่า",
@@ -2495,6 +2499,8 @@ const en: Translations = {
     openPage: (page) => `Open ${page}`,
     duration: (min) => (min < 60 ? `${min} min` : `${Number((min / 60).toFixed(1))} h`),
     calcTitle: "Calculator",
+    views: { calc: "Calculator", ways: "Ways to earn" },
+    viewHints: { calc: "What a battle or a sale pays", ways: "What to do at each point of the game" },
     calcs: { battle: "Battle", sell: "Sell items", pasture: "Gimmighoul" },
     opponent: "Opponent",
     wild: "Wild Pokémon",
