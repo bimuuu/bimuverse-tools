@@ -92,7 +92,7 @@ const Content: React.FC<MoneyPageProps & { data: MoneyData }> = ({ data, trainer
         <div className={`mt-3 ${grid}`}>{ways.added.map(card)}</div>
       </details>
 
-      <MoneyCalculator data={data} trainersData={trainersData} calc={selection.calc ?? 'battle'} onCalcChange={(calc) => onChange({ ...selection, calc })} lang={lang} t={t} />
+      <MoneyCalculator data={data} trainersData={trainersData} calc={selection.calc ?? 'battle'} onCalcChange={(calc) => onChange({ ...selection, calc })} t={t} />
 
       <details className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 text-sm text-slate-300">
         <summary className="cursor-pointer font-semibold text-slate-200">{t.items.rulesTitle}</summary>

@@ -358,7 +358,8 @@ export interface Translations {
     duration: (minutes: number) => string;
     calcTitle: string;
     calcs: Record<MoneyCalc, string>;
-    custom: string;
+    opponent: string;
+    wild: string;
     count: string;
     level: string;
     min: string;
@@ -366,6 +367,8 @@ export interface Translations {
     max: string;
     battleNote: string;
     item: string;
+    itemSearch: string;
+    itemNotFound: string;
     amount: string;
     total: string;
     packed: (items: string, total: string) => string;
@@ -1362,18 +1365,21 @@ const th: Translations = {
     duration: (min) => (min < 60 ? `${min} นาที` : `${Number((min / 60).toFixed(1))} ชั่วโมง`),
     calcTitle: "คำนวณเงิน",
     calcs: { battle: "สู้ชนะ", sell: "ขายของ", pasture: "เลี้ยง Gimmighoul" },
-    custom: "กำหนดเอง (โปเกม่อนป่าหรือเทรนเนอร์อื่น)",
-    count: "จำนวนโปเกม่อนของฝั่งตรงข้าม",
-    level: "เลเวลของแต่ละตัว",
+    opponent: "คู่ต่อสู้",
+    wild: "โปเกม่อนป่า",
+    count: "จำนวนตัว",
+    level: "เลเวล",
     min: "ต่ำสุด",
     average: "เฉลี่ย",
     max: "สูงสุด",
     battleNote: "คิดจากเลเวลของทุกตัวในทีมที่แพ้ ไม่ใช่เฉพาะตัวที่ออกมาสู้",
     item: "ของที่จะขาย",
+    itemSearch: "ค้นหาของอื่น...",
+    itemNotFound: "Cobble Merchant ไม่รับซื้อชิ้นนี้",
     amount: "จำนวน",
     total: "ขายได้รวม",
     packed: (items, total) => `คราฟต์รวมก่อนขายได้มากกว่า: ${items} = ${total}`,
-    sellNote: "ย่อตัว (Sneak) แล้วคลิกขวาที่ Cobble Merchant เพื่อขาย รับซื้อเฉพาะของในรายการนี้",
+    sellNote: "ย่อตัว (Sneak) แล้วคลิกขวาที่ Cobble Merchant เพื่อขาย รับซื้อเฉพาะของที่ค้นเจอในช่องนี้",
     mons: (slots) => `จำนวน Gimmighoul (สูงสุด ${slots})`,
     friendly: (times) => `สนิทเต็ม 255 (ได้ ×${times})`,
     perHour: "เงินเฉลี่ยต่อชั่วโมง",
@@ -2479,18 +2485,21 @@ const en: Translations = {
     duration: (min) => (min < 60 ? `${min} min` : `${Number((min / 60).toFixed(1))} h`),
     calcTitle: "Calculator",
     calcs: { battle: "Battle", sell: "Sell items", pasture: "Gimmighoul" },
-    custom: "Custom (wild Pokémon or another trainer)",
-    count: "Opposing Pokémon",
-    level: "Level of each",
+    opponent: "Opponent",
+    wild: "Wild Pokémon",
+    count: "How many",
+    level: "Level",
     min: "Lowest",
     average: "Average",
     max: "Highest",
     battleNote: "Counts the level of every Pokémon on the losing team, even those that never came out",
     item: "Item to sell",
+    itemSearch: "Search other items...",
+    itemNotFound: "Cobble Merchants do not buy that",
     amount: "How many",
     total: "You get",
     packed: (items, total) => `Craft them together first to get more: ${items} = ${total}`,
-    sellNote: "Sneak and right-click a Cobble Merchant to sell. They only buy the items in this list",
+    sellNote: "Sneak and right-click a Cobble Merchant to sell. They only buy items this search finds",
     mons: (slots) => `Gimmighoul (up to ${slots})`,
     friendly: (times) => `Friendship at 255 (×${times})`,
     perHour: "Average per hour",
