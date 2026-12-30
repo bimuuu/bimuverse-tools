@@ -18,6 +18,8 @@ import { translations } from "./i18n/translations";
 import { Header } from "./components/Header";
 import { SpawnLookupPage } from "./pages/SpawnLookupPage";
 import { FoodPage, type FoodSelection } from "./pages/FoodPage";
+import { ItemsPage } from "./pages/ItemsPage";
+import { OpenItemContext } from "./utils/openItem";
 import { DropsPage, type DropsSelection } from "./pages/DropsPage";
 import { BuildsPage } from "./pages/BuildsPage";
 import { TrainerScoutingPage } from "./pages/TrainerScoutingPage";
@@ -59,6 +61,7 @@ export const App: React.FC = () => {
     if (tab === "builds") return "builds";
     if (tab === "drops") return "drops";
     if (tab === "food") return "food";
+    if (tab === "items") return "items";
     if (tab === "shiny") return "shiny";
     if (tab === "breeding") return "breeding";
     if (tab === "evolution") return "evolution";
@@ -146,8 +149,14 @@ export const App: React.FC = () => {
     const params = new URLSearchParams(window.location.search);
     return {
       view: params.get("view") === "jobs" ? "jobs" : "items",
-      item: params.get("item") ?? undefined,
+      item: (params.get("tab") === "drops" && params.get("item")) || undefined,
     };
+  });
+
+  // Item whose ways are open on the item page
+  const [itemId, setItemId] = useState<string | null>(() => {
+    const params = new URLSearchParams(window.location.search);
+    return params.get("tab") === "items" ? params.get("item") : null;
   });
 
   const [food, setFood] = useState<FoodSelection>(() => {
@@ -209,6 +218,9 @@ export const App: React.FC = () => {
       if (drops.view === "jobs") params.set("view", "jobs");
       if (drops.item) params.set("item", drops.item);
     }
+    if (activeTab === "items" && itemId) {
+      params.set("item", itemId);
+    }
     if (activeTab === "food" && food.dexId) {
       params.set("pokemon", String(food.dexId));
       if (food.form) params.set("form", food.form);
@@ -220,7 +232,7 @@ export const App: React.FC = () => {
     }
     const nextUrl = `${window.location.pathname}?${params.toString()}`;
     window.history.replaceState(null, "", nextUrl);
-  }, [activeTab, spawnTypeFilter, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, journey, raid, builds, drops, food, trainerId]);
+  }, [activeTab, spawnTypeFilter, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, journey, raid, builds, drops, food, itemId, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setSpawnTypeFilter(type);
@@ -286,6 +298,12 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0 });
   };
 
+  const handleOpenItem = (id: string) => {
+    setItemId(id);
+    setActiveTab("items");
+    window.scrollTo({ top: 0 });
+  };
+
   const handleFindFood = (dexId: number, form?: string) => {
     closeDetails();
     setFood({ dexId, form });
@@ -321,6 +339,7 @@ export const App: React.FC = () => {
         t={t}
       />
 
+      <OpenItemContext.Provider value={handleOpenItem}>
       <main className="flex-1 pb-12">
         {activeTab === "spawns" ? (
           <SpawnLookupPage
@@ -398,6 +417,24 @@ export const App: React.FC = () => {
             spawns={typedSpawns}
             selection={food}
             onChange={setFood}
+            onOpenLegendary={handleOpenLegendary}
+            lang={lang}
+            t={t}
+          />
+        ) : activeTab === "items" ? (
+          <ItemsPage
+            spawns={typedSpawns}
+            selectedId={itemId}
+            onSelect={setItemId}
+            onOpenDrops={(item) => {
+              setDrops({ view: "items", item });
+              handleOpenPage("drops");
+            }}
+            onOpenEvolution={(item) => {
+              setEvolution({ view: "items", item });
+              handleOpenPage("evolution");
+            }}
+            onOpenBreeding={() => handleOpenPage("breeding")}
             onOpenLegendary={handleOpenLegendary}
             lang={lang}
             t={t}
@@ -489,6 +526,7 @@ export const App: React.FC = () => {
           />
         )}
       </main>
+      </OpenItemContext.Provider>
 
       <footer className="border-t border-slate-800/80 bg-slate-950/90">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">

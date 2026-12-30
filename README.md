@@ -35,6 +35,7 @@ A fan-made companion site for the [COBBLEVERSE](https://modrinth.com/modpack/cob
 | --- | --- |
 | Drops | Find which Pokémon drop an item, and what they do in a Pasture Block |
 | Food | Choose meals, Poké Snacks and bait that raise the chance of a spawn |
+| Item finder | Look up any item or TM and see the easiest way to get it, with shop prices and chances |
 
 Most pages keep your selection in the address bar, so you can share a link to exactly what you are looking at.
 

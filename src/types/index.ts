@@ -3,7 +3,7 @@ export type Language = 'th' | 'en';
 /** Menus of the header. */
 export type NavGroup = 'pokemon' | 'battle' | 'items';
 
-export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'shiny' | 'breeding' | 'evolution' | 'journey' | 'raid' | 'trainers' | 'type-chart' | 'about';
+export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'shiny' | 'breeding' | 'evolution' | 'journey' | 'raid' | 'trainers' | 'type-chart' | 'about';
 
 export type PokemonType =
   | 'normal'
@@ -254,7 +254,7 @@ export interface BattleSet {
   tera?: PokemonType[];
 }
 
-export type ItemSource = 'craft' | 'loot' | 'gacha';
+export type ItemSource = 'craft' | 'shop' | 'loot' | 'gacha';
 
 /** public/data/builds.json. Sets are keyed by Showdown id, e.g. "ninetalesalola". */
 export interface BuildsData {
@@ -432,7 +432,7 @@ export interface ShinyData {
 
 export type BreedingItemPlace = 'mine' | 'chest' | 'trainer' | 'dig' | 'fishing' | 'expedition' | 'raid' | 'gacha';
 /** An item with where to get it. */
-export type GuidedItem = Omit<FoodItem, 'cost'> & { drops?: number[]; found?: BreedingItemPlace[]; /** Made in a campfire pot. */ pot?: boolean };
+export type GuidedItem = Omit<FoodItem, 'cost'> & { drops?: number[]; found?: BreedingItemPlace[]; /** Cheapest shop. */ shop?: { price: number; en: string; th?: string }; /** Made in a campfire pot. */ pot?: boolean };
 
 /** public/data/breeding.json */
 export interface BreedingData {
@@ -510,6 +510,46 @@ export interface EvolutionSelection {
   view: 'pokemon' | 'items';
   dexId?: number;
   item?: string;
+}
+
+export type ItemGroup = 'battle' | 'evolution' | 'ball' | 'care' | 'berry' | 'legendary' | 'forms' | 'tm' | 'food' | 'other';
+export type ItemPlaceKind = 'shop' | 'inside' | 'chest' | 'dig' | 'trainer' | 'raid' | 'alpha' | 'expedition' | 'fishing';
+export type RecipeStation = 'pot' | 'mixer' | 'furnace' | 'smithing' | 'brewing' | 'forge';
+export interface ItemRecipe {
+  parts: [id: string, count: number][];
+  makes?: number;
+  /** Crafting table when left out. */
+  at?: RecipeStation;
+}
+
+/** An item with every way to get it. Places are indexes of `places`. */
+export interface FinderItem {
+  name: string;
+  th?: string;
+  /** Left out for things that are only part of a recipe. */
+  groups?: ItemGroup[];
+  desc?: string;
+  descTh?: string;
+  uses?: { evolution?: true; breeding?: true; legendary?: number[] };
+  recipes?: ItemRecipe[];
+  shops?: [place: number, price: number][];
+  /** Structures it always lies in. */
+  inside?: number[];
+  /** Best chance per place; 0 when the files do not tell. `once` is 1 for a reward of the first win only. */
+  found?: [place: number, chance: number, once?: 0 | 1, fromLevel?: number][];
+  drops?: [dex: number, chance: number][];
+  dropCount?: number;
+  /** Blocks that give it when broken. */
+  blocks?: string[];
+  grow?: { wild?: 'any' | 'some' | 'tree'; cross?: [string, string][] };
+  notes?: LocalText[];
+  gacha?: true;
+}
+
+/** public/data/items.json */
+export interface ItemFinderData {
+  places: { en: string; th?: string; kind: ItemPlaceKind }[];
+  items: Record<string, FinderItem>;
 }
 
 /** What is chosen on the Breeding page. */

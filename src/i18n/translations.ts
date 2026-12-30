@@ -1,3 +1,4 @@
+import type { ItemWayKind } from '../utils/itemFinder';
 import type { ShinyMethodId } from "../utils/shiny";
 import type { DropsData, DropTableEntry } from "../types";
 import type { DropGroup, DropWay } from "../utils/drops";
@@ -5,6 +6,8 @@ import type { SpawnTime } from "../utils/spawnFood";
 import type { PastureJobKind } from "./pastureJobs";
 import type {
   BreedingItemPlace,
+  ItemGroup,
+  RecipeStation,
   EvolutionLook,
   EvolutionNeed,
   EvolutionSelection,
@@ -37,6 +40,7 @@ export interface Translations {
   navGroups: Record<NavGroup, string>;
   navBuilds: string;
   navDrops: string;
+  navItems: string;
   navFood: string;
   navShiny: string;
   navBreeding: string;
@@ -286,6 +290,50 @@ export interface Translations {
     lootList: (n: number) => string;
     notesTitle: string;
     notes: (pasture: DropsData["pasture"]) => string[];
+  };
+  items: {
+    title: string;
+    subtitle: string;
+    /** Shortcut from other pages. */
+    open: string;
+    search: string;
+    groupLabel: string;
+    all: string;
+    groups: Record<ItemGroup, string>;
+    count: (shown: number, total: number) => string;
+    noResults: string;
+    noResultsHint: string;
+    ways: Record<ItemWayKind, string>;
+    /** Shown first on the card and in the window. */
+    best: string;
+    others: string;
+    moreWays: (n: number) => string;
+    none: string;
+    stations: Record<RecipeStation, string>;
+    stationTable: string;
+    makes: (n: number) => string;
+    price: (n: number) => string;
+    chance: Record<"chest" | "dig" | "trainer" | "drop", (chance: string) => string>;
+    unknownChance: string;
+    once: string;
+    fromLevel: (level: number) => string;
+    always: string;
+    topOnly: string;
+    wild: Record<"any" | "some" | "tree", string>;
+    cross: (a: string, b: string) => string;
+    plantMore: string;
+    breakBlock: (blocks: string) => string;
+    gachaNote: string;
+    allDrops: (n: number) => string;
+    usesTitle: string;
+    evolution: string;
+    breeding: string;
+    legendary: string;
+    parts: (n: number) => string;
+    more: (n: number) => string;
+    tmOf: (move: string) => string;
+    rulesTitle: string;
+    rules: string[];
   };
   legendary: {
     title: string;
@@ -647,6 +695,7 @@ export interface Translations {
     moveFromNone: string;
     moveOr: string;
     whereToGet: string;
+    buy: (price: number, shop: string) => string;
     craft: string;
     cook: string;
     craftMakes: (n: number) => string;
@@ -883,6 +932,7 @@ const th: Translations = {
   navGroups: { pokemon: "โปเกม่อน", battle: "ต่อสู้", items: "หาของ" },
   navBuilds: "จัดเซ็ต",
   navDrops: "ของดรอป",
+  navItems: "หาไอเทม",
   navFood: "อาหาร",
   navShiny: "หา Shiny",
   navBreeding: "ผสมพันธุ์",
@@ -1195,6 +1245,55 @@ const th: Translations = {
       "งานที่ต้องใช้ท่า ท่านั้นต้องอยู่ใน 4 ท่าที่ใช้อยู่",
     ],
   },
+  items: {
+    title: "หาไอเทม",
+    subtitle: "พิมพ์ชื่อไอเทม แล้วดูวิธีที่ได้ง่ายที่สุดก่อน",
+    open: "ดูทุกวิธีหา",
+    search: "ชื่อไอเทม หรือชื่อท่าของ TM...",
+    groupLabel: "หมวดไอเทม",
+    all: "ทั้งหมด",
+    groups: { battle: "ของถือสู้", evolution: "วิวัฒนาการ", ball: "บอล", care: "ยาและลูกอม", berry: "เบอร์รี่", legendary: "ของตัวในตำนาน", forms: "ร่างพิเศษ", tm: "TM", food: "อาหาร", other: "อื่น ๆ" },
+    count: (shown, total) => `แสดง ${shown} จาก ${total} ไอเทม`,
+    noResults: "ไม่พบไอเทมที่ค้นหา",
+    noResultsHint: "มีเฉพาะไอเทมของม็อดโปเกม่อน ลองใช้ชื่อภาษาอังกฤษ หรือเปลี่ยนหมวด",
+    ways: { craft: "คราฟต์", shop: "ซื้อ", grow: "เก็บและปลูก", mine: "ขุดหรือทุบ", inside: "วางอยู่ในสถานที่", notes: "วิธีหา", chest: "หีบ", dig: "ขุดค้น", trainer: "รางวัลจากเทรนเนอร์", drop: "โปเกม่อนดรอป", raid: "Raid Den", alpha: "โปเกม่อน Alpha", expedition: "ส่งโปเกม่อนสำรวจ", fishing: "ตกปลา", gacha: "กาชา" },
+    best: "วิธีแนะนำ",
+    others: "วิธีอื่น",
+    moreWays: (n) => `มีอีก ${n} วิธี`,
+    none: "ไม่พบวิธีหาใน modpack",
+    stations: { pot: "ทำในหม้อ Campfire Pot", mixer: "ทำใน Mixer", furnace: "เผาในเตา", smithing: "ทำที่ Smithing Table", brewing: "ปรุงที่ Brewing Stand", forge: "หลอมด้วย Stark Forging" },
+    stationTable: "คราฟต์ที่โต๊ะคราฟต์",
+    makes: (n) => `ได้ ${n} ชิ้น`,
+    price: (n) => `${n.toLocaleString("en-US")} CobbleDollars`,
+    chance: { chest: (c) => `${c} ต่อหีบ`, dig: (c) => `${c} ต่อบล็อก`, trainer: (c) => `${c} ต่อครั้งที่ชนะ`, drop: (c) => `${c} เมื่อสู้ชนะ` },
+    unknownChance: "ไฟล์ไม่บอกโอกาส",
+    once: "เฉพาะครั้งแรกที่ชนะ",
+    fromLevel: (level) => `โอกาสขึ้นกับเลเวล นี่คือที่ Lv. ${level}`,
+    always: "มีแน่นอน",
+    topOnly: "แสดง 3 อันดับที่โอกาสสูงสุด",
+    wild: { any: "เก็บจากต้นที่ขึ้นเองในธรรมชาติ ได้ทุกไบโอม", some: "เก็บจากต้นที่ขึ้นเองในธรรมชาติ เฉพาะไบโอมที่ผลนี้ชอบ", tree: "เก็บจากต้น Apricorn ในธรรมชาติ" },
+    cross: (a, b) => `ปลูก ${a} ติดกับ ${b} มีโอกาสได้ผลนี้`,
+    plantMore: "ได้มาแล้วปลูกเพิ่มเองได้",
+    breakBlock: (blocks) => `ทุบ ${blocks}`,
+    gachaNote: "กาชาเป็นส่วนเสริม ไม่ได้มากับ COBBLEVERSE",
+    allDrops: (n) => `ดูโปเกม่อนทั้งหมดที่ดรอป (${n})`,
+    usesTitle: "ใช้ทำอะไร",
+    evolution: "ดูตัวที่ใช้วิวัฒนาการ",
+    breeding: "ใช้ผสมพันธุ์",
+    legendary: "ใช้หาตัวในตำนาน",
+    parts: (n) => `เป็นส่วนผสมของ ${n} อย่าง`,
+    more: (n) => `และอีก ${n} อย่าง`,
+    tmOf: (move) => `สอนท่า ${move}`,
+    rulesTitle: "ตัวเลขมาจากไหน",
+    rules: [
+      "คำนวณจากไฟล์ของ modpack ไม่ได้ทดลองเปิดหีบในเกม",
+      "หีบคิดต่อ 1 หีบ และใช้หีบชนิดที่โอกาสสูงสุดของสถานที่นั้น หีบอื่นในที่เดียวกันอาจได้น้อยกว่า",
+      "วิธีแนะนำเรียงจากคราฟต์หรือซื้อก่อน แล้วตามด้วยทางที่แน่นอน และทางที่โอกาสสูงสุด",
+      "ของที่วางอยู่ในสถานที่มีแน่นอนถ้ายังไม่มีใครเอาไป ถ้าหมดแล้วต้องหาสถานที่แบบเดียวกันแห่งใหม่",
+      "ร้านในเมืองคือร้านของ Cobblemon Additions ราคาเป็นราคาต่อ 1 ชิ้น",
+      "ถ้าลงแพ็กเสริมที่ปรับของรางวัล ตัวเลขจะไม่ตรงกัน",
+    ],
+  },
   legendary: {
     title: "ตัวในตำนานได้มาอย่างไร",
     subtitle: "กดที่การ์ดเพื่อดูขั้นตอนทีละข้อ ตั้งแต่หาสถานที่จนถึงเรียกออกมา",
@@ -1410,7 +1509,7 @@ const th: Translations = {
     items: "ไอเทม",
     mainItem: "แนะนำ",
     otherItems: "ใช้แทนได้",
-    itemSources: { craft: "คราฟต์ได้", loot: "ดรอป / หีบ", gacha: "กาชา" },
+    itemSources: { craft: "คราฟต์ได้", shop: "ซื้อได้", loot: "ดรอป / หีบ", gacha: "กาชา" },
     megaNote: "ใช้แปลงร่าง Mega ระหว่างสู้",
     zNote: "ใช้ท่า Z-Move ได้ 1 ครั้งต่อการต่อสู้",
     ability: "อบิลิตี้",
@@ -1607,6 +1706,7 @@ const th: Translations = {
     moveFromNone: "ไม่มีตัวไหนเรียนท่านี้เองได้ ต้องใช้ตัวที่มีท่านี้อยู่แล้ว",
     moveOr: "อีกวิธีคือใช้พ่อที่มีท่านี้ผสมโดยตรง ตัวที่ให้ท่าได้ขึ้นเป็นอันดับแรกในรายการคู่ด้านล่าง",
     whereToGet: "วิธีหา",
+    buy: (price, shop) => `ซื้อ ${price.toLocaleString("en-US")} CobbleDollars ที่${shop}`,
     craft: "คราฟต์ด้วย",
     cook: "ปรุงใน Campfire Pot ด้วย",
     craftMakes: (n) => `คราฟต์ด้วย (ได้ ${n} ชิ้น)`,
@@ -1894,6 +1994,7 @@ const en: Translations = {
   navGroups: { pokemon: "Pokémon", battle: "Battle", items: "Items" },
   navBuilds: "Builds",
   navDrops: "Drops",
+  navItems: "Item finder",
   navFood: "Food",
   navShiny: "Shiny",
   navBreeding: "Breeding",
@@ -2209,6 +2310,55 @@ const en: Translations = {
       "For jobs that need a move, it must be one of the four moves in use",
     ],
   },
+  items: {
+    title: "Item finder",
+    subtitle: "Type an item and see the easiest way to get it first",
+    open: "See every way to get it",
+    search: "Item name, or the move of a TM...",
+    groupLabel: "Item category",
+    all: "All",
+    groups: { battle: "Held in battle", evolution: "Evolution", ball: "Balls", care: "Medicine & candy", berry: "Berries", legendary: "For legendaries", forms: "Special forms", tm: "TMs", food: "Food", other: "Other" },
+    count: (shown, total) => `Showing ${shown} of ${total} items`,
+    noResults: "No items found",
+    noResultsHint: "Only items of the Pokémon mods are listed. Try another name or category",
+    ways: { craft: "Craft", shop: "Buy", grow: "Pick and plant", mine: "Mine or break", inside: "Lies in a structure", notes: "How to find it", chest: "Chests", dig: "Archaeology", trainer: "Trainer rewards", drop: "Dropped by Pokémon", raid: "Raid Den", alpha: "Alpha Pokémon", expedition: "Expeditions", fishing: "Fishing", gacha: "Gacha" },
+    best: "Recommended",
+    others: "Other ways",
+    moreWays: (n) => (n === 1 ? "1 more way" : `${n} more ways`),
+    none: "No way to get it was found in the modpack",
+    stations: { pot: "Cook in a Campfire Pot", mixer: "Make in a Mixer", furnace: "Smelt in a furnace", smithing: "Make at a Smithing Table", brewing: "Brew in a Brewing Stand", forge: "Make by Stark Forging" },
+    stationTable: "Make at a crafting table",
+    makes: (n) => `Makes ${n}`,
+    price: (n) => `${n.toLocaleString("en-US")} CobbleDollars`,
+    chance: { chest: (c) => `${c} per chest`, dig: (c) => `${c} per block`, trainer: (c) => `${c} per win`, drop: (c) => `${c} on defeat` },
+    unknownChance: "Chance not in the files",
+    once: "First win only",
+    fromLevel: (level) => `Depends on level; this is at Lv. ${level}`,
+    always: "Always there",
+    topOnly: "The 3 best chances",
+    wild: { any: "Pick it from wild plants, in any biome", some: "Pick it from wild plants, in the biomes this berry prefers", tree: "Pick it from wild Apricorn trees" },
+    cross: (a, b) => `Plant ${a} next to ${b} for a chance at it`,
+    plantMore: "Once you have one, you can plant more",
+    breakBlock: (blocks) => `Break ${blocks}`,
+    gachaNote: "Gacha is an add-on and does not come with COBBLEVERSE",
+    allDrops: (n) => `All Pokémon that drop it (${n})`,
+    usesTitle: "What it is for",
+    evolution: "See what it evolves",
+    breeding: "Used for breeding",
+    legendary: "Used to get these legendaries",
+    parts: (n) => `Part of ${n} recipe${n === 1 ? "" : "s"}`,
+    more: (n) => `and ${n} more`,
+    tmOf: (move) => `Teaches ${move}`,
+    rulesTitle: "Where the numbers come from",
+    rules: [
+      "They are worked out from the files of the modpack, not by opening chests in the game",
+      "Chest chances are for one chest, using the best kind of chest at that place. Others there may give it less often",
+      "The recommended way is crafting or buying first, then certain ways, then the highest chance",
+      "What lies in a structure is there until someone takes it. After that, look for another structure of the same kind",
+      "Shops in towns are from Cobblemon Additions. Prices are for one item",
+      "If you use an add-on that changes rewards, the numbers will differ",
+    ],
+  },
   legendary: {
     title: "How to get legendaries",
     subtitle: "Open a card for the steps, from finding the place to calling it out",
@@ -2410,7 +2560,7 @@ const en: Translations = {
     items: "Items",
     mainItem: "Best",
     otherItems: "Alternatives",
-    itemSources: { craft: "Craftable", loot: "Loot", gacha: "Gacha" },
+    itemSources: { craft: "Craftable", shop: "Sold in shops", loot: "Loot", gacha: "Gacha" },
     megaNote: "Mega Evolves it during battle",
     zNote: "Allows one Z-Move per battle",
     ability: "Ability",
@@ -2607,6 +2757,7 @@ const en: Translations = {
     moveFromNone: "Nothing learns it by itself: you need a Pokémon that already has it",
     moveOr: "A father that knows the move also passes it on. Those come first in the list of partners below",
     whereToGet: "Where to get it",
+    buy: (price, shop) => `Buy for ${price.toLocaleString("en-US")} CobbleDollars: ${shop}`,
     craft: "Craft it from",
     cook: "Cook it in a campfire pot from",
     craftMakes: (n) => `Craft ${n} from`,

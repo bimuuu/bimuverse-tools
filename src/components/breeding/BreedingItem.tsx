@@ -1,6 +1,7 @@
 import React from 'react';
 import type { GuidedItem, Language } from '../../types';
 import type { Translations } from '../../i18n/translations';
+import { OpenItemButton } from '../items/OpenItemButton';
 import { ItemLine } from '../food/FoodCard';
 
 interface BreedingItemProps {
@@ -30,6 +31,7 @@ export const BreedingItem: React.FC<BreedingItemProps> = ({ data, id, text, open
       <details open={open} className="mt-1 text-xs text-slate-400">
         <summary className="min-h-7 cursor-pointer py-1 font-semibold text-slate-300 hover:text-white">{b.whereToGet}</summary>
         <div className="space-y-1.5 pb-1 leading-relaxed">
+          {item.shop && <p>{b.buy(item.shop.price, (lang === 'th' && item.shop.th) || item.shop.en)}</p>}
           {item.recipe && (
             <div>
               <p>{item.pot ? b.cook : item.makes ? b.craftMakes(item.makes) : b.craft}</p>
@@ -42,6 +44,7 @@ export const BreedingItem: React.FC<BreedingItemProps> = ({ data, id, text, open
           )}
           {item.drops && <p>{b.dropsFrom(item.drops.map((dex) => nameOf(dex)).join(', '))}</p>}
           {places.length > 0 && <p>{b.alsoIn(places.join(', '))}</p>}
+          <OpenItemButton id={id} t={t} />
         </div>
       </details>
     </div>

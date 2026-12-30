@@ -5,6 +5,7 @@ import type { Translations } from '../../i18n/translations';
 import { formatAmount, formatChance, formatRange, getPastureRate, type DropItem, type DropSource } from '../../utils/drops';
 import { Modal } from '../Modal';
 import { PokemonSprite } from '../TypeBadge';
+import { OpenItemButton } from '../items/OpenItemButton';
 import { PastureNotes } from './DropTables';
 
 const PAGE_SIZE = 30;
@@ -29,6 +30,7 @@ export const ItemSourcesModal: React.FC<ItemSourcesModalProps> = ({ item, data, 
           <h2 className="text-xl font-extrabold text-white">{item.name}</h2>
           {lang === 'th' && item.th && <p className="text-sm text-slate-400">{item.th}</p>}
           {item.noPasture && <p className="mt-1 text-sm text-amber-200">{t.drops.noPastureNote}</p>}
+          <OpenItemButton id={item.id} t={t} />
         </div>
 
         {item.jobs.length > 0 && (

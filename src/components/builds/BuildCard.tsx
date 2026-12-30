@@ -4,6 +4,7 @@ import type { Translations } from '../../i18n/translations';
 import type { Build, PlannedMove } from '../../utils/buildAdvisor';
 import { NATURES } from '../../utils/damage';
 import { formatBattleTermName, getThaiEffect } from '../../utils/battleTerms';
+import { OpenItemButton } from '../items/OpenItemButton';
 import { TypeBadge } from '../TypeBadge';
 
 interface BuildCardProps {
@@ -60,6 +61,7 @@ export const BuildCard: React.FC<BuildCardProps> = ({ build, level, battle, data
         </span>
       </div>
       {itemNote(id) && <p className="mt-0.5 text-xs leading-relaxed text-slate-400">{itemNote(id)}</p>}
+      {data.items[id] && <OpenItemButton id={id} t={t} />}
     </li>
   );
 
