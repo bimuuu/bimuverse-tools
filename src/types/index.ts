@@ -583,6 +583,8 @@ export interface MoneySelection {
   /** Item the goal is the price of. */
   item?: string;
   calc?: MoneyCalc;
+  /** Item picked in the calculator. */
+  sell?: string;
 }
 
 /** What is chosen on the Breeding page. */

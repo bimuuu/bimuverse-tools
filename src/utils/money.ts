@@ -96,11 +96,37 @@ export function readMoney(params: URLSearchParams): MoneySelection {
   return {
     goal: parseAmount(params.get('goal') ?? '') || undefined,
     item: params.get('item') ?? undefined,
+    sell: params.get('sell') ?? undefined,
     calc: calc === 'sell' || calc === 'pasture' ? calc : undefined,
   };
 }
-export function writeMoney(params: URLSearchParams, { goal, item, calc }: MoneySelection): void {
+export function writeMoney(params: URLSearchParams, { goal, item, calc, sell }: MoneySelection): void {
   if (goal) params.set('goal', String(goal));
   if (goal && item) params.set('item', item);
   if (calc && calc !== 'battle') params.set('calc', calc);
+  if (calc === 'sell' && sell) params.set('sell', sell);
 }
+
+export const SELL_GROUPS = ['popular', 'vitamins', 'healing', 'valuables', 'food', 'vanilla'] as const;
+export type SellGroup = (typeof SELL_GROUPS)[number];
+
+/** Worth selling and easy to come by. */
+const POPULAR = ['cobblemon:pp_up', 'cobblemon:pp_max', 'minecraft:emerald', 'cobblemon:relic_coin', 'cobblemon:max_revive', 'minecraft:elytra'];
+
+/** The bank buys food besides these, so anything else is food. */
+function sellGroupOf(id: string): SellGroup {
+  if (/feather|relic_coin|emerald|elytra/.test(id)) return 'valuables';
+  if (/:(pp_up|pp_max|hp_up|protein|iron|calcium|zinc|carbos)$/.test(id)) return 'vitamins';
+  if (/potion|revive|ether$|elixir|full_restore/.test(id)) return 'healing';
+  return id.startsWith('minecraft:') ? 'vanilla' : 'food';
+}
+
+/** What the bank buys of one kind, dearest first. */
+export const getSellItems = ({ items }: MoneyData, group: SellGroup): string[] =>
+  group === 'popular'
+    ? POPULAR.filter((id) => items[id])
+    : Object.keys(items)
+        .filter((id) => sellGroupOf(id) === group)
+        .sort((a, b) => items[b].price - items[a].price);
+
+export const findSellGroup = (id: string): SellGroup => (POPULAR.includes(id) ? 'popular' : sellGroupOf(id));

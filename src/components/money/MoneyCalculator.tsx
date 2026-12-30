@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { ChevronDown, Search, X } from 'lucide-react';
-import type { MoneyCalc, MoneyData, Region, TrainerMode, TrainersDataset } from '../../types';
+import type { Language, MoneyCalc, MoneyData, Region, TrainerMode, TrainersDataset } from '../../types';
 import type { Translations } from '../../i18n/translations';
-import { formatMoney, getBattlePayout, getPastureHour, getSale, getTrainerPayout } from '../../utils/money';
+import { SELL_GROUPS, findSellGroup, formatMoney, getBattlePayout, getPastureHour, getSale, getSellItems, getTrainerPayout, type SellGroup } from '../../utils/money';
 import { normalizeName } from '../../utils/searchName';
+import { OpenItemButton } from '../items/OpenItemButton';
 
 const REGIONS: Region[] = ['kanto', 'johto', 'hoenn', 'sinnoh'];
 const CALCS: MoneyCalc[] = ['battle', 'sell', 'pasture'];
@@ -11,9 +12,8 @@ const MODES: TrainerMode[] = ['default', 'tough-gyms', 'hell-mode', 'tough-tripl
 const MAX_COUNT = 99999;
 const WILD_LEVELS = [10, 25, 50, 75, 100];
 const AMOUNTS = [1, 16, 64];
-/** Worth selling and easy to come by; the search has the rest. */
-const POPULAR = ['cobblemon:pp_up', 'cobblemon:pp_max', 'minecraft:emerald', 'cobblemon:relic_coin', 'cobblemon:max_revive', 'minecraft:elytra'];
-const FOUND = 6;
+const FOUND = 12;
+const DEFAULT_ITEM = 'cobblemon:pp_up';
 
 /** A choice that stays selected. */
 const Choice: React.FC<{ active: boolean; onClick: () => void; className?: string; children: React.ReactNode }> = ({ active, onClick, className = '', children }) => (
@@ -62,10 +62,14 @@ interface MoneyCalculatorProps {
   trainersData: TrainersDataset;
   calc: MoneyCalc;
   onCalcChange: (calc: MoneyCalc) => void;
+  /** Item to sell; kept in the address, so it is still there after a look at the Item finder. */
+  sell?: string;
+  onSellChange: (id: string) => void;
+  lang: Language;
   t: Translations;
 }
 
-export const MoneyCalculator: React.FC<MoneyCalculatorProps> = ({ data, trainersData, calc, onCalcChange, t }) => {
+export const MoneyCalculator: React.FC<MoneyCalculatorProps> = ({ data, trainersData, calc, onCalcChange, sell, onSellChange, lang, t }) => {
   const m = t.money;
   const [mode, setMode] = useState<TrainerMode>('default');
   const [modesOpen, setModesOpen] = useState(false);
@@ -74,7 +78,9 @@ export const MoneyCalculator: React.FC<MoneyCalculatorProps> = ({ data, trainers
   const [order, setOrder] = useState(1);
   const [count, setCount] = useState('1');
   const [level, setLevel] = useState('50');
-  const [itemId, setItemId] = useState('cobblemon:pp_up');
+  const itemId = sell && data.items[sell] ? sell : DEFAULT_ITEM;
+  const [group, setGroup] = useState<SellGroup>(() => findSellGroup(itemId));
+  const [allShown, setAllShown] = useState(false);
   const [query, setQuery] = useState('');
   const [amount, setAmount] = useState('64');
   const [mons, setMons] = useState('1');
@@ -99,10 +105,8 @@ export const MoneyCalculator: React.FC<MoneyCalculatorProps> = ({ data, trainers
     ? Object.keys(data.items)
         .filter((id) => (nameQuery && normalizeName(data.items[id].name).includes(nameQuery)) || data.items[id].th?.includes(search))
         .sort((a, b) => data.items[b].price - data.items[a].price)
-        .slice(0, FOUND)
-    : POPULAR.includes(itemId)
-      ? POPULAR
-      : [itemId, ...POPULAR];
+    : getSellItems(data, group);
+  const shown = allShown ? found : found.slice(0, FOUND);
   const hour = getPastureHour(data) * atLeast(mons) * (friendly ? 1 + data.pasture.friendshipBonus : 1);
 
   return (
@@ -212,7 +216,10 @@ export const MoneyCalculator: React.FC<MoneyCalculatorProps> = ({ data, trainers
                 type="text"
                 autoComplete="off"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setAllShown(false);
+                }}
                 placeholder={m.itemSearch}
                 className="w-full rounded-xl border border-slate-700/80 bg-slate-950/90 py-2 pl-9 pr-9 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-emerald-400"
               />
@@ -227,25 +234,44 @@ export const MoneyCalculator: React.FC<MoneyCalculatorProps> = ({ data, trainers
                 </button>
               )}
             </div>
-            {found.length ? (
-              <div role="group" aria-label={m.item} className="mt-2 flex flex-wrap gap-1.5">
-                {found.map((id) => (
-                  <Choice
-                    key={id}
-                    active={itemId === id}
-                    onClick={() => {
-                      setItemId(id);
-                      setQuery('');
-                    }}
-                  >
-                    {data.items[id].name} <span className="text-emerald-300">{formatMoney(data.items[id].price)}</span>
-                  </Choice>
-                ))}
-              </div>
-            ) : (
-              <p className="mt-2 text-sm text-slate-400">{m.itemNotFound}</p>
-            )}
+            <div role="group" aria-label={m.kinds} className="mt-2 flex flex-wrap gap-1.5">
+              {SELL_GROUPS.map((id) => (
+                <Choice
+                  key={id}
+                  active={!search && group === id}
+                  onClick={() => {
+                    setGroup(id);
+                    setQuery('');
+                    setAllShown(false);
+                  }}
+                >
+                  {m.sellGroups[id]}
+                </Choice>
+              ))}
+            </div>
           </div>
+          {shown.length ? (
+            <div role="group" aria-label={m.item} className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:grid-cols-6">
+              {shown.map((id) => (
+                <Choice key={id} active={itemId === id} onClick={() => onSellChange(id)} className="flex min-w-0 flex-col items-start text-left">
+                  <span className="max-w-full break-words">{data.items[id].name}</span>
+                  {lang === 'th' && data.items[id].th && <span className="mt-0.5 max-w-full break-words text-xs font-normal text-slate-400">{data.items[id].th}</span>}
+                  <span className="mt-auto pt-0.5 text-xs text-emerald-300">{formatMoney(data.items[id].price)}</span>
+                </Choice>
+              ))}
+              {found.length > shown.length && (
+                <button
+                  type="button"
+                  onClick={() => setAllShown(true)}
+                  className="min-h-10 rounded-xl border border-dashed border-slate-600 px-3 text-[13px] font-semibold text-slate-300 hover:border-emerald-400/60 hover:text-white cursor-pointer"
+                >
+                  {m.moreItems(found.length - shown.length)}
+                </button>
+              )}
+            </div>
+          ) : (
+            <p className="text-sm text-slate-400">{m.itemNotFound}</p>
+          )}
           <div className="grid grid-cols-[1fr_auto] items-end gap-1.5 sm:grid-cols-[10rem_auto] sm:justify-start">
             <NumberField id="money-amount" label={m.amount} min={1} max={MAX_COUNT} value={amount} onChange={setAmount} />
             <div role="group" aria-label={m.amount} className="flex gap-1.5">
@@ -263,6 +289,10 @@ export const MoneyCalculator: React.FC<MoneyCalculatorProps> = ({ data, trainers
                 {m.packed(sale.packed.map(([id, k]) => `${formatMoney(k)} × ${data.items[id].name}`).join(' + '), formatMoney(sale.packedTotal))}
               </p>
             )}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-400">
+            <span>{m.getItem(data.items[itemId].name)}</span>
+            {itemId.startsWith('minecraft:') ? <span>{m.vanillaItem}</span> : <OpenItemButton id={itemId} t={t} />}
           </div>
           <p className="text-xs text-slate-400">{m.sellNote}</p>
         </div>

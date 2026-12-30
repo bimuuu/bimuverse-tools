@@ -1,6 +1,7 @@
 import type { ItemWayKind } from '../utils/itemFinder';
 import type { ShinyMethodId } from "../utils/shiny";
 import type { DropsData, DropTableEntry, MoneyCalc } from "../types";
+import type { SellGroup } from "../utils/money";
 import type { MoneyStage, MoneyUnit } from "../utils/money";
 import type { DropGroup, DropWay } from "../utils/drops";
 import type { SpawnTime } from "../utils/spawnFood";
@@ -369,6 +370,11 @@ export interface Translations {
     item: string;
     itemSearch: string;
     itemNotFound: string;
+    kinds: string;
+    sellGroups: Record<SellGroup, string>;
+    moreItems: (count: number) => string;
+    getItem: (name: string) => string;
+    vanillaItem: string;
     amount: string;
     total: string;
     packed: (items: string, total: string) => string;
@@ -1374,12 +1380,17 @@ const th: Translations = {
     max: "สูงสุด",
     battleNote: "คิดจากเลเวลของทุกตัวในทีมที่แพ้ ไม่ใช่เฉพาะตัวที่ออกมาสู้",
     item: "ของที่จะขาย",
-    itemSearch: "ค้นหาของอื่น...",
-    itemNotFound: "Cobble Merchant ไม่รับซื้อชิ้นนี้",
+    itemSearch: "พิมพ์ชื่อ หรือเลือกหมวด",
+    itemNotFound: "Cobble Merchant ไม่รับซื้อชิ้นนี้ กดหมวดด้านบนเพื่อดูของที่รับซื้อ",
+    kinds: "หมวดของที่รับซื้อ",
+    sellGroups: { popular: "น่าขาย", vitamins: "PP และวิตามิน", healing: "ยา", valuables: "ของมีค่า", food: "อาหารในม็อด", vanilla: "อาหาร Minecraft" },
+    moreItems: (count) => `ดูอีก ${count} ชิ้น`,
+    getItem: (name) => `ไม่รู้ว่า ${name} หาจากไหน?`,
+    vanillaItem: "เป็นของ Minecraft ปกติ หาได้เหมือนในเกมหลัก",
     amount: "จำนวน",
     total: "ขายได้รวม",
     packed: (items, total) => `คราฟต์รวมก่อนขายได้มากกว่า: ${items} = ${total}`,
-    sellNote: "ย่อตัว (Sneak) แล้วคลิกขวาที่ Cobble Merchant เพื่อขาย รับซื้อเฉพาะของที่ค้นเจอในช่องนี้",
+    sellNote: "ย่อตัว (Sneak) แล้วคลิกขวาที่ Cobble Merchant เพื่อขาย รับซื้อเฉพาะของในหมวดเหล่านี้",
     mons: (slots) => `จำนวน Gimmighoul (สูงสุด ${slots})`,
     friendly: (times) => `สนิทเต็ม 255 (ได้ ×${times})`,
     perHour: "เงินเฉลี่ยต่อชั่วโมง",
@@ -2494,12 +2505,17 @@ const en: Translations = {
     max: "Highest",
     battleNote: "Counts the level of every Pokémon on the losing team, even those that never came out",
     item: "Item to sell",
-    itemSearch: "Search other items...",
-    itemNotFound: "Cobble Merchants do not buy that",
+    itemSearch: "Type a name or pick a kind",
+    itemNotFound: "Cobble Merchants do not buy that. Pick a kind above to see what they buy",
+    kinds: "Kinds of items they buy",
+    sellGroups: { popular: "Worth selling", vitamins: "PP & vitamins", healing: "Medicine", valuables: "Valuables", food: "Modded food", vanilla: "Minecraft food" },
+    moreItems: (count) => `${count} more`,
+    getItem: (name) => `Not sure where to find ${name}?`,
+    vanillaItem: "It is a regular Minecraft item, found as in the base game",
     amount: "How many",
     total: "You get",
     packed: (items, total) => `Craft them together first to get more: ${items} = ${total}`,
-    sellNote: "Sneak and right-click a Cobble Merchant to sell. They only buy items this search finds",
+    sellNote: "Sneak and right-click a Cobble Merchant to sell. They only buy the items in these kinds",
     mons: (slots) => `Gimmighoul (up to ${slots})`,
     friendly: (times) => `Friendship at 255 (×${times})`,
     perHour: "Average per hour",
