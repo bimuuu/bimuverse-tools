@@ -512,7 +512,7 @@ export interface EvolutionSelection {
   item?: string;
 }
 
-export type ItemGroup = 'battle' | 'evolution' | 'ball' | 'care' | 'berry' | 'legendary' | 'forms' | 'tm' | 'food' | 'other';
+export type ItemGroup = 'battle' | 'evolution' | 'ball' | 'care' | 'berry' | 'legendary' | 'forms' | 'tm' | 'food' | 'other' | 'minecraft';
 export type ItemPlaceKind = 'shop' | 'inside' | 'chest' | 'dig' | 'trainer' | 'raid' | 'alpha' | 'expedition' | 'fishing';
 export type RecipeStation = 'pot' | 'mixer' | 'furnace' | 'smithing' | 'brewing' | 'forge';
 export interface ItemRecipe {

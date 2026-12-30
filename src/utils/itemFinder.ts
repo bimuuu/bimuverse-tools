@@ -1,6 +1,6 @@
 import type { FinderItem, ItemFinderData, ItemGroup, ItemPlaceKind, ItemRecipe } from '../types';
 
-export const ITEM_GROUPS: ItemGroup[] = ['battle', 'evolution', 'ball', 'care', 'berry', 'legendary', 'forms', 'tm', 'food', 'other'];
+export const ITEM_GROUPS: ItemGroup[] = ['battle', 'evolution', 'ball', 'care', 'berry', 'legendary', 'forms', 'tm', 'food', 'other', 'minecraft'];
 
 export type ItemWayKind = 'craft' | 'grow' | 'mine' | 'notes' | 'drop' | 'gacha' | ItemPlaceKind;
 export type FoundRow = NonNullable<FinderItem['found']>[number];
@@ -40,14 +40,15 @@ export function getItemWays({ places }: ItemFinderData, item: FinderItem): ItemW
   return ways;
 }
 
-const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+export const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 /** Battle names that differ from the item's own. */
-const ALIASES: Record<string, string> = { charcoal: 'charcoalstick', leek: 'medicinalleek' };
+export const ALIASES: Record<string, string> = { charcoal: 'charcoalstick', leek: 'medicinalleek' };
 
 /** By id, or by the bare name other pages and old links use ("lifeorb"). */
 export function findItemId({ items }: ItemFinderData, id: string): string | undefined {
   if (items[id]?.groups) return id;
+  if (id.startsWith('minecraft:')) return undefined;
   const short = squash(id.split(':').pop() ?? '');
   const name = ALIASES[short] ?? short;
   if (!name) return undefined;

@@ -10,6 +10,7 @@ import {
   MODPACK_URL,
   OTHER_SOURCES,
   PACK_SOURCES,
+  PICTURE_SOURCES,
   sourceFile,
   sourceUrl,
   type SourceText,
@@ -102,6 +103,22 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenPage, lang, t }) => 
           </article>
         ))}
       </div>
+
+      <h2 className="mt-10 text-lg font-bold text-white">{a.picturesTitle}</h2>
+      <p className="mt-1 text-sm text-slate-400">{a.picturesText}</p>
+      <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {PICTURE_SOURCES.map(({ name, file, license, licenseUrl }) => {
+          const { project } = sourceFile(file);
+          return (
+            <li key={name} className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/75 px-4 py-2">
+              <Name name={name} url={project && `https://modrinth.com/project/${project}`} />
+              <a href={licenseUrl} target="_blank" rel="noopener noreferrer" className="shrink-0 text-xs font-semibold text-slate-300 underline-offset-4 hover:underline">
+                {license}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
 
       <h2 className="mt-10 text-lg font-bold text-white">{a.otherTitle}</h2>
       <p className="mt-1 text-sm text-slate-400">{a.otherText}</p>

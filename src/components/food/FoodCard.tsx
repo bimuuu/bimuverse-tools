@@ -4,6 +4,8 @@ import type { FoodItem, Language, SpawnFoodData } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { formatShare, formatTimes, oneIn, type Dish, type FoodOption } from '../../utils/spawnFood';
 
+import { ItemIcon } from '../items/ItemIcon';
+
 interface FoodCardProps {
   data: SpawnFoodData;
   option: FoodOption;
@@ -24,9 +26,14 @@ export const ItemLine: React.FC<{ data: { items: Record<string, Omit<FoodItem, '
   const main = group && lang === 'th' && item.th ? item.th : item.name;
   return (
     <li>
-      <span className="font-semibold text-slate-200">{count} × </span>
-      <span className="text-slate-200">{main}</span>
-      {lang === 'th' && item.th && !group && <span className="text-slate-400"> {item.th}</span>}
+      <span className="flex items-center gap-1.5 py-0.5">
+        <ItemIcon id={id} className="h-6 w-6" />
+        <span>
+          <span className="font-semibold text-slate-200">{count} × </span>
+          <span className="text-slate-200">{main}</span>
+          {lang === 'th' && item.th && !group && <span className="text-slate-400"> {item.th}</span>}
+        </span>
+      </span>
       {!nested && item.recipe && (
         <ul className="ml-4 border-l border-slate-700 pl-2.5 text-slate-400">
           {item.recipe.map(([part, n]) => (
@@ -81,13 +88,16 @@ export const FoodCard: React.FC<FoodCardProps> = ({ data, option, base, badges, 
       <div className="flex items-start justify-between gap-3">
         <ul className="min-w-0 flex-1 space-y-1.5">
           {option.dishes.map((dish) => (
-            <li key={dish.item}>
-              <p className="text-base font-bold leading-snug text-white">{data.items[dish.item].name}</p>
-              {dish.seasonings.length > 0 && (
-                <p className="text-xs leading-relaxed text-slate-300">
-                  + {dish.seasonings.map(([id, n]) => `${data.items[id].name}${n > 1 ? ` ×${n}` : ''}`).join(', ')}
-                </p>
-              )}
+            <li key={dish.item} className="flex items-start gap-2.5">
+              <ItemIcon id={dish.item} />
+              <div className="min-w-0">
+                <p className="text-base font-bold leading-snug text-white">{data.items[dish.item].name}</p>
+                {dish.seasonings.length > 0 && (
+                  <p className="text-xs leading-relaxed text-slate-300">
+                    + {dish.seasonings.map(([id, n]) => `${data.items[id].name}${n > 1 ? ` ×${n}` : ''}`).join(', ')}
+                  </p>
+                )}
+              </div>
             </li>
           ))}
         </ul>

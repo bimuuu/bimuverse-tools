@@ -5,6 +5,7 @@ import type { Translations } from '../../i18n/translations';
 import { useItems } from '../../utils/pokemonDetails';
 import { searchItems } from '../../utils/itemFinder';
 import { formatMoney, parseAmount } from '../../utils/money';
+import { ItemIcon } from '../items/ItemIcon';
 
 const SUGGESTED = 6;
 
@@ -36,8 +37,9 @@ const Suggestions: React.FC<{ query: string; onPick: (id: string, price: number)
           key={id}
           type="button"
           onClick={() => onPick(id, item.shops![0][1])}
-          className="min-h-9 rounded-xl border border-slate-700 bg-slate-950/50 px-3 py-1 text-left text-xs font-semibold text-slate-200 hover:border-emerald-400/60 hover:text-white cursor-pointer"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950/50 px-3 py-1 text-left text-xs font-semibold text-slate-200 hover:border-emerald-400/60 hover:text-white cursor-pointer"
         >
+          <ItemIcon id={id} className="h-6 w-6" />
           {item.name} <span className="text-emerald-300">{formatMoney(item.shops![0][1])}</span>
         </button>
       ))}
@@ -93,10 +95,11 @@ export const MoneyGoal: React.FC<MoneyGoalProps> = ({ selection: { goal, item },
         />
       )}
       {goal && (
-        <p aria-live="polite" className="mt-2 text-sm text-slate-300">
+        <p aria-live="polite" className="mt-2 flex flex-wrap items-center gap-x-1.5 text-sm text-slate-300">
           {item && (
             <>
-              <GoalItem id={item} /> ·{' '}
+              <ItemIcon id={item} />
+              <GoalItem id={item} /> ·
             </>
           )}
           <span className="font-bold text-emerald-300">{t.items.price(goal)}</span>

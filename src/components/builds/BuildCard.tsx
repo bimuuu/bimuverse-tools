@@ -4,6 +4,7 @@ import type { Translations } from '../../i18n/translations';
 import type { Build, PlannedMove } from '../../utils/buildAdvisor';
 import { NATURES } from '../../utils/damage';
 import { formatBattleTermName, getThaiEffect } from '../../utils/battleTerms';
+import { ItemIcon } from '../items/ItemIcon';
 import { OpenItemButton } from '../items/OpenItemButton';
 import { TypeBadge } from '../TypeBadge';
 
@@ -52,6 +53,7 @@ export const BuildCard: React.FC<BuildCardProps> = ({ build, level, battle, data
       className={`rounded-xl border px-3 py-2 ${main ? 'border-teal-500/40 bg-teal-500/5' : 'border-slate-800 bg-slate-950/50'}`}
     >
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <ItemIcon id={id} />
         <span className={`text-sm font-semibold ${main ? 'text-teal-100' : 'text-amber-200'}`}>{data.items[id]?.name ?? id}</span>
         {main && (
           <span className="rounded bg-teal-400 px-1.5 text-[12px] font-bold text-slate-950">{t.builds.mainItem}</span>

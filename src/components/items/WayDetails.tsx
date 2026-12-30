@@ -3,6 +3,7 @@ import type { ItemFinderData, ItemRecipe, Language, SpawnEntry } from '../../typ
 import type { Translations } from '../../i18n/translations';
 import { formatChance } from '../../utils/drops';
 import type { FoundRow, ItemWay } from '../../utils/itemFinder';
+import { ItemIcon } from './ItemIcon';
 import { PokemonSprite } from '../TypeBadge';
 
 export interface WayTexts {
@@ -65,8 +66,13 @@ const Recipe: React.FC<{ recipe: ItemRecipe; texts: WayTexts; onOpenItem: (id: s
       </p>
       <ul className="mt-1.5 flex flex-wrap gap-1.5">
         {recipe.parts.map(([id, n]) => {
-          const text = `${n} × ${partName(texts, id)}`;
-          const box = 'inline-flex min-h-10 sm:min-h-8 items-center rounded-lg border px-2.5 py-1 text-left text-xs font-semibold';
+          const text = (
+            <>
+              <ItemIcon id={id} className="h-6 w-6" />
+              {n} × {partName(texts, id)}
+            </>
+          );
+          const box = 'inline-flex min-h-10 sm:min-h-8 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-left text-xs font-semibold';
           return (
             <li key={id}>
               {texts.data.items[id].groups ? (

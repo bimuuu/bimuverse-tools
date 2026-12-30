@@ -4,6 +4,7 @@ import type { Language, MoneyCalc, MoneyData, Region, TrainerMode, TrainersDatas
 import type { Translations } from '../../i18n/translations';
 import { SELL_GROUPS, findSellGroup, formatMoney, getBattlePayout, getPastureHour, getSale, getSellItems, getTrainerPayout, type SellGroup } from '../../utils/money';
 import { normalizeName } from '../../utils/searchName';
+import { ItemIcon } from '../items/ItemIcon';
 import { OpenItemButton } from '../items/OpenItemButton';
 
 const REGIONS: Region[] = ['kanto', 'johto', 'hoenn', 'sinnoh'];
@@ -254,6 +255,7 @@ export const MoneyCalculator: React.FC<MoneyCalculatorProps> = ({ data, trainers
             <div role="group" aria-label={m.item} className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:grid-cols-6">
               {shown.map((id) => (
                 <Choice key={id} active={itemId === id} onClick={() => onSellChange(id)} className="flex min-w-0 flex-col items-start text-left">
+                  <ItemIcon id={id} className="mb-1 h-8 w-8" />
                   <span className="max-w-full break-words">{data.items[id].name}</span>
                   {lang === 'th' && data.items[id].th && <span className="mt-0.5 max-w-full break-words text-xs font-normal text-slate-400">{data.items[id].th}</span>}
                   <span className="mt-auto pt-0.5 text-xs text-emerald-300">{formatMoney(data.items[id].price)}</span>
@@ -292,7 +294,7 @@ export const MoneyCalculator: React.FC<MoneyCalculatorProps> = ({ data, trainers
           </div>
           <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-400">
             <span>{m.getItem(data.items[itemId].name)}</span>
-            {itemId.startsWith('minecraft:') ? <span>{m.vanillaItem}</span> : <OpenItemButton id={itemId} t={t} />}
+            <OpenItemButton id={itemId} t={t} />
           </div>
           <p className="text-xs text-slate-400">{m.sellNote}</p>
         </div>

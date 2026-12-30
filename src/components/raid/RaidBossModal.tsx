@@ -10,6 +10,7 @@ import { FilterSelect } from '../FilterSelect';
 import { Modal } from '../Modal';
 import { PokemonSprite, TypeBadge } from '../TypeBadge';
 import { AttackAdvice } from './AttackAdvice';
+import { ItemIcon } from '../items/ItemIcon';
 import { LootList } from './LootList';
 
 interface RaidBossModalProps {
@@ -170,7 +171,8 @@ export const RaidBossModal: React.FC<RaidBossModalProps> = ({ data, pokemon, bos
             <div className="mt-2 flex flex-wrap items-center gap-1.5">
               <span className="text-xs text-slate-400">{r.ownLoot}</span>
               {boss.loot.map(([id, chance, count]) => (
-                <span key={id} className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-xs font-medium text-amber-100">
+                <span key={id} className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-xs font-medium text-amber-100">
+                  <ItemIcon id={id} className="h-5 w-5" />
                   {item(id)}
                   {count ? ` ×${count}` : ''} {formatPercent(chance)}%
                 </span>

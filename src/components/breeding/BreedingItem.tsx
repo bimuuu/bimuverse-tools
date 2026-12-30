@@ -1,6 +1,7 @@
 import React from 'react';
 import type { GuidedItem, Language } from '../../types';
 import type { Translations } from '../../i18n/translations';
+import { ItemIcon } from '../items/ItemIcon';
 import { OpenItemButton } from '../items/OpenItemButton';
 import { ItemLine } from '../food/FoodCard';
 
@@ -23,10 +24,13 @@ export const BreedingItem: React.FC<BreedingItemProps> = ({ data, id, text, open
   const places = item.found?.map((place) => b.places[place]) ?? [];
   return (
     <div className="rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-2.5">
-      <p className="text-sm font-semibold text-amber-200">
-        {item.name}
-        {lang === 'th' && item.th && <span className="font-normal text-slate-400"> {item.th}</span>}
-      </p>
+      <div className="flex items-center gap-2.5 text-sm font-semibold text-amber-200">
+        <ItemIcon id={id} />
+        <p className="min-w-0">
+          {item.name}
+          {lang === 'th' && item.th && <span className="font-normal text-slate-400"> {item.th}</span>}
+        </p>
+      </div>
       {text && <p className="mt-0.5 text-xs leading-relaxed text-slate-300">{text}</p>}
       <details open={open} className="mt-1 text-xs text-slate-400">
         <summary className="min-h-10 py-2.5 sm:min-h-7 cursor-pointer sm:py-1 font-semibold text-slate-300 hover:text-white">{b.whereToGet}</summary>

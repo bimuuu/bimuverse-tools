@@ -5,6 +5,7 @@ import { MONEY_GUIDES } from '../../i18n/moneyGuides';
 import { getPageLabels } from '../../utils/pages';
 import { RAID_STARS_OF, WILD_LEVELS, formatMoney, getBattlePayout, getTrainerPayout, type MoneyWayId } from '../../utils/money';
 import { Modal } from '../Modal';
+import { ItemIcon } from '../items/ItemIcon';
 import { OpenItemButton } from '../items/OpenItemButton';
 
 const REGIONS: Region[] = ['kanto', 'johto', 'hoenn', 'sinnoh'];
@@ -80,7 +81,10 @@ export const MoneyWayModal: React.FC<MoneyWayModalProps> = ({ id, data, trainers
             )}
             {ITEMS_OF[id]?.map((item) => (
               <span key={item} className="rounded-xl border border-slate-700 bg-slate-950/50 px-3 py-1.5">
-                <span className="block text-xs text-slate-200">{ITEM_NAMES[item]}</span>
+                <span className="flex items-center gap-1.5 text-xs text-slate-200">
+                  <ItemIcon id={item} className="h-6 w-6" />
+                  {ITEM_NAMES[item]}
+                </span>
                 <OpenItemButton id={item} t={t} />
               </span>
             ))}

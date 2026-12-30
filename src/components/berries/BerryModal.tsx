@@ -5,6 +5,7 @@ import type { Translations } from '../../i18n/translations';
 import { berryYield, biomesOfBerry, crossesFor, type Cross } from '../../utils/berries';
 import { formatBattleTermName } from '../../utils/battleTerms';
 import { OpenItemContext } from '../../utils/openItem';
+import { ItemIcon } from '../items/ItemIcon';
 import { Modal } from '../Modal';
 import { BerryPicture } from './BerryPicture';
 import { CrossSteps } from './CrossSteps';
@@ -68,7 +69,8 @@ export const BerryModal: React.FC<BerryModalProps> = ({ data, berry, routes, onC
     <li key={id} className={ROW}>
       <span className="flex flex-wrap items-center justify-between gap-x-2">
         <strong className="text-sm text-white">{goal}</strong>
-        <button type="button" onClick={() => openItem(id)} className="min-h-10 sm:min-h-7 text-xs font-semibold text-amber-200 underline-offset-2 hover:underline cursor-pointer">
+        <button type="button" onClick={() => openItem(id)} className="min-h-10 sm:min-h-7 inline-flex items-center gap-1.5 text-xs font-semibold text-amber-200 underline-offset-2 hover:underline cursor-pointer">
+          <ItemIcon id={id} className="h-6 w-6" />
           {data.mulches[id].name}
         </button>
       </span>
@@ -144,7 +146,8 @@ export const BerryModal: React.FC<BerryModalProps> = ({ data, berry, routes, onC
           <p className="mt-2 flex flex-wrap items-center gap-x-2 text-xs text-slate-400">
             {b.elsewhere}
             {berry.mulches.map((id) => (
-              <button key={id} type="button" onClick={() => openItem(id)} className="min-h-10 sm:min-h-7 font-semibold text-amber-200 underline-offset-2 hover:underline cursor-pointer">
+              <button key={id} type="button" onClick={() => openItem(id)} className="min-h-10 sm:min-h-7 inline-flex items-center gap-1.5 font-semibold text-amber-200 underline-offset-2 hover:underline cursor-pointer">
+                <ItemIcon id={id} className="h-6 w-6" />
                 {data.mulches[id].name}
               </button>
             ))}
@@ -171,6 +174,7 @@ export const BerryModal: React.FC<BerryModalProps> = ({ data, berry, routes, onC
               <div className="flex flex-wrap items-center gap-1.5">
                 {berry.made.slice(0, MADE_SHOWN).map(([id, name]) => (
                   <button key={id} type="button" onClick={() => openItem(id)} className={CHIP}>
+                    <ItemIcon id={id} className="h-6 w-6" />
                     {name}
                   </button>
                 ))}

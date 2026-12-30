@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { MapPin, RotateCcw } from 'lucide-react';
 import type { EvolutionSelection, EvolutionTarget, Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
+import { ItemIcon } from '../components/items/ItemIcon';
 import { PageNotes } from '../components/PageNotes';
 import { BreedingItem } from '../components/breeding/BreedingItem';
 import { PokemonPicker } from '../components/builds/PokemonPicker';
@@ -139,7 +140,8 @@ export const EvolutionPage: React.FC<EvolutionPageProps> = ({ spawns, selection,
                   onClick={() => change({ view: 'items', item: id })}
                   className="flex h-full min-h-12 w-full items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-2 text-left hover:border-cyan-400/60 hover:bg-slate-800/60 cursor-pointer"
                 >
-                  <span className="min-w-0">
+                  <ItemIcon id={id} />
+                  <span className="min-w-0 flex-1">
                     <span className="block text-sm font-semibold text-amber-200">{data.items[id].name}</span>
                     {lang === 'th' && data.items[id].th && <span className="block text-xs text-slate-400">{data.items[id].th}</span>}
                   </span>

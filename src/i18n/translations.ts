@@ -308,6 +308,7 @@ export interface Translations {
     groupLabel: string;
     all: string;
     groups: Record<ItemGroup, string>;
+    canBuy: string;
     count: (shown: number, total: number) => string;
     noResults: string;
     noResultsHint: string;
@@ -422,7 +423,6 @@ export interface Translations {
     sellGroups: Record<SellGroup, string>;
     moreItems: (count: number) => string;
     getItem: (name: string) => string;
-    vanillaItem: string;
     amount: string;
     total: string;
     packed: (items: string, total: string) => string;
@@ -1012,6 +1012,8 @@ export interface Translations {
     file: string;
     packTitle: string;
     packText: string;
+    picturesTitle: string;
+    picturesText: string;
     otherTitle: string;
     otherText: string;
     feedbackTitle: string;
@@ -1394,10 +1396,11 @@ const th: Translations = {
     search: "ชื่อไอเทม หรือชื่อท่าของ TM...",
     groupLabel: "หมวดไอเทม",
     all: "ทั้งหมด",
-    groups: { battle: "ของถือสู้", evolution: "วิวัฒนาการ", ball: "บอล", care: "ยาและลูกอม", berry: "เบอร์รี่", legendary: "ของตัวในตำนาน", forms: "ร่างพิเศษ", tm: "TM", food: "อาหาร", other: "อื่น ๆ" },
+    groups: { battle: "ของถือสู้", evolution: "วิวัฒนาการ", ball: "บอล", care: "ยาและลูกอม", berry: "เบอร์รี่", legendary: "ของตัวในตำนาน", forms: "ร่างพิเศษ", tm: "TM", food: "อาหาร", other: "อื่น ๆ", minecraft: "Minecraft" },
+    canBuy: "เฉพาะที่ซื้อได้",
     count: (shown, total) => `แสดง ${shown} จาก ${total} ไอเทม`,
     noResults: "ไม่พบไอเทมที่ค้นหา",
-    noResultsHint: "มีเฉพาะไอเทมของม็อดโปเกม่อน ลองใช้ชื่อภาษาอังกฤษ หรือเปลี่ยนหมวด",
+    noResultsHint: "ลองใช้ชื่อภาษาอังกฤษ หรือเปลี่ยนหมวด ของ Minecraft มีเฉพาะชิ้นที่เกี่ยวกับ modpack",
     ways: { craft: "คราฟต์", shop: "ซื้อ", grow: "เก็บและปลูก", mine: "ขุดหรือทุบ", inside: "วางอยู่ในสถานที่", notes: "วิธีหา", chest: "หีบ", dig: "ขุดค้น", trainer: "รางวัลจากเทรนเนอร์", drop: "โปเกม่อนดรอป", raid: "Raid Den", alpha: "โปเกม่อน Alpha", expedition: "ส่งโปเกม่อนสำรวจ (ส่วนเสริม)", fishing: "ตกปลา", gacha: "กาชา" },
     best: "วิธีแนะนำ",
     others: "วิธีอื่น",
@@ -1524,10 +1527,9 @@ const th: Translations = {
     sellGroups: { popular: "น่าขาย", vitamins: "PP และวิตามิน", healing: "ยา", valuables: "ของมีค่า", food: "อาหารในม็อด", vanilla: "อาหาร Minecraft" },
     moreItems: (count) => `ดูอีก ${count} ชิ้น`,
     getItem: (name) => `ไม่รู้ว่า ${name} หาจากไหน?`,
-    vanillaItem: "เป็นของ Minecraft ปกติ หาได้เหมือนในเกมหลัก",
     amount: "จำนวน",
     total: "ขายได้รวม",
-    packed: (items, total) => `คราฟต์รวมก่อนขายได้มากกว่า: ${items} = ${total}`,
+    packed: (items, total) => `ทำเป็นของชิ้นนี้ก่อนขายได้มากกว่า: ${items} = ${total}`,
     sellNote: "ย่อตัว (Sneak) แล้วคลิกขวาที่ Cobble Merchant เพื่อขาย รับซื้อเฉพาะของในหมวดเหล่านี้",
     mons: (slots) => `จำนวน Gimmighoul (สูงสุด ${slots})`,
     friendly: (times) => `สนิทเต็ม 255 (ได้ ×${times})`,
@@ -2303,6 +2305,8 @@ const th: Translations = {
     file: "ไฟล์",
     packTitle: "มากับ COBBLEVERSE",
     packText: "ลง modpack แล้วมีครบ",
+    picturesTitle: "รูปไอเทม",
+    picturesText: "รูปเป็นของผู้สร้างม็อดแต่ละตัว ใช้โดยไม่ดัดแปลง ส่วนไอเทมอื่นรวมถึงของ Minecraft ใช้ไอคอนแทน",
     otherTitle: "มาจากนอกเกม",
     otherText: "เว็บไซต์ที่ใช้ข้อมูลเสริม",
     feedbackTitle: "เจอข้อมูลไม่ตรง หรืออยากให้เพิ่มอะไร",
@@ -2646,10 +2650,11 @@ const en: Translations = {
     search: "Item name, or the move of a TM...",
     groupLabel: "Item category",
     all: "All",
-    groups: { battle: "Held in battle", evolution: "Evolution", ball: "Balls", care: "Medicine & candy", berry: "Berries", legendary: "For legendaries", forms: "Special forms", tm: "TMs", food: "Food", other: "Other" },
+    groups: { battle: "Held in battle", evolution: "Evolution", ball: "Balls", care: "Medicine & candy", berry: "Berries", legendary: "For legendaries", forms: "Special forms", tm: "TMs", food: "Food", other: "Other", minecraft: "Minecraft" },
+    canBuy: "Can be bought",
     count: (shown, total) => `Showing ${shown} of ${total} items`,
     noResults: "No items found",
-    noResultsHint: "Only items of the Pokémon mods are listed. Try another name or category",
+    noResultsHint: "Try another name or category. Of Minecraft, only items that matter for the modpack are listed",
     ways: { craft: "Craft", shop: "Buy", grow: "Pick and plant", mine: "Mine or break", inside: "Lies in a structure", notes: "How to find it", chest: "Chests", dig: "Archaeology", trainer: "Trainer rewards", drop: "Dropped by Pokémon", raid: "Raid Den", alpha: "Alpha Pokémon", expedition: "Expeditions (add-on)", fishing: "Fishing", gacha: "Gacha" },
     best: "Recommended",
     others: "Other ways",
@@ -2776,10 +2781,9 @@ const en: Translations = {
     sellGroups: { popular: "Worth selling", vitamins: "PP & vitamins", healing: "Medicine", valuables: "Valuables", food: "Modded food", vanilla: "Minecraft food" },
     moreItems: (count) => `${count} more`,
     getItem: (name) => `Not sure where to find ${name}?`,
-    vanillaItem: "It is a regular Minecraft item, found as in the base game",
     amount: "How many",
     total: "You get",
-    packed: (items, total) => `Craft them together first to get more: ${items} = ${total}`,
+    packed: (items, total) => `Make them into this first to get more: ${items} = ${total}`,
     sellNote: "Sneak and right-click a Cobble Merchant to sell. They only buy the items in these kinds",
     mons: (slots) => `Gimmighoul (up to ${slots})`,
     friendly: (times) => `Friendship at 255 (×${times})`,
@@ -3541,6 +3545,8 @@ const en: Translations = {
     file: "File",
     packTitle: "Part of COBBLEVERSE",
     packText: "Included when you install the modpack",
+    picturesTitle: "Item pictures",
+    picturesText: "They belong to the makers of each mod and are used unchanged. Other items, Minecraft’s own included, have a symbol instead",
     otherTitle: "From outside the game",
     otherText: "Websites used for the rest",
     feedbackTitle: "Something wrong or missing?",

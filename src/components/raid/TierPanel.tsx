@@ -2,7 +2,8 @@ import React from 'react';
 import { ChevronDown } from 'lucide-react';
 import type { Language, PokemonType, RaidData } from '../../types';
 import type { Translations } from '../../i18n/translations';
-import { formatPercent } from '../../utils/raid';
+import { LOOT_ICONS, formatPercent } from '../../utils/raid';
+import { ItemIcon } from '../items/ItemIcon';
 import { TypeBadge } from '../TypeBadge';
 import { AttackAdvice } from './AttackAdvice';
 import { LootList } from './LootList';
@@ -68,7 +69,8 @@ export const TierPanel: React.FC<TierPanelProps> = ({ data, tier, type, lang, t 
             <div className="mt-3 flex flex-wrap items-center gap-1.5">
               <span className="text-xs text-slate-400">{r.highlights}</span>
               {best.map(([id, chance]) => (
-                <span key={id} className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-xs font-medium text-amber-100">
+                <span key={id} className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-xs font-medium text-amber-100">
+                  <ItemIcon id={LOOT_ICONS[id] ?? id} className="h-5 w-5" />
                   {r.lootGroups[id as keyof typeof r.lootGroups] ?? ((lang === 'th' && data.items[id].th) || data.items[id].en)} {formatPercent(chance)}%
                 </span>
               ))}

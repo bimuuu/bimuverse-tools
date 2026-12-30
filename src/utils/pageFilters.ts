@@ -10,7 +10,7 @@ const FILTERS: Partial<Record<PageTab, string[]>> = {
   legendary: ['q', 'way', 'region'],
   raid: ['q'],
   drops: ['q', 'group', 'way'],
-  items: ['q', 'group'],
+  items: ['q', 'group', 'buy'],
   berries: ['q', 'use'],
   'type-chart': ['types', 'mode'],
 };

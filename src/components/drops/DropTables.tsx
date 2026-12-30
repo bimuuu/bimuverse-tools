@@ -1,6 +1,7 @@
 import React from 'react';
 import type { DropsData, DropTableEntry, Language } from '../../types';
 import type { Translations } from '../../i18n/translations';
+import { ItemIcon } from '../items/ItemIcon';
 import { PageNotes } from '../PageNotes';
 import { formatAmount, formatChance, formatRange, getPastureRate } from '../../utils/drops';
 
@@ -41,8 +42,13 @@ export const DropTables: React.FC<{ tables: DropTableEntry[]; data: DropsData; l
               return (
                 <tr key={`${id}-${i}`} className="border-b border-slate-800/60 last:border-0">
                   <th scope="row" className="py-2 pr-2 font-semibold text-slate-100">
-                    {name}
-                    {lang === 'th' && th && <span className="block text-xs font-normal text-slate-400">{th}</span>}
+                    <span className="flex items-center gap-2">
+                      <ItemIcon id={id} />
+                      <span className="min-w-0">
+                        {name}
+                        {lang === 'th' && th && <span className="block text-xs font-normal text-slate-400">{th}</span>}
+                      </span>
+                    </span>
                   </th>
                   <td className="px-2 py-2 text-right align-top">
                     <span className="font-mono font-bold text-white">{formatChance(chance)}</span>

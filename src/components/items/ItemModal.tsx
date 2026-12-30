@@ -5,6 +5,7 @@ import { useMoney } from '../../utils/pokemonDetails';
 import { OpenBerryContext } from '../../utils/openItem';
 import { Modal } from '../Modal';
 import { PokemonSprite } from '../TypeBadge';
+import { ItemIcon } from './ItemIcon';
 import { WayDetails, partName, type WayTexts } from './WayDetails';
 
 const PARTS_SHOWN = 8;
@@ -39,8 +40,13 @@ export const ItemModal: React.FC<ItemModalProps> = ({ id, texts, onClose, onOpen
     <Modal label={item.name} closeLabel={t.closeModal} onClose={onClose}>
       <article className="flex flex-col gap-4 text-sm text-slate-200">
         <div className="pr-12">
-          <h2 className="text-xl font-extrabold text-white">{item.name}</h2>
-          {lang === 'th' && item.th && <p className="text-sm text-slate-400">{item.th}</p>}
+          <div className="flex items-center gap-3">
+            <ItemIcon id={id} className="h-12 w-12" />
+            <div className="min-w-0">
+              <h2 className="text-xl font-extrabold text-white">{item.name}</h2>
+              {lang === 'th' && item.th && <p className="text-sm text-slate-400">{item.th}</p>}
+            </div>
+          </div>
           {desc && <p className="mt-1 text-sm leading-relaxed text-slate-300">{desc}</p>}
           {id.startsWith('cobblemon_expeditions:') && <p className="mt-1 text-xs text-slate-400">{i.expeditionNote}</p>}
           {sellPrice && <p className="mt-1 text-xs text-emerald-300">{t.money.sells(i.price(sellPrice))}</p>}
@@ -129,6 +135,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ id, texts, onClose, onOpen
                 <div className="flex flex-wrap items-center gap-1.5">
                   {usedIn.slice(0, PARTS_SHOWN).map((other) => (
                     <button key={other} type="button" onClick={() => onOpenItem(other)} className={CHIP}>
+                      <ItemIcon id={other} className="h-6 w-6" />
                       {partName(texts, other)}
                     </button>
                   ))}

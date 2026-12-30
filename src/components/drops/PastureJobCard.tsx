@@ -3,6 +3,7 @@ import type { DropsData, Language, PokemonType } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { formatBattleTermName } from '../../utils/battleTerms';
 import { formatChance, type JobGroup } from '../../utils/drops';
+import { ItemIcon } from '../items/ItemIcon';
 import { TypeBadge } from '../TypeBadge';
 
 /** One thing a Pokémon can do in a pasture: what, who, how often. */
@@ -42,8 +43,11 @@ export const PastureJobCard: React.FC<{
           <summary className="cursor-pointer font-semibold text-lime-300">{t.drops.lootList(loot.length)}</summary>
           <ul className="mt-2 flex flex-col gap-1">
             {loot.map(([id, chance]) => (
-              <li key={id} className="flex justify-between gap-3 text-slate-300">
-                <span>{data.items[id].name}</span>
+              <li key={id} className="flex items-center justify-between gap-3 text-slate-300">
+                <span className="flex min-w-0 items-center gap-2">
+                  <ItemIcon id={id} className="h-6 w-6" />
+                  {data.items[id].name}
+                </span>
                 <span className="font-mono text-slate-200">{formatChance(chance)}</span>
               </li>
             ))}

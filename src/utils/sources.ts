@@ -186,6 +186,21 @@ export const PACK_SOURCES: SourceText[] = [
   },
 ];
 
+const CC = 'https://creativecommons.org/licenses';
+/** Mods whose item pictures are shown, with the licence that allows it. */
+export const PICTURE_SOURCES: { name: string; file: SourceId; license: string; licenseUrl: string }[] = [
+  { name: 'Cobblemon', file: 'cobblemon', license: 'MPL 2.0', licenseUrl: 'https://www.mozilla.org/MPL/2.0/' },
+  { name: 'Mega Showdown', file: 'megaShowdown', license: 'CC BY-NC-SA 4.0', licenseUrl: `${CC}/by-nc-sa/4.0/` },
+  { name: 'ZA Megas', file: 'zaMega', license: 'CC BY-NC-SA 4.0', licenseUrl: `${CC}/by-nc-sa/4.0/` },
+  { name: 'LumyMon', file: 'lumymon', license: 'CC BY-NC-ND 4.0', licenseUrl: `${CC}/by-nc-nd/4.0/` },
+  { name: 'COBBLEVERSE Badges', file: 'badges', license: 'CC BY-NC-ND 4.0', licenseUrl: `${CC}/by-nc-nd/4.0/` },
+  { name: 'Only Bottle Caps', file: 'bottleCaps', license: 'CC BY-ND 4.0', licenseUrl: `${CC}/by-nd/4.0/` },
+  { name: 'CobbleCuisine', file: 'cuisine', license: 'MIT', licenseUrl: 'https://opensource.org/license/mit' },
+  { name: 'Cobblemon Raid Dens', file: 'raidDens', license: 'MIT', licenseUrl: 'https://opensource.org/license/mit' },
+  { name: 'Cobblenav', file: 'nav', license: 'MPL 2.0', licenseUrl: 'https://www.mozilla.org/MPL/2.0/' },
+  { name: 'TMCraft', file: 'tmcraft', license: 'GPL 3.0', licenseUrl: 'https://www.gnu.org/licenses/gpl-3.0.html' },
+];
+
 export const OTHER_SOURCES: { name: string; url: string; text: LocalText }[] = [
   {
     name: 'LUMYVERSE',

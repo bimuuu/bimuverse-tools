@@ -36,7 +36,7 @@ A fan-made companion site for the [COBBLEVERSE](https://modrinth.com/modpack/cob
 | --- | --- |
 | Drops | Find which Pokémon drop an item, and what they do in a Pasture Block |
 | Food | Choose meals, Poké Snacks and bait that raise the chance of a spawn |
-| Item finder | Look up any item or TM and see the easiest way to get it, with shop prices and chances |
+| Item finder | Look up any item or TM, Minecraft items that matter for the modpack included, and see the easiest way to get it, with shop prices and chances |
 | Berries | See where to find each of the 70 berries, which two to cross for the rest, and how to grow them faster |
 | Money | See what earns CobbleDollars, how much each way pays, and how long it takes to afford something |
 

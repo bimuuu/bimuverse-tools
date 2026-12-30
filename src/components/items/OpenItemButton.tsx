@@ -3,10 +3,13 @@ import { PackageSearch } from 'lucide-react';
 import type { Translations } from '../../i18n/translations';
 import { OpenItemContext } from '../../utils/openItem';
 
-/** Link to the Item finder. Items of the game itself are not listed there. */
+/** Not on the Item finder: groups of items, gacha machines, and what the files know no single way for. */
+const NOT_LISTED = /^(#|cobbledgacha:|minecraft:(potion|splash_potion|lingering_potion|tipped_arrow|barrier|written_book|firework_star|wither_skeleton_skull)$)/;
+
+/** Link to the Item finder. */
 export const OpenItemButton: React.FC<{ id: string; t: Translations }> = ({ id, t }) => {
   const openItem = useContext(OpenItemContext);
-  if (/^(#|minecraft:|cobbledgacha:)/.test(id)) return null;
+  if (NOT_LISTED.test(id)) return null;
   return (
     <button
       type="button"

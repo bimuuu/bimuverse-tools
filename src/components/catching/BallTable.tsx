@@ -3,6 +3,7 @@ import type { CatchingData, Language } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import type { BallResult } from '../../utils/catching';
 import { formatMoney } from '../../utils/money';
+import { ItemIcon } from '../items/ItemIcon';
 import { OpenItemContext } from '../../utils/openItem';
 import { formatShare } from '../../utils/spawnFood';
 
@@ -30,7 +31,8 @@ export const BallTable: React.FC<BallTableProps> = ({ data, ranked, lang, t }) =
         onClick={() => openItem(id)}
         className="flex min-h-12 w-full items-center justify-between gap-3 rounded-lg px-2 py-1.5 text-left hover:bg-slate-800 cursor-pointer"
       >
-        <span className="min-w-0">
+        <ItemIcon id={id} />
+        <span className="min-w-0 flex-1">
           <span className={`block text-sm font-semibold ${dim ? 'text-slate-300' : 'text-white'}`}>{name}</span>
           <span className="block text-xs text-slate-400">{about}</span>
         </span>

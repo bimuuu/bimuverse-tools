@@ -1,6 +1,13 @@
 import type { PokemonType, RaidBoss, RaidData, RaidSelection } from '../types';
 import { ALL_TYPES, getDefensiveWeaknesses, getMatchupMultiplier } from './typeEffectiveness';
 
+/** An item that stands for each group of loot. */
+export const LOOT_ICONS: Record<string, string> = {
+  apricorns: 'cobblemon:red_apricorn', balls: 'cobblemon:poke_ball', tumblestones: 'cobblemon:tumblestone', medicine: 'cobblemon:potion', battleItems: 'cobblemon:x_attack',
+  mintLeaves: 'cobblemon:red_mint_leaf', mintSeeds: 'cobblemon:red_mint_seeds', feathers: 'cobblemon:health_feather', vitamins: 'cobblemon:protein', berries: 'cobblemon:oran_berry',
+  candiesUp: 'cobblemon:mighty_candy', candiesDown: 'cobblemon:weak_candy', gem: 'cobblemon:normal_gem', materials: 'minecraft:raw_iron',
+};
+
 export const RAID_STARS = [1, 2, 3, 4, 5, 6, 7];
 
 export const KIND_STYLES: Record<'mega' | 'gmax', string> = {

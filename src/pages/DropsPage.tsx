@@ -22,6 +22,7 @@ import { PastureNotes } from '../components/drops/DropTables';
 import { ItemSourcesModal } from '../components/drops/ItemSourcesModal';
 import { PastureJobCard } from '../components/drops/PastureJobCard';
 import { PokemonDetailModal } from '../components/pokemon/PokemonDetailModal';
+import { ItemIcon } from '../components/items/ItemIcon';
 import { useFilter } from '../utils/pageFilters';
 import { BackToClose } from '../utils/pageHistory';
 
@@ -230,9 +231,12 @@ export const DropsPage: React.FC<DropsPageProps> = ({
                     onClick={() => onChange({ view: 'items', item: item.id })}
                     className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 text-left transition-colors hover:border-slate-700 hover:bg-slate-900 cursor-pointer"
                   >
-                    <span className="w-full">
-                      <span className="block truncate text-base font-bold text-white">{item.name}</span>
-                      <span className="block min-h-4 truncate text-xs text-slate-400">{lang === 'th' ? item.th : t.drops.groups[item.group]}</span>
+                    <span className="flex w-full items-center gap-3">
+                      <ItemIcon id={item.id} />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-base font-bold text-white">{item.name}</span>
+                        <span className="block min-h-4 truncate text-xs text-slate-400">{lang === 'th' ? item.th : t.drops.groups[item.group]}</span>
+                      </span>
                     </span>
                     <span className="flex w-full items-center gap-2 rounded-xl border border-slate-800/80 bg-slate-950/50 p-2">
                       {best ? (

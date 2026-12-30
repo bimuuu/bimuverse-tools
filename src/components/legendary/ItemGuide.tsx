@@ -4,6 +4,8 @@ import type { Language, LegendaryData } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { getStructureBiomes } from '../../utils/legendary';
 
+import { ItemIcon } from '../items/ItemIcon';
+
 interface ItemGuideProps {
   items: [item: string, count: number][];
   data: Pick<LegendaryData, 'items' | 'structures'>;
@@ -32,7 +34,8 @@ export const ItemGuide: React.FC<ItemGuideProps> = ({ items, data, known, lang, 
         );
         if (!item.from && !item.recipe && !item.gacha) {
           return (
-            <li key={id} className="flex min-h-10 items-center rounded-xl border border-slate-800/80 px-3 py-1.5">
+            <li key={id} className="flex min-h-10 items-center gap-2 rounded-xl border border-slate-800/80 px-3 py-1.5">
+              <ItemIcon id={id} />
               {names}
             </li>
           );
@@ -48,6 +51,7 @@ export const ItemGuide: React.FC<ItemGuideProps> = ({ items, data, known, lang, 
               onClick={() => setOpen(isOpen ? null : id)}
               className="flex min-h-10 w-full items-center gap-2 rounded-xl px-3 py-1.5 text-left hover:bg-slate-800/50 cursor-pointer"
             >
+              <ItemIcon id={id} />
               {names}
               <ChevronDown className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
             </button>
