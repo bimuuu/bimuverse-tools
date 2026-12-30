@@ -1,0 +1,15 @@
+import type { PageTab } from '../types';
+import type { Translations } from '../i18n/translations';
+
+/** Page names as in the menus. */
+export const getPageLabels = (t: Translations): Record<PageTab, string> => ({
+  spawns: t.navSpawns,
+  forms: t.navForms,
+  legendary: t.navLegendary,
+  builds: t.navBuilds,
+  drops: t.navDrops,
+  food: t.navFood,
+  trainers: t.navTrainers,
+  'type-chart': t.navTypeChart,
+  about: t.aboutLabel,
+});

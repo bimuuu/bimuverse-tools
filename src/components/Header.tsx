@@ -4,6 +4,8 @@ import {
   Compass,
   Crown,
   Grid3X3,
+  Info,
+  MessageSquare,
   Package,
   Sparkles,
   Swords,
@@ -13,6 +15,8 @@ import {
 } from "lucide-react";
 import type { Language, NavGroup, PageTab } from "../types";
 import type { Translations } from "../i18n/translations";
+import { getPageLabels } from "../utils/pages";
+import { FEEDBACK_URL } from "../utils/sources";
 
 interface HeaderProps {
   activeTab: PageTab;
@@ -61,16 +65,7 @@ export const Header: React.FC<HeaderProps> = ({
   onLangChange,
   t,
 }) => {
-  const labels: Record<PageTab, string> = {
-    spawns: t.navSpawns,
-    forms: t.navForms,
-    legendary: t.navLegendary,
-    builds: t.navBuilds,
-    drops: t.navDrops,
-    food: t.navFood,
-    trainers: t.navTrainers,
-    "type-chart": t.navTypeChart,
-  };
+  const labels = getPageLabels(t);
 
   const [open, setOpen] = useState<NavGroup | null>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -85,7 +80,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:grid lg:grid-cols-3 lg:gap-4">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-2 gap-y-3 px-4 py-3 sm:px-6 lg:grid lg:grid-cols-3 lg:gap-4">
         {/* Brand */}
         <button
           type="button"
@@ -93,7 +88,7 @@ export const Header: React.FC<HeaderProps> = ({
             setOpen(null);
             onTabChange("spawns");
           }}
-          className="flex items-center gap-2.5 text-left cursor-pointer group lg:justify-self-start"
+          className="flex items-center gap-2 text-left cursor-pointer group lg:justify-self-start"
         >
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 shadow-lg shadow-emerald-950/60 transition-transform group-hover:scale-105">
             <svg
@@ -109,7 +104,7 @@ export const Header: React.FC<HeaderProps> = ({
             </svg>
           </div>
           <div className="leading-tight">
-            <span className="block text-base font-extrabold tracking-tight text-white">
+            <span className="block w-min text-sm font-extrabold leading-tight tracking-tight text-white sm:w-auto sm:text-base">
               {t.appTitle}
             </span>
           </div>
@@ -194,26 +189,57 @@ export const Header: React.FC<HeaderProps> = ({
           })}
         </nav>
 
-        {/* TH | EN Toggle */}
-        <div
-          className="flex items-center rounded-xl border border-slate-800 bg-slate-900/90 p-1 lg:justify-self-end"
-          role="group"
-          aria-label="Language switcher"
-        >
-          {(["th", "en"] as const).map((code) => (
-            <button
-              key={code}
-              type="button"
-              onClick={() => onLangChange(code)}
-              className={`rounded-lg px-2.5 py-1 text-xs font-bold uppercase transition-all cursor-pointer ${
-                lang === code
-                  ? "bg-slate-700 text-white"
-                  : "text-slate-400 hover:text-slate-200"
-              }`}
-            >
-              {code}
-            </button>
-          ))}
+        {/* Feedback, data sources and language */}
+        <div className="flex items-center gap-1.5 lg:justify-self-end">
+          <a
+            href={FEEDBACK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={t.feedbackLabel}
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-emerald-500/50 bg-emerald-500/15 px-2.5 text-xs font-semibold text-emerald-100 transition-colors hover:bg-emerald-500/25"
+          >
+            <MessageSquare className="hidden h-4 w-4 shrink-0 sm:block" />
+            <span className="xl:hidden">{t.feedbackShort}</span>
+            <span className="hidden xl:inline">{t.feedbackLabel}</span>
+          </a>
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(null);
+              onTabChange("about");
+            }}
+            title={t.aboutLabel}
+            aria-label={t.aboutLabel}
+            aria-current={activeTab === "about" ? "page" : undefined}
+            className={`inline-flex h-9 w-9 shrink-0 items-center justify-center gap-1.5 rounded-xl border text-xs font-semibold transition-colors cursor-pointer xl:w-auto xl:px-2.5 ${
+              activeTab === "about"
+                ? "border-slate-200 bg-slate-200 text-slate-950"
+                : "border-slate-800 bg-slate-900/90 text-slate-300 hover:bg-slate-800 hover:text-white"
+            }`}
+          >
+            <Info className="h-4 w-4 shrink-0" />
+            <span className="hidden xl:inline">{t.aboutLabel}</span>
+          </button>
+          <div
+            className="flex items-center rounded-xl border border-slate-800 bg-slate-900/90 p-1"
+            role="group"
+            aria-label="Language switcher"
+          >
+            {(["th", "en"] as const).map((code) => (
+              <button
+                key={code}
+                type="button"
+                onClick={() => onLangChange(code)}
+                className={`rounded-lg px-2 py-1 text-xs font-bold uppercase sm:px-2.5 transition-all cursor-pointer ${
+                  lang === code
+                    ? "bg-slate-700 text-white"
+                    : "text-slate-400 hover:text-slate-200"
+                }`}
+              >
+                {code}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </header>

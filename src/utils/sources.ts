@@ -1,0 +1,181 @@
+import type { LocalText, PageTab } from '../types';
+import sourcesData from '../data/sources.json';
+
+export const FEEDBACK_URL = 'https://github.com/bimuuu/bimuverse-tools/issues/new?title=%5BFeedback%5D%20';
+export const MODPACK_URL = 'https://modrinth.com/modpack/cobbleverse';
+
+type SourceId = keyof typeof sourcesData.files;
+interface SourceFile {
+  file: string;
+  version?: string;
+  /** Modrinth project. */
+  project?: string;
+  added?: boolean;
+}
+
+export interface SourceText {
+  name: string;
+  /** Files it stands for; the first gives the version and the link. */
+  files: SourceId[];
+  text: LocalText;
+  /** Pages with data from it; none when the site leaves it out. */
+  pages: PageTab[];
+  url?: string;
+}
+
+export const MODPACK = { version: sourcesData.modpack, minecraft: sourcesData.minecraft };
+export const sourceFile = (id: SourceId): SourceFile => sourcesData.files[id];
+export const sourceUrl = ({ url, files }: SourceText): string | undefined => {
+  const { project } = sourceFile(files[0]);
+  return url ?? (project && `https://modrinth.com/project/${project}`);
+};
+
+/** Installed on top of the modpack. */
+export const ADDED_SOURCES: SourceText[] = [
+  {
+    name: 'Doctors AIO Series',
+    files: ['doctorsAio'],
+    text: {
+      en: 'Teams of the Tough Gyms, Hell Mode, Tough Triples and Hell Mode Triples modes. Only the Default mode is the modpack’s own.',
+      th: 'ทีมของโหมด Tough Gyms, Hell Mode, Tough Triples และ Hell Mode Triples ส่วนโหมด Default เท่านั้นที่เป็นของ modpack',
+    },
+    pages: ['trainers', 'builds'],
+  },
+  {
+    name: 'Cobbleworkers',
+    files: ['workers'],
+    url: 'https://modrinth.com/mod/cobbleworkers',
+    text: {
+      en: 'The jobs Pokémon do in a Pasture Block. Items they drop there come from the modpack.',
+      th: 'งานที่โปเกม่อนทำใน Pasture Block ส่วนของที่ดรอปใน Pasture Block เป็นของ modpack',
+    },
+    pages: ['drops'],
+  },
+  {
+    name: 'CobbledGacha + Doctors Cobbleverse Gacha',
+    files: ['gacha', 'doctorsGacha'],
+    url: 'https://modrinth.com/mod/cobbledgacha',
+    text: {
+      en: 'Everything marked as gacha, and the Koban Coin that Meowth drops.',
+      th: 'ทุกอย่างที่ขึ้นว่าได้จากกาชา และ Koban Coin ที่ดรอปจาก Meowth',
+    },
+    pages: ['legendary', 'builds', 'drops'],
+  },
+  {
+    name: 'Cobbleverse Thai',
+    files: ['thai'],
+    text: { en: 'Thai names of some items.', th: 'ชื่อไอเทมภาษาไทยบางส่วน' },
+    pages: ['drops', 'food', 'legendary'],
+  },
+  {
+    name: 'Doctors Farmable Legendary Items',
+    files: ['doctorsFarmable'],
+    text: {
+      en: 'Changes the rewards for beating some trainers again. The site shows the modpack’s own chances, so they will differ if you use it.',
+      th: 'ปรับของรางวัลเมื่อชนะเทรนเนอร์บางคนซ้ำ เว็บนี้แสดงโอกาสตาม modpack เดิม ถ้าลงแพ็กนี้ไว้ ตัวเลขจะไม่ตรงกัน',
+    },
+    pages: [],
+  },
+];
+
+export const PACK_SOURCES: SourceText[] = [
+  {
+    name: 'Cobblemon',
+    files: ['cobblemon'],
+    text: { en: 'Stats, moves, abilities, drops, spawns, items and the battle system.', th: 'ค่าพลัง ท่า อบิลิตี้ ของดรอป การเกิด ไอเทม และระบบต่อสู้' },
+    pages: ['spawns', 'builds', 'drops', 'food'],
+  },
+  {
+    name: 'COBBLEVERSE datapacks',
+    files: ['datapack', 'loot', 'johto', 'hoenn', 'sinnoh'],
+    url: MODPACK_URL,
+    text: { en: 'The modpack’s own changes to Pokémon and rewards, and the places of the four regions.', th: 'ส่วนที่ modpack ปรับโปเกม่อนและของรางวัลเอง และสถานที่ของทั้ง 4 ภาค' },
+    pages: ['spawns', 'legendary', 'drops', 'food'],
+  },
+  {
+    name: 'COBBLEVERSE RCT datapack',
+    files: ['trainers'],
+    url: MODPACK_URL,
+    text: { en: 'Names of the trainers, and their teams in the Default mode.', th: 'ชื่อเทรนเนอร์ และทีมในโหมด Default' },
+    pages: ['trainers', 'builds'],
+  },
+  {
+    name: 'Mega Showdown + ZA Megas',
+    files: ['megaShowdown', 'zaMega'],
+    text: { en: 'Mega Evolution, Gigantamax, Z-Moves, Tera and their items.', th: 'ร่าง Mega, Gigantamax, Z-Move, Tera และไอเทมที่ใช้' },
+    pages: ['forms', 'builds'],
+  },
+  {
+    name: 'LumyMon',
+    files: ['lumymon'],
+    text: { en: 'Altars, radars and the items that summon legendaries.', th: 'แท่นเรียก เรดาร์ และไอเทมเรียกตัวในตำนาน' },
+    pages: ['legendary'],
+  },
+  {
+    name: 'Legendary Monuments',
+    files: ['monuments'],
+    text: { en: 'More places of legendaries, and the Distortion World.', th: 'สถานที่ของตัวในตำนานเพิ่มเติม และ Distortion World' },
+    pages: ['legendary'],
+  },
+  {
+    name: 'Cobblemon Raid Dens',
+    files: ['raidDens'],
+    text: { en: 'Which legendaries can be raid bosses.', th: 'ตัวในตำนานตัวไหนเป็นบอสใน Raid Den ได้' },
+    pages: ['legendary'],
+  },
+  {
+    name: 'Cobbreeding',
+    files: ['breeding'],
+    text: { en: 'The Manaphy egg.', th: 'ไข่ Manaphy' },
+    pages: ['legendary'],
+  },
+  {
+    name: 'CobbleCuisine',
+    files: ['cuisine'],
+    text: { en: 'Extra ingredients and dishes that change spawns.', th: 'วัตถุดิบและอาหารเพิ่มเติมที่มีผลต่อการเกิด' },
+    pages: ['food'],
+  },
+  {
+    name: 'Cobblemon Pasture Loot',
+    files: ['pastureLoot'],
+    text: { en: 'Item drops of Pokémon kept in a Pasture Block.', th: 'ของดรอปจากโปเกม่อนที่เลี้ยงใน Pasture Block' },
+    pages: ['drops'],
+  },
+  {
+    name: 'Terralith',
+    files: ['terralith'],
+    url: 'https://modrinth.com/mod/terralith',
+    text: { en: 'Extra biomes that come with Hoenn.', th: 'ไบโอมเพิ่มเติมที่มาพร้อมภาค Hoenn' },
+    pages: ['legendary'],
+  },
+  {
+    name: 'Cobblemon Additions',
+    files: ['additions'],
+    text: { en: 'Buildings that some Pokémon spawn in.', th: 'สิ่งก่อสร้างที่โปเกม่อนบางตัวเกิด' },
+    pages: ['food'],
+  },
+  {
+    name: 'Vanilla Backport',
+    files: ['backport'],
+    text: { en: 'Biomes and blocks from newer versions of Minecraft.', th: 'ไบโอมและบล็อกจาก Minecraft เวอร์ชันใหม่กว่า' },
+    pages: ['food'],
+  },
+];
+
+export const OTHER_SOURCES: { name: string; url: string; text: LocalText }[] = [
+  {
+    name: 'LUMYVERSE',
+    url: 'https://www.lumyverse.com',
+    text: { en: 'The list of spawn places on the Spawns page, by the makers of the modpack.', th: 'ตารางจุดเกิดในหน้าคลัง จัดทำโดยผู้สร้าง modpack' },
+  },
+  {
+    name: 'PokéAPI',
+    url: 'https://pokeapi.co',
+    text: { en: 'Pokémon pictures, types and evolution lines.', th: 'รูป ธาตุ และสายวิวัฒนาการของโปเกม่อน' },
+  },
+  {
+    name: 'PokéPaste',
+    url: 'https://pokepast.es',
+    text: { en: 'Team lists published for Doctors AIO Series.', th: 'รายชื่อทีมที่เผยแพร่ของ Doctors AIO Series' },
+  },
+];

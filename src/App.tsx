@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { MessageSquare } from "lucide-react";
 import spawnsData from "./data/spawns.json";
 import trainersData from "./data/trainers.json";
 import evolutionData from "./data/evolution-chains.json";
@@ -20,6 +19,7 @@ import { BuildsPage } from "./pages/BuildsPage";
 import { TrainerScoutingPage } from "./pages/TrainerScoutingPage";
 import { SpecialFormsPage } from "./pages/SpecialFormsPage";
 import { LegendaryPage } from "./pages/LegendaryPage";
+import { AboutPage } from "./pages/AboutPage";
 import { TypeChartPage } from "./pages/TypeChartPage";
 import {
   placeMember,
@@ -33,9 +33,6 @@ const typedSpawns = spawnsData as SpawnEntry[];
 const typedTrainers = trainersData as TrainersDataset;
 const typedEvolutions = evolutionData as EvolutionDataset;
 
-const GITHUB_ISSUES_URL =
-  "https://github.com/bimuuu/bimuverse-tools/issues/new?title=%5BFeedback%5D%20";
-
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<PageTab>(() => {
     const params = new URLSearchParams(window.location.search);
@@ -47,6 +44,7 @@ export const App: React.FC = () => {
     if (tab === "food") return "food";
     if (tab === "trainers") return "trainers";
     if (tab === "type-chart") return "type-chart";
+    if (tab === "about") return "about";
     return "spawns";
   });
 
@@ -201,13 +199,18 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0 });
   };
 
+  const handleOpenPage = (tab: PageTab) => {
+    setActiveTab(tab);
+    window.scrollTo({ top: 0 });
+  };
+
   const t = translations[lang];
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
       <Header
         activeTab={activeTab}
-        onTabChange={setActiveTab}
+        onTabChange={handleOpenPage}
         lang={lang}
         onLangChange={setLang}
         t={t}
@@ -307,6 +310,8 @@ export const App: React.FC = () => {
             lang={lang}
             t={t}
           />
+        ) : activeTab === "about" ? (
+          <AboutPage onOpenPage={handleOpenPage} lang={lang} t={t} />
         ) : (
           <TypeChartPage
             spawns={typedSpawns}
@@ -318,16 +323,14 @@ export const App: React.FC = () => {
 
       <footer className="border-t border-slate-800/80 bg-slate-950/90">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
-          <span className="text-xs text-slate-500">{t.appTitle}</span>
-          <a
-            href={GITHUB_ISSUES_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-emerald-500/50 hover:bg-slate-800 hover:text-emerald-200"
+          <span className="text-xs text-slate-400">{t.appTitle}</span>
+          <button
+            type="button"
+            onClick={() => handleOpenPage("about")}
+            className="min-h-8 text-xs font-medium text-slate-400 underline-offset-4 hover:text-slate-200 hover:underline cursor-pointer"
           >
-            <MessageSquare className="h-3.5 w-3.5" />
-            <span>{t.feedbackLabel}</span>
-          </a>
+            {t.aboutLabel}
+          </button>
         </div>
       </footer>
     </div>

@@ -502,8 +502,30 @@ export interface Translations {
     limits: string;
   };
 
-  // Footer
+  // Header
   feedbackLabel: string;
+  /** Where there is little room. */
+  feedbackShort: string;
+  aboutLabel: string;
+
+  about: {
+    title: string;
+    subtitle: string;
+    basedOn: (modpack: string, minecraft: string) => string;
+    addedTitle: string;
+    addedText: string;
+    usedIn: string;
+    notUsed: string;
+    /** Shown instead of a link when the file has no public page that we know of. */
+    file: string;
+    packTitle: string;
+    packText: string;
+    otherTitle: string;
+    otherText: string;
+    feedbackTitle: string;
+    feedbackText: string;
+    fanMade: string;
+  };
 }
 
 const RARITY_TH_MAP: Record<string, string> = {
@@ -1129,6 +1151,26 @@ const th: Translations = {
   },
 
   feedbackLabel: "แจ้งปัญหา / เสนอแนะ",
+  feedbackShort: "แจ้งปัญหา",
+  aboutLabel: "ที่มาข้อมูล",
+
+  about: {
+    title: "ข้อมูลในเว็บนี้มาจากไหน",
+    subtitle: "ส่วนใหญ่อ่านจากไฟล์ของ modpack COBBLEVERSE โดยตรง แต่บางส่วนมาจากส่วนเสริมที่ลงเพิ่มเอง",
+    basedOn: (modpack, minecraft) => `อ้างอิง COBBLEVERSE ${modpack} · Minecraft ${minecraft}`,
+    addedTitle: "ส่วนเสริมที่ลงเพิ่มเอง",
+    addedText: "ไม่ได้มากับ COBBLEVERSE ถ้าเกมหรือเซิร์ฟเวอร์ของคุณไม่ได้ลงไว้ จะไม่มีสิ่งเหล่านี้",
+    usedIn: "ใช้ในหน้า",
+    notUsed: "ยังไม่รวมในเว็บ",
+    file: "ไฟล์",
+    packTitle: "มากับ COBBLEVERSE",
+    packText: "ลง modpack แล้วมีครบทุกอย่างในรายการนี้",
+    otherTitle: "มาจากนอกเกม",
+    otherText: "เว็บไซต์ที่ใช้เสริมส่วนที่ไม่ได้อ่านจากไฟล์เกม",
+    feedbackTitle: "เจอข้อมูลไม่ตรง หรืออยากให้เพิ่มอะไร",
+    feedbackText: "บอกชื่อโปเกม่อนหรือหน้าที่เจอ พร้อมเวอร์ชัน modpack ที่เล่น จะช่วยให้แก้ได้เร็วขึ้น",
+    fanMade: "เว็บนี้ทำโดยผู้เล่น ไม่ใช่เว็บทางการของ COBBLEVERSE, Cobblemon หรือ Pokémon",
+  },
 };
 
 const en: Translations = {
@@ -1701,6 +1743,26 @@ const en: Translations = {
   },
 
   feedbackLabel: "Report Issue / Feedback",
+  feedbackShort: "Feedback",
+  aboutLabel: "Data sources",
+
+  about: {
+    title: "Where the data comes from",
+    subtitle: "Most of it is read straight from the files of the COBBLEVERSE modpack, but some comes from add-ons installed on top",
+    basedOn: (modpack, minecraft) => `Based on COBBLEVERSE ${modpack} · Minecraft ${minecraft}`,
+    addedTitle: "Added on top of the modpack",
+    addedText: "These do not come with COBBLEVERSE. If your game or server does not have them, you will not find these things there",
+    usedIn: "Used in",
+    notUsed: "Not included on this site",
+    file: "File",
+    packTitle: "Part of COBBLEVERSE",
+    packText: "Installing the modpack gives you everything in this list",
+    otherTitle: "From outside the game",
+    otherText: "Websites that fill in what is not read from the game's files",
+    feedbackTitle: "Something wrong or missing?",
+    feedbackText: "Tell us the Pokémon or page, and the modpack version you play, so it can be fixed faster",
+    fanMade: "Made by a player. Not an official site of COBBLEVERSE, Cobblemon or Pokémon",
+  },
 };
 
 export const translations: Record<Language, Translations> = { th, en };
