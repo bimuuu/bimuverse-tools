@@ -109,12 +109,10 @@ export interface Translations {
   // Special Forms Page
   formsTitle: string;
   formsSubtitle: string;
+  formsFilterLabel: string;
   formsFilters: Record<"mega" | "gmax" | "zmove", string>;
-  formsCount: (count: number) => string;
-  formsBack: string;
   formsViewSpawn: string;
   formsViewDetail: string;
-  formsNone: string;
   formsNoneShort: string;
   formsGeneralTitle: string;
   formsGeneralItems: string[];
@@ -398,12 +396,10 @@ const th: Translations = {
 
   formsTitle: "ร่างพิเศษ",
   formsSubtitle: "ค้นหาว่าโปเกม่อนตัวไหนมี Mega, Gigantamax หรือ Z-Move เฉพาะตัว และแรงขึ้นแค่ไหน",
+  formsFilterLabel: "ร่างพิเศษ",
   formsFilters: { mega: "Mega / Primal", gmax: "Gigantamax", zmove: "Z-Move เฉพาะตัว" },
-  formsCount: (count) => `${count} ตัว`,
-  formsBack: "กลับไปรายการ",
   formsViewSpawn: "ดูจุดเกิด",
   formsViewDetail: "ดูร่างพิเศษ",
-  formsNone: "ตัวนี้ไม่มี Mega, Gigantamax หรือ Z-Move เฉพาะตัว",
   formsNoneShort: "ไม่มีร่างพิเศษเฉพาะตัว",
   formsGeneralTitle: "สิ่งที่โปเกม่อนแทบทุกตัวใช้ได้",
   formsGeneralItems: [
@@ -662,12 +658,10 @@ const en: Translations = {
 
   formsTitle: "Special Forms",
   formsSubtitle: "See which Pokémon have a Mega, Gigantamax or signature Z-Move, and how much stronger they get",
+  formsFilterLabel: "Special form",
   formsFilters: { mega: "Mega / Primal", gmax: "Gigantamax", zmove: "Signature Z-Move" },
-  formsCount: (count) => `${count} Pokémon`,
-  formsBack: "Back to list",
   formsViewSpawn: "View spawns",
   formsViewDetail: "View special forms",
-  formsNone: "This Pokémon has no Mega, Gigantamax or signature Z-Move",
   formsNoneShort: "No special form of its own",
   formsGeneralTitle: "What almost every Pokémon can use",
   formsGeneralItems: [

@@ -7,13 +7,22 @@ import { PokemonDetail } from './PokemonDetail';
 
 interface PokemonDetailModalProps {
   pokemon: SpawnEntry;
+  /** Open on the first special form instead of the normal one. */
+  startOnSpecial?: boolean;
   onClose: () => void;
   onTypeClick: (type: PokemonType) => void;
   lang: Language;
   t: Translations;
 }
 
-export const PokemonDetailModal: React.FC<PokemonDetailModalProps> = ({ pokemon, onClose, onTypeClick, lang, t }) => {
+export const PokemonDetailModal: React.FC<PokemonDetailModalProps> = ({
+  pokemon,
+  startOnSpecial,
+  onClose,
+  onTypeClick,
+  lang,
+  t,
+}) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -55,6 +64,7 @@ export const PokemonDetailModal: React.FC<PokemonDetailModalProps> = ({ pokemon,
           key={pokemon.id}
           pokemon={pokemon}
           special={getSpecialForms(pokemon.dexId)}
+          startOnSpecial={startOnSpecial}
           onTypeClick={onTypeClick}
           lang={lang}
           t={t}

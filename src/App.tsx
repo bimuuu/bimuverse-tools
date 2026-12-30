@@ -106,12 +106,6 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleOpenForms = (dexId: number) => {
-    setFormsDexId(dexId);
-    setActiveTab("forms");
-    window.scrollTo({ top: 0 });
-  };
-
   const t = translations[lang];
 
   return (
@@ -134,7 +128,6 @@ export const App: React.FC = () => {
             selectedType={spawnTypeFilter}
             onTypeChange={setSpawnTypeFilter}
             onJumpToPokemon={handleJumpToPokemon}
-            onOpenForms={handleOpenForms}
             detailDexId={spawnDetailId}
             onDetailChange={setSpawnDetailId}
             lang={lang}

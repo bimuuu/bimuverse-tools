@@ -15,6 +15,7 @@ import {
   getPokemonCategories,
 } from "../utils/pokemonCategories";
 import { getEvolutionChain } from "../utils/evolution";
+import { normalizeName } from "../utils/searchName";
 import { SpawnCard } from "../components/spawn/SpawnCard";
 import { PokemonDetailModal } from "../components/pokemon/PokemonDetailModal";
 import { EvolutionModal } from "../components/EvolutionModal";
@@ -27,7 +28,6 @@ interface SpawnLookupPageProps {
   selectedType: PokemonType | "";
   onTypeChange: (type: PokemonType | "") => void;
   onJumpToPokemon: (name: string) => void;
-  onOpenForms: (dexId: number) => void;
   /** Pokémon whose details are open, if any. */
   detailDexId: number | null;
   onDetailChange: (dexId: number | null) => void;
@@ -44,13 +44,6 @@ const RARITY_ORDER = [
   "Mythical",
 ];
 const PAGE_SIZE = 48;
-const normalizeName = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/é/g, "e")
-    .replace(/♀/g, "f")
-    .replace(/♂/g, "m")
-    .replace(/[\s.:'’-]/g, "");
 const GENERATIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 
 export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
@@ -61,7 +54,6 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   selectedType,
   onTypeChange,
   onJumpToPokemon,
-  onOpenForms,
   detailDexId,
   onDetailChange,
   lang,
@@ -73,6 +65,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<
     PokemonCategory | ""
   >("");
+  const [detailOnSpecial, setDetailOnSpecial] = useState(false);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [evoModal, setEvoModal] = useState<{
     root: EvolutionNode;
@@ -163,6 +156,11 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
     setSelectedCondition("");
     onTypeChange("");
     setSelectedCategory("");
+  };
+
+  const openDetail = (dexId: number, onSpecial: boolean) => {
+    setDetailOnSpecial(onSpecial);
+    onDetailChange(dexId);
   };
 
   const shown = filtered.slice(0, visibleCount);
@@ -492,8 +490,8 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
                   setEvoModal({ root, currentName })
                 }
                 onTypeClick={(type) => onTypeChange(type)}
-                onOpenForms={onOpenForms}
-                onOpenDetail={onDetailChange}
+                onOpenForms={(dexId) => openDetail(dexId, true)}
+                onOpenDetail={(dexId) => openDetail(dexId, false)}
                 t={t}
               />
             ))}
@@ -533,6 +531,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
       {detailPokemon && (
         <PokemonDetailModal
           pokemon={detailPokemon}
+          startOnSpecial={detailOnSpecial}
           onClose={() => onDetailChange(null)}
           onTypeClick={(type) => {
             onDetailChange(null);
