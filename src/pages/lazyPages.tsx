@@ -57,5 +57,6 @@ export const TypeChartPage = lazyPage('type-chart', () => import('./TypeChartPag
 export const DropsPage = lazyPage('drops', () => import('./DropsPage').then((m) => m.DropsPage), loadSpawns);
 export const FoodPage = lazyPage('food', () => import('./FoodPage').then((m) => m.FoodPage), loadSpawns);
 export const ItemsPage = lazyPage('items', () => import('./ItemsPage').then((m) => m.ItemsPage), loadSpawns);
+export const BerriesPage = lazyPage('berries', () => import('./BerriesPage').then((m) => m.BerriesPage), loadNothing);
 export const MoneyPage = lazyPage('money', () => import('./MoneyPage').then((m) => m.MoneyPage), loadTrainers);
 export const AboutPage = lazyPage('about', () => import('./AboutPage').then((m) => m.AboutPage), loadNothing);

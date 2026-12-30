@@ -1,7 +1,7 @@
 import type { ItemWayKind } from '../utils/itemFinder';
 import type { ShinyMethodId } from "../utils/shiny";
 import type { CatchTipId } from "../utils/catching";
-import type { BallNeed, CatchCondition, CatchHp, CatchStatus, DropsData, DropTableEntry, MoneyCalc, MoneyView } from "../types";
+import type { BallNeed, BerryUse, CatchCondition, CatchHp, CatchStatus, DropsData, DropTableEntry, MoneyCalc, MoneyView } from "../types";
 import type { SellGroup } from "../utils/money";
 import type { MoneyStage, MoneyUnit } from "../utils/money";
 import type { DropGroup, DropWay } from "../utils/drops";
@@ -43,6 +43,7 @@ export interface Translations {
   navGroups: Record<NavGroup, string>;
   navBuilds: string;
   navDrops: string;
+  navBerries: string;
   navMoney: string;
   navItems: string;
   navFood: string;
@@ -340,6 +341,51 @@ export interface Translations {
     parts: (n: number) => string;
     more: (n: number) => string;
     tmOf: (move: string) => string;
+    rules: string[];
+  };
+  berries: {
+    title: string;
+    subtitle: string;
+    /** Shortcut from the Item finder. */
+    open: string;
+    search: string;
+    useLabel: string;
+    uses: Record<BerryUse, string>;
+    count: (n: number) => string;
+    noResults: string;
+    noResultsHint: string;
+    pickWild: string;
+    anyBiome: string;
+    buy: (price: string) => string;
+    getTitle: string;
+    crossTitle: (n: number) => string;
+    sideBySide: string;
+    fromWild: string;
+    fromShop: string;
+    fromStep: (n: number) => string;
+    newBerry: string;
+    noMulch: string;
+    withSurprise: string;
+    about: (time: string) => string;
+    duration: (minutes: number) => string;
+    otherPairs: (n: number) => string;
+    alsoCross: (n: number) => string;
+    growTitle: string;
+    first: string;
+    again: string;
+    amount: string;
+    bestBiomes: (amount: string) => string;
+    sameBiomes: string;
+    mulchTitle: string;
+    goals: Record<"fast" | "more" | "cross", string>;
+    growth: (first: string, again: string) => string;
+    rich: (most: number) => string;
+    surprise: string;
+    elsewhere: string;
+    usesTitle: string;
+    baitTitle: string;
+    bait: { type: (type: string) => string; egg: (group: string) => string; ev: (stat: string) => string };
+    crossesInto: (n: number) => string;
     rules: string[];
   };
   money: {
@@ -1024,6 +1070,7 @@ const th: Translations = {
   navGroups: { pokemon: "โปเกม่อน", battle: "ต่อสู้", items: "หาของ" },
   navBuilds: "จัดเซ็ต",
   navDrops: "ของดรอป",
+  navBerries: "เบอร์รี่",
   navMoney: "หาเงิน",
   navItems: "หาไอเทม",
   navFood: "อาหาร",
@@ -1385,6 +1432,58 @@ const th: Translations = {
       "ลำดับที่แนะนำ: คราฟต์หรือซื้อ → ได้แน่นอน → โอกาสสูงสุด",
       "ของในสถานที่: เก็บได้ครั้งเดียว ถ้าหมดต้องหาที่ใหม่",
       "ราคา: ต่อ 1 ชิ้น",
+    ],
+  },
+  berries: {
+    title: "เบอร์รี่",
+    subtitle: "เลือกเบอร์รี่ แล้วดูว่าหาได้ที่ไหน ต้องผสมอะไร และปลูกอย่างไรให้คุ้ม",
+    open: "วิธีผสมและปลูก",
+    search: "ค้นหาชื่อหรือผลของเบอร์รี่...",
+    useLabel: "ใช้ทำอะไร",
+    uses: { heal: "ฟื้น HP", status: "แก้สถานะ", pp: "ฟื้น PP", resist: "ลดดาเมจตามธาตุ", battle: "ช่วยตอนสู้", ev: "ลด EV", cook: "ทำอาหาร" },
+    count: (n) => `${n} ชนิด`,
+    noResults: "ไม่พบเบอร์รี่",
+    noResultsHint: "ลองคำอื่น หรือล้างตัวกรอง",
+    pickWild: "เก็บจากต้นในธรรมชาติ",
+    anyBiome: "ได้ทุกไบโอม",
+    buy: (price) => `ซื้อ ${price}`,
+    getTitle: "วิธีได้มา",
+    crossTitle: (n) => `ผสม ${n} ขั้น`,
+    sideBySide: "ปลูก 2 ต้นนี้ติดกัน",
+    fromWild: "เก็บในป่า",
+    fromShop: "ซื้อได้",
+    fromStep: (n) => `จากขั้น ${n}`,
+    newBerry: "มีโอกาสได้",
+    noMulch: "ไม่ใส่ปุ๋ย",
+    withSurprise: "ใส่ Surprise Mulch ทั้งคู่",
+    about: (time) => `ราว ${time}`,
+    duration: (m) => (m < 60 ? `${m} นาที` : `${Math.floor(m / 60)} ชม.${m % 60 ? ` ${m % 60} นาที` : ""}`),
+    otherPairs: (n) => `คู่อื่นที่ผสมได้ (${n})`,
+    alsoCross: (n) => `ผสมเองก็ได้ (${n} คู่)`,
+    growTitle: "ปลูกให้คุ้ม",
+    first: "เก็บครั้งแรก",
+    again: "ครั้งต่อไปทุก",
+    amount: "ได้ต่อครั้ง (ผล)",
+    bestBiomes: (amount) => `ปลูกในไบโอมนี้ได้ ${amount} ผล`,
+    sameBiomes: "ไบโอมเดียวกับที่เก็บได้ในธรรมชาติ",
+    mulchTitle: "เลือกปุ๋ยตามเป้าหมาย",
+    goals: { fast: "อยากให้โตเร็ว", more: "อยากได้หลายผล", cross: "อยากผสมให้ติด" },
+    growth: (first, again) => `ครั้งแรก ${first} ต่อไปทุก ${again} ใช้ได้ 5 รอบ`,
+    rich: (most) => `เพิ่ม 1–2 ผล สูงสุด ${most} ผล ใช้ได้ 5 รอบ`,
+    surprise: "โอกาสผสมเพิ่ม 4 เท่า ใช้ได้ 3 รอบ",
+    elsewhere: "ปลูกนอกไบโอมข้างบน ใส่ปุ๋ยนี้แทนได้ผลเท่ากัน:",
+    usesTitle: "เอาไปใช้อะไร",
+    baitTitle: "ใส่ใน Poké Snack หรือ Poké Bait",
+    bait: { type: (type) => `โปเกม่อนธาตุ${type}มามากขึ้น`, egg: (group) => `โปเกม่อนกลุ่มไข่ ${group} มามากขึ้น`, ev: (stat) => `โปเกม่อนที่ให้ EV ${stat} มามากขึ้น` },
+    crossesInto: (n) => `ผสมต่อเป็นผลอื่น (${n})`,
+    rules: [
+      "ปลูก: ใช้เบอร์รี่กับดินที่พรวนแล้ว เก็บผลแล้วต้นยังอยู่ และออกผลใหม่ได้เรื่อย ๆ",
+      "ผสม: วาง 2 ต้นให้ด้านข้างติดกัน แนวทแยงไม่นับ แยกจากต้นอื่นเพื่อไม่ให้ได้ผลที่ไม่ต้องการ",
+      "โอกาสผสม: ต้นละ 12.5% ต่อรอบ ใส่ Surprise Mulch เป็น 50%",
+      "ปุ๋ย: ใส่ได้ทีละชนิด และต้องใส่ก่อนต้นออกดอก",
+      "เวลา: ต้นโตเมื่อมีผู้เล่นอยู่ใกล้ ถ้าไปไกลจะแทบไม่โต",
+      "Bone Meal: ช่วยให้โตขึ้นทีละขั้น แต่ไม่ติดทุกครั้ง",
+      "เก็บอัตโนมัติ: โปเกม่อนธาตุพืชใน Pasture Block ช่วยเก็บได้ (ส่วนเสริม Cobbleworkers)",
     ],
   },
   money: {
@@ -2220,6 +2319,7 @@ const en: Translations = {
   navGroups: { pokemon: "Pokémon", battle: "Battle", items: "Items" },
   navBuilds: "Builds",
   navDrops: "Drops",
+  navBerries: "Berries",
   navMoney: "Money",
   navItems: "Item finder",
   navFood: "Food",
@@ -2584,6 +2684,58 @@ const en: Translations = {
       "Recommended order: craft or buy → certain → highest chance",
       "Items in structures: can be taken once, then look for another place",
       "Prices: for one item",
+    ],
+  },
+  berries: {
+    title: "Berries",
+    subtitle: "Pick a berry to see where to find it, what to cross, and how to grow it well",
+    open: "How to cross and grow it",
+    search: "Search by name or effect...",
+    useLabel: "What is it for?",
+    uses: { heal: "Heal HP", status: "Cure status", pp: "Restore PP", resist: "Halve type damage", battle: "Boost in battle", ev: "Lower EVs", cook: "Cooking" },
+    count: (n) => (n === 1 ? "1 berry" : `${n} berries`),
+    noResults: "No berries found",
+    noResultsHint: "Try another word or reset the filters",
+    pickWild: "Pick it from wild plants",
+    anyBiome: "Any biome",
+    buy: (price) => `Buy for ${price}`,
+    getTitle: "How to get it",
+    crossTitle: (n) => (n === 1 ? "Cross 2 berries" : `Cross in ${n} steps`),
+    sideBySide: "Plant these two side by side",
+    fromWild: "Wild",
+    fromShop: "Shop",
+    fromStep: (n) => `Step ${n}`,
+    newBerry: "Chance to get",
+    noMulch: "No mulch",
+    withSurprise: "Surprise Mulch on both",
+    about: (time) => `about ${time}`,
+    duration: (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}`),
+    otherPairs: (n) => `Other pairs that work (${n})`,
+    alsoCross: (n) => `Or cross it yourself (${n === 1 ? "1 pair" : `${n} pairs`})`,
+    growTitle: "Grow it well",
+    first: "First harvest",
+    again: "Then every",
+    amount: "Berries each time",
+    bestBiomes: (amount) => `${amount} berries when planted here`,
+    sameBiomes: "The same biomes where it grows wild",
+    mulchTitle: "Pick a mulch by goal",
+    goals: { fast: "Grow faster", more: "More berries", cross: "Easier crossing" },
+    growth: (first, again) => `First after ${first}, then every ${again}. Lasts 5 harvests`,
+    rich: (most) => `1–2 more, up to ${most}. Lasts 5 harvests`,
+    surprise: "4 times the chance. Lasts 3 harvests",
+    elsewhere: "Outside the biomes above, these mulches work just as well:",
+    usesTitle: "What it is used for",
+    baitTitle: "In a Poké Snack or Poké Bait",
+    bait: { type: (type) => `More ${type}-type Pokémon`, egg: (group) => `More Pokémon of the ${group} egg group`, ev: (stat) => `More Pokémon that give ${stat} EVs` },
+    crossesInto: (n) => `Crosses into other berries (${n})`,
+    rules: [
+      "Planting: Use a berry on farmland. The plant stays after you pick it and keeps giving berries",
+      "Crossing: Put two plants next to each other, not diagonally. Keep other berries away so you get the one you want",
+      "Crossing chance: 12.5% per plant each harvest, 50% with Surprise Mulch",
+      "Mulch: One kind at a time, added before the plant flowers",
+      "Time: Plants grow while a player is near. Far away they almost stop",
+      "Bone Meal: Moves the plant on by one stage, but not every time",
+      "Automatic picking: Grass-type Pokémon in a Pasture Block pick berries (Cobbleworkers, an add-on)",
     ],
   },
   money: {

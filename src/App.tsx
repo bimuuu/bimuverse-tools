@@ -30,6 +30,7 @@ import {
   DropsPage,
   FoodPage,
   ItemsPage,
+  BerriesPage,
   MoneyPage,
   AboutPage,
 } from "./pages/lazyPages";
@@ -38,7 +39,7 @@ import { listenToHistory, syncAddress } from "./utils/pageHistory";
 import { getPageLabels } from "./utils/pages";
 import { ScrollTopButton } from "./components/ScrollTopButton";
 import { readMoney, writeMoney } from "./utils/money";
-import { OpenCatchingContext, OpenItemContext } from "./utils/openItem";
+import { OpenBerryContext, OpenCatchingContext, OpenItemContext } from "./utils/openItem";
 import {
   readJourney,
   saveJourney,
@@ -57,7 +58,7 @@ import {
 } from "./utils/team";
 
 
-const TABS: PageTab[] = ["spawns", "forms", "legendary", "shiny", "breeding", "evolution", "catching", "journey", "builds", "trainers", "raid", "type-chart", "drops", "food", "items", "money", "about"];
+const TABS: PageTab[] = ["spawns", "forms", "legendary", "shiny", "breeding", "evolution", "catching", "journey", "builds", "trainers", "raid", "type-chart", "drops", "food", "items", "berries", "money", "about"];
 
 const readTab = (params: URLSearchParams): PageTab =>
   TABS.find((tab) => tab === params.get("tab")) ?? "spawns";
@@ -73,6 +74,9 @@ const readDrops = (params: URLSearchParams): DropsSelection => ({
 
 const readItem = (params: URLSearchParams): string | null =>
   params.get("tab") === "items" ? params.get("item") : null;
+
+const readBerry = (params: URLSearchParams): string | null =>
+  params.get("tab") === "berries" ? params.get("item") : null;
 
 const readFood = (params: URLSearchParams): FoodSelection =>
   params.get("tab") !== "food"
@@ -147,6 +151,9 @@ const App: React.FC = () => {
   // Item whose ways are open on the item page
   const [itemId, setItemId] = useState(() => readItem(initial));
 
+  // Berry whose window is open on the berries page
+  const [berryId, setBerryId] = useState(() => readBerry(initial));
+
   const [money, setMoney] = useState<MoneySelection>(() =>
     readMoney(initial),
   );
@@ -178,6 +185,7 @@ const App: React.FC = () => {
         if (tab === "raid") setRaid(readRaid(params));
         if (tab === "drops") setDrops(readDrops(params));
         if (tab === "items") setItemId(readItem(params));
+        if (tab === "berries") setBerryId(readBerry(params));
         if (tab === "money") setMoney(readMoney(params));
         if (tab === "food") setFood(readFood(params));
         if (tab === "trainers") setTrainerId(params.get("trainer") || "");
@@ -228,6 +236,9 @@ const App: React.FC = () => {
     if (activeTab === "items" && itemId) {
       params.set("item", itemId);
     }
+    if (activeTab === "berries" && berryId) {
+      params.set("item", berryId);
+    }
     if (activeTab === "money") {
       writeMoney(params, money);
     }
@@ -241,7 +252,7 @@ const App: React.FC = () => {
       params.set("trainer", trainerId);
     }
     syncAddress(`${window.location.pathname}?${params.toString()}`);
-  }, [activeTab, filters, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, journey, raid, builds, drops, food, itemId, money, trainerId]);
+  }, [activeTab, filters, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, journey, raid, builds, drops, food, itemId, berryId, money, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setFilters((all) => ({ ...all, spawns: { type } }));
@@ -321,6 +332,12 @@ const App: React.FC = () => {
     window.scrollTo({ top: 0 });
   };
 
+  const handleOpenBerry = (id: string) => {
+    setBerryId(id);
+    setActiveTab("berries");
+    window.scrollTo({ top: 0 });
+  };
+
   const handleFindFood = (dexId: number, form?: string) => {
     closeDetails();
     setFood({ dexId, form });
@@ -360,6 +377,7 @@ const App: React.FC = () => {
 
       <FiltersContext.Provider value={filtersContext}>
       <OpenItemContext.Provider value={handleOpenItem}>
+      <OpenBerryContext.Provider value={handleOpenBerry}>
       <OpenCatchingContext.Provider value={handleOpenCatching}>
       <main className="flex-1 pb-12">
         <PageBoundary key={activeTab} t={t}>
@@ -448,6 +466,14 @@ const App: React.FC = () => {
               handleOpenPage("money");
             }}
             onOpenLegendary={handleOpenLegendary}
+            lang={lang}
+            t={t}
+          />
+        ) : activeTab === "berries" ? (
+          <BerriesPage
+            selectedId={berryId}
+            onSelect={setBerryId}
+            onOpenFood={() => handleOpenPage("food")}
             lang={lang}
             t={t}
           />
@@ -546,6 +572,7 @@ const App: React.FC = () => {
         </PageBoundary>
       </main>
       </OpenCatchingContext.Provider>
+      </OpenBerryContext.Provider>
       </OpenItemContext.Provider>
       </FiltersContext.Provider>
       <ScrollTopButton label={t.backToTop} />

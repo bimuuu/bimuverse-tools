@@ -22,7 +22,7 @@
     select {
       font-size: 16px !important;
     }
-    summary {
+    summary:not([class*='min-h-']) {
       padding-block: 0.625rem;
       margin-block: -0.625rem;
     }

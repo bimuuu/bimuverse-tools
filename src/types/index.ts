@@ -3,7 +3,7 @@ export type Language = 'th' | 'en';
 /** Menus of the header. */
 export type NavGroup = 'pokemon' | 'battle' | 'items';
 
-export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'catching' | 'journey' | 'raid' | 'trainers' | 'type-chart' | 'about';
+export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'berries' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'catching' | 'journey' | 'raid' | 'trainers' | 'type-chart' | 'about';
 
 export type PokemonType =
   | 'normal'
@@ -559,6 +559,46 @@ export interface MoneyItem {
   price: number;
   /** Things sold for less when they are not put together. */
   from?: [id: string, count: number][];
+}
+
+export type BerryUse = 'heal' | 'status' | 'pp' | 'resist' | 'battle' | 'ev' | 'cook';
+
+export interface Berry {
+  id: string;
+  name: string;
+  th?: string;
+  desc: string;
+  descTh?: string;
+  use: BerryUse;
+  /** PNG in base64. */
+  img: string;
+  /** Grows by itself in any biome, or only in those it prefers. */
+  wild?: 'any' | 'some';
+  shop?: { price: number } & LocalText;
+  /** The biomes it prefers; index in `biomeSets`. */
+  biomes: number;
+  yield: [min: number, max: number];
+  /** The most one plant can carry. */
+  most: number;
+  /** Average minutes to the first harvest and between later ones: without and with Growth Mulch. */
+  first: [number, number];
+  again: [number, number];
+  /** Mulches that make up for a biome it does not prefer. */
+  mulches: string[];
+  /** What it turns into next to another berry. */
+  mixes?: [partner: string, result: string][];
+  made?: [id: string, name: string][];
+  bait?: { type?: PokemonType[]; egg?: string[]; ev?: ('hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe')[] };
+}
+
+/** public/data/berries.json */
+export interface BerriesData {
+  berries: Berry[];
+  biomes: Record<string, { name: string; th?: string }>;
+  biomeSets: number[][];
+  mulches: Record<string, { name: string; th?: string }>;
+  /** Chance per plant and harvest that a crossing works. */
+  mix: { chance: number; surprise: number };
 }
 
 /** public/data/money.json */

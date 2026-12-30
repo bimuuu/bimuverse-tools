@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
+  Cherry,
   ChevronDown,
   Coins,
   Compass,
@@ -75,6 +76,7 @@ const GROUPS: { id: NavGroup; pages: Page[] }[] = [
       { id: "drops", icon: Package, activeClass: "bg-lime-400" },
       { id: "food", icon: Utensils, activeClass: "bg-pink-400" },
       { id: "items", icon: PackageSearch, activeClass: "bg-amber-300" },
+      { id: "berries", icon: Cherry, activeClass: "bg-blue-400" },
       { id: "money", icon: Coins, activeClass: "bg-emerald-400" },
     ],
   },

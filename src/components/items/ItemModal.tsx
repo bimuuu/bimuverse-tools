@@ -1,7 +1,8 @@
-import React, { useMemo } from 'react';
-import { ChevronDown, Coins, Egg, GitBranch } from 'lucide-react';
+import React, { useContext, useMemo } from 'react';
+import { Cherry, ChevronDown, Coins, Egg, GitBranch } from 'lucide-react';
 import { getItemWays, getUsedIn } from '../../utils/itemFinder';
 import { useMoney } from '../../utils/pokemonDetails';
+import { OpenBerryContext } from '../../utils/openItem';
 import { Modal } from '../Modal';
 import { PokemonSprite } from '../TypeBadge';
 import { WayDetails, partName, type WayTexts } from './WayDetails';
@@ -27,6 +28,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ id, texts, onClose, onOpen
   const i = t.items;
   const item = data.items[id];
   const [best, ...others] = useMemo(() => getItemWays(data, item), [data, item]);
+  const openBerry = useContext(OpenBerryContext);
   const sellPrice = useMoney().data?.items[id]?.price;
   const usedIn = useMemo(() => getUsedIn(data, id), [data, id]);
   const desc = id.startsWith('tm:') ? i.tmOf(item.name.slice(3)) : (lang === 'th' && item.descTh) || item.desc;
@@ -42,12 +44,20 @@ export const ItemModal: React.FC<ItemModalProps> = ({ id, texts, onClose, onOpen
           {desc && <p className="mt-1 text-sm leading-relaxed text-slate-300">{desc}</p>}
           {id.startsWith('cobblemon_expeditions:') && <p className="mt-1 text-xs text-slate-400">{i.expeditionNote}</p>}
           {sellPrice && <p className="mt-1 text-xs text-emerald-300">{t.money.sells(i.price(sellPrice))}</p>}
-          {item.shops && (
-            <button type="button" onClick={() => onOpenMoney(item.shops![0][1], id)} className={`mt-2 ${CHIP}`}>
-              <Coins className="h-3.5 w-3.5 text-emerald-300" />
-              {t.money.earn}
-            </button>
-          )}
+          <div className="mt-2 flex flex-wrap gap-1.5 empty:hidden">
+            {item.grow && id.endsWith('_berry') && (
+              <button type="button" onClick={() => openBerry(id)} className={CHIP}>
+                <Cherry className="h-3.5 w-3.5 text-blue-300" />
+                {t.berries.open}
+              </button>
+            )}
+            {item.shops && (
+              <button type="button" onClick={() => onOpenMoney(item.shops![0][1], id)} className={CHIP}>
+                <Coins className="h-3.5 w-3.5 text-emerald-300" />
+                {t.money.earn}
+              </button>
+            )}
+          </div>
         </div>
 
         {best ? (
