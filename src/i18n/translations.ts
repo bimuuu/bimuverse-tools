@@ -1,3 +1,6 @@
+import type { DropsData, DropTableEntry } from "../types";
+import type { DropGroup, DropWay } from "../utils/drops";
+import type { PastureJobKind } from "./pastureJobs";
 import type {
   Language,
   MoveCategory,
@@ -14,6 +17,7 @@ export interface Translations {
   navSpawns: string;
   navForms: string;
   navBuilds: string;
+  navDrops: string;
   navTrainers: string;
   navTypeChart: string;
 
@@ -216,6 +220,49 @@ export interface Translations {
   evolutionLineLabel: string;
 
   // Builds Page
+  drops: {
+    title: string;
+    subtitle: string;
+    views: Record<"items" | "jobs", string>;
+    search: string;
+    groupLabel: string;
+    groups: Record<DropGroup, string>;
+    wayLabel: string;
+    ways: Record<DropWay, string>;
+    count: (shown: number, total: number) => string;
+    noItems: string;
+    noItemsHint: string;
+    best: string;
+    sources: (n: number) => string;
+    defeatOnly: string;
+    jobOnly: string;
+    item: string;
+    perHour: string;
+    pieces: (n: string) => string;
+    perRound: (chance: string) => string;
+    perRoundShort: string;
+    onDefeat: (chance: string, n: string) => string;
+    notInPasture: string;
+    noPastureNote: string;
+    none: string;
+    fromJobs: string;
+    fromPokemon: (n: number) => string;
+    places: Record<NonNullable<DropTableEntry["place"]>, string>;
+    otherForm: (form: string) => string;
+    jobsOf: string;
+    noJobs: string;
+    jobKinds: Record<PastureJobKind, string>;
+    needsType: string;
+    needsMove: (count: number) => string;
+    needsAbility: string;
+    needsSpecies: string;
+    every: (seconds: number) => string;
+    noWait: string;
+    inWater: string;
+    lootList: (n: number) => string;
+    notesTitle: string;
+    notes: (pasture: DropsData["pasture"]) => string[];
+  };
   builds: {
     open: string;
     openForTrainer: string;
@@ -369,6 +416,7 @@ const th: Translations = {
   navSpawns: "คลัง",
   navForms: "ร่างพิเศษ",
   navBuilds: "จัดเซ็ต",
+  navDrops: "ของดรอป",
   navTrainers: "เทรนเนอร์",
   navTypeChart: "ตารางธาตุ",
 
@@ -622,6 +670,60 @@ const th: Translations = {
   clickToFindPokemon: "คลิกเพื่อค้นหาโปเกม่อนตัวนี้",
   evolutionLineLabel: "สาย",
 
+  drops: {
+    title: "ของดรอปและ Pasture",
+    subtitle: "อยากได้ไอเทมไหน ดูได้ว่าต้องสู้หรือเลี้ยงโปเกม่อนตัวไหน",
+    views: { items: "หาจากไอเทม", jobs: "งานใน Pasture" },
+    search: "ชื่อไอเทม หรือชื่อโปเกม่อน...",
+    groupLabel: "หมวด",
+    groups: { evolution: "ใช้วิวัฒนาการ", berry: "เบอร์รี", cobblemon: "ไอเทมโปเกม่อนอื่น ๆ", minecraft: "ของ Minecraft" },
+    wayLabel: "วิธีได้",
+    ways: { pasture: "เลี้ยงใน Pasture", defeat: "สู้ชนะ", job: "งานใน Pasture" },
+    count: (shown, total) => `แสดง ${shown} จาก ${total} ไอเทม`,
+    noItems: "ไม่พบไอเทมที่ค้นหา",
+    noItemsHint: "ของที่เก็บจากพืชหรือแร่ อยู่ในแท็บ \"งานใน Pasture\"",
+    best: "ได้เยอะสุดจาก",
+    sources: (n) => `โปเกม่อน ${n} ตัว`,
+    defeatOnly: "ได้จากการสู้เท่านั้น",
+    jobOnly: "ได้จากงานเท่านั้น",
+    item: "ไอเทม",
+    perHour: "ชิ้น/ชม.",
+    pieces: (n) => `${n} ชิ้น`,
+    perRound: (chance) => `${chance} ต่อรอบ`,
+    perRoundShort: "ต่อรอบ",
+    onDefeat: (chance, n) => `สู้ชนะ ${chance} · ${n} ชิ้น`,
+    notInPasture: "ไม่ตก",
+    noPastureNote: "Pasture ใน modpack นี้ปิดไม่ให้ไอเทมนี้ตก ต้องสู้ชนะเท่านั้น",
+    none: "ตัวนี้ไม่มีของดรอป",
+    fromJobs: "จากงานใน Pasture",
+    fromPokemon: (n) => `จากของดรอป (${n})`,
+    places: {
+      nether: "ใน Nether เฉพาะไบโอมที่มันเกิด",
+      end: "ใน The End เฉพาะไบโอมที่มันเกิด",
+      paleGarden: "ในไบโอม Pale Garden",
+    },
+    otherForm: (form) => `ร่าง ${form.replace(/-/g, " ")}`,
+    jobsOf: "งานที่ทำได้ใน Pasture",
+    noJobs: "ตัวนี้ไม่มีงานที่ทำได้",
+    jobKinds: { make: "หาของและผลิตของ", harvest: "เก็บเกี่ยว", help: "ช่วยงาน" },
+    needsType: "ธาตุ",
+    needsMove: (count) => (count > 1 ? "มีท่าใดท่าหนึ่ง" : "ต้องมีท่า"),
+    needsAbility: "อบิลิตี้",
+    needsSpecies: "เฉพาะ",
+    every: (s) => `ทุก ${s < 120 ? `${s} วินาที` : `${s / 60} นาที`}`,
+    noWait: "ทำต่อเนื่อง ไม่ต้องรอ",
+    inWater: "ต้องอยู่ในน้ำ",
+    lootList: (n) => `ดูของที่ได้ (${n})`,
+    notesTitle: "Pasture ทำงานอย่างไร",
+    notes: (p) => [
+      `โปเกม่อนใน Pasture ดรอปของเฉลี่ยตัวละ ${p.perHour} ครั้งต่อชั่วโมง ตัวเลขในหน้านี้เป็นค่าเฉลี่ยต่อหนึ่งตัว ตอนค่าความสนิทเป็น 0`,
+      `ยิ่งสนิทยิ่งได้มาก ค่าความสนิทเต็ม 255 ได้ ×${1 + p.friendshipBonus}`,
+      `Pasture หนึ่งบล็อกเลี้ยงได้ ${p.slots} ตัว ตัวที่หมดสติไม่ดรอปของ`,
+      `ต้องมีคนอยู่ใกล้พอให้พื้นที่นั้นโหลดอยู่ และจะหยุดดรอปเมื่อมีของกองบนพื้น ${p.maxItemsNearby} กองขึ้นไป`,
+      `วางหีบไว้ในระยะ ${p.workRadius} บล็อก (สูงต่ำไม่เกิน ${p.workHeight}) ตัวที่ทำงานจะเอาของไปใส่ให้ ส่วนของที่ดรอปลงพื้นต้องมีธาตุพลังจิตช่วยเก็บ`,
+      "งานที่ต้องใช้ท่า ท่านั้นต้องอยู่ใน 4 ท่าที่ใช้อยู่",
+    ],
+  },
   builds: {
     open: "จัดเซ็ตไว้สู้",
     openForTrainer: "จัดเซ็ตสู้ทีมนี้",
@@ -769,6 +871,7 @@ const en: Translations = {
   navSpawns: "Spawns",
   navForms: "Forms",
   navBuilds: "Builds",
+  navDrops: "Drops",
   navTrainers: "Trainers",
   navTypeChart: "Types",
 
@@ -1025,6 +1128,60 @@ const en: Translations = {
   clickToFindPokemon: "Click to search this Pokémon",
   evolutionLineLabel: "Line",
 
+  drops: {
+    title: "Drops & pasture",
+    subtitle: "Pick an item to see which Pokémon to defeat or keep for it",
+    views: { items: "Find an item", jobs: "Pasture jobs" },
+    search: "Item or Pokémon name...",
+    groupLabel: "Category",
+    groups: { evolution: "For evolution", berry: "Berries", cobblemon: "Other Pokémon items", minecraft: "Minecraft items" },
+    wayLabel: "How to get it",
+    ways: { pasture: "In a pasture", defeat: "On defeat", job: "Pasture job" },
+    count: (shown, total) => `Showing ${shown} of ${total} items`,
+    noItems: "No items found",
+    noItemsHint: "Things harvested from plants or crystals are under \"Pasture jobs\"",
+    best: "Most from",
+    sources: (n) => `${n} Pokémon`,
+    defeatOnly: "Only on defeat",
+    jobOnly: "Only from a job",
+    item: "Item",
+    perHour: "per hour",
+    pieces: (n) => `×${n}`,
+    perRound: (chance) => `${chance} per round`,
+    perRoundShort: "per round",
+    onDefeat: (chance, n) => `${chance} on defeat · ×${n}`,
+    notInPasture: "Never",
+    noPastureNote: "This modpack stops this item from dropping in pastures, so it only comes from defeating Pokémon",
+    none: "This Pokémon drops nothing",
+    fromJobs: "From pasture jobs",
+    fromPokemon: (n) => `From drops (${n})`,
+    places: {
+      nether: "In the Nether biomes it spawns in",
+      end: "In the End biomes it spawns in",
+      paleGarden: "In the Pale Garden",
+    },
+    otherForm: (form) => `${form.replace(/-/g, " ")} form`,
+    jobsOf: "Jobs it can do in a pasture",
+    noJobs: "This Pokémon has no pasture job",
+    jobKinds: { make: "Find and make items", harvest: "Harvest", help: "Help out" },
+    needsType: "Type",
+    needsMove: (count) => (count > 1 ? "Knows one of" : "Knows"),
+    needsAbility: "Ability",
+    needsSpecies: "Only",
+    every: (s) => `Every ${s < 120 ? `${s} seconds` : `${s / 60} minutes`}`,
+    noWait: "No waiting between rounds",
+    inWater: "Must be in water",
+    lootList: (n) => `What it brings (${n})`,
+    notesTitle: "How pastures work",
+    notes: (p) => [
+      `Each Pokémon in a pasture rolls its drops ${p.perHour} times an hour on average. The numbers here are averages for one Pokémon at 0 friendship`,
+      `Friendship raises the rate, up to ×${1 + p.friendshipBonus} at 255`,
+      `One pasture block holds ${p.slots} Pokémon. Fainted ones drop nothing`,
+      `Someone must be close enough to keep the area loaded, and drops stop while ${p.maxItemsNearby} or more item stacks lie around`,
+      `Put a chest within ${p.workRadius} blocks (${p.workHeight} up or down) and workers store what they bring. Drops land on the ground, so keep a Psychic type to gather them`,
+      "For jobs that need a move, it must be one of the four moves in use",
+    ],
+  },
   builds: {
     open: "Build a set",
     openForTrainer: "Build against this team",

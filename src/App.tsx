@@ -14,6 +14,7 @@ import type {
 import { translations } from "./i18n/translations";
 import { Header } from "./components/Header";
 import { SpawnLookupPage } from "./pages/SpawnLookupPage";
+import { DropsPage, type DropsSelection } from "./pages/DropsPage";
 import { BuildsPage } from "./pages/BuildsPage";
 import { TrainerScoutingPage } from "./pages/TrainerScoutingPage";
 import { SpecialFormsPage } from "./pages/SpecialFormsPage";
@@ -39,6 +40,7 @@ export const App: React.FC = () => {
     const tab = params.get("tab");
     if (tab === "forms") return "forms";
     if (tab === "builds") return "builds";
+    if (tab === "drops") return "drops";
     if (tab === "trainers") return "trainers";
     if (tab === "type-chart") return "type-chart";
     return "spawns";
@@ -80,6 +82,14 @@ export const App: React.FC = () => {
     if (!builds.shared) saveTeam(builds.team);
   }, [builds.team, builds.shared]);
 
+  const [drops, setDrops] = useState<DropsSelection>(() => {
+    const params = new URLSearchParams(window.location.search);
+    return {
+      view: params.get("view") === "jobs" ? "jobs" : "items",
+      item: params.get("item") ?? undefined,
+    };
+  });
+
   const [trainerId, setTrainerId] = useState<string>(
     () => new URLSearchParams(window.location.search).get("trainer") || "",
   );
@@ -105,12 +115,16 @@ export const App: React.FC = () => {
     if (activeTab === "builds") {
       writeSelection(params, builds);
     }
+    if (activeTab === "drops") {
+      if (drops.view === "jobs") params.set("view", "jobs");
+      if (drops.item) params.set("item", drops.item);
+    }
     if (activeTab === "trainers" && trainerId) {
       params.set("trainer", trainerId);
     }
     const nextUrl = `${window.location.pathname}?${params.toString()}`;
     window.history.replaceState(null, "", nextUrl);
-  }, [activeTab, spawnTypeFilter, spawnDetailId, formsDexId, builds, trainerId]);
+  }, [activeTab, spawnTypeFilter, spawnDetailId, formsDexId, builds, drops, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setSpawnTypeFilter(type);
@@ -182,6 +196,17 @@ export const App: React.FC = () => {
             trainersData={typedTrainers}
             selection={builds}
             onChange={setBuilds}
+            lang={lang}
+            t={t}
+          />
+        ) : activeTab === "drops" ? (
+          <DropsPage
+            spawns={typedSpawns}
+            selection={drops}
+            onChange={setDrops}
+            onJumpToSpawnType={handleJumpToSpawnType}
+            onJumpToPokemon={handleJumpToPokemon}
+            onOpenBuilds={handleBuildPokemon}
             lang={lang}
             t={t}
           />

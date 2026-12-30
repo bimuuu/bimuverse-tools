@@ -1,6 +1,6 @@
 export type Language = 'th' | 'en';
 
-export type PageTab = 'spawns' | 'forms' | 'builds' | 'trainers' | 'type-chart';
+export type PageTab = 'spawns' | 'forms' | 'builds' | 'drops' | 'trainers' | 'type-chart';
 
 export type PokemonType =
   | 'normal'
@@ -248,6 +248,44 @@ export interface BuildsData {
   evolvesTo: Record<string, string[]>;
   items: Record<string, { name: string; desc?: string; sources: ItemSource[] }>;
   traits: Record<string, MoveTraits>;
+}
+
+/** [item id, chance of getting any, fewest, most, average amount] for one defeat, pasture roll or job round. */
+export type DropRow = [string, number, number, number, number];
+
+export interface DropTableEntry {
+  /** Form this table is for; neither form nor place on the usual one. */
+  form?: string;
+  /** Replaces the usual table in the biomes there where the Pokémon spawns. */
+  place?: 'nether' | 'end' | 'paleGarden';
+  rows: DropRow[];
+}
+
+/** A job of the Cobbleworkers mod. Within one kind of need, any entry is enough. */
+export interface PastureJob {
+  id: string;
+  needs: { types?: PokemonType[]; moves?: string[]; abilities?: string[]; species?: string[] };
+  /** Seconds between rounds. */
+  cooldown?: number;
+  inWater?: boolean;
+  loot?: DropRow[];
+}
+
+/** public/data/drops.json */
+export interface DropsData {
+  pasture: {
+    /** Rolls of the drop table per Pokémon and hour. */
+    perHour: number;
+    /** Extra rate at full friendship; 1 doubles it. */
+    friendshipBonus: number;
+    maxItemsNearby: number;
+    slots: number;
+    workRadius: number;
+    workHeight: number;
+  };
+  items: Record<string, { name: string; th?: string; evolution?: boolean; noPasture?: boolean }>;
+  pokemon: Record<string, DropTableEntry[]>;
+  jobs: PastureJob[];
 }
 
 export interface SpecialFormEntry {

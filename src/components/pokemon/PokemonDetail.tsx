@@ -12,19 +12,28 @@ import type {
 import type { Translations } from '../../i18n/translations';
 import { formatDelta } from '../../utils/battleForms';
 import { formatBattleTermName, getThaiEffect } from '../../utils/battleTerms';
-import { useBattleData, usePokemonDetails } from '../../utils/pokemonDetails';
+import { getDropTables, getJobsFor } from '../../utils/drops';
+import { useBattleData, useDrops, usePokemonDetails } from '../../utils/pokemonDetails';
 import { getTransforms } from '../../utils/specialForms';
 import { getBaseStatTotal, getStatRange } from '../../utils/statSummary';
 import { getDefensiveMatchupTiers } from '../../utils/typeEffectiveness';
 import { PokemonSprite, TypeBadge } from '../TypeBadge';
+import { DropTables, PastureNotes } from '../drops/DropTables';
+import { PastureJobCard } from '../drops/PastureJobCard';
 import { PokemonMoves } from './PokemonMoves';
 import { ZMoveRow } from './ZMoveRow';
+
+const TABS = ['stats', 'moves', 'drops'] as const;
+export type DetailTab = (typeof TABS)[number];
 
 interface PokemonDetailProps {
   pokemon: SpawnEntry;
   special: SpecialFormEntry | null;
   /** Open on the first special form instead of the normal one. */
   startOnSpecial?: boolean;
+  startTab?: DetailTab;
+  /** Form to open on, by label. */
+  startForm?: string;
   onTypeClick: (type: PokemonType) => void;
   onOpenBuilds: (dexId: number, form?: string) => void;
   lang: Language;
@@ -92,6 +101,8 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
   pokemon,
   special,
   startOnSpecial = false,
+  startTab = 'stats',
+  startForm,
   onTypeClick,
   onOpenBuilds,
   lang,
@@ -101,12 +112,15 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
   const battle = useBattleData();
   const specialForms = special?.forms ?? [];
   const zMoves = special?.zMoves ?? [];
-  const [tab, setTab] = useState<'stats' | 'moves'>('stats');
+  const [tab, setTab] = useState<DetailTab>(startTab);
+  const drops = useDrops(tab === 'drops');
   const [level, setLevel] = useState<(typeof LEVELS)[number]>(50);
   // "v0" = normal form, "v1"… = other variants, "s0"… = special forms, "z" = signature Z-Move
-  const [selected, setSelected] = useState(
-    startOnSpecial && specialForms.length ? 's0' : startOnSpecial && zMoves.length ? 'z' : 'v0',
-  );
+  const [chosen, setSelected] = useState<string | null>(null);
+  const startIndex = startForm ? details?.forms.findIndex((f) => f.label === startForm) ?? 0 : 0;
+  const selected =
+    chosen ??
+    (startOnSpecial && specialForms.length ? 's0' : startOnSpecial && zMoves.length ? 'z' : `v${Math.max(0, startIndex)}`);
 
   const variants: PokemonDetailForm[] = details?.forms ?? [
     { types: pokemon.types, baseStats: pokemon.baseStats ?? null, abilities: [], hidden: [], learnset: 0 },
@@ -225,8 +239,8 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
         </div>
       )}
 
-      <div role="tablist" className="grid grid-cols-2 gap-1 rounded-xl border border-slate-800 bg-slate-950/60 p-1">
-        {(['stats', 'moves'] as const).map((id) => (
+      <div role="tablist" className="grid grid-cols-3 gap-1 rounded-xl border border-slate-800 bg-slate-950/60 p-1">
+        {TABS.map((id) => (
           <button
             key={id}
             type="button"
@@ -237,7 +251,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
               tab === id ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-white'
             }`}
           >
-            {id === 'stats' ? t.detailTabStats : t.detailTabMoves}
+            {id === 'stats' ? t.detailTabStats : id === 'moves' ? t.detailTabMoves : t.navDrops}
             {id === 'moves' && moveCount !== null && <span className="font-normal text-slate-300"> ({moveCount})</span>}
           </button>
         ))}
@@ -245,7 +259,27 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
 
       {failed && loadError(retry)}
 
-      {tab === 'moves' ? (
+      {tab === 'drops' ? (
+        drops.failed ? (
+          loadError(drops.retry)
+        ) : drops.data && details ? (
+          <>
+            <DropTables tables={getDropTables(drops.data, pokemon.dexId ?? 0, variant.label, details.forms)} data={drops.data} lang={lang} t={t} />
+            <section>
+              <h3 className="mb-2 text-sm font-semibold text-slate-200">{t.drops.jobsOf}</h3>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {getJobsFor(drops.data, pokemon.name, variant, learnset).map((g) => (
+                  <PastureJobCard key={g.text.ids[0]} group={g} data={drops.data!} onTypeClick={onTypeClick} lang={lang} t={t} />
+                ))}
+              </div>
+              {getJobsFor(drops.data, pokemon.name, variant, learnset).length === 0 && <p className="text-sm text-slate-400">{t.drops.noJobs}</p>}
+            </section>
+            <PastureNotes data={drops.data} t={t} />
+          </>
+        ) : (
+          !failed && <div role="status" aria-label={t.detailsLoading} className="h-40 animate-pulse rounded-xl bg-slate-800/60" />
+        )
+      ) : tab === 'moves' ? (
         battle.failed ? (
           loadError(battle.retry)
         ) : learnset && battle.data ? (
