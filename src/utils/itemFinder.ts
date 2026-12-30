@@ -16,7 +16,7 @@ export type ItemWay =
   | { kind: Exclude<ItemPlaceKind, 'shop' | 'inside'>; found: FoundRow[] }
   | { kind: 'gacha' };
 
-/** Every way to get an item: made or bought, certain ones, the highest chance, and gacha last. */
+/** Every way to get an item: made or bought, certain ones, the highest chance, and add-ons last. */
 export function getItemWays({ places }: ItemFinderData, item: FinderItem): ItemWay[] {
   const ways: ItemWay[] = [];
   if (item.recipes) ways.push({ kind: 'craft', recipes: item.recipes });
@@ -34,7 +34,8 @@ export function getItemWays({ places }: ItemFinderData, item: FinderItem): ItemW
   }
   const chances: [ItemWay, number][] = [...byKind].map(([kind, found]) => [{ kind, found } as ItemWay, found[0][1]]);
   if (item.drops) chances.push([{ kind: 'drop', drops: item.drops, count: item.dropCount ?? item.drops.length }, item.drops[0][1]]);
-  ways.push(...chances.sort((a, b) => b[1] - a[1]).map(([way]) => way));
+  const isAdded = ([way]: [ItemWay, number]) => Number(way.kind === 'expedition');
+  ways.push(...chances.sort((a, b) => isAdded(a) - isAdded(b) || b[1] - a[1]).map(([way]) => way));
   if (item.gacha) ways.push({ kind: 'gacha' });
   return ways;
 }

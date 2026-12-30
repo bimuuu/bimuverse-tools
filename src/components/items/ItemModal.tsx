@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
-import { ChevronDown, Egg, GitBranch } from 'lucide-react';
+import { ChevronDown, Coins, Egg, GitBranch } from 'lucide-react';
 import { getItemWays, getUsedIn } from '../../utils/itemFinder';
+import { useMoney } from '../../utils/pokemonDetails';
 import { Modal } from '../Modal';
 import { PokemonSprite } from '../TypeBadge';
 import { WayDetails, partName, type WayTexts } from './WayDetails';
@@ -16,15 +17,17 @@ interface ItemModalProps {
   onOpenDrops: (id: string) => void;
   onOpenEvolution: (id: string) => void;
   onOpenBreeding: () => void;
+  onOpenMoney: (goal: number, item: string) => void;
   onOpenLegendary: (dexId: number) => void;
 }
 
 /** One way to get an item in full, the others folded, and what the item is for. */
-export const ItemModal: React.FC<ItemModalProps> = ({ id, texts, onClose, onOpenItem, onOpenDrops, onOpenEvolution, onOpenBreeding, onOpenLegendary }) => {
+export const ItemModal: React.FC<ItemModalProps> = ({ id, texts, onClose, onOpenItem, onOpenDrops, onOpenEvolution, onOpenBreeding, onOpenMoney, onOpenLegendary }) => {
   const { data, lang, t, pokemonOf } = texts;
   const i = t.items;
   const item = data.items[id];
   const [best, ...others] = useMemo(() => getItemWays(data, item), [data, item]);
+  const sellPrice = useMoney().data?.items[id]?.price;
   const usedIn = useMemo(() => getUsedIn(data, id), [data, id]);
   const desc = id.startsWith('tm:') ? i.tmOf(item.name.slice(3)) : (lang === 'th' && item.descTh) || item.desc;
   const legendaries = item.uses?.legendary?.flatMap((dex) => pokemonOf(dex) ?? []) ?? [];
@@ -37,6 +40,14 @@ export const ItemModal: React.FC<ItemModalProps> = ({ id, texts, onClose, onOpen
           <h2 className="text-xl font-extrabold text-white">{item.name}</h2>
           {lang === 'th' && item.th && <p className="text-sm text-slate-400">{item.th}</p>}
           {desc && <p className="mt-1 text-sm leading-relaxed text-slate-300">{desc}</p>}
+          {id.startsWith('cobblemon_expeditions:') && <p className="mt-1 text-xs text-slate-400">{i.expeditionNote}</p>}
+          {sellPrice && <p className="mt-1 text-xs text-emerald-300">{t.money.sells(i.price(sellPrice))}</p>}
+          {item.shops && (
+            <button type="button" onClick={() => onOpenMoney(item.shops![0][1], id)} className={`mt-2 ${CHIP}`}>
+              <Coins className="h-3.5 w-3.5 text-emerald-300" />
+              {t.money.earn}
+            </button>
+          )}
         </div>
 
         {best ? (

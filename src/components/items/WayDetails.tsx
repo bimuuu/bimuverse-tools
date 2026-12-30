@@ -181,6 +181,7 @@ export const WayDetails: React.FC<{ way: ItemWay; texts: WayTexts; onOpenItem: (
               )}
             </li>
           ))}
+          {way.kind === 'expedition' && <li className="px-3 text-xs text-slate-400">{i.expeditionNote}</li>}
           {way.found.length === 3 && <li className="px-3 text-xs text-slate-400">{i.topOnly}</li>}
         </ul>
       );

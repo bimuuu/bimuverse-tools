@@ -7,6 +7,7 @@ const ACCENTS = {
   pink: { focus: 'focus:border-pink-400', active: 'border-pink-400/60 bg-pink-400/10' },
   rose: { focus: 'focus:border-rose-400', active: 'border-rose-400/60 bg-rose-400/10' },
   orange: { focus: 'focus:border-orange-400', active: 'border-orange-400/60 bg-orange-400/10' },
+  emerald: { focus: 'focus:border-emerald-400', active: 'border-emerald-400/60 bg-emerald-400/10' },
   teal: { focus: 'focus:border-teal-500', active: 'border-teal-500/60 bg-teal-500/10' },
 };
 

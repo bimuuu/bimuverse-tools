@@ -102,6 +102,16 @@
       "version": "3.0.3",
       "added": true
     },
+    "expeditions": {
+      "file": "cobblemon-expeditions-fabric-1.8.3.jar",
+      "version": "1.8.3",
+      "added": true
+    },
+    "cobbledollars": {
+      "file": "CobbleDollars-fabric-2.0.0+Beta-5.1+1.21.1.jar",
+      "version": "2.0.0+Beta-5.1",
+      "project": "s7N7AsqL"
+    },
     "workers": {
       "file": "cobbleworkers-fabric-2.0.7+1.8.3.jar",
       "version": "2.0.7",

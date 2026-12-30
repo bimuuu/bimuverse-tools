@@ -3,7 +3,7 @@ export type Language = 'th' | 'en';
 /** Menus of the header. */
 export type NavGroup = 'pokemon' | 'battle' | 'items';
 
-export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'shiny' | 'breeding' | 'evolution' | 'journey' | 'raid' | 'trainers' | 'type-chart' | 'about';
+export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'journey' | 'raid' | 'trainers' | 'type-chart' | 'about';
 
 export type PokemonType =
   | 'normal'
@@ -550,6 +550,39 @@ export interface FinderItem {
 export interface ItemFinderData {
   places: { en: string; th?: string; kind: ItemPlaceKind }[];
   items: Record<string, FinderItem>;
+}
+
+export interface MoneyItem {
+  name: string;
+  th?: string;
+  /** What a Cobble Merchant pays for one. */
+  price: number;
+  /** Things sold for less when they are not put together. */
+  from?: [id: string, count: number][];
+}
+
+/** public/data/money.json */
+export interface MoneyData {
+  multiplier: number;
+  /** Everything the bank buys. */
+  items: Record<string, MoneyItem>;
+  /** By stars, from one. */
+  raids: [money: number, level: number][];
+  raidRules: { clears: number; hours: number };
+  /** Coins a Gimmighoul drops in a pasture. */
+  pasture: { coin: string; min: number; max: number; average: number; perHour: number; friendshipBonus: number; slots: number };
+  dive: { average: number; seconds: number };
+  expeditions: [name: string, money: number, minutes: number][];
+  /** Multiplies the money of an expedition that went very well. */
+  great: number;
+}
+export type MoneyCalc = 'battle' | 'sell' | 'pasture';
+/** What is chosen on the Money page. */
+export interface MoneySelection {
+  goal?: number;
+  /** Item the goal is the price of. */
+  item?: string;
+  calc?: MoneyCalc;
 }
 
 /** What is chosen on the Breeding page. */

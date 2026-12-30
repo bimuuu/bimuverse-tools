@@ -7,6 +7,7 @@ import type {
   EvolutionDataset,
   EvolutionSelection,
   Language,
+  MoneySelection,
   PageTab,
   PokemonType,
   RaidSelection,
@@ -19,6 +20,8 @@ import { Header } from "./components/Header";
 import { SpawnLookupPage } from "./pages/SpawnLookupPage";
 import { FoodPage, type FoodSelection } from "./pages/FoodPage";
 import { ItemsPage } from "./pages/ItemsPage";
+import { MoneyPage } from "./pages/MoneyPage";
+import { readMoney, writeMoney } from "./utils/money";
 import { OpenItemContext } from "./utils/openItem";
 import { DropsPage, type DropsSelection } from "./pages/DropsPage";
 import { BuildsPage } from "./pages/BuildsPage";
@@ -62,6 +65,7 @@ export const App: React.FC = () => {
     if (tab === "drops") return "drops";
     if (tab === "food") return "food";
     if (tab === "items") return "items";
+    if (tab === "money") return "money";
     if (tab === "shiny") return "shiny";
     if (tab === "breeding") return "breeding";
     if (tab === "evolution") return "evolution";
@@ -159,6 +163,10 @@ export const App: React.FC = () => {
     return params.get("tab") === "items" ? params.get("item") : null;
   });
 
+  const [money, setMoney] = useState<MoneySelection>(() =>
+    readMoney(new URLSearchParams(window.location.search)),
+  );
+
   const [food, setFood] = useState<FoodSelection>(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get("tab") !== "food") return {};
@@ -221,6 +229,9 @@ export const App: React.FC = () => {
     if (activeTab === "items" && itemId) {
       params.set("item", itemId);
     }
+    if (activeTab === "money") {
+      writeMoney(params, money);
+    }
     if (activeTab === "food" && food.dexId) {
       params.set("pokemon", String(food.dexId));
       if (food.form) params.set("form", food.form);
@@ -232,7 +243,7 @@ export const App: React.FC = () => {
     }
     const nextUrl = `${window.location.pathname}?${params.toString()}`;
     window.history.replaceState(null, "", nextUrl);
-  }, [activeTab, spawnTypeFilter, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, journey, raid, builds, drops, food, itemId, trainerId]);
+  }, [activeTab, spawnTypeFilter, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, journey, raid, builds, drops, food, itemId, money, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setSpawnTypeFilter(type);
@@ -435,7 +446,20 @@ export const App: React.FC = () => {
               handleOpenPage("evolution");
             }}
             onOpenBreeding={() => handleOpenPage("breeding")}
+            onOpenMoney={(goal, item) => {
+              setMoney({ goal, item });
+              handleOpenPage("money");
+            }}
             onOpenLegendary={handleOpenLegendary}
+            lang={lang}
+            t={t}
+          />
+        ) : activeTab === "money" ? (
+          <MoneyPage
+            trainersData={typedTrainers}
+            selection={money}
+            onChange={setMoney}
+            onOpenPage={handleOpenPage}
             lang={lang}
             t={t}
           />

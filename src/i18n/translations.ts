@@ -1,6 +1,7 @@
 import type { ItemWayKind } from '../utils/itemFinder';
 import type { ShinyMethodId } from "../utils/shiny";
-import type { DropsData, DropTableEntry } from "../types";
+import type { DropsData, DropTableEntry, MoneyCalc } from "../types";
+import type { MoneyStage, MoneyUnit } from "../utils/money";
 import type { DropGroup, DropWay } from "../utils/drops";
 import type { SpawnTime } from "../utils/spawnFood";
 import type { PastureJobKind } from "./pastureJobs";
@@ -40,6 +41,7 @@ export interface Translations {
   navGroups: Record<NavGroup, string>;
   navBuilds: string;
   navDrops: string;
+  navMoney: string;
   navItems: string;
   navFood: string;
   navShiny: string;
@@ -324,6 +326,7 @@ export interface Translations {
     plantMore: string;
     breakBlock: (blocks: string) => string;
     gachaNote: string;
+    expeditionNote: string;
     allDrops: (n: number) => string;
     usesTitle: string;
     evolution: string;
@@ -334,6 +337,43 @@ export interface Translations {
     tmOf: (move: string) => string;
     rulesTitle: string;
     rules: string[];
+  };
+  money: {
+    title: string;
+    subtitle: string;
+    goalLabel: string;
+    goalPlaceholder: string;
+    goalNotFound: string;
+    stages: Record<MoneyStage, string>;
+    units: Record<MoneyUnit, string>;
+    /** `atBest` when a way pays different amounts and the highest one was used. */
+    needed: Record<MoneyUnit, (n: number, atBest: boolean) => string>;
+    howTo: string;
+    perWin: string;
+    perTrip: string;
+    openPage: (page: string) => string;
+    duration: (minutes: number) => string;
+    calcTitle: string;
+    calcs: Record<MoneyCalc, string>;
+    custom: string;
+    count: string;
+    level: string;
+    min: string;
+    average: string;
+    max: string;
+    battleNote: string;
+    item: string;
+    amount: string;
+    total: string;
+    packed: (items: string, total: string) => string;
+    sellNote: string;
+    mons: (slots: number) => string;
+    friendly: (times: number) => string;
+    perHour: string;
+    pastureNote: string;
+    rules: (multiplier: number) => string[];
+    earn: string;
+    sells: (price: string) => string;
   };
   legendary: {
     title: string;
@@ -932,6 +972,7 @@ const th: Translations = {
   navGroups: { pokemon: "โปเกม่อน", battle: "ต่อสู้", items: "หาของ" },
   navBuilds: "จัดเซ็ต",
   navDrops: "ของดรอป",
+  navMoney: "หาเงิน",
   navItems: "หาไอเทม",
   navFood: "อาหาร",
   navShiny: "หา Shiny",
@@ -1256,7 +1297,7 @@ const th: Translations = {
     count: (shown, total) => `แสดง ${shown} จาก ${total} ไอเทม`,
     noResults: "ไม่พบไอเทมที่ค้นหา",
     noResultsHint: "มีเฉพาะไอเทมของม็อดโปเกม่อน ลองใช้ชื่อภาษาอังกฤษ หรือเปลี่ยนหมวด",
-    ways: { craft: "คราฟต์", shop: "ซื้อ", grow: "เก็บและปลูก", mine: "ขุดหรือทุบ", inside: "วางอยู่ในสถานที่", notes: "วิธีหา", chest: "หีบ", dig: "ขุดค้น", trainer: "รางวัลจากเทรนเนอร์", drop: "โปเกม่อนดรอป", raid: "Raid Den", alpha: "โปเกม่อน Alpha", expedition: "ส่งโปเกม่อนสำรวจ", fishing: "ตกปลา", gacha: "กาชา" },
+    ways: { craft: "คราฟต์", shop: "ซื้อ", grow: "เก็บและปลูก", mine: "ขุดหรือทุบ", inside: "วางอยู่ในสถานที่", notes: "วิธีหา", chest: "หีบ", dig: "ขุดค้น", trainer: "รางวัลจากเทรนเนอร์", drop: "โปเกม่อนดรอป", raid: "Raid Den", alpha: "โปเกม่อน Alpha", expedition: "ส่งโปเกม่อนสำรวจ (ส่วนเสริม)", fishing: "ตกปลา", gacha: "กาชา" },
     best: "วิธีแนะนำ",
     others: "วิธีอื่น",
     moreWays: (n) => `มีอีก ${n} วิธี`,
@@ -1276,6 +1317,7 @@ const th: Translations = {
     plantMore: "ได้มาแล้วปลูกเพิ่มเองได้",
     breakBlock: (blocks) => `ทุบ ${blocks}`,
     gachaNote: "กาชาเป็นส่วนเสริม ไม่ได้มากับ COBBLEVERSE",
+    expeditionNote: "มาจาก Cobblemon Expeditions ซึ่งเป็นส่วนเสริม ไม่ได้มากับ COBBLEVERSE",
     allDrops: (n) => `ดูโปเกม่อนทั้งหมดที่ดรอป (${n})`,
     usesTitle: "ใช้ทำอะไร",
     evolution: "ดูตัวที่ใช้วิวัฒนาการ",
@@ -1293,6 +1335,54 @@ const th: Translations = {
       "ร้านในเมืองคือร้านของ Cobblemon Additions ราคาเป็นราคาต่อ 1 ชิ้น",
       "ถ้าลงแพ็กเสริมที่ปรับของรางวัล ตัวเลขจะไม่ตรงกัน",
     ],
+  },
+  money: {
+    title: "หาเงิน (CobbleDollars)",
+    subtitle: "เงินมาจากไหน ได้เท่าไร และวิธีไหนเหมาะกับช่วงที่เล่นอยู่",
+    goalLabel: "อยากได้เงินเท่าไร",
+    goalPlaceholder: "จำนวนเงิน หรือชื่อไอเทมที่อยากซื้อ...",
+    goalNotFound: "ไม่มีร้านไหนขายไอเทมนี้",
+    stages: { early: "เริ่มต้น", middle: "กลางเกม", late: "ท้ายเกม", added: "ส่วนเสริม (ไม่ได้มากับ COBBLEVERSE)" },
+    units: { win: "ต่อครั้งที่ชนะ", item: "ต่อชิ้น", hour: "ต่อชั่วโมงต่อตัว", trip: "ต่อรอบ" },
+    needed: {
+      win: (n, atBest) => `${atBest ? "อย่างน้อย " : "ราว "}${n.toLocaleString("en-US")} ครั้ง`,
+      item: (n) => `${n.toLocaleString("en-US")} ชิ้น`,
+      hour: (n) => `ราว ${n.toLocaleString("en-US")} ชั่วโมงถ้ามีตัวเดียว`,
+      trip: (n) => `อย่างน้อย ${n.toLocaleString("en-US")} รอบ`,
+    },
+    howTo: "ทำอย่างไร",
+    perWin: "เงินเฉลี่ยต่อครั้งที่ชนะ",
+    perTrip: "เงินต่อรอบ",
+    openPage: (page) => `ไปหน้า ${page}`,
+    duration: (min) => (min < 60 ? `${min} นาที` : `${Number((min / 60).toFixed(1))} ชั่วโมง`),
+    calcTitle: "คำนวณเงิน",
+    calcs: { battle: "สู้ชนะ", sell: "ขายของ", pasture: "เลี้ยง Gimmighoul" },
+    custom: "กำหนดเอง (โปเกม่อนป่าหรือเทรนเนอร์อื่น)",
+    count: "จำนวนโปเกม่อนของฝั่งตรงข้าม",
+    level: "เลเวลของแต่ละตัว",
+    min: "ต่ำสุด",
+    average: "เฉลี่ย",
+    max: "สูงสุด",
+    battleNote: "คิดจากเลเวลของทุกตัวในทีมที่แพ้ ไม่ใช่เฉพาะตัวที่ออกมาสู้",
+    item: "ของที่จะขาย",
+    amount: "จำนวน",
+    total: "ขายได้รวม",
+    packed: (items, total) => `คราฟต์รวมก่อนขายได้มากกว่า: ${items} = ${total}`,
+    sellNote: "ย่อตัว (Sneak) แล้วคลิกขวาที่ Cobble Merchant เพื่อขาย รับซื้อเฉพาะของในรายการนี้",
+    mons: (slots) => `จำนวน Gimmighoul (สูงสุด ${slots})`,
+    friendly: (times) => `สนิทเต็ม 255 (ได้ ×${times})`,
+    perHour: "เงินเฉลี่ยต่อชั่วโมง",
+    pastureNote: "คิดราคา Relic Coin แบบขายแยก ถ้ารวมเป็น Relic Coin Sack ก่อนจะได้มากขึ้นราว 11%",
+    rules: (multiplier) => [
+      "อ่านจากไฟล์ตั้งค่าและโค้ดของม็อด ยังไม่ได้ทดลองในเกมจริง เซิร์ฟเวอร์ที่ตั้งค่าต่างออกไปจะได้ไม่เท่ากัน",
+      `สู้ชนะ: เอาเลเวลทั้งทีมที่แพ้มารวมกัน ยกกำลังสอง หาร 10 แล้วบวกโบนัสสุ่ม 0.5–2 เท่า สุดท้ายคูณ ${multiplier} ตามที่ modpack ตั้งไว้`,
+      "ถ้าสู้กับเทรนเนอร์หลายคนพร้อมกัน จะคิดเงินจากคนเดียวเท่านั้น และการสู้กับผู้เล่นด้วยกันไม่ได้เงิน",
+      "เงินจาก Raid Den เป็นจำนวนตายตัวตามระดับดาว ไม่ถูกคูณลดเหมือนการสู้ปกติ",
+      "วิธีที่นับต่อครั้งกับต่อชั่วโมงเทียบกันตรง ๆ ไม่ได้ เพราะไฟล์ไม่บอกว่าใช้เวลาสู้นานเท่าไร",
+      "ไม่พบของที่ซื้อจากร้านแล้วขายต่อได้กำไร",
+    ],
+    earn: "หาเงินให้พอ",
+    sells: (price) => `ขายได้ชิ้นละ ${price} ที่ Cobble Merchant`,
   },
   legendary: {
     title: "ตัวในตำนานได้มาอย่างไร",
@@ -1718,7 +1808,7 @@ const th: Translations = {
       trainer: "ของรางวัลจากเทรนเนอร์",
       dig: "การขุดซากโบราณ",
       fishing: "การตกปลา",
-      expedition: "ของรางวัลจาก Expedition Board",
+      expedition: "ของรางวัลจาก Expedition Board (ส่วนเสริม)",
       raid: "ของรางวัลจาก Raid Den",
       gacha: "กาชา (แพ็กเสริม)",
     },
@@ -1994,6 +2084,7 @@ const en: Translations = {
   navGroups: { pokemon: "Pokémon", battle: "Battle", items: "Items" },
   navBuilds: "Builds",
   navDrops: "Drops",
+  navMoney: "Money",
   navItems: "Item finder",
   navFood: "Food",
   navShiny: "Shiny",
@@ -2321,7 +2412,7 @@ const en: Translations = {
     count: (shown, total) => `Showing ${shown} of ${total} items`,
     noResults: "No items found",
     noResultsHint: "Only items of the Pokémon mods are listed. Try another name or category",
-    ways: { craft: "Craft", shop: "Buy", grow: "Pick and plant", mine: "Mine or break", inside: "Lies in a structure", notes: "How to find it", chest: "Chests", dig: "Archaeology", trainer: "Trainer rewards", drop: "Dropped by Pokémon", raid: "Raid Den", alpha: "Alpha Pokémon", expedition: "Expeditions", fishing: "Fishing", gacha: "Gacha" },
+    ways: { craft: "Craft", shop: "Buy", grow: "Pick and plant", mine: "Mine or break", inside: "Lies in a structure", notes: "How to find it", chest: "Chests", dig: "Archaeology", trainer: "Trainer rewards", drop: "Dropped by Pokémon", raid: "Raid Den", alpha: "Alpha Pokémon", expedition: "Expeditions (add-on)", fishing: "Fishing", gacha: "Gacha" },
     best: "Recommended",
     others: "Other ways",
     moreWays: (n) => (n === 1 ? "1 more way" : `${n} more ways`),
@@ -2341,6 +2432,7 @@ const en: Translations = {
     plantMore: "Once you have one, you can plant more",
     breakBlock: (blocks) => `Break ${blocks}`,
     gachaNote: "Gacha is an add-on and does not come with COBBLEVERSE",
+    expeditionNote: "From Cobblemon Expeditions, an add-on that is not part of COBBLEVERSE",
     allDrops: (n) => `All Pokémon that drop it (${n})`,
     usesTitle: "What it is for",
     evolution: "See what it evolves",
@@ -2358,6 +2450,54 @@ const en: Translations = {
       "Shops in towns are from Cobblemon Additions. Prices are for one item",
       "If you use an add-on that changes rewards, the numbers will differ",
     ],
+  },
+  money: {
+    title: "Earn CobbleDollars",
+    subtitle: "Where money comes from, how much you get, and what suits the point you are at",
+    goalLabel: "How much do you need?",
+    goalPlaceholder: "An amount, or an item to buy...",
+    goalNotFound: "No shop sells that item",
+    stages: { early: "Early game", middle: "Mid game", late: "Late game", added: "Add-ons (not part of COBBLEVERSE)" },
+    units: { win: "per win", item: "each", hour: "per hour for one", trip: "per trip" },
+    needed: {
+      win: (n, atBest) => `${atBest ? "At least" : "About"} ${n.toLocaleString("en-US")} ${n === 1 ? "win" : "wins"}`,
+      item: (n) => `${n.toLocaleString("en-US")} to sell`,
+      hour: (n) => `About ${n.toLocaleString("en-US")} ${n === 1 ? "hour" : "hours"} with one`,
+      trip: (n) => `At least ${n.toLocaleString("en-US")} ${n === 1 ? "trip" : "trips"}`,
+    },
+    howTo: "How to do it",
+    perWin: "Average per win",
+    perTrip: "Per trip",
+    openPage: (page) => `Open ${page}`,
+    duration: (min) => (min < 60 ? `${min} min` : `${Number((min / 60).toFixed(1))} h`),
+    calcTitle: "Calculator",
+    calcs: { battle: "Battle", sell: "Sell items", pasture: "Gimmighoul" },
+    custom: "Custom (wild Pokémon or another trainer)",
+    count: "Opposing Pokémon",
+    level: "Level of each",
+    min: "Lowest",
+    average: "Average",
+    max: "Highest",
+    battleNote: "Counts the level of every Pokémon on the losing team, even those that never came out",
+    item: "Item to sell",
+    amount: "How many",
+    total: "You get",
+    packed: (items, total) => `Craft them together first to get more: ${items} = ${total}`,
+    sellNote: "Sneak and right-click a Cobble Merchant to sell. They only buy the items in this list",
+    mons: (slots) => `Gimmighoul (up to ${slots})`,
+    friendly: (times) => `Friendship at 255 (×${times})`,
+    perHour: "Average per hour",
+    pastureNote: "Counts loose Relic Coins. Packed into Relic Coin Sacks they sell for about 11% more",
+    rules: (multiplier) => [
+      "Read from the settings and code of the mods, not tested in the game. Servers with other settings pay differently",
+      `Battles: add up the levels of the whole losing team, square the sum and divide by 10. A random bonus of 0.5–2 times that is added, and the result is multiplied by ${multiplier}, as the modpack sets it`,
+      "When you fight several trainers at once, only one of them counts. Battles against other players pay nothing",
+      "Raid Dens pay a fixed amount for each star level, which is not reduced like battle money",
+      "Ways counted per win and per hour cannot be compared directly, since the files do not say how long a battle takes",
+      "Nothing that shops sell can be sold again at a profit",
+    ],
+    earn: "How to earn it",
+    sells: (price) => `Cobble Merchants buy it for ${price} each`,
   },
   legendary: {
     title: "How to get legendaries",
@@ -2769,7 +2909,7 @@ const en: Translations = {
       trainer: "trainer rewards",
       dig: "archaeology sites",
       fishing: "fishing",
-      expedition: "Expedition Board rewards",
+      expedition: "Expedition Board rewards (add-on)",
       raid: "Raid Den rewards",
       gacha: "gacha machines (add-on)",
     },

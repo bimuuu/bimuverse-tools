@@ -14,6 +14,7 @@ interface ItemsPageProps {
   onOpenDrops: (id: string) => void;
   onOpenEvolution: (id: string) => void;
   onOpenBreeding: () => void;
+  onOpenMoney: (goal: number, item: string) => void;
   onOpenLegendary: (dexId: number) => void;
   lang: Language;
   t: Translations;
@@ -21,7 +22,7 @@ interface ItemsPageProps {
 
 const PAGE_SIZE = 48;
 
-export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSelect, onOpenDrops, onOpenEvolution, onOpenBreeding, onOpenLegendary, lang, t }) => {
+export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSelect, onOpenDrops, onOpenEvolution, onOpenBreeding, onOpenMoney, onOpenLegendary, lang, t }) => {
   const i = t.items;
   const { data, failed, retry } = useItems();
   const [search, setSearch] = useState('');
@@ -181,6 +182,7 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
           onOpenDrops={onOpenDrops}
           onOpenEvolution={onOpenEvolution}
           onOpenBreeding={onOpenBreeding}
+          onOpenMoney={onOpenMoney}
           onOpenLegendary={onOpenLegendary}
         />
       )}

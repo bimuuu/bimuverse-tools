@@ -49,7 +49,13 @@ export const ADDED_SOURCES: SourceText[] = [
       en: 'The jobs Pokémon do in a Pasture Block. Items they drop there come from the modpack.',
       th: 'งานที่โปเกม่อนทำใน Pasture Block ส่วนของที่ดรอปใน Pasture Block เป็นของ modpack',
     },
-    pages: ['drops'],
+    pages: ['drops', 'money'],
+  },
+  {
+    name: 'Cobblemon Expeditions',
+    files: ['expeditions'],
+    text: { en: 'Rewards and money of the Expedition Board.', th: 'ของรางวัลและเงินจาก Expedition Board' },
+    pages: ['items', 'money', 'breeding', 'evolution'],
   },
   {
     name: 'CobbledGacha + Doctors Cobbleverse Gacha',
@@ -97,7 +103,7 @@ export const PACK_SOURCES: SourceText[] = [
     files: ['trainers'],
     url: MODPACK_URL,
     text: { en: 'Names of the trainers, their order and rewards, and their teams in the Default mode.', th: 'ชื่อเทรนเนอร์ ลำดับการสู้ ของรางวัล และทีมในโหมด Default' },
-    pages: ['trainers', 'builds', 'journey', 'items'],
+    pages: ['trainers', 'builds', 'journey', 'items', 'money'],
   },
   {
     name: 'Mega Showdown + ZA Megas',
@@ -121,7 +127,13 @@ export const PACK_SOURCES: SourceText[] = [
     name: 'Cobblemon Raid Dens',
     files: ['raidDens'],
     text: { en: 'Raid bosses, their moves, and the rules of the dens.', th: 'บอสใน Raid Den ท่าของบอส และกติกา' },
-    pages: ['raid', 'legendary', 'items'],
+    pages: ['raid', 'legendary', 'items', 'money'],
+  },
+  {
+    name: 'CobbleDollars',
+    files: ['cobbledollars'],
+    text: { en: 'What battles pay, the prices of the standard shop, and what merchants buy.', th: 'เงินที่ได้จากการสู้ ราคาของร้านมาตรฐาน และของที่พ่อค้ารับซื้อ' },
+    pages: ['money', 'items'],
   },
   {
     name: 'Cobbreeding',
@@ -145,7 +157,7 @@ export const PACK_SOURCES: SourceText[] = [
     name: 'Cobblemon Pasture Loot',
     files: ['pastureLoot'],
     text: { en: 'Item drops of Pokémon kept in a Pasture Block.', th: 'ของดรอปจากโปเกม่อนที่เลี้ยงใน Pasture Block' },
-    pages: ['drops'],
+    pages: ['drops', 'money'],
   },
   {
     name: 'Terralith',
