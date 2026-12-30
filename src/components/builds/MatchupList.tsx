@@ -2,7 +2,10 @@ import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import type { BattleData } from '../../types';
 import type { Translations } from '../../i18n/translations';
-import type { Matchup, Verdict } from '../../utils/buildAdvisor';
+import type { Attack, Matchup, Verdict } from '../../utils/buildAdvisor';
+import { applyForm, formatBoosts, getStatDelta, NORMAL_FORM, type Foe } from '../../utils/battleForms';
+import { formatBattleTermName } from '../../utils/battleTerms';
+import { FormSwitcher } from '../trainer/FormSwitcher';
 import { PokemonSprite, TypeBadge } from '../TypeBadge';
 
 const VERDICT_STYLES: Record<Verdict, string> = {
@@ -25,29 +28,52 @@ interface MatchupListProps {
   /** One per matchup when the list is about a whole team. */
   senders?: Sender[];
   trainerName: string;
+  /** The whole opposing team in the chosen forms. */
+  foes: Foe[];
+  /** Takes the new form of every foe, by position in the team. */
+  onFoeForms: (forms: (number | undefined)[]) => void;
   battle: BattleData;
   t: Translations;
+}
+
+/** What the form changes, in one line. */
+function describeForm({ mon, form }: Foe, t: Translations): string {
+  if (!form) return '';
+  if (form.kind === 'tera') return t.teraNote;
+  if (form.hp) return `${t.actualHpLabel}: ${form.hp.normal} → ${form.hp.boosted}`;
+  if (form.kind === 'zmove') return t.zMoveNote;
+  const after = form.baseStats ?? null;
+  const deltas = Object.fromEntries(
+    (['hp', 'atk', 'def', 'spa', 'spd', 'spe'] as const).map((key) => [key, getStatDelta(mon.baseStats, after, key)] as const).filter(([, n]) => n),
+  );
+  return [form.ability && `${t.abilityLabel}: ${formatBattleTermName('ability', form.ability)}`, formatBoosts(deltas, t)].filter(Boolean).join(' · ');
 }
 
 export const MatchupList: React.FC<MatchupListProps> = ({
   matchups,
   senders,
   trainerName,
+  foes,
+  onFoeForms,
   battle,
   t,
 }) => {
   const [open, setOpen] = useState<number | null>(null);
-  const unhandled = senders ? matchups.filter((m) => m.verdict === 'avoid').map((m) => m.foe.species) : [];
+  const unhandled = senders ? matchups.filter((m) => m.verdict === 'avoid').map((m) => m.foe.mon.species) : [];
 
-  const moveLine = (move: Matchup['best']) => {
-    if (!move) return null;
+  const formIndex = ({ mon, form }: Foe) => (form ? mon.forms!.indexOf(form) : NORMAL_FORM);
+  const setForms = (pick: (foe: Foe) => number) => onFoeForms(foes.map((f) => (f.mon.forms ? pick(f) : undefined)));
+  const withForms = foes.filter((f) => f.mon.forms?.length);
+  const allNormal = withForms.every((f) => !f.form);
+  const allSpecial = withForms.every((f) => f.form);
+
+  const moveLine = (move: Attack, showHits = true) => {
     const { min, max } = move.damage;
-    const hits = Math.ceil(100 / ((min + max) / 2));
     return (
       <>
-        <span className="font-semibold text-white">{battle.moves[move.id].name}</span>{' '}
+        <span className="font-semibold text-white">{move.name ?? battle.moves[move.id].name}</span>{' '}
         <span>{t.builds.ofHp(Math.round(min), Math.round(max))}</span>
-        {max > 0 && <span className="text-slate-400"> · {t.builds.hitsToKo(hits)}</span>}
+        {showHits && max > 0 && <span className="text-slate-400"> · {t.builds.hitsToKo(move.hits)}</span>}
       </>
     );
   };
@@ -72,26 +98,50 @@ export const MatchupList: React.FC<MatchupListProps> = ({
           {t.builds.unhandled(unhandled.join(', '))}
         </p>
       )}
+      {withForms.length > 0 && (
+        <div role="group" aria-label={t.battleFormLabel} className="mb-3 flex flex-wrap items-center gap-1.5">
+          {[
+            { text: t.builds.allSpecial, active: allSpecial, pick: (f: Foe) => (f.form ? formIndex(f) : 0) },
+            { text: t.builds.allNormal, active: allNormal, pick: () => NORMAL_FORM },
+          ].map(({ text, active, pick }) => (
+            <button
+              key={text}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setForms(pick)}
+              className={`min-h-9 rounded-lg border px-3 py-1 text-xs font-semibold cursor-pointer ${
+                active
+                  ? 'border-teal-500/70 bg-teal-500/20 text-teal-100'
+                  : 'border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-600 hover:text-white'
+              }`}
+            >
+              {text}
+            </button>
+          ))}
+        </div>
+      )}
       <ul className="grid grid-cols-1 items-start gap-2 lg:grid-cols-2">
-        {matchups.map(({ foe, formLabel, types, verdict, faster, best, worst }, idx) => {
+        {matchups.map(({ foe, verdict, faster, best, worst, opener }, idx) => {
+          const { form } = foe;
+          const mon = applyForm(foe.mon, form);
           const usable = best && best.damage.max > 0 ? best : null;
           const threat = worst && worst.damage.max > 0 ? worst : null;
+          const first = opener && opener.damage.max > 0 ? opener : null;
           const expanded = open === idx;
           const sender = senders?.[idx];
           return (
-            <li key={`${foe.species}-${idx}`} className="rounded-xl border border-slate-800 bg-slate-950/50">
+            <li key={foe.slot} className="rounded-xl border border-slate-800 bg-slate-950/50">
               <button
                 type="button"
                 aria-expanded={expanded}
                 onClick={() => setOpen(expanded ? null : idx)}
                 className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left hover:bg-slate-800/50 cursor-pointer"
               >
-                <PokemonSprite src={foe.sprite} alt="" className="h-11 w-11 shrink-0" />
+                <PokemonSprite key={mon.sprite} src={mon.sprite} alt="" className="h-11 w-11 shrink-0" />
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-semibold text-white">
-                    {foe.species}
-                    {formLabel && <span className="text-violet-200"> ({formLabel})</span>}{' '}
-                    <span className="text-xs font-normal text-slate-400">Lv.{foe.level}</span>
+                    {mon.species}{' '}
+                    <span className="text-xs font-normal text-slate-400">Lv.{mon.level}</span>
                   </span>
                   <span className="block text-xs leading-relaxed text-slate-300">
                     {sender && (
@@ -114,19 +164,43 @@ export const MatchupList: React.FC<MatchupListProps> = ({
                 </span>
                 <ChevronDown className={`h-4 w-4 shrink-0 text-slate-400 ${expanded ? 'rotate-180' : ''}`} />
               </button>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 pb-2">
+                <div className="flex gap-1.5">
+                  {mon.types.map((type) => (
+                    <TypeBadge key={type} type={type} label={t.typeNames[type]} />
+                  ))}
+                </div>
+                {foe.mon.forms ? (
+                  <FormSwitcher
+                    forms={foe.mon.forms}
+                    selected={formIndex(foe)}
+                    onSelect={(next) => setForms((f) => (f.slot === foe.slot ? next : formIndex(f)))}
+                    owner={mon.species}
+                    t={t}
+                  />
+                ) : (
+                  <span className="flex min-h-8 items-center text-[11px] text-slate-500">{t.noBattleForm}</span>
+                )}
+              </div>
               {expanded && (
                 <div className="flex flex-col gap-1 border-t border-slate-800 px-3 py-2 text-xs leading-relaxed text-slate-300">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {types.map((type) => (
-                      <TypeBadge key={type} type={type} label={t.typeNames[type]} />
-                    ))}
-                    <span className={faster ? 'text-emerald-300' : 'text-rose-300'}>
-                      {faster ? t.builds.faster : t.builds.slower}
-                    </span>
-                  </div>
+                  <p className={faster ? 'text-emerald-300' : 'text-rose-300'}>{faster ? t.builds.faster : t.builds.slower}</p>
+                  {form && <p className="text-slate-400">{describeForm(foe, t)}</p>}
                   <p>{usable ? <>{t.builds.use}: {moveLine(usable)}</> : t.builds.nothingWorks}</p>
                   {sender && sender.others.length > 0 && <p>{t.builds.othersToo(sender.others.join(', '))}</p>}
-                  <p>{threat ? <>{t.builds.foeBest}: {moveLine(threat)}</> : t.builds.foeNothing}</p>
+                  {first && (
+                    <p>
+                      {first.turns > 1 ? t.builds.firstTurns(first.turns) : t.builds.once}: {moveLine(first)}
+                    </p>
+                  )}
+                  {/* After a Max Move or Z-Move the hit count above already includes what follows. */}
+                  {threat ? (
+                    <p>
+                      {first ? t.builds.afterwards : t.builds.foeBest}: {moveLine(threat, !first)}
+                    </p>
+                  ) : (
+                    !first && <p>{t.builds.foeNothing}</p>
+                  )}
                 </div>
               )}
             </li>

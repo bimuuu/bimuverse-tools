@@ -88,6 +88,16 @@ export interface ZMoveOption {
 }
 
 /** A battle transformation available to a trainer Pokémon. Omitted fields stay as in the normal form. */
+/** What an attack becomes while Dynamaxed. */
+export interface MaxMoveOption {
+  /** Index into the Pokémon's moves. */
+  slot: number;
+  name: string;
+  type: PokemonType;
+  power: number;
+  ignoreAbility?: boolean;
+}
+
 export interface BattleForm {
   kind: BattleFormKind;
   label: string;
@@ -98,6 +108,8 @@ export interface BattleForm {
   sprite?: string;
   /** Actual in-battle HP (level, IVs and EVs included), Dynamax / Gigantamax only. */
   hp?: { normal: number; boosted: number; multiplier: number };
+  /** Dynamax / Gigantamax only. */
+  maxMoves?: MaxMoveOption[];
   /** Moves usable as a Z-Move, 'zmove' only. */
   zMoves?: ZMoveOption[];
 }
@@ -303,6 +315,9 @@ export interface TrainerPokemon {
   teraType: string;
   shiny: boolean;
   gigantamax: boolean;
+  /** HP, Atk, Def, Sp. Atk, Sp. Def, Speed. */
+  evs: number[];
+  ivs: number[];
   moves: string[];
   types: PokemonType[];
   baseStats: BaseStats | null;

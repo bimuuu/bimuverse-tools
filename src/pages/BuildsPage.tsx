@@ -12,7 +12,7 @@ import { FilterSelect } from '../components/FilterSelect';
 import { PokemonSprite, TypeBadge } from '../components/TypeBadge';
 import { toSetId, type Matchup } from '../utils/buildAdvisor';
 import { useBattleData, useBuilds, useTeamDetails } from '../utils/pokemonDetails';
-import { formatDelta } from '../utils/battleForms';
+import { formatDelta, getFoes, type Foe } from '../utils/battleForms';
 import { getSpecialForms, getTransforms } from '../utils/specialForms';
 import { getBaseStatTotal } from '../utils/statSummary';
 import { loadTeam, placeMember, TEAM_SIZE, type BuildsSelection, type TeamMember } from '../utils/team';
@@ -55,6 +55,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
     () => Object.values(trainersData).flat().find((tr) => tr.id === selection.trainerId),
     [trainersData, selection.trainerId],
   );
+  const foes = useMemo(() => trainer && getFoes(trainer.team, selection.foeForms), [trainer, selection.foeForms]);
   const [chosenMode, setMode] = useState<TrainerMode>('default');
   const mode = trainer?.mode ?? chosenMode;
   const [levelMovesOnly, setLevelMovesOnly] = useState(false);
@@ -82,15 +83,16 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
         group: region[0].toUpperCase() + region.slice(1),
       })),
   );
-  // Which set is best depends on the opponent and level, so picked sets are dropped when those change.
+  // Which set is best depends on the opponent, its forms and the level, so picked sets are dropped when those change.
   const withBestSets = team.map(({ dexId, form }) => ({ dexId, form }));
   const changeMode = (next: TrainerMode) => {
     setMode(next);
     if (!trainer) return;
     // Same trainer in the other mode, if there is one.
     const same = (trainersData[next] ?? []).find((tr) => tr.region === trainer.region && tr.order === trainer.order);
-    onChange({ ...selection, team: withBestSets, trainerId: same?.id, level: undefined });
+    onChange({ ...selection, team: withBestSets, trainerId: same?.id, foeForms: undefined, level: undefined });
   };
+  const changeFoeForms = (foeForms: BuildsSelection['foeForms']) => onChange({ ...selection, team: withBestSets, foeForms });
 
   const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId, s])), [spawns]);
   const [suggesting, setSuggesting] = useState(false);
@@ -133,12 +135,12 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
             battle: battle.data,
             builds: builds.data,
           },
-          trainer?.team,
+          foes,
         );
         const chosen = options.find((o) => o.index === member.set) ?? options[0];
         return { member, pokemon, details: data, variant, transform, form, options, chosen };
       }),
-    [members, details.found, battle.data, builds.data, byDex, level, levelMovesOnly, trainer],
+    [members, details.found, battle.data, builds.data, byDex, level, levelMovesOnly, foes],
   );
   /** Members that have a set, once all are loaded. */
   const fielded = useMemo(() => {
@@ -241,7 +243,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
             value={trainer?.id ?? ''}
             onChange={(id) => {
               setMode(mode);
-              onChange({ ...selection, team: withBestSets, trainerId: id || undefined, level: undefined });
+              onChange({ ...selection, team: withBestSets, trainerId: id || undefined, foeForms: undefined, level: undefined });
             }}
             options={trainerOptions}
             allLabel={t.builds.noOpponent}
@@ -321,6 +323,8 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
             onSetChange={(set) => updateShown({ set })}
             level={level}
             trainer={trainer}
+            foes={foes}
+            onFoeForms={changeFoeForms}
             spawns={spawns}
             battle={battle.data}
             builds={builds.data}
@@ -363,6 +367,8 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
                     key={trainer.id}
                     {...sendList(fielded.map((f) => ({ name: nameOf(f.member), sprite: spriteOf(f.member), matchups: f.matchups })))}
                     trainerName={trainer.name}
+                    foes={foes!}
+                    onFoeForms={changeFoeForms}
                     battle={battle.data}
                     t={t}
                   />
@@ -378,6 +384,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
             <Suggestions
               team={fielded ?? []}
               trainer={trainer}
+              foes={foes}
               level={level}
               levelMovesOnly={levelMovesOnly}
               spawns={spawns}
@@ -421,6 +428,8 @@ interface BuildResultProps {
   onSetChange: (index: number) => void;
   level: number;
   trainer?: TrainerEntry;
+  foes?: Foe[];
+  onFoeForms: (forms: BuildsSelection['foeForms']) => void;
   spawns: SpawnEntry[];
   battle: BattleData;
   builds: BuildsData;
@@ -434,6 +443,8 @@ const BuildResult: React.FC<BuildResultProps> = ({
   onSetChange,
   level,
   trainer,
+  foes,
+  onFoeForms,
   spawns,
   battle,
   builds,
@@ -604,8 +615,16 @@ const BuildResult: React.FC<BuildResultProps> = ({
         )}
       </article>
 
-      {trainer && current && (
-        <MatchupList key={trainer.id} matchups={current.matchups} trainerName={trainer.name} battle={battle} t={t} />
+      {trainer && foes && current && (
+        <MatchupList
+          key={trainer.id}
+          matchups={current.matchups}
+          trainerName={trainer.name}
+          foes={foes}
+          onFoeForms={onFoeForms}
+          battle={battle}
+          t={t}
+        />
       )}
       <p className="text-xs leading-relaxed text-slate-500">{t.builds.limits}</p>
     </div>

@@ -14,6 +14,24 @@ export function applyForm(mon: TrainerPokemon, form: BattleForm | undefined): Tr
   };
 }
 
+/** One Pokémon of the opponent, in the form it is judged in. */
+export interface Foe {
+  mon: TrainerPokemon;
+  form?: BattleForm;
+  /** Position in the trainer's team. */
+  slot: number;
+}
+
+export const NORMAL_FORM = -1;
+
+/** The opponent's team. `forms` holds an index into each Pokémon's forms; left out: its first form, as trainers use theirs. */
+export function getFoes(team: TrainerPokemon[], forms: (number | undefined)[] = []): Foe[] {
+  return team.map((mon, slot) => {
+    const chosen = forms[slot];
+    return { mon, slot, form: chosen === NORMAL_FORM ? undefined : mon.forms?.[chosen ?? 0] ?? mon.forms?.[0] };
+  });
+}
+
 export function getStatDelta(
   base: BaseStats | null,
   current: BaseStats | null,

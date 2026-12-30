@@ -1,4 +1,5 @@
-import type { BattleData, BuildsData, CandidateEntry, CandidatesData, Learnset, PokemonType, TrainerPokemon } from '../types';
+import type { BattleData, BuildsData, CandidateEntry, CandidatesData, Learnset, PokemonType } from '../types';
+import type { Foe } from './battleForms';
 import { getBuilds, getMatchups, tailorBuild, toSetId, type Build, type BuildInput, type Matchup } from './buildAdvisor';
 import { getDefenceMultiplier } from './damage';
 import { getPokemonCategories } from './pokemonCategories';
@@ -18,7 +19,7 @@ export interface BuildOption {
 const total = (matchups: Matchup[]) => matchups.reduce((sum, m) => sum + m.score, 0);
 
 /** Sets for one Pokémon, the one that does best against the opponent first. */
-export function getOptions(input: BuildInput, foes?: TrainerPokemon[]): BuildOption[] {
+export function getOptions(input: BuildInput, foes?: Foe[]): BuildOption[] {
   const options = getBuilds(input).map((base, index) => {
     const build = foes ? tailorBuild(base, foes, input) : base;
     const matchups = foes ? getMatchups(build, foes, input) : [];
@@ -84,7 +85,7 @@ export interface Candidate extends Fielded {
 
 export interface CandidateContext {
   names: Map<number, string>;
-  foes?: TrainerPokemon[];
+  foes?: Foe[];
   level: number;
   levelMovesOnly: boolean;
   battle: BattleData;

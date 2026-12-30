@@ -1,20 +1,12 @@
 import React from 'react';
 import { Package, Sparkles, GitBranch } from 'lucide-react';
-import type { BattleFormKind, EvolutionNode, Language, PokemonType, TrainerPokemon, ZMoveOption } from '../../types';
+import type { EvolutionNode, Language, PokemonType, TrainerPokemon, ZMoveOption } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { getDefensiveWeaknesses } from '../../utils/typeEffectiveness';
 import { getBaseStatTotal } from '../../utils/statSummary';
 import { CATEGORY_STYLES, getPokemonCategories } from '../../utils/pokemonCategories';
 import { formatBattleTermName, getMoveType } from '../../utils/battleTerms';
 import { applyForm, formatBoosts, formatDelta, getStatDelta } from '../../utils/battleForms';
-
-const FORM_ACTIVE_STYLES: Record<BattleFormKind, string> = {
-  mega: 'border-violet-500/70 bg-violet-500/20 text-violet-200',
-  dynamax: 'border-rose-500/70 bg-rose-500/20 text-rose-200',
-  gmax: 'border-rose-500/70 bg-rose-500/20 text-rose-200',
-  tera: 'border-cyan-500/70 bg-cyan-500/20 text-cyan-200',
-  zmove: 'border-amber-500/70 bg-amber-500/20 text-amber-200',
-};
 
 function formatHits(hits: ZMoveOption['hits']): string {
   if (!hits) return '';
@@ -50,6 +42,7 @@ const TYPE_DOT_COLORS: Record<PokemonType, string> = {
 import { getCompactEvolutionPath, hasEvolution, toSpeciesSlug } from '../../utils/evolution';
 import { PokemonSprite, TypeBadge } from '../TypeBadge';
 import { BattleTermTooltip } from './BattleTermTooltip';
+import { FormSwitcher } from './FormSwitcher';
 
 interface TrainerPokemonCardProps {
   mon: TrainerPokemon;
@@ -94,10 +87,6 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
     baseMon.baseStats && mon.baseStats
       ? getBaseStatTotal(mon.baseStats) - getBaseStatTotal(baseMon.baseStats)
       : 0;
-  const formButtonClass = (activeClass: string | null) =>
-    `min-h-8 rounded-md border px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
-      activeClass ?? 'border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-600 hover:text-white'
-    }`;
   const weaknesses = getDefensiveWeaknesses(mon.types);
   const categories = getPokemonCategories(mon.species);
   const canEvolve = hasEvolution(evolutionChain);
@@ -156,32 +145,7 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
           {t.noBattleForm}
         </div>
       )}
-      {forms.length > 0 && (
-        <div role="group" aria-label={t.battleFormLabel} className="flex flex-wrap content-start gap-1.5">
-          <button
-            type="button"
-            aria-pressed={!activeForm}
-            onClick={() => onSelectForm(-1)}
-            className={formButtonClass(
-              activeForm ? null : 'border-slate-500 bg-slate-700/60 text-white'
-            )}
-          >
-            {t.normalForm}
-          </button>
-          {forms.map((form, idx) => (
-            <button
-              key={form.kind}
-              type="button"
-              aria-pressed={form === activeForm}
-              onClick={() => onSelectForm(idx)}
-              className={formButtonClass(form === activeForm ? FORM_ACTIVE_STYLES[form.kind] : null)}
-            >
-              {form.label}
-              {form.kind === 'tera' && form.types && ` ${t.typeNames[form.types[0]]}`}
-            </button>
-          ))}
-        </div>
-      )}
+      {forms.length > 0 && <FormSwitcher forms={forms} selected={selectedForm} onSelect={onSelectForm} t={t} />}
 
       {/* Compact Evolution Line (always rendered for consistent card alignment) */}
       <div className="flex min-h-[30px] flex-wrap items-center gap-1 rounded-lg border border-slate-800/70 bg-slate-950/50 px-2.5 py-1.5 text-[11px]">

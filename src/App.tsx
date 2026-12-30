@@ -222,6 +222,7 @@ export const App: React.FC = () => {
               openBuilds((current) => ({
                 ...current,
                 trainerId: id,
+                foeForms: undefined,
                 level: undefined,
                 slot: null,
                 guest: undefined,

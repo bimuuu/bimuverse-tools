@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Plus, Sparkles } from 'lucide-react';
 import type { BattleData, BuildsData, SpawnEntry, TrainerEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
+import type { Foe } from '../../utils/battleForms';
 import type { Matchup } from '../../utils/buildAdvisor';
 import { useCandidates } from '../../utils/pokemonDetails';
 import {
@@ -19,6 +20,8 @@ import { PokemonSprite, TypeBadge } from '../TypeBadge';
 interface SuggestionsProps {
   team: (Fielded & { dexId: number; matchups: Matchup[] })[];
   trainer?: TrainerEntry;
+  /** The trainer's team in the chosen forms. */
+  foes?: Foe[];
   level: number;
   levelMovesOnly: boolean;
   spawns: SpawnEntry[];
@@ -38,10 +41,10 @@ let lastEvaluation: { key: string; list: Candidate[] } | null = null;
 const MAX_NAMES = 4;
 
 export const Suggestions: React.FC<SuggestionsProps> = ({
-  team, trainer, level, levelMovesOnly, spawns, battle, builds, wanted, onWanted, limit, onLimit, onAdd, t,
+  team, trainer, foes, level, levelMovesOnly, spawns, battle, builds, wanted, onWanted, limit, onLimit, onAdd, t,
 }) => {
   const candidates = useCandidates(wanted);
-  const key = `${trainer?.id ?? ''}|${level}|${levelMovesOnly}`;
+  const key = `${trainer?.id ?? ''}|${foes?.map((f) => f.form?.kind ?? '').join('.') ?? ''}|${level}|${levelMovesOnly}`;
   const [evaluation, setEvaluation] = useState(lastEvaluation);
 
   useEffect(() => {
@@ -52,7 +55,7 @@ export const Suggestions: React.FC<SuggestionsProps> = ({
     }
     const abort = new AbortController();
     const names = new Map(spawns.flatMap((s) => (s.dexId ? [[s.dexId, s.name] as const] : [])));
-    evaluateCandidates(candidates.data, { names, foes: trainer?.team, level, levelMovesOnly, battle, builds }, abort.signal).then(
+    evaluateCandidates(candidates.data, { names, foes, level, levelMovesOnly, battle, builds }, abort.signal).then(
       (list) => {
         if (!list) return;
         lastEvaluation = { key, list };
@@ -60,7 +63,7 @@ export const Suggestions: React.FC<SuggestionsProps> = ({
       },
     );
     return () => abort.abort();
-  }, [candidates.data, battle, builds, key, spawns, trainer, level, levelMovesOnly]);
+  }, [candidates.data, battle, builds, key, spawns, foes, level, levelMovesOnly]);
 
   const list = wanted && evaluation?.key === key ? evaluation.list : null;
   const suggestions = useMemo(
@@ -75,7 +78,7 @@ export const Suggestions: React.FC<SuggestionsProps> = ({
     if (trainer) {
       const wins = s.matchups.filter((m) => m.verdict === 'good').length;
       return [
-        team.length > 0 && s.beats.length > 0 && t.builds.reasonBeats(some(s.beats.map((m) => m.foe.species))),
+        team.length > 0 && s.beats.length > 0 && t.builds.reasonBeats(some(s.beats.map((m) => m.foe.mon.species))),
         t.builds.reasonWins(wins, s.matchups.length),
       ].filter((x): x is string => Boolean(x));
     }

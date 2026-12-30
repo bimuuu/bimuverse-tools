@@ -360,6 +360,13 @@ export interface Translations {
     use: string;
     nothingWorks: string;
     foeBest: string;
+    /** Before a Max Move. */
+    firstTurns: (turns: number) => string;
+    /** Before a Z-Move. */
+    once: string;
+    afterwards: string;
+    allSpecial: string;
+    allNormal: string;
     foeNothing: string;
     ofHp: (min: number, max: number) => string;
     hitsToKo: (hits: number) => string;
@@ -849,18 +856,23 @@ const th: Translations = {
     covers: (types) => `ชนะทาง ${types}`,
     neutralMove: "ท่าโจมตีเสริม",
     matchups: (name) => `เจอทีมของ ${name}`,
-    matchupsHint: "กดแต่ละตัวเพื่อดูตัวเลข",
+    matchupsHint: "กดร่างของศัตรูเพื่อคำนวณใหม่ กดที่ชื่อเพื่อดูตัวเลข",
     verdicts: { good: "ได้เปรียบ", even: "สูสี", avoid: "ควรเลี่ยง" },
     faster: "เราเร็วกว่า",
     slower: "ศัตรูเร็วกว่า",
     use: "ใช้",
     nothingWorks: "ไม่มีท่าที่ทำดาเมจได้",
     foeBest: "ท่าแรงสุดของศัตรู",
+    firstTurns: (turns) => `ศัตรูใช้ท่า Max ${turns} เทิร์นแรก`,
+    once: "ศัตรูใช้ Z-Move (ครั้งเดียว)",
+    afterwards: "หลังจากนั้น",
+    allSpecial: "ใช้ร่างพิเศษทุกตัว",
+    allNormal: "ร่างปกติทุกตัว",
     foeNothing: "ศัตรูทำดาเมจใส่เราไม่ได้",
     ofHp: (min, max) => `${min}–${max}% ของ HP`,
     hitsToKo: (hits) => (hits === 1 ? "ล้มได้ในท่าเดียว" : `ล้มใน ${hits} ท่า`),
     limits:
-      "เป็นการคำนวณแบบ 1 ต่อ 1 ไม่ได้จำลองทั้งการต่อสู้: ไม่คิดสภาพอากาศ การเพิ่มพลัง การฟื้น HP และการสลับตัว ส่วน EV/IV ของเทรนเนอร์ไม่มีในข้อมูล จึงใช้ IV เต็มและ EV เฉลี่ย",
+      "เป็นการคำนวณแบบ 1 ต่อ 1 ไม่ได้จำลองทั้งการต่อสู้: ไม่คิดสภาพอากาศ การเพิ่มพลัง การฟื้น HP และการสลับตัว ส่วนค่าพลังของศัตรูใช้ EV/IV จริงจาก modpack",
   },
 
   feedbackLabel: "แจ้งปัญหา / เสนอแนะ",
@@ -1293,18 +1305,23 @@ const en: Translations = {
     covers: (types) => `Strong against ${types}`,
     neutralMove: "Extra attack",
     matchups: (name) => `Against ${name}'s team`,
-    matchupsHint: "Select a Pokémon for the numbers",
+    matchupsHint: "Pick a foe's form to recalculate; select its name for the numbers",
     verdicts: { good: "Favoured", even: "Even", avoid: "Avoid" },
     faster: "You are faster",
     slower: "Foe is faster",
     use: "Use",
     nothingWorks: "No move does damage",
     foeBest: "Foe's strongest move",
+    firstTurns: (turns) => `Foe's Max Moves, first ${turns} turns`,
+    once: "Foe's Z-Move (once)",
+    afterwards: "Afterwards",
+    allSpecial: "All in special forms",
+    allNormal: "All in normal form",
     foeNothing: "The foe cannot damage you",
     ofHp: (min, max) => `${min}–${max}% of HP`,
     hitsToKo: (hits) => (hits === 1 ? "one-hit KO" : `KO in ${hits} hits`),
     limits:
-      "A one-on-one calculation, not a full battle simulation: weather, stat boosts, healing and switching are left out. Trainer EVs and IVs are not in the data, so perfect IVs and even EVs are assumed.",
+      "A one-on-one calculation, not a full battle simulation: weather, stat boosts, healing and switching are left out. Foes use their real EVs and IVs from the modpack.",
   },
 
   feedbackLabel: "Report Issue / Feedback",

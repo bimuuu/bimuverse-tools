@@ -11,11 +11,11 @@ import type {
   PokemonType,
   SpecialForm,
   SpecialFormEntry,
+  MoveTraits,
   StatusMoveKind,
-  TrainerPokemon,
 } from '../types';
-import { applyForm } from './battleForms';
-import { getActualStats, getAttackType, getDamage, NATURES, typeBoostItem, type Damage, type Fighter } from './damage';
+import { applyForm, type Foe } from './battleForms';
+import { getActualStats, getAttackType, getDamage, NATURES, POWERED_MOVE, typeBoostItem, type Damage, type Fighter } from './damage';
 import { ALL_TYPES, getMatchupMultiplier } from './typeEffectiveness';
 
 export interface MoveOrigin {
@@ -402,18 +402,27 @@ export function getBuilds(input: BuildInput): Build[] {
 
 export type Verdict = 'good' | 'even' | 'avoid';
 
+export interface Attack {
+  /** Of the move it comes from. */
+  id: string;
+  /** Set for Z-Moves and Max Moves. */
+  name?: string;
+  damage: Damage;
+  /** Hits needed to win. */
+  hits: number;
+}
+
 export interface Matchup {
-  foe: TrainerPokemon;
-  /** Set when the foe is judged in its Mega or Primal form. */
-  formLabel?: string;
-  /** Types of that form. */
-  types: PokemonType[];
+  foe: Foe;
   verdict: Verdict;
   /** For comparing Pokémon against the same foe; a better verdict always scores higher. */
   score: number;
   faster: boolean;
-  best: { id: string; damage: Damage } | null;
-  worst: { id: string; damage: Damage } | null;
+  best: Attack | null;
+  /** The foe's strongest ordinary attack. */
+  worst: Attack | null;
+  /** The Z-Move or Max Move the foe attacks with first. */
+  opener: (Attack & { turns: number }) | null;
 }
 
 export function toFighter(build: Build, input: BuildInput): Fighter {
@@ -427,22 +436,24 @@ export function toFighter(build: Build, input: BuildInput): Fighter {
   };
 }
 
-/** A trainer's Pokémon. Its EVs are unknown, so they are spread evenly. */
-function toFoe(foe: TrainerPokemon, builds: BuildsData): { mon: TrainerPokemon; formLabel?: string; fighter: Fighter } | null {
-  const form = foe.forms?.find((f) => f.kind === 'mega');
-  const mon = applyForm(foe, form);
+const toStats = ([hp, atk, def, spa, spd, spe]: number[]): BaseStats => ({ hp, atk, def, spa, spd, spe });
+
+function toFoeFighter({ mon: base, form }: Foe, builds: BuildsData): Fighter | null {
+  const mon = applyForm(base, form);
   if (!mon.baseStats) return null;
+  // Aegislash attacks in its Blade Forme.
+  const baseStats = norm(mon.ability ?? '') === 'stancechange' ? { ...mon.baseStats, atk: 140, spa: 140 } : mon.baseStats;
+  const stats = getActualStats(baseStats, mon.level, toStats(mon.evs), NATURES[mon.nature?.toLowerCase()], toStats(mon.ivs));
+  const dynamax = form?.hp?.multiplier;
   return {
-    mon: foe,
-    formLabel: form?.label,
-    fighter: {
-      level: mon.level,
-      types: mon.types,
-      stats: getActualStats(mon.baseStats, mon.level, 84, NATURES[mon.nature?.toLowerCase()]),
-      ability: norm(mon.ability ?? ''),
-      item: norm(foe.item ?? ''),
-      canEvolve: Boolean(builds.evolvesTo[toSetId(foe.species)]),
-    },
+    level: mon.level,
+    types: mon.types,
+    typesBeforeTera: form?.kind === 'tera' ? base.types : undefined,
+    dynamax,
+    stats: dynamax ? { ...stats, hp: Math.floor(stats.hp * dynamax) } : stats,
+    ability: norm(mon.ability ?? ''),
+    item: norm(mon.item ?? ''),
+    canEvolve: Boolean(builds.evolvesTo[toSetId(mon.species)]),
   };
 }
 
@@ -450,51 +461,116 @@ const speedOf = (f: Fighter) => f.stats.spe * (f.item === 'choicescarf' ? 1.5 : 
 const average = (d: Damage) => (d.min + d.max) / 2;
 
 /** Expected damage per turn, counting misses and turns lost to charging or recharging. */
-function perTurn(id: string, damage: Damage, info: MoveInfo, builds: BuildsData): number {
-  const t = builds.traits[id];
-  return average(damage) * ((info.accuracy ?? 100) / 100) * (t?.charge || t?.recharge ? 0.5 : 1);
+function perTurn(damage: Damage, info: MoveInfo, traits: MoveTraits | undefined): number {
+  return average(damage) * ((info.accuracy ?? 100) / 100) * (traits?.charge || traits?.recharge ? 0.5 : 1);
 }
 
-function strongest(ids: string[], user: Fighter, target: Fighter, { battle, builds }: BuildInput) {
-  let best: { id: string; damage: Damage; value: number } | null = null;
-  for (const id of ids) {
-    const info = battle.moves[id];
-    if (!info || builds.traits[id]?.faints) continue;
-    const damage = getDamage(id, info, builds.traits[id], user, target);
+interface Candidate {
+  id: string;
+  /** Set for Z-Moves and Max Moves. */
+  name?: string;
+  info: MoveInfo;
+  traits?: MoveTraits;
+}
+
+const toAttacks = (ids: string[], { battle, builds }: BuildInput): Candidate[] =>
+  ids.flatMap((id) => (battle.moves[id] && !builds.traits[id]?.faints ? [{ id, info: battle.moves[id], traits: builds.traits[id] }] : []));
+
+const DYNAMAX_TURNS = 3;
+/** Signature Z-Moves that ignore abilities, like the moves they come from. */
+const Z_IGNORES_ABILITY = new Set(['Searing Sunraze Smash', 'Menacing Moonraze Maelstrom', 'Light That Burns the Sky']);
+
+/** The foe's Z-Moves or Max Moves, and for how many turns it has them. */
+function getOpeners({ mon, form }: Foe, { battle }: BuildInput): { attacks: Candidate[]; turns: number } | null {
+  const powered = form?.maxMoves ?? form?.zMoves?.filter((z) => z.zPower);
+  if (!powered?.length) return null;
+  const attacks = powered.map((option): Candidate => {
+    const id = norm(mon.moves[option.slot]);
+    const { category, priority } = battle.moves[id];
+    const power = 'zPower' in option ? option.zPower : option.power;
+    // Only power, type and side carry over: these never miss and lose the move's other effects.
+    return {
+      id,
+      name: option.name,
+      info: { name: option.name, desc: '', pp: 1, type: option.type, category, priority, power },
+      traits: { ignoreAbility: ('ignoreAbility' in option && option.ignoreAbility) || Z_IGNORES_ABILITY.has(option.name) },
+    };
+  });
+  return { attacks, turns: form?.maxMoves ? DYNAMAX_TURNS : 1 };
+}
+
+function strongest(attacks: Candidate[], user: Fighter, target: Fighter) {
+  let best: { id: string; name?: string; damage: Damage; value: number } | null = null;
+  for (const { id, name, info, traits } of attacks) {
+    const damage = getDamage(name ? POWERED_MOVE : id, info, traits, user, target);
     if (!damage) continue;
-    const value = perTurn(id, damage, info, builds);
-    if (!best || value > best.value) best = { id, damage, value };
+    const value = perTurn(damage, info, traits);
+    if (!best || value > best.value) best = { id, name, damage, value };
   }
   return best;
 }
 
-const turnsToWin = (value: number) => (value <= 0 ? 99 : Math.ceil(100 / value));
+const NEVER = 99;
+/** Turns to take all HP when the first few hit for another amount. Both are percentages. */
+function turnsToWin(value: number, first?: { value: number; turns: number }): number {
+  if (first && first.value * first.turns >= 100) return Math.ceil(100 / first.value);
+  const left = 100 - (first ? first.value * first.turns : 0);
+  return value <= 0 ? NEVER : (first?.turns ?? 0) + Math.ceil(left / value);
+}
 
-export function getMatchups(build: Build, team: TrainerPokemon[], input: BuildInput): Matchup[] {
+export function getMatchups(build: Build, team: Foe[], input: BuildInput): Matchup[] {
   const me = toFighter(build, input);
+  const myAttacks = toAttacks(build.moves.map((m) => m.id), input);
   return team.flatMap((foe) => {
-    const target = toFoe(foe, input.builds);
+    const target = toFoeFighter(foe, input.builds);
     if (!target) return [];
-    const best = strongest(build.moves.map((m) => m.id), me, target.fighter, input);
-    const worst = strongest(foe.moves.map(norm), target.fighter, me, input);
-    const mine = turnsToWin(best?.value ?? 0);
-    const theirs = turnsToWin(worst?.value ?? 0);
-    const faster = speedOf(me) > speedOf(target.fighter);
+    const best = strongest(myAttacks, me, target);
+    // Its Dynamax wears off, so a longer fight goes on against its usual HP.
+    const later = target.dynamax ? strongest(myAttacks, me, toFoeFighter({ ...foe, form: undefined }, input.builds)!) : null;
+    const mineIn = (get: (attack: { damage: Damage; value: number }) => number) =>
+      target.dynamax
+        ? turnsToWin(later ? get(later) : 0, { value: best ? get(best) : 0, turns: DYNAMAX_TURNS })
+        : turnsToWin(best ? get(best) : 0);
+
+    const worst = strongest(toAttacks(foe.mon.moves.map(norm), input), target, me);
+    const powered = getOpeners(foe, input);
+    const candidate = powered && strongest(powered.attacks, target, me);
+    // Attacks turn into Max Moves whether that helps or not, but a Z-Move is a choice.
+    const opener = powered && candidate && (target.dynamax || candidate.value > (worst?.value ?? 0)) ? { ...candidate, turns: powered.turns } : null;
+    const theirsIn = (get: (attack: { damage: Damage; value: number }) => number) =>
+      turnsToWin(worst ? get(worst) : 0, opener ? { value: get(opener), turns: opener.turns } : undefined);
+
+    const byValue = (attack: { value: number }) => attack.value;
+    const byDamage = (attack: { damage: Damage }) => average(attack.damage);
+    const mine = mineIn(byValue);
+    const theirs = theirsIn(byValue);
+    const faster = speedOf(me) > speedOf(target);
     // Turns to spare: 1 or more means it falls first.
     const spare = theirs - mine + (faster ? 1 : 0);
     const verdict: Verdict = mine > 4 && theirs > 4 ? 'even' : spare >= 1 ? 'good' : spare === 0 ? 'even' : 'avoid';
     const share = (value = 0) => Math.min(100, value) / 100;
     const score =
-      { good: 20, even: 10, avoid: 0 }[verdict] + Math.max(-4, Math.min(4, spare)) + (share(best?.value) - share(worst?.value)) / 2;
-    return [{ foe, formLabel: target.formLabel, types: target.fighter.types, verdict, score, faster, best, worst }];
+      { good: 20, even: 10, avoid: 0 }[verdict] +
+      Math.max(-4, Math.min(4, spare)) +
+      (share(best?.value) - share((opener ?? worst)?.value)) / 2;
+    return [
+      {
+        foe,
+        verdict,
+        score,
+        faster,
+        best: best && { ...best, hits: mineIn(byDamage) },
+        worst: worst && { ...worst, hits: theirsIn(byDamage) },
+        opener: opener && { ...opener, hits: theirsIn(byDamage) },
+      },
+    ];
   });
 }
 
-/** The same build with attacks swapped to hit this team harder, or the build itself when that gains little. */
-export function tailorBuild(build: Build, team: TrainerPokemon[], input: BuildInput): Build {
+export function tailorBuild(build: Build, team: Foe[], input: BuildInput): Build {
   const { battle, builds, form, details, level, levelMovesOnly } = input;
   const me = toFighter(build, input);
-  const foes = team.flatMap((f) => toFoe(f, builds)?.fighter ?? []);
+  const foes = team.flatMap((f) => toFoeFighter(f, builds) ?? []);
   if (!foes.length) return build;
   const learnable = getLearnableMoves(details.learnsets[form.learnset], level, levelMovesOnly);
   const current = build.moves.map((m) => m.id);
@@ -506,7 +582,7 @@ export function tailorBuild(build: Build, team: TrainerPokemon[], input: BuildIn
     if (!info || info.category === 'status' || t?.faints || t?.delayed || (t?.situational && !own.has(id))) continue;
     values.set(id, foes.map((foe) => {
       const damage = getDamage(id, info, t, me, foe);
-      return damage ? Math.min(100, perTurn(id, damage, info, builds)) * (COSTLY.has(id) ? 0.4 : t?.selfDrop || t?.recoil ? 0.92 : 1) : 0;
+      return damage ? Math.min(100, perTurn(damage, info, t)) * (COSTLY.has(id) ? 0.4 : t?.selfDrop || t?.recoil ? 0.92 : 1) : 0;
     }));
   }
   const total = (ids: string[]) => foes.reduce((sum, _, i) => sum + Math.max(0, ...ids.map((id) => values.get(id)?.[i] ?? 0)), 0);

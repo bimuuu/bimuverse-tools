@@ -2,11 +2,16 @@ import type { BaseStats, MoveInfo, MoveTraits, PokemonType } from '../types';
 import { getMatchupMultiplier } from './typeEffectiveness';
 
 // Damage of one move, following the formula of the battle engine bundled with the modpack.
-// Left out on purpose: weather, terrain, stat changes, critical hits and Terastallization.
+// Left out on purpose: weather, terrain, stat changes and critical hits.
 
 export interface Fighter {
   level: number;
+  /** While Terastallized, the Tera type. */
   types: PokemonType[];
+  /** Set while Terastallized: the types it had before, which still boost its attacks. */
+  typesBeforeTera?: PokemonType[];
+  /** Set while Dynamaxed: how much its HP grew. `stats.hp` includes it. */
+  dynamax?: number;
   /** Actual stats at this level; see getActualStats. */
   stats: BaseStats;
   /** Compact ids, e.g. "levitate", "choiceband". */
@@ -38,12 +43,12 @@ export const NATURES: Record<string, Nature> = Object.fromEntries(
 
 const STAT_KEYS: (keyof BaseStats)[] = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
 
-/** Stats with perfect IVs. `evs` may be one number for every stat. */
-export function getActualStats(base: BaseStats, level: number, evs: Partial<BaseStats> | number, nature?: Nature): BaseStats {
+/** IVs are perfect unless given. */
+export function getActualStats(base: BaseStats, level: number, evs: Partial<BaseStats>, nature?: Nature, ivs?: BaseStats): BaseStats {
   const result = {} as BaseStats;
   for (const key of STAT_KEYS) {
-    const ev = Math.floor((typeof evs === 'number' ? evs : evs[key] ?? 0) / 4);
-    const core = Math.floor(((2 * base[key] + 31 + ev) * level) / 100);
+    const ev = Math.floor((evs[key] ?? 0) / 4);
+    const core = Math.floor(((2 * base[key] + (ivs?.[key] ?? 31) + ev) * level) / 100);
     if (key === 'hp') result.hp = base.hp === 1 ? 1 : core + level + 10;
     else {
       const stat = core + 5;
@@ -59,6 +64,12 @@ const TYPE_ITEMS: Record<string, PokemonType> = {
   silverpowder: 'bug', hardstone: 'rock', spelltag: 'ghost', dragonfang: 'dragon', blackglasses: 'dark', metalcoat: 'steel',
   fairyfeather: 'fairy',
 };
+/** Items made for one species. Ogerpon's masks boost all its attacks and set the type of Ivy Cudgel. */
+const SPECIES_ITEMS: Record<string, PokemonType[]> = {
+  adamantorb: ['steel', 'dragon'], adamantcrystal: ['steel', 'dragon'], lustrousorb: ['water', 'dragon'], lustrousglobe: ['water', 'dragon'],
+  griseousorb: ['ghost', 'dragon'], griseouscore: ['ghost', 'dragon'], souldew: ['psychic', 'dragon'],
+};
+const MASKS: Record<string, PokemonType> = { hearthflamemask: 'fire', wellspringmask: 'water', cornerstonemask: 'rock' };
 /** The craftable item that boosts a type, e.g. fire -> "charcoal". */
 export const typeBoostItem = (type: PokemonType) => Object.keys(TYPE_ITEMS).find((id) => TYPE_ITEMS[id] === type)!;
 
@@ -81,6 +92,10 @@ const TYPE_ABILITIES: Record<string, [PokemonType, number]> = {
   transistor: ['electric', 1.3], dragonsmaw: ['dragon', 1.5], rockypayload: ['rock', 1.5], steelworker: ['steel', 1.5],
   waterbubble: ['water', 2],
 };
+
+/** Moves that fail against a Dynamaxed target. */
+const FAILS_ON_DYNAMAX = new Set(['lowkick', 'grassknot', 'heavyslam', 'heatcrash']);
+const DOUBLE_ON_DYNAMAX = new Set(['behemothbash', 'behemothblade', 'dynamaxcannon']);
 
 /** Usable power of moves whose power depends on something we can work out, or a fair estimate. */
 function getPower(id: string, move: MoveInfo, user: Fighter, target: Fighter): number {
@@ -141,10 +156,23 @@ export function getDefenceMultiplier(type: PokemonType, types: PokemonType[], ab
   return total;
 }
 
+/** Bonus for attacks of the user's own type. */
+function getStab(type: PokemonType, { types, typesBeforeTera, ability }: Fighter): number {
+  const own = types.includes(type);
+  const before = typesBeforeTera?.includes(type);
+  if (own && ability === 'adaptability') return before ? 2.25 : 2;
+  if (own && before) return 2;
+  return own || before || (!typesBeforeTera && ['protean', 'libero'].includes(ability)) ? 1.5 : 1;
+}
+
+/** Id for Z-Moves and Max Moves, whose power and type are already final. */
+export const POWERED_MOVE = 'poweredmove';
+
 /** Damage per use, or null for moves this cannot estimate (status moves, special conditions). */
 export function getDamage(id: string, move: MoveInfo, traits: MoveTraits | undefined, user: Fighter, target: Fighter): Damage | null {
   if (move.category === 'status' || traits?.ohko) return null;
-  const type = getAttackType(move, user.ability);
+  const type =
+    id === POWERED_MOVE ? move.type : id === 'ivycudgel' && MASKS[user.item] ? MASKS[user.item] : getAttackType(move, user.ability);
   const flags = traits?.flags ?? [];
   const has = (flag: string) => flags.includes(flag);
   const foeAbility = IGNORES_ABILITY.has(user.ability) || traits?.ignoreAbility ? '' : target.ability;
@@ -155,6 +183,7 @@ export function getDamage(id: string, move: MoveInfo, traits: MoveTraits | undef
   if (target.item === 'airballoon' && type === 'ground' && !grounded) effectiveness = 0;
   if ((foeAbility === 'soundproof' && has('sound')) || (foeAbility === 'bulletproof' && has('bullet'))) effectiveness = 0;
   if (foeAbility === 'wonderguard' && effectiveness <= 1) effectiveness = 0;
+  if (target.dynamax && FAILS_ON_DYNAMAX.has(id)) effectiveness = 0;
   if (effectiveness === 0) return { min: 0, max: 0, effectiveness };
 
   const share = (hp: number) => (hp / target.stats.hp) * 100;
@@ -162,11 +191,14 @@ export function getDamage(id: string, move: MoveInfo, traits: MoveTraits | undef
     const dealt = share(traits.fixed === 'level' ? user.level : traits.fixed);
     return { min: dealt, max: dealt, effectiveness: 1 };
   }
-  if (['superfang', 'naturesmadness', 'ruination'].includes(id)) return { min: 50, max: 50, effectiveness: 1 };
+  if (['superfang', 'naturesmadness', 'ruination'].includes(id)) {
+    const dealt = 50 / (target.dynamax ?? 1); // half of the usual HP
+    return { min: dealt, max: dealt, effectiveness: 1 };
+  }
 
   let power = getPower(id, move, user, target);
   if (!power) return null;
-  const converted = type !== move.type;
+  const converted = type !== move.type && id !== 'ivycudgel';
   const sheerForce = user.ability === 'sheerforce' && traits?.secondary;
   if (converted) power *= 1.2;
   if ((user.ability === 'darkaura' && type === 'dark') || (user.ability === 'fairyaura' && type === 'fairy')) power *= 1.33;
@@ -176,11 +208,14 @@ export function getDamage(id: string, move: MoveInfo, traits: MoveTraits | undef
   if (user.ability === 'reckless' && traits?.recoil) power *= 1.2;
   const flagBoost = FLAG_BOOSTS[user.ability];
   if (flagBoost && has(flagBoost[0])) power *= flagBoost[1];
-  if (TYPE_ITEMS[user.item] === type) power *= 1.2;
+  if (TYPE_ITEMS[user.item] === type || SPECIES_ITEMS[user.item]?.includes(type) || MASKS[user.item]) power *= 1.2;
   if (user.item === 'muscleband' && move.category === 'physical') power *= 1.1;
   if (user.item === 'wiseglasses' && move.category === 'special') power *= 1.1;
   if (user.item === 'punchingglove' && has('punch')) power *= 1.1;
   if (id === 'knockoff' && target.item && (target.item === 'eviolite' || !/ite[xyz]?$|iumz$/.test(target.item))) power *= 1.5;
+
+  // A Terastallized Pokémon's weak moves of its Tera type count as 60.
+  if (user.typesBeforeTera && user.types.includes(type) && power < 60 && !traits?.hits && !traits?.variable && (move.priority ?? 0) <= 0) power = 60;
 
   const physical = move.category === 'physical';
   let attack = traits?.usesFoeAtk ? target.stats.atk : user.stats[traits?.atkStat ?? (physical ? 'atk' : 'spa')];
@@ -211,7 +246,8 @@ export function getDamage(id: string, move: MoveInfo, traits: MoveTraits | undef
     ) + 2;
 
   let modifier = effectiveness;
-  if (user.types.includes(type) || ['protean', 'libero'].includes(user.ability)) modifier *= user.ability === 'adaptability' ? 2 : 1.5;
+  modifier *= getStab(type, user);
+  if (target.dynamax && DOUBLE_ON_DYNAMAX.has(id)) modifier *= 2;
   if (traits?.crit && !['battlearmor', 'shellarmor'].includes(foeAbility)) modifier *= 1.5;
   if (user.item === 'lifeorb') modifier *= 1.3;
   if (user.item === 'expertbelt' && effectiveness > 1) modifier *= 1.2;

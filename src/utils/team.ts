@@ -1,3 +1,5 @@
+import { NORMAL_FORM } from './battleForms';
+
 /** One Pokémon of the user's team. */
 export interface TeamMember {
   dexId: number;
@@ -27,6 +29,13 @@ export function decodeTeam(text: string | null): TeamMember[] {
     .slice(0, TEAM_SIZE);
 }
 
+/** E.g. ".n.1": the second Pokémon in its normal form, the third in its second one, the rest in their first. */
+const encodeFoeForms = (forms: (number | undefined)[]) =>
+  Array.from(forms, (form) => (form === NORMAL_FORM ? 'n' : form || '')).join('.').replace(/\.+$/, '');
+
+const decodeFoeForms = (text: string) =>
+  text.split('.').slice(0, TEAM_SIZE).map((part) => (part === 'n' ? NORMAL_FORM : /^\d$/.test(part) ? Number(part) : undefined));
+
 /** What the builds page shows. */
 export interface BuildsSelection {
   team: TeamMember[];
@@ -37,6 +46,8 @@ export interface BuildsSelection {
   /** Left out: the opponent's highest level, or 50. */
   level?: number;
   trainerId?: string;
+  /** Form picked for each of the opponent's Pokémon; see getFoes. */
+  foeForms?: (number | undefined)[];
   /** The team came from someone's link, so it does not replace the saved one. */
   shared?: boolean;
 }
@@ -66,15 +77,18 @@ export function readSelection(params: URLSearchParams): BuildsSelection {
     slot: slot >= 1 && slot <= team.length ? slot - 1 : null,
     level: level >= 1 && level <= 100 ? level : undefined,
     trainerId: params.get('trainer') || undefined,
+    foeForms: decodeFoeForms(params.get('foes') ?? ''),
     shared: saved.length > 0 && encodeTeam(team) !== encodeTeam(saved),
   };
 }
 
-export function writeSelection(params: URLSearchParams, { team, slot, level, trainerId }: BuildsSelection): void {
+export function writeSelection(params: URLSearchParams, { team, slot, level, trainerId, foeForms }: BuildsSelection): void {
   if (team.length) params.set('team', encodeTeam(team));
   if (slot !== null && slot < team.length) params.set('slot', String(slot + 1));
   if (level) params.set('level', String(level));
   if (trainerId) params.set('trainer', trainerId);
+  const foes = trainerId && encodeFoeForms(foeForms ?? []);
+  if (foes) params.set('foes', foes);
 }
 
 export function loadTeam(): TeamMember[] {
