@@ -60,7 +60,7 @@ export interface Build {
 export interface BuildInput {
   id: string;
   form: PokemonDetailForm;
-  details: PokemonDetails;
+  details: Pick<PokemonDetails, 'learnsets'>;
   special: SpecialFormEntry | null;
   level: number;
   /** Skip TMs, tutors and egg moves. */
@@ -381,6 +381,8 @@ export interface Matchup {
   /** Types of that form. */
   types: PokemonType[];
   verdict: Verdict;
+  /** For comparing Pokémon against the same foe; a better verdict always scores higher. */
+  score: number;
   faster: boolean;
   best: { id: string; damage: Damage } | null;
   worst: { id: string; damage: Damage } | null;
@@ -453,7 +455,10 @@ export function getMatchups(build: Build, team: TrainerPokemon[], input: BuildIn
     // Turns to spare: 1 or more means it falls first.
     const spare = theirs - mine + (faster ? 1 : 0);
     const verdict: Verdict = mine > 4 && theirs > 4 ? 'even' : spare >= 1 ? 'good' : spare === 0 ? 'even' : 'avoid';
-    return [{ foe, formLabel: target.formLabel, types: target.fighter.types, verdict, faster, best, worst }];
+    const share = (value = 0) => Math.min(100, value) / 100;
+    const score =
+      { good: 20, even: 10, avoid: 0 }[verdict] + Math.max(-4, Math.min(4, spare)) + (share(best?.value) - share(worst?.value)) / 2;
+    return [{ foe, formLabel: target.formLabel, types: target.fighter.types, verdict, score, faster, best, worst }];
   });
 }
 

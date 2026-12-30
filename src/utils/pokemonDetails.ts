@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import versionData from '../data/pokemon-details-version.json';
-import type { BattleData, BuildsData, PokemonDetails } from '../types';
+import type { BattleData, BuildsData, CandidatesData, PokemonDetails } from '../types';
 
 // Files under public/data, written by scripts/extract-pokemon-details.mjs. They are loaded on
 // demand, kept in memory for the visit and in Cache Storage between visits.
@@ -66,13 +66,15 @@ interface Loaded<T> {
   retry: () => void;
 }
 
-function useData<T>(path: string): Loaded<T> {
-  const [state, setState] = useState<{ path: string; data: T | null; failed: boolean }>({ path, data: null, failed: false });
+/** A null path loads nothing yet. */
+function useData<T>(path: string | null): Loaded<T> {
+  const [state, setState] = useState<{ path: string | null; data: T | null; failed: boolean }>({ path, data: null, failed: false });
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let active = true;
     setState({ path, data: null, failed: false });
+    if (!path) return;
     load<T>(path).then(
       (data) => active && setState({ path, data, failed: false }),
       () => active && setState({ path, data: null, failed: true }),
@@ -88,5 +90,31 @@ function useData<T>(path: string): Loaded<T> {
 }
 
 export const usePokemonDetails = (dexId: number) => useData<PokemonDetails>(detailsPath(dexId));
-export const useBattleData = () => useData<BattleData>(BATTLE_DATA_PATH);
-export const useBuilds = () => useData<BuildsData>('builds.json');
+export const useBattleData = (wanted = true) => useData<BattleData>(wanted ? BATTLE_DATA_PATH : null);
+export const useBuilds = (wanted = true) => useData<BuildsData>(wanted ? 'builds.json' : null);
+export const useCandidates = (wanted: boolean) => useData<CandidatesData>(wanted ? 'candidates.json' : null);
+
+/** Details of several Pokémon; each one is available as soon as it has loaded. */
+export function useTeamDetails(dexIds: number[]) {
+  const key = [...new Set(dexIds)].sort((a, b) => a - b).join();
+  const [found, setFound] = useState<ReadonlyMap<number, PokemonDetails>>(new Map());
+  const [failed, setFailed] = useState<ReadonlySet<number>>(new Set());
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    setFailed(new Set());
+    for (const id of key ? key.split(',').map(Number) : []) {
+      load<PokemonDetails>(detailsPath(id)).then(
+        (data) => active && setFound((map) => (map.get(id) === data ? map : new Map(map).set(id, data))),
+        () => active && setFailed((set) => new Set(set).add(id)),
+      );
+    }
+    return () => {
+      active = false;
+    };
+  }, [key, attempt]);
+
+  const retry = useCallback(() => setAttempt((n) => n + 1), []);
+  return { found, failed, retry };
+}

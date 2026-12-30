@@ -1,0 +1,104 @@
+import React, { useEffect, useState } from 'react';
+import { Check, LayoutGrid, Link2, Plus } from 'lucide-react';
+import type { Translations } from '../../i18n/translations';
+import { TEAM_SIZE } from '../../utils/team';
+import { PokemonSprite } from '../TypeBadge';
+
+export interface TeamSlot {
+  name: string;
+  sprite: string;
+}
+
+interface TeamBarProps {
+  team: TeamSlot[];
+  /** Null: the overview is open. Undefined: something outside the team is shown. */
+  slot: number | null | undefined;
+  onSlot: (slot: number | null) => void;
+  shared: boolean;
+  onBackToMine: () => void;
+  onKeepShared: () => void;
+  t: Translations;
+}
+
+const button =
+  'inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-3 py-1 text-xs font-semibold transition-colors cursor-pointer';
+const plain = 'border-slate-700 bg-slate-950/60 text-slate-300 hover:border-slate-500 hover:text-white';
+const active = 'border-teal-500/70 bg-teal-500/20 text-teal-100';
+
+export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, shared, onBackToMine, onKeepShared, t }) => {
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(timer);
+  }, [copied]);
+  const copy = () => navigator.clipboard?.writeText(window.location.href).then(() => setCopied(true), () => undefined);
+
+  return (
+    <section aria-label={t.builds.team} className="mb-4 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg">
+      {shared && (
+        <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-100">
+          <span className="min-w-0 flex-1 basis-48">{t.builds.sharedTeam}</span>
+          <button type="button" onClick={onBackToMine} className={`${button} ${plain}`}>
+            {t.builds.backToMine}
+          </button>
+          <button type="button" onClick={onKeepShared} className={`${button} ${plain}`}>
+            {t.builds.keepShared}
+          </button>
+        </div>
+      )}
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <h2 className="mr-auto text-base font-bold text-white">
+          {t.builds.team}{' '}
+          <span className="text-sm font-semibold text-slate-400">
+            {team.length}/{TEAM_SIZE}
+          </span>
+        </h2>
+        <button type="button" onClick={copy} disabled={!team.length} aria-label={t.builds.copyLink} title={t.builds.copyLink} className={`${button} ${plain} disabled:cursor-default disabled:opacity-40`}>
+          {copied ? <Check className="h-3.5 w-3.5" /> : <Link2 className="h-3.5 w-3.5" />}
+          <span aria-live="polite" className={copied ? '' : 'hidden sm:inline'}>{copied ? t.builds.copied : t.builds.copyLink}</span>
+        </button>
+        <button type="button" aria-pressed={slot === null} onClick={() => onSlot(null)} className={`${button} ${slot === null ? active : plain}`}>
+          <LayoutGrid className="h-3.5 w-3.5" />
+          {t.builds.overview}
+        </button>
+      </div>
+      <ul className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+        {Array.from({ length: TEAM_SIZE }, (_, i) => {
+          const mon = team[i];
+          // Every empty box adds to the next free position.
+          const selected = slot === i;
+          return (
+            <li key={i}>
+              <button
+                type="button"
+                aria-pressed={selected}
+                aria-label={mon ? mon.name : `${t.builds.emptySlot} ${i + 1}`}
+                onClick={() => onSlot(Math.min(i, team.length))}
+                className={`flex h-full min-h-24 w-full flex-col items-center justify-center rounded-xl border px-1 py-1.5 text-center transition-colors cursor-pointer ${
+                  selected
+                    ? 'border-teal-500/70 bg-teal-500/20'
+                    : mon
+                      ? 'border-slate-800 bg-slate-950/60 hover:border-slate-600'
+                      : 'border-dashed border-slate-700 bg-slate-950/30 hover:border-teal-500/50'
+                }`}
+              >
+                {mon ? (
+                  <>
+                    <PokemonSprite key={mon.sprite} src={mon.sprite} alt="" className="h-12 w-12" />
+                    <span className="mt-1 text-xs font-semibold leading-tight text-slate-100 [overflow-wrap:anywhere]">{mon.name}</span>
+                  </>
+                ) : (
+                  <span className="flex flex-col items-center gap-1 text-xs text-slate-400">
+                    <Plus className="h-5 w-5" />
+                    {t.builds.emptySlot}
+                  </span>
+                )}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+};

@@ -148,6 +148,24 @@ export interface PokemonDetailForm {
   learnset: number;
 }
 
+/** One form in public/data/candidates.json. Moves are indexes into CandidatesData.moves. */
+export interface CandidateEntry {
+  dex: number;
+  form: Omit<PokemonDetailForm, 'learnset'>;
+  learnset: { level: [number, number][] } & Partial<Record<Exclude<MoveSource, 'level'>, number[]>>;
+  /** Lowest level it can be evolved at. */
+  minLevel: number;
+  /** Rarity of the easiest member of its line up to it, which is `source`. */
+  rarity: string;
+  source: number;
+  /** First member of its line. */
+  root: number;
+}
+export interface CandidatesData {
+  moves: string[];
+  list: CandidateEntry[];
+}
+
 /** public/data/pokemon/<dex>.json */
 export interface PokemonDetails {
   ev: Partial<BaseStats>;

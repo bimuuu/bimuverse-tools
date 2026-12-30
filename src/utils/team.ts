@@ -1,0 +1,94 @@
+/** One Pokémon of the user's team. */
+export interface TeamMember {
+  dexId: number;
+  /** Variant label, e.g. "Alola". */
+  form?: string;
+  /** Set the user picked, as an index into getBuilds; left out: the best one. */
+  set?: number;
+}
+
+export const TEAM_SIZE = 6;
+const STORAGE_KEY = 'bimuverse-team';
+
+/** Short text for links and storage, e.g. "445_37.Alola_6..1". */
+export const encodeTeam = (team: TeamMember[]) =>
+  team
+    .map(({ dexId, form, set }) => [dexId, form ?? '', set ?? ''].join('.').replace(/\.+$/, ''))
+    .join('_');
+
+export function decodeTeam(text: string | null): TeamMember[] {
+  return (text ?? '')
+    .split('_')
+    .map((part) => {
+      const [dexId, form, set] = part.split('.');
+      return { dexId: Number(dexId), form: form || undefined, set: /^\d$/.test(set ?? '') ? Number(set) : undefined };
+    })
+    .filter((m) => Number.isInteger(m.dexId) && m.dexId > 0 && m.dexId <= 1025)
+    .slice(0, TEAM_SIZE);
+}
+
+/** What the builds page shows. */
+export interface BuildsSelection {
+  team: TeamMember[];
+  /** Position in the team, the next free position to add one, or null for the team overview. */
+  slot: number | null;
+  /** Shown without being in the team, because the team is full. */
+  guest?: TeamMember;
+  /** Left out: the opponent's highest level, or 50. */
+  level?: number;
+  trainerId?: string;
+  /** The team came from someone's link, so it does not replace the saved one. */
+  shared?: boolean;
+}
+
+/** Shows a Pokémon, adding it to the team when there is room. */
+export function placeMember(selection: BuildsSelection, member: TeamMember): BuildsSelection {
+  const { team } = selection;
+  const known = team.findIndex((m) => m.dexId === member.dexId && m.form === member.form);
+  if (known >= 0) return { ...selection, slot: known, guest: undefined };
+  if (team.length >= TEAM_SIZE) return { ...selection, guest: member };
+  return { ...selection, team: [...team, member], slot: team.length, guest: undefined };
+}
+
+export function readSelection(params: URLSearchParams): BuildsSelection {
+  const saved = loadTeam();
+  if (params.get('tab') !== 'builds') return { team: saved, slot: null };
+  // Links from before teams name a single Pokémon.
+  const single = Number(params.get('pokemon'));
+  const linked = single
+    ? decodeTeam(`${single}.${params.get('form') ?? ''}`)
+    : decodeTeam(params.get('team'));
+  const team = linked.length ? linked : saved;
+  const slot = single && linked.length ? 1 : Math.round(Number(params.get('slot')));
+  const level = Math.round(Number(params.get('level')));
+  return {
+    team,
+    slot: slot >= 1 && slot <= team.length ? slot - 1 : null,
+    level: level >= 1 && level <= 100 ? level : undefined,
+    trainerId: params.get('trainer') || undefined,
+    shared: saved.length > 0 && encodeTeam(team) !== encodeTeam(saved),
+  };
+}
+
+export function writeSelection(params: URLSearchParams, { team, slot, level, trainerId }: BuildsSelection): void {
+  if (team.length) params.set('team', encodeTeam(team));
+  if (slot !== null && slot < team.length) params.set('slot', String(slot + 1));
+  if (level) params.set('level', String(level));
+  if (trainerId) params.set('trainer', trainerId);
+}
+
+export function loadTeam(): TeamMember[] {
+  try {
+    return decodeTeam(localStorage.getItem(STORAGE_KEY));
+  } catch {
+    return [];
+  }
+}
+
+export function saveTeam(team: TeamMember[]): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, encodeTeam(team));
+  } catch {
+    // Storage is blocked or full: the link still holds the team.
+  }
+}

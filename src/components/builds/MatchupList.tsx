@@ -12,13 +12,32 @@ const VERDICT_STYLES: Record<Verdict, string> = {
 };
 const VERDICTS: Verdict[] = ['good', 'even', 'avoid'];
 
-export const MatchupList: React.FC<{ matchups: Matchup[]; trainerName: string; battle: BattleData; t: Translations }> = ({
+/** The team member to send against a foe. */
+export interface Sender {
+  name: string;
+  sprite: string;
+  /** Other members that also do well. */
+  others: string[];
+}
+
+interface MatchupListProps {
+  matchups: Matchup[];
+  /** One per matchup when the list is about a whole team. */
+  senders?: Sender[];
+  trainerName: string;
+  battle: BattleData;
+  t: Translations;
+}
+
+export const MatchupList: React.FC<MatchupListProps> = ({
   matchups,
+  senders,
   trainerName,
   battle,
   t,
 }) => {
   const [open, setOpen] = useState<number | null>(null);
+  const unhandled = senders ? matchups.filter((m) => m.verdict === 'avoid').map((m) => m.foe.species) : [];
 
   const moveLine = (move: Matchup['best']) => {
     if (!move) return null;
@@ -37,7 +56,7 @@ export const MatchupList: React.FC<{ matchups: Matchup[]; trainerName: string; b
     <section className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg sm:p-5">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-base font-bold text-white">{t.builds.matchups(trainerName)}</h2>
+          <h2 className="text-base font-bold text-white">{senders ? t.builds.teamMatchups(trainerName) : t.builds.matchups(trainerName)}</h2>
           <p className="text-xs text-slate-400">{t.builds.matchupsHint}</p>
         </div>
         <div className="flex flex-wrap gap-1.5 text-xs font-semibold">
@@ -48,11 +67,17 @@ export const MatchupList: React.FC<{ matchups: Matchup[]; trainerName: string; b
           ))}
         </div>
       </div>
+      {unhandled.length > 0 && (
+        <p className="mb-3 rounded-lg border border-rose-500/30 bg-rose-950/20 px-3 py-2 text-xs leading-relaxed text-rose-200">
+          {t.builds.unhandled(unhandled.join(', '))}
+        </p>
+      )}
       <ul className="grid grid-cols-1 items-start gap-2 lg:grid-cols-2">
         {matchups.map(({ foe, formLabel, types, verdict, faster, best, worst }, idx) => {
           const usable = best && best.damage.max > 0 ? best : null;
           const threat = worst && worst.damage.max > 0 ? worst : null;
           const expanded = open === idx;
+          const sender = senders?.[idx];
           return (
             <li key={`${foe.species}-${idx}`} className="rounded-xl border border-slate-800 bg-slate-950/50">
               <button
@@ -68,7 +93,13 @@ export const MatchupList: React.FC<{ matchups: Matchup[]; trainerName: string; b
                     {formLabel && <span className="text-violet-200"> ({formLabel})</span>}{' '}
                     <span className="text-xs font-normal text-slate-400">Lv.{foe.level}</span>
                   </span>
-                  <span className="block truncate text-xs text-slate-300">
+                  <span className="block text-xs leading-relaxed text-slate-300">
+                    {sender && (
+                      <>
+                        <img src={sender.sprite} alt="" className="-my-1 mr-0.5 inline-block h-6 w-6 object-contain" />
+                        {t.builds.send} <span className="font-semibold text-white">{sender.name}</span> ·{' '}
+                      </>
+                    )}
                     {usable ? (
                       <>
                         {t.builds.use} <span className="font-semibold text-teal-200">{battle.moves[usable.id].name}</span>
@@ -94,6 +125,7 @@ export const MatchupList: React.FC<{ matchups: Matchup[]; trainerName: string; b
                     </span>
                   </div>
                   <p>{usable ? <>{t.builds.use}: {moveLine(usable)}</> : t.builds.nothingWorks}</p>
+                  {sender && sender.others.length > 0 && <p>{t.builds.othersToo(sender.others.join(', '))}</p>}
                   <p>{threat ? <>{t.builds.foeBest}: {moveLine(threat)}</> : t.builds.foeNothing}</p>
                 </div>
               )}

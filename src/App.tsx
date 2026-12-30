@@ -14,10 +14,17 @@ import type {
 import { translations } from "./i18n/translations";
 import { Header } from "./components/Header";
 import { SpawnLookupPage } from "./pages/SpawnLookupPage";
-import { BuildsPage, type BuildsSelection } from "./pages/BuildsPage";
+import { BuildsPage } from "./pages/BuildsPage";
 import { TrainerScoutingPage } from "./pages/TrainerScoutingPage";
 import { SpecialFormsPage } from "./pages/SpecialFormsPage";
 import { TypeChartPage } from "./pages/TypeChartPage";
+import {
+  placeMember,
+  readSelection,
+  saveTeam,
+  writeSelection,
+  type BuildsSelection,
+} from "./utils/team";
 
 const typedSpawns = spawnsData as SpawnEntry[];
 const typedTrainers = trainersData as TrainersDataset;
@@ -66,17 +73,12 @@ export const App: React.FC = () => {
       : null;
   });
 
-  const [builds, setBuilds] = useState<BuildsSelection>(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("tab") !== "builds") return { dexId: null };
-    const level = Math.round(Number(params.get("level")));
-    return {
-      dexId: Number(params.get("pokemon")) || null,
-      form: params.get("form") || undefined,
-      level: level >= 1 && level <= 100 ? level : undefined,
-      trainerId: params.get("trainer") || undefined,
-    };
-  });
+  const [builds, setBuilds] = useState<BuildsSelection>(() =>
+    readSelection(new URLSearchParams(window.location.search)),
+  );
+  useEffect(() => {
+    if (!builds.shared) saveTeam(builds.team);
+  }, [builds.team, builds.shared]);
 
   const [trainerId, setTrainerId] = useState<string>(
     () => new URLSearchParams(window.location.search).get("trainer") || "",
@@ -101,10 +103,7 @@ export const App: React.FC = () => {
       params.set("pokemon", String(formsDexId));
     }
     if (activeTab === "builds") {
-      if (builds.dexId) params.set("pokemon", String(builds.dexId));
-      if (builds.form) params.set("form", builds.form);
-      if (builds.level) params.set("level", String(builds.level));
-      if (builds.trainerId) params.set("trainer", builds.trainerId);
+      writeSelection(params, builds);
     }
     if (activeTab === "trainers" && trainerId) {
       params.set("trainer", trainerId);
@@ -126,16 +125,16 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // Keeps the rest of the selection, so a chosen opponent stays when the Pokémon changes.
-  const openBuilds = (change: Partial<BuildsSelection>) => {
-    setBuilds((current) => ({ ...current, ...change }));
+  // Changes keep the rest of the selection, so a chosen opponent stays when a Pokémon is added.
+  const openBuilds = (change: (current: BuildsSelection) => BuildsSelection) => {
+    setBuilds(change);
     setActiveTab("builds");
     window.scrollTo({ top: 0 });
   };
   const handleBuildPokemon = (dexId: number, form?: string) => {
     setSpawnDetailId(null);
     setFormsDexId(null);
-    openBuilds({ dexId, form });
+    openBuilds((current) => placeMember(current, { dexId, form }));
   };
 
   const t = translations[lang];
@@ -194,7 +193,15 @@ export const App: React.FC = () => {
             onSelectTrainer={setTrainerId}
             onJumpToSpawnType={handleJumpToSpawnType}
             onJumpToPokemon={handleJumpToPokemon}
-            onOpenBuilds={(id) => openBuilds({ trainerId: id, level: undefined })}
+            onOpenBuilds={(id) =>
+              openBuilds((current) => ({
+                ...current,
+                trainerId: id,
+                level: undefined,
+                slot: null,
+                guest: undefined,
+              }))
+            }
             lang={lang}
             t={t}
           />

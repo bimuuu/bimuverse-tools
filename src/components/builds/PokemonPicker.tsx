@@ -7,6 +7,7 @@ import { PokemonSprite, TypeBadge } from '../TypeBadge';
 
 interface PokemonPickerProps {
   spawns: SpawnEntry[];
+  label: string;
   selected: SpawnEntry | undefined;
   onSelect: (dexId: number) => void;
   t: Translations;
@@ -15,7 +16,7 @@ interface PokemonPickerProps {
 const MAX_RESULTS = 8;
 
 /** Search box that shows the chosen Pokémon until the user types. */
-export const PokemonPicker: React.FC<PokemonPickerProps> = ({ spawns, selected, onSelect, t }) => {
+export const PokemonPicker: React.FC<PokemonPickerProps> = ({ spawns, label, selected, onSelect, t }) => {
   const [query, setQuery] = useState<string | null>(null);
   const [active, setActive] = useState(0);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -48,7 +49,7 @@ export const PokemonPicker: React.FC<PokemonPickerProps> = ({ spawns, selected, 
   return (
     <div ref={boxRef} className="relative">
       <label htmlFor="builds-pokemon" className="mb-1 block text-[11px] font-medium text-slate-400">
-        {t.builds.pickPokemon}
+        {label}
       </label>
       <Search className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 text-slate-400" />
       <input

@@ -129,6 +129,18 @@ export function getEffectiveness(id: string, type: PokemonType, user: Fighter, t
   return total;
 }
 
+/** How hard a type hits a Pokémon with these types and ability. */
+export function getDefenceMultiplier(type: PokemonType, types: PokemonType[], ability: string): number {
+  if (ABSORBS[ability] === type) return 0;
+  let total = types.reduce((product, def) => product * getMatchupMultiplier(type, def), 1);
+  if (ability === 'thickfat' && (type === 'fire' || type === 'ice')) total *= 0.5;
+  if (['heatproof', 'waterbubble'].includes(ability) && type === 'fire') total *= 0.5;
+  if (ability === 'purifyingsalt' && type === 'ghost') total *= 0.5;
+  if (ability === 'dryskin' && type === 'fire') total *= 1.25;
+  if (ability === 'wonderguard' && total <= 1) return 0;
+  return total;
+}
+
 /** Damage per use, or null for moves this cannot estimate (status moves, special conditions). */
 export function getDamage(id: string, move: MoveInfo, traits: MoveTraits | undefined, user: Fighter, target: Fighter): Damage | null {
   if (move.category === 'status' || traits?.ohko) return null;

@@ -7,6 +7,7 @@ import type {
   PokemonType,
   StatusMoveKind,
 } from "../types";
+import type { RarityLimit } from "../utils/teamAdvisor";
 
 export interface Translations {
   appTitle: string;
@@ -219,8 +220,48 @@ export interface Translations {
     openForTrainer: string;
     title: string;
     subtitle: string;
-    pickPokemon: string;
     pickHint: string;
+    pickForTeam: string;
+    pickForSlot: (slot: number) => string;
+    team: string;
+    overview: string;
+    addToTeam: string;
+    emptySlot: string;
+    removeFromTeam: string;
+    copyLink: string;
+    copied: string;
+    sharedTeam: string;
+    backToMine: string;
+    keepShared: string;
+    teamFull: (name: string) => string;
+    cancel: string;
+    teamTypesTitle: string;
+    teamTypesNeedTwo: string;
+    weaknessesTitle: string;
+    weaknessesHint: string;
+    weakCount: (weak: number, resist: number) => string;
+    noWeaknesses: string;
+    uncoveredTitle: string;
+    uncoveredHint: string;
+    allCovered: string;
+    teamMatchups: (name: string) => string;
+    unhandled: (names: string) => string;
+    send: string;
+    othersToo: (names: string) => string;
+    suggestTitle: string;
+    suggestHint: string;
+    suggestHintFoe: (name: string) => string;
+    suggestStart: string;
+    suggestLoading: string;
+    suggestNone: string;
+    suggestSpare: string;
+    rarityLimits: Record<RarityLimit, string>;
+    foundAs: (name: string, rarity: string) => string;
+    reasonBeats: (names: string) => string;
+    reasonWins: (wins: number, total: number) => string;
+    reasonResists: (types: string) => string;
+    reasonCovers: (types: string) => string;
+    reasonStats: string;
     level: string;
     form: string;
     mode: string;
@@ -574,9 +615,55 @@ const th: Translations = {
     open: "จัดเซ็ตไว้สู้",
     openForTrainer: "จัดเซ็ตสู้ทีมนี้",
     title: "จัดเซ็ต",
-    subtitle: "แนะนำท่า ไอเทม และ EV สำหรับสู้ ใช้เฉพาะท่าที่เรียนได้และไอเทมที่หาได้ใน Cobbleverse",
-    pickPokemon: "โปเกม่อนของคุณ",
-    pickHint: "เลือกโปเกม่อนเพื่อดูเซ็ตแนะนำ",
+    subtitle: "จัดทีม 6 ตัว พร้อมแนะนำท่า ไอเทม และ EV ใช้เฉพาะท่าที่เรียนได้และไอเทมที่หาได้ใน Cobbleverse",
+    pickHint: "เลือกโปเกม่อนตัวแรกเพื่อดูเซ็ตแนะนำและเริ่มจัดทีม",
+    pickForTeam: "เพิ่มโปเกม่อนเข้าทีม",
+    pickForSlot: (slot) => `โปเกม่อนในช่อง ${slot}`,
+    team: "ทีมของฉัน",
+    overview: "ภาพรวมทีม",
+    addToTeam: "เพิ่มเข้าทีม",
+    emptySlot: "เพิ่ม",
+    removeFromTeam: "เอาออกจากทีม",
+    copyLink: "คัดลอกลิงก์ทีม",
+    copied: "คัดลอกแล้ว",
+    sharedTeam: "ทีมนี้มาจากลิงก์ ทีมเดิมของคุณยังอยู่",
+    backToMine: "กลับไปทีมของฉัน",
+    keepShared: "ใช้ทีมนี้แทนทีมเดิม",
+    teamFull: (name) => `ทีมเต็มแล้ว ให้ ${name} มาแทนตัวไหน`,
+    cancel: "ไม่เพิ่ม",
+    teamTypesTitle: "จุดอ่อนของทีม",
+    teamTypesNeedTwo: "เพิ่มอย่างน้อย 2 ตัวเพื่อดูธาตุที่แพ้ร่วมกัน",
+    weaknessesTitle: "ธาตุที่แพ้ร่วมกัน",
+    weaknessesHint: "แพ้ทางตั้งแต่ 2 ตัว และมีตัวที่ทนได้น้อยกว่า",
+    weakCount: (weak, resist) => `แพ้ ${weak} · ทน ${resist}`,
+    noWeaknesses: "ไม่มีธาตุที่ทีมแพ้ร่วมกัน",
+    uncoveredTitle: "ธาตุที่ยังไม่มีใครตีชนะทาง",
+    uncoveredHint: "คิดจากท่าในเซ็ตที่เลือกของทุกตัว",
+    allCovered: "ทีมมีท่าที่ชนะทางครบทุกธาตุ",
+    teamMatchups: (name) => `ส่งใครสู้ทีมของ ${name}`,
+    unhandled: (names) => `ทั้งทีมยังรับมือไม่ได้: ${names}`,
+    send: "ส่ง",
+    othersToo: (names) => `ตัวอื่นที่ได้เปรียบ: ${names}`,
+    suggestTitle: "ตัวที่ควรเพิ่ม",
+    suggestHint: "หาตัวที่อุดจุดอ่อนของทีมนี้ จากโปเกม่อนทุกตัวที่มีได้ในเลเวลนี้",
+    suggestHintFoe: (name) => `หาตัวที่ช่วยสู้ทีมของ ${name} จากโปเกม่อนทุกตัวที่มีได้ในเลเวลนี้`,
+    suggestStart: "หาตัวที่ควรเพิ่ม",
+    suggestLoading: "กำลังเทียบโปเกม่อนทุกตัว",
+    suggestNone: "ไม่มีตัวที่ตรงเงื่อนไข ลองเลือกความหายากให้กว้างขึ้น",
+    suggestSpare: "ทีมนี้ได้เปรียบศัตรูครบทุกตัวแล้ว ด้านล่างคือตัวสำรองที่ดี",
+    rarityLimits: {
+      Common: "ทั่วไปเท่านั้น",
+      Uncommon: "ถึงค่อนข้างหายาก",
+      Rare: "ถึงหายาก",
+      "Ultra-Rare": "ทั้งหมด ไม่รวมตัวในตำนาน",
+      special: "ทั้งหมด รวมตัวในตำนาน",
+    },
+    foundAs: (name, rarity) => `หาจาก ${name} (${rarity})`,
+    reasonBeats: (names) => `ได้เปรียบ ${names} ที่ทีมยังไม่ได้เปรียบ`,
+    reasonWins: (wins, total) => `ได้เปรียบศัตรู ${wins}/${total} ตัว`,
+    reasonResists: (types) => `ทนธาตุ ${types} ที่ทีมแพ้`,
+    reasonCovers: (types) => `ตีชนะทาง ${types} ที่ทีมยังขาด`,
+    reasonStats: "ค่าพลังรวมสูง เข้ากับทีมได้โดยไม่เพิ่มจุดอ่อนมาก",
     level: "เลเวล",
     form: "ร่าง",
     mode: "โหมด",
@@ -921,9 +1008,55 @@ const en: Translations = {
     open: "Build a set",
     openForTrainer: "Build against this team",
     title: "Builds",
-    subtitle: "Moves, items and EVs for battle, using only moves you can learn and items you can get in Cobbleverse",
-    pickPokemon: "Your Pokémon",
-    pickHint: "Pick a Pokémon to see suggested sets",
+    subtitle: "Build a team of 6 with suggested moves, items and EVs, using only moves you can learn and items you can get in Cobbleverse",
+    pickHint: "Pick your first Pokémon to see suggested sets and start a team",
+    pickForTeam: "Add a Pokémon to the team",
+    pickForSlot: (slot) => `Pokémon in slot ${slot}`,
+    team: "My team",
+    overview: "Team overview",
+    addToTeam: "Add to team",
+    emptySlot: "Add",
+    removeFromTeam: "Remove from team",
+    copyLink: "Copy team link",
+    copied: "Copied",
+    sharedTeam: "This team came from a link. Your own team is still saved.",
+    backToMine: "Back to my team",
+    keepShared: "Replace my team with it",
+    teamFull: (name) => `The team is full. Who should ${name} replace?`,
+    cancel: "Don't add",
+    teamTypesTitle: "Team weak spots",
+    teamTypesNeedTwo: "Add at least 2 Pokémon to see shared weaknesses",
+    weaknessesTitle: "Shared weaknesses",
+    weaknessesHint: "2 or more are weak to it, and fewer resist it",
+    weakCount: (weak, resist) => `${weak} weak · ${resist} resist`,
+    noWeaknesses: "No shared weaknesses",
+    uncoveredTitle: "Types nobody hits super effectively",
+    uncoveredHint: "Based on the moves in everyone's chosen set",
+    allCovered: "The team hits every type super effectively",
+    teamMatchups: (name) => `Who to send against ${name}`,
+    unhandled: (names) => `Nobody on the team can handle: ${names}`,
+    send: "Send",
+    othersToo: (names) => `Also favoured: ${names}`,
+    suggestTitle: "Who to add",
+    suggestHint: "Finds Pokémon that cover this team's gaps, out of all you can have at this level",
+    suggestHintFoe: (name) => `Finds Pokémon that help against ${name}, out of all you can have at this level`,
+    suggestStart: "Find Pokémon to add",
+    suggestLoading: "Comparing every Pokémon",
+    suggestNone: "Nothing fits. Try a wider rarity.",
+    suggestSpare: "The team is already favoured against every foe. These make good backups.",
+    rarityLimits: {
+      Common: "Common only",
+      Uncommon: "Up to Uncommon",
+      Rare: "Up to Rare",
+      "Ultra-Rare": "All except legendaries",
+      special: "All, with legendaries",
+    },
+    foundAs: (name, rarity) => `Find it as ${name} (${rarity})`,
+    reasonBeats: (names) => `Favoured against ${names}, where the team is not`,
+    reasonWins: (wins, total) => `Favoured against ${wins} of ${total} foes`,
+    reasonResists: (types) => `Covers weakness: ${types}`,
+    reasonCovers: (types) => `Adds coverage: ${types}`,
+    reasonStats: "High stats, and adds few weaknesses to the team",
     level: "Level",
     form: "Form",
     mode: "Mode",
