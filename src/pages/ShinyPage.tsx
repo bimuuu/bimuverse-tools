@@ -16,6 +16,7 @@ interface ShinyPageProps {
   onSelect: (dexId: number | null) => void;
   onOpenLegendary: (dexId: number) => void;
   onOpenFood: (dexId: number) => void;
+  onOpenBreeding: (dexId: number) => void;
   lang: Language;
   t: Translations;
 }
@@ -23,7 +24,7 @@ interface ShinyPageProps {
 const EXAMPLES = [133, 6, 448, 130, 142, 150];
 const KINDS: SummonAgain[] = ['same', 'item', 'new'];
 
-export const ShinyPage: React.FC<ShinyPageProps> = ({ spawns, evolutionData, selectedDexId, onSelect, onOpenLegendary, onOpenFood, lang, t }) => {
+export const ShinyPage: React.FC<ShinyPageProps> = ({ spawns, evolutionData, selectedDexId, onSelect, onOpenLegendary, onOpenFood, onOpenBreeding, lang, t }) => {
   const s = t.shiny;
   const { data, failed, retry } = useShiny();
   const legendary = useLegendary();
@@ -64,6 +65,7 @@ export const ShinyPage: React.FC<ShinyPageProps> = ({ spawns, evolutionData, sel
         best={index === 0}
         onOpenLegendary={onOpenLegendary}
         onOpenFood={onOpenFood}
+        onOpenBreeding={onOpenBreeding}
         lang={lang}
         t={t}
       />

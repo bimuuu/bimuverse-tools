@@ -59,13 +59,13 @@ export const ADDED_SOURCES: SourceText[] = [
       en: 'Everything marked as gacha, and the Koban Coin that Meowth drops.',
       th: 'ทุกอย่างที่ขึ้นว่าได้จากกาชา และ Koban Coin ที่ดรอปจาก Meowth',
     },
-    pages: ['legendary', 'builds', 'drops'],
+    pages: ['legendary', 'builds', 'drops', 'breeding'],
   },
   {
     name: 'Cobbleverse Thai',
     files: ['thai'],
     text: { en: 'Thai names of some items.', th: 'ชื่อไอเทมภาษาไทยบางส่วน' },
-    pages: ['drops', 'food', 'legendary'],
+    pages: ['drops', 'food', 'legendary', 'breeding'],
   },
   {
     name: 'Doctors Farmable Legendary Items',
@@ -83,7 +83,7 @@ export const PACK_SOURCES: SourceText[] = [
     name: 'Cobblemon',
     files: ['cobblemon'],
     text: { en: 'Stats, moves, abilities, drops, spawns, items and the battle system.', th: 'ค่าพลัง ท่า อบิลิตี้ ของดรอป การเกิด ไอเทม และระบบต่อสู้' },
-    pages: ['spawns', 'builds', 'drops', 'food', 'shiny'],
+    pages: ['spawns', 'builds', 'drops', 'food', 'shiny', 'breeding'],
   },
   {
     name: 'COBBLEVERSE datapacks',
@@ -126,8 +126,8 @@ export const PACK_SOURCES: SourceText[] = [
   {
     name: 'Cobbreeding',
     files: ['breeding'],
-    text: { en: 'The Manaphy egg, and the shiny chance of eggs.', th: 'ไข่ Manaphy และโอกาส Shiny จากไข่' },
-    pages: ['legendary', 'shiny'],
+    text: { en: 'The rules of breeding, the shiny chance of eggs, and the Manaphy egg.', th: 'กติกาผสมพันธุ์ โอกาส Shiny จากไข่ และไข่ Manaphy' },
+    pages: ['breeding', 'shiny', 'legendary'],
   },
   {
     name: 'CobbleCuisine',

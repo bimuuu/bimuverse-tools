@@ -3,6 +3,7 @@ import {
   ChevronDown,
   Compass,
   Crown,
+  Egg,
   Flag,
   Gem,
   Grid3X3,
@@ -43,6 +44,7 @@ const GROUPS: { id: NavGroup; pages: Page[] }[] = [
       { id: "forms", icon: Sparkles, activeClass: "bg-violet-400" },
       { id: "legendary", icon: Crown, activeClass: "bg-fuchsia-400" },
       { id: "shiny", icon: Star, activeClass: "bg-yellow-300" },
+      { id: "breeding", icon: Egg, activeClass: "bg-orange-400" },
     ],
   },
   {

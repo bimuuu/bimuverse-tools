@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, Route, Utensils } from 'lucide-react';
+import { ChevronDown, Egg, Route, Utensils } from 'lucide-react';
 import type { Language, LegendaryData, LegendaryEntry, ShinyData, SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { AGAIN_STYLES } from '../../utils/legendary';
@@ -18,13 +18,14 @@ interface ShinyMethodCardProps {
   best?: boolean;
   onOpenLegendary: (dexId: number) => void;
   onOpenFood: (dexId: number) => void;
+  onOpenBreeding: (dexId: number) => void;
   lang: Language;
   t: Translations;
 }
 
 const oneIn = (chance: number) => Math.round(1 / chance).toLocaleString('en');
 
-export const ShinyMethodCard: React.FC<ShinyMethodCardProps> = ({ data, method, gives, wanted, guide, legendary, best = false, onOpenLegendary, onOpenFood, lang, t }) => {
+export const ShinyMethodCard: React.FC<ShinyMethodCardProps> = ({ data, method, gives, wanted, guide, legendary, best = false, onOpenLegendary, onOpenFood, onOpenBreeding, lang, t }) => {
   const [open, setOpen] = useState(best);
   const s = t.shiny;
   const { id, chance, rows } = method;
@@ -129,6 +130,16 @@ export const ShinyMethodCard: React.FC<ShinyMethodCardProps> = ({ data, method, 
         >
           {food ? <Utensils className="h-3.5 w-3.5" /> : <Route className="h-3.5 w-3.5" />}
           {food ? s.findFood : t.legendary.open}
+        </button>
+      )}
+      {id === 'breed' && (
+        <button
+          type="button"
+          onClick={() => onOpenBreeding(wanted.dexId!)}
+          className={`inline-flex min-h-9 items-center justify-center gap-1.5 rounded-xl border border-orange-400/50 bg-orange-400/15 px-3 text-xs font-semibold text-orange-100 hover:bg-orange-400/25 cursor-pointer ${best ? 'sm:w-fit sm:px-5' : ''}`}
+        >
+          <Egg className="h-3.5 w-3.5" />
+          {t.breeding.open}
         </button>
       )}
     </article>

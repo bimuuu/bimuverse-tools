@@ -3,7 +3,7 @@ export type Language = 'th' | 'en';
 /** Menus of the header. */
 export type NavGroup = 'pokemon' | 'battle' | 'items';
 
-export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'shiny' | 'journey' | 'raid' | 'trainers' | 'type-chart' | 'about';
+export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'shiny' | 'breeding' | 'journey' | 'raid' | 'trainers' | 'type-chart' | 'about';
 
 export type PokemonType =
   | 'normal'
@@ -428,6 +428,43 @@ export interface ShinyData {
   breeds: number[];
   fossils: Record<string, string[]>;
   items: Record<string, Omit<FoodItem, 'cost'>>;
+}
+
+export type BreedingItemPlace = 'chest' | 'trainer' | 'dig' | 'gacha';
+
+/** public/data/breeding.json */
+export interface BreedingData {
+  /** Between two eggs. */
+  minutes: [number, number];
+  /** Eggs a Pasture Block holds. */
+  eggs: number;
+  mirrorSeconds: number;
+  /** What the rate of an egg is divided by. */
+  shiny: { rate: number; always: number; foreign: number; shiny: number };
+  /** Stars and perfect IVs of its raid. */
+  ditto: { dex: number; raid?: [stars: number, ivs: number] };
+  /** Lines that give each other's egg half the time. */
+  pairs: [number, number][];
+  noEgg: number[];
+  species: Record<string, [eggGroups: string[], eggCycles: number, maleRatio: number]>;
+  /** Egg a parent gives, by "dex" or "dex/form"; left out when it is that Pokémon itself. */
+  babies: Record<string, [dex: number, form?: string]>;
+  items: Record<string, Omit<FoodItem, 'cost'> & { drops?: number[]; found?: BreedingItemPlace[] }>;
+}
+
+/** What is chosen on the Breeding page. */
+export interface BreedingSelection {
+  dexId?: number;
+  form?: string;
+  /** Stats wanted at 31. */
+  ivs?: (keyof BaseStats)[];
+  /** Lowercase id. */
+  nature?: string;
+  hidden?: boolean;
+  moves?: string[];
+  shiny?: boolean;
+  /** Parents from two players. */
+  foreign?: boolean;
 }
 
 export interface SpecialFormEntry {

@@ -4,6 +4,7 @@ import type { DropGroup, DropWay } from "../utils/drops";
 import type { SpawnTime } from "../utils/spawnFood";
 import type { PastureJobKind } from "./pastureJobs";
 import type {
+  BreedingItemPlace,
   Language,
   MoveCategory,
   ItemSource,
@@ -34,6 +35,7 @@ export interface Translations {
   navDrops: string;
   navFood: string;
   navShiny: string;
+  navBreeding: string;
   navTrainers: string;
   navJourney: string;
   navRaid: string;
@@ -568,6 +570,92 @@ export interface Translations {
     notesTitle: string;
     notes: (rate: string) => string[];
   };
+  breeding: {
+    title: string;
+    subtitle: string;
+    open: string;
+    openSet: string;
+    pick: string;
+    clear: string;
+    examples: string;
+    examplesHint: string;
+    hatchesAs: (name: string) => string;
+    chance: string;
+    oneIn: (n: string) => string;
+    average: (eggs: string, time: string) => string;
+    most: (eggs: string) => string;
+    time: (hours: number) => string;
+    parts: Record<"ivs" | "hidden" | "shiny" | "species", string>;
+    everyEgg: string;
+    everyEggGoal: string;
+    everyEggHint: string;
+    tooMany: string;
+    none: (name: string) => string;
+    noneHint: string;
+    noneDitto: string;
+    goals: string;
+    goalsHint: string;
+    iv: string;
+    ivNote: string;
+    nature: string;
+    natureNote: string;
+    natureChoose: string;
+    noHidden: string;
+    shinyNote: string;
+    foreign: string;
+    movesNote: (chosen: number, max: number) => string;
+    noMoves: string;
+    planTitle: string;
+    pairTitle: string;
+    orAny: (names: string) => string;
+    anyGender: string;
+    dittoOnly: string;
+    orPartner: string;
+    dittoHint: (raid?: [stars: number, ivs: number]) => string;
+    dittoSpawn: string;
+    dittoRaid: (stars: number) => string;
+    prepareTitle: string;
+    needIvs: (stats: string) => string;
+    needHidden: (ability: string, chance: string) => string;
+    needHiddenElse: (chance: string) => string;
+    needShiny: string;
+    needForeign: string;
+    shinyPage: string;
+    heldTitle: string;
+    held: {
+      ivs: string;
+      power: (stat: string) => string;
+      nature: (nature: string) => string;
+      lightBall: string;
+      mirror: string;
+    };
+    eggTitle: string;
+    eggStart: string;
+    eggTime: (min: number, max: number, eggs: number) => string;
+    eggOther: (name: string) => string;
+    hatchTitle: string;
+    hatchTime: (minutes: number) => string;
+    hatchFast: string;
+    hatchEvolve: (baby: string, name: string) => string;
+    moveTitle: string;
+    moveHow: (name: string, seconds: number) => string;
+    moveFrom: (names: string) => string;
+    moveFromNone: string;
+    moveOr: string;
+    whereToGet: string;
+    craft: string;
+    craftMakes: (n: number) => string;
+    dropsFrom: (names: string) => string;
+    alsoIn: (places: string) => string;
+    places: Record<BreedingItemPlace, string>;
+    partnersTitle: string;
+    partnersHint: (groups: string) => string;
+    partnersSame: (name: string) => string;
+    partnersMore: (n: number) => string;
+    seeSpawn: string;
+    rulesTitle: string;
+    rules: string[];
+  };
   raid: {
     title: string;
     subtitle: string;
@@ -751,6 +839,7 @@ const th: Translations = {
   navDrops: "ของดรอป",
   navFood: "อาหาร",
   navShiny: "หา Shiny",
+  navBreeding: "ผสมพันธุ์",
   navTrainers: "เทรนเนอร์",
   navJourney: "เส้นทาง",
   navRaid: "Raid Den",
@@ -1399,6 +1488,103 @@ const th: Translations = {
       "ตัวเลขอ่านจากไฟล์และโค้ดของ modpack ยังไม่ได้ทดลองในเกมจริง เซิร์ฟเวอร์อาจตั้งค่าไม่เหมือนกัน",
     ],
   },
+  breeding: {
+    title: "ผสมพันธุ์",
+    subtitle: "เลือกตัวที่อยากได้และสิ่งที่ต้องการ แล้วดูว่าใช้คู่ไหน ถืออะไร และต้องฟักกี่ฟอง",
+    open: "วางแผนผสมพันธุ์",
+    openSet: "ผสมพันธุ์ให้ได้เซ็ตนี้",
+    pick: "โปเกม่อนที่อยากได้",
+    clear: "ล้าง",
+    examples: "เลือกโปเกม่อนเพื่อเริ่ม",
+    examplesHint: "พิมพ์ชื่อด้านบน หรือลองกดตัวอย่าง",
+    hatchesAs: (name) => `ฟักออกมาเป็น ${name} แล้วค่อยวิวัฒนาการ`,
+    chance: "โอกาสได้ครบต่อไข่ 1 ฟอง",
+    oneIn: (n) => `1 ใน ${n}`,
+    average: (eggs, time) => `เฉลี่ย ${eggs} ฟอง · รอไข่ราว ${time} ต่อหนึ่งบล็อก`,
+    most: (eggs) => `${eggs} ฟองมีโอกาสได้ 90%`,
+    time: (hours) => (hours < 1.5 ? `${Math.round(hours * 60)} นาที` : `${Math.round(hours).toLocaleString("en")} ชั่วโมง`),
+    parts: { ivs: "IV", hidden: "อบิลิตี้ซ่อน", shiny: "Shiny", species: "ได้ตัวนี้" },
+    everyEgg: "ไข่ทุกฟองได้ตัวนี้",
+    everyEggGoal: "ไข่ทุกฟองได้ตามที่เลือก",
+    everyEggHint: "เลือกเป้าหมายด้านล่าง ถ้าอยากได้มากกว่านี้",
+    tooMany: "ตั้งหลายเป้าพร้อมกันต้องใช้ไข่มาก แนะนำให้ทำ IV กับอบิลิตี้ก่อน แล้วใช้ตัวที่ได้เป็นพ่อแม่เพื่อหา Shiny ต่อ",
+    none: (name) => `${name} ผสมพันธุ์ไม่ได้`,
+    noneHint: "ตัวนี้ไม่ออกจากไข่ ต้องหาด้วยวิธีอื่น",
+    noneDitto: "Ditto ไม่ออกจากไข่ แต่ใช้เป็นคู่ให้ตัวอื่นที่ผสมพันธุ์ได้",
+    goals: "อยากได้อะไรบ้าง",
+    goalsHint: "เลือกได้หลายอย่าง หรือไม่เลือกเลยก็ได้",
+    iv: "IV 31",
+    ivNote: "ค่าพลังประจำตัวเต็ม",
+    nature: "Nature",
+    natureNote: "นิสัยที่เพิ่มและลดค่าพลัง",
+    natureChoose: "Nature ที่ต้องการ",
+    noHidden: "ตัวนี้ไม่มีให้เลือก",
+    shinyNote: "สีพิเศษ",
+    foreign: "พ่อแม่มาจากผู้เล่นคนละคน",
+    movesNote: (chosen, max) => `เลือกแล้ว ${chosen} จาก ${max} ท่า`,
+    noMoves: "ตัวนี้ไม่มี Egg Move",
+    planTitle: "ทำตามนี้",
+    pairTitle: "จับคู่",
+    orAny: (names) => `หรือใช้ ${names}`,
+    anyGender: "เพศใดก็ได้ถ้าคู่กับ Ditto",
+    dittoOnly: "ตัวนี้ใช้ได้กับ Ditto เท่านั้น",
+    orPartner: "หรือคู่อื่นด้านล่าง",
+    dittoHint: (raid) => `Ditto ใช้ได้กับทุกตัวที่ผสมพันธุ์ได้${raid ? ` ตัวจาก Raid ${raid[0]}★ มี IV เต็มอย่างน้อย ${raid[1]} ค่า จึงเหมาะเป็นพ่อแม่` : ""}`,
+    dittoSpawn: "ดูที่เกิด Ditto",
+    dittoRaid: (stars) => `Ditto ใน Raid ${stars}★`,
+    prepareTitle: "เตรียมพ่อแม่",
+    needIvs: (stats) => `พ่อและแม่ควรมี IV 31 ใน ${stats} ถ้ายังไม่ครบ ให้เก็บลูกที่ดีกว่ามาเป็นพ่อแม่แทนไปเรื่อย ๆ โอกาสด้านบนคิดจากพ่อแม่ที่ครบแล้ว`,
+    needHidden: (ability, chance) => `ใช้แม่ที่มีอบิลิตี้ซ่อนอยู่แล้ว (ร่างนี้คือ ${ability}) ลูกจะได้ ${chance} ถ้าคู่กับ Ditto ให้ดูที่ตัวที่ไม่ใช่ Ditto`,
+    needHiddenElse: (chance) => `ถ้ายังไม่มี แม่ธรรมดาก็ให้ได้ ${chance}`,
+    needShiny: "ไข่มีโอกาส Shiny สูงกว่าตัวที่เกิดเองอยู่แล้ว และเพิ่มเป็น 2 เท่าถ้าพ่อแม่มาจากผู้เล่นคนละคน เช่น แลกกับเพื่อนมาหนึ่งตัว",
+    needForeign: "ใช้พ่อหรือแม่ที่ได้จากผู้เล่นคนอื่นหนึ่งตัว เช่น แลกกับเพื่อน",
+    shinyPage: "ดูวิธีอื่นในหน้า Shiny",
+    heldTitle: "ให้พ่อแม่ถือตัวละ 1 ชิ้น",
+    held: {
+      ivs: "ให้ตัวไหนถือก็ได้ ลูกจะได้ IV จากพ่อแม่ 5 ค่า แทนที่จะเป็น 3",
+      power: (stat) => `ให้ตัวที่มี ${stat} 31 ถือ ลูกจะได้ค่านี้แน่นอน`,
+      nature: (nature) => `ให้ตัวที่เป็น ${nature} ถือ ลูกจะได้ Nature นี้ทุกฟอง`,
+      lightBall: "ให้ตัวไหนถือก็ได้ Pichu ที่ฟักออกมาจะมี Volt Tackle",
+      mirror: "ให้ตัวที่จะเรียนท่าถือ ใช้แล้วไม่หาย",
+    },
+    eggTitle: "รอไข่",
+    eggStart: "ใส่ทั้งคู่ใน Pasture Block แล้วกดปุ่มเปิดผสมพันธุ์ในหน้าต่างของบล็อก",
+    eggTime: (min, max, eggs) => `ได้ไข่ 1 ฟองทุก ${min}-${max} นาที เก็บไว้ในบล็อกได้ ${eggs} ฟอง คลิกขวาที่บล็อกเพื่อหยิบ`,
+    eggOther: (name) => `ไข่ครึ่งหนึ่งจะเป็น ${name}`,
+    hatchTitle: "ฟักไข่",
+    hatchTime: (minutes) => `เก็บไข่ไว้ในช่องเก็บของ ${minutes} นาที ฟักหลายฟองพร้อมกันได้`,
+    hatchFast: "เหลือครึ่งเวลาถ้าในทีมมีตัวที่มีอบิลิตี้ Flame Body, Magma Armor หรือ Steam Engine",
+    hatchEvolve: (baby, name) => `วิวัฒนาการ ${baby} เป็น ${name}`,
+    moveTitle: "เพิ่ม Egg Move ด้วย Mirror Herb",
+    moveHow: (name, seconds) => `ให้ ${name} ที่ฟักแล้วถือ Mirror Herb แล้วใส่ Pasture Block เดียวกับตัวที่มีท่านี้ รอราว ${seconds} วินาที ท่าจะไปอยู่ในรายการที่สลับมาใช้ได้ ตัวที่ให้ท่าเป็นสายพันธุ์ใดก็ได้`,
+    moveFrom: (names) => `หาจาก ${names}`,
+    moveFromNone: "ไม่มีตัวไหนเรียนท่านี้เองได้ ต้องใช้ตัวที่มีท่านี้อยู่แล้ว",
+    moveOr: "อีกวิธีคือใช้พ่อที่มีท่านี้ผสมโดยตรง ตัวที่ให้ท่าได้ขึ้นเป็นอันดับแรกในรายการคู่ด้านล่าง",
+    whereToGet: "วิธีหา",
+    craft: "คราฟต์ด้วย",
+    craftMakes: (n) => `คราฟต์ด้วย (ได้ ${n} ชิ้น)`,
+    dropsFrom: (names) => `ดรอปจาก ${names}`,
+    alsoIn: (places) => `มีใน ${places}`,
+    places: { chest: "หีบสมบัติบางแห่ง", trainer: "ของรางวัลจากเทรนเนอร์", dig: "การขุดซากโบราณ", gacha: "กาชา (แพ็กเสริม)" },
+    partnersTitle: "คู่อื่นที่ใช้ได้",
+    partnersHint: (groups) => `ใช้ตัวเมียของสายนี้ กับตัวผู้ที่อยู่กลุ่มไข่เดียวกัน (${groups}) เรียงจากตัวที่หาง่าย กดเพื่อดูที่เกิด`,
+    partnersSame: (name) => `ตัวผู้กับตัวเมียในสายของ ${name} เองก็ได้`,
+    partnersMore: (n) => `ดูเพิ่ม (อีก ${n} ตัว)`,
+    seeSpawn: "ดูที่เกิด",
+    rulesTitle: "กติกาทั้งหมด",
+    rules: [
+      "คู่ต้องเป็นตัวผู้กับตัวเมียที่อยู่กลุ่มไข่เดียวกัน หรือตัวใดก็ได้กับ Ditto ส่วน Ditto กับ Ditto ไม่ได้ไข่",
+      "ลูกเป็นร่างแรกสุดในสายของแม่เสมอ และเป็นร่างประจำภูมิภาคตามแม่ ถ้าคู่กับ Ditto ให้ดูที่อีกตัว",
+      "IV: ได้จากพ่อแม่ 3 ค่า หรือ 5 ค่าเมื่อมี Destiny Knot ที่เหลือสุ่ม 0-31",
+      "Nature: สุ่ม ถ้าไม่มีใครถือ Everstone ถ้าถือทั้งคู่ จะได้ของตัวใดตัวหนึ่ง",
+      "อบิลิตี้: ได้ตามแม่ 80% หรือ 60% ถ้าของแม่เป็นอบิลิตี้ซ่อน นอกนั้นสุ่มจากอบิลิตี้ที่เหลือ",
+      "Egg Move: ได้ทุกท่าที่พ่อหรือแม่มีอยู่ แต่ถ้ารวมกันเกิน 4 ท่า จะสุ่มเหลือ 4",
+      "บอล: ได้ตามแม่ ถ้าพ่อแม่เป็นชนิดเดียวกันจะสุ่มจากทั้งคู่ ส่วน Master Ball และ Cherish Ball กลายเป็น Poké Ball",
+      "ถ้าใส่หลายคู่ในบล็อกเดียว เกมจะสุ่มว่าได้ไข่ของคู่ไหน ควรใส่เฉพาะคู่ที่ต้องการ",
+      "จำนวนไข่เป็นค่าเฉลี่ย ไม่ใช่จำนวนที่รับประกัน เพราะเกมสุ่มใหม่ทุกฟอง",
+      "อ่านจากไฟล์และโค้ดของ modpack ยังไม่ได้ทดลองในเกมจริง เซิร์ฟเวอร์อาจตั้งค่าไม่เหมือนกัน",
+    ],
+  },
   raid: {
     title: "Raid Den",
     subtitle: "เจอคริสตัลแล้วควรสู้ยังไง ได้อะไร และตัวที่อยากได้อยู่ระดับไหน",
@@ -1571,6 +1757,7 @@ const en: Translations = {
   navDrops: "Drops",
   navFood: "Food",
   navShiny: "Shiny",
+  navBreeding: "Breeding",
   navTrainers: "Trainers",
   navJourney: "Journey",
   navRaid: "Raids",
@@ -2205,6 +2392,103 @@ const en: Translations = {
       "\"Best chance\" compares single tries. Some ways can be repeated faster even if each try is less likely",
       "You can still miss after that many tries, because every try is a new roll",
       "A shiny stays shiny when it evolves",
+      "Read from the modpack's files and code, not tested in the game. Servers may use other settings",
+    ],
+  },
+  breeding: {
+    title: "Breeding",
+    subtitle: "Choose the Pokémon and what you want on it, then see which pair to use, what they hold and how many eggs it takes",
+    open: "Plan the breeding",
+    openSet: "Breed for this set",
+    pick: "Pokémon you want",
+    clear: "Clear",
+    examples: "Choose a Pokémon to start",
+    examplesHint: "Type a name above, or try one of these",
+    hatchesAs: (name) => `Hatches as ${name}, then evolves`,
+    chance: "Chance of everything per egg",
+    oneIn: (n) => `1 in ${n}`,
+    average: (eggs, time) => `${eggs} ${eggs === "1" ? "egg" : "eggs"} on average · about ${time} of waiting per block`,
+    most: (eggs) => `${eggs} eggs for a 90% chance`,
+    time: (hours) => (hours < 1.5 ? `${Math.round(hours * 60)} minutes` : `${Math.round(hours).toLocaleString("en")} hours`),
+    parts: { ivs: "IVs", hidden: "Hidden ability", shiny: "Shiny", species: "This Pokémon" },
+    everyEgg: "Every egg is this Pokémon",
+    everyEggGoal: "Every egg has what you chose",
+    everyEggHint: "Choose goals below if you want more",
+    tooMany: "Going for all of this at once takes a lot of eggs. Get the IVs and ability first, then use those Pokémon as parents for the shiny",
+    none: (name) => `${name} cannot be bred`,
+    noneHint: "It never comes out of an egg, so it has to be found another way",
+    noneDitto: "Ditto never comes out of an egg, but it is a partner for everything that can breed",
+    goals: "What do you want?",
+    goalsHint: "Choose as many as you like, or none",
+    iv: "31 IVs",
+    ivNote: "Perfect inborn stats",
+    nature: "Nature",
+    natureNote: "Raises one stat and lowers another",
+    natureChoose: "Nature you want",
+    noHidden: "Not available for this Pokémon",
+    shinyNote: "Special color",
+    foreign: "Parents come from two players",
+    movesNote: (chosen, max) => `${chosen} of ${max} moves chosen`,
+    noMoves: "This Pokémon has no egg moves",
+    planTitle: "How to do it",
+    pairTitle: "Make a pair",
+    orAny: (names) => `Or use ${names}`,
+    anyGender: "Any gender next to a Ditto",
+    dittoOnly: "Only a Ditto works here",
+    orPartner: "Or another partner below",
+    dittoHint: (raid) => `Ditto works with everything that can breed${raid ? `. One from a ${raid[0]}★ raid has at least ${raid[1]} perfect IVs, which makes it a good parent` : ""}`,
+    dittoSpawn: "Where Ditto spawns",
+    dittoRaid: (stars) => `Ditto in ${stars}★ raids`,
+    prepareTitle: "Prepare the parents",
+    needIvs: (stats) => `Both parents should have 31 in ${stats}. Until they do, keep replacing them with better children. The chance above is for parents that have them all`,
+    needHidden: (ability, chance) => `Use a mother that has its hidden ability (${ability} on this Pokémon): ${chance} of the eggs get it. Next to a Ditto, it is the other parent that counts`,
+    needHiddenElse: (chance) => `A mother without it still gives it to ${chance} of the eggs`,
+    needShiny: "Eggs are already shiny more often than wild Pokémon. The chance doubles if the parents come from two players, for example one traded from a friend",
+    needForeign: "Use one parent that came from another player, for example in a trade",
+    shinyPage: "Other ways on the Shiny page",
+    heldTitle: "Each parent holds one item",
+    held: {
+      ivs: "Either parent can hold it. The egg gets 5 IVs from the parents instead of 3",
+      power: (stat) => `Give it to the parent with 31 ${stat}. The egg always gets that one`,
+      nature: (nature) => `Give it to the ${nature} parent. Every egg gets that nature`,
+      lightBall: "Either parent can hold it. The Pichu hatches with Volt Tackle",
+      mirror: "Held by the Pokémon that learns the move. It is not used up",
+    },
+    eggTitle: "Wait for eggs",
+    eggStart: "Put both in a Pasture Block and turn on breeding with the button in its window",
+    eggTime: (min, max, eggs) => `One egg every ${min}-${max} minutes. The block holds ${eggs}: right-click it to take them`,
+    eggOther: (name) => `Half of the eggs are ${name}`,
+    hatchTitle: "Hatch them",
+    hatchTime: (minutes) => `Keep the egg in your inventory for ${minutes} minutes. Several hatch at the same time`,
+    hatchFast: "Half the time with Flame Body, Magma Armor or Steam Engine in your party",
+    hatchEvolve: (baby, name) => `Evolve ${baby} into ${name}`,
+    moveTitle: "Add the egg moves with a Mirror Herb",
+    moveHow: (name, seconds) => `Let the hatched ${name} hold a Mirror Herb and put it in the same Pasture Block as a Pokémon that knows the move. After about ${seconds} seconds the move is among those it can switch to. The other Pokémon can be of any kind`,
+    moveFrom: (names) => `Get it from ${names}`,
+    moveFromNone: "Nothing learns it by itself: you need a Pokémon that already has it",
+    moveOr: "A father that knows the move also passes it on. Those come first in the list of partners below",
+    whereToGet: "Where to get it",
+    craft: "Craft it from",
+    craftMakes: (n) => `Craft ${n} from`,
+    dropsFrom: (names) => `Dropped by ${names}`,
+    alsoIn: (places) => `Found in ${places}`,
+    places: { chest: "some loot chests", trainer: "trainer rewards", dig: "archaeology sites", gacha: "gacha machines (add-on)" },
+    partnersTitle: "Other partners",
+    partnersHint: (groups) => `Use a female of this line with a male of the same egg group (${groups}). Easiest to find first. Choose one to see where it spawns.`,
+    partnersSame: (name) => `A male and a female from the line of ${name} work too.`,
+    partnersMore: (n) => `Show more (${n} left)`,
+    seeSpawn: "Where it spawns",
+    rulesTitle: "All the rules",
+    rules: [
+      "A pair is a male and a female that share an egg group, or anything with a Ditto. Two Ditto give no egg",
+      "The egg is always the first stage of the mother's line, in her regional form. Next to a Ditto, the other parent counts",
+      "IVs: 3 come from the parents, or 5 with a Destiny Knot. The rest are random from 0 to 31",
+      "Nature: random unless a parent holds an Everstone. If both do, it is one of the two",
+      "Ability: the mother's 80% of the time, or 60% if hers is hidden. Otherwise one of the other abilities",
+      "Egg moves: all that either parent has, but if that is more than 4, a random 4 stay",
+      "Ball: the mother's. If both parents are the same Pokémon, either one's. Master and Cherish Balls become Poké Balls",
+      "With several pairs in one block, the game picks one at random for each egg, so only put in the pair you want",
+      "Egg numbers are averages, not a guarantee: every egg is a new roll",
       "Read from the modpack's files and code, not tested in the game. Servers may use other settings",
     ],
   },

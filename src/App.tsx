@@ -3,6 +3,7 @@ import spawnsData from "./data/spawns.json";
 import trainersData from "./data/trainers.json";
 import evolutionData from "./data/evolution-chains.json";
 import type {
+  BreedingSelection,
   EvolutionDataset,
   Language,
   PageTab,
@@ -22,6 +23,7 @@ import { TrainerScoutingPage } from "./pages/TrainerScoutingPage";
 import { SpecialFormsPage } from "./pages/SpecialFormsPage";
 import { LegendaryPage } from "./pages/LegendaryPage";
 import { ShinyPage } from "./pages/ShinyPage";
+import { BreedingPage } from "./pages/BreedingPage";
 import { JourneyPage } from "./pages/JourneyPage";
 import { RaidPage } from "./pages/RaidPage";
 import { AboutPage } from "./pages/AboutPage";
@@ -31,6 +33,7 @@ import {
   saveJourney,
   type JourneySelection,
 } from "./utils/journey";
+import { readBreeding, writeBreeding } from "./utils/breeding";
 import { readRaid, writeRaid } from "./utils/raid";
 import {
   placeMember,
@@ -54,6 +57,7 @@ export const App: React.FC = () => {
     if (tab === "drops") return "drops";
     if (tab === "food") return "food";
     if (tab === "shiny") return "shiny";
+    if (tab === "breeding") return "breeding";
     if (tab === "journey") return "journey";
     if (tab === "raid") return "raid";
     if (tab === "trainers") return "trainers";
@@ -110,6 +114,10 @@ export const App: React.FC = () => {
       ? Number(params.get("pokemon")) || null
       : null;
   });
+
+  const [breeding, setBreeding] = useState<BreedingSelection>(() =>
+    readBreeding(new URLSearchParams(window.location.search)),
+  );
 
   // Pokémon whose details are open on the spawn page
   const [spawnDetailId, setSpawnDetailId] = useState<number | null>(() => {
@@ -173,6 +181,9 @@ export const App: React.FC = () => {
     if (activeTab === "shiny" && shinyId) {
       params.set("pokemon", String(shinyId));
     }
+    if (activeTab === "breeding") {
+      writeBreeding(params, breeding);
+    }
     if (activeTab === "journey") {
       params.set("region", journey.region);
       if (journey.mode !== "default") params.set("mode", journey.mode);
@@ -198,7 +209,7 @@ export const App: React.FC = () => {
     }
     const nextUrl = `${window.location.pathname}?${params.toString()}`;
     window.history.replaceState(null, "", nextUrl);
-  }, [activeTab, spawnTypeFilter, spawnDetailId, formsDexId, legendaryId, shinyId, journey, raid, builds, drops, food, trainerId]);
+  }, [activeTab, spawnTypeFilter, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, journey, raid, builds, drops, food, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setSpawnTypeFilter(type);
@@ -249,6 +260,12 @@ export const App: React.FC = () => {
     closeDetails();
     setShinyId(dexId);
     setActiveTab("shiny");
+    window.scrollTo({ top: 0 });
+  };
+
+  const handleOpenBreeding = (selection: BreedingSelection) => {
+    setBreeding(selection);
+    setActiveTab("breeding");
     window.scrollTo({ top: 0 });
   };
 
@@ -340,6 +357,7 @@ export const App: React.FC = () => {
             trainersData={typedTrainers}
             selection={builds}
             onChange={setBuilds}
+            onOpenBreeding={handleOpenBreeding}
             lang={lang}
             t={t}
           />
@@ -373,7 +391,20 @@ export const App: React.FC = () => {
             selectedDexId={shinyId}
             onSelect={setShinyId}
             onOpenLegendary={handleOpenLegendary}
+            onOpenBreeding={(dexId) => handleOpenBreeding({ dexId, shiny: true })}
             onOpenFood={handleFindFood}
+            lang={lang}
+            t={t}
+          />
+        ) : activeTab === "breeding" ? (
+          <BreedingPage
+            spawns={typedSpawns}
+            selection={breeding}
+            onChange={setBreeding}
+            onOpenSpawn={handleJumpToPokemon}
+            onOpenRaid={handleOpenRaid}
+            onOpenShiny={handleFindShiny}
+            onOpenLegendary={handleOpenLegendary}
             lang={lang}
             t={t}
           />

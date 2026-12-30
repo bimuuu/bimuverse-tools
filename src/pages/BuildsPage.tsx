@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import type { BattleData, BuildsData, Language, PokemonDetailForm, PokemonDetails, SpawnEntry, SpecialForm, TrainerEntry, TrainerMode, TrainersDataset } from '../types';
+import { Egg } from 'lucide-react';
+import type { BattleData, BreedingSelection, BuildsData, Language, PokemonDetailForm, PokemonDetails, SpawnEntry, SpecialForm, TrainerEntry, TrainerMode, TrainersDataset } from '../types';
 import type { Translations } from '../i18n/translations';
 import { BuildCard } from '../components/builds/BuildCard';
 import { MatchupList } from '../components/builds/MatchupList';
@@ -10,10 +11,13 @@ import { TeamBar } from '../components/builds/TeamBar';
 import { TeamTypesCard } from '../components/builds/TeamTypesCard';
 import { FilterSelect } from '../components/FilterSelect';
 import { PokemonSprite, TypeBadge } from '../components/TypeBadge';
-import { toSetId, type Matchup } from '../utils/buildAdvisor';
+import { toSetId, type Build, type Matchup } from '../utils/buildAdvisor';
 import { useBattleData, useBuilds, useTeamDetails } from '../utils/pokemonDetails';
 import { formatDelta, getFoes, type Foe } from '../utils/battleForms';
 import { getSpecialForms, getTransforms } from '../utils/specialForms';
+import { hasLegendaryGuide } from '../utils/legendary';
+import { NATURES } from '../utils/damage';
+import { STATS } from '../utils/breeding';
 import { getBaseStatTotal } from '../utils/statSummary';
 import { loadTeam, placeMember, TEAM_SIZE, type BuildsSelection, type TeamMember } from '../utils/team';
 import { assignFoes, getOptions, getTeamTypes, type BuildOption, type RarityLimit } from '../utils/teamAdvisor';
@@ -23,6 +27,7 @@ interface BuildsPageProps {
   trainersData: TrainersDataset;
   selection: BuildsSelection;
   onChange: (selection: BuildsSelection) => void;
+  onOpenBreeding: (selection: BreedingSelection) => void;
   lang: Language;
   t: Translations;
 }
@@ -50,7 +55,7 @@ interface Evaluated {
   chosen: BuildOption | undefined;
 }
 
-export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, selection, onChange, lang, t }) => {
+export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, selection, onChange, onOpenBreeding, lang, t }) => {
   const trainer: TrainerEntry | undefined = useMemo(
     () => Object.values(trainersData).flat().find((tr) => tr.id === selection.trainerId),
     [trainersData, selection.trainerId],
@@ -319,6 +324,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
           <BuildResult
             key={`${memberIndex}-${shown.dexId}`}
             evaluated={evaluated[memberIndex]!}
+            onOpenBreeding={onOpenBreeding}
             onFormChange={(form) => updateShown({ form, set: undefined })}
             onSetChange={(set) => updateShown({ set })}
             level={level}
@@ -424,6 +430,7 @@ function sendList(team: { name: string; sprite: string; matchups: Matchup[] }[])
 
 interface BuildResultProps {
   evaluated: Evaluated;
+  onOpenBreeding: (selection: BreedingSelection) => void;
   onFormChange: (form: string | undefined) => void;
   onSetChange: (index: number) => void;
   level: number;
@@ -439,6 +446,7 @@ interface BuildResultProps {
 
 const BuildResult: React.FC<BuildResultProps> = ({
   evaluated: { pokemon, details, variant, transform, form, options, chosen: current },
+  onOpenBreeding,
   onFormChange,
   onSetChange,
   level,
@@ -477,6 +485,20 @@ const BuildResult: React.FC<BuildResultProps> = ({
       .sort((x, y) => y.name.length - x.name.length)[0]?.name ?? id;
   const severalFinals = new Set(options.map((o) => o.build.borrowedFrom)).size > 1;
 
+  /** The set as goals: every IV but that of an attack no move uses. */
+  const breed = ({ nature, ability, moves }: Build) => {
+    const used = new Set(moves.map((m) => battle.moves[m.id].category));
+    const eggMoves = moves.filter((m) => m.origin.source === 'egg').map((m) => m.id);
+    onOpenBreeding({
+      dexId: pokemon.dexId!,
+      form: variant.label,
+      ivs: STATS.filter((k) => !(k === 'atk' && !used.has('physical')) && !(k === 'spa' && !used.has('special'))),
+      nature: NATURES[nature.toLowerCase()]?.up && nature.toLowerCase(),
+      hidden: (!transform && ability?.hidden) || undefined,
+      moves: eggMoves.length ? eggMoves : undefined,
+    });
+  };
+
   let tailoredNote: string | null = null;
   if (current && current.build !== current.base) {
     const before = current.base.moves.map((m) => m.id);
@@ -504,6 +526,16 @@ const BuildResult: React.FC<BuildResultProps> = ({
               ))}
             </div>
           </div>
+          {current && !hasLegendaryGuide(pokemon) && (
+            <button
+              type="button"
+              onClick={() => breed(current.build)}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-orange-400/50 bg-orange-400/15 px-3 text-xs font-semibold text-orange-100 hover:bg-orange-400/25 cursor-pointer"
+            >
+              <Egg className="h-3.5 w-3.5" />
+              {t.breeding.openSet}
+            </button>
+          )}
           {choices.length > MAX_FORM_BUTTONS && (
             <div className="w-full sm:w-52">
               <FilterSelect
