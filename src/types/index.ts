@@ -3,7 +3,7 @@ export type Language = 'th' | 'en';
 /** Menus of the header. */
 export type NavGroup = 'pokemon' | 'battle' | 'items';
 
-export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'shiny' | 'breeding' | 'journey' | 'raid' | 'trainers' | 'type-chart' | 'about';
+export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'shiny' | 'breeding' | 'evolution' | 'journey' | 'raid' | 'trainers' | 'type-chart' | 'about';
 
 export type PokemonType =
   | 'normal'
@@ -430,7 +430,9 @@ export interface ShinyData {
   items: Record<string, Omit<FoodItem, 'cost'>>;
 }
 
-export type BreedingItemPlace = 'chest' | 'trainer' | 'dig' | 'gacha';
+export type BreedingItemPlace = 'mine' | 'chest' | 'trainer' | 'dig' | 'fishing' | 'expedition' | 'raid' | 'gacha';
+/** An item with where to get it. */
+export type GuidedItem = Omit<FoodItem, 'cost'> & { drops?: number[]; found?: BreedingItemPlace[]; /** Made in a campfire pot. */ pot?: boolean };
 
 /** public/data/breeding.json */
 export interface BreedingData {
@@ -449,7 +451,65 @@ export interface BreedingData {
   species: Record<string, [eggGroups: string[], eggCycles: number, maleRatio: number]>;
   /** Egg a parent gives, by "dex" or "dex/form"; left out when it is that Pokémon itself. */
   babies: Record<string, [dex: number, form?: string]>;
-  items: Record<string, Omit<FoodItem, 'cost'> & { drops?: number[]; found?: BreedingItemPlace[] }>;
+  items: Record<string, GuidedItem>;
+}
+
+/** What an evolution asks for besides items and levels. Numbers after 'biomes' are indexes of `biomeSets`. */
+export type EvolutionNeed =
+  | ['friendship' | 'crits' | 'recoil' | 'damage' | 'walk' | 'coins' | 'netherite' | 'biomes' | 'notBiomes', number]
+  | ['time', 'day' | 'night' | 'dusk']
+  | ['move', move: string, learned: MoveLearned]
+  | ['use', move: string, times: number, learned: MoveLearned]
+  | ['moveType' | 'partyType', PokemonType]
+  | ['stats', 'atk' | 'def', '>' | '=', 'atk' | 'def']
+  | ['party', dex: number]
+  | ['defeat', count: number, dex: number]
+  | ['gender', 'male' | 'female']
+  | ['nature' | 'nickname', ...string[]]
+  | ['rain' | 'overworld' | 'village' | 'allVivillon' | 'fullMoon' | 'random' | 'shed' | 'sweet'];
+/** A level, or how else a move is learned. */
+export type MoveLearned = number | 'tm' | 'tutor' | 'egg' | 'other';
+
+export interface EvolutionWay {
+  by: 'level' | 'item' | 'trade';
+  item?: string;
+  /** The only partner a trade works with. */
+  with?: number;
+  level?: number;
+  hold?: string;
+  needs?: EvolutionNeed[];
+  /** Only for some of those caught in these biomes; index of `biomeSets`. */
+  wild?: number;
+}
+
+export type EvolutionTarget = [dex: number, form?: string];
+export type EvolutionLook = 'vivillon_wings' | 'tree' | 'netherite_coating' | 'decoration' | 'cream' | 'punk_form';
+
+export interface EvolutionStep {
+  from: EvolutionTarget;
+  to: EvolutionTarget;
+  ways: EvolutionWay[];
+  /** What decides how it looks, on top of the way. */
+  looks?: [group: EvolutionLook, look: string, how: Partial<EvolutionWay>][];
+}
+
+/** public/data/evolution.json */
+export interface EvolutionData {
+  steps: EvolutionStep[];
+  /** By "dex/form". */
+  forms: Record<string, { types: PokemonType[]; sprite?: string }>;
+  moves: Record<string, string>;
+  linkCable: string;
+  biomes: Record<number, { name: string; th?: string }>;
+  biomeSets: number[][];
+  items: Record<string, GuidedItem>;
+}
+
+/** What is chosen on the Evolution page. */
+export interface EvolutionSelection {
+  view: 'pokemon' | 'items';
+  dexId?: number;
+  item?: string;
 }
 
 /** What is chosen on the Breeding page. */
@@ -539,7 +599,6 @@ export interface EvolutionNode {
   name: string;
   dexId: number | null;
   sprite: string;
-  conditions: string[];
   evolvesTo: EvolutionNode[];
 }
 

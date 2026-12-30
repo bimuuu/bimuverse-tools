@@ -59,13 +59,13 @@ export const ADDED_SOURCES: SourceText[] = [
       en: 'Everything marked as gacha, and the Koban Coin that Meowth drops.',
       th: 'ทุกอย่างที่ขึ้นว่าได้จากกาชา และ Koban Coin ที่ดรอปจาก Meowth',
     },
-    pages: ['legendary', 'builds', 'drops', 'breeding'],
+    pages: ['legendary', 'builds', 'drops', 'breeding', 'evolution'],
   },
   {
     name: 'Cobbleverse Thai',
     files: ['thai'],
     text: { en: 'Thai names of some items.', th: 'ชื่อไอเทมภาษาไทยบางส่วน' },
-    pages: ['drops', 'food', 'legendary', 'breeding'],
+    pages: ['drops', 'food', 'legendary', 'breeding', 'evolution'],
   },
   {
     name: 'Doctors Farmable Legendary Items',
@@ -82,8 +82,8 @@ export const PACK_SOURCES: SourceText[] = [
   {
     name: 'Cobblemon',
     files: ['cobblemon'],
-    text: { en: 'Stats, moves, abilities, drops, spawns, items and the battle system.', th: 'ค่าพลัง ท่า อบิลิตี้ ของดรอป การเกิด ไอเทม และระบบต่อสู้' },
-    pages: ['spawns', 'builds', 'drops', 'food', 'shiny', 'breeding'],
+    text: { en: 'Stats, moves, abilities, evolutions, drops, spawns, items and the battle system.', th: 'ค่าพลัง ท่า อบิลิตี้ การวิวัฒนาการ ของดรอป การเกิด ไอเทม และระบบต่อสู้' },
+    pages: ['spawns', 'builds', 'drops', 'food', 'shiny', 'breeding', 'evolution'],
   },
   {
     name: 'COBBLEVERSE datapacks',

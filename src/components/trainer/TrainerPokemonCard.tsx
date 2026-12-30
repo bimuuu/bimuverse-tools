@@ -53,6 +53,7 @@ interface TrainerPokemonCardProps {
   showFormRow: boolean;
   evolutionChain: EvolutionNode | null;
   onJumpToPokemon: (name: string) => void;
+  onOpenEvolution: (dexId: number) => void;
   onWeaknessTypeClick: (type: PokemonType) => void;
   lang: Language;
   t: Translations;
@@ -76,6 +77,7 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
   showFormRow,
   evolutionChain,
   onJumpToPokemon,
+  onOpenEvolution,
   onWeaknessTypeClick,
   lang,
   t,
@@ -151,8 +153,15 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
       <div className="flex min-h-[30px] flex-wrap items-center gap-1 rounded-lg border border-slate-800/70 bg-slate-950/50 px-2.5 py-1.5 text-[11px]">
         {compactPath.length > 1 ? (
           <>
-            <GitBranch className="h-3 w-3 shrink-0 text-emerald-400 mr-0.5" />
-            <span className="text-slate-400 font-medium mr-0.5">{t.evolutionLineLabel}:</span>
+            <button
+              type="button"
+              onClick={() => onOpenEvolution(compactPath[0].dexId!)}
+              title={t.evolution.open}
+              className="mr-0.5 inline-flex items-center gap-1 font-medium text-emerald-300 underline decoration-dotted underline-offset-2 hover:text-emerald-200 cursor-pointer"
+            >
+              <GitBranch className="h-3 w-3 shrink-0" />
+              {t.evolutionLineLabel}:
+            </button>
             {compactPath.map((node, idx) => {
               const isCurrent = node.slug === currentSlug || node.slug === currentSlug.split('-')[0];
               return (

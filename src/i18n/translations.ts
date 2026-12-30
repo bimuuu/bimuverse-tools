@@ -5,8 +5,12 @@ import type { SpawnTime } from "../utils/spawnFood";
 import type { PastureJobKind } from "./pastureJobs";
 import type {
   BreedingItemPlace,
+  EvolutionLook,
+  EvolutionNeed,
+  EvolutionSelection,
   Language,
   MoveCategory,
+  MoveLearned,
   ItemSource,
   LegendaryRegion,
   LegendaryStructure,
@@ -36,6 +40,7 @@ export interface Translations {
   navFood: string;
   navShiny: string;
   navBreeding: string;
+  navEvolution: string;
   navTrainers: string;
   navJourney: string;
   navRaid: string;
@@ -234,7 +239,6 @@ export interface Translations {
   evolutionTitle: string;
   noEvolution: string;
   noEvolutionShort: string;
-  evolutionCondition: string;
   closeModal: string;
   clickToFindPokemon: string;
   evolutionLineLabel: string;
@@ -644,6 +648,7 @@ export interface Translations {
     moveOr: string;
     whereToGet: string;
     craft: string;
+    cook: string;
     craftMakes: (n: number) => string;
     dropsFrom: (names: string) => string;
     alsoIn: (places: string) => string;
@@ -653,6 +658,47 @@ export interface Translations {
     partnersSame: (name: string) => string;
     partnersMore: (n: number) => string;
     seeSpawn: string;
+    rulesTitle: string;
+    rules: string[];
+  };
+  evolution: {
+    title: string;
+    subtitle: string;
+    open: string;
+    pick: string;
+    views: Record<EvolutionSelection["view"], string>;
+    allItems: string;
+    itemsTitle: string;
+    itemsHint: string;
+    uses: (n: number) => string;
+    usedBy: (n: number) => string;
+    lineOf: (name: string) => string;
+    or: string;
+    orElse: string;
+    orTrade: string;
+    otherWays: string;
+    onlyForm: (form: string) => string;
+    level: (n: number) => string;
+    useItem: (item: string) => string;
+    tradeWith: (name: string) => string;
+    hold: (item: string) => string;
+    learned: (how: MoveLearned) => string;
+    moreBiomes: (n: number) => string;
+    allBiomes: (n: number) => string;
+    wildTitle: string;
+    wildHint: (from: string, to: string, biomes: string) => string;
+    needs: Record<"friendship" | "crits" | "recoil" | "damage" | "walk" | "coins" | "netherite" | "biomes" | "notBiomes" | "moveType" | "party" | "partyType" | "nature" | "nickname", (value: string | number) => string> &
+      Record<"rain" | "overworld" | "village" | "allVivillon" | "fullMoon" | "random" | "shed" | "sweet", string> & {
+        time: Record<"day" | "night" | "dusk", string>;
+        gender: Record<"male" | "female", string>;
+        move: (move: string, learned: string) => string;
+        use: (move: string, times: number, learned: string) => string;
+        defeat: (count: number, name: string) => string;
+      };
+    tips: Partial<Record<EvolutionNeed[0], string>>;
+    looks: Record<EvolutionLook, (n: number) => string>;
+    stage: (n: number) => string;
+    stageFull: string;
     rulesTitle: string;
     rules: string[];
   };
@@ -840,6 +886,7 @@ const th: Translations = {
   navFood: "อาหาร",
   navShiny: "หา Shiny",
   navBreeding: "ผสมพันธุ์",
+  navEvolution: "วิวัฒนาการ",
   navTrainers: "เทรนเนอร์",
   navJourney: "เส้นทาง",
   navRaid: "Raid Den",
@@ -1090,7 +1137,6 @@ const th: Translations = {
   evolutionTitle: "สายวิวัฒนาการ",
   noEvolution: "ไม่วิวัฒนาการ",
   noEvolutionShort: "ไม่วิวัฒนาการ",
-  evolutionCondition: "เงื่อนไข",
   closeModal: "ปิด",
   clickToFindPokemon: "คลิกเพื่อค้นหาโปเกม่อนตัวนี้",
   evolutionLineLabel: "สาย",
@@ -1562,10 +1608,20 @@ const th: Translations = {
     moveOr: "อีกวิธีคือใช้พ่อที่มีท่านี้ผสมโดยตรง ตัวที่ให้ท่าได้ขึ้นเป็นอันดับแรกในรายการคู่ด้านล่าง",
     whereToGet: "วิธีหา",
     craft: "คราฟต์ด้วย",
+    cook: "ปรุงใน Campfire Pot ด้วย",
     craftMakes: (n) => `คราฟต์ด้วย (ได้ ${n} ชิ้น)`,
     dropsFrom: (names) => `ดรอปจาก ${names}`,
     alsoIn: (places) => `มีใน ${places}`,
-    places: { chest: "หีบสมบัติบางแห่ง", trainer: "ของรางวัลจากเทรนเนอร์", dig: "การขุดซากโบราณ", gacha: "กาชา (แพ็กเสริม)" },
+    places: {
+      mine: "แร่ที่ขุดได้",
+      chest: "หีบสมบัติบางแห่ง",
+      trainer: "ของรางวัลจากเทรนเนอร์",
+      dig: "การขุดซากโบราณ",
+      fishing: "การตกปลา",
+      expedition: "ของรางวัลจาก Expedition Board",
+      raid: "ของรางวัลจาก Raid Den",
+      gacha: "กาชา (แพ็กเสริม)",
+    },
     partnersTitle: "คู่อื่นที่ใช้ได้",
     partnersHint: (groups) => `ใช้ตัวเมียของสายนี้ กับตัวผู้ที่อยู่กลุ่มไข่เดียวกัน (${groups}) เรียงจากตัวที่หาง่าย กดเพื่อดูที่เกิด`,
     partnersSame: (name) => `ตัวผู้กับตัวเมียในสายของ ${name} เองก็ได้`,
@@ -1583,6 +1639,89 @@ const th: Translations = {
       "ถ้าใส่หลายคู่ในบล็อกเดียว เกมจะสุ่มว่าได้ไข่ของคู่ไหน ควรใส่เฉพาะคู่ที่ต้องการ",
       "จำนวนไข่เป็นค่าเฉลี่ย ไม่ใช่จำนวนที่รับประกัน เพราะเกมสุ่มใหม่ทุกฟอง",
       "อ่านจากไฟล์และโค้ดของ modpack ยังไม่ได้ทดลองในเกมจริง เซิร์ฟเวอร์อาจตั้งค่าไม่เหมือนกัน",
+    ],
+  },
+  evolution: {
+    title: "วิวัฒนาการ",
+    subtitle: "ดูว่าโปเกม่อนวิวัฒนาการอย่างไร หาไอเทมได้จากไหน หรือเลือกจากไอเทมที่มี",
+    open: "ดูวิธีวิวัฒนาการ",
+    pick: "โปเกม่อน",
+    views: { pokemon: "ค้นหาโปเกม่อน", items: "มีไอเทมนี้" },
+    allItems: "ดูไอเทมทั้งหมด",
+    itemsTitle: "มีไอเทมนี้ ใช้กับใครได้",
+    itemsHint: "เลือกไอเทมเพื่อดูโปเกม่อนที่ใช้ได้ และวิธีหา",
+    uses: (n) => `${n} แบบ`,
+    usedBy: (n) => `ใช้วิวัฒนาการได้ ${n} แบบ`,
+    lineOf: (name) => `สายวิวัฒนาการของ ${name}`,
+    or: " หรือ ",
+    orElse: "หรือ",
+    orTrade: "หรือแลกกับผู้เล่นอื่น",
+    otherWays: "มีวิธีหรือร่างอื่นด้วย",
+    onlyForm: (form) => `เฉพาะร่าง ${form}`,
+    level: (n) => `Lv. ${n} ขึ้นไป`,
+    useItem: (item) => `ใช้ ${item}`,
+    tradeWith: (name) => `แลกกับ ${name}`,
+    hold: (item) => `ถือ ${item}`,
+    learned: (how) => (typeof how === "number" ? `เรียนได้ที่ Lv. ${how}` : { tm: "เรียนจาก TM", tutor: "เรียนจากผู้สอนท่า", egg: "ได้จากไข่", other: "เรียนด้วยวิธีพิเศษ" }[how]),
+    moreBiomes: (n) => ` และอีก ${n} แห่ง`,
+    allBiomes: (n) => `ดูไบโอมทั้ง ${n} แห่ง`,
+    wildTitle: "ถ้าจับจากบางไบโอม",
+    wildHint: (from, to, biomes) => `บางตัวในสายของ ${from} ที่จับใน ${biomes} หน้าตาปกติ แต่จะเป็น ${to} ด้วยเงื่อนไขนี้แทน`,
+    needs: {
+      friendship: (n) => `ความสนิท ${n} ขึ้นไป`,
+      crits: (n) => `โจมตีติดคริติคอล ${n} ครั้งในการต่อสู้เดียว`,
+      recoil: (n) => `เสีย HP จากแรงสะท้อนของท่ารวม ${n}`,
+      damage: (n) => `เสีย HP รวม ${n} โดยไม่หมดสติ`,
+      walk: (n) => `เดินด้วยกัน ${n} บล็อก`,
+      coins: (n) => `ให้ Relic Coin ${n} เหรียญ`,
+      netherite: (n) => `เคลือบด้วย Netherite Scrap ${n} ชิ้นขึ้นไป`,
+      biomes: (names) => `อยู่ใน ${names}`,
+      notBiomes: (names) => `ไม่อยู่ใน ${names}`,
+      moveType: (type) => `มีท่าธาตุ${type}`,
+      party: (name) => `มี ${name} ในทีม`,
+      partyType: (type) => `มีโปเกม่อนธาตุ${type}ในทีม`,
+      nature: (names) => `Nature: ${names}`,
+      nickname: (names) => `ตั้งชื่อเล่นว่า ${names}`,
+      rain: "ตอนฝนตก",
+      overworld: "อยู่ใน Overworld",
+      village: "อยู่ในหมู่บ้าน",
+      allVivillon: "ทำความสำเร็จสะสม Vivillon ครบทุกลาย",
+      fullMoon: "คืนพระจันทร์เต็มดวง",
+      random: "สุ่มตั้งแต่เกิด",
+      shed: "มี Poké Ball และช่องว่างในทีม",
+      sweet: "ถือ Sweet ชิ้นใดก็ได้",
+      time: { day: "ตอนกลางวัน", night: "ตอนกลางคืน", dusk: "ตอนพลบค่ำ" },
+      gender: { male: "เพศผู้", female: "เพศเมีย" },
+      move: (move, learned) => `มีท่า ${move} (${learned})`,
+      use: (move, times, learned) => `ใช้ท่า ${move} ${times} ครั้ง (${learned})`,
+      defeat: (count, name) => `ชนะ ${name} ${count} ตัว`,
+    },
+    tips: {
+      friendship: "ให้ถือ Soothe Bell ความสนิทจะเพิ่มเร็วขึ้น",
+      random: "แต่ละตัวถูกกำหนดไว้แล้วว่าจะเป็นแบบไหน เปลี่ยนไม่ได้",
+      shed: "จะได้ Shedinja เพิ่มมาอีกตัวตอนที่ Nincada วิวัฒนาการเป็น Ninjask",
+      coins: "Relic Coin Pouch นับเป็น 9 เหรียญ ส่วน Relic Coin Sack นับเป็น 81 เหรียญ",
+      stats: "เทียบค่าพลังจริงของตัวนั้น ไม่ใช่ค่าพื้นฐาน",
+      sweet: "Sweet กำหนดของตกแต่ง ส่วนช่วงเวลากำหนดสีครีม ดูสูตรของแต่ละชิ้นได้ที่ปุ่ม “มีไอเทมนี้”",
+    },
+    looks: {
+      vivillon_wings: (n) => `ลายปีก ${n} แบบ`,
+      tree: (n) => `ต้นไม้บนหลัง ${n} แบบ`,
+      netherite_coating: (n) => `เคลือบ Netherite ${n} ระดับ (ไม่บังคับ)`,
+      decoration: (n) => `ของตกแต่ง ${n} แบบ`,
+      cream: (n) => `สีครีม ${n} แบบ`,
+      punk_form: (n) => `${n} ร่างตาม Nature`,
+    },
+    stage: (n) => `ระดับ ${n}`,
+    stageFull: "เต็มตัว",
+    rulesTitle: "กติกาทั้งหมด",
+    rules: [
+      "ต้องอยู่ในทีม พอเงื่อนไขครบ เกมจะแจ้งว่าพร้อมวิวัฒนาการ แล้วกดยืนยันเองจากเมนูของโปเกม่อนตัวนั้น",
+      "เงื่อนไขอย่างเวลาหรือไบโอมตรวจตลอดเวลา ไม่ต้องรอเลเวลอัป",
+      "Link Cable ใช้แทนการแลกได้ ใช้แล้วหมดไป ถ้าต้องถือไอเทมก็ยังต้องถืออยู่",
+      "ตัวที่ถือ Everstone จะไม่วิวัฒนาการ",
+      "รายชื่อไบโอมมีเฉพาะที่เว็บนี้รู้จัก ถ้าลงแพ็กที่เพิ่มไบโอม เช่น Terralith อาจใช้ที่อื่นได้ด้วย",
+      "อ่านจากไฟล์และโค้ดของ modpack ยังไม่ได้ทดสอบในเกมจริง เซิร์ฟเวอร์อาจตั้งค่าต่างออกไป",
     ],
   },
   raid: {
@@ -1758,6 +1897,7 @@ const en: Translations = {
   navFood: "Food",
   navShiny: "Shiny",
   navBreeding: "Breeding",
+  navEvolution: "Evolution",
   navTrainers: "Trainers",
   navJourney: "Journey",
   navRaid: "Raids",
@@ -2011,7 +2151,6 @@ const en: Translations = {
   evolutionTitle: "Evolution Chain",
   noEvolution: "Does not evolve",
   noEvolutionShort: "No Evolution",
-  evolutionCondition: "Condition",
   closeModal: "Close",
   clickToFindPokemon: "Click to search this Pokémon",
   evolutionLineLabel: "Line",
@@ -2469,10 +2608,20 @@ const en: Translations = {
     moveOr: "A father that knows the move also passes it on. Those come first in the list of partners below",
     whereToGet: "Where to get it",
     craft: "Craft it from",
+    cook: "Cook it in a campfire pot from",
     craftMakes: (n) => `Craft ${n} from`,
     dropsFrom: (names) => `Dropped by ${names}`,
     alsoIn: (places) => `Found in ${places}`,
-    places: { chest: "some loot chests", trainer: "trainer rewards", dig: "archaeology sites", gacha: "gacha machines (add-on)" },
+    places: {
+      mine: "ores",
+      chest: "some loot chests",
+      trainer: "trainer rewards",
+      dig: "archaeology sites",
+      fishing: "fishing",
+      expedition: "Expedition Board rewards",
+      raid: "Raid Den rewards",
+      gacha: "gacha machines (add-on)",
+    },
     partnersTitle: "Other partners",
     partnersHint: (groups) => `Use a female of this line with a male of the same egg group (${groups}). Easiest to find first. Choose one to see where it spawns.`,
     partnersSame: (name) => `A male and a female from the line of ${name} work too.`,
@@ -2489,6 +2638,89 @@ const en: Translations = {
       "Ball: the mother's. If both parents are the same Pokémon, either one's. Master and Cherish Balls become Poké Balls",
       "With several pairs in one block, the game picks one at random for each egg, so only put in the pair you want",
       "Egg numbers are averages, not a guarantee: every egg is a new roll",
+      "Read from the modpack's files and code, not tested in the game. Servers may use other settings",
+    ],
+  },
+  evolution: {
+    title: "Evolution",
+    subtitle: "See how a Pokémon evolves and where to get the items, or start from an item you have",
+    open: "How to evolve",
+    pick: "Pokémon",
+    views: { pokemon: "Find a Pokémon", items: "I have an item" },
+    allItems: "All items",
+    itemsTitle: "What can this item evolve?",
+    itemsHint: "Choose an item to see who can use it and where to get it",
+    uses: (n) => `${n} ${n === 1 ? "use" : "uses"}`,
+    usedBy: (n) => `Used in ${n} ${n === 1 ? "evolution" : "evolutions"}`,
+    lineOf: (name) => `Evolution line of ${name}`,
+    or: " or ",
+    orElse: "or",
+    orTrade: "Or trade it with another player",
+    otherWays: "Other ways or forms too",
+    onlyForm: (form) => `${form} only`,
+    level: (n) => `Lv. ${n} or higher`,
+    useItem: (item) => `Use ${item}`,
+    tradeWith: (name) => `Trade for ${name}`,
+    hold: (item) => `Holding ${item}`,
+    learned: (how) => (typeof how === "number" ? `learned at Lv. ${how}` : { tm: "from a TM", tutor: "from a tutor", egg: "egg move", other: "learned in a special way" }[how]),
+    moreBiomes: (n) => ` and ${n} more`,
+    allBiomes: (n) => `See all ${n} biomes`,
+    wildTitle: "If caught in certain biomes",
+    wildHint: (from, to, biomes) => `Some of the ${from} line caught in ${biomes} look normal, but become ${to} like this instead`,
+    needs: {
+      friendship: (n) => `Friendship ${n} or higher`,
+      crits: (n) => `Land ${n} critical hits in one battle`,
+      recoil: (n) => `Lose ${n} HP in total to recoil`,
+      damage: (n) => `Lose ${n} HP in total without fainting`,
+      walk: (n) => `Walk ${n} blocks together`,
+      coins: (n) => `Give it ${n} Relic Coins`,
+      netherite: (n) => `Coated with ${n} or more Netherite Scrap`,
+      biomes: (names) => `In ${names}`,
+      notBiomes: (names) => `Not in ${names}`,
+      moveType: (type) => `Knows a ${type} move`,
+      party: (name) => `${name} in the party`,
+      partyType: (type) => `A ${type} Pokémon in the party`,
+      nature: (names) => `Nature: ${names}`,
+      nickname: (names) => `Nicknamed ${names}`,
+      rain: "While it rains",
+      overworld: "In the Overworld",
+      village: "In a village",
+      allVivillon: "After the advancement for collecting every Vivillon",
+      fullMoon: "Full moon",
+      random: "Random, set from the start",
+      shed: "A Poké Ball and a free place in the party",
+      sweet: "Holding any Sweet",
+      time: { day: "By day", night: "At night", dusk: "At dusk" },
+      gender: { male: "Male", female: "Female" },
+      move: (move, learned) => `Knows ${move} (${learned})`,
+      use: (move, times, learned) => `Use ${move} ${times} times (${learned})`,
+      defeat: (count, name) => `Defeat ${count} ${name}`,
+    },
+    tips: {
+      friendship: "Friendship grows faster while it holds a Soothe Bell",
+      random: "Which one it becomes is already decided and cannot be changed",
+      shed: "Shedinja comes as an extra when Nincada evolves into Ninjask",
+      coins: "A Relic Coin Pouch counts as 9 coins and a Relic Coin Sack as 81",
+      stats: "Compares its actual stats, not the base stats",
+      sweet: "The Sweet decides the decoration, the time of day the cream. See “I have an item” for the recipe of each",
+    },
+    looks: {
+      vivillon_wings: (n) => `${n} wing patterns`,
+      tree: (n) => `${n} kinds of tree on its back`,
+      netherite_coating: (n) => `${n} stages of netherite coating (optional)`,
+      decoration: (n) => `${n} decorations`,
+      cream: (n) => `${n} creams`,
+      punk_form: (n) => `${n} forms, by nature`,
+    },
+    stage: (n) => `Stage ${n}`,
+    stageFull: "Full",
+    rulesTitle: "All the rules",
+    rules: [
+      "It has to be in your party. Once everything is met, the game says it is ready, and you confirm from that Pokémon's menu",
+      "Conditions like time and biome are checked all the time, so there is no need to level up",
+      "A Link Cable replaces a trade and is used up. If the trade asks for a held item, it still has to hold it",
+      "A Pokémon holding an Everstone does not evolve",
+      "Only biomes this site knows are listed. With packs that add biomes, such as Terralith, others may work too",
       "Read from the modpack's files and code, not tested in the game. Servers may use other settings",
     ],
   },

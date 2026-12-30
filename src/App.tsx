@@ -5,6 +5,7 @@ import evolutionData from "./data/evolution-chains.json";
 import type {
   BreedingSelection,
   EvolutionDataset,
+  EvolutionSelection,
   Language,
   PageTab,
   PokemonType,
@@ -24,6 +25,7 @@ import { SpecialFormsPage } from "./pages/SpecialFormsPage";
 import { LegendaryPage } from "./pages/LegendaryPage";
 import { ShinyPage } from "./pages/ShinyPage";
 import { BreedingPage } from "./pages/BreedingPage";
+import { EvolutionPage } from "./pages/EvolutionPage";
 import { JourneyPage } from "./pages/JourneyPage";
 import { RaidPage } from "./pages/RaidPage";
 import { AboutPage } from "./pages/AboutPage";
@@ -34,6 +36,7 @@ import {
   type JourneySelection,
 } from "./utils/journey";
 import { readBreeding, writeBreeding } from "./utils/breeding";
+import { readEvolution, writeEvolution } from "./utils/evolutionWays";
 import { readRaid, writeRaid } from "./utils/raid";
 import {
   placeMember,
@@ -58,6 +61,7 @@ export const App: React.FC = () => {
     if (tab === "food") return "food";
     if (tab === "shiny") return "shiny";
     if (tab === "breeding") return "breeding";
+    if (tab === "evolution") return "evolution";
     if (tab === "journey") return "journey";
     if (tab === "raid") return "raid";
     if (tab === "trainers") return "trainers";
@@ -117,6 +121,10 @@ export const App: React.FC = () => {
 
   const [breeding, setBreeding] = useState<BreedingSelection>(() =>
     readBreeding(new URLSearchParams(window.location.search)),
+  );
+
+  const [evolution, setEvolution] = useState<EvolutionSelection>(() =>
+    readEvolution(new URLSearchParams(window.location.search)),
   );
 
   // Pokémon whose details are open on the spawn page
@@ -184,6 +192,9 @@ export const App: React.FC = () => {
     if (activeTab === "breeding") {
       writeBreeding(params, breeding);
     }
+    if (activeTab === "evolution") {
+      writeEvolution(params, evolution);
+    }
     if (activeTab === "journey") {
       params.set("region", journey.region);
       if (journey.mode !== "default") params.set("mode", journey.mode);
@@ -209,7 +220,7 @@ export const App: React.FC = () => {
     }
     const nextUrl = `${window.location.pathname}?${params.toString()}`;
     window.history.replaceState(null, "", nextUrl);
-  }, [activeTab, spawnTypeFilter, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, journey, raid, builds, drops, food, trainerId]);
+  }, [activeTab, spawnTypeFilter, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, journey, raid, builds, drops, food, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setSpawnTypeFilter(type);
@@ -269,6 +280,12 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0 });
   };
 
+  const handleOpenEvolution = (dexId: number) => {
+    setEvolution({ view: "pokemon", dexId });
+    setActiveTab("evolution");
+    window.scrollTo({ top: 0 });
+  };
+
   const handleFindFood = (dexId: number, form?: string) => {
     closeDetails();
     setFood({ dexId, form });
@@ -318,6 +335,7 @@ export const App: React.FC = () => {
             onOpenFood={handleFindFood}
             onOpenShiny={handleFindShiny}
             onOpenLegendary={handleOpenLegendary}
+            onOpenEvolution={handleOpenEvolution}
             detailDexId={spawnDetailId}
             onDetailChange={setSpawnDetailId}
             lang={lang}
@@ -408,6 +426,15 @@ export const App: React.FC = () => {
             lang={lang}
             t={t}
           />
+        ) : activeTab === "evolution" ? (
+          <EvolutionPage
+            spawns={typedSpawns}
+            selection={evolution}
+            onChange={setEvolution}
+            onOpenSpawn={handleJumpToPokemon}
+            lang={lang}
+            t={t}
+          />
         ) : activeTab === "journey" ? (
           <JourneyPage
             trainersData={typedTrainers}
@@ -448,6 +475,7 @@ export const App: React.FC = () => {
             onJumpToSpawnType={handleJumpToSpawnType}
             onJumpToPokemon={handleJumpToPokemon}
             onOpenBuilds={handleBuildForTrainer}
+            onOpenEvolution={handleOpenEvolution}
             lang={lang}
             t={t}
           />

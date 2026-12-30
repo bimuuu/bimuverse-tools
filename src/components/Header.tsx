@@ -6,6 +6,7 @@ import {
   Egg,
   Flag,
   Gem,
+  GitBranch,
   Grid3X3,
   Info,
   MessageSquare,
@@ -45,6 +46,7 @@ const GROUPS: { id: NavGroup; pages: Page[] }[] = [
       { id: "legendary", icon: Crown, activeClass: "bg-fuchsia-400" },
       { id: "shiny", icon: Star, activeClass: "bg-yellow-300" },
       { id: "breeding", icon: Egg, activeClass: "bg-orange-400" },
+      { id: "evolution", icon: GitBranch, activeClass: "bg-cyan-400" },
     ],
   },
   {
@@ -170,7 +172,7 @@ export const Header: React.FC<HeaderProps> = ({
                   />
                 </button>
                 {isOpen && (
-                  <div className={`absolute inset-x-0 top-full z-50 mt-1.5 grid ${pages.length % 2 ? "grid-cols-6" : "grid-cols-2"} gap-1 rounded-xl border border-slate-700 bg-slate-900 p-1 shadow-2xl shadow-black/60`}>
+                  <div className={`absolute inset-x-0 top-full z-50 mt-1.5 grid ${pages.length === 2 ? "grid-cols-2" : "grid-cols-6"} gap-1 rounded-xl border border-slate-700 bg-slate-900 p-1 shadow-2xl shadow-black/60`}>
                     {pages.map(({ id: page, icon: PageIcon, activeClass }, i) => (
                       <button
                         key={page}
@@ -180,7 +182,7 @@ export const Header: React.FC<HeaderProps> = ({
                           setOpen(null);
                           onTabChange(page);
                         }}
-                        className={`${pages.length % 2 ? (i < 3 ? "col-span-2" : "col-span-3") : ""} flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-center text-[13px] font-semibold leading-tight cursor-pointer ${
+                        className={`${pages.length === 2 ? "" : pages.length === 5 && i > 2 ? "col-span-3" : "col-span-2"} flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-center text-[13px] font-semibold leading-tight cursor-pointer ${
                           activeTab === page
                             ? `${activeClass} text-slate-950`
                             : "text-slate-200 hover:bg-slate-800 hover:text-white"

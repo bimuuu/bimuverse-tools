@@ -16,6 +16,7 @@ A fan-made companion site for the [COBBLEVERSE](https://modrinth.com/modpack/cob
 | Forms | See which Pokémon have a Mega, Primal, Gigantamax or Z-Move form, and how their stats change |
 | Legendary | Follow the steps to get each legendary: structures, items and summoning |
 | Shiny | Compare the ways to get a shiny and the chance of each |
+| Evolution | How each Pokémon evolves, where to get the items, and what an item can evolve |
 | Breeding | Plan a pair for the IVs, nature, ability, egg moves or shiny you want |
 
 ### Battle

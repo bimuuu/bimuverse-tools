@@ -25,6 +25,7 @@ interface TrainerScoutingPageProps {
   onJumpToSpawnType: (type: PokemonType) => void;
   onJumpToPokemon: (name: string) => void;
   onOpenBuilds: (trainerId: string) => void;
+  onOpenEvolution: (dexId: number) => void;
   lang: Language;
   t: Translations;
 }
@@ -57,6 +58,7 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
   onJumpToSpawnType,
   onJumpToPokemon,
   onOpenBuilds,
+  onOpenEvolution,
   lang,
   t,
 }) => {
@@ -336,6 +338,7 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
                         mon.species,
                       )}
                       onJumpToPokemon={onJumpToPokemon}
+                      onOpenEvolution={onOpenEvolution}
                       onWeaknessTypeClick={onJumpToSpawnType}
                       lang={lang}
                       t={t}
