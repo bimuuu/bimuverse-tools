@@ -5,6 +5,7 @@ import type { Translations } from '../i18n/translations';
 import { AGAIN_STYLES, hasLegendaryGuide } from '../utils/legendary';
 import { useLegendary, useShiny } from '../utils/pokemonDetails';
 import { getShinyMethods } from '../utils/shiny';
+import { PageNotes } from '../components/PageNotes';
 import { PokemonPicker } from '../components/builds/PokemonPicker';
 import { ShinyMethodCard } from '../components/shiny/ShinyMethodCard';
 import { PokemonSprite, TypeBadge } from '../components/TypeBadge';
@@ -184,14 +185,7 @@ export const ShinyPage: React.FC<ShinyPageProps> = ({ spawns, evolutionData, sel
             </>
           )}
 
-          <details className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 text-sm text-slate-300">
-            <summary className="cursor-pointer font-semibold text-slate-200">{s.notesTitle}</summary>
-            <ul className="mt-2 list-disc space-y-1.5 pl-5 text-slate-400">
-              {s.notes(rate).map((note) => (
-                <li key={note}>{note}</li>
-              ))}
-            </ul>
-          </details>
+          <PageNotes notes={s.notes(rate)} t={t} />
         </div>
       )}
     </section>

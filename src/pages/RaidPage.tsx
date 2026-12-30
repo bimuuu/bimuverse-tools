@@ -1,11 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BarChart3, ChevronDown, Gift, RotateCcw, Search, Swords, X } from 'lucide-react';
+import { BarChart3, Gift, RotateCcw, Search, Swords, X } from 'lucide-react';
 import type { Language, PokemonType, RaidBoss, RaidSelection, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { useRaid } from '../utils/pokemonDetails';
 import { KIND_STYLES, RAID_STARS, fits, formatPercent } from '../utils/raid';
 import { normalizeName } from '../utils/searchName';
 import { ALL_TYPES } from '../utils/typeEffectiveness';
+import { PageNotes } from '../components/PageNotes';
 import { FilterSelect } from '../components/FilterSelect';
 import { PokemonCard } from '../components/pokemon/PokemonCard';
 import { PokemonDetailModal } from '../components/pokemon/PokemonDetailModal';
@@ -232,17 +233,7 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange,
             </div>
           )}
 
-          <details className="group mt-8 rounded-2xl border border-slate-800 bg-slate-900/60 px-4">
-            <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 text-sm font-semibold text-slate-200 [&::-webkit-details-marker]:hidden">
-              <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
-              {r.rulesTitle}
-            </summary>
-            <ul className="list-disc space-y-1.5 pb-4 pl-5 text-sm text-slate-300">
-              {r.rules(data).map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
-          </details>
+          <PageNotes notes={r.rules(data)} className="mt-8" t={t} />
         </>
       )}
 

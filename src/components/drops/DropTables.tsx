@@ -1,17 +1,11 @@
 import React from 'react';
 import type { DropsData, DropTableEntry, Language } from '../../types';
 import type { Translations } from '../../i18n/translations';
+import { PageNotes } from '../PageNotes';
 import { formatAmount, formatChance, formatRange, getPastureRate } from '../../utils/drops';
 
 export const PastureNotes: React.FC<{ data: DropsData; t: Translations }> = ({ data, t }) => (
-  <details className="rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2 text-sm">
-    <summary className="cursor-pointer font-semibold text-slate-300">{t.drops.notesTitle}</summary>
-    <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 text-xs leading-relaxed text-slate-400">
-      {t.drops.notes(data.pasture).map((note) => (
-        <li key={note}>{note}</li>
-      ))}
-    </ul>
-  </details>
+  <PageNotes notes={t.drops.notes(data.pasture)} t={t} />
 );
 
 /** What one Pokémon drops, when defeated and over time in a pasture. */

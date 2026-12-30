@@ -3,6 +3,7 @@ import { Calculator, Map } from 'lucide-react';
 import type { Language, MoneyData, MoneySelection, MoneyView, PageTab, TrainersDataset } from '../types';
 import type { Translations } from '../i18n/translations';
 import { MONEY_GUIDES } from '../i18n/moneyGuides';
+import { PageNotes } from '../components/PageNotes';
 import { MoneyCalculator } from '../components/money/MoneyCalculator';
 import { MoneyGoal } from '../components/money/MoneyGoal';
 import { MoneyWayModal } from '../components/money/MoneyWayModal';
@@ -128,14 +129,7 @@ const Content: React.FC<MoneyPageProps & { data: MoneyData }> = ({ data, trainer
         </details>
       </div>
 
-      <details className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 text-sm text-slate-300">
-        <summary className="cursor-pointer font-semibold text-slate-200">{t.items.rulesTitle}</summary>
-        <ul className="mt-2 list-disc space-y-1.5 pl-5 text-slate-400">
-          {m.rules(data.multiplier).map((rule) => (
-            <li key={rule}>{rule}</li>
-          ))}
-        </ul>
-      </details>
+      <PageNotes notes={m.rules(data.multiplier)} t={t} />
 
       {open && <BackToClose onClose={() => setOpen(null)} />}
       {open && <MoneyWayModal id={open} data={data} trainers={trainers} onClose={() => setOpen(null)} onOpenPage={onOpenPage} lang={lang} t={t} />}

@@ -5,6 +5,7 @@ import type { Translations } from '../i18n/translations';
 import { MODES, REGIONS, type JourneySelection } from '../utils/journey';
 import { getStructureBiomes } from '../utils/legendary';
 import { useJourney } from '../utils/pokemonDetails';
+import { PageNotes } from '../components/PageNotes';
 import { StopCard } from '../components/journey/StopCard';
 import { UnlockGuide } from '../components/journey/UnlockGuide';
 
@@ -216,14 +217,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ trainersData, selectio
         </div>
       )}
 
-      <details className="mt-4 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 text-sm text-slate-300">
-        <summary className="cursor-pointer font-semibold text-slate-200">{j.notesTitle}</summary>
-        <ul className="mt-2 list-disc space-y-1.5 pl-5 text-slate-400">
-          {j.notes(data?.above ?? 5).map((note) => (
-            <li key={note}>{note}</li>
-          ))}
-        </ul>
-      </details>
+      <PageNotes notes={j.notes(data?.above ?? 5)} className="mt-4" t={t} />
     </section>
   );
 };

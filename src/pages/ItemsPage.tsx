@@ -4,6 +4,7 @@ import type { ItemGroup, Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { useItems } from '../utils/pokemonDetails';
 import { ITEM_GROUPS, findItemId, getItemWays, searchItems } from '../utils/itemFinder';
+import { PageNotes } from '../components/PageNotes';
 import { ItemModal } from '../components/items/ItemModal';
 import { getWayLine, type WayTexts } from '../components/items/WayDetails';
 import { useFilter } from '../utils/pageFilters';
@@ -164,14 +165,7 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
         </>
       )}
 
-      <details className="mt-6 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 text-sm text-slate-300">
-        <summary className="cursor-pointer font-semibold text-slate-200">{i.rulesTitle}</summary>
-        <ul className="mt-2 list-disc space-y-1.5 pl-5 text-slate-400">
-          {i.rules.map((rule) => (
-            <li key={rule}>{rule}</li>
-          ))}
-        </ul>
-      </details>
+      <PageNotes notes={i.rules} className="mt-6" t={t} />
 
       {selected && texts && (
         <ItemModal

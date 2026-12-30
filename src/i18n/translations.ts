@@ -296,7 +296,6 @@ export interface Translations {
     noWait: string;
     inWater: string;
     lootList: (n: number) => string;
-    notesTitle: string;
     notes: (pasture: DropsData["pasture"]) => string[];
   };
   items: {
@@ -341,7 +340,6 @@ export interface Translations {
     parts: (n: number) => string;
     more: (n: number) => string;
     tmOf: (move: string) => string;
-    rulesTitle: string;
     rules: string[];
   };
   money: {
@@ -447,7 +445,6 @@ export interface Translations {
     gacha: string;
     placeOf: (name: string, biomes: string) => string;
     notes: string;
-    source: string;
   };
   food: {
     title: string;
@@ -506,7 +503,6 @@ export interface Translations {
     noSpawnOther: string;
     nothingHelps: string;
     nothingHelpsHint: string;
-    notesTitle: string;
     /** `mealCap`: the most a meal can reach; none when fishing. */
     notes: (rules: SpawnFoodData['rules'], mealCap?: string) => string[];
   };
@@ -625,6 +621,7 @@ export interface Translations {
   /** Where there is little room. */
   feedbackShort: string;
   aboutLabel: string;
+  notesTitle: string;
 
   shiny: {
     title: string;
@@ -675,7 +672,6 @@ export interface Translations {
     findFood: string;
     none: (name: string) => string;
     noneHint: (rate: string) => string;
-    notesTitle: string;
     notes: (rate: string) => string[];
   };
   breeding: {
@@ -763,7 +759,6 @@ export interface Translations {
     partnersSame: (name: string) => string;
     partnersMore: (n: number) => string;
     seeSpawn: string;
-    rulesTitle: string;
     rules: string[];
   };
   catching: {
@@ -848,7 +843,6 @@ export interface Translations {
     looks: Record<EvolutionLook, (n: number) => string>;
     stage: (n: number) => string;
     stageFull: string;
-    rulesTitle: string;
     rules: string[];
   };
   raid: {
@@ -915,7 +909,6 @@ export interface Translations {
     getsTera: string;
     ownLoot: string;
     source: string;
-    rulesTitle: string;
     rules: (data: RaidData) => string[];
   };
   journey: {
@@ -959,7 +952,6 @@ export interface Translations {
     goTo: (region: string) => string;
     unlock: (region: string) => string;
     unlockSteps: (champion: string, from: string, to: string, cap: number) => string[];
-    notesTitle: string;
     notes: (above: number) => string[];
   };
   about: {
@@ -1339,14 +1331,13 @@ const th: Translations = {
     noWait: "ทำต่อเนื่อง ไม่ต้องรอ",
     inWater: "ต้องอยู่ในน้ำ",
     lootList: (n) => `ดูของที่ได้ (${n})`,
-    notesTitle: "Pasture ทำงานอย่างไร",
     notes: (p) => [
-      `โปเกม่อนใน Pasture ดรอปของเฉลี่ยตัวละ ${p.perHour} ครั้งต่อชั่วโมง ตัวเลขในหน้านี้เป็นค่าเฉลี่ยต่อหนึ่งตัว ตอนค่าความสนิทเป็น 0`,
-      `ยิ่งสนิทยิ่งได้มาก ค่าความสนิทเต็ม 255 ได้ ×${1 + p.friendshipBonus}`,
-      `Pasture หนึ่งบล็อกเลี้ยงได้ ${p.slots} ตัว ตัวที่หมดสติไม่ดรอปของ`,
-      `ต้องมีคนอยู่ใกล้พอให้พื้นที่นั้นโหลดอยู่ และจะหยุดดรอปเมื่อมีของกองบนพื้น ${p.maxItemsNearby} กองขึ้นไป`,
-      `วางหีบไว้ในระยะ ${p.workRadius} บล็อก (สูงต่ำไม่เกิน ${p.workHeight}) ตัวที่ทำงานจะเอาของไปใส่ให้ ส่วนของที่ดรอปลงพื้นต้องมีธาตุพลังจิตช่วยเก็บ`,
-      "งานที่ต้องใช้ท่า ท่านั้นต้องอยู่ใน 4 ท่าที่ใช้อยู่",
+      `ความถี่: ดรอปเฉลี่ยตัวละ ${p.perHour} ครั้งต่อชั่วโมง`,
+      `ความสนิท: ยิ่งสนิทยิ่งได้มาก สูงสุด ×${1 + p.friendshipBonus} ตัวเลขในหน้านี้คิดที่ 0`,
+      `จำนวน: บล็อกละ ${p.slots} ตัว ตัวที่หมดสติไม่ดรอป`,
+      `หยุดดรอปเมื่อ: ไม่มีคนอยู่ใกล้ หรือมีของบนพื้น ${p.maxItemsNearby} กองขึ้นไป`,
+      `เก็บของ: วางหีบในระยะ ${p.workRadius} บล็อก (สูงต่ำไม่เกิน ${p.workHeight}) ของบนพื้นให้ธาตุพลังจิตช่วยเก็บ`,
+      "งานที่ใช้ท่า: ต้องเป็น 1 ใน 4 ท่าที่ใช้อยู่",
     ],
   },
   items: {
@@ -1370,7 +1361,7 @@ const th: Translations = {
     makes: (n) => `ได้ ${n} ชิ้น`,
     price: (n) => `${n.toLocaleString("en-US")} CobbleDollars`,
     chance: { chest: (c) => `${c} ต่อหีบ`, dig: (c) => `${c} ต่อบล็อก`, trainer: (c) => `${c} ต่อครั้งที่ชนะ`, drop: (c) => `${c} เมื่อสู้ชนะ` },
-    unknownChance: "ไฟล์ไม่บอกโอกาส",
+    unknownChance: "ไม่ทราบโอกาส",
     once: "เฉพาะครั้งแรกที่ชนะ",
     fromLevel: (level) => `โอกาสขึ้นกับเลเวล นี่คือที่ Lv. ${level}`,
     always: "มีแน่นอน",
@@ -1389,14 +1380,11 @@ const th: Translations = {
     parts: (n) => `เป็นส่วนผสมของ ${n} อย่าง`,
     more: (n) => `และอีก ${n} อย่าง`,
     tmOf: (move) => `สอนท่า ${move}`,
-    rulesTitle: "ตัวเลขมาจากไหน",
     rules: [
-      "คำนวณจากไฟล์ของ modpack ไม่ได้ทดลองเปิดหีบในเกม",
-      "หีบคิดต่อ 1 หีบ และใช้หีบชนิดที่โอกาสสูงสุดของสถานที่นั้น หีบอื่นในที่เดียวกันอาจได้น้อยกว่า",
-      "วิธีแนะนำเรียงจากคราฟต์หรือซื้อก่อน แล้วตามด้วยทางที่แน่นอน และทางที่โอกาสสูงสุด",
-      "ของที่วางอยู่ในสถานที่มีแน่นอนถ้ายังไม่มีใครเอาไป ถ้าหมดแล้วต้องหาสถานที่แบบเดียวกันแห่งใหม่",
-      "ร้านในเมืองคือร้านของ Cobblemon Additions ราคาเป็นราคาต่อ 1 ชิ้น",
-      "ถ้าลงแพ็กเสริมที่ปรับของรางวัล ตัวเลขจะไม่ตรงกัน",
+      "โอกาสจากหีบ: ต่อ 1 หีบ คิดจากหีบที่ดีที่สุดของที่นั้น",
+      "ลำดับที่แนะนำ: คราฟต์หรือซื้อ → ได้แน่นอน → โอกาสสูงสุด",
+      "ของในสถานที่: เก็บได้ครั้งเดียว ถ้าหมดต้องหาที่ใหม่",
+      "ราคา: ต่อ 1 ชิ้น",
     ],
   },
   money: {
@@ -1447,12 +1435,11 @@ const th: Translations = {
     perHour: "เงินเฉลี่ยต่อชั่วโมง",
     pastureNote: "คิดราคา Relic Coin แบบขายแยก ถ้ารวมเป็น Relic Coin Sack ก่อนจะได้มากขึ้นราว 11%",
     rules: (multiplier) => [
-      "อ่านจากไฟล์ตั้งค่าและโค้ดของม็อด ยังไม่ได้ทดลองในเกมจริง เซิร์ฟเวอร์ที่ตั้งค่าต่างออกไปจะได้ไม่เท่ากัน",
-      `สู้ชนะ: เอาเลเวลทั้งทีมที่แพ้มารวมกัน ยกกำลังสอง หาร 10 แล้วบวกโบนัสสุ่ม 0.5–2 เท่า สุดท้ายคูณ ${multiplier} ตามที่ modpack ตั้งไว้`,
-      "ถ้าสู้กับเทรนเนอร์หลายคนพร้อมกัน จะคิดเงินจากคนเดียวเท่านั้น และการสู้กับผู้เล่นด้วยกันไม่ได้เงิน",
-      "เงินจาก Raid Den เป็นจำนวนตายตัวตามระดับดาว ไม่ถูกคูณลดเหมือนการสู้ปกติ",
-      "วิธีที่นับต่อครั้งกับต่อชั่วโมงเทียบกันตรง ๆ ไม่ได้ เพราะไฟล์ไม่บอกว่าใช้เวลาสู้นานเท่าไร",
-      "ไม่พบของที่ซื้อจากร้านแล้วขายต่อได้กำไร",
+      `สู้ชนะ: (เลเวลทั้งทีมที่แพ้รวมกัน)² ÷ 10 × ${multiplier} แล้วคูณสุ่ม 1.5–3 เท่า`,
+      "สู้หลายคนพร้อมกัน: ได้เงินจากคนเดียว",
+      "สู้กับผู้เล่น: ไม่ได้เงิน",
+      "Raid Den: ได้เงินตายตัวตามระดับดาว",
+      "ซื้อมาขายต่อ: ไม่มีของที่ได้กำไร",
     ],
     earn: "หาเงินให้พอ",
     sells: (price) => `ขายได้ชิ้นละ ${price} ที่ Cobble Merchant`,
@@ -1511,7 +1498,6 @@ const th: Translations = {
     gacha: "มีในตู้กาชาของแพ็กเสริม Doctors ด้วย",
     placeOf: (name, biomes) => `${name} อยู่ที่ ${biomes}`,
     notes: "ควรรู้",
-    source: "ขั้นตอนอ่านจากไฟล์ของ modpack ยังไม่ได้ทดลองในเกมจริง",
   },
   food: {
     title: "อาหารช่วยหาโปเกม่อน",
@@ -1567,14 +1553,12 @@ const th: Translations = {
     noSpawnOther: "อาหารจึงช่วยไม่ได้ ดูวิธีได้มาในหน้าคลัง",
     nothingHelps: "ที่นี่ไม่ต้องใช้อาหาร",
     nothingHelpsHint: "โอกาสสูงเกือบเต็มที่แล้ว อาหารเพิ่มได้ไม่ถึง 3%",
-    notesTitle: "คำนวณอย่างไร",
     notes: (r, mealCap) => [
-      "% คือโอกาสที่การเกิดหนึ่งครั้งจะเป็นตัวที่เลือก คิดจากค่าน้ำหนักและกติกาในไฟล์ของ modpack",
-      "เกมสุ่มความหายากก่อน แล้วค่อยสุ่มตัวในกลุ่มนั้น",
-      ...(mealCap ? [`อาหารที่กินเปลี่ยนความหายากไม่ได้ ที่นี่จึงได้ไม่เกิน ${mealCap} มีแต่ Poké Snack ใส่แคร์รอตทองหรือแอปเปิ้ลทองที่ช่วยให้ตัวหายากออกบ่อยขึ้น`] : ["แคร์รอตทองหรือแอปเปิ้ลทองใน Poké Bait ช่วยให้ตัวหายากออกบ่อยขึ้น"]),
-      ...(mealCap ? [`อาหารที่กินมีผลกับตัวที่เกิดใกล้คุณไม่เกิน ${r.distance} บล็อก นาน ${r.minutes} นาที และกินซ้อนกันได้ ${r.maxMeals} อย่าง`] : []),
-      "\"คุ้มสุด\" คือได้ % เพิ่มมากสุดต่อวัตถุดิบหนึ่งชิ้น โดยไม่นับสูตรที่ใช้แอปเปิ้ลทองร่ายมนตร์",
-      "ตัวเลขคิดที่จุดเกิดแบบเดียว ถ้ารอบตัวมีทั้งพื้นดินและน้ำ โอกาสจริงจะต่ำกว่านี้",
+      "%: โอกาสที่การเกิด 1 ครั้งจะเป็นตัวที่เลือก",
+      ...(mealCap ? [`อาหารที่กิน: ไม่เพิ่มความหายาก ที่นี่ได้ไม่เกิน ${mealCap}`, `ผลของอาหาร: ระยะ ${r.distance} บล็อก นาน ${r.minutes} นาที กินซ้อนได้ ${r.maxMeals} อย่าง`] : []),
+      `อยากได้ตัวหายาก: ใส่แคร์รอตทองหรือแอปเปิ้ลทองใน ${mealCap ? "Poké Snack" : "Poké Bait"}`,
+      "คุ้มสุด: ได้ % เพิ่มมากสุดต่อวัตถุดิบ 1 ชิ้น ไม่นับสูตรแอปเปิ้ลทองร่ายมนตร์",
+      "จุดที่ยืน: มีทั้งบกและน้ำ โอกาสจะต่ำลง",
     ],
   },
   builds: {
@@ -1718,12 +1702,13 @@ const th: Translations = {
     ofHp: (min, max) => `${min}–${max}% ของ HP`,
     hitsToKo: (hits) => (hits === 1 ? "ล้มได้ในท่าเดียว" : `ล้มใน ${hits} ท่า`),
     limits:
-      "เป็นการคำนวณแบบ 1 ต่อ 1 ไม่ได้จำลองทั้งการต่อสู้: ไม่คิดสภาพอากาศ การเพิ่มพลัง การฟื้น HP และการสลับตัว ส่วนค่าพลังของศัตรูใช้ EV/IV จริงจาก modpack",
+      "คิดแบบ 1 ต่อ 1 ไม่รวมสภาพอากาศ การเพิ่มพลัง การฟื้น HP และการสลับตัว",
   },
 
   feedbackLabel: "แจ้งปัญหา / เสนอแนะ",
   feedbackShort: "แจ้งปัญหา",
   aboutLabel: "ที่มาข้อมูล",
+  notesTitle: "ควรรู้",
 
   shiny: {
     title: "หา Shiny",
@@ -1787,13 +1772,11 @@ const th: Translations = {
     findFood: "หาที่เกิดและอาหารช่วย",
     none: (name) => `ไม่มีวิธีเพิ่มโอกาส Shiny ของ ${name}`,
     noneHint: (rate) => `ตัวที่ได้มามีโอกาส Shiny ตามปกติ 1 ใน ${rate}`,
-    notesTitle: "คำนวณอย่างไร",
     notes: (rate) => [
-      `โอกาสปกติใน modpack คือ 1 ใน ${rate} ตัวเลขในหน้านี้รวมโอกาสปกติไว้แล้ว`,
-      "\"โอกาสสูงสุด\" เทียบต่อการลองหนึ่งครั้ง บางวิธีลองได้เร็วกว่าแม้โอกาสต่อครั้งจะต่ำกว่า",
-      "ลองครบตามจำนวนแล้วยังมีโอกาสไม่ได้ เพราะเกมสุ่มใหม่ทุกครั้ง",
-      "วิวัฒนาการแล้วยังเป็น Shiny เหมือนเดิม",
-      "ตัวเลขอ่านจากไฟล์และโค้ดของ modpack ยังไม่ได้ทดลองในเกมจริง เซิร์ฟเวอร์อาจตั้งค่าไม่เหมือนกัน",
+      `โอกาสปกติ: 1 ใน ${rate} รวมอยู่ในตัวเลขทุกวิธีแล้ว`,
+      "โอกาสสูงสุด: เทียบต่อการลอง 1 ครั้ง บางวิธีโอกาสต่ำกว่าแต่ลองได้เร็วกว่า",
+      "ลองครบแล้วไม่ได้: เกิดขึ้นได้ เพราะสุ่มใหม่ทุกครั้ง",
+      "วิวัฒนาการ: ยังเป็น Shiny เหมือนเดิม",
     ],
   },
   breeding: {
@@ -1890,18 +1873,16 @@ const th: Translations = {
     partnersSame: (name) => `ตัวผู้กับตัวเมียในสายของ ${name} เองก็ได้`,
     partnersMore: (n) => `ดูเพิ่ม (อีก ${n} ตัว)`,
     seeSpawn: "ดูที่เกิด",
-    rulesTitle: "กติกาทั้งหมด",
     rules: [
-      "คู่ต้องเป็นตัวผู้กับตัวเมียที่อยู่กลุ่มไข่เดียวกัน หรือตัวใดก็ได้กับ Ditto ส่วน Ditto กับ Ditto ไม่ได้ไข่",
-      "ลูกเป็นร่างแรกสุดในสายของแม่เสมอ และเป็นร่างประจำภูมิภาคตามแม่ ถ้าคู่กับ Ditto ให้ดูที่อีกตัว",
-      "IV: ได้จากพ่อแม่ 3 ค่า หรือ 5 ค่าเมื่อมี Destiny Knot ที่เหลือสุ่ม 0-31",
-      "Nature: สุ่ม ถ้าไม่มีใครถือ Everstone ถ้าถือทั้งคู่ จะได้ของตัวใดตัวหนึ่ง",
-      "อบิลิตี้: ได้ตามแม่ 80% หรือ 60% ถ้าของแม่เป็นอบิลิตี้ซ่อน นอกนั้นสุ่มจากอบิลิตี้ที่เหลือ",
-      "Egg Move: ได้ทุกท่าที่พ่อหรือแม่มีอยู่ แต่ถ้ารวมกันเกิน 4 ท่า จะสุ่มเหลือ 4",
-      "บอล: ได้ตามแม่ ถ้าพ่อแม่เป็นชนิดเดียวกันจะสุ่มจากทั้งคู่ ส่วน Master Ball และ Cherish Ball กลายเป็น Poké Ball",
-      "ถ้าใส่หลายคู่ในบล็อกเดียว เกมจะสุ่มว่าได้ไข่ของคู่ไหน ควรใส่เฉพาะคู่ที่ต้องการ",
-      "จำนวนไข่เป็นค่าเฉลี่ย ไม่ใช่จำนวนที่รับประกัน เพราะเกมสุ่มใหม่ทุกฟอง",
-      "อ่านจากไฟล์และโค้ดของ modpack ยังไม่ได้ทดลองในเกมจริง เซิร์ฟเวอร์อาจตั้งค่าไม่เหมือนกัน",
+      "คู่: เพศผู้กับเพศเมียกลุ่มไข่เดียวกัน หรือตัวใดก็ได้กับ Ditto (Ditto คู่กันไม่ได้)",
+      "ลูก: ร่างแรกในสายของแม่ ถ้าคู่กับ Ditto ดูที่อีกตัว",
+      "IV: ได้จากพ่อแม่ 3 ค่า หรือ 5 ค่าถ้ามี Destiny Knot ที่เหลือสุ่ม",
+      "Nature: สุ่ม หรือได้ตามตัวที่ถือ Everstone",
+      "อบิลิตี้: ได้ตามแม่ 80% หรือ 60% ถ้าเป็นอบิลิตี้ซ่อน",
+      "Egg Move: ได้จากทั้งพ่อและแม่ ถ้าเกิน 4 ท่าจะสุ่มเหลือ 4",
+      "บอล: ได้ตามแม่ ชนิดเดียวกันสุ่มจากทั้งคู่ ยกเว้น Master และ Cherish Ball จะเป็น Poké Ball",
+      "หลายคู่ในบล็อกเดียว: สุ่มว่าได้ไข่คู่ไหน ใส่คู่เดียวดีที่สุด",
+      "จำนวนไข่: เป็นค่าเฉลี่ย",
     ],
   },
   catching: {
@@ -1942,7 +1923,7 @@ const th: Translations = {
     best: "โอกาสสูงสุด",
     cheapest: "จ่ายน้อยสุด",
     bring: (count) => `เตรียม ${count.toLocaleString("en-US")} ลูก`,
-    bringNote: "% คือโอกาสต่อการปา 1 ลูก จำนวนที่ให้เตรียมคือจำนวนที่มีโอกาสจับได้อย่างน้อย 90%",
+    bringNote: "% ต่อการปา 1 ลูก · เตรียมตามจำนวนนี้มีโอกาสจับได้ 90%",
     onlyFirst: "ปาเป็นลูกแรกลูกเดียว",
     cost: (total) => `รวม ${total} CobbleDollars`,
     each: (price) => `ลูกละ ${price}`,
@@ -1983,14 +1964,13 @@ const th: Translations = {
     sameAs: (names) => `โอกาสเท่ากับ Poké Ball: ${names}`,
     sameStrong: (names) => `โอกาสเท่ากับ Great Ball หรือ Ultra Ball และไม่ถูกกว่า: ${names}`,
     rules: [
-      "อ่านจากโค้ดและไฟล์ตั้งค่าของม็อด ยังไม่ได้ทดลองในเกมจริง เซิร์ฟเวอร์ที่ตั้งค่าต่างออกไปจะได้ไม่เท่ากัน",
-      "ตัวคูณไม่ใช่ % เช่น Ultra Ball ×2 ไม่ได้ทำให้ % เพิ่มเป็น 2 เท่าพอดี",
-      "ปาตอนไม่ได้ต่อสู้ โอกาสลดลงครึ่งหนึ่งก่อนคิดเป็น %",
-      "แช่แข็งได้โบนัสเท่ากับหลับ แต่ Dream Ball นับเฉพาะตัวที่หลับ โปเกม่อนบางตัวทำให้หลับไม่ได้",
-      "ตัวที่เลเวลต่ำกว่า 9 จับง่ายขึ้นอีก",
-      "Golden Candied Razz Berry คิดที่ ×1.5 ถ้าใส่ Gold Nugget เป็นเครื่องปรุง จะได้เพิ่มอีก 0.5 ต่อชิ้น สูงสุด 3 ชิ้น",
-      "ไม่ได้รวมการจับแบบคริติคอล ซึ่งมีโอกาสเกิดเมื่อจับได้เกิน 30 ชนิดแล้ว โอกาสจริงจึงอาจสูงกว่านี้เล็กน้อย",
-      "ไม่รวมบอสใน Raid Den ซึ่งใช้ระบบจับแยกต่างหาก",
+      "ตัวคูณของบอล: คูณอัตราจับ ไม่ได้คูณ % ตรง ๆ",
+      "ไม่ได้ต่อสู้: อัตราจับเหลือครึ่งเดียว",
+      "แช่แข็ง: ได้โบนัสเท่ากับหลับ แต่ใช้กับ Dream Ball ไม่ได้",
+      "ต่ำกว่า Lv. 9: จับง่ายขึ้น",
+      "Golden Candied Razz Berry: ใส่ Gold Nugget เพิ่มได้ชิ้นละ 0.5 สูงสุด ×3",
+      "จับคริติคอล: ไม่ได้รวมไว้ มีโอกาสเกิดเมื่อจับเกิน 30 ชนิด",
+      "Raid Den: ใช้ระบบจับแยก ไม่รวมในหน้านี้",
     ],
   },
   evolution: {
@@ -2066,14 +2046,12 @@ const th: Translations = {
     },
     stage: (n) => `ระดับ ${n}`,
     stageFull: "เต็มตัว",
-    rulesTitle: "กติกาทั้งหมด",
     rules: [
-      "ต้องอยู่ในทีม พอเงื่อนไขครบ เกมจะแจ้งว่าพร้อมวิวัฒนาการ แล้วกดยืนยันเองจากเมนูของโปเกม่อนตัวนั้น",
-      "เงื่อนไขอย่างเวลาหรือไบโอมตรวจตลอดเวลา ไม่ต้องรอเลเวลอัป",
-      "Link Cable ใช้แทนการแลกได้ ใช้แล้วหมดไป ถ้าต้องถือไอเทมก็ยังต้องถืออยู่",
-      "ตัวที่ถือ Everstone จะไม่วิวัฒนาการ",
-      "รายชื่อไบโอมมีเฉพาะที่เว็บนี้รู้จัก ถ้าลงแพ็กที่เพิ่มไบโอม เช่น Terralith อาจใช้ที่อื่นได้ด้วย",
-      "อ่านจากไฟล์และโค้ดของ modpack ยังไม่ได้ทดสอบในเกมจริง เซิร์ฟเวอร์อาจตั้งค่าต่างออกไป",
+      "วิธีกด: ให้อยู่ในทีม พอเงื่อนไขครบ เปิดเมนูของตัวนั้นแล้วยืนยัน",
+      "เวลาและไบโอม: ครบเมื่อไรก็พร้อมทันที ไม่ต้องรอเลเวลอัป",
+      "Link Cable: ใช้แทนการแลก ใช้แล้วหมดไป ถ้าต้องถือไอเทมก็ยังต้องถือ",
+      "Everstone: ตัวที่ถืออยู่จะไม่วิวัฒนาการ",
+      "ไบโอม: แพ็กที่เพิ่มไบโอมอาจมีที่อื่นให้ใช้ได้อีก",
     ],
   },
   raid: {
@@ -2150,19 +2128,18 @@ const th: Translations = {
     getsGmax: "ตัวที่ได้เป็นร่างปกติ และใช้ร่าง Gigantamax ได้",
     getsTera: "ถ้าบอสเป็น Tera ตัวที่ได้จะมีธาตุ Tera เดียวกัน",
     ownLoot: "ของเฉพาะบอสตัวนี้",
-    source: "คำนวณจากธาตุเท่านั้น ยังไม่คิดอบิลิตี้ เช่น Levitate",
-    rulesTitle: "กติกา Raid Den และที่มาของข้อมูล",
+    source: "คิดจากธาตุ ไม่รวมอบิลิตี้ เช่น Levitate",
     rules: (d) => [
-      `บอสและระดับดาวเปลี่ยนทุก ${d.resetHours} ชั่วโมงที่เล่น`,
-      "คริสตัลที่เพิ่งเกิดในพื้นที่ใหม่แทบไม่มี 6★ และ 7★ ต้องรอให้รีเซ็ตก่อน จดจุดไว้แล้วกลับมาดูใหม่",
-      `คริสตัลหนึ่งอันชนะได้รวม ${d.clears} ครั้งก่อนรีเซ็ต แต่ละคนชนะได้ครั้งเดียว ถ้าแพ้ลองใหม่ได้`,
-      `เลือดบอสเพิ่ม ${d.extraHp}% ต่อผู้เล่นที่เข้ามาเพิ่ม 1 คน ใครทำดาเมจไม่ถึงขั้นต่ำจะไม่ได้รางวัล`,
-      `ตัวที่ได้มีโอกาส ${d.hidden}% ที่จะมีอบิลิตี้ลับ และถ้าบอสเป็น Shiny ทุกคนที่ได้รางวัลจะได้ Shiny`,
-      "ถ้าตัวที่ได้เลเวลเกิน Level Cap แล้วใส่ไว้ในทีม หัวหน้ายิมจะไม่ยอมสู้",
-      `Raid Shard เก็บพลังงานจากการชนะ (1★ ได้ ${d.tiers[0].energy} ถึง 7★ ได้ ${d.tiers[6].energy}) ครบ ${d.energy} แล้วใช้สร้างคริสตัลของตัวเองได้`,
-      "ท่าและอบิลิตี้บางอย่างใช้ใน Raid ไม่ได้ เช่น Perish Song, Destiny Bond, Super Fang และ Wonder Guard",
-      "Tera Stellar หายากมาก บอสแบบนี้ยังแพ้ธาตุตามร่างเดิม",
-      "ข้อมูลอ่านจากไฟล์และค่าที่ตั้งไว้ใน COBBLEVERSE ยังไม่ได้ทดสอบในเกม เซิร์ฟเวอร์ที่ปรับค่าเองอาจต่างออกไป",
+      `รีเซ็ต: บอสและดาวเปลี่ยนทุก ${d.resetHours} ชั่วโมงที่เล่น`,
+      "หา 6★ และ 7★: คริสตัลที่เพิ่งเกิดแทบไม่มี จดจุดไว้แล้วกลับมาหลังรีเซ็ต",
+      `จำนวนครั้ง: ชนะได้รวม ${d.clears} ครั้งต่อรอบ คนละครั้ง แพ้แล้วลองใหม่ได้`,
+      `เล่นหลายคน: เลือดบอสเพิ่ม ${d.extraHp}% ต่อคน ดาเมจไม่ถึงขั้นต่ำไม่ได้รางวัล`,
+      `อบิลิตี้ลับ: โอกาส ${d.hidden}%`,
+      "Shiny: ถ้าบอสเป็น Shiny ทุกคนที่ได้รางวัลได้ Shiny",
+      "Level Cap: ถ้าตัวที่ได้เลเวลเกินและอยู่ในทีม หัวหน้ายิมจะไม่สู้",
+      `Raid Shard: ชนะแล้วได้พลังงาน ${d.tiers[0].energy} (1★) ถึง ${d.tiers[6].energy} (7★) ครบ ${d.energy} สร้างคริสตัลเองได้`,
+      "ใช้ใน Raid ไม่ได้: เช่น Perish Song, Destiny Bond, Super Fang, Wonder Guard",
+      "Tera Stellar: หายากมาก และยังแพ้ธาตุตามร่างเดิม",
     ],
   },
   journey: {
@@ -2211,27 +2188,24 @@ const th: Translations = {
       `คุยกับ Trainer Association ใน ${from} League แล้วแลก Trainer Card เป็นของ ${to}`,
       `Level Cap จะลดเหลือ Lv. ${cap} เตรียมทีมเลเวลต่ำไว้ด้วย ผู้เล่นคนอื่นไม่ได้รับผล`,
     ],
-    notesTitle: "ข้อมูลมาจากไหน",
     notes: (above) => [
-      `Level Cap = เลเวลสูงสุดในทีมของคนถัดไป +${above} แต่ไม่เกิน 100 ตามค่าที่ modpack ตั้งไว้`,
-      "ใน Hoenn สูตรนี้ได้ Lv. 26 สำหรับ Petra แต่หนังสือในเกมเขียนว่า 25",
-      "ถ้าลง mod เพิ่มที่ปรับเลเวลตอนสู้ อาจสู้ได้แม้มีตัวที่เกิน Level Cap",
-      "อ่านจากไฟล์และโค้ดของ modpack ยังไม่ได้ทดลองในเกมจริง เซิร์ฟเวอร์อาจตั้งค่าไม่เหมือนกัน",
+      `Level Cap: เลเวลสูงสุดในทีมของคนถัดไป +${above} ไม่เกิน 100`,
+      "Petra (Hoenn): Level Cap คือ 26 แม้หนังสือในเกมเขียนว่า 25",
     ],
   },
   about: {
     title: "ข้อมูลในเว็บนี้มาจากไหน",
-    subtitle: "ส่วนใหญ่อ่านจากไฟล์ของ modpack COBBLEVERSE โดยตรง แต่บางส่วนมาจากส่วนเสริมที่ลงเพิ่มเอง",
+    subtitle: "จาก COBBLEVERSE และส่วนเสริมที่ลงเพิ่มเอง",
     basedOn: (modpack, minecraft) => `อ้างอิง COBBLEVERSE ${modpack} · Minecraft ${minecraft}`,
     addedTitle: "ส่วนเสริมที่ลงเพิ่มเอง",
-    addedText: "ไม่ได้มากับ COBBLEVERSE ถ้าเกมหรือเซิร์ฟเวอร์ของคุณไม่ได้ลงไว้ จะไม่มีสิ่งเหล่านี้",
+    addedText: "ไม่ได้มากับ COBBLEVERSE ต้องลงเพิ่มเองถึงจะมี",
     usedIn: "ใช้ในหน้า",
     notUsed: "ยังไม่รวมในเว็บ",
     file: "ไฟล์",
     packTitle: "มากับ COBBLEVERSE",
-    packText: "ลง modpack แล้วมีครบทุกอย่างในรายการนี้",
+    packText: "ลง modpack แล้วมีครบ",
     otherTitle: "มาจากนอกเกม",
-    otherText: "เว็บไซต์ที่ใช้เสริมส่วนที่ไม่ได้อ่านจากไฟล์เกม",
+    otherText: "เว็บไซต์ที่ใช้ข้อมูลเสริม",
     feedbackTitle: "เจอข้อมูลไม่ตรง หรืออยากให้เพิ่มอะไร",
     feedbackText: "บอกชื่อโปเกม่อนหรือหน้าที่เจอ พร้อมเวอร์ชัน modpack ที่เล่น จะช่วยให้แก้ได้เร็วขึ้น",
     fanMade: "เว็บนี้ทำโดยผู้เล่น ไม่ใช่เว็บทางการของ COBBLEVERSE, Cobblemon หรือ Pokémon",
@@ -2556,14 +2530,13 @@ const en: Translations = {
     noWait: "No waiting between rounds",
     inWater: "Must be in water",
     lootList: (n) => `What it brings (${n})`,
-    notesTitle: "How pastures work",
     notes: (p) => [
-      `Each Pokémon in a pasture rolls its drops ${p.perHour} times an hour on average. The numbers here are averages for one Pokémon at 0 friendship`,
-      `Friendship raises the rate, up to ×${1 + p.friendshipBonus} at 255`,
-      `One pasture block holds ${p.slots} Pokémon. Fainted ones drop nothing`,
-      `Someone must be close enough to keep the area loaded, and drops stop while ${p.maxItemsNearby} or more item stacks lie around`,
-      `Put a chest within ${p.workRadius} blocks (${p.workHeight} up or down) and workers store what they bring. Drops land on the ground, so keep a Psychic type to gather them`,
-      "For jobs that need a move, it must be one of the four moves in use",
+      `How often: about ${p.perHour} drops an hour for each Pokémon`,
+      `Friendship: more friendship, more drops, up to ×${1 + p.friendshipBonus}. Numbers here are for 0`,
+      `Space: ${p.slots} Pokémon per block. Fainted ones drop nothing`,
+      `Drops stop: when nobody is near, or ${p.maxItemsNearby} item stacks lie around`,
+      `Collecting: put a chest within ${p.workRadius} blocks (${p.workHeight} up or down). Psychic types gather what is on the ground`,
+      "Jobs with a move: it must be one of the four moves in use",
     ],
   },
   items: {
@@ -2587,7 +2560,7 @@ const en: Translations = {
     makes: (n) => `Makes ${n}`,
     price: (n) => `${n.toLocaleString("en-US")} CobbleDollars`,
     chance: { chest: (c) => `${c} per chest`, dig: (c) => `${c} per block`, trainer: (c) => `${c} per win`, drop: (c) => `${c} on defeat` },
-    unknownChance: "Chance not in the files",
+    unknownChance: "Chance unknown",
     once: "First win only",
     fromLevel: (level) => `Depends on level; this is at Lv. ${level}`,
     always: "Always there",
@@ -2606,14 +2579,11 @@ const en: Translations = {
     parts: (n) => `Part of ${n} recipe${n === 1 ? "" : "s"}`,
     more: (n) => `and ${n} more`,
     tmOf: (move) => `Teaches ${move}`,
-    rulesTitle: "Where the numbers come from",
     rules: [
-      "They are worked out from the files of the modpack, not by opening chests in the game",
-      "Chest chances are for one chest, using the best kind of chest at that place. Others there may give it less often",
-      "The recommended way is crafting or buying first, then certain ways, then the highest chance",
-      "What lies in a structure is there until someone takes it. After that, look for another structure of the same kind",
-      "Shops in towns are from Cobblemon Additions. Prices are for one item",
-      "If you use an add-on that changes rewards, the numbers will differ",
+      "Chest chance: for one chest, the best kind at that place",
+      "Recommended order: craft or buy → certain → highest chance",
+      "Items in structures: can be taken once, then look for another place",
+      "Prices: for one item",
     ],
   },
   money: {
@@ -2664,12 +2634,11 @@ const en: Translations = {
     perHour: "Average per hour",
     pastureNote: "Counts loose Relic Coins. Packed into Relic Coin Sacks they sell for about 11% more",
     rules: (multiplier) => [
-      "Read from the settings and code of the mods, not tested in the game. Servers with other settings pay differently",
-      `Battles: add up the levels of the whole losing team, square the sum and divide by 10. A random bonus of 0.5–2 times that is added, and the result is multiplied by ${multiplier}, as the modpack sets it`,
-      "When you fight several trainers at once, only one of them counts. Battles against other players pay nothing",
-      "Raid Dens pay a fixed amount for each star level, which is not reduced like battle money",
-      "Ways counted per win and per hour cannot be compared directly, since the files do not say how long a battle takes",
-      "Nothing that shops sell can be sold again at a profit",
+      `Winning a battle: (all levels of the losing team added up)² ÷ 10 × ${multiplier}, then × 1.5–3 at random`,
+      "Several trainers at once: only one of them pays",
+      "Other players: pay nothing",
+      "Raid Dens: a fixed amount for each star level",
+      "Buying to resell: nothing makes a profit",
     ],
     earn: "How to earn it",
     sells: (price) => `Cobble Merchants buy it for ${price} each`,
@@ -2728,7 +2697,6 @@ const en: Translations = {
     gacha: "Also in the gacha machine of the Doctors add-on",
     placeOf: (name, biomes) => `${name} is in ${biomes}`,
     notes: "Good to know",
-    source: "Steps are read from the modpack's files and have not been tried in the game",
   },
   food: {
     title: "Food for finding Pokémon",
@@ -2784,14 +2752,12 @@ const en: Translations = {
     noSpawnOther: "Food cannot help here. See how to get it on the Spawns page.",
     nothingHelps: "No food needed here",
     nothingHelpsHint: "The chance is already close to its limit. Food would add less than 3%.",
-    notesTitle: "How this is worked out",
     notes: (r, mealCap) => [
-      "The % is the chance that one spawn is the Pokémon you picked, from the weights and rules in the modpack's files.",
-      "The game picks a rarity first, then a Pokémon of that rarity.",
-      ...(mealCap ? [`Meals you eat cannot change the rarity, so they reach at most ${mealCap} here. Only a Poké Snack with golden carrots or golden apples makes rare Pokémon come more often.`] : ["Golden carrots or golden apples in Poké Bait make rare Pokémon bite more often."]),
-      ...(mealCap ? [`A meal counts for Pokémon that spawn within ${r.distance} blocks of you, for ${r.minutes} minutes. Up to ${r.maxMeals} work together.`] : []),
-      "\"Best value\" gains the most % for each ingredient. Recipes with enchanted golden apples are left out of it.",
-      "The numbers are for one kind of spot. With both land and water around you, the real chance is lower.",
+      "%: the chance that one spawn is the Pokémon you picked",
+      ...(mealCap ? [`Meals: do not change rarity, so they reach at most ${mealCap} here`, `Range and time: ${r.distance} blocks, ${r.minutes} minutes, up to ${r.maxMeals} meals at once`] : []),
+      `For rare Pokémon: put golden carrots or golden apples in a ${mealCap ? "Poké Snack" : "Poké Bait"}`,
+      "Best value: most % gained per ingredient, without enchanted golden apples",
+      "Where you stand: with both land and water around, the chance is lower",
     ],
   },
   builds: {
@@ -2921,12 +2887,13 @@ const en: Translations = {
     ofHp: (min, max) => `${min}–${max}% of HP`,
     hitsToKo: (hits) => (hits === 1 ? "one-hit KO" : `KO in ${hits} hits`),
     limits:
-      "A one-on-one calculation, not a full battle simulation: weather, stat boosts, healing and switching are left out. Foes use their real EVs and IVs from the modpack.",
+      "One-on-one only: weather, stat boosts, healing and switching are not counted",
   },
 
   feedbackLabel: "Report Issue / Feedback",
   feedbackShort: "Feedback",
   aboutLabel: "Data sources",
+  notesTitle: "Good to know",
 
   shiny: {
     title: "Shiny Hunting",
@@ -2990,13 +2957,11 @@ const en: Translations = {
     findFood: "Where it spawns and food that helps",
     none: (name) => `Nothing raises the shiny chance of ${name}`,
     noneHint: (rate) => `It has the normal chance of 1 in ${rate}`,
-    notesTitle: "How this is worked out",
     notes: (rate) => [
-      `The normal chance in the modpack is 1 in ${rate}. The numbers here already include it`,
-      "\"Best chance\" compares single tries. Some ways can be repeated faster even if each try is less likely",
-      "You can still miss after that many tries, because every try is a new roll",
-      "A shiny stays shiny when it evolves",
-      "Read from the modpack's files and code, not tested in the game. Servers may use other settings",
+      `Normal chance: 1 in ${rate}, already part of every number`,
+      "Best chance: compares single tries. Some ways are less likely but faster to repeat",
+      "No luck yet: it can happen, since every try is a new roll",
+      "Evolving: a shiny stays shiny",
     ],
   },
   breeding: {
@@ -3093,18 +3058,16 @@ const en: Translations = {
     partnersSame: (name) => `A male and a female from the line of ${name} work too.`,
     partnersMore: (n) => `Show more (${n} left)`,
     seeSpawn: "Where it spawns",
-    rulesTitle: "All the rules",
     rules: [
-      "A pair is a male and a female that share an egg group, or anything with a Ditto. Two Ditto give no egg",
-      "The egg is always the first stage of the mother's line, in her regional form. Next to a Ditto, the other parent counts",
-      "IVs: 3 come from the parents, or 5 with a Destiny Knot. The rest are random from 0 to 31",
-      "Nature: random unless a parent holds an Everstone. If both do, it is one of the two",
-      "Ability: the mother's 80% of the time, or 60% if hers is hidden. Otherwise one of the other abilities",
-      "Egg moves: all that either parent has, but if that is more than 4, a random 4 stay",
-      "Ball: the mother's. If both parents are the same Pokémon, either one's. Master and Cherish Balls become Poké Balls",
-      "With several pairs in one block, the game picks one at random for each egg, so only put in the pair you want",
-      "Egg numbers are averages, not a guarantee: every egg is a new roll",
-      "Read from the modpack's files and code, not tested in the game. Servers may use other settings",
+      "Pair: a male and a female of one egg group, or anything with a Ditto (not two Ditto)",
+      "Egg: the first stage of the mother's line. With a Ditto, the other parent counts",
+      "IVs: 3 from the parents, or 5 with a Destiny Knot. The rest are random",
+      "Nature: random, or from the parent holding an Everstone",
+      "Ability: the mother's 80% of the time, or 60% if hidden",
+      "Egg moves: from both parents. If there are more than 4, a random 4 stay",
+      "Ball: the mother's, or either one's if both are the same Pokémon. Master and Cherish Balls become Poké Balls",
+      "Several pairs in a block: each egg is from a random pair, so keep it to one",
+      "Number of eggs: an average",
     ],
   },
   catching: {
@@ -3145,7 +3108,7 @@ const en: Translations = {
     best: "Best chance",
     cheapest: "Costs least",
     bring: (count) => `Bring ${count.toLocaleString("en-US")}`,
-    bringNote: "The % is for one throw. The number to bring gives you at least a 90% chance of the catch",
+    bringNote: "% per throw · bringing this many gives a 90% chance",
     onlyFirst: "First throw only",
     cost: (total) => `${total} CobbleDollars in all`,
     each: (price) => `${price} each`,
@@ -3186,14 +3149,13 @@ const en: Translations = {
     sameAs: (names) => `Same chance as a Poké Ball: ${names}`,
     sameStrong: (names) => `Same chance as a Great Ball or Ultra Ball, and no cheaper: ${names}`,
     rules: [
-      "Read from the code and settings of the mods, not tested in the game. Servers with other settings differ",
-      "Multipliers are not percentages. An Ultra Ball is ×2, but that does not exactly double the chance",
-      "Outside battle the catch rate is halved before the chance is worked out",
-      "Freezing helps as much as sleep, but the Dream Ball only counts sleep. Some Pokémon cannot be put to sleep",
-      "Pokémon below level 9 are easier to catch",
-      "The Golden Candied Razz Berry counts as ×1.5. Each Gold Nugget used as seasoning adds 0.5, up to three",
-      "Critical captures are left out. They can happen once you have caught more than 30 species, so your real chance may be a little higher",
-      "Raid Den bosses are not covered. They are caught in a different way",
+      "Ball multiplier: applies to the catch rate, not directly to the %",
+      "Outside battle: the catch rate is halved",
+      "Frozen: same bonus as asleep, but not for the Dream Ball",
+      "Below Lv. 9: easier to catch",
+      "Golden Candied Razz Berry: each Gold Nugget adds 0.5, up to ×3",
+      "Critical captures: not included. They can happen after 30 species caught",
+      "Raid Dens: catching works differently there and is not covered",
     ],
   },
   evolution: {
@@ -3269,14 +3231,12 @@ const en: Translations = {
     },
     stage: (n) => `Stage ${n}`,
     stageFull: "Full",
-    rulesTitle: "All the rules",
     rules: [
-      "It has to be in your party. Once everything is met, the game says it is ready, and you confirm from that Pokémon's menu",
-      "Conditions like time and biome are checked all the time, so there is no need to level up",
-      "A Link Cable replaces a trade and is used up. If the trade asks for a held item, it still has to hold it",
-      "A Pokémon holding an Everstone does not evolve",
-      "Only biomes this site knows are listed. With packs that add biomes, such as Terralith, others may work too",
-      "Read from the modpack's files and code, not tested in the game. Servers may use other settings",
+      "How: keep it in your party, then confirm in its menu once everything is met",
+      "Time and biome: count right away, with no level up needed",
+      "Link Cable: replaces a trade and is used up. A required held item is still needed",
+      "Everstone: a Pokémon holding it does not evolve",
+      "Biomes: packs that add biomes may offer more places",
     ],
   },
   raid: {
@@ -3353,19 +3313,18 @@ const en: Translations = {
     getsGmax: "You get its normal form, able to Gigantamax",
     getsTera: "From a Tera boss, yours has the same Tera type",
     ownLoot: "Only from this boss",
-    source: "Worked out from types only. Abilities such as Levitate are not counted",
-    rulesTitle: "Raid Den rules and where this comes from",
+    source: "Based on types, not abilities such as Levitate",
     rules: (d) => [
-      `The boss and its stars change every ${d.resetHours} hours of play`,
-      "Crystals that have just appeared in a new area are almost never 6★ or 7★. Wait for a reset: note the place and come back",
-      `A crystal can be beaten ${d.clears} times in total before it resets, once per player. If you lose, you can try again`,
-      `The boss gets ${d.extraHp}% more HP for each extra player. Anyone below the minimum damage gets no reward`,
-      `Your Pokémon has its hidden ability ${d.hidden}% of the time. If the boss is shiny, everyone rewarded gets a shiny`,
-      "If your new Pokémon is above your Level Cap and in your party, gym leaders refuse to battle",
-      `A Raid Shard stores energy from wins (${d.tiers[0].energy} at 1★ up to ${d.tiers[6].energy} at 7★). At ${d.energy} you can use it to make a crystal of your own`,
-      "Some moves and abilities do not work in raids, such as Perish Song, Destiny Bond, Super Fang and Wonder Guard",
-      "Stellar Tera is very rare. Such a boss keeps the weaknesses of its usual types",
-      "Read from the files and settings of COBBLEVERSE, not tested in the game. Servers with their own settings may differ",
+      `Reset: boss and stars change every ${d.resetHours} hours of play`,
+      "Finding 6★ and 7★: new crystals almost never have them. Note the place and return after a reset",
+      `Wins: ${d.clears} in total per reset, once per player. You can retry after a loss`,
+      `More players: +${d.extraHp}% boss HP each. Too little damage means no reward`,
+      `Hidden ability: ${d.hidden}% chance`,
+      "Shiny: if the boss is shiny, everyone rewarded gets a shiny",
+      "Level cap: gym leaders refuse to battle while a Pokémon above it is in your party",
+      `Raid Shard: each win adds ${d.tiers[0].energy} (1★) to ${d.tiers[6].energy} (7★) energy. At ${d.energy}, make your own crystal`,
+      "Not usable in raids: Perish Song, Destiny Bond, Super Fang, Wonder Guard and some others",
+      "Stellar Tera: very rare, and keeps the weaknesses of its usual types",
     ],
   },
   journey: {
@@ -3414,27 +3373,24 @@ const en: Translations = {
       `Talk to the Trainer Association in the ${from} League and trade your Trainer Card for the ${to} one`,
       `Your level cap drops to Lv. ${cap}, so have a low-level team ready. Other players are not affected`,
     ],
-    notesTitle: "Where this comes from",
     notes: (above) => [
-      `Level cap = the highest level in the next team +${above}, up to 100, as set by the modpack`,
-      "In Hoenn this gives Lv. 26 for Petra, while the book in the game says 25",
-      "With an extra mod that adjusts levels in battle, you may still be able to battle above the cap",
-      "Read from the modpack's files and code, not tested in the game. Servers may use other settings",
+      `Level cap: the highest level in the next team +${above}, up to 100`,
+      "Petra (Hoenn): the cap is 26, even though the book in the game says 25",
     ],
   },
   about: {
     title: "Where the data comes from",
-    subtitle: "Most of it is read straight from the files of the COBBLEVERSE modpack, but some comes from add-ons installed on top",
+    subtitle: "From COBBLEVERSE and the add-ons installed on top of it",
     basedOn: (modpack, minecraft) => `Based on COBBLEVERSE ${modpack} · Minecraft ${minecraft}`,
     addedTitle: "Added on top of the modpack",
-    addedText: "These do not come with COBBLEVERSE. If your game or server does not have them, you will not find these things there",
+    addedText: "Not part of COBBLEVERSE. You only have these if they are installed too",
     usedIn: "Used in",
     notUsed: "Not included on this site",
     file: "File",
     packTitle: "Part of COBBLEVERSE",
-    packText: "Installing the modpack gives you everything in this list",
+    packText: "Included when you install the modpack",
     otherTitle: "From outside the game",
-    otherText: "Websites that fill in what is not read from the game's files",
+    otherText: "Websites used for the rest",
     feedbackTitle: "Something wrong or missing?",
     feedbackText: "Tell us the Pokémon or page, and the modpack version you play, so it can be fixed faster",
     fanMade: "Made by a player. Not an official site of COBBLEVERSE, Cobblemon or Pokémon",

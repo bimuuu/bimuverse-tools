@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { ArrowUpRight, RotateCcw } from 'lucide-react';
 import type { CatchSelection, Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
+import { PageNotes } from '../components/PageNotes';
 import { PokemonPicker } from '../components/builds/PokemonPicker';
 import { BallCard } from '../components/catching/BallCard';
 import { BallTable } from '../components/catching/BallTable';
@@ -225,14 +226,7 @@ const Content: React.FC<CatchingPageProps & { pokemon: SpawnEntry; dexId: number
 
         <BallTable data={data} ranked={ranked} lang={lang} t={t} />
 
-        <details className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 text-sm text-slate-300">
-          <summary className="cursor-pointer font-semibold text-slate-200">{t.items.rulesTitle}</summary>
-          <ul className="mt-2 list-disc space-y-1.5 pl-5 text-slate-400">
-            {c.rules.map((rule) => (
-              <li key={rule}>{rule}</li>
-            ))}
-          </ul>
-        </details>
+        <PageNotes notes={c.rules} t={t} />
       </div>
     </div>
   );

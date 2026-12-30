@@ -265,7 +265,6 @@ export const LegendaryModal: React.FC<LegendaryModalProps> = ({ pokemon, entry, 
             </ul>
           </section>
         )}
-        <p className="text-xs text-slate-400">{l.source}</p>
       </article>
     </Modal>
   );

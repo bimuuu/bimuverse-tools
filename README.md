@@ -43,10 +43,7 @@ Most pages keep your selection in the address bar, so you can share a link to ex
 
 ## Where the data comes from
 
-Most of the data is read from the files of the modpack itself. The site was made with COBBLEVERSE 1.8.1 for Minecraft 1.21.1. The Data sources page on the site lists every mod and datapack used, and marks the add-ons that are not part of COBBLEVERSE.
-
-- Chances and recommendations are calculated from the modpack's files and code. Not all of them have been tested in the game.
-- Servers can use other settings, so your numbers may differ.
+The data is based on COBBLEVERSE 1.8.1 for Minecraft 1.21.1. The Data sources page on the site lists every mod and datapack used, and marks the add-ons that are not part of COBBLEVERSE.
 
 ## Report a problem
 

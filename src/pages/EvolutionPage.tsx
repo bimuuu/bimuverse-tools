@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { MapPin, RotateCcw } from 'lucide-react';
 import type { EvolutionSelection, EvolutionTarget, Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
+import { PageNotes } from '../components/PageNotes';
 import { BreedingItem } from '../components/breeding/BreedingItem';
 import { PokemonPicker } from '../components/builds/PokemonPicker';
 import { EvolutionStepCard, type StepTexts } from '../components/evolution/EvolutionStepCard';
@@ -176,14 +177,7 @@ export const EvolutionPage: React.FC<EvolutionPageProps> = ({ spawns, selection,
         </div>
       )}
 
-      <details className="mt-4 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 text-sm text-slate-300">
-        <summary className="cursor-pointer font-semibold text-slate-200">{e.rulesTitle}</summary>
-        <ul className="mt-2 list-disc space-y-1.5 pl-5 text-slate-400">
-          {e.rules.map((rule) => (
-            <li key={rule}>{rule}</li>
-          ))}
-        </ul>
-      </details>
+      <PageNotes notes={e.rules} className="mt-4" t={t} />
     </section>
   );
 };
