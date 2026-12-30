@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import type { Language, NavGroup, PageTab } from "../types";
 import type { Translations } from "../i18n/translations";
+import { preloadPage } from "../pages/lazyPages";
 import { getPageLabels } from "../utils/pages";
 import { FEEDBACK_URL } from "../utils/sources";
 
@@ -182,6 +183,8 @@ export const Header: React.FC<HeaderProps> = ({
                         key={page}
                         type="button"
                         aria-current={activeTab === page ? "page" : undefined}
+                        onPointerEnter={() => preloadPage(page)}
+                        onFocus={() => preloadPage(page)}
                         onClick={() => {
                           setOpen(null);
                           onTabChange(page);

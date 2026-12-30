@@ -1,0 +1,60 @@
+import React, { lazy, type ComponentType } from 'react';
+import type { EvolutionDataset, PageTab, SpawnEntry, TrainersDataset } from '../types';
+
+// Each page and the data it needs are separate files, loaded when the page is first opened.
+// The browser keeps them after that. Pages get the data as props, so they need not wait for it.
+const loadSpawns = async () => ({ spawns: (await import('../data/spawns.json')).default as SpawnEntry[] });
+const loadEvolutions = async () => ({ evolutionData: (await import('../data/evolution-chains.json')).default as EvolutionDataset });
+const loadTrainers = async (): Promise<{ trainersData: TrainersDataset }> => {
+  const [normal, tough, hell, toughTriples, hellTriples] = await Promise.all([
+    import('virtual:trainers/default'),
+    import('virtual:trainers/tough-gyms'),
+    import('virtual:trainers/hell-mode'),
+    import('virtual:trainers/tough-triples'),
+    import('virtual:trainers/hell-mode-triples'),
+  ]);
+  return {
+    trainersData: {
+      default: normal.default,
+      'tough-gyms': tough.default,
+      'hell-mode': hell.default,
+      'tough-triples': toughTriples.default,
+      'hell-mode-triples': hellTriples.default,
+    },
+  };
+};
+
+const merge = async <A, B>(a: Promise<A>, b: Promise<B>): Promise<A & B> => ({ ...(await a), ...(await b) });
+const loadNothing = async () => ({});
+
+const preloads: Partial<Record<PageTab, () => Promise<unknown>>> = {};
+/** Starts loading before the click, e.g. on hover. */
+export const preloadPage = (tab: PageTab): void => void preloads[tab]?.().catch(() => undefined);
+
+/** A page that loads when shown. The props that `loadData` gives are filled in here. */
+function lazyPage<P extends D, D extends object>(tab: PageTab, loadPage: () => Promise<ComponentType<P>>, loadData: () => Promise<D>) {
+  const start = () => Promise.all([loadPage(), loadData()]);
+  preloads[tab] = start;
+  return lazy(async () => {
+    const [Page, data] = await start();
+    const Filled: React.FC<Omit<P, keyof D>> = (props) => <Page {...({ ...props, ...data } as unknown as P & React.JSX.IntrinsicAttributes)} />;
+    return { default: Filled };
+  });
+}
+
+export const SpawnLookupPage = lazyPage('spawns', () => import('./SpawnLookupPage').then((m) => m.SpawnLookupPage), () => merge(loadSpawns(), loadEvolutions()));
+export const SpecialFormsPage = lazyPage('forms', () => import('./SpecialFormsPage').then((m) => m.SpecialFormsPage), loadSpawns);
+export const LegendaryPage = lazyPage('legendary', () => import('./LegendaryPage').then((m) => m.LegendaryPage), loadSpawns);
+export const ShinyPage = lazyPage('shiny', () => import('./ShinyPage').then((m) => m.ShinyPage), () => merge(loadSpawns(), loadEvolutions()));
+export const BreedingPage = lazyPage('breeding', () => import('./BreedingPage').then((m) => m.BreedingPage), loadSpawns);
+export const EvolutionPage = lazyPage('evolution', () => import('./EvolutionPage').then((m) => m.EvolutionPage), loadSpawns);
+export const JourneyPage = lazyPage('journey', () => import('./JourneyPage').then((m) => m.JourneyPage), loadTrainers);
+export const BuildsPage = lazyPage('builds', () => import('./BuildsPage').then((m) => m.BuildsPage), () => merge(loadSpawns(), loadTrainers()));
+export const TrainerScoutingPage = lazyPage('trainers', () => import('./TrainerScoutingPage').then((m) => m.TrainerScoutingPage), () => merge(loadTrainers(), loadEvolutions()));
+export const RaidPage = lazyPage('raid', () => import('./RaidPage').then((m) => m.RaidPage), loadSpawns);
+export const TypeChartPage = lazyPage('type-chart', () => import('./TypeChartPage').then((m) => m.TypeChartPage), loadSpawns);
+export const DropsPage = lazyPage('drops', () => import('./DropsPage').then((m) => m.DropsPage), loadSpawns);
+export const FoodPage = lazyPage('food', () => import('./FoodPage').then((m) => m.FoodPage), loadSpawns);
+export const ItemsPage = lazyPage('items', () => import('./ItemsPage').then((m) => m.ItemsPage), loadSpawns);
+export const MoneyPage = lazyPage('money', () => import('./MoneyPage').then((m) => m.MoneyPage), loadTrainers);
+export const AboutPage = lazyPage('about', () => import('./AboutPage').then((m) => m.AboutPage), loadNothing);

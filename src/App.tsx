@@ -1,10 +1,6 @@
 import React, { useState, useEffect } from "react";
-import spawnsData from "./data/spawns.json";
-import trainersData from "./data/trainers.json";
-import evolutionData from "./data/evolution-chains.json";
 import type {
   BreedingSelection,
-  EvolutionDataset,
   EvolutionSelection,
   Language,
   MoneySelection,
@@ -12,29 +8,32 @@ import type {
   PokemonType,
   RaidSelection,
   Region,
-  SpawnEntry,
-  TrainersDataset,
 } from "./types";
 import { translations } from "./i18n/translations";
 import { Header } from "./components/Header";
-import { SpawnLookupPage } from "./pages/SpawnLookupPage";
-import { FoodPage, type FoodSelection } from "./pages/FoodPage";
-import { ItemsPage } from "./pages/ItemsPage";
-import { MoneyPage } from "./pages/MoneyPage";
+import type { FoodSelection } from "./pages/FoodPage";
+import type { DropsSelection } from "./pages/DropsPage";
+import { PageBoundary } from "./components/PageBoundary";
+import {
+  SpawnLookupPage,
+  SpecialFormsPage,
+  LegendaryPage,
+  ShinyPage,
+  BreedingPage,
+  EvolutionPage,
+  JourneyPage,
+  BuildsPage,
+  TrainerScoutingPage,
+  RaidPage,
+  TypeChartPage,
+  DropsPage,
+  FoodPage,
+  ItemsPage,
+  MoneyPage,
+  AboutPage,
+} from "./pages/lazyPages";
 import { readMoney, writeMoney } from "./utils/money";
 import { OpenItemContext } from "./utils/openItem";
-import { DropsPage, type DropsSelection } from "./pages/DropsPage";
-import { BuildsPage } from "./pages/BuildsPage";
-import { TrainerScoutingPage } from "./pages/TrainerScoutingPage";
-import { SpecialFormsPage } from "./pages/SpecialFormsPage";
-import { LegendaryPage } from "./pages/LegendaryPage";
-import { ShinyPage } from "./pages/ShinyPage";
-import { BreedingPage } from "./pages/BreedingPage";
-import { EvolutionPage } from "./pages/EvolutionPage";
-import { JourneyPage } from "./pages/JourneyPage";
-import { RaidPage } from "./pages/RaidPage";
-import { AboutPage } from "./pages/AboutPage";
-import { TypeChartPage } from "./pages/TypeChartPage";
 import {
   readJourney,
   saveJourney,
@@ -51,9 +50,6 @@ import {
   type BuildsSelection,
 } from "./utils/team";
 
-const typedSpawns = spawnsData as SpawnEntry[];
-const typedTrainers = trainersData as TrainersDataset;
-const typedEvolutions = evolutionData as EvolutionDataset;
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<PageTab>(() => {
@@ -352,10 +348,9 @@ export const App: React.FC = () => {
 
       <OpenItemContext.Provider value={handleOpenItem}>
       <main className="flex-1 pb-12">
+        <PageBoundary key={activeTab} t={t}>
         {activeTab === "spawns" ? (
           <SpawnLookupPage
-            spawns={typedSpawns}
-            evolutionData={typedEvolutions}
             search={spawnSearch}
             onSearchChange={setSpawnSearch}
             selectedType={spawnTypeFilter}
@@ -373,7 +368,6 @@ export const App: React.FC = () => {
           />
         ) : activeTab === "forms" ? (
           <SpecialFormsPage
-            spawns={typedSpawns}
             selectedDexId={formsDexId}
             onSelect={setFormsDexId}
             onJumpToSpawnType={handleJumpToSpawnType}
@@ -387,7 +381,6 @@ export const App: React.FC = () => {
           />
         ) : activeTab === "legendary" ? (
           <LegendaryPage
-            spawns={typedSpawns}
             selectedDexId={legendaryId}
             onSelect={setLegendaryId}
             initialRegion={legendaryRegion}
@@ -401,8 +394,6 @@ export const App: React.FC = () => {
           />
         ) : activeTab === "builds" ? (
           <BuildsPage
-            spawns={typedSpawns}
-            trainersData={typedTrainers}
             selection={builds}
             onChange={setBuilds}
             onOpenBreeding={handleOpenBreeding}
@@ -411,7 +402,6 @@ export const App: React.FC = () => {
           />
         ) : activeTab === "drops" ? (
           <DropsPage
-            spawns={typedSpawns}
             selection={drops}
             onChange={setDrops}
             onJumpToSpawnType={handleJumpToSpawnType}
@@ -425,7 +415,6 @@ export const App: React.FC = () => {
           />
         ) : activeTab === "food" ? (
           <FoodPage
-            spawns={typedSpawns}
             selection={food}
             onChange={setFood}
             onOpenLegendary={handleOpenLegendary}
@@ -434,7 +423,6 @@ export const App: React.FC = () => {
           />
         ) : activeTab === "items" ? (
           <ItemsPage
-            spawns={typedSpawns}
             selectedId={itemId}
             onSelect={setItemId}
             onOpenDrops={(item) => {
@@ -456,7 +444,6 @@ export const App: React.FC = () => {
           />
         ) : activeTab === "money" ? (
           <MoneyPage
-            trainersData={typedTrainers}
             selection={money}
             onChange={setMoney}
             onOpenPage={handleOpenPage}
@@ -465,8 +452,6 @@ export const App: React.FC = () => {
           />
         ) : activeTab === "shiny" ? (
           <ShinyPage
-            spawns={typedSpawns}
-            evolutionData={typedEvolutions}
             selectedDexId={shinyId}
             onSelect={setShinyId}
             onOpenLegendary={handleOpenLegendary}
@@ -477,7 +462,6 @@ export const App: React.FC = () => {
           />
         ) : activeTab === "breeding" ? (
           <BreedingPage
-            spawns={typedSpawns}
             selection={breeding}
             onChange={setBreeding}
             onOpenSpawn={handleJumpToPokemon}
@@ -489,7 +473,6 @@ export const App: React.FC = () => {
           />
         ) : activeTab === "evolution" ? (
           <EvolutionPage
-            spawns={typedSpawns}
             selection={evolution}
             onChange={setEvolution}
             onOpenSpawn={handleJumpToPokemon}
@@ -498,7 +481,6 @@ export const App: React.FC = () => {
           />
         ) : activeTab === "journey" ? (
           <JourneyPage
-            trainersData={typedTrainers}
             selection={journey}
             onChange={setJourney}
             onOpenTrainer={(id) => {
@@ -516,7 +498,6 @@ export const App: React.FC = () => {
           />
         ) : activeTab === "raid" ? (
           <RaidPage
-            spawns={typedSpawns}
             selection={raid}
             onChange={setRaid}
             onJumpToSpawnType={handleJumpToSpawnType}
@@ -529,8 +510,6 @@ export const App: React.FC = () => {
           />
         ) : activeTab === "trainers" ? (
           <TrainerScoutingPage
-            trainersData={typedTrainers}
-            evolutionData={typedEvolutions}
             selectedTrainerId={trainerId}
             onSelectTrainer={setTrainerId}
             onJumpToSpawnType={handleJumpToSpawnType}
@@ -544,11 +523,11 @@ export const App: React.FC = () => {
           <AboutPage onOpenPage={handleOpenPage} lang={lang} t={t} />
         ) : (
           <TypeChartPage
-            spawns={typedSpawns}
             onJumpToSpawnType={handleJumpToSpawnType}
             t={t}
           />
         )}
+        </PageBoundary>
       </main>
       </OpenItemContext.Provider>
 
