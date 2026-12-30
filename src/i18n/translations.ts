@@ -1,3 +1,4 @@
+import type { ShinyMethodId } from "../utils/shiny";
 import type { DropsData, DropTableEntry } from "../types";
 import type { DropGroup, DropWay } from "../utils/drops";
 import type { SpawnTime } from "../utils/spawnFood";
@@ -9,6 +10,7 @@ import type {
   LegendaryRegion,
   LegendaryStructure,
   LegendaryWay,
+  SummonAgain,
   MoveSource,
   NavGroup,
   PokemonCategory,
@@ -28,6 +30,7 @@ export interface Translations {
   navBuilds: string;
   navDrops: string;
   navFood: string;
+  navShiny: string;
   navTrainers: string;
   navTypeChart: string;
 
@@ -508,6 +511,58 @@ export interface Translations {
   feedbackShort: string;
   aboutLabel: string;
 
+  shiny: {
+    title: string;
+    subtitle: string;
+    open: string;
+    pick: string;
+    clear: string;
+    examples: string;
+    examplesHint: string;
+    normal: (rate: string) => string;
+    againTitle: string;
+    againHint: string;
+    again: Record<SummonAgain, { label: string; text: string }>;
+    methods: Record<ShinyMethodId, { name: string; per: string }>;
+    best: string;
+    others: string;
+    oneIn: (n: string) => string;
+    certain: string;
+    tries: (half: string, most: string) => string;
+    evolve: (name: string) => string;
+    how: string;
+    compare: string;
+    steps: {
+      gift: string;
+      meal: (item: string, nugget: string, slots: number) => string;
+      mealTime: (minutes: number, distance: number) => string;
+      mealMix: string;
+      snack: (item: string, slots: number) => string;
+      snackSpawns: (n: number) => string;
+      bait: (item: string, slots: number) => string;
+      starf: string;
+      altar: string;
+      fossil: (items: string) => string;
+      machine: string;
+      porygon: (upgrade: string) => string;
+      porygonZ: (disc: string) => string;
+      breed: string;
+      breedForeign: string;
+      breedTime: (min: number, max: number) => string;
+    };
+    rows: {
+      plain: string;
+      foreign: string;
+      sameTrainer: string;
+      oneShiny: string;
+      twoShiny: string;
+    };
+    findFood: string;
+    none: (name: string) => string;
+    noneHint: (rate: string) => string;
+    notesTitle: string;
+    notes: (rate: string) => string[];
+  };
   about: {
     title: string;
     subtitle: string;
@@ -579,6 +634,7 @@ const th: Translations = {
   navBuilds: "จัดเซ็ต",
   navDrops: "ของดรอป",
   navFood: "อาหาร",
+  navShiny: "หา Shiny",
   navTrainers: "เทรนเนอร์",
   navTypeChart: "ตารางธาตุ",
 
@@ -1154,6 +1210,77 @@ const th: Translations = {
   feedbackShort: "แจ้งปัญหา",
   aboutLabel: "ที่มาข้อมูล",
 
+  shiny: {
+    title: "หา Shiny",
+    subtitle: "เลือกตัวที่อยากได้ แล้วดูว่าวิธีไหนมีโอกาส Shiny สูงสุด",
+    open: "หา Shiny",
+    pick: "โปเกม่อนที่อยากได้ตัว Shiny",
+    clear: "ล้างที่เลือก",
+    examples: "เลือกโปเกม่อนที่อยากได้",
+    examplesHint: "ค้นหาด้านบน หรือลองตัวอย่างเหล่านี้",
+    normal: (rate) => `โอกาส Shiny ปกติ 1 ใน ${rate}`,
+    againTitle: "เรียกซ้ำเพื่อลุ้น Shiny",
+    againHint: "ตัวในตำนานที่เรียกจากแท่น สุ่ม Shiny ใหม่ทุกครั้งที่เรียก กดที่ชื่อเพื่อดูวิธี",
+    again: {
+      same: { label: "ใช้แท่นเดิมซ้ำได้", text: "แท่นไม่หาย และหาไอเทมเรียกใหม่ได้เรื่อย ๆ" },
+      item: { label: "แท่นเดิมได้ แต่ไอเทมจำกัด", text: "แท่นไม่หาย แต่ไอเทมเรียกหาใหม่ได้ยาก" },
+      new: { label: "ต้องหาสถานที่ใหม่", text: "แท่นหายไปหลังเรียก 1 ครั้ง" },
+    },
+    methods: {
+      sure: { name: "ได้ Shiny แน่นอน", per: "" },
+      altar: { name: "เรียกที่แท่น", per: "ต่อการเรียก 1 ครั้ง" },
+      meal: { name: "กินอาหารเพิ่ม Shiny", per: "ต่อตัวที่เกิดใกล้คุณ" },
+      snack: { name: "วาง Poké Snack", per: "ต่อตัวที่ถูกเรียกมา" },
+      bait: { name: "ตกปลาด้วย Poké Bait", per: "ต่อตัวที่ตกได้" },
+      fossil: { name: "ชุบฟอสซิล", per: "ต่อการชุบ 1 ครั้ง" },
+      porygon: { name: "ใส่แผ่นใน Monitor", per: "ต่อตัวที่ออกมา" },
+      breed: { name: "ฟักไข่", per: "ต่อไข่ 1 ฟอง" },
+    },
+    best: "โอกาสสูงสุด",
+    others: "วิธีอื่น",
+    oneIn: (n) => `1 ใน ${n}`,
+    certain: "100%",
+    tries: (half, most) => `ลอง ${half} ครั้งมีโอกาสได้ 50% · ${most} ครั้งมีโอกาสได้ 90%`,
+    evolve: (name) => `หา ${name} แบบ Shiny แล้ววิวัฒนาการ`,
+    how: "วิธีทำ",
+    compare: "เทียบโอกาส",
+    steps: {
+      gift: "มีวิธีที่ได้ตัว Shiny แน่นอน ดูในหัวข้อ \"ควรรู้\" ของวิธีได้มา",
+      meal: (item, nugget, slots) => `ทำ ${item} ใน Campfire Pot ใส่ ${nugget} ${slots} ชิ้นในช่องเครื่องปรุง แล้วกิน`,
+      mealTime: (minutes, distance) => `อยู่ได้ ${minutes} นาที มีผลกับตัวที่เกิดเองในระยะ ${distance} บล็อก ไม่มีผลกับ Poké Snack และการตกปลา`,
+      mealMix: "กินคู่กับอาหารที่ทำให้ตัวนี้เกิดง่ายขึ้นได้ ดูที่ปุ่มด้านล่าง",
+      snack: (item, slots) => `ทำ ${item} ใน Campfire Pot ใส่เครื่องปรุง ${slots} ชิ้นตามตาราง แล้ววางในที่ที่ตัวนี้เกิด`,
+      snackSpawns: (n) => `หนึ่งชิ้นเรียกได้ ${n} ตัว สุ่ม Shiny แยกกันทุกตัว แต่ไม่ได้เป็นตัวที่ต้องการทุกตัว`,
+      bait: (item, slots) => `ทำ ${item} ใน Campfire Pot ใส่เครื่องปรุง ${slots} ชิ้นตามตาราง แล้วใส่เบ็ดไปตกในที่ที่ตัวนี้เกิด`,
+      starf: "Starf Berry มีโอกาสกลายพันธุ์ออกมาเมื่อปลูก Pomeg Berry ติดกับ Grepa Berry หรือ Hondew Berry",
+      altar: "สุ่ม Shiny ใหม่ทุกครั้งที่เรียก",
+      fossil: (items) => `ใส่ ${items} ในเครื่อง Resurrection Machine`,
+      machine: "เติมวัตถุดิบอินทรีย์จนเต็ม แล้วรอจนเสร็จ",
+      porygon: (upgrade) => `ใส่ ${upgrade} ใน Monitor ได้ Porygon หรือ Porygon2 (20%)`,
+      porygonZ: (disc) => `ใส่ ${disc} ใน Monitor มีโอกาส 50% ได้ Porygon-Z`,
+      breed: "ใส่ใน Pasture Block คู่กับ Ditto หรือคู่ที่อยู่กลุ่มไข่เดียวกัน",
+      breedForeign: "ให้พ่อแม่มาจากผู้เล่นคนละคน เช่น แลกกับเพื่อนมาหนึ่งตัว",
+      breedTime: (min, max) => `ได้ไข่ 1 ฟองทุก ${min}-${max} นาที`,
+    },
+    rows: {
+      plain: "ไม่ใส่เครื่องปรุง",
+      foreign: "พ่อแม่คนละเจ้าของ",
+      sameTrainer: "พ่อแม่เจ้าของเดียวกัน",
+      oneShiny: "มีพ่อหรือแม่ Shiny 1 ตัว",
+      twoShiny: "พ่อแม่ Shiny ทั้งคู่",
+    },
+    findFood: "หาที่เกิดและอาหารช่วย",
+    none: (name) => `ไม่มีวิธีเพิ่มโอกาส Shiny ของ ${name}`,
+    noneHint: (rate) => `ตัวที่ได้มามีโอกาส Shiny ตามปกติ 1 ใน ${rate}`,
+    notesTitle: "คำนวณอย่างไร",
+    notes: (rate) => [
+      `โอกาสปกติใน modpack คือ 1 ใน ${rate} ตัวเลขในหน้านี้รวมโอกาสปกติไว้แล้ว`,
+      "\"โอกาสสูงสุด\" เทียบต่อการลองหนึ่งครั้ง บางวิธีลองได้เร็วกว่าแม้โอกาสต่อครั้งจะต่ำกว่า",
+      "ลองครบตามจำนวนแล้วยังมีโอกาสไม่ได้ เพราะเกมสุ่มใหม่ทุกครั้ง",
+      "วิวัฒนาการแล้วยังเป็น Shiny เหมือนเดิม",
+      "ตัวเลขอ่านจากไฟล์และโค้ดของ modpack ยังไม่ได้ทดลองในเกมจริง เซิร์ฟเวอร์อาจตั้งค่าไม่เหมือนกัน",
+    ],
+  },
   about: {
     title: "ข้อมูลในเว็บนี้มาจากไหน",
     subtitle: "ส่วนใหญ่อ่านจากไฟล์ของ modpack COBBLEVERSE โดยตรง แต่บางส่วนมาจากส่วนเสริมที่ลงเพิ่มเอง",
@@ -1182,6 +1309,7 @@ const en: Translations = {
   navBuilds: "Builds",
   navDrops: "Drops",
   navFood: "Food",
+  navShiny: "Shiny",
   navTrainers: "Trainers",
   navTypeChart: "Types",
 
@@ -1746,6 +1874,77 @@ const en: Translations = {
   feedbackShort: "Feedback",
   aboutLabel: "Data sources",
 
+  shiny: {
+    title: "Shiny Hunting",
+    subtitle: "Choose the Pokémon you want and see which way gives the best shiny chance",
+    open: "Shiny hunting",
+    pick: "Pokémon to get as a shiny",
+    clear: "Clear",
+    examples: "Choose the Pokémon you want",
+    examplesHint: "Search above, or try one of these",
+    normal: (rate) => `Normal shiny chance: 1 in ${rate}`,
+    againTitle: "Summoning again for a shiny",
+    againHint: "Legendaries called at an altar roll for shiny on every summon. Choose one to see how",
+    again: {
+      same: { label: "Same altar works again", text: "The altar stays, and its item can be had again and again" },
+      item: { label: "Same altar, limited item", text: "The altar stays, but another item is hard to get" },
+      new: { label: "Needs a new structure", text: "The altar is gone after one summon" },
+    },
+    methods: {
+      sure: { name: "Shiny for certain", per: "" },
+      altar: { name: "Summon at the altar", per: "per summon" },
+      meal: { name: "Eat the shiny meal", per: "per Pokémon that spawns near you" },
+      snack: { name: "Place a Poké Snack", per: "per Pokémon it attracts" },
+      bait: { name: "Fish with Poké Bait", per: "per Pokémon you reel in" },
+      fossil: { name: "Revive a fossil", per: "per revival" },
+      porygon: { name: "Use a disc on the Monitor", per: "per Pokémon that comes out" },
+      breed: { name: "Hatch eggs", per: "per egg" },
+    },
+    best: "Best chance",
+    others: "Other ways",
+    oneIn: (n) => `1 in ${n}`,
+    certain: "100%",
+    tries: (half, most) => `${half} tries for a 50% chance · ${most} tries for 90%`,
+    evolve: (name) => `Get a shiny ${name}, then evolve it`,
+    how: "How to do it",
+    compare: "Chances compared",
+    steps: {
+      gift: "One of the ways to get it always gives a shiny: see \"Good to know\" in its steps",
+      meal: (item, nugget, slots) => `Cook ${item} in a Campfire Pot with ${slots} ${nugget} in the seasoning slots, then eat it`,
+      mealTime: (minutes, distance) => `Lasts ${minutes} minutes and counts for natural spawns within ${distance} blocks, not for Poké Snacks or fishing`,
+      mealMix: "It can be eaten together with a meal that makes this Pokémon spawn more: see the button below",
+      snack: (item, slots) => `Cook ${item} in a Campfire Pot with ${slots} seasonings from the table, then place it where this Pokémon spawns`,
+      snackSpawns: (n) => `One snack attracts ${n} Pokémon. Each rolls for shiny on its own, but not all will be the one you want`,
+      bait: (item, slots) => `Cook ${item} in a Campfire Pot with ${slots} seasonings from the table, then fish with it where this Pokémon spawns`,
+      starf: "Starf Berries can mutate from a Pomeg Berry planted next to a Grepa or Hondew Berry",
+      altar: "Every summon rolls for shiny again",
+      fossil: (items) => `Put ${items} in a Resurrection Machine`,
+      machine: "Fill it with organic material and wait until it is done",
+      porygon: (upgrade) => `Use an ${upgrade} on the Monitor for a Porygon, or a Porygon2 (20%)`,
+      porygonZ: (disc) => `Use a ${disc} on the Monitor for a 50% chance of a Porygon-Z`,
+      breed: "Put it in a Pasture Block with a Ditto or a partner of the same egg group",
+      breedForeign: "Use parents from two different players, for example one traded from a friend",
+      breedTime: (min, max) => `One egg every ${min}-${max} minutes`,
+    },
+    rows: {
+      plain: "No seasoning",
+      foreign: "Parents from two players",
+      sameTrainer: "Parents from one player",
+      oneShiny: "One shiny parent",
+      twoShiny: "Two shiny parents",
+    },
+    findFood: "Where it spawns and food that helps",
+    none: (name) => `Nothing raises the shiny chance of ${name}`,
+    noneHint: (rate) => `It has the normal chance of 1 in ${rate}`,
+    notesTitle: "How this is worked out",
+    notes: (rate) => [
+      `The normal chance in the modpack is 1 in ${rate}. The numbers here already include it`,
+      "\"Best chance\" compares single tries. Some ways can be repeated faster even if each try is less likely",
+      "You can still miss after that many tries, because every try is a new roll",
+      "A shiny stays shiny when it evolves",
+      "Read from the modpack's files and code, not tested in the game. Servers may use other settings",
+    ],
+  },
   about: {
     title: "Where the data comes from",
     subtitle: "Most of it is read straight from the files of the COBBLEVERSE modpack, but some comes from add-ons installed on top",

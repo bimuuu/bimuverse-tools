@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import type { Language, SpawnFoodData } from '../../types';
+import type { FoodItem, Language, SpawnFoodData } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { formatShare, formatTimes, oneIn, type Dish, type FoodOption } from '../../utils/spawnFood';
 
@@ -18,7 +18,7 @@ interface FoodCardProps {
 }
 
 /** "3 × Golden Carrot", with the Thai name behind it when there is one. */
-const ItemLine: React.FC<{ data: SpawnFoodData; id: string; count: number; lang: Language; nested?: boolean }> = ({ data, id, count, lang, nested }) => {
+export const ItemLine: React.FC<{ data: { items: Record<string, Omit<FoodItem, 'cost'>> }; id: string; count: number; lang: Language; nested?: boolean }> = ({ data, id, count, lang, nested }) => {
   const item = data.items[id];
   const group = id.startsWith('#');
   const main = group && lang === 'th' && item.th ? item.th : item.name;

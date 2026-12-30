@@ -38,6 +38,7 @@ interface DropsPageProps {
   onOpenBuilds: (dexId: number, form?: string) => void;
   onOpenFood: (dexId: number, form?: string) => void;
   onOpenLegendary: (dexId: number) => void;
+  onOpenShiny: (dexId: number) => void;
   lang: Language;
   t: Translations;
 }
@@ -55,6 +56,7 @@ export const DropsPage: React.FC<DropsPageProps> = ({
   onOpenBuilds,
   onOpenFood,
   onOpenLegendary,
+  onOpenShiny,
   lang,
   t,
 }) => {
@@ -296,6 +298,7 @@ export const DropsPage: React.FC<DropsPageProps> = ({
           onOpenBuilds={onOpenBuilds}
           onOpenFood={onOpenFood}
           onOpenLegendary={onOpenLegendary}
+          onOpenShiny={onOpenShiny}
           onClose={() => setOpened(null)}
           onTypeClick={onJumpToSpawnType}
           lang={lang}

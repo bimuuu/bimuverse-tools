@@ -83,7 +83,7 @@ export const PACK_SOURCES: SourceText[] = [
     name: 'Cobblemon',
     files: ['cobblemon'],
     text: { en: 'Stats, moves, abilities, drops, spawns, items and the battle system.', th: 'ค่าพลัง ท่า อบิลิตี้ ของดรอป การเกิด ไอเทม และระบบต่อสู้' },
-    pages: ['spawns', 'builds', 'drops', 'food'],
+    pages: ['spawns', 'builds', 'drops', 'food', 'shiny'],
   },
   {
     name: 'COBBLEVERSE datapacks',
@@ -109,7 +109,7 @@ export const PACK_SOURCES: SourceText[] = [
     name: 'LumyMon',
     files: ['lumymon'],
     text: { en: 'Altars, radars and the items that summon legendaries.', th: 'แท่นเรียก เรดาร์ และไอเทมเรียกตัวในตำนาน' },
-    pages: ['legendary'],
+    pages: ['legendary', 'shiny'],
   },
   {
     name: 'Legendary Monuments',
@@ -126,14 +126,14 @@ export const PACK_SOURCES: SourceText[] = [
   {
     name: 'Cobbreeding',
     files: ['breeding'],
-    text: { en: 'The Manaphy egg.', th: 'ไข่ Manaphy' },
-    pages: ['legendary'],
+    text: { en: 'The Manaphy egg, and the shiny chance of eggs.', th: 'ไข่ Manaphy และโอกาส Shiny จากไข่' },
+    pages: ['legendary', 'shiny'],
   },
   {
     name: 'CobbleCuisine',
     files: ['cuisine'],
     text: { en: 'Extra ingredients and dishes that change spawns.', th: 'วัตถุดิบและอาหารเพิ่มเติมที่มีผลต่อการเกิด' },
-    pages: ['food'],
+    pages: ['food', 'shiny'],
   },
   {
     name: 'Cobblemon Pasture Loot',

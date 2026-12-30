@@ -8,6 +8,7 @@ import {
   MessageSquare,
   Package,
   Sparkles,
+  Star,
   Swords,
   Utensils,
   Wand2,
@@ -54,6 +55,7 @@ const GROUPS: { id: NavGroup; pages: Page[] }[] = [
     pages: [
       { id: "drops", icon: Package, activeClass: "bg-lime-400" },
       { id: "food", icon: Utensils, activeClass: "bg-pink-400" },
+      { id: "shiny", icon: Star, activeClass: "bg-yellow-300" },
     ],
   },
 ];

@@ -19,6 +19,7 @@ import { BuildsPage } from "./pages/BuildsPage";
 import { TrainerScoutingPage } from "./pages/TrainerScoutingPage";
 import { SpecialFormsPage } from "./pages/SpecialFormsPage";
 import { LegendaryPage } from "./pages/LegendaryPage";
+import { ShinyPage } from "./pages/ShinyPage";
 import { AboutPage } from "./pages/AboutPage";
 import { TypeChartPage } from "./pages/TypeChartPage";
 import {
@@ -42,6 +43,7 @@ export const App: React.FC = () => {
     if (tab === "builds") return "builds";
     if (tab === "drops") return "drops";
     if (tab === "food") return "food";
+    if (tab === "shiny") return "shiny";
     if (tab === "trainers") return "trainers";
     if (tab === "type-chart") return "type-chart";
     if (tab === "about") return "about";
@@ -72,6 +74,13 @@ export const App: React.FC = () => {
   const [legendaryId, setLegendaryId] = useState<number | null>(() => {
     const params = new URLSearchParams(window.location.search);
     return params.get("tab") === "legendary"
+      ? Number(params.get("pokemon")) || null
+      : null;
+  });
+
+  const [shinyId, setShinyId] = useState<number | null>(() => {
+    const params = new URLSearchParams(window.location.search);
+    return params.get("tab") === "shiny"
       ? Number(params.get("pokemon")) || null
       : null;
   });
@@ -135,6 +144,9 @@ export const App: React.FC = () => {
     if (activeTab === "legendary" && legendaryId) {
       params.set("pokemon", String(legendaryId));
     }
+    if (activeTab === "shiny" && shinyId) {
+      params.set("pokemon", String(shinyId));
+    }
     if (activeTab === "builds") {
       writeSelection(params, builds);
     }
@@ -153,7 +165,7 @@ export const App: React.FC = () => {
     }
     const nextUrl = `${window.location.pathname}?${params.toString()}`;
     window.history.replaceState(null, "", nextUrl);
-  }, [activeTab, spawnTypeFilter, spawnDetailId, formsDexId, legendaryId, builds, drops, food, trainerId]);
+  }, [activeTab, spawnTypeFilter, spawnDetailId, formsDexId, legendaryId, shinyId, builds, drops, food, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setSpawnTypeFilter(type);
@@ -189,6 +201,13 @@ export const App: React.FC = () => {
     closeDetails();
     setLegendaryId(dexId);
     setActiveTab("legendary");
+    window.scrollTo({ top: 0 });
+  };
+
+  const handleFindShiny = (dexId: number) => {
+    closeDetails();
+    setShinyId(dexId);
+    setActiveTab("shiny");
     window.scrollTo({ top: 0 });
   };
 
@@ -228,6 +247,7 @@ export const App: React.FC = () => {
             onJumpToPokemon={handleJumpToPokemon}
             onOpenBuilds={handleBuildPokemon}
             onOpenFood={handleFindFood}
+            onOpenShiny={handleFindShiny}
             onOpenLegendary={handleOpenLegendary}
             detailDexId={spawnDetailId}
             onDetailChange={setSpawnDetailId}
@@ -243,6 +263,7 @@ export const App: React.FC = () => {
             onJumpToPokemon={handleJumpToPokemon}
             onOpenBuilds={handleBuildPokemon}
             onOpenFood={handleFindFood}
+            onOpenShiny={handleFindShiny}
             onOpenLegendary={handleOpenLegendary}
             lang={lang}
             t={t}
@@ -255,6 +276,7 @@ export const App: React.FC = () => {
             onJumpToSpawnType={handleJumpToSpawnType}
             onOpenBuilds={handleBuildPokemon}
             onOpenFood={handleFindFood}
+            onOpenShiny={handleFindShiny}
             lang={lang}
             t={t}
           />
@@ -276,6 +298,7 @@ export const App: React.FC = () => {
             onJumpToPokemon={handleJumpToPokemon}
             onOpenBuilds={handleBuildPokemon}
             onOpenFood={handleFindFood}
+            onOpenShiny={handleFindShiny}
             onOpenLegendary={handleOpenLegendary}
             lang={lang}
             t={t}
@@ -286,6 +309,17 @@ export const App: React.FC = () => {
             selection={food}
             onChange={setFood}
             onOpenLegendary={handleOpenLegendary}
+            lang={lang}
+            t={t}
+          />
+        ) : activeTab === "shiny" ? (
+          <ShinyPage
+            spawns={typedSpawns}
+            evolutionData={typedEvolutions}
+            selectedDexId={shinyId}
+            onSelect={setShinyId}
+            onOpenLegendary={handleOpenLegendary}
+            onOpenFood={handleFindFood}
             lang={lang}
             t={t}
           />

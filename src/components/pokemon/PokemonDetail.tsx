@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Utensils, Wand2, Route } from 'lucide-react';
+import { Utensils, Wand2, Route, Star } from 'lucide-react';
 import type {
   BaseStats,
   BattleData,
@@ -39,6 +39,7 @@ interface PokemonDetailProps {
   onOpenBuilds: (dexId: number, form?: string) => void;
   onOpenFood: (dexId: number, form?: string) => void;
   onOpenLegendary: (dexId: number) => void;
+  onOpenShiny: (dexId: number) => void;
   lang: Language;
   t: Translations;
 }
@@ -110,6 +111,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
   onOpenBuilds,
   onOpenFood,
   onOpenLegendary,
+  onOpenShiny,
   lang,
   t,
 }) => {
@@ -205,6 +207,14 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
               >
                 <Utensils className="h-3.5 w-3.5" />
                 {t.food.open}
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenShiny(pokemon.dexId!)}
+                className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-yellow-300/50 bg-yellow-300/15 px-2.5 text-xs font-semibold text-yellow-100 hover:bg-yellow-300/25 cursor-pointer"
+              >
+                <Star className="h-3.5 w-3.5" />
+                {t.shiny.open}
               </button>
               {hasLegendaryGuide(pokemon) && (
                 <button

@@ -1,8 +1,8 @@
 import React from 'react';
-import { BarChart3, Sparkles, Utensils } from 'lucide-react';
+import { BarChart3, Repeat, Sparkles, Star, Utensils } from 'lucide-react';
 import type { Language, LegendaryData, LegendaryEntry, LegendarySpawn, SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
-import { WAY_STYLES, getLevels, getStructureBiomes } from '../../utils/legendary';
+import { AGAIN_STYLES, WAY_STYLES, getLevels, getStructureBiomes } from '../../utils/legendary';
 import { Modal } from '../Modal';
 import { PokemonSprite, TypeBadge } from '../TypeBadge';
 import { ItemGuide } from './ItemGuide';
@@ -14,6 +14,7 @@ interface LegendaryModalProps {
   onClose: () => void;
   onOpenStats: () => void;
   onOpenFood: (dexId: number) => void;
+  onOpenShiny: (dexId: number) => void;
   lang: Language;
   t: Translations;
 }
@@ -62,7 +63,7 @@ const WildSpawn: React.FC<{ spawn: LegendarySpawn; data: LegendaryData; lang: La
 };
 
 /** The steps to get one legendary, in the order a player does them. */
-export const LegendaryModal: React.FC<LegendaryModalProps> = ({ pokemon, entry, data, onClose, onOpenStats, onOpenFood, lang, t }) => {
+export const LegendaryModal: React.FC<LegendaryModalProps> = ({ pokemon, entry, data, onClose, onOpenStats, onOpenFood, onOpenShiny, lang, t }) => {
   const l = t.legendary;
   const levels = getLevels(entry);
   const places = entry.places ?? [];
@@ -168,14 +169,24 @@ export const LegendaryModal: React.FC<LegendaryModalProps> = ({ pokemon, entry, 
               {levels && <Chip>{l.levels(...levels)}</Chip>}
               {entry.shiny && <Chip>{l.shiny(entry.shiny)}</Chip>}
             </div>
-            <button
-              type="button"
-              onClick={onOpenStats}
-              className="mt-2 inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-2.5 text-xs font-semibold text-violet-200 hover:border-violet-400/60 cursor-pointer"
-            >
-              <BarChart3 className="h-3.5 w-3.5" />
-              {t.detailOpen}
-            </button>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={onOpenStats}
+                className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-2.5 text-xs font-semibold text-violet-200 hover:border-violet-400/60 cursor-pointer"
+              >
+                <BarChart3 className="h-3.5 w-3.5" />
+                {t.detailOpen}
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenShiny(entry.dexId)}
+                className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-yellow-300/50 bg-yellow-300/15 px-2.5 text-xs font-semibold text-yellow-100 hover:bg-yellow-300/25 cursor-pointer"
+              >
+                <Star className="h-3.5 w-3.5" />
+                {t.shiny.open}
+              </button>
+            </div>
           </div>
         </header>
 
@@ -203,6 +214,17 @@ export const LegendaryModal: React.FC<LegendaryModalProps> = ({ pokemon, entry, 
               {l.shinyText(data.items[entry.shinyItem[0]].en, data.items[entry.shinyItem[1]].en)}
             </p>
             <ItemGuide items={[[entry.shinyItem[0], 1]]} data={data} known={places} lang={lang} t={t} />
+          </section>
+        )}
+
+        {entry.again && (
+          <section className="rounded-xl border border-slate-700 bg-slate-950/50 p-3">
+            <h3 className="flex flex-wrap items-center gap-2 text-sm font-semibold text-slate-100">
+              <Repeat className="h-4 w-4 shrink-0 text-yellow-300" />
+              {t.shiny.againTitle}
+              <Chip className={AGAIN_STYLES[entry.again.kind]}>{t.shiny.again[entry.again.kind].label}</Chip>
+            </h3>
+            <p className="mt-1.5 text-sm text-slate-300">{entry.again[lang]}</p>
           </section>
         )}
 

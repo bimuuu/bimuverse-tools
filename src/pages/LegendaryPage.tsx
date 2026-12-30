@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { BarChart3, MapPin, Package, RotateCcw, Route, Search, X } from 'lucide-react';
+import { BarChart3, MapPin, Package, Repeat, RotateCcw, Route, Search, X } from 'lucide-react';
 import type { Language, LegendaryRegion, LegendaryWay, PokemonType, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { LEGENDARY_REGIONS, LEGENDARY_WAYS, WAY_STYLES, getLevels, getPlaceLabel } from '../utils/legendary';
@@ -18,11 +18,12 @@ interface LegendaryPageProps {
   onJumpToSpawnType: (type: PokemonType) => void;
   onOpenBuilds: (dexId: number, form?: string) => void;
   onOpenFood: (dexId: number, form?: string) => void;
+  onOpenShiny: (dexId: number) => void;
   lang: Language;
   t: Translations;
 }
 
-export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDexId, onSelect, onJumpToSpawnType, onOpenBuilds, onOpenFood, lang, t }) => {
+export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDexId, onSelect, onJumpToSpawnType, onOpenBuilds, onOpenFood, onOpenShiny, lang, t }) => {
   const l = t.legendary;
   const { data, failed, retry } = useLegendary();
   const [search, setSearch] = useState('');
@@ -163,6 +164,12 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
                             <span className="line-clamp-1">{needs}</span>
                           </p>
                         )}
+                        {entry.again && (
+                          <p className="flex items-start gap-2">
+                            <Repeat className="mt-px h-3.5 w-3.5 shrink-0 text-yellow-300" />
+                            <span className="line-clamp-1">{t.shiny.again[entry.again.kind].label}</span>
+                          </p>
+                        )}
                       </div>
                     }
                     action={
@@ -193,6 +200,7 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
           onClose={() => onSelect(null)}
           onOpenStats={() => setStatsId(selected.dexId)}
           onOpenFood={onOpenFood}
+          onOpenShiny={onOpenShiny}
           lang={lang}
           t={t}
         />
@@ -202,6 +210,7 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
           pokemon={stats}
           onOpenBuilds={onOpenBuilds}
           onOpenFood={onOpenFood}
+          onOpenShiny={onOpenShiny}
           onOpenLegendary={(dexId) => {
             setStatsId(null);
             onSelect(dexId);

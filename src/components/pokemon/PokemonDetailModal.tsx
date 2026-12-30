@@ -17,6 +17,7 @@ interface PokemonDetailModalProps {
   onOpenBuilds: (dexId: number, form?: string) => void;
   onOpenFood: (dexId: number, form?: string) => void;
   onOpenLegendary: (dexId: number) => void;
+  onOpenShiny: (dexId: number) => void;
   lang: Language;
   t: Translations;
 }

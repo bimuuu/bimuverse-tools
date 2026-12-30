@@ -3,7 +3,7 @@ export type Language = 'th' | 'en';
 /** Menus of the header. */
 export type NavGroup = 'pokemon' | 'battle' | 'items';
 
-export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'trainers' | 'type-chart' | 'about';
+export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'shiny' | 'trainers' | 'type-chart' | 'about';
 
 export type PokemonType =
   | 'normal'
@@ -408,6 +408,28 @@ export interface SpawnFoodData {
   bait: string;
 }
 
+/** public/data/shiny.json. Rates are "1 in n". */
+export interface ShinyData {
+  rate: number;
+  /** Multiplies the rate of natural spawns by `base`, plus `each` for every nugget. */
+  meal: { item: string; nugget: string; base: number; each: number; slots: number; seconds: number; distance: number };
+  /** One more roll of (sum of values + 1) in (rate + 1). */
+  snack: { item: string; bait: string; seasonings: [item: string, value: number][]; slots: number; spawns: number };
+  /** One more roll on a revived fossil. */
+  fossil: number;
+  /** The only roll on a Pokémon out of the Monitor. */
+  monitor: number;
+  /** Up-Grade and Dubious Disc. */
+  disc: [string, string];
+  /** What the rate of an egg is divided by. */
+  egg: { always: number; foreign: number; shiny: number; minutes: [number, number] };
+  wild: number[];
+  fishing: number[];
+  breeds: number[];
+  fossils: Record<string, string[]>;
+  items: Record<string, Omit<FoodItem, 'cost'>>;
+}
+
 export interface SpecialFormEntry {
   name: string;
   forms: SpecialForm[];
@@ -541,6 +563,8 @@ export interface LegendarySpawn {
   form?: string;
 }
 
+export type SummonAgain = 'same' | 'item' | 'new';
+
 export interface LegendaryEntry {
   dexId: number;
   way: LegendaryWay;
@@ -554,6 +578,10 @@ export interface LegendaryEntry {
   level?: [number, number];
   /** Shiny chance, %. */
   shiny?: number;
+  /** Another try at a shiny. same: at the same altar; item: there too, but its item is limited; new: at another structure. */
+  again?: LocalText & { kind: SummonAgain };
+  /** A certain shiny is one of the ways, told in the notes. */
+  sure?: boolean;
   /** Item that makes it shiny for certain, and the one it takes the place of. */
   shinyItem?: [item: string, insteadOf: string];
   raid?: boolean;

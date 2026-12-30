@@ -1,4 +1,4 @@
-import type { Language, LegendaryData, LegendaryEntry, LegendaryRegion, LegendaryWay, SpawnEntry } from '../types';
+import type { Language, LegendaryData, LegendaryEntry, LegendaryRegion, LegendaryWay, SpawnEntry, SummonAgain } from '../types';
 import type { Translations } from '../i18n/translations';
 import { getPokemonCategories } from './pokemonCategories';
 
@@ -10,6 +10,12 @@ export const WAY_STYLES: Record<LegendaryWay, string> = {
   place: 'border-amber-500/50 bg-amber-500/15 text-amber-200',
   wild: 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200',
   other: 'border-sky-500/50 bg-sky-500/15 text-sky-200',
+};
+
+export const AGAIN_STYLES: Record<SummonAgain, string> = {
+  same: 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200',
+  item: 'border-amber-500/50 bg-amber-500/15 text-amber-200',
+  new: 'border-rose-500/50 bg-rose-500/15 text-rose-200',
 };
 
 /** Those with a guide: the same Pokémon as in these four categories. */
