@@ -14,6 +14,7 @@ import type {
 import { translations } from "./i18n/translations";
 import { Header } from "./components/Header";
 import { SpawnLookupPage } from "./pages/SpawnLookupPage";
+import { BuildsPage, type BuildsSelection } from "./pages/BuildsPage";
 import { TrainerScoutingPage } from "./pages/TrainerScoutingPage";
 import { SpecialFormsPage } from "./pages/SpecialFormsPage";
 import { TypeChartPage } from "./pages/TypeChartPage";
@@ -30,6 +31,7 @@ export const App: React.FC = () => {
     const params = new URLSearchParams(window.location.search);
     const tab = params.get("tab");
     if (tab === "forms") return "forms";
+    if (tab === "builds") return "builds";
     if (tab === "trainers") return "trainers";
     if (tab === "type-chart") return "type-chart";
     return "spawns";
@@ -64,6 +66,18 @@ export const App: React.FC = () => {
       : null;
   });
 
+  const [builds, setBuilds] = useState<BuildsSelection>(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("tab") !== "builds") return { dexId: null };
+    const level = Math.round(Number(params.get("level")));
+    return {
+      dexId: Number(params.get("pokemon")) || null,
+      form: params.get("form") || undefined,
+      level: level >= 1 && level <= 100 ? level : undefined,
+      trainerId: params.get("trainer") || undefined,
+    };
+  });
+
   const [trainerId, setTrainerId] = useState<string>(
     () => new URLSearchParams(window.location.search).get("trainer") || "",
   );
@@ -86,12 +100,18 @@ export const App: React.FC = () => {
     if (activeTab === "forms" && formsDexId) {
       params.set("pokemon", String(formsDexId));
     }
+    if (activeTab === "builds") {
+      if (builds.dexId) params.set("pokemon", String(builds.dexId));
+      if (builds.form) params.set("form", builds.form);
+      if (builds.level) params.set("level", String(builds.level));
+      if (builds.trainerId) params.set("trainer", builds.trainerId);
+    }
     if (activeTab === "trainers" && trainerId) {
       params.set("trainer", trainerId);
     }
     const nextUrl = `${window.location.pathname}?${params.toString()}`;
     window.history.replaceState(null, "", nextUrl);
-  }, [activeTab, spawnTypeFilter, spawnDetailId, formsDexId, trainerId]);
+  }, [activeTab, spawnTypeFilter, spawnDetailId, formsDexId, builds, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setSpawnTypeFilter(type);
@@ -104,6 +124,18 @@ export const App: React.FC = () => {
     setSpawnSearch(name);
     setActiveTab("spawns");
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  // Keeps the rest of the selection, so a chosen opponent stays when the Pokémon changes.
+  const openBuilds = (change: Partial<BuildsSelection>) => {
+    setBuilds((current) => ({ ...current, ...change }));
+    setActiveTab("builds");
+    window.scrollTo({ top: 0 });
+  };
+  const handleBuildPokemon = (dexId: number, form?: string) => {
+    setSpawnDetailId(null);
+    setFormsDexId(null);
+    openBuilds({ dexId, form });
   };
 
   const t = translations[lang];
@@ -128,6 +160,7 @@ export const App: React.FC = () => {
             selectedType={spawnTypeFilter}
             onTypeChange={setSpawnTypeFilter}
             onJumpToPokemon={handleJumpToPokemon}
+            onOpenBuilds={handleBuildPokemon}
             detailDexId={spawnDetailId}
             onDetailChange={setSpawnDetailId}
             lang={lang}
@@ -140,6 +173,16 @@ export const App: React.FC = () => {
             onSelect={setFormsDexId}
             onJumpToSpawnType={handleJumpToSpawnType}
             onJumpToPokemon={handleJumpToPokemon}
+            onOpenBuilds={handleBuildPokemon}
+            lang={lang}
+            t={t}
+          />
+        ) : activeTab === "builds" ? (
+          <BuildsPage
+            spawns={typedSpawns}
+            trainersData={typedTrainers}
+            selection={builds}
+            onChange={setBuilds}
             lang={lang}
             t={t}
           />
@@ -151,6 +194,7 @@ export const App: React.FC = () => {
             onSelectTrainer={setTrainerId}
             onJumpToSpawnType={handleJumpToSpawnType}
             onJumpToPokemon={handleJumpToPokemon}
+            onOpenBuilds={(id) => openBuilds({ trainerId: id, level: undefined })}
             lang={lang}
             t={t}
           />

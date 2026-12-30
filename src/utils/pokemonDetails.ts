@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import versionData from '../data/pokemon-details-version.json';
-import type { BattleData, PokemonDetails } from '../types';
+import type { BattleData, BuildsData, PokemonDetails } from '../types';
 
 // Files under public/data, written by scripts/extract-pokemon-details.mjs. They are loaded on
 // demand, kept in memory for the visit and in Cache Storage between visits.
@@ -89,3 +89,4 @@ function useData<T>(path: string): Loaded<T> {
 
 export const usePokemonDetails = (dexId: number) => useData<PokemonDetails>(detailsPath(dexId));
 export const useBattleData = () => useData<BattleData>(BATTLE_DATA_PATH);
+export const useBuilds = () => useData<BuildsData>('builds.json');

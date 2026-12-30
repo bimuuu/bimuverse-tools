@@ -1,15 +1,18 @@
 import type {
   Language,
   MoveCategory,
+  ItemSource,
   MoveSource,
   PokemonCategory,
   PokemonType,
+  StatusMoveKind,
 } from "../types";
 
 export interface Translations {
   appTitle: string;
   navSpawns: string;
   navForms: string;
+  navBuilds: string;
   navTrainers: string;
   navTypeChart: string;
 
@@ -210,6 +213,61 @@ export interface Translations {
   clickToFindPokemon: string;
   evolutionLineLabel: string;
 
+  // Builds Page
+  builds: {
+    open: string;
+    openForTrainer: string;
+    title: string;
+    subtitle: string;
+    pickPokemon: string;
+    pickHint: string;
+    level: string;
+    form: string;
+    mode: string;
+    opponent: string;
+    noOpponent: string;
+    levelMovesOnly: string;
+    none: string;
+    noneHint: string;
+    setLabel: string;
+    roles: Record<string, string>;
+    customRole: string;
+    winsShort: (wins: number, total: number) => string;
+    adapted: string;
+    borrowed: (name: string) => string;
+    tailored: (added: string, removed: string) => string;
+    moves: string;
+    items: string;
+    mainItem: string;
+    otherItems: string;
+    itemSources: Record<ItemSource, string>;
+    megaNote: string;
+    zNote: string;
+    ability: string;
+    nature: string;
+    natureNeutral: string;
+    evs: string;
+    plans: Record<"fastAttack" | "bulkyAttack" | "physicalWall" | "specialWall", string>;
+    statsAt: (level: number) => string;
+    tera: string;
+    kinds: Record<StatusMoveKind, string>;
+    stabMove: string;
+    covers: (types: string) => string;
+    neutralMove: string;
+    matchups: (name: string) => string;
+    matchupsHint: string;
+    verdicts: Record<"good" | "even" | "avoid", string>;
+    faster: string;
+    slower: string;
+    use: string;
+    nothingWorks: string;
+    foeBest: string;
+    foeNothing: string;
+    ofHp: (min: number, max: number) => string;
+    hitsToKo: (hits: number) => string;
+    limits: string;
+  };
+
   // Footer
   feedbackLabel: string;
 }
@@ -257,8 +315,9 @@ function getThaiConditionLabel(condition: string): string {
 
 const th: Translations = {
   appTitle: "Bimuverse Tools",
-  navSpawns: "คลังโปเกม่อน",
+  navSpawns: "คลัง",
   navForms: "ร่างพิเศษ",
+  navBuilds: "จัดเซ็ต",
   navTrainers: "เทรนเนอร์",
   navTypeChart: "ตารางธาตุ",
 
@@ -511,15 +570,100 @@ const th: Translations = {
   clickToFindPokemon: "คลิกเพื่อค้นหาโปเกม่อนตัวนี้",
   evolutionLineLabel: "สาย",
 
+  builds: {
+    open: "จัดเซ็ตไว้สู้",
+    openForTrainer: "จัดเซ็ตสู้ทีมนี้",
+    title: "จัดเซ็ต",
+    subtitle: "แนะนำท่า ไอเทม และ EV สำหรับสู้ ใช้เฉพาะท่าที่เรียนได้และไอเทมที่หาได้ใน Cobbleverse",
+    pickPokemon: "โปเกม่อนของคุณ",
+    pickHint: "เลือกโปเกม่อนเพื่อดูเซ็ตแนะนำ",
+    level: "เลเวล",
+    form: "ร่าง",
+    mode: "โหมด",
+    opponent: "คู่ต่อสู้ (ไม่บังคับ)",
+    noOpponent: "ไม่ระบุ — เซ็ตทั่วไป",
+    levelMovesOnly: "ใช้เฉพาะท่าที่ได้จากเลเวล (ยังไม่มี TM หรือท่า Egg)",
+    none: "ยังไม่มีท่าให้แนะนำ",
+    noneHint: "ลองเพิ่มเลเวล หรือปิดตัวเลือกใช้เฉพาะท่าจากเลเวล",
+    setLabel: "รูปแบบเซ็ต",
+    roles: {
+      "Fast Attacker": "บุกเร็ว",
+      "Setup Sweeper": "เพิ่มพลังแล้วบุก",
+      Wallbreaker: "เจาะตัวรับ",
+      "Tera Blast user": "บุกด้วย Tera Blast",
+      "Bulky Attacker": "บุกแบบอึด",
+      "Bulky Setup": "อึดและเพิ่มพลัง",
+      "Fast Bulky Setup": "เพิ่มพลังไว",
+      "Bulky Support": "ตัวรับ / ซัพพอร์ต",
+      "Fast Support": "ซัพพอร์ตเร็ว",
+      "AV Pivot": "รับแล้วสลับ",
+      "Z-Move user": "บุกด้วย Z-Move",
+      Staller: "ตัวถ่วงเวลา",
+      Standard: "มาตรฐาน",
+    },
+    customRole: "คำนวณจากค่าพลัง",
+    winsShort: (wins, total) => `ได้เปรียบ ${wins}/${total}`,
+    adapted: "บางท่าในเซ็ตเต็มยังเรียนไม่ได้ จึงเติมด้วยท่าที่ดีที่สุดที่มีตอนนี้",
+    borrowed: (name) => `ปรับจากเซ็ตของ ${name} ซึ่งเป็นร่างสุดท้าย`,
+    tailored: (added, removed) => `ปรับท่าให้เหมาะกับทีมนี้: ใส่ ${added} แทน ${removed}`,
+    moves: "ท่า",
+    items: "ไอเทม",
+    mainItem: "แนะนำ",
+    otherItems: "ใช้แทนได้",
+    itemSources: { craft: "คราฟต์ได้", loot: "ดรอป / หีบ", gacha: "กาชา" },
+    megaNote: "ใช้แปลงร่าง Mega ระหว่างสู้",
+    zNote: "ใช้ท่า Z-Move ได้ 1 ครั้งต่อการต่อสู้",
+    ability: "อบิลิตี้",
+    nature: "นิสัย",
+    natureNeutral: "ไม่เปลี่ยนค่าพลัง",
+    evs: "นิสัยและ EV",
+    plans: {
+      fastAttack: "เน้นโจมตีก่อนและแรง",
+      bulkyAttack: "เน้นยืนรับแล้วโจมตีแรง",
+      physicalWall: "เน้นรับท่ากายภาพ",
+      specialWall: "เน้นรับท่าพิเศษ",
+    },
+    statsAt: (level) => `ค่าพลังจริงที่ Lv.${level} (IV เต็ม) และ EV ที่ควรเก็บ`,
+    tera: "ธาตุ Tera",
+    kinds: {
+      setup: "เพิ่มพลังก่อนบุก",
+      heal: "ฟื้น HP ให้อยู่นาน",
+      hazard: "วางกับดักใส่ตัวที่สลับเข้ามา",
+      screen: "ลดดาเมจให้ทั้งทีม",
+      field: "เปลี่ยนสภาพสนามให้ได้เปรียบ",
+      status: "ทำให้ศัตรูติดสถานะ",
+      pivot: "สลับตัวออกอย่างปลอดภัย",
+      protect: "กันท่าและถ่วงเวลา",
+      support: "ก่อกวนหรือช่วยทีม",
+    },
+    stabMove: "ท่าหลัก ธาตุตรงกับตัวเอง",
+    covers: (types) => `ชนะทาง ${types}`,
+    neutralMove: "ท่าโจมตีเสริม",
+    matchups: (name) => `เจอทีมของ ${name}`,
+    matchupsHint: "กดแต่ละตัวเพื่อดูตัวเลข",
+    verdicts: { good: "ได้เปรียบ", even: "สูสี", avoid: "ควรเลี่ยง" },
+    faster: "เราเร็วกว่า",
+    slower: "ศัตรูเร็วกว่า",
+    use: "ใช้",
+    nothingWorks: "ไม่มีท่าที่ทำดาเมจได้",
+    foeBest: "ท่าแรงสุดของศัตรู",
+    foeNothing: "ศัตรูทำดาเมจใส่เราไม่ได้",
+    ofHp: (min, max) => `${min}–${max}% ของ HP`,
+    hitsToKo: (hits) => (hits === 1 ? "ล้มได้ในท่าเดียว" : `ล้มใน ${hits} ท่า`),
+    limits:
+      "เป็นการคำนวณแบบ 1 ต่อ 1 ไม่ได้จำลองทั้งการต่อสู้: ไม่คิดสภาพอากาศ การเพิ่มพลัง การฟื้น HP และการสลับตัว ส่วน EV/IV ของเทรนเนอร์ไม่มีในข้อมูล จึงใช้ IV เต็มและ EV เฉลี่ย",
+  },
+
   feedbackLabel: "แจ้งปัญหา / เสนอแนะ",
 };
 
 const en: Translations = {
   appTitle: "Bimuverse Tools",
   navSpawns: "Spawns",
-  navForms: "Special Forms",
+  navForms: "Forms",
+  navBuilds: "Builds",
   navTrainers: "Trainers",
-  navTypeChart: "Type Chart",
+  navTypeChart: "Types",
 
   spawnTitle: "Pokémon Spawn Lookup",
   spawnSubtitle:
@@ -772,6 +916,76 @@ const en: Translations = {
   closeModal: "Close",
   clickToFindPokemon: "Click to search this Pokémon",
   evolutionLineLabel: "Line",
+
+  builds: {
+    open: "Build a set",
+    openForTrainer: "Build against this team",
+    title: "Builds",
+    subtitle: "Moves, items and EVs for battle, using only moves you can learn and items you can get in Cobbleverse",
+    pickPokemon: "Your Pokémon",
+    pickHint: "Pick a Pokémon to see suggested sets",
+    level: "Level",
+    form: "Form",
+    mode: "Mode",
+    opponent: "Opponent (optional)",
+    noOpponent: "None — general sets",
+    levelMovesOnly: "Level-up moves only (no TMs or egg moves yet)",
+    none: "No moves to suggest yet",
+    noneHint: "Try a higher level, or turn off level-up moves only",
+    setLabel: "Set",
+    roles: { Standard: "Standard", "Tera Blast user": "Tera Blast User" },
+    customRole: "Based on stats",
+    winsShort: (wins, total) => `favoured ${wins}/${total}`,
+    adapted: "Some moves of the full set cannot be learned yet, so the best available ones fill in",
+    borrowed: (name) => `Adapted from the sets of ${name}, its final evolution`,
+    tailored: (added, removed) => `Changed for this team: ${added} instead of ${removed}`,
+    moves: "Moves",
+    items: "Items",
+    mainItem: "Best",
+    otherItems: "Alternatives",
+    itemSources: { craft: "Craftable", loot: "Loot", gacha: "Gacha" },
+    megaNote: "Mega Evolves it during battle",
+    zNote: "Allows one Z-Move per battle",
+    ability: "Ability",
+    nature: "Nature",
+    natureNeutral: "no stat change",
+    evs: "Nature & EVs",
+    plans: {
+      fastAttack: "Hit first and hard",
+      bulkyAttack: "Take hits, then strike hard",
+      physicalWall: "Wall physical moves",
+      specialWall: "Wall special moves",
+    },
+    statsAt: (level) => `Actual stats at Lv.${level} (perfect IVs) and EVs to train`,
+    tera: "Tera type",
+    kinds: {
+      setup: "Raises stats before attacking",
+      heal: "Restores HP to last longer",
+      hazard: "Hurts Pokémon that switch in",
+      screen: "Cuts damage for the team",
+      field: "Changes the field in your favour",
+      status: "Inflicts a status condition",
+      pivot: "Switches out safely",
+      protect: "Blocks moves and buys time",
+      support: "Disrupts the foe or helps the team",
+    },
+    stabMove: "Main attack, matches its type",
+    covers: (types) => `Strong against ${types}`,
+    neutralMove: "Extra attack",
+    matchups: (name) => `Against ${name}'s team`,
+    matchupsHint: "Select a Pokémon for the numbers",
+    verdicts: { good: "Favoured", even: "Even", avoid: "Avoid" },
+    faster: "You are faster",
+    slower: "Foe is faster",
+    use: "Use",
+    nothingWorks: "No move does damage",
+    foeBest: "Foe's strongest move",
+    foeNothing: "The foe cannot damage you",
+    ofHp: (min, max) => `${min}–${max}% of HP`,
+    hitsToKo: (hits) => (hits === 1 ? "one-hit KO" : `KO in ${hits} hits`),
+    limits:
+      "A one-on-one calculation, not a full battle simulation: weather, stat boosts, healing and switching are left out. Trainer EVs and IVs are not in the data, so perfect IVs and even EVs are assumed.",
+  },
 
   feedbackLabel: "Report Issue / Feedback",
 };

@@ -1,6 +1,6 @@
 export type Language = 'th' | 'en';
 
-export type PageTab = 'spawns' | 'forms' | 'trainers' | 'type-chart';
+export type PageTab = 'spawns' | 'forms' | 'builds' | 'trainers' | 'type-chart';
 
 export type PokemonType =
   | 'normal'
@@ -177,6 +177,59 @@ export interface MoveInfo {
 export interface BattleData {
   moves: Record<string, MoveInfo>;
   abilities: Record<string, { name: string; desc: string }>;
+}
+
+/** Why a status move is in a set. */
+export type StatusMoveKind = 'setup' | 'heal' | 'hazard' | 'screen' | 'field' | 'status' | 'pivot' | 'protect' | 'support';
+
+/** What sets a move apart from an ordinary attack. */
+export interface MoveTraits {
+  kind?: StatusMoveKind;
+  /** Hits per use: fixed, or [min, max]. */
+  hits?: number | [number, number];
+  crit?: boolean;
+  /** Fixed damage, or 'level' for damage equal to the user's level. */
+  fixed?: number | 'level';
+  /** Power depends on the situation. */
+  variable?: boolean;
+  ohko?: boolean;
+  recoil?: boolean;
+  drain?: boolean;
+  faints?: boolean;
+  charge?: boolean;
+  recharge?: boolean;
+  delayed?: boolean;
+  pivot?: boolean;
+  defStat?: 'def' | 'spd';
+  atkStat?: 'def';
+  usesFoeAtk?: boolean;
+  selfDrop?: boolean;
+  secondary?: boolean;
+  ignoreAbility?: boolean;
+  situational?: boolean;
+  flags?: string[];
+}
+
+/** A ready-made battle set from the game's own generator; lists are most used first. */
+export interface BattleSet {
+  role: string;
+  moves: string[];
+  /** Full movesets as indexes into `moves`. */
+  combos: number[][];
+  items: string[];
+  abilities: string[];
+  tera?: PokemonType[];
+}
+
+export type ItemSource = 'craft' | 'loot' | 'gacha';
+
+/** public/data/builds.json. Sets are keyed by Showdown id, e.g. "ninetalesalola". */
+export interface BuildsData {
+  sets: Record<string, BattleSet[]>;
+  /** Final evolutions of Pokémon that still evolve. */
+  evolvesTo: Record<string, string[]>;
+  items: Record<string, { name: string; desc?: string; sources: ItemSource[] }>;
+  traits: Record<string, MoveTraits>;
 }
 
 export interface SpecialFormEntry {

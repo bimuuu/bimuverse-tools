@@ -1,5 +1,5 @@
 import React, { useMemo, useState, useEffect } from "react";
-import { ExternalLink, Trophy, Shield, Star } from "lucide-react";
+import { ExternalLink, Wand2, Trophy, Shield, Star } from "lucide-react";
 import type {
   EvolutionDataset,
   Language,
@@ -24,6 +24,7 @@ interface TrainerScoutingPageProps {
   onSelectTrainer: (id: string) => void;
   onJumpToSpawnType: (type: PokemonType) => void;
   onJumpToPokemon: (name: string) => void;
+  onOpenBuilds: (trainerId: string) => void;
   lang: Language;
   t: Translations;
 }
@@ -55,6 +56,7 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
   onSelectTrainer,
   onJumpToSpawnType,
   onJumpToPokemon,
+  onOpenBuilds,
   lang,
   t,
 }) => {
@@ -285,17 +287,29 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
                   </div>
                 </div>
 
-                {activeTrainer.pasteUrl && (
-                  <a
-                    href={activeTrainer.pasteUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-semibold text-slate-200 transition-colors hover:border-amber-500/50 hover:text-amber-200"
-                  >
-                    <span>{t.viewPaste}</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                )}
+                <div className="flex flex-wrap items-center gap-2">
+                  {activeTrainer.team.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => onOpenBuilds(activeTrainer.id)}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-teal-500/50 bg-teal-500/15 px-3 py-1.5 text-xs font-semibold text-teal-100 transition-colors hover:bg-teal-500/25 cursor-pointer"
+                    >
+                      <Wand2 className="h-3.5 w-3.5" />
+                      <span>{t.builds.openForTrainer}</span>
+                    </button>
+                  )}
+                  {activeTrainer.pasteUrl && (
+                    <a
+                      href={activeTrainer.pasteUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-semibold text-slate-200 transition-colors hover:border-amber-500/50 hover:text-amber-200"
+                    >
+                      <span>{t.viewPaste}</span>
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                </div>
               </div>
 
               {/* Team Weakness Summary */}

@@ -28,6 +28,7 @@ interface SpawnLookupPageProps {
   selectedType: PokemonType | "";
   onTypeChange: (type: PokemonType | "") => void;
   onJumpToPokemon: (name: string) => void;
+  onOpenBuilds: (dexId: number, form?: string) => void;
   /** Pokémon whose details are open, if any. */
   detailDexId: number | null;
   onDetailChange: (dexId: number | null) => void;
@@ -54,6 +55,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   selectedType,
   onTypeChange,
   onJumpToPokemon,
+  onOpenBuilds,
   detailDexId,
   onDetailChange,
   lang,
@@ -532,6 +534,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
         <PokemonDetailModal
           pokemon={detailPokemon}
           startOnSpecial={detailOnSpecial}
+          onOpenBuilds={onOpenBuilds}
           onClose={() => onDetailChange(null)}
           onTypeClick={(type) => {
             onDetailChange(null);

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Wand2 } from 'lucide-react';
 import type {
   BaseStats,
   BattleData,
@@ -24,6 +25,7 @@ interface PokemonDetailProps {
   /** Open on the first special form instead of the normal one. */
   startOnSpecial?: boolean;
   onTypeClick: (type: PokemonType) => void;
+  onOpenBuilds: (dexId: number, form?: string) => void;
   lang: Language;
   t: Translations;
 }
@@ -123,6 +125,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
   special,
   startOnSpecial = false,
   onTypeClick,
+  onOpenBuilds,
   lang,
   t,
 }) => {
@@ -198,6 +201,16 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
               <TypeBadge key={type} type={type} label={t.typeNames[type]} />
             ))}
           </div>
+          {pokemon.dexId && (
+            <button
+              type="button"
+              onClick={() => onOpenBuilds(pokemon.dexId!, variant.label)}
+              className="mt-2 inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-teal-500/50 bg-teal-500/15 px-2.5 text-xs font-semibold text-teal-100 hover:bg-teal-500/25 cursor-pointer"
+            >
+              <Wand2 className="h-3.5 w-3.5" />
+              {t.builds.open}
+            </button>
+          )}
         </div>
       </div>
 

@@ -11,6 +11,7 @@ interface PokemonDetailModalProps {
   startOnSpecial?: boolean;
   onClose: () => void;
   onTypeClick: (type: PokemonType) => void;
+  onOpenBuilds: (dexId: number, form?: string) => void;
   lang: Language;
   t: Translations;
 }
@@ -20,6 +21,7 @@ export const PokemonDetailModal: React.FC<PokemonDetailModalProps> = ({
   startOnSpecial,
   onClose,
   onTypeClick,
+  onOpenBuilds,
   lang,
   t,
 }) => {
@@ -66,6 +68,7 @@ export const PokemonDetailModal: React.FC<PokemonDetailModalProps> = ({
           special={getSpecialForms(pokemon.dexId)}
           startOnSpecial={startOnSpecial}
           onTypeClick={onTypeClick}
+          onOpenBuilds={onOpenBuilds}
           lang={lang}
           t={t}
         />

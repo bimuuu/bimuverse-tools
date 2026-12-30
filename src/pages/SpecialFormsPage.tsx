@@ -10,6 +10,7 @@ import {
 } from '../utils/specialForms';
 import { normalizeName } from '../utils/searchName';
 import { ALL_TYPES } from '../utils/typeEffectiveness';
+import { FilterSelect } from '../components/FilterSelect';
 import { SpecialFormCard } from '../components/forms/SpecialFormCard';
 import { PokemonDetailModal } from '../components/pokemon/PokemonDetailModal';
 
@@ -20,6 +21,7 @@ interface SpecialFormsPageProps {
   onSelect: (dexId: number | null) => void;
   onJumpToSpawnType: (type: PokemonType) => void;
   onJumpToPokemon: (name: string) => void;
+  onOpenBuilds: (dexId: number, form?: string) => void;
   lang: Language;
   t: Translations;
 }
@@ -27,42 +29,13 @@ interface SpecialFormsPageProps {
 const PAGE_SIZE = 48;
 const GENERATIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
-const FilterSelect: React.FC<{
-  id: string;
-  label: string;
-  value: string;
-  onChange: (value: string) => void;
-  options: { value: string; label: string }[];
-  allLabel: string;
-}> = ({ id, label, value, onChange, options, allLabel }) => (
-  <div>
-    <label htmlFor={id} className="mb-1 block text-[11px] font-medium text-slate-400">
-      {label}
-    </label>
-    <select
-      id={id}
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-      className={`w-full rounded-xl border px-3 py-2 text-sm text-white outline-none transition-colors cursor-pointer focus:border-violet-500 ${
-        value ? 'border-violet-500/60 bg-violet-500/10' : 'border-slate-700/80 bg-slate-950/90'
-      }`}
-    >
-      <option value="" className="bg-slate-900">{allLabel}</option>
-      {options.map((o) => (
-        <option key={o.value} value={o.value} className="bg-slate-900">
-          {o.label}
-        </option>
-      ))}
-    </select>
-  </div>
-);
-
 export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
   spawns,
   selectedDexId,
   onSelect,
   onJumpToSpawnType,
   onJumpToPokemon,
+  onOpenBuilds,
   lang,
   t,
 }) => {
@@ -213,6 +186,7 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
         <PokemonDetailModal
           pokemon={selected}
           startOnSpecial
+          onOpenBuilds={onOpenBuilds}
           onClose={() => onSelect(null)}
           onTypeClick={(x) => {
             onSelect(null);
