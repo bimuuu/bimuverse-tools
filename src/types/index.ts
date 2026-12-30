@@ -554,6 +554,8 @@ export interface LegendaryEntry {
   level?: [number, number];
   /** Shiny chance, %. */
   shiny?: number;
+  /** Item that makes it shiny for certain, and the one it takes the place of. */
+  shinyItem?: [item: string, insteadOf: string];
   raid?: boolean;
   wild?: LegendarySpawn[];
   notes?: LocalText[];

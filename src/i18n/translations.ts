@@ -291,6 +291,8 @@ export interface Translations {
     shiny: (percent: number) => string;
     raid: string;
     raidNote: string;
+    shinyTitle: string;
+    shinyText: (item: string, insteadOf: string) => string;
     places: Record<'nightmare' | 'temple' | 'machine' | 'breed' | 'evolve', string>;
     dims: Record<LegendaryStructure['dim'], string>;
     /** Steps, in order. */
@@ -878,6 +880,8 @@ const th: Translations = {
     levels: (min, max) => (min === max ? `Lv. ${min}` : `Lv. ${min}-${max}`),
     shiny: (percent) => `โอกาส Shiny ${percent}%`,
     raid: "มีใน Raid Den",
+    shinyTitle: "อยากได้ตัว Shiny",
+    shinyText: (item, insteadOf) => `ใช้ ${item} แทน ${insteadOf} ได้ตัว Shiny แน่นอน`,
     raidNote: "อีกทาง: เป็นบอสที่สุ่มเจอใน Raid Den ได้ด้วย",
     places: { nightmare: "Newmoon Island (มิติฝันร้าย)", temple: "Temple of Sinnoh", machine: "Resurrection Machine", breed: "Pasture Block", evolve: "วิวัฒนาการ" },
     dims: { overworld: "Overworld", nether: "เนเธอร์", end: "The End", distortion: "Distortion World" },
@@ -1462,6 +1466,8 @@ const en: Translations = {
     levels: (min, max) => (min === max ? `Lv. ${min}` : `Lv. ${min}-${max}`),
     shiny: (percent) => `${percent}% shiny`,
     raid: "In Raid Dens",
+    shinyTitle: "Want a shiny?",
+    shinyText: (item, insteadOf) => `Use ${item} instead of ${insteadOf}: it is always shiny`,
     raidNote: "Another way: it can be the boss of a Raid Den",
     places: { nightmare: "Newmoon Island (Nightmare Dimension)", temple: "Temple of Sinnoh", machine: "Resurrection Machine", breed: "Pasture Block", evolve: "Evolution" },
     dims: { overworld: "Overworld", nether: "Nether", end: "The End", distortion: "Distortion World" },

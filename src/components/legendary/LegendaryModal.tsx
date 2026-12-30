@@ -1,5 +1,5 @@
 import React from 'react';
-import { BarChart3, Utensils } from 'lucide-react';
+import { BarChart3, Sparkles, Utensils } from 'lucide-react';
 import type { Language, LegendaryData, LegendaryEntry, LegendarySpawn, SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { WAY_STYLES, getLevels, getStructureBiomes } from '../../utils/legendary';
@@ -192,6 +192,19 @@ export const LegendaryModal: React.FC<LegendaryModalProps> = ({ pokemon, entry, 
             </li>
           ))}
         </ol>
+
+        {entry.shinyItem && (
+          <section className="rounded-xl border border-violet-500/35 bg-violet-500/10 p-3">
+            <h3 className="flex items-center gap-1.5 text-sm font-semibold text-violet-200">
+              <Sparkles className="h-4 w-4 shrink-0" />
+              {l.shinyTitle}
+            </h3>
+            <p className="mb-2 mt-1 text-sm text-slate-200">
+              {l.shinyText(data.items[entry.shinyItem[0]].en, data.items[entry.shinyItem[1]].en)}
+            </p>
+            <ItemGuide items={[[entry.shinyItem[0], 1]]} data={data} known={places} lang={lang} t={t} />
+          </section>
+        )}
 
         {notes.length > 0 && (
           <section className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3">
