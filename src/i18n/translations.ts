@@ -11,8 +11,10 @@ import type {
   LegendaryStructure,
   LegendaryWay,
   SummonAgain,
+  TrainerRole,
   MoveSource,
   NavGroup,
+  Region,
   PokemonCategory,
   PokemonType,
   SpawnFoodData,
@@ -32,6 +34,7 @@ export interface Translations {
   navFood: string;
   navShiny: string;
   navTrainers: string;
+  navJourney: string;
   navTypeChart: string;
 
   // Spawn Lookup Page
@@ -563,6 +566,50 @@ export interface Translations {
     notesTitle: string;
     notes: (rate: string) => string[];
   };
+  journey: {
+    title: string;
+    subtitle: string;
+    region: string;
+    regions: Record<Region, string>;
+    addon: string;
+    list: string;
+    progress: (done: number, total: number) => string;
+    saved: string;
+    states: Record<'next' | 'done' | 'later', string>;
+    stop: (n: number) => string;
+    roles: Record<TrainerRole, string>;
+    cap: string;
+    teamLevel: (level: number) => string;
+    beat: string;
+    beatUpTo: string;
+    beatName: (name: string) => string;
+    undo: string;
+    team: string;
+    findGym: string;
+    findLeague: string;
+    gymOf: (name: string) => string;
+    sameLeague: string;
+    inDimension: (dim: string) => string;
+    mapGuide: string;
+    before: string;
+    capRule: (cap: number) => string;
+    orderRule: string;
+    rewards: string;
+    rewardsMode: string;
+    badgeBox: (name: string) => string;
+    oneOf: (items: string[]) => string;
+    tm: (moves: string[]) => string;
+    anyTm: string;
+    legendaries: (region: string) => string;
+    finished: (region: string) => string;
+    finishedNext: (region: string) => string;
+    finishedAll: string;
+    goTo: (region: string) => string;
+    unlock: (region: string) => string;
+    unlockSteps: (champion: string, from: string, to: string, cap: number) => string[];
+    notesTitle: string;
+    notes: (above: number) => string[];
+  };
   about: {
     title: string;
     subtitle: string;
@@ -636,6 +683,7 @@ const th: Translations = {
   navFood: "อาหาร",
   navShiny: "หา Shiny",
   navTrainers: "เทรนเนอร์",
+  navJourney: "เส้นทาง",
   navTypeChart: "ตารางธาตุ",
 
   spawnTitle: "คลังโปเกม่อน & จุดเกิด",
@@ -1281,6 +1329,60 @@ const th: Translations = {
       "ตัวเลขอ่านจากไฟล์และโค้ดของ modpack ยังไม่ได้ทดลองในเกมจริง เซิร์ฟเวอร์อาจตั้งค่าไม่เหมือนกัน",
     ],
   },
+  journey: {
+    title: "เส้นทางการเล่น",
+    subtitle: "ดูว่าต้องสู้ใครต่อ ใช้เลเวลได้ถึงเท่าไร และไปหาที่ไหน",
+    region: "ภาค",
+    regions: { kanto: "Kanto", johto: "Johto", hoenn: "Hoenn", sinnoh: "Sinnoh" },
+    addon: "โหมดนี้มาจากส่วนเสริม Doctors AIO Series ไม่ใช่ของ COBBLEVERSE เปลี่ยนโหมดได้ที่ป้ายในยิม แล้วคุยกับ Trainer Association เพื่อเปลี่ยน series ให้ตรงกัน แต่การเปลี่ยนกลางทางจะเริ่มนับชัยชนะใหม่",
+    list: "ลำดับการสู้",
+    progress: (done, total) => `ชนะแล้ว ${done}/${total}`,
+    saved: "กดวงกลมเมื่อชนะ เว็บจะจำไว้ในเครื่องนี้",
+    states: { next: "คนถัดไป", done: "ชนะแล้ว", later: "ยังไม่ถึง" },
+    stop: (n) => `ลำดับที่ ${n}`,
+    roles: { gym: "หัวหน้ายิม", "elite-four": "จตุรเทพ", champion: "แชมเปี้ยน" },
+    cap: "Level Cap ของคุณ",
+    teamLevel: (level) => `ทีมคู่ต่อสู้สูงสุด Lv. ${level}`,
+    beat: "ชนะแล้ว ไปคนถัดไป",
+    beatUpTo: "ชนะถึงคนนี้แล้ว",
+    beatName: (name) => `ชนะ ${name} แล้ว`,
+    undo: "ยังไม่ชนะคนนี้",
+    team: "ดูทีม",
+    findGym: "หายิม",
+    findLeague: "หาลีก",
+    gymOf: (name) => `ยิมของ ${name}`,
+    sameLeague: "อยู่ในลีกเดียวกับคนก่อนหน้า",
+    inDimension: (dim) => `ต้องทำแผนที่ใน ${dim}`,
+    mapGuide: "ซื้อแผนที่ยิมจาก Map Guide ในหมู่บ้านบางแห่งก็ได้",
+    before: "ก่อนสู้",
+    capRule: (cap) => `ถ้าในทีมมีตัวที่เกิน Lv. ${cap} คู่ต่อสู้จะไม่ยอมสู้ด้วย`,
+    orderRule: "ต้องชนะทุกคนก่อนหน้าในภาคนี้ก่อน",
+    rewards: "รางวัลเมื่อชนะ",
+    badgeBox: (name) => `${name} (กล่องใส่เข็มกลัด)`,
+    rewardsMode: "รางวัลของโหมด Default โหมดนี้อาจได้ต่างไปเล็กน้อย",
+    oneOf: (items) => `หนึ่งใน: ${items.join(", ")}`,
+    tm: (moves) => (moves.length > 1 ? `TM หนึ่งใน: ${moves.join(", ")}` : `TM ${moves[0]}`),
+    anyTm: "TM แบบสุ่ม",
+    legendaries: (region) => `ตัวในตำนานที่หาได้ในภาค ${region}`,
+    finished: (region) => `จบภาค ${region} แล้ว`,
+    finishedNext: (region) => `ภาคต่อไปคือ ${region} ทำตามขั้นตอนด้านล่างเพื่อเปิดภาค`,
+    finishedAll: "ชนะครบทุกภาคที่มีใน modpack ตอนนี้แล้ว",
+    goTo: (region) => `ไปภาค ${region}`,
+    unlock: (region) => `วิธีเปิดภาค ${region}`,
+    unlockSteps: (champion, from, to, cap) => [
+      `ชนะแชมเปี้ยน ${champion} (${from})`,
+      "ปิดและเปิดโลกหรือเซิร์ฟเวอร์ใหม่ 1 ครั้ง ยิมใหม่จะเกิดในพื้นที่ที่ยังไม่เคยไป",
+      `คุยกับ Trainer Association ใน ${from} League แล้วแลก Trainer Card เป็นของ ${to}`,
+      `Level Cap จะลดเหลือ Lv. ${cap} เตรียมทีมเลเวลต่ำไว้ด้วย ผู้เล่นคนอื่นไม่ได้รับผล`,
+    ],
+    notesTitle: "ข้อมูลมาจากไหน",
+    notes: (above) => [
+      `Level Cap = เลเวลสูงสุดในทีมของคนถัดไป +${above} แต่ไม่เกิน 100 ตามค่าที่ modpack ตั้งไว้`,
+      "ใน Hoenn สูตรนี้ได้ Lv. 26 สำหรับ Petra แต่หนังสือในเกมเขียนว่า 25",
+      "ถ้าลง mod เพิ่มที่ปรับเลเวลตอนสู้ อาจสู้ได้แม้มีตัวที่เกิน Level Cap",
+      "อ่านจากไฟล์และโค้ดของ modpack ยังไม่ได้ทดลองในเกมจริง เซิร์ฟเวอร์อาจตั้งค่าไม่เหมือนกัน",
+    ],
+  },
   about: {
     title: "ข้อมูลในเว็บนี้มาจากไหน",
     subtitle: "ส่วนใหญ่อ่านจากไฟล์ของ modpack COBBLEVERSE โดยตรง แต่บางส่วนมาจากส่วนเสริมที่ลงเพิ่มเอง",
@@ -1311,6 +1413,7 @@ const en: Translations = {
   navFood: "Food",
   navShiny: "Shiny",
   navTrainers: "Trainers",
+  navJourney: "Journey",
   navTypeChart: "Types",
 
   spawnTitle: "Pokémon Spawn Lookup",
@@ -1942,6 +2045,60 @@ const en: Translations = {
       "\"Best chance\" compares single tries. Some ways can be repeated faster even if each try is less likely",
       "You can still miss after that many tries, because every try is a new roll",
       "A shiny stays shiny when it evolves",
+      "Read from the modpack's files and code, not tested in the game. Servers may use other settings",
+    ],
+  },
+  journey: {
+    title: "Your Journey",
+    subtitle: "See who to battle next, how high your levels can go and where to find them",
+    region: "Region",
+    regions: { kanto: "Kanto", johto: "Johto", hoenn: "Hoenn", sinnoh: "Sinnoh" },
+    addon: "This mode comes from the Doctors AIO Series add-on, not from COBBLEVERSE. Switch modes at the signs in a gym, then talk to the Trainer Association to change your series to match. Changing midway starts your wins over",
+    list: "Battle order",
+    progress: (done, total) => `${done}/${total} beaten`,
+    saved: "Tick the circle when you win. It is remembered on this device",
+    states: { next: "Up next", done: "Beaten", later: "Not yet" },
+    stop: (n) => `No. ${n}`,
+    roles: { gym: "Gym Leader", "elite-four": "Elite Four", champion: "Champion" },
+    cap: "Your level cap",
+    teamLevel: (level) => `Their team goes up to Lv. ${level}`,
+    beat: "Beaten, show the next",
+    beatUpTo: "Beaten up to here",
+    beatName: (name) => `${name} is beaten`,
+    undo: "Not beaten yet",
+    team: "See the team",
+    findGym: "Find the gym",
+    findLeague: "Find the league",
+    gymOf: (name) => `${name}'s Gym`,
+    sameLeague: "In the same league as the one before",
+    inDimension: (dim) => `Make the map in ${dim}`,
+    mapGuide: "Map Guides in some villages sell gym maps too.",
+    before: "Before the battle",
+    capRule: (cap) => `They will not battle you with a Pokémon above Lv. ${cap} in your party`,
+    orderRule: "Everyone before them in this region has to be beaten first",
+    rewards: "Rewards for winning",
+    badgeBox: (name) => `${name} (a box for your badges)`,
+    rewardsMode: "Rewards of the Default mode. This mode may differ a little",
+    oneOf: (items) => `One of: ${items.join(", ")}`,
+    tm: (moves) => (moves.length > 1 ? `TM, one of: ${moves.join(", ")}` : `TM ${moves[0]}`),
+    anyTm: "A random TM",
+    legendaries: (region) => `Legendaries of ${region}`,
+    finished: (region) => `${region} is complete`,
+    finishedNext: (region) => `${region} comes next. Follow the steps below to open it`,
+    finishedAll: "You have beaten every region in the modpack so far",
+    goTo: (region) => `Go to ${region}`,
+    unlock: (region) => `How to open ${region}`,
+    unlockSteps: (champion, from, to, cap) => [
+      `Beat champion ${champion} (${from})`,
+      "Close and reopen the world or server once. New gyms appear in areas nobody has visited yet",
+      `Talk to the Trainer Association in the ${from} League and trade your Trainer Card for the ${to} one`,
+      `Your level cap drops to Lv. ${cap}, so have a low-level team ready. Other players are not affected`,
+    ],
+    notesTitle: "Where this comes from",
+    notes: (above) => [
+      `Level cap = the highest level in the next team +${above}, up to 100, as set by the modpack`,
+      "In Hoenn this gives Lv. 26 for Petra, while the book in the game says 25",
+      "With an extra mod that adjusts levels in battle, you may still be able to battle above the cap",
       "Read from the modpack's files and code, not tested in the game. Servers may use other settings",
     ],
   },

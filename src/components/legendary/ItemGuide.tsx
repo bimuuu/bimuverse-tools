@@ -6,7 +6,7 @@ import { getStructureBiomes } from '../../utils/legendary';
 
 interface ItemGuideProps {
   items: [item: string, count: number][];
-  data: LegendaryData;
+  data: Pick<LegendaryData, 'items' | 'structures'>;
   /** Structures already explained above, so they are not repeated. */
   known: string[];
   lang: Language;

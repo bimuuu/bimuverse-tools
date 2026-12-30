@@ -19,16 +19,18 @@ interface LegendaryPageProps {
   onOpenBuilds: (dexId: number, form?: string) => void;
   onOpenFood: (dexId: number, form?: string) => void;
   onOpenShiny: (dexId: number) => void;
+  /** Region to start with. */
+  initialRegion: LegendaryRegion | '';
   lang: Language;
   t: Translations;
 }
 
-export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDexId, onSelect, onJumpToSpawnType, onOpenBuilds, onOpenFood, onOpenShiny, lang, t }) => {
+export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDexId, onSelect, onJumpToSpawnType, onOpenBuilds, onOpenFood, onOpenShiny, initialRegion, lang, t }) => {
   const l = t.legendary;
   const { data, failed, retry } = useLegendary();
   const [search, setSearch] = useState('');
   const [way, setWay] = useState<LegendaryWay | ''>('');
-  const [region, setRegion] = useState<LegendaryRegion | ''>('');
+  const [region, setRegion] = useState<LegendaryRegion | ''>(initialRegion);
   const [statsId, setStatsId] = useState<number | null>(null);
 
   const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId, s])), [spawns]);

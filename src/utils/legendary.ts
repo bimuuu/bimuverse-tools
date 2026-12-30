@@ -49,7 +49,7 @@ export function getLevels(entry: LegendaryEntry): [number, number] | undefined {
   return [Math.min(...entry.wild.map((w) => w.level[0])), Math.max(...entry.wild.map((w) => w.level[1]))];
 }
 
-export const getStructureBiomes = (data: LegendaryData, id: string, lang: Language, t: Translations): string => {
+export const getStructureBiomes = (data: Pick<LegendaryData, 'structures'>, id: string, lang: Language, t: Translations): string => {
   const { biomes, dim } = data.structures[id];
   if (dim === 'distortion') return t.legendary.dims.distortion;
   const names = biomes.length ? biomes.map((b) => b[lang]).join(', ') : t.legendary.anyBiome;

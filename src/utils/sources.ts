@@ -39,7 +39,7 @@ export const ADDED_SOURCES: SourceText[] = [
       en: 'Teams of the Tough Gyms, Hell Mode, Tough Triples and Hell Mode Triples modes. Only the Default mode is the modpack’s own.',
       th: 'ทีมของโหมด Tough Gyms, Hell Mode, Tough Triples และ Hell Mode Triples ส่วนโหมด Default เท่านั้นที่เป็นของ modpack',
     },
-    pages: ['trainers', 'builds'],
+    pages: ['trainers', 'builds', 'journey'],
   },
   {
     name: 'Cobbleworkers',
@@ -90,14 +90,14 @@ export const PACK_SOURCES: SourceText[] = [
     files: ['datapack', 'loot', 'johto', 'hoenn', 'sinnoh'],
     url: MODPACK_URL,
     text: { en: 'The modpack’s own changes to Pokémon and rewards, and the places of the four regions.', th: 'ส่วนที่ modpack ปรับโปเกม่อนและของรางวัลเอง และสถานที่ของทั้ง 4 ภาค' },
-    pages: ['spawns', 'legendary', 'drops', 'food'],
+    pages: ['spawns', 'legendary', 'journey', 'drops', 'food'],
   },
   {
     name: 'COBBLEVERSE RCT datapack',
     files: ['trainers'],
     url: MODPACK_URL,
-    text: { en: 'Names of the trainers, and their teams in the Default mode.', th: 'ชื่อเทรนเนอร์ และทีมในโหมด Default' },
-    pages: ['trainers', 'builds'],
+    text: { en: 'Names of the trainers, their order and rewards, and their teams in the Default mode.', th: 'ชื่อเทรนเนอร์ ลำดับการสู้ ของรางวัล และทีมในโหมด Default' },
+    pages: ['trainers', 'builds', 'journey'],
   },
   {
     name: 'Mega Showdown + ZA Megas',
@@ -146,7 +146,7 @@ export const PACK_SOURCES: SourceText[] = [
     files: ['terralith'],
     url: 'https://modrinth.com/mod/terralith',
     text: { en: 'Extra biomes that come with Hoenn.', th: 'ไบโอมเพิ่มเติมที่มาพร้อมภาค Hoenn' },
-    pages: ['legendary'],
+    pages: ['legendary', 'journey'],
   },
   {
     name: 'Cobblemon Additions',

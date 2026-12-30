@@ -3,6 +3,7 @@ import {
   ChevronDown,
   Compass,
   Crown,
+  Flag,
   Grid3X3,
   Info,
   MessageSquare,
@@ -46,6 +47,7 @@ const GROUPS: { id: NavGroup; pages: Page[] }[] = [
   {
     id: "battle",
     pages: [
+      { id: "journey", icon: Flag, activeClass: "bg-indigo-400" },
       { id: "builds", icon: Wand2, activeClass: "bg-teal-400" },
       { id: "trainers", icon: Swords, activeClass: "bg-amber-500" },
       { id: "type-chart", icon: Grid3X3, activeClass: "bg-sky-500" },

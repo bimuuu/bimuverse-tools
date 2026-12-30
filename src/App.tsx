@@ -7,6 +7,7 @@ import type {
   Language,
   PageTab,
   PokemonType,
+  Region,
   SpawnEntry,
   TrainersDataset,
 } from "./types";
@@ -20,8 +21,14 @@ import { TrainerScoutingPage } from "./pages/TrainerScoutingPage";
 import { SpecialFormsPage } from "./pages/SpecialFormsPage";
 import { LegendaryPage } from "./pages/LegendaryPage";
 import { ShinyPage } from "./pages/ShinyPage";
+import { JourneyPage } from "./pages/JourneyPage";
 import { AboutPage } from "./pages/AboutPage";
 import { TypeChartPage } from "./pages/TypeChartPage";
+import {
+  readJourney,
+  saveJourney,
+  type JourneySelection,
+} from "./utils/journey";
 import {
   placeMember,
   readSelection,
@@ -44,6 +51,7 @@ export const App: React.FC = () => {
     if (tab === "drops") return "drops";
     if (tab === "food") return "food";
     if (tab === "shiny") return "shiny";
+    if (tab === "journey") return "journey";
     if (tab === "trainers") return "trainers";
     if (tab === "type-chart") return "type-chart";
     if (tab === "about") return "about";
@@ -77,6 +85,14 @@ export const App: React.FC = () => {
       ? Number(params.get("pokemon")) || null
       : null;
   });
+
+  // Filter the legendary page starts with, when opened from the journey
+  const [legendaryRegion, setLegendaryRegion] = useState<Region | "">("");
+
+  const [journey, setJourney] = useState<JourneySelection>(() =>
+    readJourney(new URLSearchParams(window.location.search)),
+  );
+  useEffect(() => saveJourney(journey), [journey]);
 
   const [shinyId, setShinyId] = useState<number | null>(() => {
     const params = new URLSearchParams(window.location.search);
@@ -147,6 +163,10 @@ export const App: React.FC = () => {
     if (activeTab === "shiny" && shinyId) {
       params.set("pokemon", String(shinyId));
     }
+    if (activeTab === "journey") {
+      params.set("region", journey.region);
+      if (journey.mode !== "default") params.set("mode", journey.mode);
+    }
     if (activeTab === "builds") {
       writeSelection(params, builds);
     }
@@ -165,7 +185,7 @@ export const App: React.FC = () => {
     }
     const nextUrl = `${window.location.pathname}?${params.toString()}`;
     window.history.replaceState(null, "", nextUrl);
-  }, [activeTab, spawnTypeFilter, spawnDetailId, formsDexId, legendaryId, shinyId, builds, drops, food, trainerId]);
+  }, [activeTab, spawnTypeFilter, spawnDetailId, formsDexId, legendaryId, shinyId, journey, builds, drops, food, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setSpawnTypeFilter(type);
@@ -218,7 +238,18 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0 });
   };
 
+  const handleBuildForTrainer = (id: string) =>
+    openBuilds((current) => ({
+      ...current,
+      trainerId: id,
+      foeForms: undefined,
+      level: undefined,
+      slot: null,
+      guest: undefined,
+    }));
+
   const handleOpenPage = (tab: PageTab) => {
+    setLegendaryRegion("");
     setActiveTab(tab);
     window.scrollTo({ top: 0 });
   };
@@ -273,6 +304,7 @@ export const App: React.FC = () => {
             spawns={typedSpawns}
             selectedDexId={legendaryId}
             onSelect={setLegendaryId}
+            initialRegion={legendaryRegion}
             onJumpToSpawnType={handleJumpToSpawnType}
             onOpenBuilds={handleBuildPokemon}
             onOpenFood={handleFindFood}
@@ -323,6 +355,24 @@ export const App: React.FC = () => {
             lang={lang}
             t={t}
           />
+        ) : activeTab === "journey" ? (
+          <JourneyPage
+            trainersData={typedTrainers}
+            selection={journey}
+            onChange={setJourney}
+            onOpenTrainer={(id) => {
+              setTrainerId(id);
+              handleOpenPage("trainers");
+            }}
+            onOpenBuilds={handleBuildForTrainer}
+            onOpenLegendaries={(region) => {
+              closeDetails();
+              handleOpenPage("legendary");
+              setLegendaryRegion(region);
+            }}
+            lang={lang}
+            t={t}
+          />
         ) : activeTab === "trainers" ? (
           <TrainerScoutingPage
             trainersData={typedTrainers}
@@ -331,16 +381,7 @@ export const App: React.FC = () => {
             onSelectTrainer={setTrainerId}
             onJumpToSpawnType={handleJumpToSpawnType}
             onJumpToPokemon={handleJumpToPokemon}
-            onOpenBuilds={(id) =>
-              openBuilds((current) => ({
-                ...current,
-                trainerId: id,
-                foeForms: undefined,
-                level: undefined,
-                slot: null,
-                guest: undefined,
-              }))
-            }
+            onOpenBuilds={handleBuildForTrainer}
             lang={lang}
             t={t}
           />

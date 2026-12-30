@@ -3,7 +3,7 @@ export type Language = 'th' | 'en';
 /** Menus of the header. */
 export type NavGroup = 'pokemon' | 'battle' | 'items';
 
-export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'shiny' | 'trainers' | 'type-chart' | 'about';
+export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'shiny' | 'journey' | 'trainers' | 'type-chart' | 'about';
 
 export type PokemonType =
   | 'normal'
@@ -596,4 +596,35 @@ export interface LegendaryData {
   items: Record<string, LegendaryItem>;
   /** Item that widens the search of the map tables. */
   seeker: string;
+}
+
+export interface JourneyStop {
+  name: string;
+  role: TrainerRole;
+  /** Key of `structures`. */
+  place: string;
+  /** Names of what the first win gives. */
+  items: string[];
+  oneOf?: string[];
+  /** Moves of which one comes as a TM. */
+  tms: string[];
+  /** Any of a long list of TMs. */
+  anyTm?: boolean;
+}
+
+export interface JourneyRegion {
+  id: Region;
+  /** In the order they have to be beaten. */
+  stops: JourneyStop[];
+  /** Level cap while this trainer is next. */
+  caps: Record<TrainerMode, number[]>;
+  /** Highest level in the trainer's team. */
+  levels: Record<TrainerMode, number[]>;
+}
+
+/** public/data/journey.json */
+export interface JourneyData extends Pick<LegendaryData, 'structures' | 'items' | 'seeker'> {
+  regions: JourneyRegion[];
+  /** Levels the cap is above the next team. */
+  above: number;
 }
