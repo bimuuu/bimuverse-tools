@@ -74,7 +74,7 @@ export const SpecialFormCard: React.FC<SpecialFormCardProps> = ({
                   key={form.label}
                   kind={form.kind === 'gmax' ? 'gmax' : 'mega'}
                   label={form.label}
-                  detail={form.gmaxMove?.name ?? form.item ?? (form.move ? t.requiresMove(form.move) : '')}
+                  detail={form.gmaxMove?.name ?? form.item ?? (form.move ? t.requiresMove(form.move) : t.formNoTrigger)}
                 >
                   {renderStats(form)}
                 </FormRow>

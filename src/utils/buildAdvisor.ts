@@ -9,6 +9,7 @@ import type {
   PokemonDetailForm,
   PokemonDetails,
   PokemonType,
+  SpecialForm,
   SpecialFormEntry,
   StatusMoveKind,
   TrainerPokemon,
@@ -62,6 +63,8 @@ export interface BuildInput {
   form: PokemonDetailForm;
   details: Pick<PokemonDetails, 'learnsets'>;
   special: SpecialFormEntry | null;
+  /** Mega or Primal form it fights in; `form` then has that form's types, stats and ability. */
+  transform?: SpecialForm;
   level: number;
   /** Skip TMs, tutors and egg moves. */
   levelMovesOnly: boolean;
@@ -220,7 +223,7 @@ function planStats(role: string | null, ids: string[], input: BuildInput) {
   const down: keyof BaseStats = slowOnPurpose && !wall ? 'spe' : mixed ? (base.def > base.spd ? 'spd' : 'def') : unused;
   const nature =
     Object.values(NATURES).find((n) => n.up === up && n.down === (down === up ? unused : down)) ?? NATURES.hardy;
-  return { plan, evs, nature: nature.name, attackStat };
+  return { plan, evs, nature: nature.name };
 }
 
 /** Item needs that a changed moveset may no longer meet. */
@@ -262,8 +265,10 @@ function itemFits(item: string, ids: string[], ability: string, input: BuildInpu
   }
 }
 
-function planItems(set: BattleSet | null, own: boolean, plan: StatPlan, attackStat: 'atk' | 'spa', planned: PlannedMove[], ability: string, input: BuildInput): string[] {
-  const { builds, id, special } = input;
+function planItems(set: BattleSet | null, own: boolean, plan: StatPlan, planned: PlannedMove[], ability: string, input: BuildInput): string[] {
+  const { builds, id, special, transform } = input;
+  // The item slot is taken.
+  if (transform?.item) return [norm(transform.item)];
   const ids = planned.map((m) => m.id);
   const evolves = Boolean(builds.evolvesTo[id]);
   const hasAttack = planned.some((m) => !m.kind && input.battle.moves[m.id].power);
@@ -277,9 +282,10 @@ function planItems(set: BattleSet | null, own: boolean, plan: StatPlan, attackSt
   const usable = (item: string) => Boolean(builds.items[item]?.sources.length) && itemFits(item, ids, ability, input);
   const top = [...new Set([...best, ...general])].filter(usable).slice(0, 3);
   // Mega Stones and own Z-Crystals change the whole plan, so they are offered on top.
-  const stone = special?.forms.find((f) => f.item && f.kind === 'mega' && !input.form.label && (f.baseStats?.[attackStat] ?? 0) > 0);
-  const stoneId = stone?.item && norm(stone.item);
-  return stoneId && builds.items[stoneId]?.sources.length ? [...top, stoneId] : top;
+  const stones = (special?.forms ?? [])
+    .filter((f) => f.item && f.kind === 'mega' && f.base?.label === input.form.label)
+    .map((f) => norm(f.item!));
+  return [...top, ...stones.filter((stone) => builds.items[stone]?.sources.length)];
 }
 
 function planBuild(set: BattleSet | null, borrowedFrom: string | undefined, learnable: Map<string, MoveOrigin>, input: BuildInput): Build {
@@ -314,6 +320,17 @@ function planBuild(set: BattleSet | null, borrowedFrom: string | undefined, lear
   return finishBuild(set, borrowedFrom, adapted, ids, ability, learnable, input);
 }
 
+/** Adds the move a transformation needs (Rayquaza's Dragon Ascent) in place of the closest one. */
+function withTransformMove(ids: string[], learnable: Map<string, MoveOrigin>, input: BuildInput, ability: string): string[] {
+  const needed = input.transform?.move && norm(input.transform.move);
+  if (!needed || ids.includes(needed) || !learnable.has(needed)) return [...ids];
+  const { battle } = input;
+  const typeOf = (id: string) => getAttackType(battle.moves[id], ability);
+  const attacks = ids.filter((id) => battle.moves[id].category !== 'status');
+  const replaced = attacks.find((id) => typeOf(id) === typeOf(needed)) ?? attacks[attacks.length - 1] ?? ids[ids.length - 1];
+  return ids.length < 4 ? [...ids, needed] : ids.map((id) => (id === replaced ? needed : id));
+}
+
 /** Works out items, nature and EVs for a moveset. */
 function finishBuild(
   set: BattleSet | null,
@@ -328,8 +345,8 @@ function finishBuild(
   const own = set !== null && !borrowedFrom;
   // Attacks first, own-type ones leading.
   const rank = (id: string) => (builds.traits[id]?.kind ? 2 : form.types.includes(getAttackType(input.battle.moves[id], ability)) ? 0 : 1);
-  const ids = [...moveIds].sort((a, b) => rank(a) - rank(b));
-  const { plan, evs, nature, attackStat } = planStats(set?.role ?? null, ids, input);
+  const ids = withTransformMove(moveIds, learnable, input, ability).sort((a, b) => rank(a) - rank(b));
+  const { plan, evs, nature } = planStats(set?.role ?? null, ids, input);
   const moves = describeMoves(ids, learnable, input, ability);
   return {
     set,
@@ -338,13 +355,23 @@ function finishBuild(
     adapted,
     moves,
     ability: ability ? { id: ability, hidden: form.hidden.includes(ability) } : null,
-    items: planItems(set, own, plan, attackStat, moves, ability, input),
-    tera: own ? set.tera?.[0] : undefined,
+    items: planItems(set, own, plan, moves, ability, input),
+    tera: own && !input.transform ? set.tera?.[0] : undefined,
     nature,
     evs,
     plan,
     stats: getActualStats(form.baseStats!, level, evs, NATURES[nature.toLowerCase()]),
   };
+}
+
+/** False when a set made for the normal form attacks with the side the transformation leaves weaker, e.g. Mega Charizard Y. */
+function suitsStats(set: BattleSet, { form, battle, builds }: BuildInput): boolean {
+  const { atk, spa } = form.baseStats!;
+  if (Math.abs(atk - spa) < 20) return true;
+  const count = (category: string) =>
+    set.moves.filter((id) => battle.moves[id]?.category === category && !builds.traits[id]?.fixed && !builds.traits[id]?.atkStat).length;
+  const [strong, weak] = atk > spa ? ['physical', 'special'] : ['special', 'physical'];
+  return count(strong) >= count(weak);
 }
 
 /** Suggested sets for a Pokémon at a level, most common first. */
@@ -359,9 +386,10 @@ export function getBuilds(input: BuildInput): Build[] {
   const candidates: { set: BattleSet | null; from?: string }[] = own
     ? own.map((set) => ({ set }))
     : (builds.evolvesTo[id] ?? []).flatMap((from) => builds.sets[from].map((set) => ({ set, from })));
+  const fitting = input.transform ? candidates.filter(({ set }) => !set || suitsStats(set, input)) : candidates;
   const result: Build[] = [];
   const seen = new Set<string>();
-  for (const { set, from } of candidates.length ? candidates : [{ set: null, from: undefined }]) {
+  for (const { set, from } of fitting.length ? fitting : [{ set: null, from: undefined }]) {
     const build = planBuild(set, from, learnable, input);
     const key = build.moves.map((m) => m.id).sort().join();
     if (seen.has(key)) continue;

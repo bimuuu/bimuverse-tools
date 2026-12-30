@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Check, LayoutGrid, Link2, Plus } from 'lucide-react';
+import { Check, LayoutGrid, Link2, Plus, Trash2, X } from 'lucide-react';
 import type { Translations } from '../../i18n/translations';
 import { TEAM_SIZE } from '../../utils/team';
 import { PokemonSprite } from '../TypeBadge';
@@ -14,6 +14,10 @@ interface TeamBarProps {
   /** Null: the overview is open. Undefined: something outside the team is shown. */
   slot: number | null | undefined;
   onSlot: (slot: number | null) => void;
+  onRemove: (index: number) => void;
+  onClear: () => void;
+  /** Set right after clearing. */
+  onUndoClear?: () => void;
   shared: boolean;
   onBackToMine: () => void;
   onKeepShared: () => void;
@@ -25,7 +29,7 @@ const button =
 const plain = 'border-slate-700 bg-slate-950/60 text-slate-300 hover:border-slate-500 hover:text-white';
 const active = 'border-teal-500/70 bg-teal-500/20 text-teal-100';
 
-export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, shared, onBackToMine, onKeepShared, t }) => {
+export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, onRemove, onClear, onUndoClear, shared, onBackToMine, onKeepShared, t }) => {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -54,6 +58,18 @@ export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, shared, on
             {team.length}/{TEAM_SIZE}
           </span>
         </h2>
+        {team.length > 0 && (
+          <button
+            type="button"
+            onClick={onClear}
+            aria-label={t.builds.clearTeam}
+            title={t.builds.clearTeam}
+            className={`${button} ${plain} hover:border-rose-500/60 hover:text-rose-200`}
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">{t.builds.clearTeam}</span>
+          </button>
+        )}
         <button type="button" onClick={copy} disabled={!team.length} aria-label={t.builds.copyLink} title={t.builds.copyLink} className={`${button} ${plain} disabled:cursor-default disabled:opacity-40`}>
           {copied ? <Check className="h-3.5 w-3.5" /> : <Link2 className="h-3.5 w-3.5" />}
           <span aria-live="polite" className={copied ? '' : 'hidden sm:inline'}>{copied ? t.builds.copied : t.builds.copyLink}</span>
@@ -63,13 +79,21 @@ export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, shared, on
           {t.builds.overview}
         </button>
       </div>
+      {onUndoClear && (
+        <div role="status" className="mb-3 flex items-center justify-between gap-2 rounded-xl border border-slate-700 bg-slate-950/60 py-1.5 pl-3 pr-1.5 text-xs text-slate-200">
+          {t.builds.teamCleared}
+          <button type="button" onClick={onUndoClear} className={`${button} ${plain}`}>
+            {t.builds.undo}
+          </button>
+        </div>
+      )}
       <ul className="grid grid-cols-3 gap-2 sm:grid-cols-6">
         {Array.from({ length: TEAM_SIZE }, (_, i) => {
           const mon = team[i];
           // Every empty box adds to the next free position.
           const selected = slot === i;
           return (
-            <li key={i}>
+            <li key={i} className="relative">
               <button
                 type="button"
                 aria-pressed={selected}
@@ -95,6 +119,19 @@ export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, shared, on
                   </span>
                 )}
               </button>
+              {mon && (
+                <button
+                  type="button"
+                  onClick={() => onRemove(i)}
+                  aria-label={`${t.builds.removeFromTeam}: ${mon.name}`}
+                  title={t.builds.removeFromTeam}
+                  className="group absolute right-0 top-0 flex h-9 w-9 items-center justify-center rounded-xl cursor-pointer"
+                >
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full border border-slate-700 bg-slate-900 text-slate-300 transition-colors group-hover:border-rose-500/60 group-hover:bg-rose-500/20 group-hover:text-rose-200">
+                    <X className="h-3.5 w-3.5" />
+                  </span>
+                </button>
+              )}
             </li>
           );
         })}

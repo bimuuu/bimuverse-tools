@@ -121,6 +121,7 @@ export interface Translations {
   formsGeneralTitle: string;
   formsGeneralItems: string[];
   requiresLabel: string;
+  formNoTrigger: string;
   requiresMove: (move: string) => string;
   onlyFormsLabel: string;
   comparedWith: (form: string) => string;
@@ -228,6 +229,15 @@ export interface Translations {
     addToTeam: string;
     emptySlot: string;
     removeFromTeam: string;
+    clearTeam: string;
+    teamCleared: string;
+    undo: string;
+    transformNote: (label: string, needs: string, delta: string) => string;
+    powersTitle: string;
+    powersHint: string;
+    gmaxTurns: string;
+    zReady: (move: string) => string;
+    zNeeds: (move: string) => string;
     copyLink: string;
     copied: string;
     sharedTeam: string;
@@ -508,6 +518,7 @@ const th: Translations = {
     "Z-Move ตามธาตุ: ถือ Z-Crystal ที่ธาตุตรงกับท่าที่มี",
   ],
   requiresLabel: "ต้องใช้",
+  formNoTrigger: "ไม่พบวิธีแปลงร่างใน modpack",
   requiresMove: (move) => `ท่า ${move}`,
   onlyFormsLabel: "เฉพาะ",
   comparedWith: (form) => `เทียบกับร่าง ${form}`,
@@ -624,6 +635,15 @@ const th: Translations = {
     addToTeam: "เพิ่มเข้าทีม",
     emptySlot: "เพิ่ม",
     removeFromTeam: "เอาออกจากทีม",
+    clearTeam: "ล้างทีม",
+    teamCleared: "ล้างทีมแล้ว",
+    undo: "เลิกทำ",
+    transformNote: (label, needs, delta) => `เซ็ตนี้คิดจากร่าง ${label}: ใช้ ${needs} แปลงร่างระหว่างสู้ ค่าพลังรวม ${delta}`,
+    powersTitle: "พลังพิเศษเฉพาะตัว",
+    powersHint: "ไม่ได้รวมในผลคำนวณการเจอศัตรู",
+    gmaxTurns: "HP ×1.5 ถึง ×2 นาน 3 เทิร์น ต้องอยู่ใกล้ Power Spot",
+    zReady: (move) => `มีท่า ${move} ในเซ็ตนี้แล้ว`,
+    zNeeds: (move) => `ต้องใส่ท่า ${move} แทนท่าใดท่าหนึ่งในเซ็ตนี้`,
     copyLink: "คัดลอกลิงก์ทีม",
     copied: "คัดลอกแล้ว",
     sharedTeam: "ทีมนี้มาจากลิงก์ ทีมเดิมของคุณยังอยู่",
@@ -901,6 +921,7 @@ const en: Translations = {
     "Type Z-Move: hold a Z-Crystal matching the type of a known move",
   ],
   requiresLabel: "Requires",
+  formNoTrigger: "No way to get it found in the modpack",
   requiresMove: (move) => `${move} (move)`,
   onlyFormsLabel: "Only",
   comparedWith: (form) => `compared with ${form}`,
@@ -1017,6 +1038,15 @@ const en: Translations = {
     addToTeam: "Add to team",
     emptySlot: "Add",
     removeFromTeam: "Remove from team",
+    clearTeam: "Clear team",
+    teamCleared: "Team cleared",
+    undo: "Undo",
+    transformNote: (label, needs, delta) => `Based on the ${label} form: transform in battle with ${needs}, base stats ${delta}`,
+    powersTitle: "Signature powers",
+    powersHint: "Not counted in the matchups",
+    gmaxTurns: "HP ×1.5 to ×2 for 3 turns, near a Power Spot",
+    zReady: (move) => `${move} is already in this set`,
+    zNeeds: (move) => `Needs ${move} in place of one of this set's moves`,
     copyLink: "Copy team link",
     copied: "Copied",
     sharedTeam: "This team came from a link. Your own team is still saved.",

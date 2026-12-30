@@ -1,5 +1,5 @@
 import specialFormsJson from '../data/special-forms.json';
-import type { SpecialFormEntry } from '../types';
+import type { SpecialForm, SpecialFormEntry } from '../types';
 
 const DATA = specialFormsJson as unknown as Record<string, SpecialFormEntry>;
 
@@ -10,6 +10,10 @@ export const SPECIAL_FORM_FILTERS: SpecialFormFilter[] = ['mega', 'gmax', 'zmove
 export function getSpecialForms(dexId: number | null | undefined): SpecialFormEntry | null {
   return dexId ? DATA[String(dexId)] ?? null : null;
 }
+
+/** Mega, Primal and Ultra forms that can be used in battle: they replace the stats for the rest of the fight. */
+export const getTransforms = (entry: SpecialFormEntry | null): SpecialForm[] =>
+  (entry?.forms ?? []).filter((f) => f.kind !== 'gmax' && f.baseStats && (f.item || f.move));
 
 /** Primal and Ultra count with Mega: all three replace the base stats. */
 export function countSpecialForms(entry: SpecialFormEntry | null, filter: SpecialFormFilter): number {

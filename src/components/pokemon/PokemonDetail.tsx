@@ -6,18 +6,19 @@ import type {
   Language,
   PokemonDetailForm,
   PokemonType,
-  SignatureZMove,
   SpawnEntry,
   SpecialFormEntry,
 } from '../../types';
 import type { Translations } from '../../i18n/translations';
-import { formatBoosts, formatDelta } from '../../utils/battleForms';
+import { formatDelta } from '../../utils/battleForms';
 import { formatBattleTermName, getThaiEffect } from '../../utils/battleTerms';
 import { useBattleData, usePokemonDetails } from '../../utils/pokemonDetails';
+import { getTransforms } from '../../utils/specialForms';
 import { getBaseStatTotal, getStatRange } from '../../utils/statSummary';
 import { getDefensiveMatchupTiers } from '../../utils/typeEffectiveness';
 import { PokemonSprite, TypeBadge } from '../TypeBadge';
 import { PokemonMoves } from './PokemonMoves';
+import { ZMoveRow } from './ZMoveRow';
 
 interface PokemonDetailProps {
   pokemon: SpawnEntry;
@@ -55,39 +56,6 @@ const Requirement: React.FC<{ label: string; children: React.ReactNode }> = ({ l
   <div className="rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-2">
     <div className="text-[11px] text-slate-400">{label}</div>
     <div className="mt-0.5 text-sm font-semibold text-amber-200">{children}</div>
-  </div>
-);
-
-const ZMoveRow: React.FC<{ z: SignatureZMove; t: Translations }> = ({ z, t }) => (
-  <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-3 text-sm">
-    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-      <span className="text-slate-300">{z.from}</span>
-      <span className="text-slate-500" aria-hidden="true">→</span>
-      <span className="font-bold text-amber-200">{z.name}</span>
-      <TypeBadge type={z.type} label={t.typeNames[z.type]} />
-    </div>
-    <div className="mt-1.5 text-slate-300">
-      {z.zPower !== undefined ? (
-        <>
-          {t.zPowerLabel}: <span className="font-mono">{z.power}</span> →{' '}
-          <span className="font-mono font-bold text-emerald-400">
-            {z.zPower} ({formatDelta(z.zPower - (z.power ?? 0))})
-          </span>
-        </>
-      ) : z.boost ? (
-        <span className="text-emerald-400">{formatBoosts(z.boost, t)}</span>
-      ) : (
-        <span className="text-emerald-400">{t.zFixedDamage}</span>
-      )}
-    </div>
-    <div className="mt-1.5 text-xs text-slate-400">
-      {t.requiresLabel}: <span className="font-semibold text-amber-200">{z.item}</span>
-      {z.onlyForms && (
-        <>
-          {' '}· {t.onlyFormsLabel}: {z.onlyForms.join(', ')}
-        </>
-      )}
-    </div>
   </div>
 );
 
@@ -204,7 +172,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
           {pokemon.dexId && (
             <button
               type="button"
-              onClick={() => onOpenBuilds(pokemon.dexId!, variant.label)}
+              onClick={() => onOpenBuilds(pokemon.dexId!, form && getTransforms(special).includes(form) ? form.label : variant.label)}
               className="mt-2 inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-teal-500/50 bg-teal-500/15 px-2.5 text-xs font-semibold text-teal-100 hover:bg-teal-500/25 cursor-pointer"
             >
               <Wand2 className="h-3.5 w-3.5" />
@@ -296,7 +264,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
           {form && (
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <Requirement label={t.requiresLabel}>
-                {form.item ?? (form.move ? t.requiresMove(form.move) : 'Max Soup / Sweet Max Soup')}
+                {form.item ?? (form.move ? t.requiresMove(form.move) : form.kind === 'gmax' ? 'Max Soup / Sweet Max Soup' : t.formNoTrigger)}
               </Requirement>
               {form.gmaxMove && (
                 <Requirement label={t.gmaxMoveLabel}>

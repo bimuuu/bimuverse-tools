@@ -111,7 +111,7 @@ export interface SpecialForm {
   ability?: string;
   role?: string;
   sprite?: string;
-  /** What triggers it: a held item or a known move. Gigantamax has neither. */
+  /** What triggers it: a held item or a known move. Gigantamax has neither, nor do forms the modpack defines without a way to get them. */
   item?: string;
   move?: string;
   /** Set when it transforms from a form other than the normal one, e.g. Zygarde Complete. */
