@@ -5,6 +5,7 @@ import { BLOCK_GROUPS, getStructureName } from '../../i18n/spawnPlaces';
 import type { SpawnTarget, Spot } from '../../utils/spawnFood';
 import { formatShare, oneIn } from '../../utils/spawnFood';
 import { PokemonSprite, TypeBadge } from '../TypeBadge';
+import { Panel } from '../Panel';
 
 export const placeName = (data: SpawnPool, ref: number, lang: Language) => {
   const { id, kind, name, th } = data.refs[ref];
@@ -47,7 +48,7 @@ export const SpotCard: React.FC<{
 }> = ({ data, pokemon, target, spot, lang, t }) => {
   const biome = data.biomes[spot.place.biome];
   return (
-    <section className="flex flex-col gap-4 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 sm:flex-row sm:items-center">
+    <Panel as="section" className="flex flex-col gap-4 sm:flex-row sm:items-center">
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <PokemonSprite src={pokemon.sprite} alt="" className="h-16 w-16 shrink-0" />
         <div className="min-w-0">
@@ -85,6 +86,6 @@ export const SpotCard: React.FC<{
         <p className="text-2xl font-extrabold text-white">{formatShare(spot.chance)}</p>
         <p className="text-xs text-slate-400">{t.food.oneIn(oneIn(spot.chance))}</p>
       </div>
-    </section>
+    </Panel>
   );
 };

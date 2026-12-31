@@ -9,6 +9,7 @@ import { useSearchData } from '../../utils/pokemonDetails';
 import { hasThai } from '../../utils/searchName';
 import { PageIcon, describeEntry } from './SearchEntryLabel';
 import { clearRecent, getEntryPage, getIndex, getKey, getPokemonPages, readRecent, saveRecent, search } from '../../utils/search';
+import { LoadError } from '../LoadError';
 
 interface SearchDialogProps {
   onClose: () => void;
@@ -181,12 +182,7 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, lan
 
         <div ref={bodyRef} className="mt-2 space-y-5">
           {failed && (
-            <div role="alert" className="flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
-              {t.detailsFailed}
-              <button type="button" onClick={retry} className="min-h-10 sm:min-h-0 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer">
-                {t.retry}
-              </button>
-            </div>
+            <LoadError onRetry={retry} t={t} />
           )}
 
           {!text ? (

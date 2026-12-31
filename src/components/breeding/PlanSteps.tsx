@@ -8,6 +8,7 @@ import { getGemName } from '../../utils/moves';
 import { formatShare } from '../../utils/spawnFood';
 import { PokemonSprite } from '../TypeBadge';
 import { BreedingItem } from './BreedingItem';
+import { Panel } from '../Panel';
 
 interface PlanStepsProps {
   data: BreedingData;
@@ -71,7 +72,7 @@ export const PlanSteps: React.FC<PlanStepsProps> = ({ data, candidates, battle, 
   );
 
   return (
-    <section className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
+    <Panel as="section">
       <h2 className="text-base font-bold text-white">{b.planTitle}</h2>
       <ol className="mt-3 space-y-5">
         <Step n={++step} title={b.pairTitle}>
@@ -185,6 +186,6 @@ export const PlanSteps: React.FC<PlanStepsProps> = ({ data, candidates, battle, 
           </Step>
         )}
       </ol>
-    </section>
+    </Panel>
   );
 };

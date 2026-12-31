@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronDown, MapPin, RotateCcw, Search, Wand2 } from 'lucide-react';
+import { ChevronDown, MapPin, Search, Wand2 } from 'lucide-react';
 import type { BaseStats, BreedingSelection, Language, MoveInfo, MoveLearner, MovesData, PokemonType, SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { getThaiEffect } from '../../utils/battleTerms';
@@ -12,6 +12,8 @@ import { PokemonSprite, TypeBadge } from '../TypeBadge';
 import { LearnWay } from './LearnWay';
 import { MoveNumbers } from './MoveNumbers';
 import { PriorityBadge } from './PriorityBadge';
+import { ClearButton } from '../ClearButton';
+import { LoadError } from '../LoadError';
 
 interface MoveDetailProps {
   id: string;
@@ -107,12 +109,7 @@ export const MoveDetail: React.FC<MoveDetailProps> = ({ id, data, info, byDex, o
       </header>
 
       {failed ? (
-        <div role="alert" className="flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
-          {t.detailsFailed}
-          <button type="button" onClick={retry} className="min-h-10 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer sm:min-h-0">
-            {t.retry}
-          </button>
-        </div>
+        <LoadError onRetry={retry} t={t} />
       ) : !learners ? (
         <div role="status" aria-label={t.detailsLoading} className="h-96 animate-pulse rounded-2xl bg-slate-800/60" />
       ) : (
@@ -196,8 +193,7 @@ export const MoveDetail: React.FC<MoveDetailProps> = ({ id, data, info, byDex, o
                     <p role="status" className="text-sm text-slate-300">
                       {x.pokemonCount(new Set(shown.map((r) => r.dex)).size)}
                     </p>
-                    <button
-                      type="button"
+                    <ClearButton
                       onClick={() =>
                         change(() => {
                           setQuery('');
@@ -205,11 +201,9 @@ export const MoveDetail: React.FC<MoveDetailProps> = ({ id, data, info, byDex, o
                           setWay('');
                         })
                       }
-                      className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 text-xs font-semibold text-slate-200 hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer sm:min-h-9"
                     >
-                      <RotateCcw className="h-3.5 w-3.5" />
                       {x.clear}
-                    </button>
+                    </ClearButton>
                   </div>
                 )}
               </div>

@@ -1,5 +1,5 @@
 import React, { useDeferredValue, useMemo, useState } from 'react';
-import { CloudSun, Flame, Gauge, Globe, Heart, HeartPulse, Lock, RotateCcw, Search, Shield, ShieldOff, Skull, Swords, TrendingDown, TrendingUp, X, Zap, type LucideIcon } from 'lucide-react';
+import { CloudSun, Flame, Gauge, Globe, Heart, HeartPulse, Lock, Search, Shield, ShieldOff, Skull, Swords, TrendingDown, TrendingUp, X, Zap, type LucideIcon } from 'lucide-react';
 import type { AbilityGoal, BreedingSelection, Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { ABILITY_GOALS, ABILITY_SLOTS, countOwners, countSlots, getWorldEffect, type AbilitySlot } from '../utils/abilities';
@@ -11,6 +11,10 @@ import { hasThai, matchPokemon } from '../utils/searchName';
 import { AbilityDetail } from '../components/abilities/AbilityDetail';
 import { Modal } from '../components/Modal';
 import { PageNotes } from '../components/PageNotes';
+import { ClearButton } from '../components/ClearButton';
+import { LoadError } from '../components/LoadError';
+import { PageHeader } from '../components/PageHeader';
+import { Panel } from '../components/Panel';
 
 interface AbilitiesPageProps {
   spawns: SpawnEntry[];
@@ -77,12 +81,9 @@ export const AbilitiesPage: React.FC<AbilitiesPageProps> = ({ spawns, selectedId
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <div className="mb-4 sm:mb-6">
-        <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">{x.title}</h1>
-        <p className="mt-1 text-sm text-slate-400">{x.subtitle}</p>
-      </div>
+      <PageHeader title={x.title} subtitle={x.subtitle} className="mb-4 sm:mb-6" />
 
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg">
+      <Panel raised>
         <div className="relative">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-orange-300" />
           <input
@@ -133,15 +134,10 @@ export const AbilitiesPage: React.FC<AbilitiesPageProps> = ({ spawns, selectedId
             );
           })}
         </div>
-      </div>
+      </Panel>
 
       {failed ? (
-        <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
-          {t.detailsFailed}
-          <button type="button" onClick={() => [abilities, battle].forEach((s) => s.failed && s.retry())} className="min-h-10 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer sm:min-h-0">
-            {t.retry}
-          </button>
-        </div>
+        <LoadError onRetry={() => [abilities, battle].forEach((s) => s.failed && s.retry())} className="mt-4" t={t} />
       ) : !abilities.data || !battle.data ? (
         <div role="status" aria-label={t.detailsLoading} className="mt-4 h-96 animate-pulse rounded-2xl bg-slate-800/60" />
       ) : (
@@ -151,10 +147,7 @@ export const AbilitiesPage: React.FC<AbilitiesPageProps> = ({ spawns, selectedId
               {x.count(list.length)}
             </p>
             {filtered && (
-              <button type="button" onClick={clear} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 text-xs font-semibold text-slate-200 hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer sm:min-h-9">
-                <RotateCcw className="h-3.5 w-3.5" />
-                {t.movesPage.clear}
-              </button>
+              <ClearButton onClick={clear}>{t.movesPage.clear}</ClearButton>
             )}
           </div>
           {list.length === 0 && <NoResults query={text} title={x.none} t={t} />}
@@ -162,11 +155,12 @@ export const AbilitiesPage: React.FC<AbilitiesPageProps> = ({ spawns, selectedId
             {list.slice(0, visible).map(({ id, ability, info }) => {
               const counts = countSlots(ability.who);
               return (
-                <button
+                <Panel
+                  as="button"
                   key={id}
                   type="button"
                   onClick={() => onSelect(id)}
-                  className="flex flex-col rounded-2xl border border-slate-800 bg-slate-900/75 p-4 text-left transition-colors hover:border-orange-300/60 hover:bg-slate-900 cursor-pointer"
+                  className="flex flex-col text-left transition-colors hover:border-orange-300/60 hover:bg-slate-900 cursor-pointer"
                 >
                   <span className="flex w-full items-start justify-between gap-2">
                     <span className="min-w-0">
@@ -188,7 +182,7 @@ export const AbilitiesPage: React.FC<AbilitiesPageProps> = ({ spawns, selectedId
                       </span>
                     ))}
                   </span>
-                </button>
+                </Panel>
               );
             })}
           </div>

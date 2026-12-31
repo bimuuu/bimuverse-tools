@@ -5,6 +5,7 @@ import type { Translations } from '../../i18n/translations';
 import { formatShare, formatTimes, oneIn, type Dish, type FoodOption } from '../../utils/spawnFood';
 
 import { ItemIcon } from '../items/ItemIcon';
+import { Panel } from '../Panel';
 
 interface FoodCardProps {
   data: SpawnFoodData;
@@ -74,7 +75,7 @@ export const FoodCard: React.FC<FoodCardProps> = ({ data, option, base, badges, 
   const f = t.food;
   const attracted = 1 - (1 - option.chance) ** data.rules.snackSpawns;
   return (
-    <article className={`flex flex-col gap-3 rounded-2xl border bg-slate-900/75 p-4 ${badges ? 'border-pink-400/50' : 'border-slate-800'}`}>
+    <Panel as="article" border={badges ? 'border border-pink-400/50' : undefined} className="flex flex-col gap-3">
       <div className="flex min-h-6 flex-wrap items-center gap-1.5 text-xs font-semibold">
         {badges?.map((badge) => (
           <span key={badge} className="rounded-lg bg-pink-400 px-2 py-0.5 text-slate-950">
@@ -123,6 +124,6 @@ export const FoodCard: React.FC<FoodCardProps> = ({ data, option, base, badges, 
         <ChevronDown className={`h-4 w-4 transition-transform ${expanded ? 'rotate-180' : ''}`} />
       </button>
       {expanded && option.dishes.map((dish) => <DishParts key={dish.item} data={data} dish={dish} lang={lang} t={t} />)}
-    </article>
+    </Panel>
   );
 };

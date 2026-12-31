@@ -4,6 +4,7 @@ import type { EvolutionStep, EvolutionTarget, EvolutionWay, PokemonType } from '
 import { describeWay, getBiomeNames, getLookName, getStepItems, type WayTexts } from '../../utils/evolutionWays';
 import { BreedingItem } from '../breeding/BreedingItem';
 import { PokemonSprite } from '../TypeBadge';
+import { Panel } from '../Panel';
 
 export interface StepTexts extends WayTexts {
   spriteOf: (target: EvolutionTarget) => string;
@@ -64,7 +65,7 @@ export const EvolutionStepCard: React.FC<EvolutionStepCardProps> = ({ step, text
   const groups = [...new Set(step.looks?.map(([group]) => group))];
   const items = compact ? [] : getStepItems(data, step);
   return (
-    <article className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
+    <Panel as="article" className="flex flex-col gap-3">
       <div className="grid grid-cols-[1fr_auto_1fr] items-stretch gap-2">
         <Side target={step.from} texts={texts} current={step.from[0] === current} onSelect={onSelect} />
         <ArrowRight className="h-5 w-5 self-center text-cyan-300" aria-hidden />
@@ -135,6 +136,6 @@ export const EvolutionStepCard: React.FC<EvolutionStepCardProps> = ({ step, text
           ))}
         </div>
       )}
-    </article>
+    </Panel>
   );
 };

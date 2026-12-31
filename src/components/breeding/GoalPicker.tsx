@@ -5,6 +5,7 @@ import type { Translations } from '../../i18n/translations';
 import { getUsefulIvs, MAX_MOVES, STATS, type BreedingPlan } from '../../utils/breeding';
 import { NATURES } from '../../utils/damage';
 import { FilterSelect } from '../FilterSelect';
+import { Panel } from '../Panel';
 
 interface GoalPickerProps {
   plan: BreedingPlan;
@@ -59,7 +60,7 @@ export const GoalPicker: React.FC<GoalPickerProps> = ({ plan, selection, onChang
   const showMoves = hasMoves && movesOpen;
 
   return (
-    <section className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
+    <Panel as="section">
       <h2 className="text-base font-bold text-white">{b.goals}</h2>
       <p className="mt-0.5 text-xs text-slate-400">{b.goalsHint}</p>
       <div className="mt-3 grid grid-cols-1 items-start gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
@@ -116,6 +117,6 @@ export const GoalPicker: React.FC<GoalPickerProps> = ({ plan, selection, onChang
           </Goal>
         </div>
       </div>
-    </section>
+    </Panel>
   );
 };

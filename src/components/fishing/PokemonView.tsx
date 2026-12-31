@@ -1,5 +1,5 @@
 import React, { useContext, useMemo, useState } from 'react';
-import { ArrowUpRight, MapPin, PackageSearch, RotateCcw } from 'lucide-react';
+import { ArrowUpRight, MapPin, PackageSearch } from 'lucide-react';
 import type { SpawnEntry } from '../../types';
 import { LEVELS, getBaitPicks, getCatchSeconds, getChanceWith, getFishSpots, getRod, type BaitPick, type FishSpot } from '../../utils/fishing';
 import { OpenItemContext } from '../../utils/openItem';
@@ -10,6 +10,8 @@ import { ItemIcon } from '../items/ItemIcon';
 import { PokemonSprite, TypeBadge } from '../TypeBadge';
 import type { FishingViewProps } from './PlaceView';
 import { RodPicker } from './RodPicker';
+import { ClearButton } from '../ClearButton';
+import { Panel } from '../Panel';
 
 interface PokemonViewProps extends FishingViewProps {
   onOpenSpawn: (name: string) => void;
@@ -33,7 +35,7 @@ export const PokemonView: React.FC<PokemonViewProps> = (props) => {
 
   return (
     <>
-      <div className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg sm:flex-row sm:items-end">
+      <Panel raised className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="w-full sm:w-80">
           <PokemonPicker spawns={fished} label={x.pick} selected={pokemon} onSelect={select} t={t} />
         </div>
@@ -55,16 +57,9 @@ export const PokemonView: React.FC<PokemonViewProps> = (props) => {
           </div>
         )}
         {selection.dexId && (
-          <button
-            type="button"
-            onClick={() => onChange({ view: 'pokemon', lure: selection.lure, luck: selection.luck })}
-            className="inline-flex min-h-10 w-fit items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer sm:ml-auto sm:min-h-9"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            {x.clear}
-          </button>
+          <ClearButton onClick={() => onChange({ view: 'pokemon', lure: selection.lure, luck: selection.luck })} className="w-fit sm:ml-auto">{x.clear}</ClearButton>
         )}
-      </div>
+      </Panel>
 
       {pokemon && target ? (
         <Answer key={`${pokemon.dexId}|${target.key}`} {...props} pokemon={pokemon} target={target} />
@@ -135,7 +130,7 @@ const Answer: React.FC<PokemonViewProps & { pokemon: SpawnEntry; target: SpawnTa
   return (
     <>
       <div className="mt-4 grid grid-cols-1 items-start gap-4 lg:grid-cols-[7fr_5fr]">
-        <section aria-label={pokemon.name} className="rounded-2xl border-2 border-sky-400/50 bg-slate-900/75 p-4">
+        <Panel as="section" aria-label={pokemon.name} border="border-2 border-sky-400/50">
           <div className="flex items-center gap-3">
             <PokemonSprite src={pokemon.sprite} alt="" className="h-16 w-16 shrink-0" />
             <div className="min-w-0 flex-1">
@@ -182,7 +177,7 @@ const Answer: React.FC<PokemonViewProps & { pokemon: SpawnEntry; target: SpawnTa
               </div>
             </div>
           </div>
-        </section>
+        </Panel>
         <RodPicker selection={selection} onChange={(next) => onChange({ ...next, spot: spot.key })} hints={{ lure: withLure.map(show), luck: withLuck.map(show) }} best={withLure.indexOf(Math.min(...withLure))} t={t} />
       </div>
 
@@ -258,7 +253,7 @@ const BaitCard: React.FC<{ pick: BaitPick; base: number; name: (id: string) => s
     </button>
   );
   return (
-    <article className={`flex flex-col gap-3 rounded-2xl border bg-slate-900/75 p-4 ${pick.kind === 'easy' ? 'border-sky-400/50' : 'border-slate-800'}`}>
+    <Panel as="article" border={pick.kind === 'easy' ? 'border border-sky-400/50' : undefined} className="flex flex-col gap-3">
       <div className="flex items-start justify-between gap-3">
         <span className={`rounded-lg px-2 py-0.5 text-xs font-bold ${pick.kind === 'easy' ? 'bg-sky-400 text-slate-950' : pick.kind === 'best' ? 'bg-emerald-400 text-slate-950' : 'border border-amber-500/40 bg-amber-500/10 text-amber-200'}`}>{x.picks[pick.kind]}</span>
         <span className="text-right">
@@ -273,6 +268,6 @@ const BaitCard: React.FC<{ pick: BaitPick; base: number; name: (id: string) => s
         {direct ? x.direct : x.cook(poke.name)}
         {!direct && row(poke.id, poke.name)}
       </div>
-    </article>
+    </Panel>
   );
 };

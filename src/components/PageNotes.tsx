@@ -1,6 +1,7 @@
 import React from 'react';
 import { ChevronDown } from 'lucide-react';
 import type { Translations } from '../i18n/translations';
+import { Panel } from './Panel';
 
 /** Splits "Topic: text" so the topic can stand out. */
 function splitNote(note: string): [string, string] {
@@ -10,7 +11,7 @@ function splitNote(note: string): [string, string] {
 
 /** The short facts at the end of a page or window, folded away. Each note is "Topic: text" and gets a box of its own. */
 export const PageNotes: React.FC<{ notes: string[]; className?: string; t: Translations }> = ({ notes, className = '', t }) => (
-  <details className={`group @container rounded-2xl border border-slate-800 bg-slate-900/75 ${className}`}>
+  <Panel as="details" padding="" className={`group @container ${className}`}>
     <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-4 text-sm font-semibold text-slate-200 hover:text-white [&::-webkit-details-marker]:hidden">
       {t.notesTitle}
       <ChevronDown className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
@@ -26,5 +27,5 @@ export const PageNotes: React.FC<{ notes: string[]; className?: string; t: Trans
         );
       })}
     </ul>
-  </details>
+  </Panel>
 );

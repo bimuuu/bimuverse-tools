@@ -3,6 +3,7 @@ import { DoorOpen } from 'lucide-react';
 import type { JourneyData, Region } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { REGIONS } from '../../utils/journey';
+import { Panel } from '../Panel';
 
 interface UnlockGuideProps {
   data: JourneyData;
@@ -19,7 +20,7 @@ export const UnlockGuide: React.FC<UnlockGuideProps> = ({ data, region, cap, t }
   const before = data.regions[REGIONS.indexOf(region) - 1];
   const champion = before.stops[before.stops.length - 1];
   return (
-    <section className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
+    <Panel as="section">
       <h3 className="flex items-center gap-2 text-base font-bold text-white">
         <DoorOpen className="h-5 w-5 shrink-0 text-indigo-300" />
         {j.unlock(names[region])}
@@ -34,6 +35,6 @@ export const UnlockGuide: React.FC<UnlockGuideProps> = ({ data, region, cap, t }
           </li>
         ))}
       </ol>
-    </section>
+    </Panel>
   );
 };

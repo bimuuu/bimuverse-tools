@@ -5,6 +5,7 @@ import type { Translations } from '../../i18n/translations';
 import { formatBattleTermName } from '../../utils/battleTerms';
 import type { BreedingPlan, Partner } from '../../utils/breeding';
 import { PokemonSprite } from '../TypeBadge';
+import { Panel } from '../Panel';
 
 interface PartnerListProps {
   plan: BreedingPlan;
@@ -28,7 +29,7 @@ export const PartnerList: React.FC<PartnerListProps> = ({ plan, partners, battle
   if (plan.dittoOnly) return null;
 
   return (
-    <section className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
+    <Panel as="section">
       <h2 className="text-base font-bold text-white">{b.partnersTitle}</h2>
       <p className="mt-0.5 text-xs leading-relaxed text-slate-400">
         {b.partnersHint(plan.groups.map(groupName).join(', '))}
@@ -76,6 +77,6 @@ export const PartnerList: React.FC<PartnerListProps> = ({ plan, partners, battle
           {b.partnersMore(partners.length - shown)}
         </button>
       )}
-    </section>
+    </Panel>
   );
 };

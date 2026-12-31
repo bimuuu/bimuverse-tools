@@ -2,10 +2,11 @@ import React from 'react';
 import type { Translations } from '../../i18n/translations';
 import type { TeamTypes } from '../../utils/teamAdvisor';
 import { TypeBadge } from '../TypeBadge';
+import { Panel } from '../Panel';
 
 /** What the team is weak to and cannot hit well, when no opponent is chosen. */
 export const TeamTypesCard: React.FC<{ types: TeamTypes; teamSize: number; t: Translations }> = ({ types, teamSize, t }) => (
-  <section className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg sm:p-5">
+  <Panel as="section" raised className="sm:p-5">
     <h2 className="mb-3 text-base font-bold text-white">{t.builds.teamTypesTitle}</h2>
     <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
       <div>
@@ -40,5 +41,5 @@ export const TeamTypesCard: React.FC<{ types: TeamTypes; teamSize: number; t: Tr
         )}
       </div>
     </div>
-  </section>
+  </Panel>
 );

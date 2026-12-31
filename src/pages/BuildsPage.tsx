@@ -23,6 +23,9 @@ import { STATS } from '../utils/breeding';
 import { getBaseStatTotal } from '../utils/statSummary';
 import { loadTeam, placeMember, TEAM_SIZE, type BuildsSelection, type TeamMember } from '../utils/team';
 import { assignFoes, getOptions, getTeamTypes, type BuildOption, type RarityLimit } from '../utils/teamAdvisor';
+import { LoadError } from '../components/LoadError';
+import { PageHeader } from '../components/PageHeader';
+import { Panel } from '../components/Panel';
 
 interface BuildsPageProps {
   spawns: SpawnEntry[];
@@ -202,12 +205,9 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <div className="mb-6">
-        <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">{t.builds.title}</h1>
-        <p className="mt-1 text-sm text-slate-400">{t.builds.subtitle}</p>
-      </div>
+      <PageHeader title={t.builds.title} subtitle={t.builds.subtitle} />
 
-      <div className="mb-4 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg">
+      <Panel raised className="mb-4">
         <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-[minmax(0,2fr)_6rem_minmax(0,1.3fr)_minmax(0,2fr)]">
           <PokemonPicker
             spawns={spawns}
@@ -267,7 +267,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
           />
           {t.builds.levelMovesOnly}
         </label>
-      </div>
+      </Panel>
 
       <TeamBar
         team={team.map((m) => ({ name: nameOf(m), sprite: spriteOf(m) }))}
@@ -312,16 +312,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
       )}
 
       {failed ? (
-        <div role="alert" className="flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
-          {t.detailsFailed}
-          <button
-            type="button"
-            onClick={retry}
-            className="min-h-10 sm:min-h-0 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer"
-          >
-            {t.retry}
-          </button>
-        </div>
+        <LoadError onRetry={retry} t={t} />
       ) : shown && memberIndex !== null ? (
         evaluated[memberIndex] && battle.data && builds.data ? (
           <BuildResult
@@ -504,7 +495,7 @@ const BuildResult: React.FC<BuildResultProps> = ({
 
   return (
     <div className="flex flex-col gap-4">
-      <article className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg sm:p-5">
+      <Panel as="article" raised className="sm:p-5">
         <div className="mb-4 flex flex-wrap items-center gap-4">
           <div className="shrink-0 rounded-xl border border-slate-800 bg-slate-950/70 p-1">
             <BigSprite src={form.sprite ?? pokemon.sprite} className="h-24 w-24 sm:h-28 sm:w-28" />
@@ -638,7 +629,7 @@ const BuildResult: React.FC<BuildResultProps> = ({
             )}
           </>
         )}
-      </article>
+      </Panel>
 
       {trainer && foes && current && (
         <MatchupList

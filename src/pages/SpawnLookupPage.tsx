@@ -23,6 +23,9 @@ import { useFilter } from "../utils/pageFilters";
 import { BackToClose } from "../utils/pageHistory";
 import { FilterToggle } from "../components/FilterToggle";
 import { NoResults, SearchHints } from "../components/search/SearchHints";
+import { ClearButton } from "../components/ClearButton";
+import { PageHeader } from "../components/PageHeader";
+import { Panel } from "../components/Panel";
 
 interface SpawnLookupPageProps {
   spawns: SpawnEntry[];
@@ -175,15 +178,10 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       {/* Page Title */}
-      <div className="mb-6">
-        <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-          {t.spawnTitle}
-        </h1>
-        <p className="mt-1 text-sm text-slate-400">{t.spawnSubtitle}</p>
-      </div>
+      <PageHeader title={t.spawnTitle} subtitle={t.spawnSubtitle} />
 
       {/* Filter Bar */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg">
+      <Panel raised>
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end">
           {/* Search */}
           <div className="flex items-center gap-2 lg:w-64 lg:shrink-0">
@@ -455,14 +453,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
               </button>
             )}
 
-            <button
-              type="button"
-              onClick={resetAll}
-              className="ml-auto min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-xs font-semibold text-slate-200 transition-colors hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              {t.resetFilters}
-            </button>
+            <ClearButton onClick={resetAll} compact className="ml-auto">{t.resetFilters}</ClearButton>
           </div>
         )}
         <SearchHints
@@ -476,7 +467,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
           lang={lang}
           t={t}
         />
-      </div>
+      </Panel>
 
       {/* Count */}
       <div className="my-4 flex items-center justify-between text-xs font-medium text-slate-400">

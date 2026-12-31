@@ -6,6 +6,7 @@ import { formatMoney } from '../../utils/money';
 import { ItemIcon } from '../items/ItemIcon';
 import { OpenItemContext } from '../../utils/openItem';
 import { formatShare } from '../../utils/spawnFood';
+import { Panel } from '../Panel';
 
 interface BallTableProps {
   data: CatchingData;
@@ -45,7 +46,7 @@ export const BallTable: React.FC<BallTableProps> = ({ data, ranked, lang, t }) =
   );
 
   return (
-    <details className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
+    <Panel as="details">
       <summary className="cursor-pointer text-sm font-semibold text-slate-200">{c.allBalls}</summary>
       <ul className="-mx-2 mt-2 divide-y divide-slate-800/70">
         {sure.map((b) => row(b.id, b.name, c.needs.always, '100%', b.price, false))}
@@ -53,6 +54,6 @@ export const BallTable: React.FC<BallTableProps> = ({ data, ranked, lang, t }) =
       </ul>
       <p className="mt-3 text-xs text-slate-400">{c.sameAs(names(plain.map((r) => r.ball)))}</p>
       <p className="mt-1.5 text-xs text-slate-400">{c.sameStrong(names(same.filter((r) => r.ball.x > 1).map((r) => r.ball)))}</p>
-    </details>
+    </Panel>
   );
 };

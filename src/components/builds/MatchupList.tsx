@@ -8,6 +8,7 @@ import { applyForm, formatBoosts, getStatDelta, NORMAL_FORM, type Foe } from '..
 import { formatBattleTermName } from '../../utils/battleTerms';
 import { FormSwitcher } from '../trainer/FormSwitcher';
 import { TypeBadge } from '../TypeBadge';
+import { Panel } from '../Panel';
 
 const VERDICT_STYLES: Record<Verdict, string> = {
   good: 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200',
@@ -80,7 +81,7 @@ export const MatchupList: React.FC<MatchupListProps> = ({
   };
 
   return (
-    <section className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg sm:p-5">
+    <Panel as="section" raised className="sm:p-5">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-base font-bold text-white">{senders ? t.builds.teamMatchups(trainerName) : t.builds.matchups(trainerName)}</h2>
@@ -208,6 +209,6 @@ export const MatchupList: React.FC<MatchupListProps> = ({
           );
         })}
       </ul>
-    </section>
+    </Panel>
   );
 };

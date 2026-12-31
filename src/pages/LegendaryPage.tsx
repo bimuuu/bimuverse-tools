@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BarChart3, MapPin, Package, Repeat, RotateCcw, Route, Search, X } from 'lucide-react';
+import { BarChart3, MapPin, Package, Repeat, Route, Search, X } from 'lucide-react';
 import type { Language, LegendaryRegion, LegendaryWay, PokemonType, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { LEGENDARY_REGIONS, LEGENDARY_WAYS, WAY_STYLES, getLevels, getPlaceLabel } from '../utils/legendary';
@@ -12,6 +12,10 @@ import { PokemonDetailModal } from '../components/pokemon/PokemonDetailModal';
 import { useFilter } from '../utils/pageFilters';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
 import { BackToClose } from '../utils/pageHistory';
+import { ClearButton } from '../components/ClearButton';
+import { LoadError } from '../components/LoadError';
+import { PageHeader } from '../components/PageHeader';
+import { Panel } from '../components/Panel';
 
 interface LegendaryPageProps {
   spawns: SpawnEntry[];
@@ -53,12 +57,9 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <div className="mb-6">
-        <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">{l.title}</h1>
-        <p className="mt-1 text-sm text-slate-400">{l.subtitle}</p>
-      </div>
+      <PageHeader title={l.title} subtitle={l.subtitle} />
 
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg">
+      <Panel raised>
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end">
         <div className="relative w-full lg:w-80 lg:shrink-0">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -116,15 +117,10 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
           lang={lang}
           t={t}
         />
-      </div>
+      </Panel>
 
       {failed ? (
-        <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
-          {t.detailsFailed}
-          <button type="button" onClick={retry} className="min-h-10 sm:min-h-0 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer">
-            {t.retry}
-          </button>
-        </div>
+        <LoadError onRetry={retry} className="mt-4" t={t} />
       ) : !data ? (
         <div role="status" aria-label={t.detailsLoading} className="mt-4 grid animate-pulse grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 9 }, (_, i) => (
@@ -136,18 +132,16 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
           <div className="my-4 flex min-h-7 items-center justify-between gap-2 text-xs font-medium text-slate-400">
             <span>{l.count(Math.min(visibleCount, results.length), results.length)}</span>
             {hasFilters && (
-              <button
-                type="button"
+              <ClearButton
                 onClick={() => {
                   setSearch('');
                   setWay('');
                   setRegion('');
                 }}
-                className="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-semibold text-slate-200 transition-colors hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer"
+                compact
               >
-                <RotateCcw className="h-3.5 w-3.5" />
                 {t.resetFilters}
-              </button>
+              </ClearButton>
             )}
           </div>
 

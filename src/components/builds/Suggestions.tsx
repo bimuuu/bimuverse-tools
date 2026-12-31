@@ -17,6 +17,7 @@ import {
 } from '../../utils/teamAdvisor';
 import { FilterSelect } from '../FilterSelect';
 import { TypeBadge } from '../TypeBadge';
+import { Panel } from '../Panel';
 
 interface SuggestionsProps {
   team: (Fielded & { dexId: number; matchups: Matchup[] })[];
@@ -92,7 +93,7 @@ export const Suggestions: React.FC<SuggestionsProps> = ({
   };
 
   return (
-    <section className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg sm:p-5">
+    <Panel as="section" raised className="sm:p-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0 flex-1 basis-64">
           <h2 className="text-base font-bold text-white">{t.builds.suggestTitle}</h2>
@@ -188,6 +189,6 @@ export const Suggestions: React.FC<SuggestionsProps> = ({
           </ul>
         </>
       )}
-    </section>
+    </Panel>
   );
 };

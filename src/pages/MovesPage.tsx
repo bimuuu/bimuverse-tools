@@ -1,5 +1,5 @@
 import React, { useDeferredValue, useMemo, useState } from 'react';
-import { ArrowLeftRight, Bomb, CloudSun, Flame, Heart, Moon, RotateCcw, Search, Shield, Skull, TrendingDown, TrendingUp, X, Zap, ZapOff, type LucideIcon } from 'lucide-react';
+import { ArrowLeftRight, Bomb, CloudSun, Flame, Heart, Moon, Search, Shield, Skull, TrendingDown, TrendingUp, X, Zap, ZapOff, type LucideIcon } from 'lucide-react';
 import type { BreedingSelection, Language, MoveCategory, MoveGoal, PokemonType, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { getThaiEffect } from '../utils/battleTerms';
@@ -16,6 +16,10 @@ import { MoveDetail } from '../components/moves/MoveDetail';
 import { MoveNumbers } from '../components/moves/MoveNumbers';
 import { PriorityBadge } from '../components/moves/PriorityBadge';
 import { PageNotes } from '../components/PageNotes';
+import { ClearButton } from '../components/ClearButton';
+import { LoadError } from '../components/LoadError';
+import { PageHeader } from '../components/PageHeader';
+import { Panel } from '../components/Panel';
 
 interface MovesPageProps {
   spawns: SpawnEntry[];
@@ -120,12 +124,9 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <div className="mb-4 sm:mb-6">
-        <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">{x.title}</h1>
-        <p className="mt-1 text-sm text-slate-400">{x.subtitle}</p>
-      </div>
+      <PageHeader title={x.title} subtitle={x.subtitle} className="mb-4 sm:mb-6" />
 
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg">
+      <Panel raised>
         <div className="relative">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-green-300" />
           <input
@@ -190,15 +191,10 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
           <Choice label={t.moveCategoryLabel} value={category} options={CATEGORIES} names={t.moveCategories} onChange={(value) => change(() => setCategory(value))} t={t} />
           <Choice label={t.movePriorityLabel} value={order} options={MOVE_ORDERS} names={t.moveOrders} onChange={(value) => change(() => setOrder(value))} t={t} />
         </div>
-      </div>
+      </Panel>
 
       {failed ? (
-        <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
-          {t.detailsFailed}
-          <button type="button" onClick={() => [moves, battle].forEach((s) => s.failed && s.retry())} className="min-h-10 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer sm:min-h-0">
-            {t.retry}
-          </button>
-        </div>
+        <LoadError onRetry={() => [moves, battle].forEach((s) => s.failed && s.retry())} className="mt-4" t={t} />
       ) : !moves.data || !battle.data ? (
         <div role="status" aria-label={t.detailsLoading} className="mt-4 h-96 animate-pulse rounded-2xl bg-slate-800/60" />
       ) : (
@@ -208,10 +204,7 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
               {t.movesCount(list.length)}
             </p>
             {filtered && (
-              <button type="button" onClick={clear} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 text-xs font-semibold text-slate-200 hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer sm:min-h-9">
-                <RotateCcw className="h-3.5 w-3.5" />
-                {x.clear}
-              </button>
+              <ClearButton onClick={clear}>{x.clear}</ClearButton>
             )}
           </div>
           {list.length === 0 && <NoResults query={text} title={x.noMoves} t={t} />}
@@ -219,11 +212,12 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
             {list.slice(0, visible).map(({ id, move, info, chance }) => {
               const { icon: TypeIcon, tile } = TYPE_LOOKS[info.type];
               return (
-                <button
+                <Panel
+                  as="button"
                   key={id}
                   type="button"
                   onClick={() => onSelect(id)}
-                  className="relative flex flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/75 py-4 pl-5.5 pr-4 text-left transition-colors hover:border-green-400/60 hover:bg-slate-900 cursor-pointer"
+                  padding="py-4 pl-5.5 pr-4" className="relative flex flex-col overflow-hidden text-left transition-colors hover:border-green-400/60 hover:bg-slate-900 cursor-pointer"
                 >
                   <span aria-hidden className={`absolute inset-y-0 left-0 w-1.5 ${tile}`} />
                   <span className="flex w-full items-center gap-2.5">
@@ -242,7 +236,7 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
                   <MoveNumbers info={info} className="mt-2" t={t} />
                   <span className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-300">{(lang === 'th' && getThaiEffect('move', id)) || info.desc}</span>
                   <span className="mt-auto pt-3 text-xs font-semibold text-green-200">{x.learners(move.count)}</span>
-                </button>
+                </Panel>
               );
             })}
           </div>

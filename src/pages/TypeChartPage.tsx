@@ -13,6 +13,8 @@ import { PokemonSprite, TypeBadge } from "../components/TypeBadge";
 import { matchPokemon } from "../utils/searchName";
 import { useFilter } from "../utils/pageFilters";
 import { BackToClose } from "../utils/pageHistory";
+import { PageHeader } from "../components/PageHeader";
+import { Panel } from "../components/Panel";
 
 interface TypeChartPageProps {
   spawns: SpawnEntry[];
@@ -280,12 +282,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 flex flex-col gap-6">
       {/* Page Title + Full Chart Modal Trigger */}
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-            {t.typeChartTitle}
-          </h1>
-          <p className="mt-1 text-sm text-slate-400">{t.typeChartSubtitle}</p>
-        </div>
+        <PageHeader title={t.typeChartTitle} subtitle={t.typeChartSubtitle} className="" />
 
         <button
           type="button"
@@ -298,7 +295,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
       </div>
 
       {/* Main Type Calculator */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 sm:p-6 shadow-lg">
+      <Panel raised className="sm:p-6">
         {/* Header Row: Mode Title + Subtitle */}
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -545,7 +542,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
             </div>
           ))}
         </div>
-      </div>
+      </Panel>
 
       {/* 18x18 Matrix Modal */}
       {matrixOpen && <BackToClose onClose={() => setMatrixOpen(false)} />}

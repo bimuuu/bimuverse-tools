@@ -1,5 +1,5 @@
 import React, { useContext, useState } from 'react';
-import { Cherry, PackageSearch, RotateCcw } from 'lucide-react';
+import { Cherry, PackageSearch } from 'lucide-react';
 import type { Language, SpawnEntry, TrainingData, TrainingSelection } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { STATS } from '../../utils/breeding';
@@ -8,6 +8,8 @@ import { OpenBerryContext, OpenItemContext } from '../../utils/openItem';
 import { EV_KINDS, getAmount, getDefeats, getStat } from '../../utils/training';
 import { ItemIcon } from '../items/ItemIcon';
 import { TrainingSpots } from './TrainingSpots';
+import { ClearButton } from '../ClearButton';
+import { Panel } from '../Panel';
 
 interface EvPlannerProps {
   data: TrainingData;
@@ -22,7 +24,7 @@ interface EvPlannerProps {
 const AMOUNTS = [4, 100, 252];
 /** EVs one Pokémon can give in a stat; 0 stands for all the others. */
 const GIVEN = [3, 2, 1, 0];
-const CARD = 'flex items-center gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 text-left transition-colors hover:border-slate-700 hover:bg-slate-900 cursor-pointer';
+const CARD = 'flex items-center gap-3 text-left transition-colors hover:border-slate-700 hover:bg-slate-900 cursor-pointer';
 
 export const EvPlanner: React.FC<EvPlannerProps> = ({ data, spawns, selection, onChange, onJumpToPokemon, lang, t }) => {
   const x = t.training;
@@ -51,23 +53,21 @@ export const EvPlanner: React.FC<EvPlannerProps> = ({ data, spawns, selection, o
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg">
+      <Panel raised>
         <div className="mb-2 flex min-h-7 flex-wrap items-center justify-between gap-2">
           <p id="training-stats" className="text-sm font-semibold text-white">
             {plan ? x.planTitle(owner) : x.statLabel}
           </p>
           {changed && (
-            <button
-              type="button"
+            <ClearButton
               onClick={() => {
                 setText(null);
                 onChange({ from: selection.from, to: selection.to });
               }}
-              className="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-xs font-semibold text-slate-200 transition-colors hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer"
+              compact
             >
-              <RotateCcw className="h-3.5 w-3.5" />
               {plan ? x.clearPlan : t.resetFilters}
-            </button>
+            </ClearButton>
           )}
         </div>
         <div role="group" aria-labelledby="training-stats" className="grid grid-cols-3 gap-2 sm:grid-cols-6">
@@ -133,7 +133,7 @@ export const EvPlanner: React.FC<EvPlannerProps> = ({ data, spawns, selection, o
             </button>
           ))}
         </div>
-      </div>
+      </Panel>
 
       <section aria-labelledby="training-fights" className="rounded-2xl border-2 border-purple-400/50 bg-purple-400/5 p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -187,7 +187,7 @@ export const EvPlanner: React.FC<EvPlannerProps> = ({ data, spawns, selection, o
         </h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {kinds.map(({ id, item, count, price }) => (
-            <button key={id} type="button" onClick={() => openItem(id)} className={CARD}>
+            <Panel as="button" key={id} type="button" onClick={() => openItem(id)} className={CARD}>
               <ItemIcon id={id} className="h-11 w-11" />
               <span className="min-w-0">
                 <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -199,7 +199,7 @@ export const EvPlanner: React.FC<EvPlannerProps> = ({ data, spawns, selection, o
                 <span className="mt-0.5 block text-base font-extrabold tabular-nums text-emerald-300">{t.items.price(price)}</span>
                 <span className="block text-xs text-slate-400">{x.each(item.amount!, formatMoney(item.price!))}</span>
               </span>
-            </button>
+            </Panel>
           ))}
         </div>
       </section>
@@ -209,15 +209,15 @@ export const EvPlanner: React.FC<EvPlannerProps> = ({ data, spawns, selection, o
           {x.undoTitle}
         </h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <button type="button" onClick={() => openBerry(berry)} className={CARD}>
+          <Panel as="button" type="button" onClick={() => openBerry(berry)} className={CARD}>
             <ItemIcon id={berry} className="h-11 w-11" />
             <span className="min-w-0">
               <span className="block text-sm font-bold text-white">{data.items[berry].name}</span>
               <span className="block text-sm text-slate-300">{x.lowers(statName, data.items[berry].amount!)}</span>
             </span>
             <Cherry aria-hidden className="ml-auto h-4 w-4 shrink-0 text-blue-300" />
-          </button>
-          <button type="button" onClick={() => openItem(data.reset)} className={CARD}>
+          </Panel>
+          <Panel as="button" type="button" onClick={() => openItem(data.reset)} className={CARD}>
             <ItemIcon id={data.reset} className="h-11 w-11" />
             <span className="min-w-0">
               <span className="block text-sm font-bold text-white">{data.items[data.reset].name}</span>
@@ -226,7 +226,7 @@ export const EvPlanner: React.FC<EvPlannerProps> = ({ data, spawns, selection, o
               </span>
             </span>
             <PackageSearch aria-hidden className="ml-auto h-4 w-4 shrink-0 text-amber-200" />
-          </button>
+          </Panel>
         </div>
       </section>
     </div>

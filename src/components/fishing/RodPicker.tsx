@@ -2,6 +2,7 @@ import React from 'react';
 import type { FishingSelection } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { LEVELS } from '../../utils/fishing';
+import { Panel } from '../Panel';
 
 interface RodPickerProps {
   selection: FishingSelection;
@@ -17,7 +18,7 @@ interface RodPickerProps {
 export const RodPicker: React.FC<RodPickerProps> = ({ selection, onChange, hints, best, t }) => {
   const x = t.fishing;
   return (
-    <section aria-labelledby="fishing-rod" className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
+    <Panel as="section" aria-labelledby="fishing-rod">
       <h2 id="fishing-rod" className="text-base font-bold text-white">
         {x.myRod}
       </h2>
@@ -54,6 +55,6 @@ export const RodPicker: React.FC<RodPickerProps> = ({ selection, onChange, hints
           );
         })}
       </div>
-    </section>
+    </Panel>
   );
 };

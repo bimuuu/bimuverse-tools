@@ -9,6 +9,9 @@ import { BaitView } from '../components/fishing/BaitView';
 import { PlaceView } from '../components/fishing/PlaceView';
 import { PokemonView } from '../components/fishing/PokemonView';
 import { ItemIcon } from '../components/items/ItemIcon';
+import { LoadError } from '../components/LoadError';
+import { PageHeader } from '../components/PageHeader';
+import { Panel } from '../components/Panel';
 
 interface FishingPageProps {
   spawns: SpawnEntry[];
@@ -37,10 +40,7 @@ export const FishingPage: React.FC<FishingPageProps> = ({ spawns, selection, onC
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <div className="mb-4 sm:mb-6">
-        <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">{x.title}</h1>
-        <p className="mt-1 text-sm text-slate-400">{x.subtitle}</p>
-      </div>
+      <PageHeader title={x.title} subtitle={x.subtitle} className="mb-4 sm:mb-6" />
 
       <div role="group" aria-label={x.title} className="mb-4 grid grid-cols-3 gap-2 sm:gap-4">
         {VIEWS.map(([id, Icon]) => {
@@ -66,16 +66,7 @@ export const FishingPage: React.FC<FishingPageProps> = ({ spawns, selection, onC
       </div>
 
       {failed ? (
-        <div role="alert" className="flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
-          {t.detailsFailed}
-          <button
-            type="button"
-            onClick={() => [fishing, food].forEach((s) => s.failed && s.retry())}
-            className="min-h-10 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer sm:min-h-0"
-          >
-            {t.retry}
-          </button>
-        </div>
+        <LoadError onRetry={() => [fishing, food].forEach((s) => s.failed && s.retry())} t={t} />
       ) : !data || !food.data ? (
         <div role="status" aria-label={t.detailsLoading} className="h-96 animate-pulse rounded-2xl bg-slate-800/60" />
       ) : (
@@ -88,7 +79,7 @@ export const FishingPage: React.FC<FishingPageProps> = ({ spawns, selection, onC
             <BaitView data={data} spawns={food.data} selection={selection} onChange={onChange} lang={lang} t={t} />
           )}
 
-          <section aria-labelledby="fishing-start" className="mt-6 rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
+          <Panel as="section" aria-labelledby="fishing-start" className="mt-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 id="fishing-start" className="text-base font-bold text-white">
                 {x.startTitle}
@@ -111,7 +102,7 @@ export const FishingPage: React.FC<FishingPageProps> = ({ spawns, selection, onC
                 </li>
               ))}
             </ol>
-          </section>
+          </Panel>
           <PageNotes notes={x.notes(Math.round((1 - data.pokemon) * 100))} className="mt-4" t={t} />
         </>
       )}

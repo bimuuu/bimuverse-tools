@@ -5,6 +5,7 @@ import { formatBattleTermName } from '../../utils/battleTerms';
 import { formatChance, type JobGroup } from '../../utils/drops';
 import { ItemIcon } from '../items/ItemIcon';
 import { TypeBadge } from '../TypeBadge';
+import { Panel } from '../Panel';
 
 /** One thing a Pokémon can do in a pasture: what, who, how often. */
 export const PastureJobCard: React.FC<{
@@ -24,7 +25,7 @@ export const PastureJobCard: React.FC<{
   const label = needs.moves ? t.drops.needsMove(needs.moves.length) : needs.abilities ? t.drops.needsAbility : needs.species ? t.drops.needsSpecies : t.drops.needsType;
 
   return (
-    <article className="flex flex-col gap-2 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 text-sm">
+    <Panel as="article" className="flex flex-col gap-2 text-sm">
       <h3 className="font-bold text-white">{text.text[lang].name}</h3>
       {/* Room for two lines, so the rows below line up across cards. */}
       <p className="min-h-[2lh] leading-relaxed text-slate-300">{text.text[lang].does}</p>
@@ -54,6 +55,6 @@ export const PastureJobCard: React.FC<{
           </ul>
         </details>
       )}
-    </article>
+    </Panel>
   );
 };

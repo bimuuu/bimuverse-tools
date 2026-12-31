@@ -6,6 +6,7 @@ import { AGAIN_STYLES } from '../../utils/legendary';
 import { triesFor, type ShinyMethod } from '../../utils/shiny';
 import { formatShare } from '../../utils/spawnFood';
 import { ItemLine } from '../food/FoodCard';
+import { Panel } from '../Panel';
 
 interface ShinyMethodCardProps {
   data: ShinyData;
@@ -50,7 +51,7 @@ export const ShinyMethodCard: React.FC<ShinyMethodCardProps> = ({ data, method, 
   }[id]();
 
   return (
-    <article className={`flex flex-col gap-3 rounded-2xl border bg-slate-900/75 p-4 ${best ? 'border-yellow-300/50' : 'border-slate-800'}`}>
+    <Panel as="article" border={best ? 'border border-yellow-300/50' : undefined} className="flex flex-col gap-3">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           {best && <span className="mb-1.5 inline-block rounded-lg bg-yellow-300 px-2 py-0.5 text-xs font-semibold text-slate-950">{s.best}</span>}
@@ -142,6 +143,6 @@ export const ShinyMethodCard: React.FC<ShinyMethodCardProps> = ({ data, method, 
           {t.breeding.open}
         </button>
       )}
-    </article>
+    </Panel>
   );
 };

@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { ArrowUpRight, RotateCcw } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import type { CatchSelection, Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { PageNotes } from '../components/PageNotes';
@@ -12,6 +12,10 @@ import { PokemonSprite, TypeBadge } from '../components/TypeBadge';
 import { getAdvice, getConditions, getTarget, getTips, isOutleveled, rankBalls } from '../utils/catching';
 import { useCatching, usePokemonDetails } from '../utils/pokemonDetails';
 import { formatShare } from '../utils/spawnFood';
+import { ClearButton } from '../components/ClearButton';
+import { LoadError } from '../components/LoadError';
+import { PageHeader } from '../components/PageHeader';
+import { Panel } from '../components/Panel';
 
 interface CatchingPageProps {
   spawns: SpawnEntry[];
@@ -38,26 +42,16 @@ export const CatchingPage: React.FC<CatchingPageProps> = (props) => {
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <div className="mb-4 sm:mb-6">
-        <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">{c.title}</h1>
-        <p className="mt-1 text-sm text-slate-400">{c.subtitle}</p>
-      </div>
+      <PageHeader title={c.title} subtitle={c.subtitle} className="mb-4 sm:mb-6" />
 
-      <div className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg sm:flex-row sm:items-end">
+      <Panel raised className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="w-full sm:w-80">
           <PokemonPicker spawns={spawns} label={c.pick} selected={pokemon} onSelect={select} t={t} />
         </div>
         {pokemon && (
-          <button
-            type="button"
-            onClick={() => onChange({})}
-            className="hidden min-h-9 w-fit items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer sm:inline-flex"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            {c.clear}
-          </button>
+          <ClearButton onClick={() => onChange({})} className="max-sm:hidden w-fit">{c.clear}</ClearButton>
         )}
-      </div>
+      </Panel>
 
       {pokemon ? (
         <Content key={pokemon.dexId} {...props} pokemon={pokemon} dexId={pokemon.dexId!} />
@@ -76,16 +70,7 @@ const Content: React.FC<CatchingPageProps & { pokemon: SpawnEntry; dexId: number
 
   if (catching.failed || details.failed)
     return (
-      <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
-        {t.detailsFailed}
-        <button
-          type="button"
-          onClick={() => [catching, details].forEach((s) => s.failed && s.retry())}
-          className="min-h-10 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer sm:min-h-0"
-        >
-          {t.retry}
-        </button>
-      </div>
+      <LoadError onRetry={() => [catching, details].forEach((s) => s.failed && s.retry())} className="mt-4" t={t} />
     );
   if (!data || !details.data)
     return (
@@ -108,7 +93,7 @@ const Content: React.FC<CatchingPageProps & { pokemon: SpawnEntry; dexId: number
 
   return (
     <div className="mt-4 grid items-start gap-4 lg:grid-cols-[5fr_7fr]">
-      <section aria-label={c.situation} className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
+      <Panel as="section" aria-label={c.situation}>
         <div className="flex items-center gap-3">
           <PokemonSprite key={form.sprite ?? pokemon.sprite} src={form.sprite ?? pokemon.sprite} alt="" className="h-14 w-14 shrink-0" />
           <div className="min-w-0">
@@ -166,7 +151,7 @@ const Content: React.FC<CatchingPageProps & { pokemon: SpawnEntry; dexId: number
             <span className="block text-xs text-slate-300">{best.once ? c.onlyFirst : c.bring(best.count)}</span>
           </span>
         </div>
-      </section>
+      </Panel>
 
       <div className="flex min-w-0 flex-col gap-4">
         {isOutleveled(situation) && <p className="rounded-xl border border-amber-400/40 bg-amber-400/10 px-3 py-2.5 text-sm text-amber-100">{c.outleveled}</p>}
@@ -183,7 +168,7 @@ const Content: React.FC<CatchingPageProps & { pokemon: SpawnEntry; dexId: number
         </section>
 
         {tips.length > 0 && (
-          <section aria-labelledby="catching-tips" className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
+          <Panel as="section" aria-labelledby="catching-tips">
             <h2 id="catching-tips" className="text-base font-bold text-white">
               {c.tipsTitle}
             </h2>
@@ -206,7 +191,7 @@ const Content: React.FC<CatchingPageProps & { pokemon: SpawnEntry; dexId: number
                 </button>
               ))}
             </div>
-          </section>
+          </Panel>
         )}
 
         <BallTable data={data} ranked={ranked} lang={lang} t={t} />

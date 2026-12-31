@@ -1,11 +1,13 @@
 import React, { useContext, useState } from 'react';
-import { Coins, RotateCcw, Swords } from 'lucide-react';
+import { Coins, Swords } from 'lucide-react';
 import type { SpawnEntry, TrainingData, TrainingSelection } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { OpenItemContext } from '../../utils/openItem';
 import { DEFAULT_FROM, DEFAULT_TO, getGrowth, planLevels } from '../../utils/training';
 import { PokemonPicker } from '../builds/PokemonPicker';
 import { ItemIcon } from '../items/ItemIcon';
+import { ClearButton } from '../ClearButton';
+import { Panel } from '../Panel';
 
 interface LevelPlannerProps {
   data: TrainingData;
@@ -53,18 +55,18 @@ export const LevelPlanner: React.FC<LevelPlannerProps> = ({ data, spawns, select
   const plan = to > from ? planLevels(data, getGrowth(data, selection.dexId), from, to) : null;
   const number = (n: number) => n.toLocaleString('en-US');
   const tip = (id: string, text: string) => (
-    <button key={id} type="button" onClick={() => openItem(id)} className="flex items-center gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 text-left transition-colors hover:border-slate-700 hover:bg-slate-900 cursor-pointer">
+    <Panel as="button" key={id} type="button" onClick={() => openItem(id)} className="flex items-center gap-3 text-left transition-colors hover:border-slate-700 hover:bg-slate-900 cursor-pointer">
       <ItemIcon id={id} className="h-11 w-11" />
       <span className="min-w-0">
         <span className="block text-sm font-bold text-white">{data.items[id].name}</span>
         <span className="block text-sm text-slate-300">{text}</span>
       </span>
-    </button>
+    </Panel>
   );
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg">
+      <Panel raised>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
           <div className="col-span-2 sm:col-span-1">
             <PokemonPicker spawns={spawns} label={x.pick} selected={pokemon} onSelect={(dexId) => onChange({ ...selection, plan: undefined, dexId })} t={t} />
@@ -75,17 +77,10 @@ export const LevelPlanner: React.FC<LevelPlannerProps> = ({ data, spawns, select
         <div className="mt-3 flex min-h-7 flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
           <span>{pokemon ? '' : x.usualGrowth}</span>
           {(selection.dexId || selection.from || selection.to) && (
-            <button
-              type="button"
-              onClick={() => onChange({ view: 'level' })}
-              className="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-semibold text-slate-200 transition-colors hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              {t.resetFilters}
-            </button>
+            <ClearButton onClick={() => onChange({ view: 'level' })} compact>{t.resetFilters}</ClearButton>
           )}
         </div>
-      </div>
+      </Panel>
 
       {plan ? (
         <section aria-labelledby="training-exp" className="rounded-2xl border-2 border-purple-400/50 bg-purple-400/5 p-4">

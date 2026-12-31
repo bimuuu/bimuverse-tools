@@ -7,6 +7,7 @@ import { ItemIcon } from '../items/ItemIcon';
 import { TypeBadge } from '../TypeBadge';
 import { AttackAdvice } from './AttackAdvice';
 import { LootList } from './LootList';
+import { Panel } from '../Panel';
 
 interface TierPanelProps {
   data: RaidData;
@@ -36,7 +37,7 @@ export const TierPanel: React.FC<TierPanelProps> = ({ data, tier, type, lang, t 
     : [];
   return (
     <div className={`mt-4 grid gap-4 ${info ? 'lg:grid-cols-2' : ''}`}>
-      <section className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
+      <Panel as="section">
         <h2 className="mb-3 flex flex-wrap items-center gap-2 text-base font-bold text-white">
           {r.fight}
           {type && tier !== 7 && <TypeBadge type={type} label={t.typeNames[type]} />}
@@ -53,9 +54,9 @@ export const TierPanel: React.FC<TierPanelProps> = ({ data, tier, type, lang, t 
           <li>{r.oneOnly}</li>
           <li>{r.holdBall}</li>
         </ul>
-      </section>
+      </Panel>
       {info && (
-        <section className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
+        <Panel as="section">
           <h2 className="mb-3 text-base font-bold text-white">{r.gives(tier!)}</h2>
           <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {facts.map(([label, value]) => (
@@ -84,7 +85,7 @@ export const TierPanel: React.FC<TierPanelProps> = ({ data, tier, type, lang, t 
             <p className="mb-1 text-xs text-slate-400">{r.lootHint}</p>
             <LootList data={data} tier={tier!} lang={lang} t={t} />
           </details>
-        </section>
+        </Panel>
       )}
     </div>
   );

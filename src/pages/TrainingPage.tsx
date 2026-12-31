@@ -6,6 +6,8 @@ import { useTraining } from '../utils/pokemonDetails';
 import { PageNotes } from '../components/PageNotes';
 import { EvPlanner } from '../components/training/EvPlanner';
 import { LevelPlanner } from '../components/training/LevelPlanner';
+import { LoadError } from '../components/LoadError';
+import { PageHeader } from '../components/PageHeader';
 
 interface TrainingPageProps {
   spawns: SpawnEntry[];
@@ -28,10 +30,7 @@ export const TrainingPage: React.FC<TrainingPageProps> = ({ spawns, selection, o
   const view = selection.view ?? 'ev';
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <div className="mb-6">
-        <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">{x.title}</h1>
-        <p className="mt-1 text-sm text-slate-400">{x.subtitle}</p>
-      </div>
+      <PageHeader title={x.title} subtitle={x.subtitle} />
 
       <div role="group" aria-label={x.title} className="mb-4 grid grid-cols-2 gap-2 sm:gap-4">
         {VIEWS.map(([id, Icon]) => {
@@ -57,12 +56,7 @@ export const TrainingPage: React.FC<TrainingPageProps> = ({ spawns, selection, o
       </div>
 
       {failed ? (
-        <div role="alert" className="flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
-          {t.detailsFailed}
-          <button type="button" onClick={retry} className="min-h-10 sm:min-h-0 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer">
-            {t.retry}
-          </button>
-        </div>
+        <LoadError onRetry={retry} t={t} />
       ) : !data ? (
         <div role="status" aria-label={t.detailsLoading} className="h-96 animate-pulse rounded-2xl bg-slate-800/60" />
       ) : view === 'ev' ? (

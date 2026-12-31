@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { MapPin, RotateCcw } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import type { EvolutionSelection, EvolutionTarget, Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { ItemIcon } from '../components/items/ItemIcon';
@@ -10,6 +10,10 @@ import { ExampleCards } from '../components/pokemon/ExampleCards';
 import { EvolutionStepCard, type StepTexts } from '../components/evolution/EvolutionStepCard';
 import { getEvolutionItems, getFamilySteps, getItemSteps } from '../utils/evolutionWays';
 import { useEvolution } from '../utils/pokemonDetails';
+import { ClearButton } from '../components/ClearButton';
+import { LoadError } from '../components/LoadError';
+import { PageHeader } from '../components/PageHeader';
+import { Panel } from '../components/Panel';
 
 interface EvolutionPageProps {
   spawns: SpawnEntry[];
@@ -60,12 +64,9 @@ export const EvolutionPage: React.FC<EvolutionPageProps> = ({ spawns, selection,
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <div className="mb-6">
-        <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">{e.title}</h1>
-        <p className="mt-1 text-sm text-slate-400">{e.subtitle}</p>
-      </div>
+      <PageHeader title={e.title} subtitle={e.subtitle} />
 
-      <div className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg sm:flex-row sm:items-end">
+      <Panel raised className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <div role="group" aria-label={e.title} className="grid w-full grid-cols-2 gap-1 rounded-xl border border-slate-800 bg-slate-950/60 p-1 sm:w-auto">
           {(['pokemon', 'items'] as const).map((view) => (
             <button
@@ -87,24 +88,12 @@ export const EvolutionPage: React.FC<EvolutionPageProps> = ({ spawns, selection,
           </div>
         )}
         {(pokemon || item) && (
-          <button
-            type="button"
-            onClick={() => onChange({ view: selection.view })}
-            className="inline-flex min-h-9 w-fit items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            {item ? e.allItems : t.breeding.clear}
-          </button>
+          <ClearButton onClick={() => onChange({ view: selection.view })} className="w-fit">{item ? e.allItems : t.breeding.clear}</ClearButton>
         )}
-      </div>
+      </Panel>
 
       {failed ? (
-        <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
-          {t.detailsFailed}
-          <button type="button" onClick={retry} className="min-h-10 sm:min-h-0 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer">
-            {t.retry}
-          </button>
-        </div>
+        <LoadError onRetry={retry} className="mt-4" t={t} />
       ) : !byItem && !pokemon ? (
         <ExampleCards title={t.breeding.examples} hint={t.breeding.examplesHint} ids={EXAMPLES} byDex={byDex} onSelect={select} t={t} />
       ) : !data || !texts ? (
@@ -113,7 +102,7 @@ export const EvolutionPage: React.FC<EvolutionPageProps> = ({ spawns, selection,
           <div className="h-64 rounded-2xl bg-slate-800/60" />
         </div>
       ) : byItem && !item ? (
-        <div className="mt-4 rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
+        <Panel className="mt-4">
           <h2 className="text-base font-bold text-white">{e.itemsTitle}</h2>
           <p className="mt-0.5 text-xs text-slate-400">{e.itemsHint}</p>
           <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
@@ -134,7 +123,7 @@ export const EvolutionPage: React.FC<EvolutionPageProps> = ({ spawns, selection,
               </li>
             ))}
           </ul>
-        </div>
+        </Panel>
       ) : (
         <div className="mt-4 flex flex-col gap-4">
           {item && <BreedingItem data={data} id={item} text={e.usedBy(steps.length)} open nameOf={nameOf} lang={lang} t={t} />}

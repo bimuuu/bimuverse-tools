@@ -4,6 +4,7 @@ import type { JourneyData, JourneyStop, Language } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { getStructureBiomes } from '../../utils/legendary';
 import { ItemGuide } from '../legendary/ItemGuide';
+import { Panel } from '../Panel';
 
 interface StopCardProps {
   data: JourneyData;
@@ -47,7 +48,7 @@ export const StopCard: React.FC<StopCardProps> = ({ data, stop, order, cap, leve
     ...(stop.anyTm ? [j.anyTm] : []),
   ];
   return (
-    <article className={`flex flex-col gap-4 rounded-2xl border bg-slate-900/75 p-4 sm:p-5 ${state === 'next' ? 'border-indigo-400/60' : 'border-slate-800'}`}>
+    <Panel as="article" border={state === 'next' ? 'border border-indigo-400/60' : undefined} className="flex flex-col gap-4 sm:p-5">
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <span
@@ -138,6 +139,6 @@ export const StopCard: React.FC<StopCardProps> = ({ data, stop, order, cap, leve
           {!ownRewards && <p className="text-xs text-slate-400">{j.rewardsMode}</p>}
         </Part>
       )}
-    </article>
+    </Panel>
   );
 };

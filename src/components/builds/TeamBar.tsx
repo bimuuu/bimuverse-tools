@@ -3,6 +3,7 @@ import { Check, LayoutGrid, Link2, Plus, Trash2, X } from 'lucide-react';
 import { BigSprite } from '../BigSprite';
 import type { Translations } from '../../i18n/translations';
 import { TEAM_SIZE } from '../../utils/team';
+import { Panel } from '../Panel';
 
 export interface TeamSlot {
   name: string;
@@ -39,7 +40,7 @@ export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, onRemove, 
   const copy = () => navigator.clipboard?.writeText(window.location.href).then(() => setCopied(true), () => undefined);
 
   return (
-    <section aria-label={t.builds.team} className="mb-4 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg">
+    <Panel as="section" aria-label={t.builds.team} raised className="mb-4">
       {shared && (
         <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-100">
           <span className="min-w-0 flex-1 basis-48">{t.builds.sharedTeam}</span>
@@ -136,6 +137,6 @@ export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, onRemove, 
           );
         })}
       </ul>
-    </section>
+    </Panel>
   );
 };

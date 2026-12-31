@@ -1,5 +1,5 @@
 import React, { useDeferredValue, useMemo, useState } from 'react';
-import { CircleDot, Crown, Disc3, Gem, HeartPulse, MapPin, Pickaxe, RotateCcw, Search, Sparkles, Swords, X, Cherry, Box, type LucideIcon } from 'lucide-react';
+import { CircleDot, Crown, Disc3, Gem, HeartPulse, MapPin, Pickaxe, Search, Sparkles, Swords, X, Cherry, Box, type LucideIcon } from 'lucide-react';
 import type { Language, Place, PlaceArea, PlaceWant, Region, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { formatChance } from '../utils/drops';
@@ -16,6 +16,10 @@ import { getPlaceIcon, getPlaceTheme } from '../components/places/placeLook';
 import { AREA_ICONS, IconChoices } from '../components/IconChoices';
 import { Modal } from '../components/Modal';
 import { PageNotes } from '../components/PageNotes';
+import { ClearButton } from '../components/ClearButton';
+import { LoadError } from '../components/LoadError';
+import { PageHeader } from '../components/PageHeader';
+import { Panel } from '../components/Panel';
 
 interface PlacesPageProps {
   spawns: SpawnEntry[];
@@ -74,12 +78,9 @@ export const PlacesPage: React.FC<PlacesPageProps> = ({ spawns, selectedId, onSe
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <div className="mb-4 sm:mb-6">
-        <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">{x.title}</h1>
-        <p className="mt-1 text-sm text-slate-400">{x.subtitle}</p>
-      </div>
+      <PageHeader title={x.title} subtitle={x.subtitle} className="mb-4 sm:mb-6" />
 
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg">
+      <Panel raised>
         <div className="relative">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-teal-300" />
           <input
@@ -114,15 +115,10 @@ export const PlacesPage: React.FC<PlacesPageProps> = ({ spawns, selectedId, onSe
         />
         <IconChoices ids={PLACE_AREAS} icons={AREA_ICONS} labels={x.areas} value={area} onChange={(id) => change(() => setArea(id))} title={x.areaTitle} />
         <IconChoices ids={PLACE_WANTS} icons={WANT_ICONS} labels={x.wants} value={want} onChange={(id) => change(() => setWant(id))} title={x.wantTitle} />
-      </div>
+      </Panel>
 
       {failed ? (
-        <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
-          {t.detailsFailed}
-          <button type="button" onClick={retry} className="min-h-10 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer sm:min-h-0">
-            {t.retry}
-          </button>
-        </div>
+        <LoadError onRetry={retry} className="mt-4" t={t} />
       ) : !data ? (
         <div role="status" aria-label={t.detailsLoading} className="mt-4 h-96 animate-pulse rounded-2xl bg-slate-800/60" />
       ) : (
@@ -133,10 +129,7 @@ export const PlacesPage: React.FC<PlacesPageProps> = ({ spawns, selectedId, onSe
               {want && list.length > 0 && <span className="text-slate-400"> · {x.sorted}</span>}
             </p>
             {(query || area || want) && (
-              <button type="button" onClick={clear} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 text-xs font-semibold text-slate-200 hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer sm:min-h-9">
-                <RotateCcw className="h-3.5 w-3.5" />
-                {t.movesPage.clear}
-              </button>
+              <ClearButton onClick={clear} className="shrink-0">{t.movesPage.clear}</ClearButton>
             )}
           </div>
           {list.length === 0 && <NoResults query={text} title={x.none} t={t} />}

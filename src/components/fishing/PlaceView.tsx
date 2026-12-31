@@ -7,6 +7,7 @@ import { DEFAULT_WATER, LEVELS, WATERS, getBiteSeconds, getCatchSeconds, getFish
 import { formatShare } from '../../utils/spawnFood';
 import { PokemonSprite } from '../TypeBadge';
 import { RodPicker } from './RodPicker';
+import { Panel } from '../Panel';
 
 export interface FishingViewProps {
   data: FishingData;
@@ -47,7 +48,7 @@ export const PlaceView: React.FC<FishingViewProps> = ({ data, spawns, byDex, sel
 
   return (
     <>
-      <section aria-labelledby="fishing-water" className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
+      <Panel as="section" aria-labelledby="fishing-water">
         <h2 id="fishing-water" className="text-base font-bold text-white">
           {x.whereAreYou}
         </h2>
@@ -89,11 +90,11 @@ export const PlaceView: React.FC<FishingViewProps> = ({ data, spawns, byDex, sel
             ))}
           </div>
         )}
-      </section>
+      </Panel>
 
       <div className="mt-4 grid grid-cols-1 items-start gap-4 lg:grid-cols-[4fr_8fr]">
         <RodPicker selection={selection} onChange={onChange} hints={{ lure: LEVELS.map((n) => x.seconds(getBiteSeconds(data, n))) }} t={t} />
-        <section aria-labelledby="fishing-found" className="rounded-2xl border border-sky-400/40 bg-slate-900/75 p-4">
+        <Panel as="section" aria-labelledby="fishing-found" border="border border-sky-400/40">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
               <h2 id="fishing-found" className="text-lg font-extrabold text-white">
@@ -157,7 +158,7 @@ export const PlaceView: React.FC<FishingViewProps> = ({ data, spawns, byDex, sel
             </button>
           )}
           {empty > 0.01 && <p className="mt-3 text-xs text-slate-400">{x.empty(formatShare(empty))}</p>}
-        </section>
+        </Panel>
       </div>
     </>
   );

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BarChart3, Gift, RotateCcw, Search, Swords, X } from 'lucide-react';
+import { BarChart3, Gift, Search, Swords, X } from 'lucide-react';
 import type { Language, PokemonType, RaidBoss, RaidSelection, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { useRaid } from '../utils/pokemonDetails';
@@ -15,6 +15,10 @@ import { TierPanel } from '../components/raid/TierPanel';
 import { useFilter } from '../utils/pageFilters';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
 import { BackToClose } from '../utils/pageHistory';
+import { ClearButton } from '../components/ClearButton';
+import { LoadError } from '../components/LoadError';
+import { PageHeader } from '../components/PageHeader';
+import { Panel } from '../components/Panel';
 
 interface RaidPageProps {
   spawns: SpawnEntry[];
@@ -60,18 +64,10 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange,
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <div className="mb-6">
-        <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">{r.title}</h1>
-        <p className="mt-1 text-sm text-slate-400">{r.subtitle}</p>
-      </div>
+      <PageHeader title={r.title} subtitle={r.subtitle} />
 
       {failed ? (
-        <div role="alert" className="flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
-          {t.detailsFailed}
-          <button type="button" onClick={retry} className="min-h-10 sm:min-h-0 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer">
-            {t.retry}
-          </button>
-        </div>
+        <LoadError onRetry={retry} t={t} />
       ) : !data ? (
         <div role="status" aria-label={t.detailsLoading} className="animate-pulse">
           <div className="h-36 rounded-2xl bg-slate-800/60" />
@@ -83,7 +79,7 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange,
         </div>
       ) : (
         <>
-          <div className="grid gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg lg:grid-cols-[1fr_16rem] lg:items-end">
+          <Panel raised className="grid gap-3 lg:grid-cols-[1fr_16rem] lg:items-end">
             <div>
               <p id="raid-stars" className="mb-1 text-[12px] font-medium text-slate-400">
                 {r.stars}
@@ -114,7 +110,7 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange,
               allLabel={t.allOption}
               accent="rose"
             />
-          </div>
+          </Panel>
 
           {tier || type ? <TierPanel data={data} tier={tier} type={type} lang={lang} t={t} /> : <p className="mt-3 text-sm text-slate-400">{r.startHint}</p>}
 
@@ -161,17 +157,15 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange,
           <div className="my-4 flex min-h-7 items-center justify-between gap-2 text-xs font-medium text-slate-400">
             <span>{r.count(results.length, groups.size)}</span>
             {hasFilters && (
-              <button
-                type="button"
+              <ClearButton
                 onClick={() => {
                   setSearch('');
                   onChange({});
                 }}
-                className="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-semibold text-slate-200 transition-colors hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer"
+                compact
               >
-                <RotateCcw className="h-3.5 w-3.5" />
                 {t.resetFilters}
-              </button>
+              </ClearButton>
             )}
           </div>
 

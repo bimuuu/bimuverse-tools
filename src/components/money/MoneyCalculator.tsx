@@ -6,6 +6,7 @@ import { SELL_GROUPS, findSellGroup, formatMoney, getBattlePayout, getPastureHou
 import { normalizeName } from '../../utils/searchName';
 import { ItemIcon } from '../items/ItemIcon';
 import { OpenItemButton } from '../items/OpenItemButton';
+import { Panel } from '../Panel';
 
 const REGIONS: Region[] = ['kanto', 'johto', 'hoenn', 'sinnoh'];
 const CALCS: MoneyCalc[] = ['battle', 'sell', 'pasture'];
@@ -111,7 +112,7 @@ export const MoneyCalculator: React.FC<MoneyCalculatorProps> = ({ data, trainers
   const hour = getPastureHour(data) * atLeast(mons) * (friendly ? 1 + data.pasture.friendshipBonus : 1);
 
   return (
-    <section aria-labelledby="money-calc" className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg">
+    <Panel as="section" aria-labelledby="money-calc" raised>
       <h2 id="money-calc" className="sr-only">
         {m.calcTitle}
       </h2>
@@ -315,6 +316,6 @@ export const MoneyCalculator: React.FC<MoneyCalculatorProps> = ({ data, trainers
           <p className="text-xs text-slate-400">{m.pastureNote}</p>
         </div>
       )}
-    </section>
+    </Panel>
   );
 };

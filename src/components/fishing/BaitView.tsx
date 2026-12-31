@@ -7,6 +7,7 @@ import { BAIT_GROUPS, getBaits, type BaitGroup } from '../../utils/fishing';
 import { OpenItemContext } from '../../utils/openItem';
 import { formatShare, getRodBuckets } from '../../utils/spawnFood';
 import { ItemIcon } from '../items/ItemIcon';
+import { Panel } from '../Panel';
 
 interface BaitViewProps {
   data: FishingData;
@@ -51,7 +52,7 @@ export const BaitView: React.FC<BaitViewProps> = ({ data, spawns, selection, onC
 
   return (
     <>
-      <section aria-labelledby="fishing-wish" className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
+      <Panel as="section" aria-labelledby="fishing-wish">
         <h2 id="fishing-wish" className="text-base font-bold text-white">
           {x.wish}
         </h2>
@@ -71,14 +72,15 @@ export const BaitView: React.FC<BaitViewProps> = ({ data, spawns, selection, onC
           ))}
         </div>
         <p className="mt-3 text-sm text-slate-300">{x.howToUse}</p>
-      </section>
+      </Panel>
       <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {getBaits(data, group).map(({ bait, effects, others }) => (
           <li key={bait.id}>
-            <button
+            <Panel
+              as="button"
               type="button"
               onClick={() => openItem(bait.id)}
-              className="flex h-full w-full items-start gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-3.5 text-left transition-colors hover:border-sky-400/60 cursor-pointer"
+              padding="p-3.5" className="flex h-full w-full items-start gap-3 text-left transition-colors hover:border-sky-400/60 cursor-pointer"
             >
               <ItemIcon id={bait.id} className="h-10 w-10" />
               <span className="min-w-0 flex-1">
@@ -98,7 +100,7 @@ export const BaitView: React.FC<BaitViewProps> = ({ data, spawns, selection, onC
                 ))}
               </span>
               <PackageSearch aria-label={t.items.open} className="mt-0.5 h-4 w-4 shrink-0 text-amber-200" />
-            </button>
+            </Panel>
           </li>
         ))}
       </ul>

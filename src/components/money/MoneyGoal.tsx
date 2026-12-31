@@ -6,6 +6,7 @@ import { useItems } from '../../utils/pokemonDetails';
 import { searchItems } from '../../utils/itemFinder';
 import { formatMoney, parseAmount } from '../../utils/money';
 import { ItemIcon } from '../items/ItemIcon';
+import { Panel } from '../Panel';
 
 const SUGGESTED = 6;
 
@@ -60,7 +61,7 @@ export const MoneyGoal: React.FC<MoneyGoalProps> = ({ selection: { goal, item },
   };
 
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg">
+    <Panel raised>
       <label htmlFor="money-goal" className="mb-1.5 block text-sm font-semibold text-white">
         {m.goalLabel}
       </label>
@@ -105,6 +106,6 @@ export const MoneyGoal: React.FC<MoneyGoalProps> = ({ selection: { goal, item },
           <span className="font-bold text-emerald-300">{t.items.price(goal)}</span>
         </p>
       )}
-    </div>
+    </Panel>
   );
 };

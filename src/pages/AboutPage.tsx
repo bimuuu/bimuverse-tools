@@ -15,6 +15,8 @@ import {
   sourceUrl,
   type SourceText,
 } from '../utils/sources';
+import { PageHeader } from '../components/PageHeader';
+import { Panel } from '../components/Panel';
 
 interface AboutPageProps {
   onOpenPage: (page: PageTab) => void;
@@ -60,8 +62,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenPage, lang, t }) => 
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">{a.title}</h1>
-      <p className="mt-1 max-w-3xl text-sm text-slate-400">{a.subtitle}</p>
+      <PageHeader title={a.title} subtitle={a.subtitle} className="max-w-3xl" />
       <a
         href={MODPACK_URL}
         target="_blank"
@@ -96,11 +97,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenPage, lang, t }) => 
       <p className="mt-1 text-sm text-slate-400">{a.packText}</p>
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {PACK_SOURCES.map((source) => (
-          <article key={source.name} className="flex flex-col rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
+          <Panel as="article" key={source.name} className="flex flex-col">
             <Name name={source.name} url={sourceUrl(source)} version={sourceFile(source.files[0]).version} />
             <p className="mt-1.5 text-sm text-slate-300">{source.text[lang]}</p>
             {pages(source)}
-          </article>
+          </Panel>
         ))}
       </div>
 
@@ -124,10 +125,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenPage, lang, t }) => 
       <p className="mt-1 text-sm text-slate-400">{a.otherText}</p>
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {OTHER_SOURCES.map((source) => (
-          <article key={source.name} className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
+          <Panel as="article" key={source.name}>
             <Name name={source.name} url={source.url} />
             <p className="mt-1.5 text-sm text-slate-300">{source.text[lang]}</p>
-          </article>
+          </Panel>
         ))}
       </div>
 

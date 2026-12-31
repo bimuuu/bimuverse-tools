@@ -16,6 +16,7 @@ import { getEvolutionChain } from "../utils/evolution";
 import { applyForm } from "../utils/battleForms";
 import { TeamWeaknessSummary } from "../components/trainer/TeamWeaknessSummary";
 import { TrainerPokemonCard } from "../components/trainer/TrainerPokemonCard";
+import { PageHeader } from "../components/PageHeader";
 
 interface TrainerScoutingPageProps {
   trainersData: TrainersDataset;
@@ -147,12 +148,7 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       {/* Page Title */}
-      <div className="mb-5">
-        <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-          {t.trainerTitle}
-        </h1>
-        <p className="mt-1 text-sm text-slate-400">{t.trainerSubtitle}</p>
-      </div>
+      <PageHeader title={t.trainerTitle} subtitle={t.trainerSubtitle} className="mb-5" />
 
       {/* Mode Switcher */}
       <div className="mb-3 flex flex-wrap items-center gap-2">

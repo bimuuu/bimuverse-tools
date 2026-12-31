@@ -10,6 +10,9 @@ import { MoneyWayModal } from '../components/money/MoneyWayModal';
 import { formatMoney, getMoneyView, getMoneyWays, type MoneyStage, type MoneyWay, type MoneyWayId } from '../utils/money';
 import { useMoney } from '../utils/pokemonDetails';
 import { BackToClose } from '../utils/pageHistory';
+import { LoadError } from '../components/LoadError';
+import { PageHeader } from '../components/PageHeader';
+import { Panel } from '../components/Panel';
 
 interface MoneyPageProps {
   trainersData: TrainersDataset;
@@ -32,17 +35,9 @@ export const MoneyPage: React.FC<MoneyPageProps> = (props) => {
   const { data, failed, retry } = useMoney();
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <div className="mb-6">
-        <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">{m.title}</h1>
-        <p className="mt-1 text-sm text-slate-400">{m.subtitle}</p>
-      </div>
+      <PageHeader title={m.title} subtitle={m.subtitle} />
       {failed ? (
-        <div role="alert" className="flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
-          {t.detailsFailed}
-          <button type="button" onClick={retry} className="min-h-10 sm:min-h-0 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer">
-            {t.retry}
-          </button>
-        </div>
+        <LoadError onRetry={retry} t={t} />
       ) : data ? (
         <Content data={data} {...props} />
       ) : (
@@ -65,11 +60,12 @@ const Content: React.FC<MoneyPageProps & { data: MoneyData }> = ({ data, trainer
   const view = getMoneyView(selection);
 
   const card = ({ id, unit, min, max }: MoneyWay) => (
-    <button
+    <Panel
+      as="button"
       key={id}
       type="button"
       onClick={() => setOpen(id)}
-      className="flex flex-col gap-2 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 text-left transition-colors hover:border-slate-700 hover:bg-slate-900 cursor-pointer"
+      className="flex flex-col gap-2 text-left transition-colors hover:border-slate-700 hover:bg-slate-900 cursor-pointer"
     >
       <span className="text-base font-bold text-white">{MONEY_GUIDES[lang][id].name}</span>
       <span className="text-emerald-300">
@@ -78,7 +74,7 @@ const Content: React.FC<MoneyPageProps & { data: MoneyData }> = ({ data, trainer
       </span>
       <span className="text-sm text-slate-400">{MONEY_GUIDES[lang][id].need}</span>
       {goal && <span className="mt-auto w-full border-t border-slate-800/70 pt-2.5 text-sm font-semibold text-slate-100">{m.needed[unit](Math.ceil(goal / max), min !== max)}</span>}
-    </button>
+    </Panel>
   );
   const grid = 'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3';
 

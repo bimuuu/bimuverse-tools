@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { RotateCcw, Route } from 'lucide-react';
+import { Route } from 'lucide-react';
 import type { Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { useSpawnFood } from '../utils/pokemonDetails';
@@ -11,6 +11,10 @@ import { PokemonPicker } from '../components/builds/PokemonPicker';
 import { ExampleCards } from '../components/pokemon/ExampleCards';
 import { FoodCard } from '../components/food/FoodCard';
 import { SpotCard } from '../components/food/SpotCard';
+import { ClearButton } from '../components/ClearButton';
+import { LoadError } from '../components/LoadError';
+import { PageHeader } from '../components/PageHeader';
+import { Panel } from '../components/Panel';
 
 export interface FoodSelection {
   dexId?: number;
@@ -82,12 +86,9 @@ export const FoodPage: React.FC<FoodPageProps> = ({ spawns, selection, onChange,
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <div className="mb-6">
-        <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">{f.title}</h1>
-        <p className="mt-1 text-sm text-slate-400">{f.subtitle}</p>
-      </div>
+      <PageHeader title={f.title} subtitle={f.subtitle} />
 
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg">
+      <Panel raised>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <PokemonPicker spawns={spawns} label={f.pick} selected={pokemon} onSelect={select} t={t} />
           {data && target && (
@@ -129,26 +130,14 @@ export const FoodPage: React.FC<FoodPageProps> = ({ spawns, selection, onChange,
           )}
         </div>
         {pokemon && (
-          <button
-            type="button"
-            onClick={() => onChange({})}
-            className="mt-3 min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-xs font-semibold text-slate-200 transition-colors hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            {f.clear}
-          </button>
+          <ClearButton onClick={() => onChange({})} compact className="mt-3">{f.clear}</ClearButton>
         )}
-      </div>
+      </Panel>
 
       {!pokemon ? (
         <ExampleCards title={f.empty} hint={f.emptyHint} ids={EXAMPLES} byDex={byDex} onSelect={select} t={t} />
       ) : failed ? (
-        <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
-          {t.detailsFailed}
-          <button type="button" onClick={retry} className="min-h-10 sm:min-h-0 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer">
-            {t.retry}
-          </button>
-        </div>
+        <LoadError onRetry={retry} className="mt-4" t={t} />
       ) : !data ? (
         <div role="status" aria-label={t.detailsLoading} className="mt-4 animate-pulse">
           <div className="h-28 rounded-2xl bg-slate-800/60" />

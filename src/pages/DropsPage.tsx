@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { RotateCcw, Search, X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import type { Language, PokemonType, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { useDrops } from '../utils/pokemonDetails';
@@ -26,6 +26,10 @@ import { ItemIcon } from '../components/items/ItemIcon';
 import { useFilter } from '../utils/pageFilters';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
 import { BackToClose } from '../utils/pageHistory';
+import { ClearButton } from '../components/ClearButton';
+import { LoadError } from '../components/LoadError';
+import { PageHeader } from '../components/PageHeader';
+import { Panel } from '../components/Panel';
 
 export interface DropsSelection {
   view: 'items' | 'jobs';
@@ -99,12 +103,9 @@ export const DropsPage: React.FC<DropsPageProps> = ({
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <div className="mb-6">
-        <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">{t.drops.title}</h1>
-        <p className="mt-1 text-sm text-slate-400">{t.drops.subtitle}</p>
-      </div>
+      <PageHeader title={t.drops.title} subtitle={t.drops.subtitle} />
 
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg">
+      <Panel raised>
         <div role="group" aria-label={t.drops.title} className="grid grid-cols-2 gap-1 rounded-xl border border-slate-800 bg-slate-950/60 p-1 sm:w-96">
           {VIEWS.map((view) => (
             <button
@@ -182,15 +183,10 @@ export const DropsPage: React.FC<DropsPageProps> = ({
             t={t}
           />
         )}
-      </div>
+      </Panel>
 
       {failed ? (
-        <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
-          {t.detailsFailed}
-          <button type="button" onClick={retry} className="min-h-10 sm:min-h-0 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer">
-            {t.retry}
-          </button>
-        </div>
+        <LoadError onRetry={retry} className="mt-4" t={t} />
       ) : !data ? (
         <div role="status" aria-label={t.detailsLoading} className="mt-4 grid animate-pulse grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 9 }, (_, i) => (
@@ -218,18 +214,16 @@ export const DropsPage: React.FC<DropsPageProps> = ({
           <div className="my-4 flex min-h-7 items-center justify-between gap-2 text-xs font-medium text-slate-400">
             <span>{t.drops.count(shown.length, results.length)}</span>
             {hasFilters && (
-              <button
-                type="button"
+              <ClearButton
                 onClick={() => {
                   setSearch('');
                   setGroup('');
                   setWay('');
                 }}
-                className="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-semibold text-slate-200 transition-colors hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer"
+                compact
               >
-                <RotateCcw className="h-3.5 w-3.5" />
                 {t.resetFilters}
-              </button>
+              </ClearButton>
             )}
           </div>
 
@@ -242,11 +236,12 @@ export const DropsPage: React.FC<DropsPageProps> = ({
                 const rate = best && getPastureRate(data, best.row);
                 const job = item.jobs[0];
                 return (
-                  <button
+                  <Panel
+                    as="button"
                     key={item.id}
                     type="button"
                     onClick={() => onChange({ view: 'items', item: item.id })}
-                    className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 text-left transition-colors hover:border-slate-700 hover:bg-slate-900 cursor-pointer"
+                    className="flex flex-col gap-3 text-left transition-colors hover:border-slate-700 hover:bg-slate-900 cursor-pointer"
                   >
                     <span className="flex w-full items-center gap-3">
                       <span className="flex shrink-0 items-center justify-center rounded-xl border border-slate-700/70 bg-slate-950/70 p-1.5">
@@ -283,7 +278,7 @@ export const DropsPage: React.FC<DropsPageProps> = ({
                         .filter(Boolean)
                         .join(' · ') || t.drops.jobOnly}
                     </span>
-                  </button>
+                  </Panel>
                 );
               })}
             </div>

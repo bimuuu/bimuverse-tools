@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { RotateCcw, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 import type { EvolutionDataset, Language, SpawnEntry, SummonAgain } from '../types';
 import type { Translations } from '../i18n/translations';
 import { AGAIN_STYLES, hasLegendaryGuide } from '../utils/legendary';
@@ -10,6 +10,10 @@ import { PokemonPicker } from '../components/builds/PokemonPicker';
 import { ExampleCards } from '../components/pokemon/ExampleCards';
 import { ShinyMethodCard } from '../components/shiny/ShinyMethodCard';
 import { PokemonSprite, TypeBadge } from '../components/TypeBadge';
+import { ClearButton } from '../components/ClearButton';
+import { LoadError } from '../components/LoadError';
+import { PageHeader } from '../components/PageHeader';
+import { Panel } from '../components/Panel';
 
 interface ShinyPageProps {
   spawns: SpawnEntry[];
@@ -76,41 +80,22 @@ export const ShinyPage: React.FC<ShinyPageProps> = ({ spawns, evolutionData, sel
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <div className="mb-6">
-        <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">{s.title}</h1>
-        <p className="mt-1 text-sm text-slate-400">{s.subtitle}</p>
-      </div>
+      <PageHeader title={s.title} subtitle={s.subtitle} />
 
-      <div className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg sm:flex-row sm:items-end">
+      <Panel raised className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="w-full sm:w-80">
           <PokemonPicker spawns={spawns} label={s.pick} selected={pokemon} onSelect={onSelect} t={t} />
         </div>
         {pokemon && (
-          <button
-            type="button"
-            onClick={() => onSelect(null)}
-            className="inline-flex min-h-9 w-fit items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            {s.clear}
-          </button>
+          <ClearButton onClick={() => onSelect(null)} className="w-fit">{s.clear}</ClearButton>
         )}
-      </div>
+      </Panel>
 
       {failed || legendary.failed ? (
-        <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
-          {t.detailsFailed}
-          <button
-            type="button"
-            onClick={() => {
+        <LoadError onRetry={() => {
               if (failed) retry();
               if (legendary.failed) legendary.retry();
-            }}
-            className="min-h-10 sm:min-h-0 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer"
-          >
-            {t.retry}
-          </button>
-        </div>
+            }} className="mt-4" t={t} />
       ) : !data || !legendary.data ? (
         <div role="status" aria-label={t.detailsLoading} className="mt-4 animate-pulse">
           <div className="h-28 rounded-2xl bg-slate-800/60" />
@@ -126,7 +111,7 @@ export const ShinyPage: React.FC<ShinyPageProps> = ({ spawns, evolutionData, sel
           <p className="mt-1 text-sm text-slate-400">{s.againHint}</p>
           <div className="mt-4 flex flex-col gap-4">
             {KINDS.map((kind) => (
-              <section key={kind} className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
+              <Panel as="section" key={kind}>
                 <h3 className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                   <span className={`rounded-lg border px-2 py-0.5 text-sm font-semibold ${AGAIN_STYLES[kind]}`}>{s.again[kind].label}</span>
                   <span className="text-sm font-normal text-slate-300">{s.again[kind].text}</span>
@@ -134,13 +119,13 @@ export const ShinyPage: React.FC<ShinyPageProps> = ({ spawns, evolutionData, sel
                 <div className="mt-3 flex flex-wrap gap-2">
                   {legendary.data!.list.filter((e) => e.again?.kind === kind).map((e) => chip(byDex.get(e.dexId)!))}
                 </div>
-              </section>
+              </Panel>
             ))}
           </div>
         </>
       ) : (
         <div className="mt-4 flex flex-col gap-4">
-          <section className="flex items-center gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
+          <Panel as="section" className="flex items-center gap-3">
             <PokemonSprite src={pokemon.sprite} alt="" className="h-16 w-16 shrink-0" />
             <div className="min-w-0">
               <h2 className="text-lg font-bold text-white">{pokemon.name}</h2>
@@ -154,7 +139,7 @@ export const ShinyPage: React.FC<ShinyPageProps> = ({ spawns, evolutionData, sel
                 {s.normal(rate)}
               </p>
             </div>
-          </section>
+          </Panel>
 
           {methods.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 px-6 py-10 text-center">

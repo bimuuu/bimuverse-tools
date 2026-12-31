@@ -1,5 +1,4 @@
 import React, { useMemo } from 'react';
-import { RotateCcw } from 'lucide-react';
 import type { BreedingSelection, Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { PageNotes } from '../components/PageNotes';
@@ -14,6 +13,10 @@ import { hasLegendaryGuide } from '../utils/legendary';
 import { useBattleData, useBreeding, useCandidates } from '../utils/pokemonDetails';
 import { formatShare } from '../utils/spawnFood';
 import { triesFor } from '../utils/shiny';
+import { ClearButton } from '../components/ClearButton';
+import { LoadError } from '../components/LoadError';
+import { PageHeader } from '../components/PageHeader';
+import { Panel } from '../components/Panel';
 
 interface BreedingPageProps {
   spawns: SpawnEntry[];
@@ -74,38 +77,19 @@ export const BreedingPage: React.FC<BreedingPageProps> = ({ spawns, selection, o
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <div className="mb-6">
-        <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">{b.title}</h1>
-        <p className="mt-1 text-sm text-slate-400">{b.subtitle}</p>
-      </div>
+      <PageHeader title={b.title} subtitle={b.subtitle} />
 
-      <div className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg sm:flex-row sm:items-end">
+      <Panel raised className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="w-full sm:w-80">
           <PokemonPicker spawns={spawns} label={b.pick} selected={pokemon} onSelect={select} t={t} />
         </div>
         {pokemon && (
-          <button
-            type="button"
-            onClick={() => onChange({})}
-            className="inline-flex min-h-9 w-fit items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            {b.clear}
-          </button>
+          <ClearButton onClick={() => onChange({})} className="w-fit">{b.clear}</ClearButton>
         )}
-      </div>
+      </Panel>
 
       {sources.some((s) => s.failed) ? (
-        <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
-          {t.detailsFailed}
-          <button
-            type="button"
-            onClick={() => sources.forEach((s) => s.failed && s.retry())}
-            className="min-h-10 sm:min-h-0 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer"
-          >
-            {t.retry}
-          </button>
-        </div>
+        <LoadError onRetry={() => sources.forEach((s) => s.failed && s.retry())} className="mt-4" t={t} />
       ) : !pokemon ? (
         <ExampleCards title={b.examples} hint={b.examplesHint} ids={EXAMPLES} byDex={byDex} onSelect={select} t={t} />
       ) : !data || !candidates.data || !battle.data || !plan || !chances ? (
@@ -116,7 +100,7 @@ export const BreedingPage: React.FC<BreedingPageProps> = ({ spawns, selection, o
         </div>
       ) : (
         <div className="mt-4 flex flex-col gap-4">
-          <section className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
+          <Panel as="section">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex min-w-0 items-center gap-3">
                 <PokemonSprite key={plan.entry.form.sprite ?? pokemon.sprite} src={plan.entry.form.sprite ?? pokemon.sprite} alt="" className="h-16 w-16 shrink-0" />
@@ -175,7 +159,7 @@ export const BreedingPage: React.FC<BreedingPageProps> = ({ spawns, selection, o
                 })}
               </div>
             )}
-          </section>
+          </Panel>
 
           {plan.parents.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 px-6 py-10 text-center">

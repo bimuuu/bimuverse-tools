@@ -8,6 +8,9 @@ import { useJourney } from '../utils/pokemonDetails';
 import { PageNotes } from '../components/PageNotes';
 import { StopCard } from '../components/journey/StopCard';
 import { UnlockGuide } from '../components/journey/UnlockGuide';
+import { LoadError } from '../components/LoadError';
+import { PageHeader } from '../components/PageHeader';
+import { Panel } from '../components/Panel';
 
 interface JourneyPageProps {
   trainersData: TrainersDataset;
@@ -56,12 +59,9 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ trainersData, selectio
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <div className="mb-6">
-        <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">{j.title}</h1>
-        <p className="mt-1 text-sm text-slate-400">{j.subtitle}</p>
-      </div>
+      <PageHeader title={j.title} subtitle={j.subtitle} />
 
-      <div className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg lg:flex-row lg:items-end lg:justify-between">
+      <Panel raised className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div role="group" aria-label={j.region} className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:w-[36rem]">
           {REGIONS.map((r) => (
             <button
@@ -94,18 +94,13 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ trainersData, selectio
             ))}
           </select>
         </label>
-      </div>
+      </Panel>
       {mode !== 'default' && (
         <p className="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2.5 text-sm text-amber-100">{j.addon}</p>
       )}
 
       {failed ? (
-        <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
-          {t.detailsFailed}
-          <button type="button" onClick={retry} className="min-h-10 sm:min-h-0 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer">
-            {t.retry}
-          </button>
-        </div>
+        <LoadError onRetry={retry} className="mt-4" t={t} />
       ) : !data || !current ? (
         <div role="status" aria-label={t.detailsLoading} className="mt-4 grid animate-pulse gap-4 lg:grid-cols-12">
           <div className="h-96 rounded-2xl bg-slate-800/60 lg:order-2 lg:col-span-8" />
@@ -153,7 +148,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ trainersData, selectio
           </div>
 
           <aside className="flex min-w-0 flex-col gap-4 lg:order-1 lg:col-span-4">
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-3">
+            <Panel padding="p-3">
               <div className="flex items-center justify-between gap-2 px-1 pb-2">
                 <h2 className="text-sm font-bold text-white">{j.list}</h2>
                 <span className="text-xs font-semibold text-slate-400">{j.progress(done, total)}</span>
@@ -204,7 +199,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ trainersData, selectio
                 })}
               </ol>
               <p className="px-1 pt-2 text-xs text-slate-400">{j.saved}</p>
-            </div>
+            </Panel>
             <button
               type="button"
               onClick={() => onOpenLegendaries(region)}

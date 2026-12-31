@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Coins, RotateCcw, Search, X } from 'lucide-react';
+import { Coins, Search, X } from 'lucide-react';
 import type { ItemGroup, Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { useItems } from '../utils/pokemonDetails';
@@ -11,6 +11,10 @@ import { getWayLine, type WayTexts } from '../components/items/WayDetails';
 import { formatMoney } from '../utils/money';
 import { useFilter } from '../utils/pageFilters';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
+import { ClearButton } from '../components/ClearButton';
+import { LoadError } from '../components/LoadError';
+import { PageHeader } from '../components/PageHeader';
+import { Panel } from '../components/Panel';
 
 interface ItemsPageProps {
   spawns: SpawnEntry[];
@@ -48,12 +52,9 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <div className="mb-6">
-        <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">{i.title}</h1>
-        <p className="mt-1 text-sm text-slate-400">{i.subtitle}</p>
-      </div>
+      <PageHeader title={i.title} subtitle={i.subtitle} />
 
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg">
+      <Panel raised>
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
@@ -115,15 +116,10 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
           <Coins className="h-3.5 w-3.5" />
           {i.canBuy}
         </button>
-      </div>
+      </Panel>
 
       {failed ? (
-        <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
-          {t.detailsFailed}
-          <button type="button" onClick={retry} className="min-h-10 sm:min-h-0 rounded-lg border border-rose-400/50 px-2.5 py-1 text-xs font-semibold hover:bg-rose-500/20 cursor-pointer">
-            {t.retry}
-          </button>
-        </div>
+        <LoadError onRetry={retry} className="mt-4" t={t} />
       ) : !texts ? (
         <div role="status" aria-label={t.detailsLoading} className="mt-4 grid animate-pulse grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 9 }, (_, n) => (
@@ -135,18 +131,16 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
           <div className="my-4 flex min-h-7 items-center justify-between gap-2 text-xs font-medium text-slate-400">
             <span aria-live="polite">{i.count(shown.length, results.length)}</span>
             {(search || group || buy) && (
-              <button
-                type="button"
+              <ClearButton
                 onClick={() => {
                   setSearch('');
                   setGroup('');
                   setBuy('');
                 }}
-                className="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-semibold text-slate-200 transition-colors hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer"
+                compact
               >
-                <RotateCcw className="h-3.5 w-3.5" />
                 {t.resetFilters}
-              </button>
+              </ClearButton>
             )}
           </div>
 
@@ -157,11 +151,12 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
               {shown.map(({ id, item }) => {
                 const [best, ...others] = getItemWays(texts.data, item);
                 return (
-                  <button
+                  <Panel
+                    as="button"
                     key={id}
                     type="button"
                     onClick={() => onSelect(id)}
-                    className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 text-left transition-colors hover:border-slate-700 hover:bg-slate-900 cursor-pointer"
+                    className="flex flex-col gap-3 text-left transition-colors hover:border-slate-700 hover:bg-slate-900 cursor-pointer"
                   >
                     <span className="flex w-full items-center gap-3">
                       <span className="flex shrink-0 items-center justify-center rounded-xl border border-slate-700/70 bg-slate-950/70 p-1.5">
@@ -184,7 +179,7 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
                       <span className="line-clamp-2 min-h-10 text-sm leading-5 text-slate-200">{best ? getWayLine(best, texts) : i.none}</span>
                     </span>
                     {others.length > 0 && <span className="mt-auto w-full border-t border-slate-800/70 pt-2.5 text-xs text-slate-300">{i.moreWays(others.length)}</span>}
-                  </button>
+                  </Panel>
                 );
               })}
             </div>
