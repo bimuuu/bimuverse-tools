@@ -1075,6 +1075,11 @@ export interface Translations {
   hunt: {
     /** From the team on the Builds page. */
     open: string;
+    /** On a card, once it is in the plan. */
+    inPlan: string;
+    fullShort: string;
+    openPlan: (n: number) => string;
+    addAndOpen: string;
     title: string;
     subtitle: string;
     pick: (n: number, most: number) => string;
@@ -2966,6 +2971,10 @@ const th: Translations = {
   },
   hunt: {
     open: "ไปจับทีมนี้ที่ไหนดี",
+    inPlan: "อยู่ในแผน",
+    fullShort: "แผนเต็ม",
+    openPlan: (n) => `ดูแผนล่า (${n})`,
+    addAndOpen: "ใส่ในแผนล่า",
     title: "แผนล่า",
     subtitle: "เลือกตัวที่อยากได้หลายตัว แล้วดูว่าไปที่ไหนถึงจะครบโดยเดินทางน้อยที่สุด",
     pick: (n, most) => `เพิ่มตัวที่อยากได้ (${n}/${most})`,
@@ -4997,6 +5006,10 @@ const en: Translations = {
   },
   hunt: {
     open: "Where to catch this team",
+    inPlan: "In plan",
+    fullShort: "Plan full",
+    openPlan: (n) => `Open hunt plan (${n})`,
+    addAndOpen: "Add to hunt plan",
     title: "Hunt plan",
     subtitle: "Pick several Pokémon and see where to go to find them all in the fewest trips",
     pick: (n, most) => `Add a Pokémon you want (${n}/${most})`,

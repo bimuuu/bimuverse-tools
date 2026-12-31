@@ -1,6 +1,6 @@
 import React, { useContext, useState } from 'react';
-import { ChevronDown, ChevronRight, Gauge, Heart, Route, Shield, ShieldAlert, ShieldCheck, ShieldPlus, Sparkles, Star, Sword, Target, Utensils, Wand2, type LucideIcon } from 'lucide-react';
-import { OpenAbilityContext, OpenCatchingContext } from '../../utils/openItem';
+import { Map as MapIcon, ChevronDown, ChevronRight, Gauge, Heart, Route, Shield, ShieldAlert, ShieldCheck, ShieldPlus, Sparkles, Star, Sword, Target, Utensils, Wand2, type LucideIcon } from 'lucide-react';
+import { OpenAbilityContext, OpenCatchingContext, HuntContext } from '../../utils/openItem';
 import type {
   BaseStats,
   BattleData,
@@ -137,6 +137,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
 }) => {
   const { data: details, failed, retry } = usePokemonDetails(pokemon.dexId ?? 0);
   const openCatching = useContext(OpenCatchingContext);
+  const hunt = useContext(HuntContext);
   const battle = useBattleData();
   const specialForms = special?.forms ?? [];
   const zMoves = special?.zMoves ?? [];
@@ -215,6 +216,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
   const dexId = pokemon.dexId ?? 0;
   const links: { label: string; icon: LucideIcon; color: string; open: () => void }[] = [
     { label: t.builds.open, icon: Wand2, color: 'text-teal-300', open: () => onOpenBuilds(dexId, form && getTransforms(special).includes(form) ? form.label : variant.label) },
+    { label: t.hunt.addAndOpen, icon: MapIcon, color: 'text-lime-300', open: () => hunt.open([{ dexId, form: variant.label }]) },
     { label: t.catching.open, icon: Target, color: 'text-red-300', open: () => openCatching(dexId, variant.label) },
     { label: t.food.open, icon: Utensils, color: 'text-pink-300', open: () => onOpenFood(dexId, variant.label) },
     { label: t.shiny.open, icon: Star, color: 'text-yellow-300', open: () => onOpenShiny(dexId) },

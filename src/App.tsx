@@ -62,7 +62,7 @@ import { BackToOrigin } from "./components/BackToOrigin";
 import { ScrollTopButton } from "./components/ScrollTopButton";
 import { readMoney, writeMoney } from "./utils/money";
 import { toUpgradeFilters, type UpgradeSource } from "./utils/upgrade";
-import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenBiomeContext, OpenBiomeGroupContext, OpenCatchingContext, OpenHeldContext, OpenItemContext, OpenMoveContext, OpenPlaceContext } from "./utils/openItem";
+import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenBiomeContext, OpenBiomeGroupContext, OpenCatchingContext, OpenHeldContext, OpenItemContext, OpenMoveContext, OpenPlaceContext, HuntContext } from "./utils/openItem";
 import {
   readJourney,
   saveJourney,
@@ -75,7 +75,7 @@ import { readBreeding, writeBreeding } from "./utils/breeding";
 import { readEvolution, writeEvolution } from "./utils/evolutionWays";
 import { readTraining, writeTraining } from "./utils/training";
 import { readRaid, writeRaid } from "./utils/raid";
-import { addWishes, readHunt, saveHunt, writeHunt, type HuntSelection } from "./utils/hunt";
+import { addWishes, HUNT_SIZE, ownHunt, readHunt, saveHunt, toggleWish, wishKey, writeHunt, type HuntSelection, type HuntWish } from "./utils/hunt";
 import {
   editMember,
   joinsTeam,
@@ -573,6 +573,20 @@ const App: React.FC = () => {
     window.scrollTo({ top: 0 });
   };
 
+  const handleOpenHunt = (wishes: HuntWish[] = []) => {
+    closeDetails();
+    setHunt((current) => addWishes(ownHunt(current), wishes));
+    handleOpenPage("hunt");
+  };
+  const { list: huntList } = useMemo(() => ownHunt(hunt), [hunt]);
+  const huntContext = {
+    count: huntList.length,
+    full: huntList.length >= HUNT_SIZE,
+    has: (wish: HuntWish) => huntList.some((w) => wishKey(w) === wishKey(wish)),
+    toggle: (wish: HuntWish) => setHunt((current) => toggleWish(ownHunt(current), wish)),
+    open: handleOpenHunt,
+  };
+
   /** From the menu, not from a link on a page. */
   const handleChoosePage = (tab: PageTab) => {
     chooseFreely();
@@ -695,6 +709,7 @@ const App: React.FC = () => {
       <OpenBiomeContext.Provider value={handleOpenBiome}>
       <OpenBiomeGroupContext.Provider value={handleOpenBiomeGroup}>
       <OpenEntryContext.Provider value={handleSearchOpen}>
+      <HuntContext.Provider value={huntContext}>
       <OriginContext.Provider value={origin}>
       <main className="flex-1 pb-12">
         <BackToOrigin tab={activeTab} />
@@ -783,10 +798,7 @@ const App: React.FC = () => {
           <BuildsPage
             selection={builds}
             onChange={setBuilds}
-            onOpenHunt={(team) => {
-              setHunt((current) => addWishes(current, team));
-              handleOpenPage("hunt");
-            }}
+            onOpenHunt={handleOpenHunt}
             onOpenBreeding={handleOpenBreeding}
             onOpenTraining={(plan, dexId) => {
               setTraining({ plan, dexId });
@@ -1057,6 +1069,7 @@ const App: React.FC = () => {
         </PageBoundary>
       </main>
       </OriginContext.Provider>
+      </HuntContext.Provider>
       </OpenEntryContext.Provider>
       </OpenBiomeGroupContext.Provider>
       </OpenBiomeContext.Provider>

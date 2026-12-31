@@ -1,5 +1,6 @@
 import { createContext } from 'react';
 import type { PageTab, SearchEntry } from '../types';
+import type { HuntWish } from './hunt';
 
 /** Opens anything the site search knows on the page it belongs to, from anywhere. */
 export const OpenEntryContext = createContext<(entry: SearchEntry, tab: PageTab) => void>(() => undefined);
@@ -25,6 +26,17 @@ export const OpenAbilityContext = createContext<(id: string) => void>(() => unde
 
 /** Opens an item on the Held items page, from anywhere. */
 export const OpenHeldContext = createContext<(id: string) => void>(() => undefined);
+
+/** The player's hunt plan, to fill from anywhere. */
+export const HuntContext = createContext<{
+  count: number;
+  full: boolean;
+  has: (wish: HuntWish) => boolean;
+  /** Puts a Pokémon in the plan or takes it out. */
+  toggle: (wish: HuntWish) => void;
+  /** Opens the plan, with these added. */
+  open: (wishes?: HuntWish[]) => void;
+}>({ count: 0, full: false, has: () => false, toggle: () => undefined, open: () => undefined });
 
 /** Opens a Pokémon on the Catching page, from anywhere. */
 export const OpenCatchingContext = createContext<(dexId: number, form?: string) => void>(() => undefined);

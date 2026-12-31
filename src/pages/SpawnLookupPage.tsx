@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useContext, useMemo, useState } from "react";
 import { Search, X, RotateCcw, SlidersHorizontal } from "lucide-react";
 import type {
   EvolutionDataset,
@@ -16,6 +16,8 @@ import {
 } from "../utils/pokemonCategories";
 import { getEvolutionChain } from "../utils/evolution";
 import { matchPokemon } from "../utils/searchName";
+import { HuntContext } from "../utils/openItem";
+import { HuntBar } from "../components/hunt/HuntBar";
 import { SpawnCard } from "../components/spawn/SpawnCard";
 import { PokemonDetailModal } from "../components/pokemon/PokemonDetailModal";
 import { EvolutionModal } from "../components/EvolutionModal";
@@ -69,6 +71,9 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   lang,
   t,
 }) => {
+  const hunt = useContext(HuntContext);
+  // The way to the plan shows once something is picked here.
+  const [hunting, setHunting] = useState(false);
   const [search, onSearchChange] = useFilter("spawns", "q");
   const [selectedRarity, setSelectedRarity] = useFilter("spawns", "rarity", RARITY_ORDER);
   const [selectedGen, setSelectedGen] = useFilter("spawns", "gen", GENERATIONS);
@@ -496,6 +501,11 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
                 onTypeClick={(type) => onTypeChange(type)}
                 onOpenForms={(dexId) => openDetail(dexId, true)}
                 onOpenDetail={(dexId) => openDetail(dexId, false)}
+                onOpenBuilds={onOpenBuilds}
+                onHunt={(dexId) => {
+                  hunt.toggle({ dexId });
+                  setHunting(true);
+                }}
                 t={t}
               />
             ))}
@@ -531,6 +541,8 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
           )}
         </>
       )}
+
+      {hunting && hunt.count > 0 && <HuntBar t={t} />}
 
       {detailPokemon && (
         <PokemonDetailModal

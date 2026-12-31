@@ -258,6 +258,16 @@ export function readHunt(params: URLSearchParams): HuntSelection {
   return { ...linked, shared: saved.list.length > 0 };
 }
 
+/** The player's own plan: one from a link is only looked at. */
+export const ownHunt = (selection: HuntSelection): HuntSelection => (selection.shared ? loadHunt() : selection);
+
+/** Puts a Pokémon at the end of the list, or takes it out. */
+export function toggleWish(selection: HuntSelection, wish: HuntWish): HuntSelection {
+  const key = wishKey(wish);
+  const list = selection.list.filter((w) => wishKey(w) !== key);
+  return tidy({ ...selection, list: list.length < selection.list.length ? list : [...list, wish] });
+}
+
 /** Puts Pokémon in front of the list. When it gets too long, the caught ones go first. */
 export function addWishes(selection: HuntSelection, wishes: HuntWish[]): HuntSelection {
   const { list, got } = selection;

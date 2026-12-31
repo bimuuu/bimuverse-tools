@@ -44,6 +44,8 @@ interface PokemonCardProps {
   openIcon?: LucideIcon;
   /** Bottom-right action, next to the details button. */
   action: React.ReactNode;
+  /** Shortcuts to other pages, below everything else. */
+  shortcuts?: React.ReactNode;
   t: Translations;
 }
 
@@ -59,6 +61,7 @@ export const PokemonCard: React.FC<PokemonCardProps> = ({
   openLabel = t.detailOpen,
   openIcon: OpenIcon = BarChart3,
   action,
+  shortcuts,
 }) => {
   const prefetchTimer = useRef<number>();
   const cancelPrefetch = () => window.clearTimeout(prefetchTimer.current);
@@ -149,6 +152,7 @@ export const PokemonCard: React.FC<PokemonCardProps> = ({
           )}
           {action}
         </div>
+        {shortcuts}
       </div>
     </article>
   );
