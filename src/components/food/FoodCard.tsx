@@ -45,7 +45,16 @@ export const ItemLine: React.FC<{ data: { items: Record<string, Omit<FoodItem, '
   );
 };
 
-const DishParts: React.FC<{ data: SpawnFoodData; dish: Dish; named: boolean; lang: Language; t: Translations }> = ({ data, dish, named, lang, t }) => {
+interface DishPartsProps {
+  data: SpawnFoodData;
+  dish: Dish;
+  /** Says which dish it is, where there are several. */
+  named?: boolean;
+  lang: Language;
+  t: Translations;
+}
+
+const DishRecipe: React.FC<DishPartsProps> = ({ data, dish, named, lang, t }) => {
   const item = data.items[dish.item];
   return (
     <div>
@@ -55,15 +64,24 @@ const DishParts: React.FC<{ data: SpawnFoodData; dish: Dish; named: boolean; lan
         {item.makes && ` · ${t.food.makes(item.makes)}`}
       </p>
       {item.recipe && <IngredientTiles items={data.items} parts={item.recipe} lang={lang} t={t} />}
-      {dish.seasonings.length > 0 && (
-        <>
-          <p className="mb-2 mt-3 text-xs font-bold text-pink-200">{t.food.seasoningSlots}</p>
-          <IngredientTiles items={data.items} parts={dish.seasonings} accent lang={lang} t={t} />
-        </>
-      )}
     </div>
   );
 };
+
+const DishSeasonings: React.FC<DishPartsProps> = ({ data, dish, lang, t }) =>
+  dish.seasonings.length > 0 && (
+    <div>
+      <p className="mb-2 text-xs font-bold text-pink-200">{t.food.seasoningSlots}</p>
+      <IngredientTiles items={data.items} parts={dish.seasonings} accent lang={lang} t={t} />
+    </div>
+  );
+
+const DishParts: React.FC<DishPartsProps> = (props) => (
+  <div className="flex flex-col gap-3">
+    <DishRecipe {...props} />
+    <DishSeasonings {...props} />
+  </div>
+);
 
 const seasoningLine = (data: SpawnFoodData, dish: Dish) => dish.seasonings.map(([id, n]) => `${data.items[id].name}${n > 1 ? ` ×${n}` : ''}`).join(', ');
 
@@ -79,13 +97,19 @@ const Notes: React.FC<Pick<FoodCardProps, 'data' | 'option' | 't'>> = ({ data, o
   );
 };
 
-/** A recommended food in the colour of how it is used, with everything to gather in pictures. */
+/**
+ * A recommended food in the colour of how it is used, with everything to gather in pictures.
+ * Side by side, its four rows (name, chance, recipe, seasoning) line up with those of its neighbour.
+ */
 export const FoodCard: React.FC<FoodCardProps> = ({ data, option, base, badges, lang, t }) => {
   const f = t.food;
   const { icon: Icon, frame, band, mark } = FOOD_LOOKS[option.way];
+  const [dish] = option.dishes;
+  const single = option.dishes.length === 1;
+  const heading = <h3 className="mb-2 border-t border-slate-800 pt-3 text-sm font-bold text-white">{f.ingredients(Math.max(1, Math.round(option.cost)))}</h3>;
   return (
-    <article className={`flex min-w-0 flex-col overflow-hidden rounded-2xl border-2 bg-slate-900 shadow-lg ${frame.split(' ')[0]}`}>
-      <div className={`relative overflow-hidden bg-gradient-to-r px-3.5 py-3 ${band}`}>
+    <article className={`flex min-w-0 flex-col gap-0 overflow-hidden md:row-span-4 md:grid md:grid-rows-subgrid rounded-2xl border-2 bg-slate-900 shadow-lg ${frame.split(' ')[0]}`}>
+      <div className={`relative flex flex-col overflow-hidden bg-gradient-to-r px-3.5 py-3 ${band}`}>
         <Icon aria-hidden className={`absolute -bottom-6 -right-4 h-28 w-28 opacity-15 ${mark}`} />
         <div className="relative flex flex-wrap items-center gap-1.5 text-xs font-bold">
           {badges.map((badge) => (
@@ -98,7 +122,7 @@ export const FoodCard: React.FC<FoodCardProps> = ({ data, option, base, badges, 
             {f.ways[option.way]}
           </span>
         </div>
-        <div className="relative mt-2.5 flex items-center gap-3">
+        <div className="relative mt-2.5 flex flex-1 items-center gap-3">
           <ul className="min-w-0 flex-1 space-y-2">
             {option.dishes.map((dish) => (
               <li key={dish.item} className="flex items-center gap-3">
@@ -118,13 +142,29 @@ export const FoodCard: React.FC<FoodCardProps> = ({ data, option, base, badges, 
           </p>
         </div>
       </div>
-      <div className="flex flex-1 flex-col gap-4 p-3.5">
+      <div className="p-3.5">
         <Notes data={data} option={option} t={t} />
-        <h3 className="-mb-2 border-t border-slate-800 pt-3 text-sm font-bold text-white">{f.ingredients(Math.max(1, Math.round(option.cost)))}</h3>
-        {option.dishes.map((dish) => (
-          <DishParts key={dish.item} data={data} dish={dish} named={option.dishes.length > 1} lang={lang} t={t} />
-        ))}
       </div>
+      {single ? (
+        <>
+          <div className="px-3.5 pb-3.5">
+            {heading}
+            <DishRecipe data={data} dish={dish} lang={lang} t={t} />
+          </div>
+          <div className="px-3.5 pb-3.5 empty:hidden">
+            <DishSeasonings data={data} dish={dish} lang={lang} t={t} />
+          </div>
+        </>
+      ) : (
+        <div className="px-3.5 pb-3.5 md:row-span-2">
+          {heading}
+          <div className="flex flex-col gap-4">
+            {option.dishes.map((d) => (
+              <DishParts key={d.item} data={data} dish={d} named lang={lang} t={t} />
+            ))}
+          </div>
+        </div>
+      )}
     </article>
   );
 };

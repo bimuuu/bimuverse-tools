@@ -165,7 +165,7 @@ export const FoodPage: React.FC<FoodPageProps> = ({ spawns, selection, onChange,
             </div>
           )}
           {picks.length > 0 && (
-            <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {picks.map(({ option, badges }) => (
                 <FoodCard key={`${listKey}|${option.key}`} data={data} option={option} base={spot.chance} badges={badges} lang={lang} t={t} />
               ))}
