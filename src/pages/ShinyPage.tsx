@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { Star } from 'lucide-react';
 import type { EvolutionDataset, Language, SpawnEntry, SummonAgain } from '../types';
 import type { Translations } from '../i18n/translations';
-import { AGAIN_STYLES, hasLegendaryGuide } from '../utils/legendary';
+import { AGAIN_STYLES } from '../utils/legendary';
 import { useLegendary, useShiny } from '../utils/pokemonDetails';
 import { getShinyMethods } from '../utils/shiny';
 import { PageNotes } from '../components/PageNotes';
@@ -15,6 +15,9 @@ import { ClearButton } from '../components/ClearButton';
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
+import { useByDex } from '../utils/byDex';
+import { EmptyBox } from '../components/EmptyBox';
+import { LegendaryLink } from '../components/legendary/LegendaryLink';
 
 interface ShinyPageProps {
   spawns: SpawnEntry[];
@@ -35,7 +38,7 @@ export const ShinyPage: React.FC<ShinyPageProps> = ({ spawns, evolutionData, sel
   const s = t.shiny;
   const { data, failed, retry } = useShiny();
   const legendary = useLegendary();
-  const byDex = useMemo(() => new Map(spawns.map((x) => [x.dexId, x])), [spawns]);
+  const byDex = useByDex(spawns);
   const guides = useMemo(() => new Map((legendary.data?.list ?? []).map((e) => [e.dexId, e])), [legendary.data]);
   const pokemon = selectedDexId ? byDex.get(selectedDexId) : undefined;
   const methods = useMemo(
@@ -141,19 +144,9 @@ export const ShinyPage: React.FC<ShinyPageProps> = ({ spawns, evolutionData, sel
           />
 
           {methods.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 px-6 py-10 text-center">
-              <p className="text-base font-bold text-slate-200">{s.none(pokemon.name)}</p>
-              <p className="mt-1 text-sm text-slate-400">{s.noneHint(rate)}</p>
-              {hasLegendaryGuide(pokemon) && (
-                <button
-                  type="button"
-                  onClick={() => onOpenLegendary(pokemon.dexId!)}
-                  className="mt-4 inline-flex min-h-10 items-center rounded-xl border border-fuchsia-400/50 bg-fuchsia-400/15 px-4 text-sm font-semibold text-fuchsia-100 hover:bg-fuchsia-400/25 cursor-pointer"
-                >
-                  {t.legendary.open}
-                </button>
-              )}
-            </div>
+            <EmptyBox title={s.none(pokemon.name)} hint={s.noneHint(rate)}>
+              <LegendaryLink pokemon={pokemon} onOpen={onOpenLegendary} t={t} />
+            </EmptyBox>
           ) : (
             <>
               {card(0)}

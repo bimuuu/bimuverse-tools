@@ -6,18 +6,17 @@ import { hasLegendaryGuide } from '../../utils/legendary';
 import { useBattleData } from '../../utils/pokemonDetails';
 import { canBeTera, fits, formatPercent, getOneIn, getSafeTypes } from '../../utils/raid';
 import { ALL_TYPES } from '../../utils/typeEffectiveness';
-import { BigSprite } from '../BigSprite';
 import { TYPE_LOOKS } from '../cardLooks';
 import { HuntButton } from '../hunt/HuntButton';
 import { LoadError } from '../LoadError';
 import { Modal } from '../Modal';
-import { TypeBadge } from '../TypeBadge';
 import { TypeButtons } from '../TypeButtons';
 import { TypeRow } from '../TypeRow';
 import { Fold } from '../WindowParts';
 import { AttackAdvice } from './AttackAdvice';
 import { LootList } from './LootList';
 import { LootTile } from './LootTile';
+import { PokemonWindowHeader } from '../pokemon/PokemonWindowHeader';
 
 interface RaidBossModalProps {
   data: RaidData;
@@ -53,8 +52,6 @@ export const RaidBossModal: React.FC<RaidBossModalProps> = ({ data, pokemon, bos
   const [picking, setPicking] = useState(false);
   const tera = crystal && canBeTera(boss, crystal) ? crystal : '';
   const tier = data.tiers[boss.tier - 1];
-  const look = TYPE_LOOKS[tera || boss.types[0] || 'normal'];
-  const Mark = look.icon;
   const TeraIcon = tera ? TYPE_LOOKS[tera].icon : Gem;
   // Mega, Gigantamax and forms only the boss has cannot be looked for in the wild.
   const wish = { dexId: boss.dexId, form: boss.build };
@@ -69,25 +66,14 @@ export const RaidBossModal: React.FC<RaidBossModalProps> = ({ data, pokemon, bos
   return (
     <Modal label={`${r.open}: ${pokemon.name}`} closeLabel={t.closeModal} onClose={onClose}>
       <article className="flex flex-col gap-4">
-        <header className={`relative -mx-4 -mt-4 flex items-center gap-4 overflow-hidden bg-gradient-to-r px-4 pb-4 pr-14 pt-5 sm:-mx-5 sm:-mt-5 sm:px-5 sm:pr-16 ${look.band}`}>
-          <Mark aria-hidden className={`absolute -bottom-10 right-2 h-44 w-44 opacity-15 ${look.mark}`} />
-          <div className="relative shrink-0 rounded-2xl bg-slate-950/50 p-2">
-            <BigSprite key={boss.sprite ?? ''} src={boss.sprite ?? pokemon.sprite} className="h-24 w-24 sm:h-32 sm:w-32" />
-          </div>
-          <div className="relative min-w-0">
-            <h2 className="break-words text-2xl font-extrabold leading-tight text-white">{pokemon.name}</h2>
-            <p className="mt-0.5 text-base font-bold text-slate-100">
-              {title(boss)} · Lv. {tier.level}
-            </p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {boss.types.map((type) => (
-                <span key={type} className="inline-flex rounded-md bg-slate-950/70">
-                  <TypeBadge type={type} label={t.typeNames[type]} />
-                </span>
-              ))}
-            </div>
-          </div>
-        </header>
+        <PokemonWindowHeader
+          name={pokemon.name}
+          sprite={boss.sprite ?? pokemon.sprite}
+          types={boss.types}
+          colorType={tera || undefined}
+          note={`${title(boss)} · Lv. ${tier.level}`}
+          t={t}
+        />
 
         {bosses.length > 1 && (
           <div role="group" aria-label={r.versions} className="flex flex-wrap gap-2">

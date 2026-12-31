@@ -15,6 +15,8 @@ import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
 import { SearchBox } from '../components/SearchBox';
+import { useByDex } from '../utils/byDex';
+import { EmptyBox } from '../components/EmptyBox';
 
 interface EvolutionPageProps {
   spawns: SpawnEntry[];
@@ -35,7 +37,7 @@ const GRID = 'grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3';
 export const EvolutionPage: React.FC<EvolutionPageProps> = ({ spawns, selection, onChange, onOpenSpawn, lang, t }) => {
   const e = t.evolution;
   const { data, failed, retry } = useEvolution();
-  const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId, s])), [spawns]);
+  const byDex = useByDex(spawns);
   const byItem = selection.view === 'items';
   const pokemon = !byItem && selection.dexId ? byDex.get(selection.dexId) : undefined;
   // A shared link can name an item that does not exist.
@@ -160,14 +162,13 @@ export const EvolutionPage: React.FC<EvolutionPageProps> = ({ spawns, selection,
         found.length ? (
           <EvolutionItemList items={found} texts={texts} onSelect={openItem} />
         ) : (
-          <div className="mt-4 rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 px-6 py-10 text-center">
-            <p className="text-base font-bold text-slate-200">{e.noItems}</p>
+          <EmptyBox title={e.noItems} className="mt-4">
             {other && (
               <button type="button" onClick={() => select(other.dexId!)} className="mt-3 min-h-11 rounded-xl bg-cyan-400 px-4 text-sm font-bold text-slate-950 hover:bg-cyan-300 cursor-pointer">
                 {e.seeHow(other.name)}
               </button>
             )}
-          </div>
+          </EmptyBox>
         )
       ) : (
         <div className="mt-4 flex flex-col gap-4">
@@ -192,7 +193,7 @@ export const EvolutionPage: React.FC<EvolutionPageProps> = ({ spawns, selection,
               ))}
             </div>
           ) : (
-            <p className="rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 px-6 py-10 text-center text-base font-bold text-slate-200">{t.noEvolution}</p>
+            <EmptyBox title={t.noEvolution} />
           )}
         </div>
       )}

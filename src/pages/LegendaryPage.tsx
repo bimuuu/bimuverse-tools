@@ -23,6 +23,7 @@ import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
 import { SearchBox } from '../components/SearchBox';
 import { MoreButton } from '../components/MoreButton';
+import { useByDex } from '../utils/byDex';
 
 interface LegendaryPageProps {
   spawns: SpawnEntry[];
@@ -52,7 +53,7 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
   /** Something was put in the plan here, so the way to it is shown. */
   const [hunting, setHunting] = useState(false);
 
-  const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId, s])), [spawns]);
+  const byDex = useByDex(spawns);
   const found = useMemo(() => {
     const query = search.trim();
     return (data?.list ?? []).filter((e) => !query || matchPokemon(byDex.get(e.dexId)!, query) >= 0);

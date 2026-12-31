@@ -12,7 +12,7 @@ interface PartnerListProps {
   /** In order of use. */
   partners: Partner[];
   battle: BattleData;
-  byDex: Map<number | null, SpawnEntry>;
+  byDex: Map<number, SpawnEntry>;
   nameOf: (dexId: number, form?: string) => string;
   onOpenSpawn: (name: string) => void;
   t: Translations;

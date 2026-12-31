@@ -24,6 +24,7 @@ import { Panel } from '../components/Panel';
 import { TypeButtons } from '../components/TypeButtons';
 import { SearchBox } from '../components/SearchBox';
 import { MoreButton } from '../components/MoreButton';
+import { useByDex } from '../utils/byDex';
 
 interface MovesPageProps {
   spawns: SpawnEntry[];
@@ -82,7 +83,7 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
   const x = t.movesPage;
   const moves = useMoves();
   const battle = useBattleData();
-  const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId!, s])), [spawns]);
+  const byDex = useByDex(spawns);
   const [query, setQuery] = useFilter('moves', 'q');
   const [goal, setGoal] = useFilter<MoveGoal>('moves', 'goal', MOVE_GOALS);
   const [type, setType] = useFilter<PokemonType>('moves', 'type', ALL_TYPES);

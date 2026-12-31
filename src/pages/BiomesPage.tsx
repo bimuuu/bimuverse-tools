@@ -22,6 +22,7 @@ import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
 import { SearchBox } from '../components/SearchBox';
 import { MoreButton } from '../components/MoreButton';
+import { useByDex } from '../utils/byDex';
 
 interface BiomesPageProps {
   spawns: SpawnEntry[];
@@ -40,11 +41,7 @@ const STARS = 3;
 export const BiomesPage: React.FC<BiomesPageProps> = ({ spawns, selectedId, onSelect, onOpenSpawn, lang, t }) => {
   const x = t.biomesPage;
   const { data, failed, retry } = useBiomes();
-  const byDex = useMemo(() => {
-    const map = new Map<number, SpawnEntry>();
-    for (const s of spawns) if (s.dexId && !map.has(s.dexId)) map.set(s.dexId, s);
-    return map;
-  }, [spawns]);
+  const byDex = useByDex(spawns);
   const [query, setQuery] = useFilter('biomes', 'q');
   const [area, setArea] = useFilter<PlaceArea>('biomes', 'area', PLACE_AREAS);
   const [forDex, setForDex] = useFilter('biomes', 'for');

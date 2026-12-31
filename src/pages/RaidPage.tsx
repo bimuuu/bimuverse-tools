@@ -22,6 +22,7 @@ import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
 import { MoreButton } from '../components/MoreButton';
 import { SearchBox } from '../components/SearchBox';
+import { useByDex } from '../utils/byDex';
 
 interface RaidPageProps {
   spawns: SpawnEntry[];
@@ -51,7 +52,7 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange,
   // A link in the stats window can lead back to this page.
   useEffect(() => setStatsId(null), [selection]);
 
-  const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId, s])), [spawns]);
+  const byDex = useByDex(spawns);
   const groups = useMemo(() => {
     const map = new Map<number, RaidBoss[]>();
     for (const b of data?.bosses ?? []) map.set(b.dexId, [...(map.get(b.dexId) ?? []), b]);

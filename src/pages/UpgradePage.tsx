@@ -23,6 +23,7 @@ import { TypeButtons } from '../components/TypeButtons';
 import { GOAL_LOOKS, getWantedValue } from '../components/upgrade/goalLooks';
 import { SetPicker } from '../components/upgrade/SetPicker';
 import { TeraGuide } from '../components/upgrade/TeraGuide';
+import { useByDex } from '../utils/byDex';
 
 interface UpgradePageProps {
   spawns: SpawnEntry[];
@@ -79,7 +80,7 @@ export const UpgradePage: React.FC<UpgradePageProps> = ({ spawns, source, arrivi
   const x = t.upgrade;
   const items = useItems();
   const openItem = useContext(OpenItemContext);
-  const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId!, s])), [spawns]);
+  const byDex = useByDex(spawns);
   const planRef = useRef<HTMLDivElement>(null);
   const { setFilter } = useContext(FiltersContext);
 

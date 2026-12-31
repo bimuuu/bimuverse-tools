@@ -34,6 +34,8 @@ import { assignFoes, getSwaps, getTeamTypes, type RarityLimit } from '../utils/t
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
+import { useByDex } from '../utils/byDex';
+import { EmptyBox } from '../components/EmptyBox';
 
 interface BuildsPageProps {
   spawns: SpawnEntry[];
@@ -70,7 +72,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
   const withBestSets = team.map(({ dexId, form }) => ({ dexId, form }));
   const changeFoeForms = (foeForms: BuildsSelection['foeForms']) => onChange({ ...selection, team: withBestSets, foeForms });
 
-  const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId, s])), [spawns]);
+  const byDex = useByDex(spawns);
   const [suggesting, setSuggesting] = useState(false);
   const [rarityLimit, setRarityLimit] = useState<RarityLimit>('Ultra-Rare');
   /** Suggested for a full team; the page stays as it is until someone makes room. */
@@ -491,10 +493,7 @@ const BuildResult: React.FC<BuildResultProps> = ({
         )}
 
         {!current ? (
-          <div className="rounded-xl border border-dashed border-slate-800 px-6 py-10 text-center">
-            <p className="font-bold text-slate-200">{t.builds.none}</p>
-            <p className="mt-1 text-sm text-slate-400">{t.builds.noneHint}</p>
-          </div>
+          <EmptyBox title={t.builds.none} hint={t.builds.noneHint} />
         ) : (
           <>
             <SetButtons options={options} current={current} onChange={(o) => onSetChange(o.index)} spawns={spawns} wins={Boolean(trainer)} t={t} />

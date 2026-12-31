@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronDown, MapPin, Wand2 } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import type { BaseStats, BreedingSelection, Language, MoveInfo, MoveLearner, MovesData, PokemonType, SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { getThaiEffect } from '../../utils/battleTerms';
@@ -16,6 +16,7 @@ import { ClearButton } from '../ClearButton';
 import { LoadError } from '../LoadError';
 import { SearchBox } from '../SearchBox';
 import { MoreButton } from '../MoreButton';
+import { GoToButtons } from '../pokemon/GoToButtons';
 
 interface MoveDetailProps {
   id: string;
@@ -254,24 +255,7 @@ export const MoveDetail: React.FC<MoveDetailProps> = ({ id, data, info, byDex, o
                               t={t}
                             />
                           ))}
-                          <div className="grid grid-cols-2 gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() => onOpenBuilds(r.dex, r.form)}
-                              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-teal-500/50 bg-teal-500/15 px-2 text-xs font-semibold text-teal-100 hover:bg-teal-500/25 cursor-pointer"
-                            >
-                              <Wand2 className="h-4 w-4 shrink-0" />
-                              {t.search.actions.builds}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => onOpenSpawn(r.entry.name)}
-                              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-emerald-500/50 bg-emerald-500/15 px-2 text-xs font-semibold text-emerald-100 hover:bg-emerald-500/25 cursor-pointer"
-                            >
-                              <MapPin className="h-4 w-4 shrink-0" />
-                              {t.search.actions.spawns}
-                            </button>
-                          </div>
+                          <GoToButtons onOpenBuilds={() => onOpenBuilds(r.dex, r.form)} onOpenSpawn={() => onOpenSpawn(r.entry.name)} t={t} />
                         </div>
                       )}
                     </li>

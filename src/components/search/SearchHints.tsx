@@ -7,6 +7,7 @@ import { getPageLabels } from '../../utils/pages';
 import { useSearchData } from '../../utils/pokemonDetails';
 import { findElsewhere, getIndex, getKey } from '../../utils/search';
 import { describeEntry } from './SearchEntryLabel';
+import { EmptyBox } from '../EmptyBox';
 
 interface SearchHintsProps {
   tab: PageTab;
@@ -101,9 +102,7 @@ export const SearchHints: React.FC<SearchHintsProps> = ({ tab, query, onQuery, f
 
 /** In place of the cards. A search that finds nothing is explained by the hints above. */
 export const NoResults: React.FC<{ query: string; title: string; hint?: string; t: Translations; children?: React.ReactNode }> = ({ query, title, hint, t, children }) => (
-  <div className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 px-6 py-12 text-center">
-    <p className="text-base font-bold text-slate-200">{query.trim() ? t.hints.notHere(query.trim()) : title}</p>
-    {hint && <p className="mt-1 text-sm text-slate-400">{hint}</p>}
+  <EmptyBox title={query.trim() ? t.hints.notHere(query.trim()) : title} hint={hint}>
     {children}
-  </div>
+  </EmptyBox>
 );

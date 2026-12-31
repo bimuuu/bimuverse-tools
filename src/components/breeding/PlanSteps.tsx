@@ -17,7 +17,7 @@ interface PlanStepsProps {
   plan: BreedingPlan;
   goals: BreedingSelection;
   chances: GoalChances;
-  byDex: Map<number | null, SpawnEntry>;
+  byDex: Map<number, SpawnEntry>;
   nameOf: (dexId: number, form?: string) => string;
   onOpenSpawn: (name: string) => void;
   onOpenRaid: (dexId: number) => void;

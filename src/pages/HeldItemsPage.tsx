@@ -23,6 +23,7 @@ import { Panel } from '../components/Panel';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
 import { SearchBox } from '../components/SearchBox';
 import { MoreButton } from '../components/MoreButton';
+import { useByDex } from '../utils/byDex';
 
 interface HeldItemsPageProps {
   spawns: SpawnEntry[];
@@ -54,7 +55,7 @@ export const HeldItemsPage: React.FC<HeldItemsPageProps> = ({ spawns, selectedId
   const i = t.items;
   const held = useHeld();
   const items = useItems();
-  const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId!, s])), [spawns]);
+  const byDex = useByDex(spawns);
   const [query, setQuery] = useFilter('held', 'q');
   const [goal, setGoal] = useFilter<HeldGoal>('held', 'goal', HELD_GOALS);
   const [visible, setVisible] = useShownCount('held', SHOWN);

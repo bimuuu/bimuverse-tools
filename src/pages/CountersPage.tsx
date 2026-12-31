@@ -28,6 +28,8 @@ import { ExampleCards } from '../components/pokemon/ExampleCards';
 import { FormSwitcher } from '../components/trainer/FormSwitcher';
 import { RegionModeBar } from '../components/trainer/RegionModeBar';
 import { MoreButton } from '../components/MoreButton';
+import { useByDex } from '../utils/byDex';
+import { EmptyBox } from '../components/EmptyBox';
 
 interface CountersPageProps {
   spawns: SpawnEntry[];
@@ -64,9 +66,9 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, trainersData
   const [count, setCount] = useState(SHOWN);
   const limit = limitChoice || 'Ultra-Rare';
 
-  const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId, s])), [spawns]);
+  const byDex = useByDex(spawns);
   const trainer = useMemo(() => (trainerId ? Object.values(trainersData).flat().find((tr) => tr.id === trainerId) : undefined), [trainersData, trainerId]);
-  const wild = trainer ? undefined : byDex.get(Number(pokemon) || null);
+  const wild = trainer ? undefined : byDex.get(Number(pokemon));
   const chosen = Boolean(trainer || wild);
 
   const linked = Math.round(Number(levelText));
@@ -270,7 +272,7 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, trainersData
       ) : !foes || !battle.data || !builds.data ? (
         <div role="status" aria-label={t.detailsLoading} className="mt-4 h-96 animate-pulse rounded-2xl bg-slate-800/60" />
       ) : !foes.length || !summary ? (
-        <p className="mt-4 rounded-2xl border border-dashed border-slate-700 px-6 py-12 text-center font-bold text-slate-200">{x.noSets}</p>
+        <EmptyBox title={x.noSets} className="mt-4" />
       ) : (
         <>
           <div className="mt-4">
@@ -326,7 +328,7 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, trainersData
                 <div className="h-72 animate-pulse rounded-2xl bg-slate-800/60" />
               </div>
             ) : counters.length === 0 ? (
-              <p className="mt-4 rounded-2xl border border-dashed border-slate-700 px-6 py-10 text-center font-semibold text-slate-200">{x.noneFound}</p>
+              <EmptyBox title={x.noneFound} className="mt-4" />
             ) : (
               <>
                 <ul className="mt-4 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">

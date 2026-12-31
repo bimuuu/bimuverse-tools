@@ -9,7 +9,7 @@ interface ExampleCardsProps {
   title: string;
   hint?: string;
   ids: readonly number[];
-  byDex: ReadonlyMap<number | null, SpawnEntry>;
+  byDex: ReadonlyMap<number, SpawnEntry>;
   /** In the colours of its shiny. */
   shiny?: boolean;
   className?: string;

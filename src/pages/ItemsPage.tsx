@@ -20,6 +20,7 @@ import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
 import { SearchBox } from '../components/SearchBox';
 import { MoreButton } from '../components/MoreButton';
+import { useByDex } from '../utils/byDex';
 
 interface ItemsPageProps {
   spawns: SpawnEntry[];
@@ -45,11 +46,7 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
   const [visibleCount, setVisibleCount] = useShownCount('items', PAGE_SIZE, [search, group, buy]);
 
   const results = useMemo(() => (data ? searchItems(data, group, search).filter(({ item }) => !buy || item.shops) : []), [data, group, search, buy]);
-  const byDex = useMemo(() => {
-    const map = new Map<number, SpawnEntry>();
-    for (const s of spawns) if (s.dexId && !map.has(s.dexId)) map.set(s.dexId, s);
-    return map;
-  }, [spawns]);
+  const byDex = useByDex(spawns);
   const texts: WayTexts | null = data && { data, pokemonOf: (dex) => byDex.get(dex), lang, t };
   const selected = data && selectedId ? findItemId(data, selectedId) : undefined;
   const shown = results.slice(0, visibleCount);

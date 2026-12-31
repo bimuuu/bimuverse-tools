@@ -23,6 +23,7 @@ import { getTrainerLook } from "../components/trainer/trainerLooks";
 import { getTopLevel, getTrainers } from "../utils/trainers";
 import { PageHeader } from "../components/PageHeader";
 import { Panel } from "../components/Panel";
+import { EmptyBox } from "../components/EmptyBox";
 
 interface TrainerScoutingPageProps {
   trainersData: TrainersDataset;
@@ -166,9 +167,7 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
       <TrainerTiles trainers={regionalTrainers} selectedId={activeTrainerId} onSelect={onSelectTrainer} strip t={t} />
 
       {!activeTrainer || team.length === 0 ? (
-        <div className="mt-4 rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 px-6 py-12 text-center text-sm text-slate-400">
-          {t.noTeamData}
-        </div>
+        <EmptyBox title={t.noTeamData} className="mt-4" />
       ) : (
         <>
           <article className={`mt-4 overflow-hidden rounded-2xl border-2 bg-slate-900 shadow-lg ${getTrainerLook(activeTrainer).frame}`}>

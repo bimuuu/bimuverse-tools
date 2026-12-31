@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronDown, Globe, MapPin, Wand2 } from 'lucide-react';
+import { ChevronDown, Globe } from 'lucide-react';
 import type { AbilitiesData, AbilityOwner, BreedingSelection, Language, PokemonType, SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { ABILITY_SLOTS, countOwners, countSlots, getAbilityWays, getSlot, getWorldEffect, ownerKey, type AbilitySlot, type AbilityWayId } from '../../utils/abilities';
@@ -9,6 +9,7 @@ import { PokemonSprite, TypeBadge } from '../TypeBadge';
 import { AbilityWay } from './AbilityWay';
 import { SearchBox } from '../SearchBox';
 import { MoreButton } from '../MoreButton';
+import { GoToButtons } from '../pokemon/GoToButtons';
 
 interface AbilityDetailProps {
   id: string;
@@ -184,24 +185,7 @@ export const AbilityDetail: React.FC<AbilityDetailProps> = ({ id, data, info, na
                     {ways.map((way, i) => (
                       <AbilityWay key={way} way={way} {...tell(way, r)} easiest={i === 0 && ways.length > 1} t={t} />
                     ))}
-                    <div className="grid grid-cols-2 gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => onOpenBuilds(dex, kind === 'special' ? undefined : form)}
-                        className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-teal-500/50 bg-teal-500/15 px-2 text-xs font-semibold text-teal-100 hover:bg-teal-500/25 cursor-pointer"
-                      >
-                        <Wand2 className="h-4 w-4 shrink-0" />
-                        {t.search.actions.builds}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => onOpenSpawn(r.entry.name)}
-                        className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-emerald-500/50 bg-emerald-500/15 px-2 text-xs font-semibold text-emerald-100 hover:bg-emerald-500/25 cursor-pointer"
-                      >
-                        <MapPin className="h-4 w-4 shrink-0" />
-                        {t.search.actions.spawns}
-                      </button>
-                    </div>
+                    <GoToButtons onOpenBuilds={() => onOpenBuilds(dex, kind === 'special' ? undefined : form)} onOpenSpawn={() => onOpenSpawn(r.entry.name)} t={t} />
                   </div>
                 )}
               </li>

@@ -9,7 +9,6 @@ import { PartnerList } from '../components/breeding/PartnerList';
 import { PlanSteps } from '../components/breeding/PlanSteps';
 import { PokemonBanner } from '../components/pokemon/PokemonBanner';
 import { getChances, getPlan, rankPartners } from '../utils/breeding';
-import { hasLegendaryGuide } from '../utils/legendary';
 import { useBattleData, useBreeding, useCandidates } from '../utils/pokemonDetails';
 import { formatShare } from '../utils/spawnFood';
 import { triesFor } from '../utils/shiny';
@@ -17,6 +16,9 @@ import { ClearButton } from '../components/ClearButton';
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
+import { useByDex } from '../utils/byDex';
+import { EmptyBox } from '../components/EmptyBox';
+import { LegendaryLink } from '../components/legendary/LegendaryLink';
 
 interface BreedingPageProps {
   spawns: SpawnEntry[];
@@ -37,7 +39,7 @@ const MANY_EGGS = 300;
 export const BreedingPage: React.FC<BreedingPageProps> = ({ spawns, selection, onChange, onOpenSpawn, onOpenRaid, onOpenShiny, onOpenLegendary, lang, t }) => {
   const b = t.breeding;
   const breeding = useBreeding();
-  const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId, s])), [spawns]);
+  const byDex = useByDex(spawns);
   const pokemon = selection.dexId ? byDex.get(selection.dexId) : undefined;
   const candidates = useCandidates(Boolean(pokemon));
   const battle = useBattleData(Boolean(pokemon));
@@ -155,19 +157,9 @@ export const BreedingPage: React.FC<BreedingPageProps> = ({ spawns, selection, o
           </Panel>
 
           {plan.parents.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 px-6 py-10 text-center">
-              <p className="text-base font-bold text-slate-200">{b.none(pokemon.name)}</p>
-              <p className="mt-1 text-sm text-slate-400">{pokemon.dexId === data.ditto.dex ? b.noneDitto : b.noneHint}</p>
-              {hasLegendaryGuide(pokemon) && (
-                <button
-                  type="button"
-                  onClick={() => onOpenLegendary(pokemon.dexId!)}
-                  className="mt-4 inline-flex min-h-10 items-center rounded-xl border border-fuchsia-400/50 bg-fuchsia-400/15 px-4 text-sm font-semibold text-fuchsia-100 hover:bg-fuchsia-400/25 cursor-pointer"
-                >
-                  {t.legendary.open}
-                </button>
-              )}
-            </div>
+            <EmptyBox title={b.none(pokemon.name)} hint={pokemon.dexId === data.ditto.dex ? b.noneDitto : b.noneHint}>
+              <LegendaryLink pokemon={pokemon} onOpen={onOpenLegendary} t={t} />
+            </EmptyBox>
           ) : (
             <>
               <GoalPicker key={pokemon.dexId} plan={plan} selection={goals} onChange={(change) => onChange({ ...goals, ...change })} battle={battle.data} t={t} />

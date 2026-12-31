@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Backpack, BookOpen, Check, Flag, IdCard, Map as MapIcon, Moon, Sun, type LucideIcon } from 'lucide-react';
 import type { PageTab, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
@@ -19,6 +19,7 @@ import { EaseBar } from '../components/start/EaseBar';
 import { GymResults } from '../components/start/GymResults';
 import { StarterDetail } from '../components/start/StarterDetail';
 import { TrainerEmblem } from '../components/trainer/TrainerEmblem';
+import { useByDex } from '../utils/byDex';
 
 interface StartPageProps {
   spawns: SpawnEntry[];
@@ -49,7 +50,7 @@ const SectionTitle: React.FC<{ title: string; hint: string }> = ({ title, hint }
 export const StartPage: React.FC<StartPageProps> = ({ spawns, selectedDexId, onSelect, goTo, onArrive, onOpenStep, onOpenPage, onOpenSpawn, onOpenBuilds, onOpenEvolution, t }) => {
   const x = t.start;
   const { data, failed, retry } = useStart();
-  const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId!, s])), [spawns]);
+  const byDex = useByDex(spawns);
   const pokemonOf = (dex: number) => byDex.get(dex)!;
   const [group, setGroup] = useFilter('start', 'group');
   const [done, setDone] = useState(readSteps);

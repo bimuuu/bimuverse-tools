@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import type { CatchSelection, Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
@@ -16,6 +16,7 @@ import { ClearButton } from '../components/ClearButton';
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
+import { useByDex } from '../utils/byDex';
 
 interface CatchingPageProps {
   spawns: SpawnEntry[];
@@ -32,7 +33,7 @@ const EXAMPLES = [143, 149, 94, 144, 25, 448];
 export const CatchingPage: React.FC<CatchingPageProps> = (props) => {
   const { spawns, selection, onChange, t } = props;
   const c = t.catching;
-  const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId, s])), [spawns]);
+  const byDex = useByDex(spawns);
   const pokemon = selection.dexId ? byDex.get(selection.dexId) : undefined;
   // What was set for one Pokémon does not hold for the next, but the level of the team does.
   const select = (dexId: number) => {

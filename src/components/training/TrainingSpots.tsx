@@ -15,6 +15,7 @@ import { BigSprite } from '../BigSprite';
 import { AREA_LOOKS } from '../cardLooks';
 import { AREA_ICONS } from '../IconChoices';
 import { LoadError } from '../LoadError';
+import { useByDex } from '../../utils/byDex';
 
 interface TrainingSpotsProps {
   data: TrainingData;
@@ -39,7 +40,7 @@ export const TrainingSpots: React.FC<TrainingSpotsProps> = ({ data, pokemon, sta
   const [all, setAll] = useState(false);
   const [open, setOpen] = useState<TrainingSpot | null>(null);
   const spots = useMemo(() => (spawns ? getTrainingSpots(data, spawns, stat) : []), [data, spawns, stat]);
-  const byDex = useMemo(() => new Map(pokemon.map((s) => [s.dexId!, s])), [pokemon]);
+  const byDex = useByDex(pokemon);
   const statName = x.stats[stat];
   const drink = data.meals[stat];
 

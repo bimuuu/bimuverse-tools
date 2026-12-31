@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Fish, Footprints, Route } from 'lucide-react';
+import { Fish, Footprints } from 'lucide-react';
 import type { Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { useSpawnFood } from '../utils/pokemonDetails';
@@ -15,6 +15,9 @@ import { ClearButton } from '../components/ClearButton';
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
+import { useByDex } from '../utils/byDex';
+import { EmptyBox } from '../components/EmptyBox';
+import { LegendaryLink } from '../components/legendary/LegendaryLink';
 
 export interface FoodSelection {
   dexId?: number;
@@ -46,7 +49,7 @@ export const FoodPage: React.FC<FoodPageProps> = ({ spawns, selection, onChange,
   const f = t.food;
   const { data, failed, retry } = useSpawnFood();
   const [allFor, setAllFor] = useState('');
-  const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId, s])), [spawns]);
+  const byDex = useByDex(spawns);
   const pokemon = selection.dexId ? byDex.get(selection.dexId) : undefined;
   const select = (dexId: number) => {
     onChange({ dexId });
@@ -107,24 +110,9 @@ export const FoodPage: React.FC<FoodPageProps> = ({ spawns, selection, onChange,
           </div>
         </div>
       ) : !target || !spot || !advice ? (
-        <div className="mt-4 rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 px-6 py-12 text-center">
-          <p className="text-base font-bold text-slate-200">{f.noSpawn(pokemon.name)}</p>
-          {hasLegendaryGuide(pokemon) ? (
-            <>
-              <p className="mt-1 text-sm text-slate-400">{f.noSpawnHint}</p>
-              <button
-                type="button"
-                onClick={() => onOpenLegendary(pokemon.dexId!)}
-                className="mt-4 inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-fuchsia-400/50 bg-fuchsia-400/15 px-4 text-sm font-semibold text-fuchsia-100 hover:bg-fuchsia-400/25 cursor-pointer"
-              >
-                <Route className="h-4 w-4" />
-                {t.legendary.open}
-              </button>
-            </>
-          ) : (
-            <p className="mt-1 text-sm text-slate-400">{f.noSpawnOther}</p>
-          )}
-        </div>
+        <EmptyBox title={f.noSpawn(pokemon.name)} hint={hasLegendaryGuide(pokemon) ? f.noSpawnHint : f.noSpawnOther} className="mt-4">
+          <LegendaryLink pokemon={pokemon} onOpen={onOpenLegendary} t={t} />
+        </EmptyBox>
       ) : (
         <div className="mt-4 flex flex-col gap-4">
           <Panel padding="" className="overflow-hidden">
@@ -159,10 +147,7 @@ export const FoodPage: React.FC<FoodPageProps> = ({ spawns, selection, onChange,
           <h2 className="-mb-1 mt-2 text-lg font-bold text-white">{f.foodTitle}</h2>
 
           {picks.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 px-6 py-10 text-center">
-              <p className="text-base font-bold text-slate-200">{f.nothingHelps}</p>
-              <p className="mt-1 text-sm text-slate-400">{f.nothingHelpsHint}</p>
-            </div>
+            <EmptyBox title={f.nothingHelps} hint={f.nothingHelpsHint} />
           )}
           {picks.length > 0 && (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

@@ -18,6 +18,7 @@ import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
 import { SearchBox } from '../components/SearchBox';
 import { MoreButton } from '../components/MoreButton';
+import { useByDex } from '../utils/byDex';
 
 interface AbilitiesPageProps {
   spawns: SpawnEntry[];
@@ -54,7 +55,7 @@ export const AbilitiesPage: React.FC<AbilitiesPageProps> = ({ spawns, selectedId
   const x = t.abilitiesPage;
   const abilities = useAbilities();
   const battle = useBattleData();
-  const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId!, s])), [spawns]);
+  const byDex = useByDex(spawns);
   const [query, setQuery] = useFilter('abilities', 'q');
   const [goal, setGoal] = useFilter<AbilityGoal>('abilities', 'goal', ABILITY_GOALS);
   const [visible, setVisible] = useShownCount('abilities', SHOWN);

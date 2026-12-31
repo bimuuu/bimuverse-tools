@@ -4,12 +4,10 @@ import type { BattleData, BuildsData, Language } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import type { Attack } from '../../utils/buildAdvisor';
 import type { Counter } from '../../utils/counters';
-import { BigSprite } from '../BigSprite';
 import { BuildCard } from '../builds/BuildCard';
-import { TYPE_LOOKS } from '../cardLooks';
 import { HuntButton } from '../hunt/HuntButton';
-import { TypeBadge } from '../TypeBadge';
 import { VERDICT_BADGES } from './counterText';
+import { PokemonWindowHeader } from '../pokemon/PokemonWindowHeader';
 
 interface CounterDetailProps {
   counter: Counter;
@@ -30,8 +28,6 @@ interface CounterDetailProps {
 export const CounterDetail: React.FC<CounterDetailProps> = ({ counter, name, sprite, foeName, level, owned, onOpenBuilds, battle, builds, lang, t }) => {
   const x = t.counters;
   const wish = { dexId: counter.dexId, form: counter.form };
-  const look = TYPE_LOOKS[counter.types[0] ?? 'normal'];
-  const Mark = look.icon;
   const attack = (label: string, move: Attack | null, none: string) =>
     move && move.damage.max > 0 ? (
       <p>
@@ -44,23 +40,13 @@ export const CounterDetail: React.FC<CounterDetailProps> = ({ counter, name, spr
 
   return (
     <article className="flex flex-col gap-4">
-      <header className={`relative -mx-4 -mt-4 flex items-center gap-4 overflow-hidden bg-gradient-to-r px-4 pb-4 pr-14 pt-5 sm:-mx-5 sm:-mt-5 sm:px-5 sm:pr-16 ${look.band}`}>
-        <Mark aria-hidden className={`absolute -bottom-10 right-2 h-40 w-40 opacity-15 ${look.mark}`} />
-        <div className="relative shrink-0 rounded-2xl bg-slate-950/50 p-2">
-          <BigSprite src={sprite} className="h-24 w-24" />
-        </div>
-        <div className="relative min-w-0">
-          <h2 className="break-words text-2xl font-extrabold leading-tight text-white">{name}</h2>
-          <p className="mt-0.5 text-sm font-semibold text-slate-100">{x.against(foeName)}</p>
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {counter.types.map((type) => (
-              <span key={type} className="inline-flex rounded-md bg-slate-950/70">
-                <TypeBadge type={type} label={t.typeNames[type]} />
-              </span>
-            ))}
-          </div>
-        </div>
-      </header>
+      <PokemonWindowHeader
+        name={name}
+        sprite={sprite}
+        types={counter.types}
+        note={x.against(foeName)}
+        t={t}
+      />
 
       <div className="flex flex-wrap gap-2">
         <button type="button" onClick={onOpenBuilds} className={`${action} border-teal-300 bg-teal-300 text-slate-950 hover:bg-teal-200`}>

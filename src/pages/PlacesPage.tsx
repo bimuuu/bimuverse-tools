@@ -23,6 +23,7 @@ import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
 import { SearchBox } from '../components/SearchBox';
 import { MoreButton } from '../components/MoreButton';
+import { useByDex } from '../utils/byDex';
 
 interface PlacesPageProps {
   spawns: SpawnEntry[];
@@ -53,11 +54,7 @@ const WANT_ICONS: Record<PlaceWant, [LucideIcon, string]> = {
 export const PlacesPage: React.FC<PlacesPageProps> = ({ spawns, selectedId, onSelect, lang, t, ...open }) => {
   const x = t.placesPage;
   const { data, failed, retry } = usePlaces();
-  const byDex = useMemo(() => {
-    const map = new Map<number, SpawnEntry>();
-    for (const s of spawns) if (s.dexId && !map.has(s.dexId)) map.set(s.dexId, s);
-    return map;
-  }, [spawns]);
+  const byDex = useByDex(spawns);
   const [query, setQuery] = useFilter('places', 'q');
   const [area, setArea] = useFilter<PlaceArea>('places', 'area', PLACE_AREAS);
   const [want, setWant] = useFilter<PlaceWant>('places', 'want', PLACE_WANTS);

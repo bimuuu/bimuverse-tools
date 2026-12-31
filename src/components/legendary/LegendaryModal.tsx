@@ -6,13 +6,11 @@ import type { Translations } from '../../i18n/translations';
 import { AGAIN_STYLES, getLevels, getPlaceId, getStructureBiomes, getWildConditions } from '../../utils/legendary';
 import { OpenBiomeContext, OpenCatchingContext, OpenPlaceContext } from '../../utils/openItem';
 import { getBiomeLook } from '../biomes/biomeLooks';
-import { BigSprite } from '../BigSprite';
-import { TYPE_LOOKS } from '../cardLooks';
 import { Modal } from '../Modal';
 import { PlanButtons } from '../pokemon/PlanButtons';
-import { TypeBadge } from '../TypeBadge';
 import { ItemGuide } from './ItemGuide';
 import { WAY_LOOKS } from './wayLooks';
+import { PokemonWindowHeader } from '../pokemon/PokemonWindowHeader';
 
 interface LegendaryModalProps {
   pokemon: SpawnEntry;
@@ -89,8 +87,6 @@ export const LegendaryModal: React.FC<LegendaryModalProps> = ({ pokemon, entry, 
   const levels = getLevels(entry);
   const openCatching = useContext(OpenCatchingContext);
   const openPlace = useContext(OpenPlaceContext);
-  const look = TYPE_LOOKS[pokemon.types[0] ?? 'normal'];
-  const Mark = look.icon;
   const { icon: WayIcon, tile } = WAY_LOOKS[entry.way];
   const places = entry.places ?? [];
   const items: [string, number][] = [...(entry.extra ?? []).map((id): [string, number] => [id, 1]), ...(entry.need ?? [])];
@@ -191,27 +187,18 @@ export const LegendaryModal: React.FC<LegendaryModalProps> = ({ pokemon, entry, 
   return (
     <Modal fit label={`${l.open}: ${pokemon.name}`} closeLabel={t.closeModal} onClose={onClose}>
       <article className="flex flex-col gap-4">
-        <header className={`relative -mx-4 -mt-4 flex items-center gap-4 overflow-hidden bg-gradient-to-r px-4 pb-4 pr-14 pt-5 sm:-mx-5 sm:-mt-5 sm:px-5 sm:pr-16 ${look.band}`}>
-          <Mark aria-hidden className={`absolute -bottom-10 right-2 h-44 w-44 opacity-15 ${look.mark}`} />
-          <div className="relative shrink-0 rounded-2xl bg-slate-950/50 p-2">
-            <BigSprite src={pokemon.sprite} className="h-24 w-24 sm:h-32 sm:w-32" />
-          </div>
-          <div className="relative min-w-0">
-            <h2 className="break-words text-2xl font-extrabold leading-tight text-white">{pokemon.name}</h2>
-            {levels && <p className="mt-0.5 text-base font-bold text-slate-100">{l.levels(...levels)}</p>}
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {pokemon.types.map((type) => (
-                <span key={type} className="inline-flex rounded-md bg-slate-950/70">
-                  <TypeBadge type={type} label={t.typeNames[type]} />
-                </span>
-              ))}
-            </div>
-            <p className={`mt-2 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-sm font-bold leading-tight text-slate-950 ${tile}`}>
-              <WayIcon aria-hidden className="h-4 w-4 shrink-0" />
-              {l.ways[entry.way]}
-            </p>
-          </div>
-        </header>
+        <PokemonWindowHeader
+          name={pokemon.name}
+          sprite={pokemon.sprite}
+          types={pokemon.types}
+          note={levels && l.levels(...levels)}
+          t={t}
+        >
+          <p className={`mt-2 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-sm font-bold leading-tight text-slate-950 ${tile}`}>
+            <WayIcon aria-hidden className="h-4 w-4 shrink-0" />
+            {l.ways[entry.way]}
+          </p>
+        </PokemonWindowHeader>
 
         <ol className="flex flex-col gap-3">
           {steps.map((step, i) => (

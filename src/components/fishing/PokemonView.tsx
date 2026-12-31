@@ -13,6 +13,7 @@ import type { FishingViewProps } from './PlaceView';
 import { RodPicker } from './RodPicker';
 import { ClearButton } from '../ClearButton';
 import { Panel } from '../Panel';
+import { EmptyBox } from '../EmptyBox';
 
 interface PokemonViewProps extends FishingViewProps {
   onOpenSpawn: (name: string) => void;
@@ -65,13 +66,12 @@ export const PokemonView: React.FC<PokemonViewProps> = (props) => {
       {pokemon && target ? (
         <Answer key={`${pokemon.dexId}|${target.key}`} {...props} pokemon={pokemon} target={target} />
       ) : pokemon ? (
-        <div className="mt-4 rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 px-6 py-8 text-center">
-          <p className="text-base font-bold text-slate-200">{x.notFished(pokemon.name)}</p>
+        <EmptyBox title={x.notFished(pokemon.name)} className="mt-4">
           <button type="button" onClick={() => onOpenSpawn(pokemon.name)} className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-emerald-500/50 bg-emerald-500/15 px-3 text-sm font-semibold text-emerald-100 hover:bg-emerald-500/25 cursor-pointer">
             {x.seeSpawns}
             <ArrowUpRight className="h-4 w-4" />
           </button>
-        </div>
+        </EmptyBox>
       ) : (
         <section aria-labelledby="fishing-all" className="mt-4">
           <h2 id="fishing-all" className="mb-3 text-base font-bold text-white">

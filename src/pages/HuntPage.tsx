@@ -17,6 +17,7 @@ import { PageHeader } from '../components/PageHeader';
 import { PageNotes } from '../components/PageNotes';
 import { Panel } from '../components/Panel';
 import { ExampleCards } from '../components/pokemon/ExampleCards';
+import { useByDex } from '../utils/byDex';
 
 interface HuntPageProps {
   spawns: SpawnEntry[];
@@ -48,7 +49,7 @@ export const HuntPage: React.FC<HuntPageProps> = ({ spawns, selection, onChange,
   const { list, got, skip } = selection;
   const food = useSpawnFood();
   const evolution = useEvolution();
-  const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId, s])), [spawns]);
+  const byDex = useByDex(spawns);
 
   const [prey, setPrey] = useState<ReadonlyMap<string, Prey | null>>(new Map());
   useEffect(() => {

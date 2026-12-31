@@ -18,6 +18,7 @@ import { PageHeader } from "../components/PageHeader";
 import { Panel } from "../components/Panel";
 import { PokemonBanner } from "../components/pokemon/PokemonBanner";
 import { TypeButtons } from "../components/TypeButtons";
+import { EmptyBox } from "../components/EmptyBox";
 
 interface TypeChartPageProps {
   spawns: SpawnEntry[];
@@ -220,10 +221,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({ spawns, onJumpToSp
         </Panel>
 
         {types.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 px-6 py-12 text-center">
-            <p className="text-base font-bold text-slate-200">{texts.pick}</p>
-            <p className="mt-1 text-sm text-slate-400">{texts.viewHint}</p>
-          </div>
+          <EmptyBox title={texts.pick} hint={texts.viewHint} />
         ) : (
           <div ref={resultRef} aria-live="polite" className="flex min-w-0 scroll-mt-32 flex-col gap-3 lg:scroll-mt-24">
             {pokemon ? (
