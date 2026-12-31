@@ -610,6 +610,20 @@ export interface Translations {
     levels: Record<"new" | "playing", [title: string, hint: string]>;
     answers: Record<"choose" | "chosen" | "journey" | "builds" | "spawns" | "items", [title: string, hint: string]>;
   };
+  resume: {
+    title: string;
+    nextGym: (name: string) => string;
+    nextTrainer: (name: string, role: string) => string;
+    nextStep: (title: string) => string;
+    cap: (level: number) => string;
+    way: string;
+    team: string;
+    beaten: string;
+    allSteps: string;
+    stepDone: string;
+    undo: string;
+    hide: string;
+  };
   start: {
     title: string;
     subtitle: string;
@@ -2300,6 +2314,20 @@ const th: Translations = {
       spawns: ["หาโปเกม่อน", "เกิดที่ไหน เมื่อไร"],
       items: ["หาไอเทม", "ได้จากไหน ซื้อที่ไหน"],
     },
+  },
+  resume: {
+    title: "เล่นต่อจากเดิม",
+    nextGym: (name) => `ยิมถัดไป: ${name}`,
+    nextTrainer: (name, role) => `คนถัดไป: ${name} (${role})`,
+    nextStep: (title) => `ขั้นถัดไป: ${title}`,
+    cap: (level) => `เพดาน Lv. ${level}`,
+    way: "ดูทางไป",
+    team: "จัดทีมไปสู้",
+    beaten: "ชนะแล้ว",
+    allSteps: "ดูทุกขั้น",
+    stepDone: "ทำแล้ว",
+    undo: "กดผิด",
+    hide: "ซ่อนจนกว่าจะมีความคืบหน้าใหม่",
   },
   start: {
     title: "เริ่มเล่นวันแรก",
@@ -4194,6 +4222,20 @@ const en: Translations = {
       spawns: ["Find a Pokémon", "Where and when it appears"],
       items: ["Find an item", "Where to get or buy it"],
     },
+  },
+  resume: {
+    title: "Pick up where you left off",
+    nextGym: (name) => `Next gym: ${name}`,
+    nextTrainer: (name, role) => `Next up: ${name} (${role})`,
+    nextStep: (title) => `Next step: ${title}`,
+    cap: (level) => `Level cap ${level}`,
+    way: "How to get there",
+    team: "Build a team",
+    beaten: "I won",
+    allSteps: "See all steps",
+    stepDone: "Done",
+    undo: "Undo",
+    hide: "Hide until there is new progress",
   },
   start: {
     title: "Your first day",

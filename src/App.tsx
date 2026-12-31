@@ -51,6 +51,8 @@ import {
 import { FiltersContext, readFilters, writeFilters, type PageFilters } from "./utils/pageFilters";
 import { listenToHistory, syncAddress } from "./utils/pageHistory";
 import { finishWelcome, isWelcomePending, tickStarter, type WelcomeAnswer } from "./utils/welcome";
+import type { StartPart, StartStep } from "./utils/start";
+import { ResumeCard } from "./components/welcome/ResumeCard";
 import { WelcomeCard } from "./components/welcome/WelcomeCard";
 import { getPageLabels } from "./utils/pages";
 import { ScrollTopButton } from "./components/ScrollTopButton";
@@ -132,7 +134,13 @@ const App: React.FC = () => {
   const [welcome, setWelcome] = useState(
     () => isWelcomePending() && readTab(initial) === "spawns" && !readDex(initial, "spawns") && !Object.keys(readFilters("spawns", initial)).length,
   );
-  const [startPart, setStartPart] = useState<"pick" | "steps" | null>(null);
+  // Decided when the page is opened, so that typing in its search box does not move it.
+  // Someone who came for one Pokémon gets that first.
+  const showResume = useMemo(
+    () => activeTab === "spawns" && !isWelcomePending() && !Object.values(filters.spawns ?? {}).some(Boolean),
+    [activeTab, welcome],
+  );
+  const [startPart, setStartPart] = useState<StartPart | null>(null);
   const handleStartArrive = useCallback(() => setStartPart(null), []);
 
   const [lang, setLang] = useState<Language>(() => {
@@ -542,6 +550,19 @@ const App: React.FC = () => {
 
   const [searching, setSearching] = useState(false);
 
+  const handleOpenStart = (part: StartPart) => {
+    setStarterId(null);
+    setStartPart(part);
+    handleOpenPage("start");
+  };
+  const handleOpenStep = (step: StartStep) => {
+    if (step === "pick") handleOpenStart("pick");
+    else if (step === "carry") handleOpenPage("trainers");
+    else if (step === "balls") handleOpenItem("cobblemon:poke_ball");
+    else if (step === "catch") handleOpenStart("early");
+    else if (step === "village") handleOpenPlace("village");
+    else handleOpenPage("training");
+  };
   const closeWelcome = () => {
     finishWelcome();
     setWelcome(false);
@@ -550,8 +571,7 @@ const App: React.FC = () => {
     closeWelcome();
     if (answer === "choose" || answer === "chosen") {
       if (answer === "chosen") tickStarter();
-      setStartPart(answer === "chosen" ? "steps" : "pick");
-      return handleOpenPage("start");
+      return handleOpenStart(answer === "chosen" ? "steps" : "pick");
     }
     handleOpenPage(answer);
   };
@@ -633,6 +653,20 @@ const App: React.FC = () => {
       <OpenEntryContext.Provider value={handleSearchOpen}>
       <main className="flex-1 pb-12">
         {welcome && activeTab === "spawns" && <WelcomeCard onAnswer={handleWelcomeAnswer} onSkip={closeWelcome} t={t} />}
+        {showResume && !welcome && (
+          <ResumeCard
+            journey={journey}
+            onJourney={setJourney}
+            onOpenJourney={(region) => {
+              setJourney((current) => ({ ...current, region }));
+              handleOpenPage("journey");
+            }}
+            onOpenBuilds={handleBuildForTrainer}
+            onOpenStep={handleOpenStep}
+            onOpenSteps={() => handleOpenStart("steps")}
+            t={t}
+          />
+        )}
         <PageBoundary key={activeTab} t={t}>
         {activeTab === "spawns" ? (
           <SpawnLookupPage
@@ -842,6 +876,7 @@ const App: React.FC = () => {
             onSelect={setStarterId}
             goTo={startPart}
             onArrive={handleStartArrive}
+            onOpenStep={handleOpenStep}
             onOpenPage={handleOpenPage}
             onOpenSpawn={handleJumpToPokemon}
             onOpenBuilds={handleBuildPokemon}

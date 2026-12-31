@@ -3,6 +3,9 @@ import type { StartData, StartFight, Starter } from '../types';
 export type StartStep = 'pick' | 'carry' | 'balls' | 'catch' | 'village' | 'train';
 export const START_STEPS: StartStep[] = ['pick', 'carry', 'balls', 'catch', 'village', 'train'];
 
+/** Parts of the page that other pages lead to. */
+export type StartPart = 'pick' | 'steps' | 'early';
+
 export type Ease = 'easy' | 'medium' | 'hard';
 
 export const countBeaten = (gyms: StartFight[]) => gyms.reduce((sum, [, beaten]) => sum + beaten, 0);

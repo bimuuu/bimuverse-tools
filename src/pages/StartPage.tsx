@@ -1,11 +1,10 @@
-import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Backpack, BookOpen, Check, Flag, IdCard, Map as MapIcon, Moon, Sun, type LucideIcon } from 'lucide-react';
 import type { PageTab, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
-import { OpenItemContext, OpenPlaceContext } from '../utils/openItem';
 import { useFilter } from '../utils/pageFilters';
 import { useStart } from '../utils/pokemonDetails';
-import { getStarters, readSteps, saveSteps, START_STEPS, type StartStep } from '../utils/start';
+import { getStarters, readSteps, saveSteps, START_STEPS, type StartPart, type StartStep } from '../utils/start';
 import { AreaCard } from '../components/AreaCard';
 import { BigSprite } from '../components/BigSprite';
 import { TYPE_LOOKS } from '../components/cardLooks';
@@ -27,8 +26,9 @@ interface StartPageProps {
   selectedDexId: number | null;
   onSelect: (dexId: number | null) => void;
   /** Part of the page to go to once it is there. */
-  goTo: 'pick' | 'steps' | null;
+  goTo: StartPart | null;
   onArrive: () => void;
+  onOpenStep: (step: StartStep) => void;
   onOpenPage: (tab: PageTab) => void;
   onOpenSpawn: (name: string) => void;
   onOpenBuilds: (dexId: number, form?: string) => void;
@@ -46,11 +46,9 @@ const SectionTitle: React.FC<{ title: string; hint: string }> = ({ title, hint }
   </div>
 );
 
-export const StartPage: React.FC<StartPageProps> = ({ spawns, selectedDexId, onSelect, goTo, onArrive, onOpenPage, onOpenSpawn, onOpenBuilds, onOpenEvolution, t }) => {
+export const StartPage: React.FC<StartPageProps> = ({ spawns, selectedDexId, onSelect, goTo, onArrive, onOpenStep, onOpenPage, onOpenSpawn, onOpenBuilds, onOpenEvolution, t }) => {
   const x = t.start;
   const { data, failed, retry } = useStart();
-  const openItem = useContext(OpenItemContext);
-  const openPlace = useContext(OpenPlaceContext);
   const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId!, s])), [spawns]);
   const pokemonOf = (dex: number) => byDex.get(dex)!;
   const [group, setGroup] = useFilter('start', 'group');
@@ -61,7 +59,8 @@ export const StartPage: React.FC<StartPageProps> = ({ spawns, selectedDexId, onS
   const ready = Boolean(data);
   useEffect(() => {
     if (!ready || !goTo) return;
-    (goTo === 'pick' ? startersRef : stepsRef).current?.scrollIntoView({ block: 'start' });
+    const target = { pick: startersRef, steps: stepsRef, early: earlyRef }[goTo];
+    target.current?.scrollIntoView({ block: 'start' });
     onArrive();
   }, [ready, goTo, onArrive]);
 
@@ -71,14 +70,6 @@ export const StartPage: React.FC<StartPageProps> = ({ spawns, selectedDexId, onS
   };
   const toggle = (step: StartStep) => change(done.includes(step) ? done.filter((s) => s !== step) : [...done, step]);
   const next = START_STEPS.find((step) => !done.includes(step));
-  const open: Record<StartStep, () => void> = {
-    pick: () => startersRef.current?.scrollIntoView({ block: 'start' }),
-    carry: () => onOpenPage('trainers'),
-    balls: () => openItem('cobblemon:poke_ball'),
-    catch: () => earlyRef.current?.scrollIntoView({ block: 'start' }),
-    village: () => openPlace('village'),
-    train: () => onOpenPage('training'),
-  };
 
   const shown = data ? getStarters(data, group) : [];
   const selected = data && selectedDexId ? (shown.find((s) => s.starter.dex === selectedDexId) ?? getStarters(data, '', 99).find((s) => s.starter.dex === selectedDexId)) : undefined;
@@ -204,7 +195,7 @@ export const StartPage: React.FC<StartPageProps> = ({ spawns, selectedDexId, onS
                       </div>
                       <button
                         type="button"
-                        onClick={open[step]}
+                        onClick={() => onOpenStep(step)}
                         className="ml-14 flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-600 bg-slate-900 px-3 text-sm font-semibold text-white hover:border-lime-300/70 cursor-pointer sm:ml-0 sm:w-40 sm:flex-none"
                       >
                         {button}
