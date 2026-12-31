@@ -1,5 +1,60 @@
 @import "tailwindcss";
 
+/* Movement of the whole site. Change speeds and distances here. */
+:root {
+  --motion-press: 100ms;
+  --motion-window: 150ms;
+  --motion-card: 200ms;
+  --card-lift: 2px;
+  --card-picture-scale: 1.05;
+}
+
+/* A card that rises under the mouse. Its .card-picture grows a little. */
+@utility card-lift {
+  transition: translate var(--motion-card) ease-out, border-color var(--motion-card), box-shadow var(--motion-card);
+  @media (hover: hover) {
+    &:hover {
+      translate: 0 calc(var(--card-lift) * -1);
+    }
+  }
+}
+@utility card-picture {
+  transition: scale var(--motion-card) ease-out, box-shadow var(--motion-card);
+  @media (hover: hover) {
+    .card-lift:hover & {
+      scale: var(--card-picture-scale);
+    }
+  }
+}
+
+/* A window fades in and rises a little. */
+@utility window-in {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: window-in var(--motion-window) ease-out;
+    &::backdrop {
+      animation: fade-in var(--motion-window) ease-out;
+    }
+  }
+}
+@keyframes window-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Loading boxes stay still for people who turned animations off. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse {
+    animation: none;
+  }
+}
+
 @layer base {
   :root,
   html {
@@ -14,6 +69,16 @@
   select optgroup {
     background-color: #0f172a;
     color: #f8fafc;
+  }
+
+  /* Buttons go down when pressed. It is no more than a pixel, as a click on the edge of a button that shrinks is lost.
+     Not for one that stretches over its card: a transform would undo the stretch, and the click with it. */
+  button:not(:disabled, [class*='after:absolute']) {
+    transition: transform var(--motion-press);
+    &:active {
+      transform: translateY(1px);
+      filter: brightness(0.85);
+    }
   }
 
   /* Phones: iOS zooms into fields with text under 16px, and small links need room for a finger. */

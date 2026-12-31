@@ -32,10 +32,10 @@ export const ExampleCards: React.FC<ExampleCardsProps> = ({ title, hint, ids, by
             <button
               type="button"
               onClick={() => onSelect(s.dexId!)}
-              className={`relative flex h-full w-full flex-col items-center overflow-hidden rounded-2xl border-2 bg-slate-900 bg-gradient-to-b px-2 pb-3 pt-4 text-center shadow-lg transition-[border-color,transform] hover:-translate-y-0.5 cursor-pointer ${band} ${frame}`}
+              className={`relative flex h-full w-full flex-col items-center overflow-hidden rounded-2xl border-2 bg-slate-900 bg-gradient-to-b px-2 pb-3 pt-4 text-center shadow-lg card-lift cursor-pointer ${band} ${frame}`}
             >
               <Icon aria-hidden className={`absolute -right-5 -top-5 h-28 w-28 opacity-15 ${mark}`} />
-              <BigSprite src={shiny ? `${SHINY}/${s.dexId}.png` : s.sprite} className="relative h-24 w-24 sm:h-28 sm:w-28" />
+              <BigSprite src={shiny ? `${SHINY}/${s.dexId}.png` : s.sprite} className="card-picture relative h-24 w-24 sm:h-28 sm:w-28" />
               <span className="relative mt-3 block w-full break-words text-base font-extrabold leading-tight text-white">{s.name}</span>
               <span className="relative mt-2 flex flex-wrap justify-center gap-1">
                 {s.types.map((type) => (

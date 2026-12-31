@@ -20,7 +20,7 @@ interface AreaCardProps {
 export const AreaCard: React.FC<AreaCardProps> = ({ look, icon: Icon, picture, title, subtitle, badge, corner, onClick, children }) => {
   const { frame, band, tile, mark } = look;
   return (
-    <button type="button" onClick={onClick} className={`flex min-w-0 flex-col overflow-hidden rounded-2xl border-2 bg-slate-900 text-left shadow-lg transition-[border-color,transform] hover:-translate-y-0.5 cursor-pointer ${frame}`}>
+    <button type="button" onClick={onClick} className={`flex min-w-0 flex-col overflow-hidden rounded-2xl border-2 bg-slate-900 text-left shadow-lg card-lift cursor-pointer ${frame}`}>
       <span className={`relative flex min-h-20 w-full items-center gap-3 overflow-hidden bg-gradient-to-r px-3.5 py-3 ${band}`}>
         <Icon aria-hidden className={`absolute -bottom-5 -right-3 h-24 w-24 opacity-15 ${mark}`} />
         {picture ?? (
@@ -45,7 +45,7 @@ export const CardPictures: React.FC<{ children: React.ReactNode }> = ({ children
 
 export const CardPicture: React.FC<{ picture: React.ReactNode; name: string; note?: string }> = ({ picture, name, note }) => (
   <span className="flex min-w-0 flex-col items-center gap-1.5 rounded-xl bg-slate-800/80 px-1 pb-2 pt-2.5 text-center">
-    {picture}
+    <span className="card-picture flex">{picture}</span>
     <span className="flex w-full flex-1 flex-col items-center justify-center">
       <span className="line-clamp-3 w-full break-words text-xs font-bold leading-tight text-white">{name}</span>
       {note && <span className="mt-0.5 text-xs font-extrabold tabular-nums text-amber-200">{note}</span>}

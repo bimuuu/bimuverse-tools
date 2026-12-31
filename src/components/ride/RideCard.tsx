@@ -26,7 +26,7 @@ export const RideCard: React.FC<RideCardProps> = ({ row: { entry, riding, form, 
     <button
       type="button"
       onClick={onClick}
-      className={`relative flex min-w-0 flex-col overflow-hidden rounded-2xl border-2 bg-slate-900 text-left shadow-lg transition-[border-color,transform] hover:-translate-y-0.5 cursor-pointer ${frame}`}
+      className={`relative flex min-w-0 flex-col overflow-hidden rounded-2xl border-2 bg-slate-900 text-left shadow-lg card-lift cursor-pointer ${frame}`}
     >
       <span className={`relative flex w-full flex-1 flex-col items-center overflow-hidden bg-gradient-to-b px-2 pb-3 pt-4 text-center ${band}`}>
         <Icon aria-hidden className={`absolute -right-5 -top-5 h-28 w-28 opacity-15 ${mark}`} />
@@ -37,7 +37,7 @@ export const RideCard: React.FC<RideCardProps> = ({ row: { entry, riding, form, 
             {riding.seats}
           </span>
         )}
-        <BigSprite src={sprite} className="relative h-24 w-24 sm:h-28 sm:w-28" />
+        <BigSprite src={sprite} className="card-picture relative h-24 w-24 sm:h-28 sm:w-28" />
         <span className="relative mt-3 block w-full break-words text-base font-extrabold leading-tight text-white">{entry.name}</span>
         {(form || (thai && entry.th)) && <span className="relative mt-0.5 block text-xs font-medium text-slate-200">{form ? form.label : entry.th}</span>}
         <span className="relative mt-auto pt-2">
