@@ -1,4 +1,4 @@
-import React, { useContext, useMemo, useRef, useState } from 'react';
+import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Backpack, BookOpen, Check, Flag, IdCard, Map as MapIcon, Moon, Sun, type LucideIcon } from 'lucide-react';
 import type { PageTab, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
@@ -26,6 +26,9 @@ interface StartPageProps {
   /** Starter whose window is open. */
   selectedDexId: number | null;
   onSelect: (dexId: number | null) => void;
+  /** Part of the page to go to once it is there. */
+  goTo: 'pick' | 'steps' | null;
+  onArrive: () => void;
   onOpenPage: (tab: PageTab) => void;
   onOpenSpawn: (name: string) => void;
   onOpenBuilds: (dexId: number, form?: string) => void;
@@ -43,7 +46,7 @@ const SectionTitle: React.FC<{ title: string; hint: string }> = ({ title, hint }
   </div>
 );
 
-export const StartPage: React.FC<StartPageProps> = ({ spawns, selectedDexId, onSelect, onOpenPage, onOpenSpawn, onOpenBuilds, onOpenEvolution, t }) => {
+export const StartPage: React.FC<StartPageProps> = ({ spawns, selectedDexId, onSelect, goTo, onArrive, onOpenPage, onOpenSpawn, onOpenBuilds, onOpenEvolution, t }) => {
   const x = t.start;
   const { data, failed, retry } = useStart();
   const openItem = useContext(OpenItemContext);
@@ -53,7 +56,14 @@ export const StartPage: React.FC<StartPageProps> = ({ spawns, selectedDexId, onS
   const [group, setGroup] = useFilter('start', 'group');
   const [done, setDone] = useState(readSteps);
   const startersRef = useRef<HTMLElement>(null);
+  const stepsRef = useRef<HTMLElement>(null);
   const earlyRef = useRef<HTMLElement>(null);
+  const ready = Boolean(data);
+  useEffect(() => {
+    if (!ready || !goTo) return;
+    (goTo === 'pick' ? startersRef : stepsRef).current?.scrollIntoView({ block: 'start' });
+    onArrive();
+  }, [ready, goTo, onArrive]);
 
   const change = (steps: StartStep[]) => {
     setDone(steps);
@@ -156,54 +166,56 @@ export const StartPage: React.FC<StartPageProps> = ({ spawns, selectedDexId, onS
             </div>
           </section>
 
-          <Panel as="section" raised>
-            <div className="mb-3 flex min-h-10 flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 className="text-xl font-extrabold text-white">{x.stepsTitle}</h2>
-                <p role="status" className="mt-0.5 text-sm text-slate-300">
-                  {x.stepsDone(done.length, START_STEPS.length)} <span className="text-slate-400">· {x.saved}</span>
-                </p>
+          <section ref={stepsRef} className="scroll-mt-36">
+            <Panel raised>
+              <div className="mb-3 flex min-h-10 flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-xl font-extrabold text-white">{x.stepsTitle}</h2>
+                  <p role="status" className="mt-0.5 text-sm text-slate-300">
+                    {x.stepsDone(done.length, START_STEPS.length)} <span className="text-slate-400">· {x.saved}</span>
+                  </p>
+                </div>
+                {done.length > 0 && <ClearButton onClick={() => change([])}>{x.reset}</ClearButton>}
               </div>
-              {done.length > 0 && <ClearButton onClick={() => change([])}>{x.reset}</ClearButton>}
-            </div>
-            <ol className="grid gap-2.5 lg:grid-cols-2">
-              {START_STEPS.map((step, i) => {
-                const [title, text, button] = x.steps[step];
-                const isDone = done.includes(step);
-                return (
-                  <li
-                    key={step}
-                    className={`flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border-2 p-3 sm:flex-nowrap ${step === next ? 'border-lime-300 bg-lime-300/10' : 'border-transparent bg-slate-800/80'}`}
-                  >
-                    <button
-                      type="button"
-                      role="checkbox"
-                      aria-checked={isDone}
-                      aria-label={title}
-                      onClick={() => toggle(step)}
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 text-lg font-extrabold cursor-pointer ${
-                        isDone ? 'border-emerald-400 bg-emerald-400 text-slate-950' : step === next ? 'border-lime-300 bg-lime-300 text-slate-950' : 'border-slate-500 text-slate-200 hover:border-lime-300'
-                      }`}
+              <ol className="grid gap-2.5 lg:grid-cols-2">
+                {START_STEPS.map((step, i) => {
+                  const [title, text, button] = x.steps[step];
+                  const isDone = done.includes(step);
+                  return (
+                    <li
+                      key={step}
+                      className={`flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border-2 p-3 sm:flex-nowrap ${step === next ? 'border-lime-300 bg-lime-300/10' : 'border-transparent bg-slate-800/80'}`}
                     >
-                      {isDone ? <Check className="h-6 w-6" /> : i + 1}
-                    </button>
-                    <div className="min-w-0 flex-1 basis-52 sm:basis-auto">
-                      <h3 className={`text-base font-extrabold leading-tight ${isDone ? 'text-slate-400' : 'text-white'}`}>{title}</h3>
-                      <p className={`mt-0.5 text-sm leading-snug ${isDone ? 'text-slate-400' : 'text-slate-200'}`}>{text}</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={open[step]}
-                      className="ml-14 flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-600 bg-slate-900 px-3 text-sm font-semibold text-white hover:border-lime-300/70 cursor-pointer sm:ml-0 sm:w-40 sm:flex-none"
-                    >
-                      {button}
-                      <ArrowRight className="h-4 w-4 shrink-0 text-slate-400" />
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
-          </Panel>
+                      <button
+                        type="button"
+                        role="checkbox"
+                        aria-checked={isDone}
+                        aria-label={title}
+                        onClick={() => toggle(step)}
+                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 text-lg font-extrabold cursor-pointer ${
+                          isDone ? 'border-emerald-400 bg-emerald-400 text-slate-950' : step === next ? 'border-lime-300 bg-lime-300 text-slate-950' : 'border-slate-500 text-slate-200 hover:border-lime-300'
+                        }`}
+                      >
+                        {isDone ? <Check className="h-6 w-6" /> : i + 1}
+                      </button>
+                      <div className="min-w-0 flex-1 basis-52 sm:basis-auto">
+                        <h3 className={`text-base font-extrabold leading-tight ${isDone ? 'text-slate-400' : 'text-white'}`}>{title}</h3>
+                        <p className={`mt-0.5 text-sm leading-snug ${isDone ? 'text-slate-400' : 'text-slate-200'}`}>{text}</p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={open[step]}
+                        className="ml-14 flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-600 bg-slate-900 px-3 text-sm font-semibold text-white hover:border-lime-300/70 cursor-pointer sm:ml-0 sm:w-40 sm:flex-none"
+                      >
+                        {button}
+                        <ArrowRight className="h-4 w-4 shrink-0 text-slate-400" />
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
+            </Panel>
+          </section>
 
           <section ref={earlyRef} className="scroll-mt-36">
             <SectionTitle title={x.earlyTitle} hint={x.earlyHint} />

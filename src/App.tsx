@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useMemo, useState } from "react";
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
 import type {
   BreedingSelection,
   CatchSelection,
@@ -50,6 +50,8 @@ import {
 } from "./pages/lazyPages";
 import { FiltersContext, readFilters, writeFilters, type PageFilters } from "./utils/pageFilters";
 import { listenToHistory, syncAddress } from "./utils/pageHistory";
+import { finishWelcome, isWelcomePending, tickStarter, type WelcomeAnswer } from "./utils/welcome";
+import { WelcomeCard } from "./components/welcome/WelcomeCard";
 import { getPageLabels } from "./utils/pages";
 import { ScrollTopButton } from "./components/ScrollTopButton";
 import { readMoney, writeMoney } from "./utils/money";
@@ -125,6 +127,13 @@ const App: React.FC = () => {
     }),
     [filters],
   );
+
+  // The questions for those who have not answered them. A shared link shows what it was shared for.
+  const [welcome, setWelcome] = useState(
+    () => isWelcomePending() && readTab(initial) === "spawns" && !readDex(initial, "spawns") && !Object.keys(readFilters("spawns", initial)).length,
+  );
+  const [startPart, setStartPart] = useState<"pick" | "steps" | null>(null);
+  const handleStartArrive = useCallback(() => setStartPart(null), []);
 
   const [lang, setLang] = useState<Language>(() => {
     const saved = localStorage.getItem("bimuverse-lang");
@@ -533,6 +542,24 @@ const App: React.FC = () => {
 
   const [searching, setSearching] = useState(false);
 
+  const closeWelcome = () => {
+    finishWelcome();
+    setWelcome(false);
+  };
+  const handleWelcomeAnswer = (answer: WelcomeAnswer) => {
+    closeWelcome();
+    if (answer === "choose" || answer === "chosen") {
+      if (answer === "chosen") tickStarter();
+      setStartPart(answer === "chosen" ? "steps" : "pick");
+      return handleOpenPage("start");
+    }
+    handleOpenPage(answer);
+  };
+  const handleOpenGuide = () => {
+    closeDetails();
+    setWelcome(true);
+    handleOpenPage("spawns");
+  };
   const handleSearchOpen = (entry: SearchEntry, tab: PageTab) => {
     if (entry.kind === "page") return handleOpenPage(tab);
     if (entry.kind === "item" && tab === "held") return handleOpenHeld(entry.id);
@@ -605,6 +632,7 @@ const App: React.FC = () => {
       <OpenBiomeGroupContext.Provider value={handleOpenBiomeGroup}>
       <OpenEntryContext.Provider value={handleSearchOpen}>
       <main className="flex-1 pb-12">
+        {welcome && activeTab === "spawns" && <WelcomeCard onAnswer={handleWelcomeAnswer} onSkip={closeWelcome} t={t} />}
         <PageBoundary key={activeTab} t={t}>
         {activeTab === "spawns" ? (
           <SpawnLookupPage
@@ -812,6 +840,8 @@ const App: React.FC = () => {
           <StartPage
             selectedDexId={starterId}
             onSelect={setStarterId}
+            goTo={startPart}
+            onArrive={handleStartArrive}
             onOpenPage={handleOpenPage}
             onOpenSpawn={handleJumpToPokemon}
             onOpenBuilds={handleBuildPokemon}
@@ -895,7 +925,7 @@ const App: React.FC = () => {
       {searching && (
         <PageBoundary t={t}>
           <Suspense fallback={null}>
-            <SearchDialog onClose={() => setSearching(false)} onOpen={handleSearchOpen} lang={lang} t={t} />
+            <SearchDialog onClose={() => setSearching(false)} onOpen={handleSearchOpen} onGuide={handleOpenGuide} lang={lang} t={t} />
           </Suspense>
         </PageBoundary>
       )}

@@ -600,6 +600,16 @@ export interface Translations {
     breakNotes: [title: string, text: string][];
     notes: string[];
   };
+  welcome: {
+    label: string;
+    reopen: string;
+    step: (n: number, total: number) => string;
+    back: string;
+    skip: string;
+    questions: Record<"first" | "new" | "playing", string>;
+    levels: Record<"new" | "playing", [title: string, hint: string]>;
+    answers: Record<"choose" | "chosen" | "journey" | "builds" | "spawns" | "items", [title: string, hint: string]>;
+  };
   start: {
     title: string;
     subtitle: string;
@@ -2270,6 +2280,26 @@ const th: Translations = {
       "วัสดุอื่นที่ใส่ได้: อาหาร พืช เนื้อ และปลาเกือบทุกชนิด ของที่ได้แต้มน้อย เช่น เมล็ดพืช ต้องใส่หลายชิ้น",
       "ใช้ Hopper: ใส่ฟอสซิลและวัสดุแทนมือได้ แต่ Genesect ต้องใส่ชิ้นที่ 3 ด้วยมือ",
     ],
+  },
+  welcome: {
+    label: "ช่วยแนะนำหน้า",
+    reopen: "ไม่รู้จะเริ่มตรงไหน ให้ช่วยแนะนำหน้า",
+    step: (n, total) => `คำถาม ${n} จาก ${total}`,
+    back: "ย้อนกลับ",
+    skip: "ข้าม",
+    questions: { first: "คุณเล่น COBBLEVERSE มาแค่ไหนแล้ว?", new: "เลือกตัวเริ่มต้นหรือยัง?", playing: "วันนี้อยากทำอะไร?" },
+    levels: {
+      new: ["มือใหม่", "เพิ่งเริ่ม หรือยังไม่ได้เข้าเกม"],
+      playing: ["เล่นอยู่แล้ว", "รู้พื้นฐานแล้ว อยากหาข้อมูล"],
+    },
+    answers: {
+      choose: ["ยังไม่ได้เลือก", "ช่วยดูว่าตัวไหนผ่านยิมง่าย"],
+      chosen: ["เลือกแล้ว", "บอกหน่อยว่าทำอะไรต่อ"],
+      journey: ["ไปสู้ยิมถัดไป", "ดูทางไปและของรางวัล"],
+      builds: ["จัดทีม", "ท่า ของถือ และทีม"],
+      spawns: ["หาโปเกม่อน", "เกิดที่ไหน เมื่อไร"],
+      items: ["หาไอเทม", "ได้จากไหน ซื้อที่ไหน"],
+    },
   },
   start: {
     title: "เริ่มเล่นวันแรก",
@@ -4144,6 +4174,26 @@ const en: Translations = {
       "Other things that fill it: Almost any food, plant, meat or fish. Small things such as seeds take many more",
       "Hoppers: They can put in fossils and filling for you, but the third item for Genesect has to go in by hand",
     ],
+  },
+  welcome: {
+    label: "Help me find a page",
+    reopen: "Not sure where to start? Get help finding a page",
+    step: (n, total) => `Question ${n} of ${total}`,
+    back: "Back",
+    skip: "Skip",
+    questions: { first: "How long have you played COBBLEVERSE?", new: "Have you picked a starter yet?", playing: "What do you want to do today?" },
+    levels: {
+      new: ["I'm new", "Just started, or not in the game yet"],
+      playing: ["I already play", "I know the basics and want to look things up"],
+    },
+    answers: {
+      choose: ["Not yet", "Show me which ones do well in gyms"],
+      chosen: ["Yes, I have one", "Tell me what to do next"],
+      journey: ["Beat the next gym", "The way there and the rewards"],
+      builds: ["Build a team", "Moves, held items and teammates"],
+      spawns: ["Find a Pokémon", "Where and when it appears"],
+      items: ["Find an item", "Where to get or buy it"],
+    },
   },
   start: {
     title: "Your first day",

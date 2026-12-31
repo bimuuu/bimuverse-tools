@@ -1,5 +1,5 @@
 import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, ChevronRight, Search, X } from 'lucide-react';
+import { ChevronDown, ChevronRight, CircleHelp, Search, X } from 'lucide-react';
 import type { Language, PageTab, SearchEntry, SearchKind } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { Modal } from '../Modal';
@@ -15,6 +15,8 @@ interface SearchDialogProps {
   onClose: () => void;
   /** `tab` is the page to open; for a Pokémon there are several. */
   onOpen: (entry: SearchEntry, tab: PageTab) => void;
+  /** Asks the welcome questions again. */
+  onGuide: () => void;
   lang: Language;
   t: Translations;
 }
@@ -26,7 +28,7 @@ const SPRITES = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprite
 const ROW = 'flex min-h-13 w-full items-center gap-3 rounded-xl border border-slate-700/70 bg-slate-950/50 px-3 py-1.5 text-left outline-none hover:border-slate-500 hover:bg-slate-800 focus-visible:border-emerald-400 focus-visible:bg-slate-800 cursor-pointer';
 
 /** One box for Pokémon, items, trainers and pages. Before typing it offers what people come for. */
-export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, lang, t }) => {
+export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, onGuide, lang, t }) => {
   const s = t.search;
   const { data, failed, retry } = useSearchData();
   const index = data && getIndex(data);
@@ -209,6 +211,18 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, lan
               <section>
                 <h2 className={heading}>{s.goalsTitle}</h2>
                 {goals(GOALS)}
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onGuide();
+                  }}
+                  className={`${ROW} mt-2`}
+                >
+                  <CircleHelp className="h-6 w-6 shrink-0 text-lime-300" />
+                  <span className="min-w-0 flex-1 text-sm font-semibold text-white">{t.welcome.reopen}</span>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-slate-500" />
+                </button>
               </section>
             </>
           ) : (
