@@ -96,13 +96,28 @@ const usesItem = (data: EvolutionData, step: EvolutionStep, item: string) =>
 
 export const getItemSteps = (data: EvolutionData, item: string) => data.steps.filter((s) => usesItem(data, s, item));
 
+export const EVOLUTION_ITEM_GROUPS = ['stone', 'use', 'hold'] as const;
+export type EvolutionItemGroup = (typeof EVOLUTION_ITEM_GROUPS)[number];
+export interface EvolutionItem {
+  id: string;
+  /** What one does with it. */
+  group: EvolutionItemGroup;
+  steps: EvolutionStep[];
+}
+
+function getItemGroup(id: string, steps: EvolutionStep[]): EvolutionItemGroup {
+  if (steps.some((s) => s.ways.some((w) => w.hold === id) || s.looks?.some(([, , how]) => how.hold === id))) return 'hold';
+  return id.endsWith('_stone') ? 'stone' : 'use';
+}
+
 /** Items one can start from, those with the most uses first. */
-export function getEvolutionItems(data: EvolutionData): { id: string; uses: number }[] {
+export function getEvolutionItems(data: EvolutionData): EvolutionItem[] {
   return Object.keys(data.items)
     .filter((id) => id.startsWith('cobblemon:'))
-    .map((id) => ({ id, uses: getItemSteps(data, id).length }))
-    .filter((i) => i.uses)
-    .sort((a, b) => b.uses - a.uses || data.items[a.id].name.localeCompare(data.items[b.id].name));
+    .map((id) => ({ id, steps: getItemSteps(data, id) }))
+    .filter(({ steps }) => steps.length)
+    .map(({ id, steps }) => ({ id, steps, group: getItemGroup(id, steps) }))
+    .sort((a, b) => b.steps.length - a.steps.length || data.items[a.id].name.localeCompare(data.items[b.id].name));
 }
 
 /** All steps of a family, from the first stage on; each regional line stays together. */

@@ -4,6 +4,7 @@ import type { CatchTipId } from "../utils/catching";
 import type { RideStat, RideWay, SearchKind, BaseStats, BallNeed, BerryUse, CatchCondition, CatchHp, CatchStatus, DropsData, DropTableEntry, MoneyCalc, MoneyView, PlaceArea, PlaceWant } from "../types";
 import type { BaitGroup, Water } from "../utils/fishing";
 import type { LearnBy, MoveOrder, MoveSort } from "../utils/moves";
+import type { EvolutionItemGroup } from "../utils/evolutionWays";
 import type { AbilitySlot, AbilityWayId, WorldEffect } from "../utils/abilities";
 import type { FishingView } from "../types";
 import type { SellGroup } from "../utils/money";
@@ -1282,10 +1283,12 @@ export interface Translations {
     open: string;
     pick: string;
     views: Record<EvolutionSelection["view"], string>;
+    viewHints: Record<EvolutionSelection["view"], string>;
     allItems: string;
-    itemsTitle: string;
-    itemsHint: string;
-    uses: (n: number) => string;
+    itemSearch: string;
+    groups: Record<EvolutionItemGroup, [title: string, hint: string]>;
+    noItems: string;
+    seeHow: (name: string) => string;
     usedBy: (n: number) => string;
     lineOf: (name: string) => string;
     or: string;
@@ -3035,10 +3038,12 @@ const th: Translations = {
     open: "ดูวิธีวิวัฒนาการ",
     pick: "โปเกม่อน",
     views: { pokemon: "ค้นหาโปเกม่อน", items: "มีไอเทมนี้" },
-    allItems: "ดูไอเทมทั้งหมด",
-    itemsTitle: "มีไอเทมนี้ ใช้กับใครได้",
-    itemsHint: "เลือกไอเทมเพื่อดูโปเกม่อนที่ใช้ได้ และวิธีหา",
-    uses: (n) => `${n} แบบ`,
+    viewHints: { pokemon: "ดูว่าตัวนี้วิวัฒนาการอย่างไร", items: "ดูว่าไอเทมนี้ใช้กับใครได้" },
+    allItems: "ไอเทมทั้งหมด",
+    itemSearch: "ชื่อไอเทม หรือโปเกม่อน",
+    groups: { stone: ["หินวิวัฒนาการ", "ใช้กับโปเกม่อนได้เลย"], use: ["ไอเทมอื่นที่ใช้ได้เลย", "ใช้กับโปเกม่อนได้เลย"], hold: ["ไอเทมที่ต้องให้ถือ", "ให้โปเกม่อนถือไว้ก่อนวิวัฒนาการ"] },
+    noItems: "ไม่พบไอเทมที่ตรงกับที่ค้นหา",
+    seeHow: (name) => `ดูวิธีวิวัฒนาการของ ${name}`,
     usedBy: (n) => `ใช้วิวัฒนาการได้ ${n} แบบ`,
     lineOf: (name) => `สายวิวัฒนาการของ ${name}`,
     or: " หรือ ",
@@ -4797,10 +4802,12 @@ const en: Translations = {
     open: "How to evolve",
     pick: "Pokémon",
     views: { pokemon: "Find a Pokémon", items: "I have an item" },
+    viewHints: { pokemon: "See how it evolves", items: "See who can use it" },
     allItems: "All items",
-    itemsTitle: "What can this item evolve?",
-    itemsHint: "Choose an item to see who can use it and where to get it",
-    uses: (n) => `${n} ${n === 1 ? "use" : "uses"}`,
+    itemSearch: "Item or Pokémon name",
+    groups: { stone: ["Evolution stones", "Use it on the Pokémon"], use: ["Other items to use", "Use it on the Pokémon"], hold: ["Items to hold", "Let the Pokémon hold it before it evolves"] },
+    noItems: "No items match",
+    seeHow: (name) => `See how ${name} evolves`,
     usedBy: (n) => `Used in ${n} ${n === 1 ? "evolution" : "evolutions"}`,
     lineOf: (name) => `Evolution line of ${name}`,
     or: " or ",

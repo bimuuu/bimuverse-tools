@@ -56,12 +56,12 @@ const SHORT_LABEL: Record<PokemonType, string> = {
 
 /** A type in its colour with how hard it hits. */
 const HitTile: React.FC<{ hit: Hit; big?: boolean; t: Translations }> = ({ hit: [type, times], big, t }) => {
-  const { icon: Icon, tile } = TYPE_LOOKS[type];
+  const { icon: Icon, solid } = TYPE_LOOKS[type];
   return (
-    <li className={`inline-flex items-center gap-1.5 rounded-xl font-extrabold text-slate-950 ${tile} ${big ? "min-h-11 px-3 text-base" : "min-h-9 px-2.5 text-sm"}`}>
+    <li className={`inline-flex items-center gap-1.5 rounded-xl font-extrabold ring-2 ring-inset ${solid} ${big ? "min-h-11 px-3 text-base" : "min-h-9 px-2.5 text-sm"}`}>
       <Icon aria-hidden className={big ? "h-5 w-5" : "h-4 w-4"} />
       {t.typeNames[type]}
-      {times && <span className={`rounded-md px-1.5 py-0.5 text-xs text-white ${times === "×4" ? "bg-red-700" : "bg-slate-950/80"}`}>{times}</span>}
+      {times && <span className={`rounded-md px-1.5 py-0.5 text-xs text-white ${times === "×4" ? "bg-white !text-red-700" : "bg-slate-950/60"}`}>{times}</span>}
     </li>
   );
 };
@@ -70,7 +70,7 @@ const HitTile: React.FC<{ hit: Hit; big?: boolean; t: Translations }> = ({ hit: 
 const HitBox: React.FC<{ title: string; hint: string; hits: Hit[]; tone: string; big?: boolean; children?: React.ReactNode; t: Translations }> = ({ title, hint, hits, tone, big, children, t }) => (
   <section className={`rounded-2xl border-2 p-3.5 ${tone}`}>
     <h3 className={`font-extrabold text-white ${big ? "text-lg" : "text-base"}`}>{title}</h3>
-    <p className="text-xs text-slate-300">{hint}</p>
+    <p className="text-xs text-slate-100">{hint}</p>
     {hits.length > 0 ? (
       <ul className="mt-2.5 flex flex-wrap gap-2">
         {hits.map((hit) => (
@@ -78,15 +78,15 @@ const HitBox: React.FC<{ title: string; hint: string; hits: Hit[]; tone: string;
         ))}
       </ul>
     ) : (
-      <p className="mt-2.5 text-sm font-semibold text-slate-300">{t.typeChart.none}</p>
+      <p className="mt-2.5 text-sm font-semibold text-slate-100">{t.typeChart.none}</p>
     )}
     {children}
   </section>
 );
 
-const WEAK = "border-rose-400/60 bg-rose-500/10";
-const GOOD = "border-emerald-400/50 bg-emerald-500/10";
-const ZERO = "border-slate-600 bg-slate-800/50";
+const WEAK = "border-rose-400 bg-rose-500/25";
+const GOOD = "border-emerald-400 bg-emerald-500/25";
+const ZERO = "border-slate-400 bg-slate-600/50";
 
 export const TypeChartPage: React.FC<TypeChartPageProps> = ({ spawns, onJumpToSpawnType, t }) => {
   const x = t.typeChart;
@@ -200,7 +200,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({ spawns, onJumpToSp
               <span className="shrink-0 text-sm font-bold text-white">{texts.strong}</span>
               <span className="flex min-w-0 flex-1 flex-wrap gap-1">
                 {strong.length ? strong.map(([type, times]) => (
-                  <span key={type} className={`rounded-md px-1.5 py-0.5 text-xs font-bold text-slate-950 ${TYPE_LOOKS[type].tile}`}>
+                  <span key={type} className={`rounded-md px-1.5 py-0.5 text-xs font-bold ${TYPE_LOOKS[type].solid}`}>
                     {t.typeNames[type]}
                     {times === "×4" && " ×4"}
                   </span>
@@ -237,14 +237,14 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({ spawns, onJumpToSp
             )}
             <HitBox title={texts.strong} hint={texts.strongHint} hits={strong} tone={defense ? WEAK : GOOD} big t={t}>
               {wanted.length > 0 && (
-                <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-white/10 pt-3">
-                  <span className="text-xs font-semibold text-slate-300">{x.find}</span>
+                <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-white/20 pt-3">
+                  <span className="text-xs font-semibold text-slate-100">{x.find}</span>
                   {wanted.map((type) => (
                     <button
                       key={type}
                       type="button"
                       onClick={() => onJumpToSpawnType(type)}
-                      className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-emerald-500/50 bg-emerald-500/15 px-3 text-xs font-semibold text-emerald-100 hover:bg-emerald-500/25 cursor-pointer sm:min-h-9"
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-white/30 bg-slate-950/50 px-3 text-xs font-semibold text-white hover:border-white/70 hover:bg-slate-950/80 cursor-pointer sm:min-h-9"
                     >
                       <Compass aria-hidden className="h-4 w-4" />
                       {x.typeOf(t.typeNames[type])}

@@ -1,15 +1,15 @@
-import React, { useMemo } from 'react';
-import { MapPin } from 'lucide-react';
+import React, { useMemo, useRef, useState } from 'react';
+import { ArrowLeft, Gem, MapPin, PawPrint, Search, X } from 'lucide-react';
 import type { EvolutionSelection, EvolutionTarget, Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
-import { ItemIcon } from '../components/items/ItemIcon';
 import { PageNotes } from '../components/PageNotes';
-import { BreedingItem } from '../components/breeding/BreedingItem';
+import { EvolutionItemBanner, EvolutionItemList } from '../components/evolution/EvolutionItems';
 import { PokemonPicker } from '../components/builds/PokemonPicker';
 import { ExampleCards } from '../components/pokemon/ExampleCards';
 import { EvolutionStepCard, type StepTexts } from '../components/evolution/EvolutionStepCard';
 import { getEvolutionItems, getFamilySteps, getItemSteps } from '../utils/evolutionWays';
 import { useEvolution } from '../utils/pokemonDetails';
+import { matchPokemon } from '../utils/searchName';
 import { ClearButton } from '../components/ClearButton';
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
@@ -24,6 +24,10 @@ interface EvolutionPageProps {
   t: Translations;
 }
 
+const VIEWS = [
+  ['pokemon', PawPrint],
+  ['items', Gem],
+] as const;
 const EXAMPLES = [133, 25, 236, 93, 290, 664];
 const GRID = 'grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3';
 
@@ -36,12 +40,32 @@ export const EvolutionPage: React.FC<EvolutionPageProps> = ({ spawns, selection,
   // A shared link can name an item that does not exist.
   const item = byItem && selection.item && data?.items[selection.item] ? selection.item : undefined;
 
+  const [query, setQuery] = useState('');
+  const listY = useRef(0);
   const items = useMemo(() => (data && byItem ? getEvolutionItems(data) : []), [data, byItem]);
   const steps = useMemo(() => {
     if (!data) return [];
     if (item) return getItemSteps(data, item);
     return pokemon ? getFamilySteps(data, pokemon.dexId!) : [];
   }, [data, item, pokemon]);
+
+  const chosen = items.find(({ id }) => id === item);
+
+  // An item is found by its own name or by a Pokémon that needs it, which then comes first on the card.
+  const text = query.trim().toLowerCase();
+  const isMatch = (dexId: number) => {
+    const entry = byDex.get(dexId);
+    return Boolean(entry && matchPokemon(entry, text) >= 0);
+  };
+  const found = !text
+    ? items
+    : items.flatMap((i) => {
+        const { name, th } = data!.items[i.id];
+        if (name.toLowerCase().includes(text) || th?.includes(text)) return [i];
+        const own = i.steps.filter((s) => isMatch(s.from[0]) || isMatch(s.to[0]));
+        return own.length ? [{ ...i, steps: [...own, ...i.steps.filter((s) => !own.includes(s))] }] : [];
+      });
+  const other = text && !found.length ? spawns.find((s) => s.dexId && matchPokemon(s, text) >= 0) : undefined;
 
   const nameOf = (dexId: number, form?: string) => {
     const name = byDex.get(dexId)?.name ?? '';
@@ -60,37 +84,82 @@ export const EvolutionPage: React.FC<EvolutionPageProps> = ({ spawns, selection,
     onChange(next);
     window.scrollTo({ top: 0 });
   };
+  const openItem = (id: string) => {
+    listY.current = window.scrollY;
+    change({ view: 'items', item: id });
+  };
+  // Back to where the list was left.
+  const backToItems = () => {
+    onChange({ view: 'items' });
+    requestAnimationFrame(() => window.scrollTo({ top: listY.current }));
+  };
   const select = (dexId: number) => change({ view: 'pokemon', dexId });
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       <PageHeader title={e.title} subtitle={e.subtitle} />
 
-      <Panel raised className="flex flex-col gap-3 sm:flex-row sm:items-end">
-        <div role="group" aria-label={e.title} className="grid w-full grid-cols-2 gap-1 rounded-xl border border-slate-800 bg-slate-950/60 p-1 sm:w-auto">
-          {(['pokemon', 'items'] as const).map((view) => (
+      <div role="group" aria-label={e.title} className="grid grid-cols-2 gap-2 sm:gap-4">
+        {VIEWS.map(([view, Icon]) => {
+          const active = selection.view === view;
+          return (
             <button
               key={view}
               type="button"
-              aria-pressed={selection.view === view}
+              aria-pressed={active}
               onClick={() => onChange({ ...selection, view, item: undefined })}
-              className={`min-h-9 rounded-lg px-3 text-sm font-semibold cursor-pointer ${
-                selection.view === view ? 'bg-cyan-400 text-slate-950' : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+              className={`flex min-h-14 items-center gap-2.5 rounded-2xl border-2 px-3 py-2.5 text-left transition-colors cursor-pointer sm:gap-3 sm:px-4 ${
+                active ? 'border-cyan-400 bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-500/20' : 'border-slate-600 bg-slate-800/80 text-white hover:border-cyan-400'
               }`}
             >
-              {e.views[view]}
+              <Icon aria-hidden className={`h-6 w-6 shrink-0 sm:h-7 sm:w-7 ${active ? '' : 'text-cyan-300'}`} />
+              <span className="min-w-0">
+                <span className="block text-[15px] font-extrabold leading-tight sm:text-lg">{e.views[view]}</span>
+                <span className={`hidden text-sm sm:block ${active ? 'text-slate-900' : 'text-slate-300'}`}>{e.viewHints[view]}</span>
+              </span>
             </button>
-          ))}
-        </div>
-        {!byItem && (
-          <div className="w-full sm:w-80">
+          );
+        })}
+      </div>
+
+      {!byItem ? (
+        <Panel raised className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
+          <div className="w-full sm:w-96">
             <PokemonPicker spawns={spawns} label={e.pick} selected={pokemon} onSelect={select} t={t} />
           </div>
-        )}
-        {(pokemon || item) && (
-          <ClearButton onClick={() => onChange({ view: selection.view })} className="w-fit">{item ? e.allItems : t.breeding.clear}</ClearButton>
-        )}
-      </Panel>
+          {pokemon && (
+            <ClearButton onClick={() => onChange({ view: 'pokemon' })} className="w-fit">
+              {t.breeding.clear}
+            </ClearButton>
+          )}
+        </Panel>
+      ) : item ? (
+        <button
+          type="button"
+          onClick={backToItems}
+          className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-600 bg-slate-800 px-4 text-sm font-bold text-white hover:border-cyan-400 cursor-pointer"
+        >
+          <ArrowLeft aria-hidden className="h-4 w-4 text-cyan-300" />
+          {e.allItems}
+        </button>
+      ) : (
+        <div className="relative mt-4">
+          <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-cyan-300" />
+          <input
+            type="text"
+            value={query}
+            onChange={(ev) => setQuery(ev.target.value)}
+            aria-label={e.itemSearch}
+            placeholder={e.itemSearch}
+            className="min-h-12 w-full rounded-xl border-2 border-cyan-400/50 bg-slate-950/90 pl-12 pr-12 text-base text-white placeholder-slate-400 outline-none focus:border-cyan-300"
+          />
+          {query && (
+            <button type="button" aria-label={t.breeding.clear} onClick={() => setQuery('')} className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-slate-300 hover:text-white cursor-pointer">
+              <X className="h-5 w-5" />
+            </button>
+          )}
+        </div>
+      )}
 
       {failed ? (
         <LoadError onRetry={retry} className="mt-4" t={t} />
@@ -102,31 +171,21 @@ export const EvolutionPage: React.FC<EvolutionPageProps> = ({ spawns, selection,
           <div className="h-64 rounded-2xl bg-slate-800/60" />
         </div>
       ) : byItem && !item ? (
-        <Panel className="mt-4">
-          <h2 className="text-base font-bold text-white">{e.itemsTitle}</h2>
-          <p className="mt-0.5 text-xs text-slate-400">{e.itemsHint}</p>
-          <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
-            {items.map(({ id, uses }) => (
-              <li key={id}>
-                <button
-                  type="button"
-                  onClick={() => change({ view: 'items', item: id })}
-                  className="flex h-full min-h-12 w-full items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-2 text-left hover:border-cyan-400/60 hover:bg-slate-800/60 cursor-pointer"
-                >
-                  <ItemIcon id={id} />
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-semibold text-amber-200">{data.items[id].name}</span>
-                    {lang === 'th' && data.items[id].th && <span className="block text-xs text-slate-400">{data.items[id].th}</span>}
-                  </span>
-                  <span className="shrink-0 text-xs text-slate-300">{e.uses(uses)}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </Panel>
+        found.length ? (
+          <EvolutionItemList items={found} texts={texts} onSelect={openItem} />
+        ) : (
+          <div className="mt-4 rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 px-6 py-10 text-center">
+            <p className="text-base font-bold text-slate-200">{e.noItems}</p>
+            {other && (
+              <button type="button" onClick={() => select(other.dexId!)} className="mt-3 min-h-11 rounded-xl bg-cyan-400 px-4 text-sm font-bold text-slate-950 hover:bg-cyan-300 cursor-pointer">
+                {e.seeHow(other.name)}
+              </button>
+            )}
+          </div>
+        )
       ) : (
         <div className="mt-4 flex flex-col gap-4">
-          {item && <BreedingItem data={data} id={item} text={e.usedBy(steps.length)} open nameOf={nameOf} lang={lang} t={t} />}
+          {chosen && <EvolutionItemBanner key={chosen.id} item={chosen} data={data} texts={texts} lang={lang} t={t} />}
           {pokemon && (
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-lg font-bold text-white">{e.lineOf(pokemon.name)}</h2>
