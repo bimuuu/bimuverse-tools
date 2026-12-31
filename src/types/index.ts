@@ -3,7 +3,7 @@ export type Language = 'th' | 'en';
 /** Menus of the header. */
 export type NavGroup = 'pokemon' | 'battle' | 'items';
 
-export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'biomes' | 'places' | 'berries' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'catching' | 'fishing' | 'ride' | 'fossils' | 'moves' | 'abilities' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'about';
+export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'biomes' | 'places' | 'berries' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'catching' | 'fishing' | 'ride' | 'fossils' | 'moves' | 'abilities' | 'held' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'about';
 
 export type PokemonType =
   | 'normal'
@@ -512,6 +512,34 @@ export type MoveLearner = [dex: number, level: number, ways: number, form?: stri
 export type AbilityGoal = 'field' | 'immune' | 'power' | 'raise' | 'lower' | 'speed' | 'first' | 'bulk' | 'heal' | 'cure' | 'inflict' | 'trap';
 /** `slot`: 0 for a normal ability, 1 for a hidden one, 2 for a form such as Mega. */
 export type AbilityOwner = [dex: number, slot: 0 | 1 | 2, form?: string];
+export type HeldGoal = 'power' | 'speed' | 'bulk' | 'heal' | 'guard' | 'disrupt' | 'field' | 'raise';
+/** One card of the Held items page: an item, or items that do the same for another type or stat. */
+export interface HeldCard {
+  id: string;
+  items: string[];
+  goals: HeldGoal[];
+  en: string;
+  th: string;
+  /** Name of a group of items. */
+  name?: string;
+  nameTh?: string;
+  /** What each item of a group is for, English and Thai. */
+  notes?: [string, string][];
+  /** The only Pokémon it works for. */
+  only?: string;
+  /** Has no effect at all. */
+  none?: true;
+  /** Set when it works once per battle: the battles after which it is gone. */
+  gone?: ('wild' | 'npc' | 'pvp')[];
+  /** Pokémon whose recommended sets hold it, for each item. */
+  who: [dex: number, form?: string][][];
+}
+/** public/data/held.json. `forms` has the pictures of forms, by "dex/form". */
+export interface HeldData {
+  forms: Record<string, string>;
+  cards: HeldCard[];
+}
+
 /** public/data/abilities.json. Pokémon with a form are named "dex/form". */
 export interface AbilitiesData {
   abilities: Record<string, { /** Thai name, where it differs. */ th?: string; goals?: AbilityGoal[]; who: AbilityOwner[] }>;
@@ -811,7 +839,7 @@ export interface MoneySelection {
 /** public/data/search.json: the names the search box looks through. `has` is read by getPokemonPages. */
 export interface SearchData {
   pokemon: [dexId: number, name: string, has: number, th: string][];
-  items: [id: string, name: string, th: string, berry?: 1][];
+  items: [id: string, name: string, th: string, kind?: 1 | 2][];
   moves: [id: string, name: string, th: string][];
   abilities: [id: string, name: string, th: string][];
   places: [id: string, name: string, th: string][];
@@ -822,7 +850,7 @@ export interface SearchData {
 
 export type SearchEntry =
   | { kind: 'pokemon'; dexId: number; name: string; has: number; th: string }
-  | { kind: 'item'; id: string; name: string; th: string; berry: boolean }
+  | { kind: 'item'; id: string; name: string; th: string; berry: boolean; held: boolean }
   | { kind: 'trainer'; id: string; name: string; region: Region; role: TrainerRole }
   | { kind: 'move'; id: string; name: string; th: string }
   | { kind: 'ability'; id: string; name: string; th: string }

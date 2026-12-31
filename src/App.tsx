@@ -40,6 +40,7 @@ import {
   MoneyPage,
   MovesPage,
   AbilitiesPage,
+  HeldItemsPage,
   RidePage,
   FossilsPage,
   BiomesPage,
@@ -51,7 +52,7 @@ import { listenToHistory, syncAddress } from "./utils/pageHistory";
 import { getPageLabels } from "./utils/pages";
 import { ScrollTopButton } from "./components/ScrollTopButton";
 import { readMoney, writeMoney } from "./utils/money";
-import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenBiomeContext, OpenBiomeGroupContext, OpenCatchingContext, OpenItemContext, OpenMoveContext, OpenPlaceContext } from "./utils/openItem";
+import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenBiomeContext, OpenBiomeGroupContext, OpenCatchingContext, OpenHeldContext, OpenItemContext, OpenMoveContext, OpenPlaceContext } from "./utils/openItem";
 import {
   readJourney,
   saveJourney,
@@ -74,7 +75,7 @@ import {
 const loadSearch = () => import("./components/search/SearchDialog");
 const SearchDialog = lazy(() => loadSearch().then((m) => ({ default: m.SearchDialog })));
 
-const TABS: PageTab[] = ["spawns", "forms", "legendary", "shiny", "breeding", "evolution", "catching", "fishing", "ride", "fossils", "journey", "builds", "moves", "abilities", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "biomes", "places", "berries", "money", "about"];
+const TABS: PageTab[] = ["spawns", "forms", "legendary", "shiny", "breeding", "evolution", "catching", "fishing", "ride", "fossils", "journey", "builds", "moves", "abilities", "held", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "biomes", "places", "berries", "money", "about"];
 
 const readTab = (params: URLSearchParams): PageTab =>
   TABS.find((tab) => tab === params.get("tab")) ?? "spawns";
@@ -90,6 +91,9 @@ const readDrops = (params: URLSearchParams): DropsSelection => ({
 
 const readItem = (params: URLSearchParams): string | null =>
   params.get("tab") === "items" ? params.get("item") : null;
+
+const readHeld = (params: URLSearchParams): string | null =>
+  params.get("tab") === "held" ? params.get("item") : null;
 
 const readBerry = (params: URLSearchParams): string | null =>
   params.get("tab") === "berries" ? params.get("item") : null;
@@ -187,6 +191,8 @@ const App: React.FC = () => {
   // Move whose window is open on the moves page
   const [moveId, setMoveId] = useState(() => initial.get("move"));
 
+  // Item whose window is open on the held items page, without its mod
+  const [heldId, setHeldId] = useState(() => readHeld(initial));
   // Ability whose window is open on the abilities page
   const [abilityId, setAbilityId] = useState(() => initial.get("ability"));
 
@@ -232,6 +238,7 @@ const App: React.FC = () => {
         if (tab === "biomes") setBiomeId(params.get("biome"));
         if (tab === "berries") setBerryId(readBerry(params));
         if (tab === "moves") setMoveId(params.get("move"));
+        if (tab === "held") setHeldId(readHeld(params));
         if (tab === "abilities") setAbilityId(params.get("ability"));
         if (tab === "training") setTraining(readTraining(params));
         if (tab === "money") setMoney(readMoney(params));
@@ -308,6 +315,9 @@ const App: React.FC = () => {
     if (activeTab === "abilities" && abilityId) {
       params.set("ability", abilityId);
     }
+    if (activeTab === "held" && heldId) {
+      params.set("item", heldId);
+    }
     if (activeTab === "training") {
       writeTraining(params, training);
     }
@@ -324,7 +334,7 @@ const App: React.FC = () => {
       params.set("trainer", trainerId);
     }
     syncAddress(`${window.location.pathname}?${params.toString()}`);
-  }, [activeTab, filters, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, fishing, rideId, fossilId, journey, raid, builds, drops, food, itemId, placeId, biomeId, berryId, moveId, abilityId, money, training, trainerId]);
+  }, [activeTab, filters, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, fishing, rideId, fossilId, journey, raid, builds, drops, food, itemId, placeId, biomeId, berryId, moveId, abilityId, heldId, money, training, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setFilters((all) => ({ ...all, spawns: { type } }));
@@ -462,6 +472,13 @@ const App: React.FC = () => {
     window.scrollTo({ top: 0 });
   };
 
+  const handleOpenHeld = (id: string) => {
+    closeDetails();
+    setHeldId(id.split(":").pop()!);
+    setActiveTab("held");
+    window.scrollTo({ top: 0 });
+  };
+
   const handleOpenRide = (dexId: number) => {
     closeDetails();
     setRideId(dexId);
@@ -510,6 +527,7 @@ const App: React.FC = () => {
 
   const handleSearchOpen = (entry: SearchEntry, tab: PageTab) => {
     if (entry.kind === "page") return handleOpenPage(tab);
+    if (entry.kind === "item" && tab === "held") return handleOpenHeld(entry.id);
     if (entry.kind === "item") return entry.berry ? handleOpenBerry(entry.id) : handleOpenItem(entry.id);
     if (entry.kind === "move") return handleOpenMove(entry.id);
     if (entry.kind === "place") return handleOpenPlace(entry.id);
@@ -573,6 +591,7 @@ const App: React.FC = () => {
       <OpenCatchingContext.Provider value={handleOpenCatching}>
       <OpenMoveContext.Provider value={handleOpenMove}>
       <OpenAbilityContext.Provider value={handleOpenAbility}>
+      <OpenHeldContext.Provider value={handleOpenHeld}>
       <OpenPlaceContext.Provider value={handleOpenPlace}>
       <OpenBiomeContext.Provider value={handleOpenBiome}>
       <OpenBiomeGroupContext.Provider value={handleOpenBiomeGroup}>
@@ -781,6 +800,19 @@ const App: React.FC = () => {
             lang={lang}
             t={t}
           />
+        ) : activeTab === "held" ? (
+          <HeldItemsPage
+            selectedId={heldId}
+            onSelect={setHeldId}
+            onOpenDrops={(item) => {
+              setDrops({ view: "items", item });
+              handleOpenPage("drops");
+            }}
+            onOpenBerries={() => handleOpenPage("berries")}
+            onOpenBuilds={handleBuildPokemon}
+            lang={lang}
+            t={t}
+          />
         ) : activeTab === "journey" ? (
           <JourneyPage
             selection={journey}
@@ -835,6 +867,7 @@ const App: React.FC = () => {
       </OpenBiomeGroupContext.Provider>
       </OpenBiomeContext.Provider>
       </OpenPlaceContext.Provider>
+      </OpenHeldContext.Provider>
       </OpenAbilityContext.Provider>
       </OpenMoveContext.Provider>
       </OpenCatchingContext.Provider>

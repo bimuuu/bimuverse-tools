@@ -1,12 +1,13 @@
 import React, { useContext, useMemo } from 'react';
-import { Cherry, ChevronDown, Coins, Egg, GitBranch } from 'lucide-react';
-import { getItemWays, getUsedIn } from '../../utils/itemFinder';
+import { Backpack, Cherry, Coins, Egg, GitBranch } from 'lucide-react';
+import { getUsedIn } from '../../utils/itemFinder';
 import { useMoney } from '../../utils/pokemonDetails';
-import { OpenBerryContext } from '../../utils/openItem';
+import { OpenBerryContext, OpenHeldContext } from '../../utils/openItem';
 import { Modal } from '../Modal';
 import { PokemonSprite } from '../TypeBadge';
 import { ItemIcon } from './ItemIcon';
-import { WayDetails, partName, type WayTexts } from './WayDetails';
+import { ItemWays } from './ItemWays';
+import { partName, type WayTexts } from './WayDetails';
 
 const PARTS_SHOWN = 8;
 const CHIP = 'inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950/50 px-3 py-1 text-left text-xs font-semibold text-slate-200 hover:border-amber-300/60 hover:text-white cursor-pointer';
@@ -28,13 +29,12 @@ export const ItemModal: React.FC<ItemModalProps> = ({ id, texts, onClose, onOpen
   const { data, lang, t, pokemonOf } = texts;
   const i = t.items;
   const item = data.items[id];
-  const [best, ...others] = useMemo(() => getItemWays(data, item), [data, item]);
   const openBerry = useContext(OpenBerryContext);
+  const openHeld = useContext(OpenHeldContext);
   const sellPrice = useMoney().data?.items[id]?.price;
   const usedIn = useMemo(() => getUsedIn(data, id), [data, id]);
   const desc = id.startsWith('tm:') ? i.tmOf(item.name.slice(3)) : (lang === 'th' && item.descTh) || item.desc;
   const legendaries = item.uses?.legendary?.flatMap((dex) => pokemonOf(dex) ?? []) ?? [];
-  const details = { texts, onOpenItem, onOpenDrops: () => onOpenDrops(id) };
 
   return (
     <Modal label={item.name} closeLabel={t.closeModal} onClose={onClose}>
@@ -57,6 +57,12 @@ export const ItemModal: React.FC<ItemModalProps> = ({ id, texts, onClose, onOpen
                 {t.berries.open}
               </button>
             )}
+            {item.groups?.includes('battle') && (
+              <button type="button" onClick={() => openHeld(id)} className={CHIP}>
+                <Backpack className="h-3.5 w-3.5 text-red-300" />
+                {t.held.open}
+              </button>
+            )}
             {item.shops && (
               <button type="button" onClick={() => onOpenMoney(item.shops![0][1], id)} className={CHIP}>
                 <Coins className="h-3.5 w-3.5 text-emerald-300" />
@@ -66,36 +72,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ id, texts, onClose, onOpen
           </div>
         </div>
 
-        {best ? (
-          <section className={`rounded-xl border p-3 ${best.kind === 'gacha' ? 'border-slate-700' : 'border-amber-300/50 bg-amber-300/5'}`}>
-            <h3 className="mb-2 flex flex-wrap items-center gap-2 text-sm font-bold text-white">
-              {best.kind !== 'gacha' && <span className="rounded bg-amber-300 px-1.5 py-0.5 text-[12px] text-slate-950">{i.best}</span>}
-              {i.ways[best.kind]}
-            </h3>
-            <WayDetails way={best} {...details} />
-          </section>
-        ) : (
-          <p className="rounded-xl border border-dashed border-slate-700 px-4 py-6 text-center font-semibold text-slate-300">{i.none}</p>
-        )}
-
-        {others.length > 0 && (
-          <section>
-            <h3 className="mb-1.5 text-sm font-semibold text-slate-200">{i.others}</h3>
-            <div className="flex flex-col gap-1.5">
-              {others.map((way) => (
-                <details key={way.kind} className="group rounded-xl border border-slate-800">
-                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3 font-semibold text-slate-200 hover:text-white [&::-webkit-details-marker]:hidden">
-                    {i.ways[way.kind]}
-                    <ChevronDown className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
-                  </summary>
-                  <div className="px-2 pb-2">
-                    <WayDetails way={way} {...details} />
-                  </div>
-                </details>
-              ))}
-            </div>
-          </section>
-        )}
+        <ItemWays id={id} texts={texts} onOpenItem={onOpenItem} onOpenDrops={onOpenDrops} />
 
         {(item.uses || usedIn.length > 0) && (
           <section className="flex flex-col gap-3 border-t border-slate-800 pt-4">

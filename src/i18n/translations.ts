@@ -21,7 +21,7 @@ import type {
   EvolutionNeed,
   EvolutionSelection,
   Language,
-  AbilityGoal, MoveCategory, MoveGoal,
+  AbilityGoal, HeldGoal, MoveCategory, MoveGoal,
   MoveLearned,
   ItemSource,
   LegendaryRegion,
@@ -50,6 +50,7 @@ export interface Translations {
   navBuilds: string;
   navMoves: string;
   navAbilities: string;
+  navHeld: string;
   navTraining: string;
   navDrops: string;
   navBerries: string;
@@ -596,6 +597,34 @@ export interface Translations {
     steps: Record<"build" | "fossil" | "fill" | "take", [title: string, hint: string]>;
     ownerNote: (minutes: number) => [title: string, text: string];
     breakNotes: [title: string, text: string][];
+    notes: string[];
+  };
+  held: {
+    title: string;
+    subtitle: string;
+    /** Shortcut from other pages. */
+    open: string;
+    searchPlaceholder: string;
+    goalsTitle: string;
+    goals: Record<HeldGoal, string>;
+    berries: string;
+    count: (count: number) => string;
+    order: string;
+    none: string;
+    kinds: (count: number) => string;
+    only: (names: string) => string;
+    pick: string;
+    pickFirst: (count: number) => string;
+    users: (count: number) => string;
+    lost: string;
+    kept: string;
+    keptNote: string;
+    lostNote: Record<"always" | "notPlayers" | "notWild", string>;
+    noneNote: string;
+    whoTitle: (count: number) => string;
+    whoHint: string;
+    waysTitle: string;
+    openFinder: string;
     notes: string[];
   };
   abilitiesPage: {
@@ -1501,6 +1530,7 @@ const th: Translations = {
   navBuilds: "จัดเซ็ต",
   navMoves: "ท่า",
   navAbilities: "อบิลิตี้",
+  navHeld: "ของถือ",
   navTraining: "ฝึก EV",
   navDrops: "ของดรอป",
   navBerries: "เบอร์รี่",
@@ -2193,6 +2223,33 @@ const th: Translations = {
       "วัสดุอื่นที่ใส่ได้: อาหาร พืช เนื้อ และปลาเกือบทุกชนิด ของที่ได้แต้มน้อย เช่น เมล็ดพืช ต้องใส่หลายชิ้น",
       "ใช้ Hopper: ใส่ฟอสซิลและวัสดุแทนมือได้ แต่ Genesect ต้องใส่ชิ้นที่ 3 ด้วยมือ",
     ],
+  },
+  held: {
+    title: "ของถือ",
+    subtitle: "เลือกว่าอยากให้ของช่วยเรื่องอะไร แล้วดูว่าหาได้จากไหนและเหมาะกับตัวไหน",
+    open: "ช่วยอะไร เหมาะกับใคร",
+    searchPlaceholder: "ค้นหาเฉพาะของถือ (ไทย/EN)",
+    goalsTitle: "อยากให้ของช่วยเรื่องอะไร",
+    goals: { power: "ตีแรงขึ้น", speed: "เร็วหรือออกก่อน", bulk: "ถึกขึ้น", heal: "ฟื้นเลือด", guard: "กันผลร้าย", disrupt: "ป่วนศัตรู", field: "อากาศและสนาม", raise: "เก็บเลเวลและ EV" },
+    berries: "เบอร์รี่ก็ถือได้ ดูที่หน้าเบอร์รี่",
+    count: (count) => `${count} รายการ`,
+    order: "ของที่นิยมใช้ขึ้นก่อน",
+    none: "ไม่พบของถือที่ค้นหา",
+    kinds: (count) => `มี ${count} แบบ`,
+    only: (names) => `ใช้ได้เฉพาะ ${names}`,
+    pick: "เลือกแบบที่ต้องการ",
+    pickFirst: (count) => `กดเพื่อเลือกจาก ${count} แบบ แล้วดูวิธีหา`,
+    users: (count) => `แนะนำให้ ${count} ตัว`,
+    lost: "หายหลังสู้",
+    kept: "ครั้งเดียวต่อการสู้",
+    keptNote: "ทำงานครั้งเดียวต่อการต่อสู้ แต่จบแล้วยังอยู่ ไม่ต้องหาใหม่",
+    lostNote: { always: "ถ้าถูกใช้ระหว่างสู้ ของจะหายไปเลย", notPlayers: "ถ้าถูกใช้ตอนสู้กับโปเกม่อนป่าหรือเทรนเนอร์ ของจะหายไปเลย สู้กับผู้เล่นไม่หาย", notWild: "ถ้าถูกใช้ตอนสู้กับเทรนเนอร์หรือผู้เล่น ของจะหายไปเลย สู้กับโปเกม่อนป่าไม่หาย" },
+    noneNote: "ถือไว้ก็ไม่เกิดอะไรขึ้น ไม่ต้องเสียเวลาหา",
+    whoTitle: (count) => `เหมาะกับ ${count} ตัว`,
+    whoHint: "กดที่ตัวโปเกม่อนเพื่อดูเซ็ตเต็ม",
+    waysTitle: "วิธีหา",
+    openFinder: "ดูในหน้าหาไอเทม",
+    notes: ["ถือได้กี่ชิ้น: โปเกม่อนหนึ่งตัวถือได้ครั้งละ 1 ชิ้น", "Choice: ล็อกท่าแรกที่ใช้ สลับตัวออกแล้วเลือกท่าใหม่ได้", "Eject Button: ยังไม่พบวิธีหาใน modpack จึงไม่อยู่ในรายการ", "หินเมก้าและ Z-Crystal: อยู่ที่หน้าร่างพิเศษ"],
   },
   abilitiesPage: {
     title: "ค้นหาอบิลิตี้",
@@ -3284,6 +3341,7 @@ const en: Translations = {
   navBuilds: "Builds",
   navMoves: "Moves",
   navAbilities: "Abilities",
+  navHeld: "Held items",
   navTraining: "Training",
   navDrops: "Drops",
   navBerries: "Berries",
@@ -3971,6 +4029,33 @@ const en: Translations = {
       "Other things that fill it: Almost any food, plant, meat or fish. Small things such as seeds take many more",
       "Hoppers: They can put in fossils and filling for you, but the third item for Genesect has to go in by hand",
     ],
+  },
+  held: {
+    title: "Held items",
+    subtitle: "Pick what the item should help with, then see where to get it and who suits it",
+    open: "What it does and who suits it",
+    searchPlaceholder: "Search held items only",
+    goalsTitle: "What should the item help with?",
+    goals: { power: "Hit harder", speed: "Be faster or go first", bulk: "Take more hits", heal: "Restore HP", guard: "Block bad effects", disrupt: "Bother the foe", field: "Weather and terrain", raise: "Levels and EVs" },
+    berries: "Berries can be held too: see the Berries page",
+    count: (count) => `${count} ${count === 1 ? "entry" : "entries"}`,
+    order: "most used first",
+    none: "No held items found",
+    kinds: (count) => `${count} kinds`,
+    only: (names) => `Only for ${names}`,
+    pick: "Pick the one you need",
+    pickFirst: (count) => `Open to pick one of ${count} and see how to get it`,
+    users: (count) => `Recommended for ${count} Pokémon`,
+    lost: "Lost after use",
+    kept: "Once per battle",
+    keptNote: "Works once per battle, but you still have it afterwards",
+    lostNote: { always: "Once it works in a battle, it is gone for good", notPlayers: "Once it works against wild Pokémon or trainers, it is gone for good. Against players you keep it", notWild: "Once it works against trainers or players, it is gone for good. Against wild Pokémon you keep it" },
+    noneNote: "Holding it does nothing, so there is no need to look for it",
+    whoTitle: (count) => `Suits ${count} Pokémon`,
+    whoHint: "Click a Pokémon to see its full set",
+    waysTitle: "How to get it",
+    openFinder: "Open in the Item finder",
+    notes: ["How many: A Pokémon can hold one item at a time", "Choice items: They lock the first move used. Switch out to pick another", "Eject Button: No way to get it is known in the modpack, so it is not listed", "Mega Stones and Z-Crystals: See the Forms page"],
   },
   abilitiesPage: {
     title: "Ability Finder",

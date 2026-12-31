@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import versionData from '../data/pokemon-details-version.json';
-import type { AbilitiesData, PlacesData, BattleData, BreedingData, BuildsData, CandidatesData, CatchingData, DropsData, EvolutionData,
+import type { AbilitiesData, PlacesData, BattleData, BreedingData, BuildsData, CandidatesData, CatchingData, DropsData, EvolutionData, HeldData,
   BerriesData,
   BiomesData, FishingData, ItemFinderData, JourneyData, LegendaryData, MoneyData, MoveLearner, MovesData, PokemonDetails, RaidData, RideData, FossilsData, SearchData, ShinyData, SpawnFoodData, TrainingData } from '../types';
 
@@ -107,6 +107,7 @@ export const usePlaces = () => useData<PlacesData>('places.json');
 export const useMoves = () => useData<MovesData>('moves.json');
 export const useMoveLearners = (id: string) => useData<MoveLearner[]>(`moves/${id}.json`);
 export const useAbilities = () => useData<AbilitiesData>('abilities.json');
+export const useHeld = () => useData<HeldData>('held.json');
 export const useRide = () => useData<RideData>('ride.json');
 export const useFossils = () => useData<FossilsData>('fossils.json');
 export const useCatching = () => useData<CatchingData>('catching.json');

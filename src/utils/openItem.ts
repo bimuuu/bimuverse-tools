@@ -23,5 +23,8 @@ export const OpenMoveContext = createContext<(id: string) => void>(() => undefin
 /** Opens an ability on the Abilities page, from anywhere. */
 export const OpenAbilityContext = createContext<(id: string) => void>(() => undefined);
 
+/** Opens an item on the Held items page, from anywhere. */
+export const OpenHeldContext = createContext<(id: string) => void>(() => undefined);
+
 /** Opens a Pokémon on the Catching page, from anywhere. */
 export const OpenCatchingContext = createContext<(dexId: number, form?: string) => void>(() => undefined);

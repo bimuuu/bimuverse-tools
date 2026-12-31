@@ -18,7 +18,7 @@ const KEYWORDS: Record<PageTab, string[]> = {
   breeding: ['breed', 'breeding', 'egg', 'eggs', 'iv', 'ivs', 'nature', 'hatch', 'ditto', 'ผสมพันธุ์', 'ไข่', 'นิสัย', 'ฟักไข่'],
   evolution: ['evolve', 'evolution', 'evolves', 'evolution stone', 'วิวัฒนาการ', 'พัฒนาร่าง', 'หินวิวัฒนาการ'],
   journey: ['journey', 'progress', 'gym', 'gyms', 'badge', 'level cap', 'start', 'guide', 'เส้นทาง', 'ยิม', 'เริ่มเล่น', 'เริ่มต้น', 'เข็มกลัด', 'เพดานเลเวล'],
-  builds: ['build', 'builds', 'team', 'moveset', 'set', 'sets', 'held item', 'จัดเซ็ต', 'จัดทีม', 'เซ็ต', 'ทีม'],
+  builds: ['build', 'builds', 'team', 'moveset', 'set', 'sets', 'จัดเซ็ต', 'จัดทีม', 'เซ็ต', 'ทีม'],
   moves: ['move', 'moves', 'attack', 'attacks', 'tm', 'tms', 'move tutor', 'learn', 'learnset', 'priority', 'ท่า', 'สอนท่า', 'เรียนท่า', 'ท่าโจมตี'],
   training: ['training', 'train', 'ev', 'evs', 'level', 'levels', 'level up', 'leveling', 'exp', 'xp', 'candy', 'ฝึก', 'เลเวล', 'เก็บเลเวล', 'ฝึกev', 'ลูกอม', 'อัพเลเวล'],
   trainers: ['trainer', 'trainers', 'gym leader', 'gym leaders', 'elite four', 'champion', 'เทรนเนอร์', 'หัวหน้ายิม', 'จตุรเทพ', 'แชมเปี้ยน'],
@@ -32,6 +32,7 @@ const KEYWORDS: Record<PageTab, string[]> = {
   berries: ['berry', 'berries', 'mulch', 'เบอร์รี่', 'เบอรรี่', 'เบอรี่', 'ปลูก', 'ผลไม้'],
   money: ['money', 'cash', 'coins', 'cobbledollar', 'cobbledollars', 'sell', 'earn', 'เงิน', 'หาเงิน', 'ขาย', 'ขายของ'],
   abilities: ['ability', 'abilities', 'hidden ability', 'hidden abilities', 'ability patch', 'ability capsule', 'อบิลิตี้', 'อบิลิตี', 'อะบิลิตี้', 'ความสามารถ', 'อบิลิตี้ซ่อน'],
+  held: ['held item', 'held items', 'hold item', 'holding', 'gem', 'gems', 'choice', 'ของถือ', 'ไอเทมถือ', 'ใส่ของ', 'ของสวมใส่', 'ให้โปเกม่อนถือ'],
   about: ['about', 'source', 'sources', 'credits', 'mods', 'ที่มา', 'ที่มาข้อมูล', 'ม็อด', 'เกี่ยวกับ'],
 };
 
@@ -98,7 +99,7 @@ export function createIndex({ pokemon, items, moves, abilities, places, biomes, 
   });
   return [
     ...pokemon.map(([dexId, name, has, th]) => add({ kind: 'pokemon', dexId, name, has, th }, name, th)),
-    ...items.map(([id, name, th, berry]) => add({ kind: 'item', id, name, th, berry: Boolean(berry) }, id.startsWith('tm:') ? name.replace(/^TM /, '') : name, th)),
+    ...items.map(([id, name, th, kind]) => add({ kind: 'item', id, name, th, berry: kind === 1, held: kind === 2 }, id.startsWith('tm:') ? name.replace(/^TM /, '') : name, th)),
     ...moves.map(([id, name, th]) => add({ kind: 'move', id, name, th }, name, th)),
     ...abilities.map(([id, name, th]) => add({ kind: 'ability', id, name, th }, name, th)),
     ...biomes.map(([id, name, th]) => add({ kind: 'biome', id, name, th }, name, th)),
@@ -313,6 +314,7 @@ const OWN: Partial<Record<PageTab, SearchKind[]>> = {
   drops: ['item', 'pokemon'],
   items: ['item'],
   berries: ['item'],
+  held: ['item'],
   moves: ['move'],
   abilities: ['ability'],
   biomes: ['biome', 'biomeGroup'],
@@ -350,13 +352,15 @@ export interface ElsewhereHit {
   target: PageTab;
 }
 
+const isOn = (entry: SearchEntry, tab: PageTab) => entry.kind !== 'item' || (tab === 'berries' ? entry.berry : tab !== 'held' || entry.held);
+
 /** For the search box of one page: what the typed text is on the other pages. When the page has results of its own, only whole names count. */
 export function findElsewhere(index: SearchIndex, text: string, tab: PageTab, hasOwn: boolean): { close: boolean; hits: ElsewhereHit[] } {
   const own = OWN[tab] ?? [];
   const unique = (hits: ElsewhereHit[], most: number) => hits.filter((h, i) => hits.findIndex((o) => getKey(o.entry) === getKey(h.entry)) === i).slice(0, most);
   if (hasOwn) {
     const hits = matchNames(index, text)
-      .filter(({ entry, rank }) => rank < 1 && (entry.kind === 'item' || !own.includes(entry.kind)))
+      .filter(({ entry, rank }) => rank < 1 && ((entry.kind === 'item' && !(tab === 'held' && entry.held)) || !own.includes(entry.kind)))
       .map(({ entry }) => ({ entry, target: getEntryPage(entry, tab) }));
     return { close: false, hits: unique(hits.filter((h) => h.target !== tab), 3) };
   }
@@ -369,7 +373,7 @@ export function findElsewhere(index: SearchIndex, text: string, tab: PageTab, ha
     // "Fire Stone" is not its ore or its block.
     const exact = entries.filter((e) => 'name' in e && (slug(e.name) || null) === slug(text));
     return (exact.length ? exact : entries)
-      .map((entry) => ({ entry, target: close && mine && !(entry.kind === 'item' && tab === 'berries' && !entry.berry) ? tab : getEntryPage(entry, tab) }))
+      .map((entry) => ({ entry, target: close && mine && isOn(entry, tab) ? tab : getEntryPage(entry, tab) }))
       .filter((h) => (close && mine) || h.target !== tab)
       .slice(0, kind === 'page' || kind === 'fishing' ? 1 : 3);
   });

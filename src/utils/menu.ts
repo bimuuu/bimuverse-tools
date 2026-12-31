@@ -1,4 +1,5 @@
 import {
+  Backpack,
   Bike,
   Bone,
   BookOpen,
@@ -59,6 +60,7 @@ export const MENU: { id: NavGroup; pages: MenuPage[] }[] = [
       { id: "builds", icon: Wand2, activeClass: "bg-teal-400" },
       { id: "moves", icon: BookOpen, activeClass: "bg-green-400" },
       { id: "abilities", icon: Fingerprint, activeClass: "bg-orange-300" },
+      { id: "held", icon: Backpack, activeClass: "bg-red-300" },
       { id: "training", icon: Dumbbell, activeClass: "bg-purple-400" },
       { id: "trainers", icon: Swords, activeClass: "bg-amber-500" },
       { id: "raid", icon: Gem, activeClass: "bg-rose-400" },
