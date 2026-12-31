@@ -132,8 +132,8 @@ export const PACK_SOURCES: SourceText[] = [
   {
     name: 'CobbleDollars',
     files: ['cobbledollars'],
-    text: { en: 'What battles pay, the prices of the standard shop, and what merchants buy.', th: 'เงินที่ได้จากการสู้ ราคาของร้านมาตรฐาน และของที่พ่อค้ารับซื้อ' },
-    pages: ['money', 'items', 'held', 'catching', 'training'],
+    text: { en: 'What battles pay, and what Cobble Merchants sell and buy.', th: 'เงินที่ได้จากการสู้ และของที่ Cobble Merchant ขายกับรับซื้อ' },
+    pages: ['money', 'items'],
   },
   {
     name: 'Cobbreeding',

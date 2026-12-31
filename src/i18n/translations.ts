@@ -2139,7 +2139,7 @@ const th: Translations = {
   biomesPage: {
     title: "ไบโอม",
     subtitle: "เลือกไบโอมที่อยู่ตอนนี้ แล้วดูว่าแถวนี้มีโปเกม่อนอะไรบ้าง",
-    searchPlaceholder: "ค้นหาเฉพาะไบโอม (ไทย/EN)",
+    searchPlaceholder: "ค้นหาเฉพาะไบโอม",
     count: (count) => `${count} ไบโอม`,
     open: (biome) => `ดูโปเกม่อนใน ${biome}`,
     except: "ยกเว้น",
@@ -2171,7 +2171,7 @@ const th: Translations = {
   placesPage: {
     title: "สถานที่",
     subtitle: "เลือกพื้นที่หรือของที่อยากได้ แล้วดูว่าควรไปที่ไหน ข้างในมีอะไร และไปอย่างไร",
-    searchPlaceholder: "ค้นหาเฉพาะสถานที่ (ไทย/EN)",
+    searchPlaceholder: "ค้นหาเฉพาะสถานที่",
     areaTitle: "พื้นที่",
     areas: { plains: "ทุ่งหญ้า", forest: "ป่า", desert: "ทะเลทราย", snow: "หิมะ", mountain: "ภูเขา", ocean: "ทะเล", cave: "ใต้ดิน", nether: "Nether", end: "End" },
     wantTitle: "อยากได้อะไร",
@@ -2222,7 +2222,7 @@ const th: Translations = {
     stats: { speed: "ความเร็ว", accel: "อัตราเร่ง", skill: "การควบคุม", jump: "กระโดด" },
     easy: "หาง่าย",
     group: "นั่งได้หลายคน",
-    searchPlaceholder: "ค้นหาโปเกม่อนที่ขี่ได้ (ไทย/EN)",
+    searchPlaceholder: "ค้นหาโปเกม่อนที่ขี่ได้",
     count: (count) => `ขี่ได้ ${count} ตัว`,
     none: "ไม่มีตัวที่ตรงกับที่เลือก ลองเลือกให้น้อยลง",
     fastest: "เรียงเร็วสุดก่อน",
@@ -2405,7 +2405,7 @@ const th: Translations = {
     title: "ของถือ",
     subtitle: "เลือกว่าอยากให้ของช่วยเรื่องอะไร แล้วดูว่าหาได้จากไหนและเหมาะกับตัวไหน",
     open: "ช่วยอะไร เหมาะกับใคร",
-    searchPlaceholder: "ค้นหาเฉพาะของถือ (ไทย/EN)",
+    searchPlaceholder: "ค้นหาเฉพาะของถือ",
     goalsTitle: "อยากให้ของช่วยเรื่องอะไร",
     goals: { power: "ตีแรงขึ้น", speed: "เร็วหรือออกก่อน", bulk: "ถึกขึ้น", heal: "ฟื้นเลือด", guard: "กันผลร้าย", disrupt: "ป่วนศัตรู", field: "อากาศและสนาม", raise: "เก็บเลเวลและ EV" },
     berries: "เบอร์รี่ก็ถือได้ ดูที่หน้าเบอร์รี่",
@@ -2431,7 +2431,7 @@ const th: Translations = {
   abilitiesPage: {
     title: "ค้นหาอบิลิตี้",
     subtitle: "เลือกอบิลิตี้ที่อยากได้ แล้วดูว่าตัวไหนมี และทำอย่างไรถึงจะได้",
-    searchPlaceholder: "ค้นหาเฉพาะอบิลิตี้ (ไทย/EN)",
+    searchPlaceholder: "ค้นหาเฉพาะอบิลิตี้",
     goalsTitle: "อยากได้อบิลิตี้แบบไหน",
     goals: { field: "เรียกอากาศหรือสนาม", immune: "กันธาตุ", power: "เพิ่มความแรงของท่า", raise: "เพิ่มค่าพลัง", lower: "ลดพลังศัตรู", speed: "เพิ่มความเร็ว", first: "ออกท่าก่อน", bulk: "ลดความเสียหาย", heal: "ฟื้นเลือด", cure: "กันสถานะ", inflict: "ทำให้ติดสถานะ", trap: "กันศัตรูหนี" },
     count: (count) => `${count} อบิลิตี้`,
@@ -2475,7 +2475,7 @@ const th: Translations = {
   movesPage: {
     title: "ค้นหาท่า",
     subtitle: "เลือกท่าที่อยากได้ แล้วดูว่าตัวไหนเรียนได้ และสอนอย่างไรง่ายที่สุด",
-    searchPlaceholder: "ค้นหาเฉพาะท่า (ไทย/EN)",
+    searchPlaceholder: "ค้นหาเฉพาะท่า",
     goalsTitle: "อยากได้ท่าแบบไหน",
     goals: { first: "โจมตีก่อน", heal: "ฟื้นเลือด", up: "เพิ่มพลังตัวเอง", down: "ลดพลังศัตรู", sleep: "ทำให้หลับ", par: "ทำให้ชา", brn: "ทำให้ไหม้", psn: "ใส่พิษ", protect: "ป้องกัน", hazard: "วางกับดัก", swap: "สลับตัว", field: "เปลี่ยนอากาศหรือสนาม" },
     moveType: "ธาตุของท่า",
@@ -2656,7 +2656,7 @@ const th: Translations = {
     tipsTitle: "ช่วยให้คุ้มขึ้น",
     eggTip: (times) => `ถือไว้ได้ EXP จากการสู้ ${times} เท่า`,
     shareTip: "ตัวที่ถือได้ EXP ครึ่งหนึ่งโดยไม่ต้องลงสู้",
-    xlTip: "ซื้อแพงกว่า 2.5 เท่า ใช้ขนาด L 3 ชิ้นคราฟต์แทน",
+    xlTip: "ไม่มีร้านขาย คราฟต์จากขนาด L 3 ชิ้น",
     rules: {
       ev: [
         "เพดาน: ค่าละ 252 รวมทุกค่าไม่เกิน 510",
@@ -2669,7 +2669,7 @@ const th: Translations = {
       level: [
         "เพดานเลเวล: ถึงเพดานของยิมถัดไปแล้ว EXP จะไม่ขึ้น รวมถึงจากลูกอมและ Rare Candy ดูเพดานได้ในหน้าเส้นทาง",
         "ลูกอม: ขนาด XS ถึง L ราคาเท่ากันเมื่อเทียบต่อ EXP",
-        "Rare Candy: เพิ่ม 1 เลเวล ราคา 100,000 ซึ่งเกือบทุกครั้งแพงกว่าลูกอม EXP",
+        "Rare Candy: เพิ่ม 1 เลเวล ไม่มีร้านขาย เก็บไว้ใช้ตอนเลเวลสูงจะคุ้มกว่า",
         "ได้ EXP มากขึ้น: ตัวที่แลกมาได้ 1.5 เท่า และตัวที่สนิทมากได้ 1.2 เท่า",
       ],
     },
@@ -4568,7 +4568,7 @@ const en: Translations = {
     tipsTitle: "Get more out of it",
     eggTip: (times) => `${times} times the EXP from battles for the holder`,
     shareTip: "The holder gets half the EXP without fighting",
-    xlTip: "Costs 2.5 times as much to buy. Craft it from 3 of size L",
+    xlTip: "Not sold in shops. Craft it from 3 of size L",
     rules: {
       ev: [
         "Limits: 252 in one stat, 510 in all together",
@@ -4581,7 +4581,7 @@ const en: Translations = {
       level: [
         "Level cap: At the cap of the next gym, EXP stops, from candies and Rare Candy too. See the cap on the Journey page",
         "Candies: Sizes XS to L cost the same for each point of EXP",
-        "Rare Candy: One level for 100,000, nearly always more than EXP candies",
+        "Rare Candy: One level. Not sold in shops, so best kept for high levels",
         "More EXP: Traded Pokémon get 1.5 times, and very friendly ones 1.2 times",
       ],
     },
