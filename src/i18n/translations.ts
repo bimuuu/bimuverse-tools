@@ -62,6 +62,7 @@ export interface Translations {
   navEvolution: string;
   navCatching: string;
   navRide: string;
+  navFossils: string;
   navFishing: string;
   navTrainers: string;
   navJourney: string;
@@ -462,7 +463,7 @@ export interface Translations {
     abilityNote: string;
     fishWater: string;
     fishBait: string;
-    actions: Record<"legendary" | "spawns" | "catching" | "fishing" | "ride" | "builds" | "evolution" | "drops" | "shiny", string>;
+    actions: Record<"legendary" | "spawns" | "catching" | "fishing" | "ride" | "fossils" | "builds" | "evolution" | "drops" | "shiny", string>;
     more: (count: number) => string;
     found: (count: number) => string;
     close: (text: string) => string;
@@ -568,6 +569,39 @@ export interface Translations {
     full: string;
     toSpawns: string;
     toCatching: string;
+    notes: string[];
+  };
+  fossilsPage: {
+    title: string;
+    subtitle: string;
+    viewPokemon: string;
+    viewMachine: string;
+    pickTitle: string;
+    clear: string;
+    found: (count: number) => string;
+    ready: string;
+    kinds: Record<"single" | "pair" | "special", [title: string, hint: string]>;
+    ivs: (count: number) => string;
+    versions: string;
+    normal: string;
+    shinySure: string;
+    need: (count: number) => string;
+    allWays: string;
+    digAt: string;
+    sure: string;
+    perhaps: string;
+    maybeAt: string;
+    /** For a recipe with a fossil that also works alone. */
+    lastWarning: (fossil: string) => string;
+    toMachine: string;
+    toSpawns: string;
+    toLegendary: string;
+    minutes: (count: number) => string;
+    minutesNote: string;
+    oneIn: (count: number) => string;
+    steps: Record<"build" | "fossil" | "fill" | "take", [title: string, hint: string]>;
+    ownerNote: (minutes: number) => [title: string, text: string];
+    breakNotes: [title: string, text: string][];
     notes: string[];
   };
   abilitiesPage: {
@@ -1474,6 +1508,7 @@ const th: Translations = {
   navEvolution: "วิวัฒนาการ",
   navCatching: "จับโปเกม่อน",
   navRide: "ขี่โปเกม่อน",
+  navFossils: "ชุบฟอสซิล",
   navFishing: "ตกปลา",
   navTrainers: "เทรนเนอร์",
   navJourney: "เส้นทาง",
@@ -1987,6 +2022,7 @@ const th: Translations = {
       catching: "ใช้บอลอะไร",
       fishing: "ไปตกที่ไหน",
       ride: "ขี่ตัวนี้",
+      fossils: "ชุบจากฟอสซิล",
       builds: "จัดเซ็ต",
       evolution: "วิวัฒนาการ",
       drops: "ของดรอป",
@@ -2110,6 +2146,54 @@ const th: Translations = {
       "ความอึด: ไม่มีวันหมดใน modpack นี้ แต่บางเซิร์ฟเวอร์อาจตั้งไว้ต่างกัน",
       "ระหว่างบิน: ลงกลางอากาศไม่ได้ ต้องร่อนลงพื้นก่อน",
       "ค่าสูงสุด: แต่ละตัวเพิ่มได้ไม่เท่ากัน และ Aprijuice ไม่ทำให้ค่าต่ำกว่าตอนเริ่มต้น",
+    ],
+  },
+  fossilsPage: {
+    title: "ชุบฟอสซิล",
+    subtitle: "ดูว่าฟอสซิลที่มีชุบได้ตัวไหน ไปขุดที่ไหน และใช้เครื่องอย่างไร",
+    viewPokemon: "ชุบได้ตัวไหน",
+    viewMachine: "วิธีใช้เครื่อง",
+    pickTitle: "มีฟอสซิลชิ้นไหนอยู่ (เลือกได้หลายชิ้น)",
+    clear: "ล้างที่เลือก",
+    found: (count) => `ใช้ฟอสซิลที่เลือก ${count} ตัว`,
+    ready: "ของครบ",
+    kinds: {
+      single: ["ใช้ฟอสซิลชิ้นเดียว", "ใส่ 1 ชิ้นก็ชุบได้เลย"],
+      pair: ["ใช้ฟอสซิล 2 ชิ้นรวมกัน", "ฟอสซิลภาค Galar จับคู่ต่างกัน ได้ตัวต่างกัน"],
+      special: ["ตัวพิเศษของ COBBLEVERSE", "ใช้ของหายากแทนฟอสซิลทั่วไป"],
+    },
+    ivs: (count) => `IV เต็มอย่างน้อย ${count} ค่า`,
+    versions: "แบบที่อยากได้",
+    normal: "ปกติ",
+    shinySure: "Shiny แน่นอน",
+    need: (count) => (count === 1 ? "ต้องใช้" : `ต้องใช้ทั้ง ${count} ชิ้น`),
+    allWays: "ดูวิธีได้ทั้งหมด",
+    digAt: "ขุดที่ไหน",
+    sure: "มีแน่ 1 ชิ้น",
+    perhaps: "อาจมี",
+    maybeAt: "มีโอกาสน้อยที่:",
+    lastWarning: (fossil) => `ใส่ของให้ครบก่อนเติมวัสดุ เพราะ ${fossil} ชิ้นเดียวก็ชุบเป็นตัวอื่นได้ ถ้าเครื่องเต็มอยู่แล้วจะเริ่มทันที`,
+    toMachine: "ดูวิธีใช้เครื่อง",
+    toSpawns: "ดูในคลังโปเกม่อน",
+    toLegendary: "ดูในหน้าตัวในตำนาน",
+    minutes: (count) => `${count} นาที`,
+    minutesNote: "ต่อการชุบ",
+    oneIn: (count) => `1 ใน ${count}`,
+    steps: {
+      build: ["วางเครื่อง", "วาง Data Monitor บน Fossil Analyzer แล้ววาง Restoration Tank ติดด้านข้าง กดที่บล็อกเพื่อดูสูตร"],
+      fossil: ["ใส่ฟอสซิล", "ถือฟอสซิลแล้วคลิกขวาที่เครื่อง ถ้าใส่ผิด ใช้มือเปล่าคลิกขวาเพื่อเอาออก"],
+      fill: ["เติมวัสดุให้เต็ม", "ถือของแล้วคลิกขวาที่เครื่อง เลือกแค่อย่างเดียวก็เต็มได้ หรือจะผสมกันก็ได้"],
+      take: ["รอแล้วรับโปเกม่อน", "เมื่อชุบเสร็จ ถือ Poké Ball แล้วคลิกขวาที่เครื่อง ตัวที่ได้จะอยู่ในบอลลูกนั้น"],
+    },
+    ownerNote: (minutes) => [`รับภายใน ${minutes} นาที`, "ช่วงนี้มีแค่คนที่ใส่ฟอสซิลรับได้ หลังจากนั้นใครก็รับได้"],
+    breakNotes: [
+      ["ทุบเครื่องระหว่างชุบ", "ได้ฟอสซิลคืน แต่เสียวัสดุที่เติมไว้"],
+      ["ทุบเครื่องหลังชุบเสร็จ", "โปเกม่อนจะออกมาอยู่ข้างนอก ไม่ได้เข้าทีม"],
+    ],
+    notes: [
+      "วิธีขุด: ใช้ Brush ปัดที่ Suspicious Sand หรือ Suspicious Gravel ถ้าทุบบล็อก ของข้างในจะหาย",
+      "วัสดุอื่นที่ใส่ได้: อาหาร พืช เนื้อ และปลาเกือบทุกชนิด ของที่ได้แต้มน้อย เช่น เมล็ดพืช ต้องใส่หลายชิ้น",
+      "ใช้ Hopper: ใส่ฟอสซิลและวัสดุแทนมือได้ แต่ Genesect ต้องใส่ชิ้นที่ 3 ด้วยมือ",
     ],
   },
   abilitiesPage: {
@@ -3204,6 +3288,7 @@ const en: Translations = {
   navEvolution: "Evolution",
   navCatching: "Catching",
   navRide: "Ride",
+  navFossils: "Fossils",
   navFishing: "Fishing",
   navTrainers: "Trainers",
   navJourney: "Journey",
@@ -3713,6 +3798,7 @@ const en: Translations = {
       catching: "Best balls",
       fishing: "Fish for it",
       ride: "Ride it",
+      fossils: "Revive it",
       builds: "Build a set",
       evolution: "Evolution",
       drops: "Drops",
@@ -3836,6 +3922,54 @@ const en: Translations = {
       "Stamina: It never runs out in this modpack, though a server may set it differently",
       "In the air: You cannot get off while flying. Land first",
       "Highest value: It differs for each Pokémon. An Aprijuice never takes a stat below where it started",
+    ],
+  },
+  fossilsPage: {
+    title: "Fossils",
+    subtitle: "See what your fossils revive into, where to dig for more, and how to run the machine",
+    viewPokemon: "What to revive",
+    viewMachine: "Use the machine",
+    pickTitle: "Which fossils do you have? Pick one or more",
+    clear: "Clear",
+    found: (count) => `${count} Pokémon ${count === 1 ? "uses" : "use"} what you picked`,
+    ready: "Ready",
+    kinds: {
+      single: ["One fossil", "A single fossil is enough"],
+      pair: ["Two fossils together", "Galar fossils give a different Pokémon for each pair"],
+      special: ["Only in COBBLEVERSE", "These need rare items instead of ordinary fossils"],
+    },
+    ivs: (count) => `At least ${count} perfect IVs`,
+    versions: "Version",
+    normal: "Normal",
+    shinySure: "Always shiny",
+    need: (count) => (count === 1 ? "You need" : count === 2 ? "You need both" : `You need all ${count}`),
+    allWays: "All ways to get it",
+    digAt: "Where to dig",
+    sure: "Always 1",
+    perhaps: "May have it",
+    maybeAt: "Small chance in:",
+    lastWarning: (fossil) => `Put every item in before you fill the machine. ${fossil} revives something else on its own, and a full machine starts at once`,
+    toMachine: "How to use the machine",
+    toSpawns: "See it in Spawns",
+    toLegendary: "See it in Legendary",
+    minutes: (count) => `${count} min`,
+    minutesNote: "per revival",
+    oneIn: (count) => `1 in ${count}`,
+    steps: {
+      build: ["Build it", "Put the Data Monitor on the Fossil Analyzer and the Restoration Tank next to them. Pick a block to see its recipe"],
+      fossil: ["Put in the fossil", "Hold it and right-click the machine. To take it out again, right-click with an empty hand"],
+      fill: ["Fill it up", "Hold one of these and right-click the machine. One kind is enough, or mix them"],
+      take: ["Wait, then take your Pokémon", "When it is done, hold a Poké Ball and right-click the machine. The Pokémon comes in that ball"],
+    },
+    ownerNote: (minutes) => [`Take it within ${minutes} minutes`, "Until then only the player who put in the fossil can. After that, anyone can"],
+    breakNotes: [
+      ["Breaking it while it works", "You get the fossils back, but lose what you filled it with"],
+      ["Breaking it when it is done", "The Pokémon comes out into the world, not into your party"],
+    ],
+    notes: [
+      "How to dig: Use a Brush on Suspicious Sand or Suspicious Gravel. If you break the block, you lose what is inside",
+      "Other things that fill it: Almost any food, plant, meat or fish. Small things such as seeds take many more",
+      "Hoppers: They can put in fossils and filling for you, but the third item for Genesect has to go in by hand",
     ],
   },
   abilitiesPage: {

@@ -3,7 +3,7 @@ import type { BaitGroup, Water } from './fishing';
 import { getThaiSound, hasThai, matchThai } from './searchName';
 
 /** Same bits as in scripts/lib/search.mjs. */
-const HAS = { builds: 1, evolution: 2, drops: 4, legendary: 8, fishing: 16, ride: 32 } as const;
+const HAS = { builds: 1, evolution: 2, drops: 4, legendary: 8, fishing: 16, ride: 32, fossils: 64 } as const;
 
 /** Other words for what a page is about. They work in both languages, whichever is shown. */
 const KEYWORDS: Record<PageTab, string[]> = {
@@ -12,6 +12,7 @@ const KEYWORDS: Record<PageTab, string[]> = {
   catching: ['catch', 'catching', 'capture', 'poke ball', 'pokeball', 'balls', 'catch rate', 'จับ', 'จับโปเกม่อน', 'บอล', 'โปเกบอล', 'โอกาสจับ'],
   fishing: ['fishing', 'fish', 'rod', 'rods', 'poke rod', 'bait', 'baits', 'lure', 'luck of the sea', 'water', 'ตกปลา', 'เบ็ด', 'เหยื่อ', 'เบ็ดตกปลา'],
   ride: ['ride', 'riding', 'mount', 'mounts', 'rideable', 'flying', 'swim', 'aprijuice', 'ขี่', 'ขี่โปเกม่อน', 'ขี่โปเกมอน', 'บิน', 'พาหนะ', 'ว่ายน้ำ'],
+  fossils: ['fossil', 'fossils', 'revive fossil', 'resurrection machine', 'restoration tank', 'fossil analyzer', 'amber', 'ฟอสซิล', 'ชุบฟอสซิล', 'ชุบชีวิต', 'เครื่องชุบ', 'ฟื้นคืนชีพ'],
   legendary: ['legendary', 'legendaries', 'mythical', 'summon', 'altar', 'ultra beast', 'ในตำนาน', 'ตัวในตำนาน', 'ตำนาน', 'อัญเชิญ', 'แท่น'],
   shiny: ['shiny', 'shinies', 'shiny hunting', 'ชายนี่', 'ไชนี่', 'สีพิเศษ', 'หาshiny'],
   breeding: ['breed', 'breeding', 'egg', 'eggs', 'iv', 'ivs', 'nature', 'hatch', 'ditto', 'ผสมพันธุ์', 'ไข่', 'นิสัย', 'ฟักไข่'],
@@ -121,6 +122,7 @@ export function getPokemonPages(has: number): PageTab[] {
   const pages: [PageTab, boolean][] = [
     ['legendary', Boolean(has & HAS.legendary)],
     ['spawns', !(has & HAS.legendary)],
+    ['fossils', Boolean(has & HAS.fossils)],
     ['catching', true],
     ['fishing', Boolean(has & HAS.fishing)],
     ['ride', Boolean(has & HAS.ride)],

@@ -41,6 +41,7 @@ import {
   MovesPage,
   AbilitiesPage,
   RidePage,
+  FossilsPage,
   BiomesPage,
   PlacesPage,
   AboutPage,
@@ -73,7 +74,7 @@ import {
 const loadSearch = () => import("./components/search/SearchDialog");
 const SearchDialog = lazy(() => loadSearch().then((m) => ({ default: m.SearchDialog })));
 
-const TABS: PageTab[] = ["spawns", "forms", "legendary", "shiny", "breeding", "evolution", "catching", "fishing", "ride", "journey", "builds", "moves", "abilities", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "biomes", "places", "berries", "money", "about"];
+const TABS: PageTab[] = ["spawns", "forms", "legendary", "shiny", "breeding", "evolution", "catching", "fishing", "ride", "fossils", "journey", "builds", "moves", "abilities", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "biomes", "places", "berries", "money", "about"];
 
 const readTab = (params: URLSearchParams): PageTab =>
   TABS.find((tab) => tab === params.get("tab")) ?? "spawns";
@@ -180,6 +181,9 @@ const App: React.FC = () => {
   // Pokémon whose window is open on the ride page
   const [rideId, setRideId] = useState(() => readDex(initial, "ride"));
 
+  // Pokémon whose window is open on the fossils page
+  const [fossilId, setFossilId] = useState(() => readDex(initial, "fossils"));
+
   // Move whose window is open on the moves page
   const [moveId, setMoveId] = useState(() => initial.get("move"));
 
@@ -219,6 +223,7 @@ const App: React.FC = () => {
         if (tab === "catching") setCatching(readCatching(params));
         if (tab === "fishing") setFishing(readFishing(params));
         if (tab === "ride") setRideId(readDex(params, tab));
+        if (tab === "fossils") setFossilId(readDex(params, tab));
         if (tab === "journey") setJourney(readJourney(params));
         if (tab === "raid") setRaid(readRaid(params));
         if (tab === "drops") setDrops(readDrops(params));
@@ -268,6 +273,9 @@ const App: React.FC = () => {
     if (activeTab === "ride" && rideId) {
       params.set("pokemon", String(rideId));
     }
+    if (activeTab === "fossils" && fossilId) {
+      params.set("pokemon", String(fossilId));
+    }
     if (activeTab === "journey") {
       params.set("region", journey.region);
       if (journey.mode !== "default") params.set("mode", journey.mode);
@@ -316,7 +324,7 @@ const App: React.FC = () => {
       params.set("trainer", trainerId);
     }
     syncAddress(`${window.location.pathname}?${params.toString()}`);
-  }, [activeTab, filters, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, fishing, rideId, journey, raid, builds, drops, food, itemId, placeId, biomeId, berryId, moveId, abilityId, money, training, trainerId]);
+  }, [activeTab, filters, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, fishing, rideId, fossilId, journey, raid, builds, drops, food, itemId, placeId, biomeId, berryId, moveId, abilityId, money, training, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setFilters((all) => ({ ...all, spawns: { type } }));
@@ -344,6 +352,7 @@ const App: React.FC = () => {
     setFormsDexId(null);
     setLegendaryId(null);
     setRideId(null);
+    setFossilId(null);
     setRaid((current) => ({ ...current, dexId: undefined }));
   };
   const handleBuildPokemon = (dexId: number, form?: string) => {
@@ -460,6 +469,14 @@ const App: React.FC = () => {
     window.scrollTo({ top: 0 });
   };
 
+  const handleOpenFossil = (dexId: number) => {
+    closeDetails();
+    setFossilId(dexId);
+    setFilters((all) => ({ ...all, fossils: {} }));
+    setActiveTab("fossils");
+    window.scrollTo({ top: 0 });
+  };
+
   const handleOpenForms = (dexId: number) => {
     closeDetails();
     setFormsDexId(dexId);
@@ -519,6 +536,7 @@ const App: React.FC = () => {
     if (tab === "catching") return handleOpenCatching(dexId);
     if (tab === "fishing") return handleOpenFishing(dexId);
     if (tab === "ride") return handleOpenRide(dexId);
+    if (tab === "fossils") return handleOpenFossil(dexId);
     if (tab === "builds") return handleBuildPokemon(dexId);
     if (tab === "evolution") return handleOpenEvolution(dexId);
     if (tab === "shiny") return handleFindShiny(dexId);
@@ -727,6 +745,8 @@ const App: React.FC = () => {
           />
         ) : activeTab === "ride" ? (
           <RidePage selectedDexId={rideId} onSelect={setRideId} onOpenSpawn={handleJumpToPokemon} lang={lang} t={t} />
+        ) : activeTab === "fossils" ? (
+          <FossilsPage selectedDexId={fossilId} onSelect={setFossilId} onOpenSpawn={handleJumpToPokemon} onOpenLegendary={handleOpenLegendary} lang={lang} t={t} />
         ) : activeTab === "moves" ? (
           <MovesPage
             selectedId={moveId}

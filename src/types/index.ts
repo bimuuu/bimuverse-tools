@@ -3,7 +3,7 @@ export type Language = 'th' | 'en';
 /** Menus of the header. */
 export type NavGroup = 'pokemon' | 'battle' | 'items';
 
-export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'biomes' | 'places' | 'berries' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'catching' | 'fishing' | 'ride' | 'moves' | 'abilities' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'about';
+export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'biomes' | 'places' | 'berries' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'catching' | 'fishing' | 'ride' | 'fossils' | 'moves' | 'abilities' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'about';
 
 export type PokemonType =
   | 'normal'
@@ -544,6 +544,41 @@ export interface RideData {
   juices: Record<RideStat, { juice: string; flavour: 'sweet' | 'spicy' | 'dry' | 'bitter'; parts: string[]; berries: { id: string; name: string; th?: string; price?: number; wild?: 1; points: Partial<Record<RideStat, number>> }[] }>;
   items: Record<string, { name: string; th?: string }>;
   seasonings: number;
+}
+
+/** Something the Resurrection Machine makes. */
+export interface FossilRecipe {
+  dexId: number;
+  /** One fossil, two put together, or something only this modpack has. */
+  kind: 'single' | 'pair' | 'special';
+  items: string[];
+  /** Perfect IVs it has at least. */
+  ivs?: number;
+  /** Always shiny. */
+  shiny?: 1;
+}
+export interface FossilSite {
+  en: string;
+  th: string;
+  /** The land it is in, in a few words. */
+  place: { en: string; th: string };
+  area: PlaceArea;
+  /** Ids on the Biomes page, those of the game itself first. */
+  biomes: string[];
+  /** Each site has one certain fossil. Chances under 1 are for sites with several kinds. */
+  sure: [id: string, chance: number][];
+  maybe: string[];
+}
+/** public/data/fossils.json */
+export interface FossilsData {
+  pokemon: FossilRecipe[];
+  fossils: string[];
+  sites: Record<string, FossilSite>;
+  /** How many of each fill the machine. */
+  materials: [id: string, count: number][];
+  items: Record<string, { name: string; th?: string; notes?: { en: string; th: string }[] }>;
+  machine: { fill: number; minutes: number; ownerMinutes: number; shiny: number; alpha: number };
+  biomes: Record<string, { en: string; th?: string }>;
 }
 
 /** What an evolution asks for besides items and levels. Numbers after 'biomes' are indexes of `biomeSets`. */
