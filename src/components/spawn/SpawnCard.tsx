@@ -1,4 +1,6 @@
-import React from "react";
+import React, { useContext } from "react";
+import biomeIds from "../../data/biome-ids.json";
+import { OpenBiomeContext } from "../../utils/openItem";
 import { ChevronRight, MapPin, Sparkles, Clock, Layers, GitBranch } from "lucide-react";
 import type { EvolutionNode, SpawnEntry, PokemonType } from "../../types";
 import type { Translations } from "../../i18n/translations";
@@ -37,6 +39,7 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
   t,
 }) => {
   const rarityClass = RARITY_STYLES[entry.rarity] || RARITY_STYLES.Unknown;
+  const openBiome = useContext(OpenBiomeContext);
   const canEvolve = hasEvolution(evolutionChain);
   const specialForms = getSpecialForms(entry.dexId);
 
@@ -63,14 +66,28 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
             </div>
             {entry.biomes.length > 0 ? (
               <div className="flex flex-wrap gap-1">
-                {entry.biomes.map((biome) => (
-                  <span
-                    key={biome}
-                    className="rounded-md border border-slate-700/70 bg-slate-800/70 px-2 py-0.5 text-xs text-slate-200"
-                  >
-                    {biome}
-                  </span>
-                ))}
+                {entry.biomes.map((biome) => {
+                  const id = (biomeIds as Record<string, string>)[biome];
+                  const box = "rounded-md border bg-slate-800/70 px-2 text-xs";
+                  return id ? (
+                    <button
+                      key={biome}
+                      type="button"
+                      title={t.biomesPage.open(biome)}
+                      onClick={() => openBiome(id)}
+                      className={`${box} min-h-8 border-emerald-500/40 text-emerald-100 hover:border-emerald-300 hover:text-white cursor-pointer`}
+                    >
+                      {biome}
+                    </button>
+                  ) : (
+                    <span
+                      key={biome}
+                      className={`${box} py-0.5 border-slate-700/70 text-slate-200`}
+                    >
+                      {biome}
+                    </span>
+                  );
+                })}
               </div>
             ) : (
               <span className="text-xs italic text-slate-400">

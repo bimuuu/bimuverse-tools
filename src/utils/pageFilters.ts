@@ -11,6 +11,7 @@ const FILTERS: Partial<Record<PageTab, string[]>> = {
   raid: ['q'],
   drops: ['q', 'group', 'way'],
   items: ['q', 'group', 'buy'],
+  biomes: ['q', 'area'],
   places: ['q', 'area', 'want'],
   berries: ['q', 'use'],
   moves: ['q', 'goal', 'type', 'category', 'priority'],

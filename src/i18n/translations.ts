@@ -51,6 +51,7 @@ export interface Translations {
   navTraining: string;
   navDrops: string;
   navBerries: string;
+  navBiomes: string;
   navPlaces: string;
   navMoney: string;
   navItems: string;
@@ -429,6 +430,7 @@ export interface Translations {
     kinds: Record<SearchKind, string>;
     /** Under the name of a move. */
     moveNote: string;
+    biomeNote: string;
     placeNote: string;
     abilityNote: string;
     fishWater: string;
@@ -438,6 +440,32 @@ export interface Translations {
     found: (count: number) => string;
     close: (text: string) => string;
     none: (text: string) => string;
+  };
+  biomesPage: {
+    title: string;
+    subtitle: string;
+    searchPlaceholder: string;
+    count: (count: number) => string;
+    open: (biome: string) => string;
+    hoenn: string;
+    sameSpawns: string;
+    timeTitle: string;
+    spotTitle: string;
+    spots: Record<"land" | "water" | "cave" | "fishing", string>;
+    stars: string;
+    starsHint: string;
+    common: string;
+    rare: string;
+    sorted: string;
+    more: (count: number) => string;
+    fewer: string;
+    empty: string;
+    special: string;
+    specialHint: string;
+    needs: Record<"lure" | "other", string>;
+    places: string;
+    morePlaces: (count: number) => string;
+    notes: string[];
   };
   placesPage: {
     title: string;
@@ -1374,6 +1402,7 @@ const th: Translations = {
   navTraining: "ฝึก EV",
   navDrops: "ของดรอป",
   navBerries: "เบอร์รี่",
+  navBiomes: "ไบโอม",
   navPlaces: "สถานที่",
   navMoney: "หาเงิน",
   navItems: "หาไอเทม",
@@ -1826,8 +1855,9 @@ const th: Translations = {
       journey: "ดูว่าต้องไปไหนต่อ",
       shiny: "หาตัว Shiny",
     },
-    kinds: { pokemon: "โปเกม่อน", move: "ท่า", ability: "อบิลิตี้", item: "ไอเทม", place: "สถานที่", trainer: "เทรนเนอร์", fishing: "ตกปลา", page: "หน้าในเว็บ" },
+    kinds: { pokemon: "โปเกม่อน", move: "ท่า", ability: "อบิลิตี้", item: "ไอเทม", biome: "ไบโอม", place: "สถานที่", trainer: "เทรนเนอร์", fishing: "ตกปลา", page: "หน้าในเว็บ" },
     moveNote: "ตัวที่เรียนได้และวิธีสอน",
+    biomeNote: "โปเกม่อนที่เกิดในไบโอมนี้",
     placeNote: "ของข้างในและวิธีไป",
     abilityNote: "ตัวที่มีและวิธีได้",
     fishWater: "ดูว่าตกอะไรได้",
@@ -1846,6 +1876,37 @@ const th: Translations = {
     found: (count) => `พบ ${count} รายการ`,
     close: (text) => `ไม่มีชื่อ "${text}" ที่ใกล้เคียงคือ`,
     none: (text) => `ไม่พบ "${text}" ลองเลือกดูจากหน้าเหล่านี้`,
+  },
+  biomesPage: {
+    title: "ไบโอม",
+    subtitle: "เลือกไบโอมที่อยู่ตอนนี้ แล้วดูว่าแถวนี้มีโปเกม่อนอะไรบ้าง",
+    searchPlaceholder: "ค้นหาเฉพาะไบโอม (ไทย/EN)",
+    count: (count) => `${count} ไบโอม`,
+    open: (biome) => `ดูโปเกม่อนใน ${biome}`,
+    hoenn: "มาพร้อม Hoenn",
+    sameSpawns: "ไบโอมเหล่านี้มีโปเกม่อนเหมือนกัน",
+    timeTitle: "เวลา",
+    spotTitle: "คุณอยู่ตรงไหน",
+    spots: { land: "พื้นดิน", water: "ในน้ำ", cave: "ใต้ดิน", fishing: "ตกปลา" },
+    stars: "เด่นของที่นี่",
+    starsHint: "หาที่นี่ง่ายกว่าไบโอมอื่นส่วนใหญ่",
+    common: "เจอบ่อย",
+    rare: "หายาก",
+    sorted: "เรียงจากโอกาสสูงสุด",
+    more: (count) => `ดูอีก ${count} ตัว`,
+    fewer: "ย่อ",
+    empty: "ไม่มีโปเกม่อนในจุดนี้ช่วงเวลานี้ ลองเปลี่ยนเวลาหรือจุดที่อยู่",
+    special: "ตัวที่ต้องมีเงื่อนไขพิเศษ",
+    specialHint: "เช่น ฝนตก ใกล้ดอกไม้ หรืออยู่ในสิ่งก่อสร้าง",
+    needs: { lure: "ตกปลาด้วยเบ็ดที่มี Lure", other: "ความสูง ความลึก หรือแสงเฉพาะจุด" },
+    places: "สถานที่ในไบโอมนี้",
+    morePlaces: (count) => `ดูอีก ${count} แห่ง`,
+    notes: [
+      "โอกาส: ต่อการเกิด 1 ครั้งในจุดแบบนั้น ตอนอากาศแจ่มใสและไม่ใช้อาหาร",
+      "ในน้ำ: ผิวน้ำ ใต้น้ำ และพื้นใต้น้ำคิดโอกาสแยกกัน",
+      "Alpha: เจอได้ในเกือบทุกไบโอม จึงไม่ได้แยกไว้ในรายชื่อ",
+      "ไบโอมที่มาพร้อม Hoenn: จะมีหลังเปิดภาค Hoenn และเกิดเฉพาะพื้นที่ที่ยังไม่เคยไป",
+    ],
   },
   placesPage: {
     title: "สถานที่",
@@ -2974,6 +3035,7 @@ const en: Translations = {
   navTraining: "Training",
   navDrops: "Drops",
   navBerries: "Berries",
+  navBiomes: "Biomes",
   navPlaces: "Places",
   navMoney: "Money",
   navItems: "Item finder",
@@ -3429,8 +3491,9 @@ const en: Translations = {
       journey: "See where to go next",
       shiny: "Hunt a shiny",
     },
-    kinds: { pokemon: "Pokémon", move: "Moves", ability: "Abilities", item: "Items", place: "Places", trainer: "Trainers", fishing: "Fishing", page: "Pages" },
+    kinds: { pokemon: "Pokémon", move: "Moves", ability: "Abilities", item: "Items", biome: "Biomes", place: "Places", trainer: "Trainers", fishing: "Fishing", page: "Pages" },
     moveNote: "Who learns it",
+    biomeNote: "What spawns there",
     placeNote: "What is inside and how to get there",
     abilityNote: "Who has it",
     fishWater: "See what bites there",
@@ -3449,6 +3512,37 @@ const en: Translations = {
     found: (count) => `${count} found`,
     close: (text) => `Nothing is called "${text}". Closest names:`,
     none: (text) => `Nothing found for "${text}". Try browsing these pages`,
+  },
+  biomesPage: {
+    title: "Biomes",
+    subtitle: "Pick the biome you are in and see which Pokémon spawn around you",
+    searchPlaceholder: "Search biomes only",
+    count: (count) => `${count} ${count === 1 ? "biome" : "biomes"}`,
+    open: (biome) => `See what spawns in ${biome}`,
+    hoenn: "With Hoenn",
+    sameSpawns: "These biomes have the same Pokémon",
+    timeTitle: "Time",
+    spotTitle: "Where are you?",
+    spots: { land: "On land", water: "In water", cave: "In a cave", fishing: "Fishing" },
+    stars: "Known for",
+    starsHint: "Easier to find here than in most biomes",
+    common: "Often seen",
+    rare: "Rare",
+    sorted: "Best chance first",
+    more: (count) => `Show ${count} more`,
+    fewer: "Show less",
+    empty: "Nothing spawns at this spot at this time. Try another time or spot.",
+    special: "Pokémon that need something special",
+    specialHint: "Such as rain, flowers nearby, or a structure",
+    needs: { lure: "Fishing with a Lure rod", other: "A certain height, depth or light" },
+    places: "Places in this biome",
+    morePlaces: (count) => `${count} more`,
+    notes: [
+      "Chance: For one spawn at that kind of spot, in clear weather and without food",
+      "In water: The surface, underwater and the floor each have their own chances",
+      "Alphas: They come in almost every biome, so they are not listed",
+      "Biomes with Hoenn: They appear once Hoenn is open, and only in areas nobody has visited yet",
+    ],
   },
   placesPage: {
     title: "Places",

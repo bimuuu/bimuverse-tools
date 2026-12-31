@@ -89,14 +89,14 @@ export const PACK_SOURCES: SourceText[] = [
     name: 'Cobblemon',
     files: ['cobblemon'],
     text: { en: 'Stats, moves, abilities, evolutions, drops, spawns, items, berries with their pictures, and the battle system.', th: 'ค่าพลัง ท่า อบิลิตี้ การวิวัฒนาการ ของดรอป การเกิด ไอเทม เบอร์รี่และรูปเบอร์รี่ และระบบต่อสู้' },
-    pages: ['spawns', 'catching', 'fishing', 'builds', 'moves', 'abilities', 'training', 'drops', 'food', 'shiny', 'breeding', 'evolution', 'items', 'berries', 'places'],
+    pages: ['spawns', 'catching', 'fishing', 'builds', 'moves', 'abilities', 'training', 'drops', 'food', 'shiny', 'breeding', 'evolution', 'items', 'berries', 'biomes', 'places'],
   },
   {
     name: 'COBBLEVERSE datapacks',
     files: ['datapack', 'loot', 'johto', 'hoenn', 'sinnoh'],
     url: MODPACK_URL,
     text: { en: 'The modpack’s own changes to Pokémon and rewards, and the places of the four regions.', th: 'ส่วนที่ modpack ปรับโปเกม่อนและของรางวัลเอง และสถานที่ของทั้ง 4 ภาค' },
-    pages: ['spawns', 'fishing', 'legendary', 'journey', 'raid', 'drops', 'food', 'items', 'places'],
+    pages: ['spawns', 'fishing', 'legendary', 'journey', 'raid', 'drops', 'food', 'items', 'biomes', 'places'],
   },
   {
     name: 'COBBLEVERSE RCT datapack',
@@ -170,13 +170,13 @@ export const PACK_SOURCES: SourceText[] = [
     files: ['terralith'],
     url: 'https://modrinth.com/mod/terralith',
     text: { en: 'Extra biomes and buildings that come with Hoenn.', th: 'ไบโอมและสิ่งก่อสร้างเพิ่มเติมที่มาพร้อมภาค Hoenn' },
-    pages: ['legendary', 'journey', 'places'],
+    pages: ['legendary', 'journey', 'biomes', 'places'],
   },
   {
     name: 'Cobblemon Additions',
     files: ['additions'],
     text: { en: 'Towns with their shops and chests, and buildings that some Pokémon spawn in.', th: 'เมืองพร้อมร้านค้าและหีบ และสิ่งก่อสร้างที่โปเกม่อนบางตัวเกิด' },
-    pages: ['items', 'evolution', 'breeding', 'food', 'places'],
+    pages: ['items', 'evolution', 'breeding', 'food', 'biomes', 'places'],
   },
   {
     name: 'Repurposed Structures',
@@ -188,7 +188,7 @@ export const PACK_SOURCES: SourceText[] = [
     name: 'Vanilla Backport',
     files: ['backport'],
     text: { en: 'Biomes and blocks from newer versions of Minecraft.', th: 'ไบโอมและบล็อกจาก Minecraft เวอร์ชันใหม่กว่า' },
-    pages: ['food', 'places'],
+    pages: ['food', 'biomes', 'places'],
   },
 ];
 

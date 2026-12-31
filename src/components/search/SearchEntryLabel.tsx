@@ -33,6 +33,8 @@ export function describeEntry(entry: SearchEntry, text: string, lang: Language, 
       return { icon: <PageIcon tab="moves" />, name: entry.name, note: thai ? entry.th : s.moveNote };
     case 'ability':
       return { icon: <PageIcon tab="abilities" />, name: entry.name, note: thai ? entry.th : s.abilityNote };
+    case 'biome':
+      return { icon: <PageIcon tab="biomes" />, name: entry.name, note: (thai && entry.th) || s.biomeNote };
     case 'place':
       return { icon: <PageIcon tab="places" />, name: entry.name, note: (thai && entry.th) || s.placeNote };
     case 'trainer':

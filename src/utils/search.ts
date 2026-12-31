@@ -7,7 +7,7 @@ const HAS = { builds: 1, evolution: 2, drops: 4, legendary: 8, fishing: 16 } as 
 
 /** Other words for what a page is about. They work in both languages, whichever is shown. */
 const KEYWORDS: Record<PageTab, string[]> = {
-  spawns: ['spawn', 'spawns', 'pokedex', 'dex', 'pokemon', 'biome', 'biomes', 'location', 'where', 'stats', 'คลัง', 'โปเกม่อน', 'โปเกมอน', 'เกิดที่ไหน', 'ที่เกิด', 'ไบโอม', 'ค่าพลัง', 'หาโปเกม่อน'],
+  spawns: ['spawn', 'spawns', 'pokedex', 'dex', 'pokemon', 'location', 'where', 'stats', 'คลัง', 'โปเกม่อน', 'โปเกมอน', 'เกิดที่ไหน', 'ที่เกิด', 'ค่าพลัง', 'หาโปเกม่อน'],
   forms: ['forms', 'mega', 'mega evolution', 'gigantamax', 'gmax', 'dynamax', 'primal', 'z-move', 'z move', 'ร่างพิเศษ', 'เมก้า', 'ไดแมกซ์'],
   catching: ['catch', 'catching', 'capture', 'poke ball', 'pokeball', 'balls', 'catch rate', 'จับ', 'จับโปเกม่อน', 'บอล', 'โปเกบอล', 'โอกาสจับ'],
   fishing: ['fishing', 'fish', 'rod', 'rods', 'poke rod', 'bait', 'baits', 'lure', 'luck of the sea', 'water', 'ตกปลา', 'เบ็ด', 'เหยื่อ', 'เบ็ดตกปลา'],
@@ -25,6 +25,7 @@ const KEYWORDS: Record<PageTab, string[]> = {
   drops: ['drop', 'drops', 'loot', 'pasture', 'pasture block', 'farm', 'ดรอป', 'ของดรอป', 'ฟาร์ม', 'ทุ่งเลี้ยง'],
   food: ['food', 'meal', 'snack', 'poke snack', 'bait', 'cooking', 'spawn rate', 'อาหาร', 'ทำอาหาร', 'เหยื่อ', 'ขนม'],
   items: ['item', 'items', 'item finder', 'shop', 'buy', 'craft', 'recipe', 'tm', 'tms', 'ไอเทม', 'หาของ', 'ร้านค้า', 'ซื้อ', 'คราฟต์'],
+  biomes: ['biome', 'biomes', 'habitat', 'habitats', 'terralith', 'ไบโอม', 'พื้นที่', 'แถวนี้มีอะไร', 'ถิ่นที่อยู่'],
   places: ['place', 'places', 'structure', 'structures', 'chest', 'chests', 'dungeon', 'dungeons', 'village', 'ruins', 'explore', 'exploring', 'สถานที่', 'สิ่งก่อสร้าง', 'หีบ', 'ซากโบราณ', 'สำรวจ', 'ดันเจี้ยน'],
   berries: ['berry', 'berries', 'mulch', 'เบอร์รี่', 'เบอรรี่', 'เบอรี่', 'ปลูก', 'ผลไม้'],
   money: ['money', 'cash', 'coins', 'cobbledollar', 'cobbledollars', 'sell', 'earn', 'เงิน', 'หาเงิน', 'ขาย', 'ขายของ'],
@@ -64,7 +65,7 @@ const BAIT_NAMES = ['bait', 'baits', 'เหยื่อ'];
 /** Words of a question that name nothing. */
 const FILLER = new Set(['how', 'to', 'do', 'i', 'a', 'an', 'the', 'is', 'can', 'get', 'find', 'for', 'of', 'in', 'my', 'best', 'หา', 'ที่ไหน', 'ยังไง', 'อย่างไร', 'อยาก', 'วิธี', 'ไหน', 'ได้', 'คับ', 'ครับ', 'คะ', 'ค่ะ']);
 
-const KIND_ORDER: SearchKind[] = ['pokemon', 'page', 'fishing', 'move', 'ability', 'item', 'place', 'trainer'];
+const KIND_ORDER: SearchKind[] = ['pokemon', 'page', 'fishing', 'move', 'ability', 'item', 'biome', 'place', 'trainer'];
 /** Kinds whose Thai names are English words, spelled in many ways. */
 const SPOKEN: SearchKind[] = ['pokemon', 'move', 'ability'];
 /** TMs come after everything else, there are so many, unless the whole name of the move is typed. */
@@ -85,7 +86,7 @@ export type SearchIndex = Indexed[];
 
 export const getKey = (entry: SearchEntry): string => `${entry.kind}:${entry.kind === 'pokemon' ? entry.dexId : entry.kind === 'page' ? entry.tab : entry.kind === 'fishing' ? (entry.water ?? `bait:${entry.bait}`) : entry.id}`;
 
-export function createIndex({ pokemon, items, moves, abilities, places, trainers }: SearchData): SearchIndex {
+export function createIndex({ pokemon, items, moves, abilities, places, biomes, trainers }: SearchData): SearchIndex {
   const add = (entry: SearchEntry, name: string, th = ''): Indexed => ({
     entry,
     name: slug(name),
@@ -98,6 +99,7 @@ export function createIndex({ pokemon, items, moves, abilities, places, trainers
     ...items.map(([id, name, th, berry]) => add({ kind: 'item', id, name, th, berry: Boolean(berry) }, id.startsWith('tm:') ? name.replace(/^TM /, '') : name, th)),
     ...moves.map(([id, name, th]) => add({ kind: 'move', id, name, th }, name, th)),
     ...abilities.map(([id, name, th]) => add({ kind: 'ability', id, name, th }, name, th)),
+    ...biomes.map(([id, name, th]) => add({ kind: 'biome', id, name, th }, name, th)),
     ...places.map(([id, name, th]) => add({ kind: 'place', id, name, th }, name, th)),
     ...trainers.map(([id, name, region, role]) => add({ kind: 'trainer', id, name, region, role }, name)),
   ];
@@ -306,6 +308,7 @@ const OWN: Partial<Record<PageTab, SearchKind[]>> = {
   berries: ['item'],
   moves: ['move'],
   abilities: ['ability'],
+  biomes: ['biome'],
   places: ['place'],
 };
 
@@ -320,6 +323,8 @@ export function getEntryPage(entry: SearchEntry, from?: PageTab): PageTab {
       return 'moves';
     case 'ability':
       return 'abilities';
+    case 'biome':
+      return 'biomes';
     case 'place':
       return 'places';
     case 'trainer':

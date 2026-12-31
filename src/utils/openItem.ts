@@ -7,6 +7,8 @@ export const OpenEntryContext = createContext<(entry: SearchEntry, tab: PageTab)
 /** Opens an item on the Item finder page, from anywhere. */
 export const OpenItemContext = createContext<(id: string) => void>(() => undefined);
 
+/** Opens a biome on the Biomes page, from anywhere. */
+export const OpenBiomeContext = createContext<(id: string) => void>(() => undefined);
 /** Opens a place on the Places page, from anywhere. */
 export const OpenPlaceContext = createContext<(id: string) => void>(() => undefined);
 

@@ -3,7 +3,7 @@ export type Language = 'th' | 'en';
 /** Menus of the header. */
 export type NavGroup = 'pokemon' | 'battle' | 'items';
 
-export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'places' | 'berries' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'catching' | 'fishing' | 'moves' | 'abilities' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'about';
+export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'biomes' | 'places' | 'berries' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'catching' | 'fishing' | 'moves' | 'abilities' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'about';
 
 export type PokemonType =
   | 'normal'
@@ -381,9 +381,38 @@ export interface BaitSeasoning {
   rarity?: number;
 }
 
-/** public/data/spawn-food.json */
-export interface SpawnFoodData {
+/** Everything that spawns, and where. */
+export interface SpawnPool {
   buckets: Record<'world' | 'snack' | 'fishing', Record<string, number>>;
+  biomes: { id: string; dim: 'overworld' | 'nether' | 'end'; name: string; th?: string }[];
+  biomeSets: number[][];
+  refs: { id: string; kind: 'block' | 'structure'; name?: string; th?: string; missing?: boolean; /** Where a structure is found; index in `biomeSets`. */ biomes?: number; also: number[] }[];
+  conditions: SpawnCondition[];
+  forms: SpawnFormInfo[];
+  details: SpawnDetail[];
+}
+
+export interface Biome {
+  id: string;
+  dim: 'overworld' | 'nether' | 'end';
+  name: string;
+  th?: string;
+  area: PlaceArea;
+  /** From Terralith, which comes with Hoenn. */
+  hoenn?: 1;
+  /** The biome with exactly the same spawns; index in `biomes`. */
+  same?: number;
+  /** Places of the Places page. */
+  places?: string[];
+}
+/** public/data/biomes.json. Leaves out alphas. */
+export interface BiomesData extends SpawnPool {
+  biomes: Biome[];
+  places: Record<string, { en: string; th?: string }>;
+}
+
+/** public/data/spawn-food.json */
+export interface SpawnFoodData extends SpawnPool {
   rules: {
     type: { main: number; seasoning: number; cut: number };
     egg: { main: number; seasoning: number; cut: number };
@@ -396,12 +425,6 @@ export interface SpawnFoodData {
     /** Pokémon one Poké Snack attracts before it is eaten up. */
     snackSpawns: number;
   };
-  biomes: { id: string; dim: 'overworld' | 'nether' | 'end'; name: string; th?: string }[];
-  biomeSets: number[][];
-  refs: { id: string; kind: 'block' | 'structure'; name?: string; th?: string; missing?: boolean; /** Where a structure is found; index in `biomeSets`. */ biomes?: number; also: number[] }[];
-  conditions: SpawnCondition[];
-  forms: SpawnFormInfo[];
-  details: SpawnDetail[];
   items: Record<string, FoodItem>;
   meals: { type: Record<string, string>; egg: Record<string, string>; ev: Record<string, string>; herd: Record<'more' | 'less', string> };
   seasonings: [item: string, gives: MealSeasoning][];
@@ -615,7 +638,7 @@ export interface Place {
 /** public/data/places.json */
 export interface PlacesData {
   places: Record<string, Place>;
-  biomes: { en: string; th?: string; area: PlaceArea | 'distortion' }[];
+  biomes: { /** Its page on the Biomes page; the Distortion World has none. */ id?: string; en: string; th?: string; area: PlaceArea | 'distortion' }[];
   items: Record<string, { name: string; th?: string; /** Left out for things without a page. */ groups?: ItemGroup[] }>;
 }
 
@@ -735,6 +758,7 @@ export interface SearchData {
   moves: [id: string, name: string, th: string][];
   abilities: [id: string, name: string, th: string][];
   places: [id: string, name: string, th: string][];
+  biomes: [id: string, name: string, th: string][];
   trainers: [id: string, name: string, region: Region, role: TrainerRole][];
 }
 
@@ -745,6 +769,7 @@ export type SearchEntry =
   | { kind: 'move'; id: string; name: string; th: string }
   | { kind: 'ability'; id: string; name: string; th: string }
   | { kind: 'place'; id: string; name: string; th: string }
+  | { kind: 'biome'; id: string; name: string; th: string }
   | { kind: 'fishing'; water?: string; bait?: string }
   | { kind: 'page'; tab: PageTab };
 export type SearchKind = SearchEntry['kind'];

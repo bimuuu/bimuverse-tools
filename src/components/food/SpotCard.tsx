@@ -1,12 +1,12 @@
 import React from 'react';
-import type { Language, SpawnEntry, SpawnFoodData } from '../../types';
+import type { Language, SpawnEntry, SpawnFoodData, SpawnPool } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { BLOCK_GROUPS, getStructureName } from '../../i18n/spawnPlaces';
 import type { SpawnTarget, Spot } from '../../utils/spawnFood';
 import { formatShare, oneIn } from '../../utils/spawnFood';
 import { PokemonSprite, TypeBadge } from '../TypeBadge';
 
-const placeName = (data: SpawnFoodData, ref: number, lang: Language) => {
+export const placeName = (data: SpawnPool, ref: number, lang: Language) => {
   const { id, kind, name, th } = data.refs[ref];
   if (kind === 'structure') return getStructureName(id, lang);
   const own = BLOCK_GROUPS[id];

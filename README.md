@@ -44,6 +44,7 @@ Use the search button to find any Pokémon, move, ability, item, place, trainer 
 | Food | Choose meals, Poké Snacks and bait that raise the chance of a spawn |
 | Item finder | Look up any item or TM, Minecraft items that matter for the modpack included, and see the easiest way to get it, with shop prices and chances |
 | Berries | See where to find each of the 70 berries, which two to cross for the rest, and how to grow them faster |
+| Biomes | Pick the biome you are in, and see what spawns there by day or night, on land, in water, underground or while fishing, with chances |
 | Places | Pick an area or what you want, and see which structures have it, what is inside with chances, how to get there, and which Pokémon spawn there |
 | Money | See what earns CobbleDollars, how much each way pays, and how long it takes to afford something |
 

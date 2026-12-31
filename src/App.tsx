@@ -40,6 +40,7 @@ import {
   MoneyPage,
   MovesPage,
   AbilitiesPage,
+  BiomesPage,
   PlacesPage,
   AboutPage,
 } from "./pages/lazyPages";
@@ -48,7 +49,7 @@ import { listenToHistory, syncAddress } from "./utils/pageHistory";
 import { getPageLabels } from "./utils/pages";
 import { ScrollTopButton } from "./components/ScrollTopButton";
 import { readMoney, writeMoney } from "./utils/money";
-import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenCatchingContext, OpenItemContext, OpenMoveContext, OpenPlaceContext } from "./utils/openItem";
+import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenBiomeContext, OpenCatchingContext, OpenItemContext, OpenMoveContext, OpenPlaceContext } from "./utils/openItem";
 import {
   readJourney,
   saveJourney,
@@ -71,7 +72,7 @@ import {
 const loadSearch = () => import("./components/search/SearchDialog");
 const SearchDialog = lazy(() => loadSearch().then((m) => ({ default: m.SearchDialog })));
 
-const TABS: PageTab[] = ["spawns", "forms", "legendary", "shiny", "breeding", "evolution", "catching", "fishing", "journey", "builds", "moves", "abilities", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "places", "berries", "money", "about"];
+const TABS: PageTab[] = ["spawns", "forms", "legendary", "shiny", "breeding", "evolution", "catching", "fishing", "journey", "builds", "moves", "abilities", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "biomes", "places", "berries", "money", "about"];
 
 const readTab = (params: URLSearchParams): PageTab =>
   TABS.find((tab) => tab === params.get("tab")) ?? "spawns";
@@ -169,6 +170,7 @@ const App: React.FC = () => {
   const [itemId, setItemId] = useState(() => readItem(initial));
 
   // Place whose window is open on the places page
+  const [biomeId, setBiomeId] = useState(() => initial.get("biome"));
   const [placeId, setPlaceId] = useState(() => initial.get("site"));
 
   // Berry whose window is open on the berries page
@@ -217,6 +219,7 @@ const App: React.FC = () => {
         if (tab === "drops") setDrops(readDrops(params));
         if (tab === "items") setItemId(readItem(params));
         if (tab === "places") setPlaceId(params.get("site"));
+        if (tab === "biomes") setBiomeId(params.get("biome"));
         if (tab === "berries") setBerryId(readBerry(params));
         if (tab === "moves") setMoveId(params.get("move"));
         if (tab === "abilities") setAbilityId(params.get("ability"));
@@ -274,6 +277,9 @@ const App: React.FC = () => {
     if (activeTab === "items" && itemId) {
       params.set("item", itemId);
     }
+    if (activeTab === "biomes" && biomeId) {
+      params.set("biome", biomeId);
+    }
     if (activeTab === "places" && placeId) {
       params.set("site", placeId);
     }
@@ -302,7 +308,7 @@ const App: React.FC = () => {
       params.set("trainer", trainerId);
     }
     syncAddress(`${window.location.pathname}?${params.toString()}`);
-  }, [activeTab, filters, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, fishing, journey, raid, builds, drops, food, itemId, placeId, berryId, moveId, abilityId, money, training, trainerId]);
+  }, [activeTab, filters, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, fishing, journey, raid, builds, drops, food, itemId, placeId, biomeId, berryId, moveId, abilityId, money, training, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setFilters((all) => ({ ...all, spawns: { type } }));
@@ -389,6 +395,13 @@ const App: React.FC = () => {
     window.scrollTo({ top: 0 });
   };
 
+  const handleOpenBiome = (id: string) => {
+    closeDetails();
+    setBiomeId(id);
+    setActiveTab("biomes");
+    window.scrollTo({ top: 0 });
+  };
+
   const handleOpenPlace = (id: string) => {
     closeDetails();
     setPlaceId(id);
@@ -459,6 +472,7 @@ const App: React.FC = () => {
     if (entry.kind === "item") return entry.berry ? handleOpenBerry(entry.id) : handleOpenItem(entry.id);
     if (entry.kind === "move") return handleOpenMove(entry.id);
     if (entry.kind === "place") return handleOpenPlace(entry.id);
+    if (entry.kind === "biome") return handleOpenBiome(entry.id);
     if (entry.kind === "ability") return handleOpenAbility(entry.id);
     if (entry.kind === "trainer") {
       setTrainerId(entry.id);
@@ -516,6 +530,7 @@ const App: React.FC = () => {
       <OpenMoveContext.Provider value={handleOpenMove}>
       <OpenAbilityContext.Provider value={handleOpenAbility}>
       <OpenPlaceContext.Provider value={handleOpenPlace}>
+      <OpenBiomeContext.Provider value={handleOpenBiome}>
       <OpenEntryContext.Provider value={handleSearchOpen}>
       <main className="flex-1 pb-12">
         <PageBoundary key={activeTab} t={t}>
@@ -693,6 +708,8 @@ const App: React.FC = () => {
             lang={lang}
             t={t}
           />
+        ) : activeTab === "biomes" ? (
+          <BiomesPage selectedId={biomeId} onSelect={setBiomeId} onOpenSpawn={handleJumpToPokemon} lang={lang} t={t} />
         ) : activeTab === "places" ? (
           <PlacesPage
             selectedId={placeId}
@@ -766,6 +783,7 @@ const App: React.FC = () => {
         </PageBoundary>
       </main>
       </OpenEntryContext.Provider>
+      </OpenBiomeContext.Provider>
       </OpenPlaceContext.Provider>
       </OpenAbilityContext.Provider>
       </OpenMoveContext.Provider>

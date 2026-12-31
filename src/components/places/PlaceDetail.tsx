@@ -4,7 +4,7 @@ import type { Language, PlaceArea, PlacesData, Region, SpawnEntry } from '../../
 import type { Translations } from '../../i18n/translations';
 import { formatChance } from '../../utils/drops';
 import { formatMoney } from '../../utils/money';
-import { OpenItemContext, OpenPlaceContext } from '../../utils/openItem';
+import { OpenBiomeContext, OpenItemContext, OpenPlaceContext } from '../../utils/openItem';
 import { getPlaceBiomes, getPlaceRows, type PlaceRow } from '../../utils/places';
 import { ItemIcon } from '../items/ItemIcon';
 import { PokemonSprite } from '../TypeBadge';
@@ -50,6 +50,7 @@ export const PlaceDetail: React.FC<PlaceDetailProps> = ({ id, startKind, wanted,
   const [allMons, setAllMons] = useState(false);
   const openItem = useContext(OpenItemContext);
   const openPlace = useContext(OpenPlaceContext);
+  const openBiome = useContext(OpenBiomeContext);
   const kind = place.kinds[index];
   const local = (o: { en: string; th?: string }) => (lang === 'th' && o.th) || o.en;
   const rows = getPlaceRows(data, kind);
@@ -124,14 +125,24 @@ export const PlaceDetail: React.FC<PlaceDetailProps> = ({ id, startKind, wanted,
         <div className="grid gap-2 sm:grid-cols-2">
           <div className={BOX}>
             <p className="font-bold text-white">{kind.cave ? x.under : x.biome}</p>
-            <p className="mt-1 leading-relaxed text-slate-300">
-              {kind.everywhere || (kind.cave && biomes.length > 60) ? x.everywhere : (allBiomes ? biomes : biomes.slice(0, BIOMES)).map(local).join(', ')}
+            <div className="mt-1.5 flex flex-wrap items-center gap-1.5 leading-relaxed text-slate-300">
+              {kind.everywhere || (kind.cave && biomes.length > 60)
+                ? x.everywhere
+                : (allBiomes ? biomes : biomes.slice(0, BIOMES)).map((b) =>
+                    b.id ? (
+                      <button key={b.id} type="button" onClick={() => openBiome(b.id!)} className={CHIP}>
+                        {local(b)}
+                      </button>
+                    ) : (
+                      <span key={b.en}>{local(b)}</span>
+                    ),
+                  )}
               {!kind.everywhere && !(kind.cave && biomes.length > 60) && biomes.length > BIOMES && (
-                <button type="button" onClick={() => setAllBiomes(!allBiomes)} className="ml-1.5 min-h-8 font-semibold text-teal-200 underline-offset-2 hover:underline cursor-pointer">
+                <button type="button" onClick={() => setAllBiomes(!allBiomes)} className="min-h-10 px-1 font-semibold text-teal-200 underline-offset-2 hover:underline cursor-pointer">
                   {allBiomes ? x.fewer : x.moreBiomes(biomes.length - BIOMES)}
                 </button>
               )}
-            </p>
+            </div>
             {kind.opens && (
               <p className="mt-2 rounded-lg border border-amber-300/40 bg-amber-300/10 px-2.5 py-1.5 text-amber-100">
                 {t.legendary.unlock} {t.journey.regions[kind.opens]}: {t.legendary.unlockText[kind.opens]} {t.legendary.reopen}

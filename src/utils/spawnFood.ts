@@ -7,6 +7,7 @@ import type {
   SpawnDetail,
   SpawnFoodData,
   SpawnFormInfo,
+  SpawnPool,
   SpawnPosition,
 } from '../types';
 
@@ -73,9 +74,9 @@ const inside = (bounds: [number | null, number | null] | undefined, value: numbe
 /** Light reaching a spot at that hour: night dims the sky by 11. */
 const lightAt = (place: Place) => (place.tick > 12541 && place.tick < 23460 ? Math.max(0, place.sky - 11) : place.sky);
 
-const named = (data: SpawnFoodData, list: number[], ref: number | undefined) => ref !== undefined && list.some((i) => data.refs[ref].also.includes(i));
+const named = (data: SpawnPool, list: number[], ref: number | undefined) => ref !== undefined && list.some((i) => data.refs[ref].also.includes(i));
 
-function fits(data: SpawnFoodData, c: SpawnCondition, place: Place, snack: boolean): boolean {
+function fits(data: SpawnPool, c: SpawnCondition, place: Place, snack: boolean): boolean {
   if (c.biomes !== undefined && !data.biomeSets[c.biomes].includes(place.biome)) return false;
   if (!inside(c.y, place.y) || !inside(c.x, place.x) || !inside(c.sky, place.sky) || !inside(c.light, lightAt(place)) || !inside(c.lure, place.lure)) return false;
   if (c.see !== undefined && c.see !== place.see) return false;
@@ -99,14 +100,20 @@ export interface Candidate {
   hit: number;
 }
 
-const byBiome = new WeakMap<SpawnFoodData, Map<string, SpawnDetail[]>>();
-function detailsAt(data: SpawnFoodData, biome: number, position: SpawnPosition): SpawnDetail[] {
+const byBiome = new WeakMap<SpawnPool, Map<string, SpawnDetail[]>>();
+function detailsAt(data: SpawnPool, biome: number, position: SpawnPosition): SpawnDetail[] {
   let index = byBiome.get(data);
-  if (!index) byBiome.set(data, (index = new Map()));
-  const key = `${biome}|${position}`;
-  let list = index.get(key);
-  if (!list) index.set(key, (list = data.details.filter((d) => d[2] === position && data.biomeSets[d[3]].includes(biome))));
-  return list;
+  if (!index) {
+    byBiome.set(data, (index = new Map()));
+    for (const d of data.details)
+      for (const b of data.biomeSets[d[3]]) {
+        const key = `${b}|${d[2]}`;
+        const list = index.get(key);
+        if (list) list.push(d);
+        else index.set(key, [d]);
+      }
+  }
+  return index.get(`${biome}|${position}`) ?? [];
 }
 
 /** `first`: only one Pokémon comes at a time, so of a herd only the first counts. */
@@ -122,7 +129,7 @@ function shareOf(who: number | HerdMember[], target: ReadonlySet<number>, first:
   return first ? sum : 1 - miss;
 }
 
-export function candidatesAt(data: SpawnFoodData, place: Place, target: ReadonlySet<number>, snack: boolean): Candidate[] {
+export function candidatesAt(data: SpawnPool, place: Place, target: ReadonlySet<number>, snack: boolean): Candidate[] {
   const one = snack || place.position === 'fishing';
   const found: Candidate[] = [];
   for (const detail of detailsAt(data, place.biome, place.position)) {
