@@ -8,7 +8,7 @@ import { ExampleCards } from '../components/pokemon/ExampleCards';
 import { BallCard } from '../components/catching/BallCard';
 import { BallTable } from '../components/catching/BallTable';
 import { SituationPicker } from '../components/catching/SituationPicker';
-import { PokemonSprite, TypeBadge } from '../components/TypeBadge';
+import { PokemonBanner } from '../components/pokemon/PokemonBanner';
 import { getAdvice, getConditions, getTarget, getTips, isOutleveled, rankBalls } from '../utils/catching';
 import { useCatching, usePokemonDetails } from '../utils/pokemonDetails';
 import { formatShare } from '../utils/spawnFood';
@@ -94,21 +94,15 @@ const Content: React.FC<CatchingPageProps & { pokemon: SpawnEntry; dexId: number
   return (
     <div className="mt-4 grid items-start gap-4 lg:grid-cols-[5fr_7fr]">
       <Panel as="section" aria-label={c.situation}>
-        <div className="flex items-center gap-3">
-          <PokemonSprite key={form.sprite ?? pokemon.sprite} src={form.sprite ?? pokemon.sprite} alt="" className="h-14 w-14 shrink-0" />
-          <div className="min-w-0">
-            <h2 className="text-lg font-bold leading-tight text-white">
-              {pokemon.name}
-              {form.label && ` (${form.label.replace(/-/g, ' ')})`}
-            </h2>
-            <div className="mt-1 flex flex-wrap items-center gap-1">
-              {form.types.map((type) => (
-                <TypeBadge key={type} type={type} label={t.typeNames[type]} />
-              ))}
-              <span className="ml-1 text-xs text-slate-300">{c.rate(target.rate)}</span>
-            </div>
-          </div>
-        </div>
+        <PokemonBanner
+          name={pokemon.name}
+          form={form.label}
+          sprite={form.sprite ?? pokemon.sprite}
+          types={form.types}
+          facts={<span className="ml-1">{c.rate(target.rate)}</span>}
+          className="-mx-4 -mt-4 rounded-t-2xl"
+          t={t}
+        />
         {forms.length > 1 && forms.length <= FEW_FORMS && (
           <div role="group" aria-label={t.battleFormLabel} className="mt-3 flex flex-wrap gap-1.5">
             {forms.map((f) => (

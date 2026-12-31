@@ -8,7 +8,7 @@ interface AreaCardProps {
   /** Takes the place of the icon tile. */
   picture?: React.ReactNode;
   title: string;
-  subtitle: string;
+  subtitle?: string;
   badge?: string;
   /** Right end of the band. */
   corner?: React.ReactNode;
@@ -30,7 +30,7 @@ export const AreaCard: React.FC<AreaCardProps> = ({ look, icon: Icon, picture, t
         )}
         <span className="relative min-w-0 flex-1">
           <span className="block text-lg font-extrabold leading-tight text-white">{title}</span>
-          <span className="mt-0.5 block text-xs font-medium text-slate-100">{subtitle}</span>
+          {subtitle && <span className="mt-0.5 block text-xs font-medium text-slate-100">{subtitle}</span>}
           {badge && <span className="mt-1 inline-block rounded-md bg-amber-300 px-1.5 py-0.5 text-[11px] font-bold text-slate-950">{badge}</span>}
         </span>
         {corner && <span className="relative shrink-0">{corner}</span>}

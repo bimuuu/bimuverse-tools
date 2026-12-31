@@ -3,7 +3,9 @@ import { ArrowRight } from 'lucide-react';
 import type { EvolutionStep, EvolutionTarget, EvolutionWay, PokemonType } from '../../types';
 import { describeWay, getBiomeNames, getLookName, getStepItems, type WayTexts } from '../../utils/evolutionWays';
 import { BreedingItem } from '../breeding/BreedingItem';
-import { PokemonSprite } from '../TypeBadge';
+import { BigSprite } from '../BigSprite';
+import { TYPE_LOOKS } from '../cardLooks';
+import { TypeBadge } from '../TypeBadge';
 import { Panel } from '../Panel';
 
 export interface StepTexts extends WayTexts {
@@ -21,20 +23,30 @@ interface EvolutionStepCardProps {
   onSelect: (dexId: number) => void;
 }
 
-const Side: React.FC<{ target: EvolutionTarget; texts: StepTexts; current: boolean; onSelect: (dexId: number) => void }> = ({ target, texts, current, onSelect }) => (
-  <button
-    type="button"
-    aria-current={current || undefined}
-    onClick={() => onSelect(target[0])}
-    className={`flex min-w-0 flex-col items-center gap-0.5 rounded-xl border px-2 py-2 text-center cursor-pointer ${
-      current ? 'border-cyan-400/60 bg-cyan-400/10' : 'border-slate-800 bg-slate-950/50 hover:border-slate-600 hover:bg-slate-800/60'
-    }`}
-  >
-    <PokemonSprite key={texts.spriteOf(target)} src={texts.spriteOf(target)} alt="" className="h-14 w-14" />
-    <span className="text-sm font-bold leading-tight text-white">{texts.nameOf(...target)}</span>
-    <span className="text-[12px] text-slate-400">{texts.typesOf(target).map((type) => texts.t.typeNames[type]).join(' · ')}</span>
-  </button>
-);
+const Side: React.FC<{ target: EvolutionTarget; texts: StepTexts; current: boolean; onSelect: (dexId: number) => void }> = ({ target, texts, current, onSelect }) => {
+  const types = texts.typesOf(target);
+  const { frame, band } = TYPE_LOOKS[types[0] ?? 'normal'];
+  return (
+    <button
+      type="button"
+      aria-current={current || undefined}
+      onClick={() => onSelect(target[0])}
+      className={`flex min-w-0 flex-col items-center gap-1.5 rounded-xl border-2 bg-gradient-to-b px-1.5 pb-2.5 pt-3 text-center cursor-pointer ${band} ${
+        current ? 'border-cyan-300' : frame
+      }`}
+    >
+      <BigSprite key={texts.spriteOf(target)} src={texts.spriteOf(target)} className="h-20 w-20" />
+      <span className="mt-1 w-full break-words text-sm font-extrabold leading-tight text-white">{texts.nameOf(...target)}</span>
+      <span className="mt-auto flex flex-wrap justify-center gap-1">
+        {types.map((type) => (
+          <span key={type} className="inline-flex rounded-md bg-slate-950/70">
+            <TypeBadge type={type} label={texts.t.typeNames[type]} />
+          </span>
+        ))}
+      </span>
+    </button>
+  );
+};
 
 const Way: React.FC<{ way: EvolutionWay; texts: StepTexts }> = ({ way, texts }) => {
   const e = texts.t.evolution;

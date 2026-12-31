@@ -3,7 +3,8 @@ import { ChevronDown } from 'lucide-react';
 import type { FoodItem, Language, SpawnFoodData } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { formatShare, formatTimes, oneIn, type Dish, type FoodOption } from '../../utils/spawnFood';
-
+import { FOOD_LOOKS } from '../cardLooks';
+import { IngredientTiles } from '../items/IngredientTiles';
 import { ItemIcon } from '../items/ItemIcon';
 import { Panel } from '../Panel';
 
@@ -13,9 +14,7 @@ interface FoodCardProps {
   /** Chance without food. */
   base: number;
   /** Why this card stands out. */
-  badges?: string[];
-  /** Ingredients shown from the start. */
-  open?: boolean;
+  badges: string[];
   lang: Language;
   t: Translations;
 }
@@ -46,84 +45,128 @@ export const ItemLine: React.FC<{ data: { items: Record<string, Omit<FoodItem, '
   );
 };
 
-const DishParts: React.FC<{ data: SpawnFoodData; dish: Dish; lang: Language; t: Translations }> = ({ data, dish, lang, t }) => {
+const DishParts: React.FC<{ data: SpawnFoodData; dish: Dish; named: boolean; lang: Language; t: Translations }> = ({ data, dish, named, lang, t }) => {
   const item = data.items[dish.item];
   return (
-    <div className="rounded-xl border border-slate-800/80 bg-slate-950/50 p-3 text-xs leading-relaxed">
-      <p className="font-bold text-white">{item.name}</p>
-      <p className="mt-0.5 text-slate-400">{item.mixer ? t.food.inMixer : t.food.inPot}</p>
-      <ul className="mt-1.5">
-        {item.recipe?.map(([id, n]) => <ItemLine key={id} data={data} id={id} count={n} lang={lang} />)}
-      </ul>
+    <div>
+      <p className="mb-2 text-xs text-slate-300">
+        {named && <strong className="text-sm text-white">{item.name} · </strong>}
+        {item.mixer ? t.food.inMixer : t.food.inPot}
+        {item.makes && ` · ${t.food.makes(item.makes)}`}
+      </p>
+      {item.recipe && <IngredientTiles items={data.items} parts={item.recipe} lang={lang} t={t} />}
       {dish.seasonings.length > 0 && (
         <>
-          <p className="mt-2 font-semibold text-pink-200">{t.food.seasoningSlots}</p>
-          <ul>
-            {dish.seasonings.map(([id, n]) => (
-              <ItemLine key={id} data={data} id={id} count={n} lang={lang} />
-            ))}
-          </ul>
+          <p className="mb-2 mt-3 text-xs font-bold text-pink-200">{t.food.seasoningSlots}</p>
+          <IngredientTiles items={data.items} parts={dish.seasonings} accent lang={lang} t={t} />
         </>
       )}
-      {item.makes && <p className="mt-1.5 text-slate-400">{t.food.makes(item.makes)}</p>}
     </div>
   );
 };
 
-export const FoodCard: React.FC<FoodCardProps> = ({ data, option, base, badges, open = false, lang, t }) => {
-  const [expanded, setExpanded] = useState(open);
+const seasoningLine = (data: SpawnFoodData, dish: Dish) => dish.seasonings.map(([id, n]) => `${data.items[id].name}${n > 1 ? ` ×${n}` : ''}`).join(', ');
+
+const Notes: React.FC<Pick<FoodCardProps, 'data' | 'option' | 't'>> = ({ data, option, t }) => {
   const f = t.food;
   const attracted = 1 - (1 - option.chance) ** data.rules.snackSpawns;
   return (
-    <Panel as="article" border={badges ? 'border border-pink-400/50' : undefined} className="flex flex-col gap-3">
-      <div className="flex min-h-6 flex-wrap items-center gap-1.5 text-xs font-semibold">
-        {badges?.map((badge) => (
-          <span key={badge} className="rounded-lg bg-pink-400 px-2 py-0.5 text-slate-950">
-            {badge}
-          </span>
-        ))}
-        <span className="rounded-lg border border-slate-700 bg-slate-800/70 px-2 py-0.5 text-slate-300">{f.ways[option.way]}</span>
-        {option.rare && !badges && <span className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-amber-200">{f.rare}</span>}
-      </div>
+    <div className="space-y-0.5 text-xs leading-relaxed text-slate-300">
+      <p>{f.oneIn(oneIn(option.chance))}</p>
+      {option.way === 'snack' && <p>{f.snackTotal(data.rules.snackSpawns, formatShare(attracted))}</p>}
+      {option.plain !== undefined && <p>{f.plain(formatShare(option.plain))}</p>}
+    </div>
+  );
+};
 
-      <div className="flex items-start justify-between gap-3">
-        <ul className="min-w-0 flex-1 space-y-1.5">
-          {option.dishes.map((dish) => (
-            <li key={dish.item} className="flex items-start gap-2.5">
-              <ItemIcon id={dish.item} />
-              <div className="min-w-0">
-                <p className="text-base font-bold leading-snug text-white">{data.items[dish.item].name}</p>
-                {dish.seasonings.length > 0 && (
-                  <p className="text-xs leading-relaxed text-slate-300">
-                    + {dish.seasonings.map(([id, n]) => `${data.items[id].name}${n > 1 ? ` ×${n}` : ''}`).join(', ')}
-                  </p>
-                )}
-              </div>
-            </li>
+/** A recommended food in the colour of how it is used, with everything to gather in pictures. */
+export const FoodCard: React.FC<FoodCardProps> = ({ data, option, base, badges, lang, t }) => {
+  const f = t.food;
+  const { icon: Icon, frame, band, mark } = FOOD_LOOKS[option.way];
+  return (
+    <article className={`flex min-w-0 flex-col overflow-hidden rounded-2xl border-2 bg-slate-900 shadow-lg ${frame.split(' ')[0]}`}>
+      <div className={`relative overflow-hidden bg-gradient-to-r px-3.5 py-3 ${band}`}>
+        <Icon aria-hidden className={`absolute -bottom-6 -right-4 h-28 w-28 opacity-15 ${mark}`} />
+        <div className="relative flex flex-wrap items-center gap-1.5 text-xs font-bold">
+          {badges.map((badge) => (
+            <span key={badge} className="rounded-md bg-amber-300 px-2 py-0.5 text-slate-950">
+              {badge}
+            </span>
           ))}
-        </ul>
-        <div className="shrink-0 text-right">
-          <p className="text-2xl font-extrabold leading-none text-pink-300">{formatShare(option.chance)}</p>
-          <p className="mt-1 text-xs font-semibold text-emerald-300">{f.times(formatTimes(option.chance / base))}</p>
+          <span className="inline-flex items-center gap-1 rounded-md bg-slate-950/70 px-2 py-0.5 text-white">
+            <Icon className="h-3.5 w-3.5" />
+            {f.ways[option.way]}
+          </span>
+        </div>
+        <div className="relative mt-2.5 flex items-center gap-3">
+          <ul className="min-w-0 flex-1 space-y-2">
+            {option.dishes.map((dish) => (
+              <li key={dish.item} className="flex items-center gap-3">
+                <span className="shrink-0 rounded-xl bg-slate-950/50 p-1.5 sm:p-2">
+                  <ItemIcon id={dish.item} className={option.dishes.length > 1 ? 'h-9 w-9' : 'h-10 w-10 sm:h-14 sm:w-14'} />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-base font-extrabold leading-tight text-white sm:text-lg">{data.items[dish.item].name}</span>
+                  {dish.seasonings.length > 0 && <span className="mt-0.5 block text-xs font-medium leading-snug text-slate-100">+ {seasoningLine(data, dish)}</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="shrink-0 rounded-xl bg-slate-950/70 px-2.5 py-2 text-center sm:px-3">
+            <span className="block text-xl sm:text-2xl font-extrabold leading-none tabular-nums text-white">{formatShare(option.chance)}</span>
+            <span className="mt-1 block text-sm font-bold text-emerald-300">{f.times(formatTimes(option.chance / base))}</span>
+          </p>
         </div>
       </div>
-
-      <div className="mt-auto space-y-0.5 text-xs text-slate-400">
-        <p>{f.oneIn(oneIn(option.chance))}</p>
-        {option.way === 'snack' && <p>{f.snackTotal(data.rules.snackSpawns, formatShare(attracted))}</p>}
-        {option.plain !== undefined && <p>{f.plain(formatShare(option.plain))}</p>}
+      <div className="flex flex-1 flex-col gap-4 p-3.5">
+        <Notes data={data} option={option} t={t} />
+        <h3 className="-mb-2 border-t border-slate-800 pt-3 text-sm font-bold text-white">{f.ingredients(Math.max(1, Math.round(option.cost)))}</h3>
+        {option.dishes.map((dish) => (
+          <DishParts key={dish.item} data={data} dish={dish} named={option.dishes.length > 1} lang={lang} t={t} />
+        ))}
       </div>
+    </article>
+  );
+};
 
-      <button
-        type="button"
-        aria-expanded={expanded}
-        onClick={() => setExpanded(!expanded)}
-        className="flex min-h-9 items-center justify-between rounded-xl border border-slate-700/80 bg-slate-800/50 px-3 text-xs font-semibold text-slate-200 hover:bg-slate-800 cursor-pointer"
-      >
-        {f.ingredients(Math.max(1, Math.round(option.cost)))}
-        <ChevronDown className={`h-4 w-4 transition-transform ${expanded ? 'rotate-180' : ''}`} />
+/** Another food in one row; pressing it unfolds what to gather. */
+export const FoodRow: React.FC<Omit<FoodCardProps, 'badges'>> = ({ data, option, base, lang, t }) => {
+  const [open, setOpen] = useState(false);
+  const f = t.food;
+  const { icon: Icon, tile } = FOOD_LOOKS[option.way];
+  return (
+    <Panel as="li" padding="" border={`border ${open ? 'border-pink-400/50' : 'border-slate-700/80'}`} className="min-w-0 overflow-hidden">
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex min-h-18 w-full items-center gap-3 px-3 py-2.5 text-left hover:bg-slate-800/60 cursor-pointer">
+        <span className="flex shrink-0 gap-1">
+          {option.dishes.map((dish) => (
+            <ItemIcon key={dish.item} id={dish.item} className={option.dishes.length > 1 ? 'h-8 w-8' : 'h-11 w-11'} />
+          ))}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-bold leading-tight text-white">{option.dishes.map((d) => data.items[d.item].name).join(' + ')}</span>
+          <span className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-slate-300">
+            <span className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-bold text-slate-950 ${tile}`}>
+              <Icon className="h-3 w-3" />
+              {f.ways[option.way]}
+            </span>
+            {option.rare && <span className="rounded-md border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 font-semibold text-amber-200">{f.rare}</span>}
+            {f.ingredients(Math.max(1, Math.round(option.cost)))}
+          </span>
+        </span>
+        <span className="shrink-0 text-right">
+          <span className="block text-lg font-extrabold leading-none tabular-nums text-white">{formatShare(option.chance)}</span>
+          <span className="mt-1 block text-xs font-bold text-emerald-300">{f.times(formatTimes(option.chance / base))}</span>
+        </span>
+        <ChevronDown aria-hidden className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
-      {expanded && option.dishes.map((dish) => <DishParts key={dish.item} data={data} dish={dish} lang={lang} t={t} />)}
+      {open && (
+        <div className="flex flex-col gap-4 border-t border-slate-800 p-3.5">
+          <Notes data={data} option={option} t={t} />
+          {option.dishes.map((dish) => (
+            <DishParts key={dish.item} data={data} dish={dish} named={option.dishes.length > 1} lang={lang} t={t} />
+          ))}
+        </div>
+      )}
     </Panel>
   );
 };

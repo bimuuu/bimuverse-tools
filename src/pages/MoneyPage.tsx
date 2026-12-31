@@ -12,7 +12,8 @@ import { useMoney } from '../utils/pokemonDetails';
 import { BackToClose } from '../utils/pageHistory';
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
-import { Panel } from '../components/Panel';
+import { AreaCard } from '../components/AreaCard';
+import { MONEY_LOOKS } from '../components/cardLooks';
 
 interface MoneyPageProps {
   trainersData: TrainersDataset;
@@ -60,21 +61,14 @@ const Content: React.FC<MoneyPageProps & { data: MoneyData }> = ({ data, trainer
   const view = getMoneyView(selection);
 
   const card = ({ id, unit, min, max }: MoneyWay) => (
-    <Panel
-      as="button"
-      key={id}
-      type="button"
-      onClick={() => setOpen(id)}
-      className="flex flex-col gap-2 text-left transition-colors hover:border-slate-700 hover:bg-slate-900 cursor-pointer"
-    >
-      <span className="text-base font-bold text-white">{MONEY_GUIDES[lang][id].name}</span>
-      <span className="text-emerald-300">
-        <span className="text-xl font-extrabold tabular-nums">{min === max ? formatMoney(min) : `${formatMoney(min)}–${formatMoney(max)}`}</span>{' '}
-        <span className="text-xs font-semibold">{m.units[unit]}</span>
+    <AreaCard key={id} look={MONEY_LOOKS[id]} icon={MONEY_LOOKS[id].icon} title={MONEY_GUIDES[lang][id].name} onClick={() => setOpen(id)}>
+      <span className="w-full rounded-xl bg-slate-800/80 px-3 py-2 text-emerald-300">
+        <span className="text-2xl font-extrabold tabular-nums">{min === max ? formatMoney(min) : `${formatMoney(min)}–${formatMoney(max)}`}</span>{' '}
+        <span className="whitespace-nowrap text-xs font-semibold">{m.units[unit]}</span>
       </span>
-      <span className="text-sm text-slate-400">{MONEY_GUIDES[lang][id].need}</span>
-      {goal && <span className="mt-auto w-full border-t border-slate-800/70 pt-2.5 text-sm font-semibold text-slate-100">{m.needed[unit](Math.ceil(goal / max), min !== max)}</span>}
-    </Panel>
+      <span className="px-1 text-sm text-slate-200">{MONEY_GUIDES[lang][id].need}</span>
+      {goal && <span className="mt-auto w-full border-t border-slate-800 px-1 pt-2.5 text-sm font-bold text-amber-200">{m.needed[unit](Math.ceil(goal / max), min !== max)}</span>}
+    </AreaCard>
   );
   const grid = 'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3';
 

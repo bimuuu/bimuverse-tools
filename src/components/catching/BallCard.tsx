@@ -25,7 +25,7 @@ export const BallCard: React.FC<BallCardProps> = ({ result: { ball, x, chance, c
         {cheapest && <span className="rounded-md bg-emerald-400/20 px-1.5 py-0.5 text-emerald-200">{c.cheapest}</span>}
       </div>
       <div className="mt-2 flex items-center gap-2.5">
-        <ItemIcon id={ball.id} className="h-10 w-10" />
+        <ItemIcon id={ball.id} className="h-14 w-14" />
         <div className="min-w-0">
           <p className="text-base font-bold leading-tight text-white">
             {ball.name} <span className="text-sm font-semibold text-slate-400">×{Number(x.toFixed(1))}</span>

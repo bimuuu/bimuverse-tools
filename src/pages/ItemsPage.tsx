@@ -7,10 +7,12 @@ import { ITEM_GROUPS, findItemId, getItemWays, searchItems } from '../utils/item
 import { PageNotes } from '../components/PageNotes';
 import { ItemIcon } from '../components/items/ItemIcon';
 import { ItemModal } from '../components/items/ItemModal';
-import { getWayLine, type WayTexts } from '../components/items/WayDetails';
+import { getWayLine, placeName, type WayTexts } from '../components/items/WayDetails';
 import { formatMoney } from '../utils/money';
 import { useFilter } from '../utils/pageFilters';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
+import { AreaCard } from '../components/AreaCard';
+import { ITEM_LOOKS } from '../components/cardLooks';
 import { ClearButton } from '../components/ClearButton';
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
@@ -91,19 +93,23 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
           t={t}
         />
         <div role="group" aria-label={i.groupLabel} className="mt-3 flex flex-wrap gap-1.5">
-          {(['', ...ITEM_GROUPS] as const).map((g) => (
-            <button
-              key={g}
-              type="button"
-              aria-pressed={group === g}
-              onClick={() => setGroup(g)}
-              className={`min-h-9 rounded-lg border px-3 text-xs font-semibold cursor-pointer ${
-                group === g ? 'border-amber-300 bg-amber-300 text-slate-950' : 'border-slate-700 bg-slate-950/60 text-slate-300 hover:border-slate-500 hover:text-white'
-              }`}
-            >
-              {g ? i.groups[g] : i.all}
-            </button>
-          ))}
+          {(['', ...ITEM_GROUPS] as const).map((g) => {
+            const look = g && ITEM_LOOKS[g];
+            return (
+              <button
+                key={g}
+                type="button"
+                aria-pressed={group === g}
+                onClick={() => setGroup(g)}
+                className={`inline-flex min-h-10 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold cursor-pointer sm:min-h-9 ${
+                  group === g ? 'border-amber-300 bg-amber-300 text-slate-950' : 'border-slate-700 bg-slate-950/60 text-slate-300 hover:border-slate-500 hover:text-white'
+                }`}
+              >
+                {look && <look.icon className={`h-4 w-4 ${group === g ? '' : look.mark}`} />}
+                {g ? i.groups[g] : i.all}
+              </button>
+            );
+          })}
         </div>
         <button
           type="button"
@@ -123,7 +129,7 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
       ) : !texts ? (
         <div role="status" aria-label={t.detailsLoading} className="mt-4 grid animate-pulse grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 9 }, (_, n) => (
-            <div key={n} className="h-36 rounded-2xl bg-slate-800/60" />
+            <div key={n} className="h-48 rounded-2xl bg-slate-800/60" />
           ))}
         </div>
       ) : (
@@ -150,36 +156,43 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {shown.map(({ id, item }) => {
                 const [best, ...others] = getItemWays(texts.data, item);
+                const kind = group || item.groups![0];
+                const look = ITEM_LOOKS[kind];
                 return (
-                  <Panel
-                    as="button"
+                  <AreaCard
                     key={id}
-                    type="button"
-                    onClick={() => onSelect(id)}
-                    className="flex flex-col gap-3 text-left transition-colors hover:border-slate-700 hover:bg-slate-900 cursor-pointer"
-                  >
-                    <span className="flex w-full items-center gap-3">
-                      <span className="flex shrink-0 items-center justify-center rounded-xl border border-slate-700/70 bg-slate-950/70 p-1.5">
-                        <ItemIcon id={id} className="h-16 w-16" />
+                    look={look}
+                    icon={look.icon}
+                    picture={
+                      <span className="relative shrink-0 rounded-xl bg-slate-950/50 p-2">
+                        <ItemIcon id={id} className="card-picture h-14 w-14" />
                       </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="line-clamp-2 text-base font-extrabold leading-tight text-white">{item.name}</span>
-                        <span className="mt-0.5 block min-h-4 truncate text-xs text-slate-300">{(lang === 'th' && item.th) || i.groups[item.groups![0]]}</span>
+                    }
+                    title={item.name}
+                    subtitle={[lang === 'th' && item.th, i.groups[kind]].filter(Boolean).join(' · ')}
+                    onClick={() => onSelect(id)}
+                  >
+                    <span className="w-full rounded-xl bg-slate-800/80 px-3 py-2">
+                      <span className="flex min-h-7 items-center justify-between gap-2">
+                        <span className={`text-xs font-bold ${best && best.kind !== 'gacha' ? 'text-amber-200' : 'text-slate-300'}`}>{best && i.ways[best.kind]}</span>
                         {item.shops && (
-                          <span className="mt-1.5 inline-flex items-center gap-1.5 rounded-lg bg-emerald-300 px-2 py-0.5 text-base font-extrabold tabular-nums text-slate-950">
+                          <span className="flex shrink-0 items-center gap-1 rounded-lg bg-emerald-300 px-2 py-0.5 text-sm font-extrabold tabular-nums text-slate-950">
                             <Coins className="h-4 w-4" />
                             <span className="sr-only">{i.ways.shop}</span>
                             {formatMoney(item.shops[0][1])}
                           </span>
                         )}
                       </span>
+                      <span className="mt-0.5 line-clamp-2 min-h-10 text-sm font-semibold leading-5 text-white">
+                        {!best ? i.none : best.kind === 'shop' ? placeName(texts, best.shops[0][0]) : getWayLine(best, texts)}
+                      </span>
                     </span>
-                    <span className="w-full rounded-xl border border-slate-800/80 bg-slate-950/50 px-3 py-2">
-                      <span className={`block text-[12px] font-semibold ${best && best.kind !== 'gacha' ? 'text-amber-200' : 'text-slate-400'}`}>{best ? i.ways[best.kind] : ' '}</span>
-                      <span className="line-clamp-2 min-h-10 text-sm leading-5 text-slate-200">{best ? getWayLine(best, texts) : i.none}</span>
-                    </span>
-                    {others.length > 0 && <span className="mt-auto w-full border-t border-slate-800/70 pt-2.5 text-xs text-slate-300">{i.moreWays(others.length)}</span>}
-                  </Panel>
+                    {others.length > 0 && (
+                      <span className="mt-auto w-full truncate px-1 text-xs text-slate-300">
+                        {i.moreWays(others.length)} · {others.map((w) => i.ways[w.kind]).join(', ')}
+                      </span>
+                    )}
+                  </AreaCard>
                 );
               })}
             </div>

@@ -7,7 +7,7 @@ import { ExampleCards } from '../components/pokemon/ExampleCards';
 import { GoalPicker } from '../components/breeding/GoalPicker';
 import { PartnerList } from '../components/breeding/PartnerList';
 import { PlanSteps } from '../components/breeding/PlanSteps';
-import { PokemonSprite, TypeBadge } from '../components/TypeBadge';
+import { PokemonBanner } from '../components/pokemon/PokemonBanner';
 import { getChances, getPlan, rankPartners } from '../utils/breeding';
 import { hasLegendaryGuide } from '../utils/legendary';
 import { useBattleData, useBreeding, useCandidates } from '../utils/pokemonDetails';
@@ -100,47 +100,40 @@ export const BreedingPage: React.FC<BreedingPageProps> = ({ spawns, selection, o
         </div>
       ) : (
         <div className="mt-4 flex flex-col gap-4">
-          <Panel as="section">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex min-w-0 items-center gap-3">
-                <PokemonSprite key={plan.entry.form.sprite ?? pokemon.sprite} src={plan.entry.form.sprite ?? pokemon.sprite} alt="" className="h-16 w-16 shrink-0" />
-                <div className="min-w-0">
-                  <h2 className="text-lg font-bold text-white">{nameOf(plan.entry.dex, plan.entry.form.label)}</h2>
-                  <div className="mt-1 flex flex-wrap gap-1">
-                    {plan.entry.form.types.map((type) => (
-                      <TypeBadge key={type} type={type} label={t.typeNames[type]} />
-                    ))}
+          <Panel as="section" padding="" className="overflow-hidden">
+            <PokemonBanner
+              name={nameOf(plan.entry.dex, plan.entry.form.label)}
+              sprite={plan.entry.form.sprite ?? pokemon.sprite}
+              types={plan.entry.form.types}
+              facts={plan.parents.length > 0 && plan.baby.dex !== plan.entry.dex && <span className="w-full">{b.hatchesAs(nameOf(plan.baby.dex, plan.baby.form))}</span>}
+              corner={
+                plan.parents.length > 0 && (
+                  <div className="rounded-xl bg-slate-950/70 px-4 py-3 sm:min-w-72" aria-live="polite">
+                    {chance < 1 ? (
+                      <>
+                        <p className="text-xs text-slate-300">{b.chance}</p>
+                        <p className="text-2xl font-extrabold leading-tight text-orange-200">
+                          {b.oneIn(count(eggs))} <span className="text-sm font-semibold text-slate-300">({formatShare(chance)})</span>
+                        </p>
+                        <p className="mt-1 text-xs text-slate-300">{b.average(count(eggs), b.time(hours))}</p>
+                        <p className="text-xs text-slate-400">{b.most(count(triesFor(chance, 0.9)))}</p>
+                        {chances.parts.length > 1 && (
+                          <p className="mt-1 text-xs text-slate-400">{chances.parts.map((p) => `${b.parts[p.id]} ${formatShare(p.chance)}`).join(' × ')}</p>
+                        )}
+                      </>
+                    ) : (
+                      <>
+                        <p className="text-sm font-bold text-orange-200">{goals.nature || goals.moves || goals.ivs ? b.everyEggGoal : b.everyEgg}</p>
+                        <p className="mt-0.5 text-xs text-slate-300">{b.everyEggHint}</p>
+                      </>
+                    )}
                   </div>
-                  {plan.parents.length > 0 && plan.baby.dex !== plan.entry.dex && (
-                    <p className="mt-1.5 text-xs font-medium text-sky-200">{b.hatchesAs(nameOf(plan.baby.dex, plan.baby.form))}</p>
-                  )}
-                </div>
-              </div>
-              {plan.parents.length > 0 && (
-                <div className="rounded-xl border border-orange-400/40 bg-orange-400/5 px-4 py-3 sm:min-w-72" aria-live="polite">
-                  {chance < 1 ? (
-                    <>
-                      <p className="text-xs text-slate-300">{b.chance}</p>
-                      <p className="text-2xl font-extrabold leading-tight text-orange-200">
-                        {b.oneIn(count(eggs))} <span className="text-sm font-semibold text-slate-300">({formatShare(chance)})</span>
-                      </p>
-                      <p className="mt-1 text-xs text-slate-300">{b.average(count(eggs), b.time(hours))}</p>
-                      <p className="text-xs text-slate-400">{b.most(count(triesFor(chance, 0.9)))}</p>
-                      {chances.parts.length > 1 && (
-                        <p className="mt-1 text-xs text-slate-400">{chances.parts.map((p) => `${b.parts[p.id]} ${formatShare(p.chance)}`).join(' × ')}</p>
-                      )}
-                    </>
-                  ) : (
-                    <>
-                      <p className="text-sm font-bold text-orange-200">{goals.nature || goals.moves || goals.ivs ? b.everyEggGoal : b.everyEgg}</p>
-                      <p className="mt-0.5 text-xs text-slate-300">{b.everyEggHint}</p>
-                    </>
-                  )}
-                </div>
-              )}
-            </div>
+                )
+              }
+              t={t}
+            />
             {forms.length > 1 && (
-              <div role="group" aria-label={t.battleFormLabel} className="mt-3 flex flex-wrap gap-2">
+              <div role="group" aria-label={t.battleFormLabel} className="flex flex-wrap gap-2 p-3 sm:px-4">
                 {forms.map((f) => {
                   const on = f === plan.entry;
                   return (

@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { ChevronDown, Egg, Route, Utensils } from 'lucide-react';
+import { Bone, ChevronDown, Cpu, Crown, Egg, Route, Star, Utensils, type LucideIcon } from 'lucide-react';
 import type { Language, LegendaryData, LegendaryEntry, ShinyData, SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { AGAIN_STYLES } from '../../utils/legendary';
-import { triesFor, type ShinyMethod } from '../../utils/shiny';
+import { triesFor, type ShinyMethod, type ShinyMethodId } from '../../utils/shiny';
 import { formatShare } from '../../utils/spawnFood';
 import { ItemLine } from '../food/FoodCard';
+import { ItemIcon } from '../items/ItemIcon';
 import { Panel } from '../Panel';
 
 interface ShinyMethodCardProps {
@@ -24,6 +25,9 @@ interface ShinyMethodCardProps {
   t: Translations;
 }
 
+/** For ways without a dish of their own. */
+const ICONS: Partial<Record<ShinyMethodId, LucideIcon>> = { sure: Star, altar: Crown, fossil: Bone, porygon: Cpu, breed: Egg };
+
 const oneIn = (chance: number) => Math.round(1 / chance).toLocaleString('en');
 
 export const ShinyMethodCard: React.FC<ShinyMethodCardProps> = ({ data, method, gives, wanted, guide, legendary, best = false, onOpenLegendary, onOpenFood, onOpenBreeding, lang, t }) => {
@@ -35,6 +39,8 @@ export const ShinyMethodCard: React.FC<ShinyMethodCardProps> = ({ data, method, 
   const certain = chance === 1;
   const food = id === 'meal' || id === 'snack' || id === 'bait';
   const dish = id === 'meal' ? meal.item : id === 'snack' ? snack.item : id === 'bait' ? snack.bait : undefined;
+
+  const Icon = ICONS[id] ?? Star;
 
   const steps: string[] = {
     sure: () =>
@@ -53,7 +59,10 @@ export const ShinyMethodCard: React.FC<ShinyMethodCardProps> = ({ data, method, 
   return (
     <Panel as="article" border={best ? 'border border-yellow-300/50' : undefined} className="flex flex-col gap-3">
       <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
+        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-yellow-300/15">
+          {dish ? <ItemIcon id={dish} className="h-11 w-11" /> : <Icon className="h-7 w-7 text-yellow-200" />}
+        </span>
+        <div className="min-w-0 flex-1">
           {best && <span className="mb-1.5 inline-block rounded-lg bg-yellow-300 px-2 py-0.5 text-xs font-semibold text-slate-950">{s.best}</span>}
           <h3 className="text-base font-bold leading-snug text-white">{s.methods[id].name}</h3>
           {s.methods[id].per && <p className="mt-0.5 text-xs text-slate-400">{s.methods[id].per}</p>}

@@ -929,7 +929,12 @@ export interface Translations {
     findBy: string;
     wild: string;
     fishing: string;
-    place: string;
+    /** Headings of the two steps. */
+    whereTitle: string;
+    foodTitle: string;
+    needsMore: string;
+    allPlaces: (n: number) => string;
+    fewerPlaces: string;
     ordinarySpots: string;
     specialSpots: string;
     without: string;
@@ -2570,7 +2575,11 @@ const th: Translations = {
     findBy: "วิธีหา",
     wild: "เดินหาในไบโอม",
     fishing: "ตกปลา",
-    place: "สถานที่ · โอกาสเกิด",
+    whereTitle: "1. ไปหาที่ไหน",
+    foodTitle: "2. ใช้อาหารอะไร",
+    needsMore: "มีเงื่อนไขเพิ่ม",
+    allPlaces: (n) => `ดูทั้ง ${n} ที่`,
+    fewerPlaces: "แสดงน้อยลง",
     ordinarySpots: "หาได้ทั่วไป",
     specialSpots: "ต้องมีเงื่อนไขพิเศษ",
     without: "ไม่ใช้อาหาร",
@@ -4350,7 +4359,11 @@ const en: Translations = {
     findBy: "How",
     wild: "Walking in a biome",
     fishing: "Fishing",
-    place: "Place · spawn chance",
+    whereTitle: "1. Where to look",
+    foodTitle: "2. Which food to use",
+    needsMore: "Extra conditions",
+    allPlaces: (n) => `Show all ${n} places`,
+    fewerPlaces: "Show fewer",
     ordinarySpots: "Ordinary places",
     specialSpots: "With special conditions",
     without: "Without food",

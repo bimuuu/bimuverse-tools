@@ -7,7 +7,8 @@ import { formatShare, formatTimes, getTargets, type SpawnTarget } from '../../ut
 import { PokemonPicker } from '../builds/PokemonPicker';
 import { describeSpot } from '../food/SpotCard';
 import { ItemIcon } from '../items/ItemIcon';
-import { PokemonSprite, TypeBadge } from '../TypeBadge';
+import { BigSprite } from '../BigSprite';
+import { PokemonBanner } from '../pokemon/PokemonBanner';
 import type { FishingViewProps } from './PlaceView';
 import { RodPicker } from './RodPicker';
 import { ClearButton } from '../ClearButton';
@@ -84,7 +85,7 @@ export const PokemonView: React.FC<PokemonViewProps> = (props) => {
                 onClick={() => select(s.dexId!)}
                 className="flex flex-col items-center gap-1 rounded-xl border border-slate-800 bg-slate-900/75 px-1 py-2 hover:border-sky-400/70 cursor-pointer"
               >
-                <PokemonSprite src={s.sprite} alt="" className="h-12 w-12" />
+                <BigSprite src={s.sprite} className="h-16 w-16" />
                 <span className="w-full truncate text-center text-xs font-semibold text-slate-200">{s.name}</span>
               </button>
             ))}
@@ -131,20 +132,7 @@ const Answer: React.FC<PokemonViewProps & { pokemon: SpawnEntry; target: SpawnTa
     <>
       <div className="mt-4 grid grid-cols-1 items-start gap-4 lg:grid-cols-[7fr_5fr]">
         <Panel as="section" aria-label={pokemon.name} border="border-2 border-sky-400/50">
-          <div className="flex items-center gap-3">
-            <PokemonSprite src={pokemon.sprite} alt="" className="h-16 w-16 shrink-0" />
-            <div className="min-w-0 flex-1">
-              <h2 className="text-lg font-bold leading-tight text-white">
-                {pokemon.name}
-                {target.label && <span className="text-slate-400"> ({target.label.replace(/-/g, ' ')})</span>}
-              </h2>
-              <div className="mt-1 flex flex-wrap gap-1">
-                {target.info.types.map((type) => (
-                  <TypeBadge key={type} type={type} label={t.typeNames[type]} />
-                ))}
-              </div>
-            </div>
-          </div>
+          <PokemonBanner name={pokemon.name} form={target.label} sprite={pokemon.sprite} types={target.info.types} className="-mx-4 -mt-4 rounded-t-[14px]" t={t} />
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
             <div className="min-w-0">
               <p className="text-xs font-semibold text-sky-200">{x.fishAt}</p>

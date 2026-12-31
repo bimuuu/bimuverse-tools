@@ -1,10 +1,10 @@
-import React from 'react';
-import type { Language, SpawnEntry, SpawnFoodData, SpawnPool } from '../../types';
+import React, { useState } from 'react';
+import type { Language, SpawnFoodData, SpawnPool } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { BLOCK_GROUPS, getStructureName } from '../../i18n/spawnPlaces';
-import type { SpawnTarget, Spot } from '../../utils/spawnFood';
-import { formatShare, oneIn } from '../../utils/spawnFood';
-import { PokemonSprite, TypeBadge } from '../TypeBadge';
+import type { Spot } from '../../utils/spawnFood';
+import { formatShare } from '../../utils/spawnFood';
+import { BiomeTile, getBiomeLook } from '../biomes/biomeLooks';
 import { Panel } from '../Panel';
 
 export const placeName = (data: SpawnPool, ref: number, lang: Language) => {
@@ -38,53 +38,88 @@ export function describeSpot(data: SpawnFoodData, spot: Spot, lang: Language, t:
   return list;
 }
 
-export const SpotCard: React.FC<{
+const SHOWN = 4;
+
+interface SpotCardProps {
   data: SpawnFoodData;
-  pokemon: SpawnEntry;
-  target: SpawnTarget;
+  spots: Spot[];
   spot: Spot;
+  onSelect: (key: string) => void;
   lang: Language;
   t: Translations;
-}> = ({ data, pokemon, target, spot, lang, t }) => {
-  const biome = data.biomes[spot.place.biome];
+}
+
+/** Where to look: the best places first, then what the chosen one asks for. */
+export const SpotCard: React.FC<SpotCardProps> = ({ data, spots, spot, onSelect, lang, t }) => {
+  const f = t.food;
+  const [all, setAll] = useState(false);
+  const ordinary = spots.filter((s) => !s.special);
+  const special = spots.filter((s) => s.special);
+  const best = [...ordinary, ...special].slice(0, SHOWN);
+  // A place opened from a link may be further down.
+  const first = best.includes(spot) ? best : [...best.slice(0, SHOWN - 1), spot];
+  const groups: [string, Spot[]][] = all ? [[f.ordinarySpots, ordinary], [f.specialSpots, special]] : [['', first]];
   return (
-    <Panel as="section" className="flex flex-col gap-4 sm:flex-row sm:items-center">
-      <div className="flex min-w-0 flex-1 items-center gap-3">
-        <PokemonSprite src={pokemon.sprite} alt="" className="h-16 w-16 shrink-0" />
-        <div className="min-w-0">
-          <h2 className="truncate text-lg font-bold text-white">
-            {pokemon.name}
-            {target.label && <span className="text-slate-400"> ({target.label})</span>}
-          </h2>
-          <div className="mt-1 flex flex-wrap gap-1">
-            {target.info.types.map((type) => (
-              <TypeBadge key={type} type={type} label={t.typeNames[type]} />
-            ))}
-          </div>
-        </div>
-      </div>
-      <div className="flex-[2]">
-        <p className="text-sm font-semibold text-slate-200">
-          {lang === 'th' && biome.th ? `${biome.th} (${biome.name})` : biome.name}
-          <span className="ml-2 text-xs font-medium capitalize text-slate-400">{t.rarityLabel(spot.bucket)}</span>
+    <Panel as="section" aria-labelledby="food-place">
+      <h2 id="food-place" className="text-lg font-bold text-white">
+        {f.whereTitle}
+      </h2>
+      {groups.map(
+        ([title, list]) =>
+          list.length > 0 && (
+            <React.Fragment key={title}>
+              {title && <h3 className="mt-3 text-sm font-semibold text-slate-300">{title}</h3>}
+              <div role="group" aria-label={title || f.whereTitle} className="mt-2 grid grid-cols-1 gap-2 min-[400px]:grid-cols-2 lg:grid-cols-4">
+                {list.map((s) => {
+                  const { id, name, th } = data.biomes[s.place.biome];
+                  const biome = getBiomeLook(id.split(':')[1]);
+                  const active = s === spot;
+                  return (
+                    <button
+                      key={s.key}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => onSelect(s.key)}
+                      className={`flex min-h-14 min-w-0 items-center gap-2.5 rounded-xl border-2 px-2.5 py-2 text-left cursor-pointer ${
+                        active ? 'border-pink-400 bg-pink-400/20' : 'border-slate-700 bg-slate-800/80 hover:border-pink-400/70'
+                      }`}
+                    >
+                      <BiomeTile biome={biome} />
+                      <span className="min-w-0 flex-1">
+                        <span className="block break-words text-sm font-bold leading-tight text-white">{(lang === 'th' && th) || name}</span>
+                        {s.special && <span className="block text-xs font-medium text-amber-200">{f.needsMore}</span>}
+                      </span>
+                      <span className="shrink-0 text-sm font-extrabold tabular-nums text-white">{formatShare(s.chance)}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </React.Fragment>
+          ),
+      )}
+      {spots.length > SHOWN && (
+        <button type="button" onClick={() => setAll(!all)} className="mt-2 min-h-10 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 text-sm font-semibold text-slate-200 hover:border-pink-400/60 hover:text-white cursor-pointer">
+          {all ? f.fewerPlaces : f.allPlaces(spots.length)}
+        </button>
+      )}
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl bg-slate-950/50 px-3 py-2.5">
+        <p className="flex items-baseline gap-2">
+          <span className="text-sm text-slate-300">{f.without}</span>
+          <span className="text-xl font-extrabold tabular-nums text-white">{formatShare(spot.chance)}</span>
         </p>
-        <ul className="mt-2 flex flex-wrap gap-1.5">
-          {describeSpot(data, spot, lang, t).map(({ text, special }) => (
+        <ul className="flex flex-wrap gap-1.5">
+          <li className="rounded-lg border border-slate-700 bg-slate-800/70 px-2 py-0.5 text-xs font-medium capitalize text-slate-300">{t.rarityLabel(spot.bucket)}</li>
+          {describeSpot(data, spot, lang, t).map(({ text, special: needed }) => (
             <li
               key={text}
               className={`rounded-lg border px-2 py-0.5 text-xs font-medium ${
-                special ? 'border-amber-500/40 bg-amber-500/10 text-amber-200' : 'border-slate-700 bg-slate-800/70 text-slate-300'
+                needed ? 'border-amber-500/40 bg-amber-500/10 text-amber-200' : 'border-slate-700 bg-slate-800/70 text-slate-300'
               }`}
             >
               {text}
             </li>
           ))}
         </ul>
-      </div>
-      <div className="rounded-xl border border-slate-800/80 bg-slate-950/50 px-4 py-2.5 sm:text-right">
-        <p className="text-xs text-slate-400">{t.food.without}</p>
-        <p className="text-2xl font-extrabold text-white">{formatShare(spot.chance)}</p>
-        <p className="text-xs text-slate-400">{t.food.oneIn(oneIn(spot.chance))}</p>
       </div>
     </Panel>
   );

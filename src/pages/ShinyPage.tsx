@@ -7,9 +7,10 @@ import { useLegendary, useShiny } from '../utils/pokemonDetails';
 import { getShinyMethods } from '../utils/shiny';
 import { PageNotes } from '../components/PageNotes';
 import { PokemonPicker } from '../components/builds/PokemonPicker';
-import { ExampleCards } from '../components/pokemon/ExampleCards';
+import { ExampleCards, getShinySprite } from '../components/pokemon/ExampleCards';
+import { PokemonBanner } from '../components/pokemon/PokemonBanner';
 import { ShinyMethodCard } from '../components/shiny/ShinyMethodCard';
-import { PokemonSprite, TypeBadge } from '../components/TypeBadge';
+import { PokemonSprite } from '../components/TypeBadge';
 import { ClearButton } from '../components/ClearButton';
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
@@ -125,21 +126,19 @@ export const ShinyPage: React.FC<ShinyPageProps> = ({ spawns, evolutionData, sel
         </>
       ) : (
         <div className="mt-4 flex flex-col gap-4">
-          <Panel as="section" className="flex items-center gap-3">
-            <PokemonSprite src={pokemon.sprite} alt="" className="h-16 w-16 shrink-0" />
-            <div className="min-w-0">
-              <h2 className="text-lg font-bold text-white">{pokemon.name}</h2>
-              <div className="mt-1 flex flex-wrap gap-1">
-                {pokemon.types.map((type) => (
-                  <TypeBadge key={type} type={type} label={t.typeNames[type]} />
-                ))}
-              </div>
-              <p className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-400">
-                <Star className="h-3.5 w-3.5 shrink-0 text-yellow-300" />
+          <PokemonBanner
+            name={pokemon.name}
+            sprite={getShinySprite(pokemon.dexId!)}
+            types={pokemon.types}
+            facts={
+              <span className="ml-1 inline-flex items-center gap-1.5">
+                <Star className="h-4 w-4 shrink-0 text-yellow-300" />
                 {s.normal(rate)}
-              </p>
-            </div>
-          </Panel>
+              </span>
+            }
+            className="rounded-2xl"
+            t={t}
+          />
 
           {methods.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 px-6 py-10 text-center">

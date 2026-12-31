@@ -5,7 +5,7 @@ import type { Translations } from '../../i18n/translations';
 import { getStructureName } from '../../i18n/spawnPlaces';
 import { DEFAULT_WATER, LEVELS, WATERS, getBiteSeconds, getCatchSeconds, getFish, getFishPlaces, getRod, type FishPlace, type Water } from '../../utils/fishing';
 import { formatShare } from '../../utils/spawnFood';
-import { PokemonSprite } from '../TypeBadge';
+import { BigSprite } from '../BigSprite';
 import { RodPicker } from './RodPicker';
 import { Panel } from '../Panel';
 
@@ -135,7 +135,7 @@ export const PlaceView: React.FC<FishingViewProps> = ({ data, spawns, byDex, sel
                       }}
                       className="flex h-full w-full items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/50 px-2 py-1.5 text-left hover:border-sky-400/70 cursor-pointer"
                     >
-                      <PokemonSprite src={entry.sprite} alt="" className="h-11 w-11 shrink-0" />
+                      <BigSprite src={entry.sprite} className="h-14 w-14 shrink-0" />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-bold text-white">{entry.name}</span>
                         {f.label && <span className="block truncate text-[11px] text-slate-400">{f.label.replace(/-/g, ' ')}</span>}

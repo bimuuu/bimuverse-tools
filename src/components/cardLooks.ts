@@ -1,5 +1,7 @@
-import { BatteryCharging, Bug, Circle, Cog, CookingPot, Droplet, Dumbbell, Eye, Feather, Flame, FlaskConical, Ghost, Heart, Leaf, Moon, Mountain, Origami, Pill, Shield, Shovel, Snowflake, Sparkles, Swords, TrendingDown, Zap, type LucideIcon } from 'lucide-react';
-import type { BerryUse, PlaceArea, PokemonType } from '../types';
+import { BatteryCharging, Box, Bug, Cherry, Circle, CircleDot, Cog, Coins, Compass, CookingPot, Crown, Disc3, Droplet, Dumbbell, Eye, Feather, Fish, Flame, FlaskConical, Gem, Ghost, GitBranch, Heart, Leaf, Moon, Mountain, Origami, Package, PawPrint, Pill, Shield, Shovel, Snowflake, Sparkles, Store, Swords, TrendingDown, Utensils, Waves, Zap, type LucideIcon } from 'lucide-react';
+import type { BerryUse, ItemGroup, PlaceArea, PokemonType } from '../types';
+import type { MoneyWayId } from '../utils/money';
+import type { FoodOption } from '../utils/spawnFood';
 
 /** Colours of a card: its frame, top band, icon tile and big symbol. */
 export interface CardLook {
@@ -62,4 +64,40 @@ export const BERRY_LOOKS: Record<BerryUse, CardLook & { icon: LucideIcon }> = {
   battle: { icon: Swords, frame: 'border-orange-500/50 hover:border-orange-300', band: 'from-orange-600/75 to-orange-600/20', tile: 'bg-orange-400', mark: 'text-orange-200' },
   ev: { icon: TrendingDown, frame: 'border-fuchsia-500/50 hover:border-fuchsia-300', band: 'from-fuchsia-600/70 to-fuchsia-600/20', tile: 'bg-fuchsia-400', mark: 'text-fuchsia-200' },
   cook: { icon: CookingPot, frame: 'border-amber-400/50 hover:border-amber-300', band: 'from-amber-500/60 to-amber-500/15', tile: 'bg-amber-300', mark: 'text-amber-200' },
+};
+
+/** One hue for each category of the item finder. */
+export const ITEM_LOOKS: Record<ItemGroup, CardLook & { icon: LucideIcon }> = {
+  battle: { ...TYPE_LOOKS.fire, icon: Swords },
+  evolution: { ...TYPE_LOOKS.ice, icon: GitBranch },
+  ball: { ...TYPE_LOOKS.fighting, icon: CircleDot },
+  care: { ...TYPE_LOOKS.grass, icon: Pill },
+  berry: { ...TYPE_LOOKS.fairy, icon: Cherry },
+  legendary: { ...TYPE_LOOKS.electric, icon: Crown },
+  forms: { ...TYPE_LOOKS.poison, icon: Sparkles },
+  tm: { ...TYPE_LOOKS.dragon, icon: Disc3 },
+  food: { ...TYPE_LOOKS.psychic, icon: Utensils },
+  other: { ...TYPE_LOOKS.steel, icon: Package },
+  minecraft: { ...TYPE_LOOKS.bug, icon: Box },
+};
+
+/** By how the food is used. */
+export const FOOD_LOOKS: Record<FoodOption['way'], CardLook & { icon: LucideIcon }> = {
+  meal: { ...TYPE_LOOKS.fire, icon: Utensils },
+  snack: { ...TYPE_LOOKS.psychic, icon: CookingPot },
+  bait: { ...TYPE_LOOKS.water, icon: Fish },
+};
+
+export const MONEY_LOOKS: Record<MoneyWayId, CardLook & { icon: LucideIcon }> = {
+  wild: { ...TYPE_LOOKS.bug, icon: PawPrint },
+  raidsLow: { ...TYPE_LOOKS.psychic, icon: Gem },
+  emeralds: { ...TYPE_LOOKS.grass, icon: Store },
+  gyms: { ...TYPE_LOOKS.fire, icon: Swords },
+  ppUp: { ...TYPE_LOOKS.dragon, icon: FlaskConical },
+  raidsMid: { ...TYPE_LOOKS.psychic, icon: Gem },
+  champions: { ...TYPE_LOOKS.electric, icon: Crown },
+  gimmighoul: { ...TYPE_LOOKS.ground, icon: Coins },
+  raidsHigh: { ...TYPE_LOOKS.psychic, icon: Gem },
+  expeditions: { ...TYPE_LOOKS.ice, icon: Compass },
+  dive: { ...TYPE_LOOKS.water, icon: Waves },
 };
