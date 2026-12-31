@@ -4,6 +4,7 @@ import type { BattleData, Language, Learnset, MoveCategory, MoveInfo, MoveSource
 import type { Translations } from '../../i18n/translations';
 import { getThaiEffect } from '../../utils/battleTerms';
 import { OpenMoveContext } from '../../utils/openItem';
+import { getMoveOrder, MOVE_ORDERS, type MoveOrder } from '../../utils/moves';
 import { ALL_TYPES } from '../../utils/typeEffectiveness';
 import { PriorityBadge } from '../moves/PriorityBadge';
 import { TypeBadge } from '../TypeBadge';
@@ -57,6 +58,7 @@ export const PokemonMoves: React.FC<PokemonMovesProps> = ({ learnset, battleData
   const [source, setSource] = useState<MoveSource | 'all'>('level');
   const [type, setType] = useState<PokemonType | ''>('');
   const [category, setCategory] = useState<MoveCategory | ''>('');
+  const [order, setOrder] = useState<MoveOrder | ''>('');
   const [sort, setSort] = useState<'default' | 'power' | 'name'>('default');
   const [search, setSearch] = useState('');
   const [visible, setVisible] = useState(PAGE_SIZE);
@@ -78,13 +80,14 @@ export const PokemonMoves: React.FC<PokemonMovesProps> = ({ learnset, battleData
         (activeSource === 'all' || r.sources.includes(activeSource)) &&
         (!type || r.move.type === type) &&
         (!category || r.move.category === category) &&
+        (!order || getMoveOrder(r.move.priority) === order) &&
         (!q || r.move.name.toLowerCase().includes(q)),
     );
     const byName = (a: Row, b: Row) => a.move.name.localeCompare(b.move.name);
     if (sort === 'power') return list.sort((a, b) => (b.move.power ?? 0) - (a.move.power ?? 0) || byName(a, b));
     if (sort === 'name' || activeSource !== 'level') return list.sort(byName);
     return list.sort((a, b) => (a.level ?? 0) - (b.level ?? 0) || byName(a, b));
-  }, [rows, activeSource, type, category, sort, search]);
+  }, [rows, activeSource, type, category, order, sort, search]);
 
   const update = (change: () => void) => {
     change();
@@ -111,8 +114,8 @@ export const PokemonMoves: React.FC<PokemonMovesProps> = ({ learnset, battleData
         ))}
       </div>
 
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <div className="relative col-span-2 sm:col-span-1">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        <div className="relative col-span-2">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
@@ -149,11 +152,19 @@ export const PokemonMoves: React.FC<PokemonMovesProps> = ({ learnset, battleData
             </option>
           ))}
         </select>
+        <select value={order} onChange={(e) => update(() => setOrder(e.target.value as MoveOrder | ''))} aria-label={t.movePriorityLabel} className={selectClass}>
+          <option value="">{t.movesPage.allPriorities}</option>
+          {MOVE_ORDERS.map((o) => (
+            <option key={o} value={o}>
+              {t.movePriorityLabel}: {t.moveOrders[o]}
+            </option>
+          ))}
+        </select>
         <select
           value={sort}
           onChange={(e) => update(() => setSort(e.target.value as typeof sort))}
           aria-label={t.moveSortLabel}
-          className={`${selectClass} col-span-2 sm:col-span-1`}
+          className={selectClass}
         >
           <option value="default">{t.moveSorts.default}</option>
           <option value="power">{t.moveSorts.power}</option>

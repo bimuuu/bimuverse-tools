@@ -2,6 +2,11 @@ import type { MoveEntry, MoveGoal, MoveLearner, PokemonType } from '../types';
 
 export const MOVE_GOALS: MoveGoal[] = ['first', 'heal', 'up', 'down', 'sleep', 'par', 'brn', 'psn', 'protect', 'hazard', 'swap', 'field'];
 
+/** When a move goes, compared with the others and whatever the speed. */
+export const MOVE_ORDERS = ['first', 'normal', 'last'] as const;
+export type MoveOrder = (typeof MOVE_ORDERS)[number];
+export const getMoveOrder = (priority = 0): MoveOrder => (priority > 0 ? 'first' : priority < 0 ? 'last' : 'normal');
+
 /** Same bits as in scripts/lib/moves.mjs. */
 const TM = 1;
 const EGG = 2;

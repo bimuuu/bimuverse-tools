@@ -3,7 +3,7 @@ import { ArrowLeftRight, Bomb, CloudSun, Flame, Heart, Moon, RotateCcw, Search, 
 import type { BreedingSelection, Language, MoveCategory, MoveGoal, PokemonType, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { getThaiEffect } from '../utils/battleTerms';
-import { MOVE_GOALS } from '../utils/moves';
+import { getMoveOrder, MOVE_GOALS, MOVE_ORDERS, type MoveOrder } from '../utils/moves';
 import { useFilter } from '../utils/pageFilters';
 import { useBattleData, useMoves } from '../utils/pokemonDetails';
 import { hasThai, matchPokemon } from '../utils/searchName';
@@ -44,6 +44,30 @@ const GOAL_ICONS: Record<MoveGoal, [LucideIcon, string]> = {
   field: [CloudSun, 'text-cyan-300'],
 };
 
+/** A few choices side by side, with one for all of them. */
+function Choice<T extends string>({ label, value, options, names, onChange, t }: { label: string; value: T | ''; options: readonly T[]; names: Record<T, string>; onChange: (value: T | '') => void; t: Translations }) {
+  return (
+    <div role="group" aria-label={label}>
+      <p aria-hidden className="mb-1 text-[12px] font-medium text-slate-400">
+        {label}
+      </p>
+      <div className="grid grid-cols-4 gap-1 rounded-xl border border-slate-700/80 bg-slate-950/90 p-1">
+        {(['', ...options] as (T | '')[]).map((o) => (
+          <button
+            key={o}
+            type="button"
+            aria-pressed={value === o}
+            onClick={() => onChange(o)}
+            className={`min-h-9 rounded-lg px-0.5 text-xs font-semibold cursor-pointer sm:min-h-7 ${value === o ? 'bg-green-400 text-slate-950' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`}
+          >
+            {o ? names[o] : t.moveSources.all}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSelect, onOpenSpawn, onOpenBuilds, onOpenBreeding, lang, t }) => {
   const x = t.movesPage;
   const moves = useMoves();
@@ -53,26 +77,29 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
   const [goal, setGoal] = useFilter<MoveGoal>('moves', 'goal', MOVE_GOALS);
   const [type, setType] = useFilter<PokemonType>('moves', 'type', ALL_TYPES);
   const [category, setCategory] = useFilter<MoveCategory>('moves', 'category', CATEGORIES);
+  const [order, setOrder] = useFilter<MoveOrder>('moves', 'priority', MOVE_ORDERS);
   const [visible, setVisible] = useState(SHOWN);
   const text = useDeferredValue(query).trim();
-  const filtered = Boolean(query || goal || type || category);
+  const filtered = Boolean(query || goal || type || category || order);
 
   const list = useMemo(() => {
     if (!moves.data || !battle.data) return [];
     const infos = battle.data.moves;
     return Object.entries(moves.data.moves)
       .map(([id, move]) => ({ id, move, info: infos[id], chance: goal ? (move.goals?.[goal] ?? 0) : 100, rank: text ? matchPokemon({ name: infos[id].name, th: move.th }, text) : 0 }))
-      .filter((m) => m.chance > 0 && m.rank >= 0 && (!type || m.info.type === type) && (!category || m.info.category === category))
+      .filter((m) => m.chance > 0 && m.rank >= 0 && (!type || m.info.type === type) && (!category || m.info.category === category) && (!order || getMoveOrder(m.info.priority) === order))
       .sort(
         (a, b) =>
           a.rank - b.rank ||
           b.chance - a.chance ||
+          // The most extreme come first.
+          (order ? Math.abs(b.info.priority ?? 0) - Math.abs(a.info.priority ?? 0) : 0) ||
           // Without a wish, the moves that most Pokémon can use come first.
-          (goal || type || category ? (b.info.power ?? 0) - (a.info.power ?? 0) : 0) ||
+          (goal || type || category || order ? (b.info.power ?? 0) - (a.info.power ?? 0) : 0) ||
           b.move.count - a.move.count ||
           a.info.name.localeCompare(b.info.name),
       );
-  }, [moves.data, battle.data, goal, type, category, text]);
+  }, [moves.data, battle.data, goal, type, category, order, text]);
 
   const change = (set: () => void) => {
     set();
@@ -84,6 +111,7 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
       setGoal('');
       setType('');
       setCategory('');
+      setOrder('');
     });
   const failed = moves.failed || battle.failed;
   const open = selectedId && moves.data?.moves[selectedId] && battle.data ? selectedId : null;
@@ -136,21 +164,12 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
           })}
         </div>
 
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:items-end">
-          <FilterSelect id="move-type" label={x.moveType} value={type} onChange={(value) => change(() => setType(value as PokemonType | ''))} options={ALL_TYPES.map((v) => ({ value: v, label: t.typeNames[v] }))} allLabel={t.moveAllTypes} accent="emerald" />
-          <div role="group" aria-label={t.moveCategoryLabel} className="grid grid-cols-4 gap-1 rounded-xl border border-slate-700/80 bg-slate-950/90 p-1">
-            {(['', ...CATEGORIES] as const).map((c) => (
-              <button
-                key={c}
-                type="button"
-                aria-pressed={category === c}
-                onClick={() => change(() => setCategory(c))}
-                className={`min-h-9 rounded-lg px-1 text-xs font-semibold cursor-pointer ${category === c ? 'bg-green-400 text-slate-950' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`}
-              >
-                {c ? t.moveCategories[c] : t.moveSources.all}
-              </button>
-            ))}
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="sm:col-span-2 lg:col-span-1">
+            <FilterSelect id="move-type" label={x.moveType} value={type} onChange={(value) => change(() => setType(value as PokemonType | ''))} options={ALL_TYPES.map((v) => ({ value: v, label: t.typeNames[v] }))} allLabel={t.moveAllTypes} accent="emerald" />
           </div>
+          <Choice label={t.moveCategoryLabel} value={category} options={CATEGORIES} names={t.moveCategories} onChange={(value) => change(() => setCategory(value))} t={t} />
+          <Choice label={t.movePriorityLabel} value={order} options={MOVE_ORDERS} names={t.moveOrders} onChange={(value) => change(() => setOrder(value))} t={t} />
         </div>
       </div>
 

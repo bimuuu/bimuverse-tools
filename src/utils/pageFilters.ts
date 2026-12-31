@@ -12,7 +12,7 @@ const FILTERS: Partial<Record<PageTab, string[]>> = {
   drops: ['q', 'group', 'way'],
   items: ['q', 'group', 'buy'],
   berries: ['q', 'use'],
-  moves: ['q', 'goal', 'type', 'category'],
+  moves: ['q', 'goal', 'type', 'category', 'priority'],
   'type-chart': ['types', 'mode'],
 };
 

@@ -3,7 +3,7 @@ import type { ShinyMethodId } from "../utils/shiny";
 import type { CatchTipId } from "../utils/catching";
 import type { SearchKind, BaseStats, BallNeed, BerryUse, CatchCondition, CatchHp, CatchStatus, DropsData, DropTableEntry, MoneyCalc, MoneyView } from "../types";
 import type { BaitGroup, Water } from "../utils/fishing";
-import type { LearnBy } from "../utils/moves";
+import type { LearnBy, MoveOrder } from "../utils/moves";
 import type { FishingView } from "../types";
 import type { SellGroup } from "../utils/money";
 import type { MoneyStage, MoneyUnit } from "../utils/money";
@@ -212,6 +212,8 @@ export interface Translations {
   moveAccuracy: string;
   moveLevel: (level: number) => string;
   movePriority: (priority: number) => string;
+  movePriorityLabel: string;
+  moveOrders: Record<MoveOrder, string>;
   /** What the number means in battle. */
   movePriorityHint: (priority: number) => string;
   stabHint: string;
@@ -459,6 +461,7 @@ export interface Translations {
     pokemonCount: (count: number) => string;
     noPokemon: string;
     atLevel: (level: number) => string;
+    allPriorities: string;
     /** Link in the details of a Pokémon. */
     open: string;
     notes: string[];
@@ -1489,6 +1492,8 @@ const th: Translations = {
   moveAccuracy: "แม่น",
   moveLevel: (level) => `Lv.${level}`,
   movePriority: (priority) => `Priority ${priority > 0 ? "+" : ""}${priority} ${priority > 0 ? "ออกก่อน" : "ออกทีหลัง"}`,
+  movePriorityLabel: "Priority",
+  moveOrders: { first: "ออกก่อน", normal: "ปกติ", last: "ออกทีหลัง" },
   movePriorityHint: (priority) => (priority > 0 ? "ออกก่อนท่าทั่วไปเสมอ แม้ตัวเราจะช้ากว่า" : "ออกทีหลังท่าทั่วไปเสมอ แม้ตัวเราจะเร็วกว่า"),
   stabHint: "ธาตุตรงกับตัวเอง แรงขึ้น ×1.5",
   viewPaste: "เปิด PokePaste",
@@ -1773,6 +1778,7 @@ const th: Translations = {
     pokemonCount: (count) => `${count.toLocaleString("en-US")} ตัว`,
     noPokemon: "ไม่มีตัวที่ตรงกับที่เลือก",
     atLevel: (level) => (level <= 1 ? "มีตั้งแต่แรก" : `เลเวล ${level}`),
+    allPriorities: "ทุก Priority",
     open: "ตัวไหนเรียนได้บ้าง และวิธีสอน",
     notes: [
       "TM ใช้ได้กว้าง: ใช้กับตัวที่ได้ท่าจากเลเวลหรือจาก TM และใช้ได้ครั้งเดียว",
@@ -2984,6 +2990,8 @@ const en: Translations = {
   moveAccuracy: "Acc",
   moveLevel: (level) => `Lv.${level}`,
   movePriority: (priority) => `Priority ${priority > 0 ? "+" : ""}${priority}: ${priority > 0 ? "goes first" : "goes last"}`,
+  movePriorityLabel: "Priority",
+  moveOrders: { first: "Goes first", normal: "Normal", last: "Goes last" },
   movePriorityHint: (priority) => (priority > 0 ? "Goes before normal moves, even if your Pokémon is slower" : "Goes after normal moves, even if your Pokémon is faster"),
   stabHint: "Matches its own type: ×1.5 damage",
   viewPaste: "Open PokePaste",
@@ -3268,6 +3276,7 @@ const en: Translations = {
     pokemonCount: (count) => `${count.toLocaleString("en-US")} Pokémon`,
     noPokemon: "No Pokémon match",
     atLevel: (level) => (level <= 1 ? "From the start" : `Level ${level}`),
+    allPriorities: "Any priority",
     open: "Who learns it and how to teach it",
     notes: [
       "TMs reach far: They work on Pokémon that learn the move by level or by TM, and are used up after one use",
