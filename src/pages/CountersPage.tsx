@@ -27,6 +27,7 @@ import { Panel } from '../components/Panel';
 import { ExampleCards } from '../components/pokemon/ExampleCards';
 import { FormSwitcher } from '../components/trainer/FormSwitcher';
 import { RegionModeBar } from '../components/trainer/RegionModeBar';
+import { MoreButton } from '../components/MoreButton';
 
 interface CountersPageProps {
   spawns: SpawnEntry[];
@@ -347,11 +348,7 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, trainersData
                     );
                   })}
                 </ul>
-                {counters.length > count && (
-                  <button type="button" onClick={() => setCount(count + SHOWN)} className="mt-4 min-h-11 w-full rounded-xl border border-slate-700 bg-slate-900 text-sm font-semibold text-slate-200 hover:border-pink-300/60 hover:text-white cursor-pointer">
-                    {t.loadMore} ({counters.length - count})
-                  </button>
-                )}
+                <MoreButton left={counters.length - count} onClick={() => setCount(count + SHOWN)} accent="pink" t={t} />
               </>
             )}
           </section>

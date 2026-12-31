@@ -1,4 +1,3 @@
-import React from 'react';
 import { Flame, Mountain, Orbit, Pickaxe, Snowflake, Sun, TreePine, Waves, Wheat, type LucideIcon } from 'lucide-react';
 import type { PlaceArea } from '../types';
 

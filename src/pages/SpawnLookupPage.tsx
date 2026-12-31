@@ -1,5 +1,5 @@
 import React, { useContext, useMemo, useState } from "react";
-import { RotateCcw } from "lucide-react";
+import { RotateCcw } from 'lucide-react';
 import type {
   EvolutionDataset,
   EvolutionNode,
@@ -28,6 +28,7 @@ import { ClearButton } from "../components/ClearButton";
 import { PageHeader } from "../components/PageHeader";
 import { PageNotes } from "../components/PageNotes";
 import { Panel } from "../components/Panel";
+import { MoreButton } from "../components/MoreButton";
 
 interface SpawnLookupPageProps {
   spawns: SpawnEntry[];
@@ -209,17 +210,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
             />
           )}
 
-          {visibleCount < filtered.length && (
-            <div className="mt-8 flex justify-center">
-              <button
-                type="button"
-                onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-                className="rounded-xl border border-slate-700 bg-slate-900 px-6 py-2.5 text-sm font-semibold text-slate-100 transition-colors hover:border-emerald-500/60 hover:bg-slate-800 cursor-pointer"
-              >
-                {t.loadMore} ({filtered.length - visibleCount})
-              </button>
-            </div>
-          )}
+          <MoreButton left={filtered.length - visibleCount} onClick={() => setVisibleCount((c) => c + PAGE_SIZE)} accent="emerald" className="mt-8" t={t} />
         </>
       )}
 

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronDown, Globe, MapPin, Search, Wand2, X } from 'lucide-react';
+import { ChevronDown, Globe, MapPin, Wand2 } from 'lucide-react';
 import type { AbilitiesData, AbilityOwner, BreedingSelection, Language, PokemonType, SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { ABILITY_SLOTS, countOwners, countSlots, getAbilityWays, getSlot, getWorldEffect, ownerKey, type AbilitySlot, type AbilityWayId } from '../../utils/abilities';
@@ -7,6 +7,8 @@ import { getThaiEffect } from '../../utils/battleTerms';
 import { hasThai, matchPokemon } from '../../utils/searchName';
 import { PokemonSprite, TypeBadge } from '../TypeBadge';
 import { AbilityWay } from './AbilityWay';
+import { SearchBox } from '../SearchBox';
+import { MoreButton } from '../MoreButton';
 
 interface AbilityDetailProps {
   id: string;
@@ -144,23 +146,7 @@ export const AbilityDetail: React.FC<AbilityDetailProps> = ({ id, data, info, na
               </div>
             )}
             {rows.length > 6 && (
-              <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                <input
-                  type="text"
-                  value={query}
-                  onChange={(e) => change(() => setQuery(e.target.value))}
-                  placeholder={t.movesPage.pokemonPlaceholder}
-                  aria-label={t.movesPage.pokemonLabel}
-                  autoComplete="off"
-                  className="h-11 w-full rounded-xl border border-slate-700/80 bg-slate-950/90 pl-9 pr-11 text-sm text-white placeholder-slate-400 outline-none focus:border-orange-300"
-                />
-                {query && (
-                  <button type="button" onClick={() => change(() => setQuery(''))} aria-label={t.clearSearch} className="absolute right-0.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 hover:text-white cursor-pointer">
-                    <X className="h-4 w-4" />
-                  </button>
-                )}
-              </div>
+              <SearchBox value={query} onChange={(value) => change(() => setQuery(value))} placeholder={t.movesPage.pokemonPlaceholder} label={t.movesPage.pokemonLabel} small accent="orange" t={t} />
             )}
           </div>
         )}
@@ -222,11 +208,7 @@ export const AbilityDetail: React.FC<AbilityDetailProps> = ({ id, data, info, na
             );
           })}
         </ul>
-        {shown.length > visible && (
-          <button type="button" onClick={() => setVisible(visible + SHOWN * 2)} className="mt-3 min-h-11 w-full rounded-xl border border-slate-700 bg-slate-800/60 text-sm font-semibold text-slate-200 hover:border-orange-300/60 hover:text-white cursor-pointer">
-            {t.loadMore} ({shown.length - visible})
-          </button>
-        )}
+        <MoreButton left={shown.length - visible} onClick={() => setVisible(visible + SHOWN * 2)} accent="orange" className="mt-3" t={t} />
       </section>
     </article>
   );

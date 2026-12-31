@@ -50,13 +50,6 @@ const compactToSlug: Record<BattleTermKind, Map<string, string>> = {
   }
 });
 
-// Track 404 / not-found terms so developers can inspect and extend ALIAS_MAP
-const missingTerms = new Set<string>();
-
-export function getMissingBattleTerms(): string[] {
-  return [...missingTerms].sort();
-}
-
 export function normalizeSlug(name: string): string {
   return String(name || '')
     .trim()
@@ -230,11 +223,7 @@ export async function fetchBattleTerm(
     try {
       const res = await fetch(`https://pokeapi.co/api/v2/${kind}/${slug}`);
       if (!res.ok) {
-        const entryLabel = `${kind}:${rawName} (slug: ${slug}, status: ${res.status})`;
-        if (!missingTerms.has(entryLabel)) {
-          missingTerms.add(entryLabel);
-          console.warn(`[BattleTerms] Not found on PokéAPI -> ${entryLabel}`);
-        }
+        console.warn(`[BattleTerms] Not found on PokéAPI -> ${kind}:${rawName} (slug: ${slug}, status: ${res.status})`);
         memoryCache.set(key, null);
         saveStorageCache();
         return null;

@@ -84,14 +84,11 @@ export interface Translations {
   searchPlaceholder: string;
   filterRarity: string;
   filterGen: string;
-  filterBiome: string;
   filterType: string;
   filterCategory: string;
   rarityLabel: (rarity: string) => string;
   genOption: (gen: number) => string;
   allBiomes: string;
-  allTypes: string;
-  allCategories: string;
   categoryNames: Record<PokemonCategory, string>;
   resetFilters: string;
   activeFilters: string;
@@ -188,7 +185,6 @@ export interface Translations {
   itemLabel: string;
   abilityLabel: string;
   movesLabel: string;
-  levelLabel: string;
   natureLabel: string;
   baseStatsLabel: string;
   battleFormLabel: string;
@@ -221,7 +217,6 @@ export interface Translations {
   comparedWith: (form: string) => string;
   gmaxMoveLabel: string;
   gmaxHpNote: string;
-  abilityUnchanged: string;
   zFixedDamage: string;
   clearSearch: string;
 
@@ -288,12 +283,9 @@ export interface Translations {
     neutral: (count: number) => string;
   } & Record<"defense" | "offense", { view: string; viewHint: string; pick: string; strong: string; strongHint: string; weak: string; weakHint: string }>;
   openMatrixBtn: string;
-  primaryTypeLabel: string;
-  secondaryTypeLabel: string;
   matrixTitle: string;
   matrixSubtitle: string;
   matrixAxisAtk: string;
-  matrixAxisDef: string;
   legendSuperEffective: string;
   legendNotVeryEffective: string;
   legendImmune: string;
@@ -1661,7 +1653,6 @@ export interface Translations {
     bossesHint: string;
     search: string;
     count: (shown: number, total: number) => string;
-    more: (n: number) => string;
     noResults: string;
     noResultsHint: string;
     kinds: Record<"mega" | "gmax", string>;
@@ -1815,14 +1806,11 @@ const th: Translations = {
   searchPlaceholder: "เฉพาะโปเกม่อน",
   filterRarity: "ความหายาก",
   filterGen: "Gen",
-  filterBiome: "สถานที่ / ไบโอม",
   filterType: "ธาตุ",
   filterCategory: "กลุ่ม",
   rarityLabel: getThaiRarityLabel,
   genOption: (gen) => `Gen ${gen}`,
   allBiomes: "ทุกสถานที่ / ไบโอม",
-  allTypes: "ทุกธาตุ",
-  allCategories: "ทุกกลุ่ม",
   categoryNames: {
     starter: "ตัวเริ่มต้น",
     "pseudo-legendary": "กึ่งตำนาน",
@@ -1988,7 +1976,6 @@ const th: Translations = {
   itemLabel: "ไอเทม",
   abilityLabel: "อบิลิตี้",
   movesLabel: "ท่าโจมตี",
-  levelLabel: "เลเวล",
   natureLabel: "นิสัย",
   baseStatsLabel: "พลังพื้นฐาน",
   battleFormLabel: "ร่างต่อสู้",
@@ -2027,7 +2014,6 @@ const th: Translations = {
   comparedWith: (form) => `เทียบกับร่าง ${form}`,
   gmaxMoveLabel: "ท่า G-Max",
   gmaxHpNote: "HP จริงในการต่อสู้ ×1.5 ถึง ×2 ตามเลเวล Dynamax ค่าอื่นเท่าเดิม",
-  abilityUnchanged: "เหมือนร่างปกติ",
   zFixedDamage: "ลด HP ที่เหลือของศัตรู 75%",
   clearSearch: "ล้างคำค้นหา",
 
@@ -2101,13 +2087,10 @@ const th: Translations = {
     offense: { view: "ตีธาตุไหนแรง", viewHint: "เลือกธาตุของท่าที่จะใช้", pick: "เลือกธาตุของท่า", strong: "ตีแรง", strongHint: "ใช้ตีธาตุเหล่านี้แล้วแรงขึ้น", weak: "ตีเบา", weakHint: "ธาตุเหล่านี้ต้านได้" },
   },
   openMatrixBtn: "ดูตารางรวม",
-  primaryTypeLabel: "ธาตุหลัก",
-  secondaryTypeLabel: "ธาตุรอง (ถ้ามี)",
   matrixTitle: "ตารางธาตุรวม 18×18",
   matrixSubtitle:
     "แถวแนวนอน = ธาตุโจมตี · คอลัมน์แนวตั้ง = ธาตุป้องกัน (เลื่อนแนวนอนได้บนมือถือ)",
   matrixAxisAtk: "โจมตี ↓ / ป้องกัน →",
-  matrixAxisDef: "ป้องกัน",
   legendSuperEffective: "×2 ชนะทาง",
   legendNotVeryEffective: "×0.5 ต้าน",
   legendImmune: "×0 ไม่เข้า",
@@ -3836,7 +3819,6 @@ const th: Translations = {
     bossesHint: "ตามดาวและธาตุที่เลือกไว้ด้านบน",
     search: "ค้นหาเฉพาะบอส Raid",
     count: (shown, total) => `พบ ${shown} จาก ${total} ตัว`,
-    more: (n) => `ดูเพิ่มอีก ${n} ตัว`,
     noResults: "ไม่พบบอสที่ตรงกับที่เลือก",
     noResultsHint: "บางตัวไม่มีใน Raid Den เช่น Mewtwo ลองดูที่หน้าตัวในตำนาน หรือล้างตัวกรอง",
     kinds: { mega: "Mega", gmax: "Gigantamax" },
@@ -3989,14 +3971,11 @@ const en: Translations = {
   searchPlaceholder: "Pokémon only",
   filterRarity: "Rarity",
   filterGen: "Gen",
-  filterBiome: "Location / Biome",
   filterType: "Type",
   filterCategory: "Category",
   rarityLabel: (rarity) => rarity,
   genOption: (gen) => `Gen ${gen}`,
   allBiomes: "All Locations / Biomes",
-  allTypes: "All Types",
-  allCategories: "All Categories",
   categoryNames: {
     starter: "Starter",
     "pseudo-legendary": "Pseudo-Legendary",
@@ -4156,7 +4135,6 @@ const en: Translations = {
   itemLabel: "Held Item",
   abilityLabel: "Ability",
   movesLabel: "Moves",
-  levelLabel: "Lv.",
   natureLabel: "Nature",
   baseStatsLabel: "Base Stats",
   battleFormLabel: "Battle form",
@@ -4195,7 +4173,6 @@ const en: Translations = {
   comparedWith: (form) => `compared with ${form}`,
   gmaxMoveLabel: "G-Max Move",
   gmaxHpNote: "Actual battle HP ×1.5 to ×2 depending on Dynamax Level; other stats stay the same",
-  abilityUnchanged: "Same as normal form",
   zFixedDamage: "Cuts the target's remaining HP by 75%",
   clearSearch: "Clear search",
 
@@ -4269,13 +4246,10 @@ const en: Translations = {
     offense: { view: "Best targets", viewHint: "Pick the type of the move", pick: "Pick the type of the move", strong: "Strong against", strongHint: "It hits these types hard", weak: "Weak against", weakHint: "These types resist it" },
   },
   openMatrixBtn: "Full Chart",
-  primaryTypeLabel: "Primary Type",
-  secondaryTypeLabel: "Secondary Type (Optional)",
   matrixTitle: "18×18 Type Effectiveness Matrix",
   matrixSubtitle:
     "Rows = Attacking type · Columns = Defending type (scroll horizontally on mobile)",
   matrixAxisAtk: "ATK ↓ / DEF →",
-  matrixAxisDef: "DEF",
   legendSuperEffective: "×2 Super Effective",
   legendNotVeryEffective: "×0.5 Not Very Effective",
   legendImmune: "×0 No Effect",
@@ -5990,7 +5964,6 @@ const en: Translations = {
     bossesHint: "For the stars and type chosen above",
     search: "Search raid bosses only",
     count: (shown, total) => `${shown} of ${total} Pokémon`,
-    more: (n) => `Show ${n} more`,
     noResults: "No boss matches your choice",
     noResultsHint: "Some Pokémon, such as Mewtwo, are not in Raid Dens. See the legendary page, or reset the filters",
     kinds: { mega: "Mega", gmax: "Gigantamax" },

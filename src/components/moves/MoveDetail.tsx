@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronDown, MapPin, Search, Wand2 } from 'lucide-react';
+import { ChevronDown, MapPin, Wand2 } from 'lucide-react';
 import type { BaseStats, BreedingSelection, Language, MoveInfo, MoveLearner, MovesData, PokemonType, SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { getThaiEffect } from '../../utils/battleTerms';
@@ -14,6 +14,8 @@ import { MoveNumbers } from './MoveNumbers';
 import { PriorityBadge } from './PriorityBadge';
 import { ClearButton } from '../ClearButton';
 import { LoadError } from '../LoadError';
+import { SearchBox } from '../SearchBox';
+import { MoreButton } from '../MoreButton';
 
 interface MoveDetailProps {
   id: string;
@@ -161,22 +163,12 @@ export const MoveDetail: React.FC<MoveDetailProps> = ({ id, data, info, byDex, o
                     ))}
                   </div>
                 )}
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 [&_select]:h-11">
                   <div>
                     <label htmlFor="move-pokemon" className="mb-1 block text-[12px] font-medium text-slate-400">
                       {x.pokemonLabel}
                     </label>
-                    <div className="relative">
-                      <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                      <input
-                        id="move-pokemon"
-                        type="text"
-                        value={query}
-                        onChange={(e) => change(() => setQuery(e.target.value))}
-                        placeholder={x.pokemonPlaceholder}
-                        className="w-full rounded-xl border border-slate-700/80 bg-slate-950/90 py-2 pl-9 pr-3 text-sm text-white placeholder-slate-500 outline-none focus:border-green-400"
-                      />
-                    </div>
+                    <SearchBox value={query} onChange={(value) => change(() => setQuery(value))} placeholder={x.pokemonPlaceholder} id="move-pokemon" small accent="green" t={t} />
                   </div>
                   <FilterSelect
                     id="move-learner-type"
@@ -287,11 +279,7 @@ export const MoveDetail: React.FC<MoveDetailProps> = ({ id, data, info, byDex, o
                 })}
               </ul>
             )}
-            {shown.length > visible && (
-              <button type="button" onClick={() => setVisible(visible + SHOWN * 2)} className="mt-3 min-h-11 w-full rounded-xl border border-slate-700 bg-slate-800/60 text-sm font-semibold text-slate-200 hover:border-green-400/60 hover:text-white cursor-pointer">
-                {t.loadMore} ({shown.length - visible})
-              </button>
-            )}
+            <MoreButton left={shown.length - visible} onClick={() => setVisible(visible + SHOWN * 2)} accent="green" className="mt-3" t={t} />
           </section>
         </>
       )}

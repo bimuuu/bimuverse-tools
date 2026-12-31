@@ -8,6 +8,7 @@ import { getMoveOrder, MOVE_ORDERS, type MoveOrder } from '../../utils/moves';
 import { ALL_TYPES } from '../../utils/typeEffectiveness';
 import { PriorityBadge } from '../moves/PriorityBadge';
 import { TypeBadge } from '../TypeBadge';
+import { MoreButton } from '../MoreButton';
 
 interface PokemonMovesProps {
   learnset: Learnset;
@@ -241,15 +242,7 @@ export const PokemonMoves: React.FC<PokemonMovesProps> = ({ learnset, battleData
               );
             })}
           </ul>
-          {visible < filtered.length && (
-            <button
-              type="button"
-              onClick={() => setVisible((n) => n + PAGE_SIZE)}
-              className="mt-2 min-h-9 w-full rounded-lg border border-slate-700 bg-slate-900 text-xs font-semibold text-slate-200 hover:border-violet-500/60 cursor-pointer"
-            >
-              {t.loadMore} ({filtered.length - visible})
-            </button>
-          )}
+          <MoreButton left={filtered.length - visible} onClick={() => setVisible((n) => n + PAGE_SIZE)} accent="violet" className="mt-2" t={t} />
         </div>
       )}
     </div>

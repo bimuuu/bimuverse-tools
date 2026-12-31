@@ -8,6 +8,7 @@ import { PokemonSprite } from '../TypeBadge';
 import { ItemIcon } from '../items/ItemIcon';
 import { OpenItemButton } from '../items/OpenItemButton';
 import { PastureNotes } from './DropTables';
+import { MoreButton } from '../MoreButton';
 
 const PAGE_SIZE = 30;
 
@@ -104,15 +105,7 @@ export const ItemSourcesModal: React.FC<ItemSourcesModalProps> = ({ item, data, 
                 );
               })}
             </ul>
-            {visible < item.sources.length && (
-              <button
-                type="button"
-                onClick={() => setVisible((n) => n + PAGE_SIZE)}
-                className="mt-3 w-full rounded-xl border border-slate-700 bg-slate-900 py-2 text-sm font-semibold text-slate-100 hover:border-lime-500/60 cursor-pointer"
-              >
-                {t.loadMore} ({item.sources.length - visible})
-              </button>
-            )}
+            <MoreButton left={item.sources.length - visible} onClick={() => setVisible((n) => n + PAGE_SIZE)} accent="lime" className="mt-3" t={t} />
           </section>
         )}
         <PastureNotes data={data} t={t} />

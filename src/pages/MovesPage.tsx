@@ -1,5 +1,5 @@
 import React, { useDeferredValue, useMemo, useState } from 'react';
-import { ArrowLeftRight, Bomb, CloudSun, Flame, Heart, Moon, Search, Shield, Skull, TrendingDown, TrendingUp, X, Zap, ZapOff, type LucideIcon } from 'lucide-react';
+import { ArrowLeftRight, Bomb, CloudSun, Flame, Heart, Moon, Shield, Skull, TrendingDown, TrendingUp, Zap, ZapOff, type LucideIcon } from 'lucide-react';
 import type { BreedingSelection, Language, MoveCategory, MoveGoal, MoveInfo, PokemonType, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { getThaiEffect } from '../utils/battleTerms';
@@ -22,6 +22,8 @@ import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
 import { TypeButtons } from '../components/TypeButtons';
+import { SearchBox } from '../components/SearchBox';
+import { MoreButton } from '../components/MoreButton';
 
 interface MovesPageProps {
   spawns: SpawnEntry[];
@@ -135,23 +137,7 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
       <PageHeader title={x.title} subtitle={x.subtitle} className="mb-4 sm:mb-6" />
 
       <Panel raised>
-        <div className="relative">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-green-300" />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => change(() => setQuery(e.target.value))}
-            placeholder={x.searchPlaceholder}
-            aria-label={x.searchPlaceholder}
-            autoComplete="off"
-            className="h-12 w-full rounded-xl border-2 border-green-400/50 bg-slate-950 pl-11 pr-11 text-base text-white placeholder-slate-400 outline-none focus:border-green-400"
-          />
-          {query && (
-            <button type="button" onClick={() => change(() => setQuery(''))} aria-label={t.clearSearch} className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 hover:text-white cursor-pointer">
-              <X className="h-4 w-4" />
-            </button>
-          )}
-        </div>
+        <SearchBox value={query} onChange={(value) => change(() => setQuery(value))} placeholder={x.searchPlaceholder} accent="green" t={t} />
         <SearchHints
           tab="moves"
           query={query}
@@ -281,11 +267,7 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
               );
             })}
           </div>
-          {list.length > visible && (
-            <button type="button" onClick={() => setVisible(visible + SHOWN * 2)} className="mt-4 min-h-11 w-full rounded-xl border border-slate-700 bg-slate-900 text-sm font-semibold text-slate-200 hover:border-green-400/60 hover:text-white cursor-pointer">
-              {t.loadMore} ({list.length - visible})
-            </button>
-          )}
+          <MoreButton left={list.length - visible} onClick={() => setVisible(visible + SHOWN * 2)} accent="green" t={t} />
           <PageNotes notes={x.notes} className="mt-6" t={t} />
 
           {open && (

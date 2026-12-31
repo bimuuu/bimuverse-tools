@@ -60,7 +60,7 @@ const labelOf = (e: CandidateEntry) => e.form.label;
 const keyOf = (dex: number, label?: string) => (label ? `${dex}/${label}` : String(dex));
 
 /** Most natural way first. */
-export function learnWay(data: CandidatesData, entry: CandidateEntry, move: number): LearnWay | null {
+export function learnWay(entry: CandidateEntry, move: number): LearnWay | null {
   const { level, ...others } = entry.learnset;
   const at = level.find(([, m]) => m === move)?.[0];
   if (at !== undefined) return { source: 'level', level: Math.max(1, at) };
@@ -134,7 +134,7 @@ export function rankPartners(candidates: CandidatesData, partners: Partner[], mo
   return partners
     .map((p) => {
       const passes = wanted.flatMap((move) => {
-        const way = learnWay(candidates, p.entry, candidates.moves.indexOf(move));
+        const way = learnWay(p.entry, candidates.moves.indexOf(move));
         return way ? [{ move, way }] : [];
       });
       return { ...p, passes };
@@ -149,7 +149,7 @@ export function getDonors(candidates: CandidatesData, move: string, count: numbe
   const seen = new Set<number>();
   return candidates.list
     .flatMap((entry) => {
-      const way = learnWay(candidates, entry, index);
+      const way = learnWay(entry, index);
       return way && way.source !== 'egg' ? [{ entry, way }] : [];
     })
     .sort((a, b) => effort(a.entry, [a.way]) - effort(b.entry, [b.way]) || a.entry.minLevel - b.entry.minLevel)

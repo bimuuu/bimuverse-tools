@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { ArrowLeft, Gem, MapPin, PawPrint, Search, X } from 'lucide-react';
+import { ArrowLeft, Gem, MapPin, PawPrint } from 'lucide-react';
 import type { EvolutionSelection, EvolutionTarget, Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { PageNotes } from '../components/PageNotes';
@@ -14,6 +14,7 @@ import { ClearButton } from '../components/ClearButton';
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
+import { SearchBox } from '../components/SearchBox';
 
 interface EvolutionPageProps {
   spawns: SpawnEntry[];
@@ -143,22 +144,7 @@ export const EvolutionPage: React.FC<EvolutionPageProps> = ({ spawns, selection,
           {e.allItems}
         </button>
       ) : (
-        <div className="relative mt-4">
-          <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-cyan-300" />
-          <input
-            type="text"
-            value={query}
-            onChange={(ev) => setQuery(ev.target.value)}
-            aria-label={e.itemSearch}
-            placeholder={e.itemSearch}
-            className="min-h-12 w-full rounded-xl border-2 border-cyan-400/50 bg-slate-950/90 pl-12 pr-12 text-base text-white placeholder-slate-400 outline-none focus:border-cyan-300"
-          />
-          {query && (
-            <button type="button" aria-label={t.breeding.clear} onClick={() => setQuery('')} className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-slate-300 hover:text-white cursor-pointer">
-              <X className="h-5 w-5" />
-            </button>
-          )}
-        </div>
+        <SearchBox value={query} onChange={setQuery} placeholder={e.itemSearch} accent="cyan" className="mt-4" t={t} />
       )}
 
       {failed ? (

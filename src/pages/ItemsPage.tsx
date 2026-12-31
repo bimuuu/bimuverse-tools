@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
-import { Coins, Search, X } from 'lucide-react';
-import type { ItemGroup, Language, SpawnEntry } from '../types';
+import { Coins } from 'lucide-react';
+import type { Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { useItems } from '../utils/pokemonDetails';
 import { ITEM_GROUPS, findItemId, getItemWays, searchItems } from '../utils/itemFinder';
@@ -18,6 +18,8 @@ import { ClearButton } from '../components/ClearButton';
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
+import { SearchBox } from '../components/SearchBox';
+import { MoreButton } from '../components/MoreButton';
 
 interface ItemsPageProps {
   spawns: SpawnEntry[];
@@ -57,27 +59,7 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
       <PageHeader title={i.title} subtitle={i.subtitle} />
 
       <Panel raised>
-        <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder={i.search}
-            aria-label={i.search}
-            className="w-full rounded-xl border border-slate-700/80 bg-slate-950/90 py-2.5 pl-9 pr-9 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-amber-300"
-          />
-          {search && (
-            <button
-              type="button"
-              onClick={() => setSearch('')}
-              aria-label={t.clearSearch}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-0.5 text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          )}
-        </div>
+        <SearchBox value={search} onChange={setSearch} placeholder={i.search} accent="amber" t={t} />
         <SearchHints
           tab="items"
           query={search}
@@ -198,17 +180,7 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
             </div>
           )}
 
-          {visibleCount < results.length && (
-            <div className="mt-8 flex justify-center">
-              <button
-                type="button"
-                onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-                className="rounded-xl border border-slate-700 bg-slate-900 px-6 py-2.5 text-sm font-semibold text-slate-100 transition-colors hover:border-amber-300/60 hover:bg-slate-800 cursor-pointer"
-              >
-                {t.loadMore} ({results.length - visibleCount})
-              </button>
-            </div>
-          )}
+          <MoreButton left={results.length - visibleCount} onClick={() => setVisibleCount((c) => c + PAGE_SIZE)} accent="amber" className="mt-8" t={t} />
         </>
       )}
 

@@ -1,5 +1,5 @@
 import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, ChevronRight, CircleHelp, Search, X } from 'lucide-react';
+import { ChevronDown, ChevronRight, CircleHelp } from 'lucide-react';
 import type { Language, PageTab, SearchEntry, SearchKind } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { Modal } from '../Modal';
@@ -10,6 +10,7 @@ import { hasThai } from '../../utils/searchName';
 import { PageIcon, describeEntry } from './SearchEntryLabel';
 import { clearRecent, getEntryPage, getIndex, getKey, getPokemonPages, readRecent, saveRecent, search } from '../../utils/search';
 import { LoadError } from '../LoadError';
+import { SearchBox } from '../SearchBox';
 
 interface SearchDialogProps {
   onClose: () => void;
@@ -161,35 +162,20 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, onG
       <BackToClose onClose={onClose} />
       <div onKeyDown={onKeyDown}>
         <div className="sticky top-0 z-10 -mx-4 -mt-4 bg-slate-900 px-4 pb-3 pt-3 sm:-mx-5 sm:-mt-5 sm:px-5">
-          <div className="relative mr-14">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-emerald-300" />
-            <input
-              ref={inputRef}
-              type="text"
-              enterKeyHint="search"
-              autoComplete="off"
-              autoCorrect="off"
-              spellCheck={false}
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={s.placeholder}
-              aria-label={s.title}
-              className="h-12 w-full rounded-xl border-2 border-emerald-500/60 bg-slate-950 pl-11 pr-11 text-base text-white placeholder-slate-400 outline-none focus:border-emerald-400"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => {
-                  setQuery('');
-                  inputRef.current?.focus();
-                }}
-                aria-label={t.clearSearch}
-                className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 hover:text-white cursor-pointer"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            )}
-          </div>
+          <SearchBox
+            inputRef={inputRef}
+            value={query}
+            onChange={setQuery}
+            onClear={() => {
+              setQuery('');
+              inputRef.current?.focus();
+            }}
+            placeholder={s.placeholder}
+            label={s.title}
+            accent="emerald"
+            className="mr-14"
+            t={t}
+          />
         </div>
 
         <div ref={bodyRef} className="mt-2 space-y-5">

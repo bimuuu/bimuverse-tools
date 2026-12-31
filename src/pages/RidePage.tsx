@@ -1,5 +1,5 @@
 import React, { useDeferredValue, useMemo } from 'react';
-import { Gauge, Leaf, Search, Users, X, type LucideIcon } from 'lucide-react';
+import { Gauge, Leaf, Users, type LucideIcon } from 'lucide-react';
 import type { Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { useFilter } from '../utils/pageFilters';
@@ -18,6 +18,8 @@ import { RideCard } from '../components/ride/RideCard';
 import { RideDetail } from '../components/ride/RideDetail';
 import { WAY_LOOKS } from '../components/ride/rideLooks';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
+import { SearchBox } from '../components/SearchBox';
+import { MoreButton } from '../components/MoreButton';
 
 interface RidePageProps {
   spawns: SpawnEntry[];
@@ -112,23 +114,7 @@ export const RidePage: React.FC<RidePageProps> = ({ spawns, selectedDexId, onSel
           {extra(x.easy, Leaf, 'text-emerald-300', Boolean(easy), () => setEasy(easy ? '' : '1'))}
           {extra(x.group, Users, 'text-amber-300', Boolean(group), () => setGroup(group ? '' : '1'))}
         </div>
-        <div className="relative mt-3">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-cyan-300" />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => change(() => setQuery(e.target.value))}
-            placeholder={x.searchPlaceholder}
-            aria-label={x.searchPlaceholder}
-            autoComplete="off"
-            className="h-12 w-full rounded-xl border-2 border-cyan-300/50 bg-slate-950 pl-11 pr-11 text-base text-white placeholder-slate-400 outline-none focus:border-cyan-300"
-          />
-          {query && (
-            <button type="button" onClick={() => change(() => setQuery(''))} aria-label={t.clearSearch} className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 hover:text-white cursor-pointer">
-              <X className="h-4 w-4" />
-            </button>
-          )}
-        </div>
+        <SearchBox value={query} onChange={(value) => change(() => setQuery(value))} placeholder={x.searchPlaceholder} accent="cyan" className="mt-3" t={t} />
         <SearchHints
           tab="ride"
           query={query}
@@ -186,11 +172,7 @@ export const RidePage: React.FC<RidePageProps> = ({ spawns, selectedDexId, onSel
               <RideCard key={row.entry.id} row={row} wanted={wanted} thai={hasThai(text)} onClick={() => onSelect(row.entry.dexId)} t={t} />
             ))}
           </div>
-          {list.length > visible && (
-            <button type="button" onClick={() => setVisible(visible + SHOWN * 2)} className="mt-4 min-h-11 w-full rounded-xl border border-slate-700 bg-slate-900 text-sm font-semibold text-slate-200 hover:border-cyan-300/60 hover:text-white cursor-pointer">
-              {t.loadMore} ({list.length - visible})
-            </button>
-          )}
+          <MoreButton left={list.length - visible} onClick={() => setVisible(visible + SHOWN * 2)} accent="cyan" t={t} />
           <PageNotes notes={x.notes} className="mt-6" t={t} />
 
           {selected && (

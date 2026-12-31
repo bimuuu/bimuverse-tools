@@ -19,6 +19,7 @@ import { NoResults, SearchHints } from '../components/search/SearchHints';
 import { ClearButton } from '../components/ClearButton';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
+import { MoreButton } from '../components/MoreButton';
 
 interface SpecialFormsPageProps {
   spawns: SpawnEntry[];
@@ -138,17 +139,7 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
         </div>
       )}
 
-      {visibleCount < results.length && (
-        <div className="mt-8 flex justify-center">
-          <button
-            type="button"
-            onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-            className="rounded-xl border border-slate-700 bg-slate-900 px-6 py-2.5 text-sm font-semibold text-slate-100 transition-colors hover:border-violet-500/60 hover:bg-slate-800 cursor-pointer"
-          >
-            {t.loadMore} ({results.length - visibleCount})
-          </button>
-        </div>
-      )}
+      <MoreButton left={results.length - visibleCount} onClick={() => setVisibleCount((c) => c + PAGE_SIZE)} accent="violet" className="mt-8" t={t} />
 
       {selected && (
         <PokemonDetailModal

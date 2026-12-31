@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { BarChart3, Gem, Gift, Search, Star, Swords, X } from 'lucide-react';
+import { BarChart3, Gem, Gift, Star, Swords, X } from 'lucide-react';
 import type { Language, PokemonType, RaidBoss, RaidSelection, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { useRaid } from '../utils/pokemonDetails';
@@ -20,6 +20,8 @@ import { ClearButton } from '../components/ClearButton';
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
+import { MoreButton } from '../components/MoreButton';
+import { SearchBox } from '../components/SearchBox';
 
 interface RaidPageProps {
   spawns: SpawnEntry[];
@@ -146,27 +148,7 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange,
               <h2 className="text-lg font-bold text-white">{r.bosses}</h2>
               <p className="mt-0.5 text-sm text-slate-400">{r.bossesHint}</p>
             </div>
-            <div className="relative w-full sm:w-80 sm:shrink-0">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder={r.search}
-                aria-label={r.search}
-                className="w-full rounded-xl border border-slate-700/80 bg-slate-950/90 py-2 pl-9 pr-9 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-rose-400"
-              />
-              {search && (
-                <button
-                  type="button"
-                  onClick={() => setSearch('')}
-                  aria-label={t.clearSearch}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-0.5 text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              )}
-            </div>
+            <SearchBox value={search} onChange={setSearch} placeholder={r.search} accent="rose" className="w-full sm:w-80 sm:shrink-0" t={t} />
           </div>
 
           <SearchHints
@@ -252,17 +234,7 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange,
               })}
             </div>
           )}
-          {results.length > visible && (
-            <div className="mt-6 text-center">
-              <button
-                type="button"
-                onClick={() => setVisible((n) => n + PAGE_SIZE)}
-                className="min-h-10 rounded-xl border border-slate-700 bg-slate-800/80 px-5 text-sm font-semibold text-slate-200 hover:border-rose-400/60 hover:bg-slate-800 cursor-pointer"
-              >
-                {r.more(Math.min(PAGE_SIZE, results.length - visible))}
-              </button>
-            </div>
-          )}
+          <MoreButton left={results.length - visible} onClick={() => setVisible(visible + PAGE_SIZE)} accent="rose" className="mt-8" t={t} />
 
           <PageNotes notes={r.rules(data)} className="mt-8" t={t} />
         </>

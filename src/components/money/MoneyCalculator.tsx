@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, Search, X } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import type { Language, MoneyCalc, MoneyData, Region, TrainerMode, TrainersDataset } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { SELL_GROUPS, findSellGroup, formatMoney, getBattlePayout, getPastureHour, getSale, getSellItems, getTrainerPayout, type SellGroup } from '../../utils/money';
@@ -7,6 +7,7 @@ import { normalizeName } from '../../utils/searchName';
 import { ItemIcon } from '../items/ItemIcon';
 import { OpenItemButton } from '../items/OpenItemButton';
 import { Panel } from '../Panel';
+import { SearchBox } from '../SearchBox';
 
 const REGIONS: Region[] = ['kanto', 'johto', 'hoenn', 'sinnoh'];
 const CALCS: MoneyCalc[] = ['battle', 'sell', 'pasture'];
@@ -211,31 +212,18 @@ export const MoneyCalculator: React.FC<MoneyCalculatorProps> = ({ data, trainers
             <label htmlFor="money-item" className="mb-1 block text-[12px] font-medium text-slate-400">
               {m.item}
             </label>
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <input
-                id="money-item"
-                type="text"
-                autoComplete="off"
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setAllShown(false);
-                }}
-                placeholder={m.itemSearch}
-                className="w-full rounded-xl border border-slate-700/80 bg-slate-950/90 py-2 pl-9 pr-9 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-emerald-400"
-              />
-              {query && (
-                <button
-                  type="button"
-                  onClick={() => setQuery('')}
-                  aria-label={t.clearSearch}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-0.5 text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              )}
-            </div>
+            <SearchBox
+              id="money-item"
+              value={query}
+              onChange={(value) => {
+                setQuery(value);
+                setAllShown(false);
+              }}
+              placeholder={m.itemSearch}
+              accent="emerald"
+              small
+              t={t}
+            />
             <div role="group" aria-label={m.kinds} className="mt-2 flex flex-wrap gap-1.5">
               {SELL_GROUPS.map((id) => (
                 <Choice

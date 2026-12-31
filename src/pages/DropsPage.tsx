@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Box, Cherry, Package, Search, Sparkles, Tractor, X, type LucideIcon } from 'lucide-react';
+import { Box, Cherry, Package, Sparkles, Tractor, type LucideIcon } from 'lucide-react';
 import type { Language, PokemonType, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { useDrops } from '../utils/pokemonDetails';
@@ -31,6 +31,8 @@ import { ClearButton } from '../components/ClearButton';
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
+import { SearchBox } from '../components/SearchBox';
+import { MoreButton } from '../components/MoreButton';
 
 export interface DropsSelection {
   view: 'items' | 'jobs';
@@ -136,27 +138,7 @@ export const DropsPage: React.FC<DropsPageProps> = ({
 
       {selection.view === 'items' && (
         <Panel raised>
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-300" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={t.drops.search}
-              aria-label={t.drops.search}
-              className="min-h-12 w-full rounded-xl border-2 border-slate-700 bg-slate-950/90 pl-11 pr-11 text-base text-white placeholder-slate-400 outline-none transition-colors focus:border-lime-300"
-            />
-            {search && (
-              <button
-                type="button"
-                onClick={() => setSearch('')}
-                aria-label={t.clearSearch}
-                className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white cursor-pointer"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            )}
-          </div>
+          <SearchBox value={search} onChange={setSearch} placeholder={t.drops.search} accent="lime" t={t} />
           <div role="group" aria-label={t.drops.groupLabel} className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
             {DROP_GROUPS.map((g) => {
               const { icon: Icon, tile } = GROUP_LOOKS[g];
@@ -312,17 +294,7 @@ export const DropsPage: React.FC<DropsPageProps> = ({
             </div>
           )}
 
-          {visibleCount < results.length && (
-            <div className="mt-8 flex justify-center">
-              <button
-                type="button"
-                onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-                className="rounded-xl border border-slate-700 bg-slate-900 px-6 py-2.5 text-sm font-semibold text-slate-100 transition-colors hover:border-lime-500/60 hover:bg-slate-800 cursor-pointer"
-              >
-                {t.loadMore} ({results.length - visibleCount})
-              </button>
-            </div>
-          )}
+          <MoreButton left={results.length - visibleCount} onClick={() => setVisibleCount((c) => c + PAGE_SIZE)} accent="lime" className="mt-8" t={t} />
         </>
       )}
 

@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Search, X } from 'lucide-react';
 import type { MoneySelection } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { useItems } from '../../utils/pokemonDetails';
@@ -7,6 +6,7 @@ import { searchItems } from '../../utils/itemFinder';
 import { formatMoney, parseAmount } from '../../utils/money';
 import { ItemIcon } from '../items/ItemIcon';
 import { Panel } from '../Panel';
+import { SearchBox } from '../SearchBox';
 
 const SUGGESTED = 6;
 
@@ -65,26 +65,20 @@ export const MoneyGoal: React.FC<MoneyGoalProps> = ({ selection: { goal, item },
       <label htmlFor="money-goal" className="mb-1.5 block text-sm font-semibold text-white">
         {m.goalLabel}
       </label>
-      <div className="relative">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-        <input
-          id="money-goal"
-          type="text"
-          autoComplete="off"
-          value={text}
-          onChange={(e) => {
-            setText(e.target.value);
-            onChange({ goal: parseAmount(e.target.value) || undefined, item: undefined });
-          }}
-          placeholder={m.goalPlaceholder}
-          className="w-full rounded-xl border border-slate-700/80 bg-slate-950/90 py-2.5 pl-9 pr-9 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-emerald-400"
-        />
-        {(text || goal) && (
-          <button type="button" onClick={clear} aria-label={t.clearSearch} className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-0.5 text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer">
-            <X className="h-4 w-4" />
-          </button>
-        )}
-      </div>
+      <SearchBox
+        id="money-goal"
+        value={text}
+        onChange={(value) => {
+          setText(value);
+          onChange({ goal: parseAmount(value) || undefined, item: undefined });
+        }}
+        placeholder={m.goalPlaceholder}
+        clearable={Boolean(goal)}
+        onClear={clear}
+        accent="emerald"
+        small
+        t={t}
+      />
       {!isAmount && (
         <Suggestions
           query={query}

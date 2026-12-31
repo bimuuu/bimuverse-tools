@@ -6,6 +6,7 @@ import { ItemIcon } from '../items/ItemIcon';
 import { ItemWays } from '../items/ItemWays';
 import type { WayTexts } from '../items/WayDetails';
 import { PokemonSprite } from '../TypeBadge';
+import { MoreButton } from '../MoreButton';
 
 interface HeldDetailProps {
   card: HeldCard;
@@ -119,11 +120,7 @@ export const HeldDetail: React.FC<HeldDetailProps> = ({ card, forms, start, text
               </li>
             ))}
           </ul>
-          {who.length > visible && (
-            <button type="button" onClick={() => setVisible(visible + SHOWN * 2)} className="mt-2 min-h-11 w-full rounded-xl border border-slate-700 bg-slate-800/60 text-sm font-semibold text-slate-200 hover:border-red-300/60 hover:text-white cursor-pointer">
-              {t.loadMore} ({who.length - visible})
-            </button>
-          )}
+          <MoreButton left={who.length - visible} onClick={() => setVisible(visible + SHOWN * 2)} accent="red" className="mt-2" t={t} />
         </section>
       )}
     </article>
