@@ -31,6 +31,7 @@ import {
   StartPage,
   BuildsPage,
   TrainingPage,
+  UpgradePage,
   TrainerScoutingPage,
   RaidPage,
   TypeChartPage,
@@ -82,7 +83,7 @@ import {
 const loadSearch = () => import("./components/search/SearchDialog");
 const SearchDialog = lazy(() => loadSearch().then((m) => ({ default: m.SearchDialog })));
 
-const TABS: PageTab[] = ["spawns", "forms", "legendary", "shiny", "breeding", "evolution", "catching", "fishing", "ride", "fossils", "start", "journey", "builds", "moves", "abilities", "held", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "biomes", "places", "berries", "money", "about"];
+const TABS: PageTab[] = ["spawns", "forms", "legendary", "shiny", "breeding", "evolution", "upgrade", "catching", "fishing", "ride", "fossils", "start", "journey", "builds", "moves", "abilities", "held", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "biomes", "places", "berries", "money", "about"];
 
 const readTab = (params: URLSearchParams): PageTab =>
   TABS.find((tab) => tab === params.get("tab")) ?? "spawns";
@@ -850,6 +851,24 @@ const App: React.FC = () => {
           />
         ) : activeTab === "ride" ? (
           <RidePage selectedDexId={rideId} onSelect={setRideId} onOpenSpawn={handleJumpToPokemon} lang={lang} t={t} />
+        ) : activeTab === "upgrade" ? (
+          <UpgradePage
+            onOpenDrops={(item) => {
+              setDrops({ view: "items", item });
+              handleOpenPage("drops");
+            }}
+            onOpenTraining={(view) => {
+              setTraining(view ? { view } : {});
+              handleOpenPage("training");
+            }}
+            onOpenGmax={() => {
+              setFormsDexId(null);
+              setFilters((all) => ({ ...all, forms: { kind: "gmax" } }));
+              handleOpenPage("forms");
+            }}
+            lang={lang}
+            t={t}
+          />
         ) : activeTab === "fossils" ? (
           <FossilsPage selectedDexId={fossilId} onSelect={setFossilId} onOpenSpawn={handleJumpToPokemon} onOpenLegendary={handleOpenLegendary} lang={lang} t={t} />
         ) : activeTab === "moves" ? (

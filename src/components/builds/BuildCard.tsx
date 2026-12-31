@@ -1,10 +1,12 @@
-import React from 'react';
-import { ChevronDown, Dumbbell } from 'lucide-react';
+import React, { useContext } from 'react';
+import { ArrowRight, ChevronDown, Dumbbell } from 'lucide-react';
 import type { BaseStats, BattleData, BuildsData, Language } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import type { Build, PlannedMove } from '../../utils/buildAdvisor';
 import { NATURES } from '../../utils/damage';
 import { formatBattleTermName, getThaiEffect } from '../../utils/battleTerms';
+import { OpenItemContext } from '../../utils/openItem';
+import { getMint } from '../../utils/upgrade';
 import { ItemIcon } from '../items/ItemIcon';
 import { OpenItemButton } from '../items/OpenItemButton';
 import { PriorityBadge } from '../moves/PriorityBadge';
@@ -37,6 +39,7 @@ const Section: React.FC<{ title: string; note?: string; children: React.ReactNod
 );
 
 export const BuildCard: React.FC<BuildCardProps> = ({ build, level, battle, data, onTrain, lang, t }) => {
+  const openItem = useContext(OpenItemContext);
   const nature = NATURES[build.nature.toLowerCase()];
   const [mainItem, ...otherItems] = build.items;
 
@@ -135,6 +138,15 @@ export const BuildCard: React.FC<BuildCardProps> = ({ build, level, battle, data
                     <span className="text-slate-400">{t.builds.natureNeutral}</span>
                   )}
                 </span>
+                <button
+                  type="button"
+                  onClick={() => openItem(getMint(nature))}
+                  className="mt-1.5 mb-1 flex min-h-11 items-center gap-2 rounded-xl border border-emerald-400/60 bg-emerald-500/15 px-3 py-1 text-left text-sm font-bold text-white hover:border-emerald-300 hover:bg-emerald-500/25 cursor-pointer"
+                >
+                  <ItemIcon id={getMint(nature)} className="h-7 w-7" />
+                  {t.builds.natureMint(nature.up ? nature.name : 'Serious')}
+                  <ArrowRight aria-hidden className="h-4 w-4 shrink-0 text-emerald-300" />
+                </button>
               </dd>
             </div>
             {build.ability && (

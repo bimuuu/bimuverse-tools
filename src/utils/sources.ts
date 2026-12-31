@@ -89,7 +89,7 @@ export const PACK_SOURCES: SourceText[] = [
     name: 'Cobblemon',
     files: ['cobblemon'],
     text: { en: 'Stats, moves, abilities, evolutions, drops, spawns, items, berries with their pictures, and the battle system.', th: 'ค่าพลัง ท่า อบิลิตี้ การวิวัฒนาการ ของดรอป การเกิด ไอเทม เบอร์รี่และรูปเบอร์รี่ และระบบต่อสู้' },
-    pages: ['spawns', 'catching', 'fishing', 'ride', 'fossils', 'start', 'builds', 'moves', 'abilities', 'held', 'training', 'drops', 'food', 'shiny', 'breeding', 'evolution', 'items', 'berries', 'biomes', 'places'],
+    pages: ['spawns', 'catching', 'fishing', 'ride', 'fossils', 'start', 'builds', 'moves', 'abilities', 'held', 'training', 'drops', 'food', 'shiny', 'breeding', 'evolution', 'upgrade', 'items', 'berries', 'biomes', 'places'],
   },
   {
     name: 'COBBLEVERSE datapacks',
@@ -109,7 +109,7 @@ export const PACK_SOURCES: SourceText[] = [
     name: 'Mega Showdown + ZA Megas',
     files: ['megaShowdown', 'zaMega'],
     text: { en: 'Mega Evolution, Gigantamax, Z-Moves, Tera and their items.', th: 'ร่าง Mega, Gigantamax, Z-Move, Tera และไอเทมที่ใช้' },
-    pages: ['forms', 'abilities', 'builds', 'items', 'places'],
+    pages: ['forms', 'upgrade', 'abilities', 'builds', 'items', 'places'],
   },
   {
     name: 'LumyMon',

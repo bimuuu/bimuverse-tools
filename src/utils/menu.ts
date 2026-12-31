@@ -4,6 +4,7 @@ import {
   Bone,
   BookOpen,
   Cherry,
+  ChevronsUp,
   Coins,
   Compass,
   Crown,
@@ -52,6 +53,7 @@ export const MENU: { id: NavGroup; pages: MenuPage[] }[] = [
       { id: "shiny", icon: Star, activeClass: "bg-yellow-300" },
       { id: "breeding", icon: Egg, activeClass: "bg-orange-400" },
       { id: "evolution", icon: GitBranch, activeClass: "bg-cyan-400" },
+      { id: "upgrade", icon: ChevronsUp, activeClass: "bg-blue-300" },
     ],
   },
   {

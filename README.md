@@ -23,6 +23,7 @@ Use the search button to find any Pokémon, move, ability, item, place, trainer 
 | Legendary | Follow the steps to get each legendary: structures, items and summoning |
 | Shiny | Compare the ways to get a shiny and the chance of each |
 | Evolution | How each Pokémon evolves, where to get the items, and what an item can evolve |
+| Upgrade | Change the nature, IVs, ability, Tera type or Dynamax level of a Pokémon you already have: what to use, how many, and where to get it |
 | Breeding | Plan a pair for the IVs, nature, ability, egg moves or shiny you want |
 
 ### Battle

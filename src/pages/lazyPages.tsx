@@ -48,6 +48,7 @@ export const LegendaryPage = lazyPage('legendary', () => import('./LegendaryPage
 export const ShinyPage = lazyPage('shiny', () => import('./ShinyPage').then((m) => m.ShinyPage), () => merge(loadSpawns(), loadEvolutions()));
 export const BreedingPage = lazyPage('breeding', () => import('./BreedingPage').then((m) => m.BreedingPage), loadSpawns);
 export const EvolutionPage = lazyPage('evolution', () => import('./EvolutionPage').then((m) => m.EvolutionPage), loadSpawns);
+export const UpgradePage = lazyPage('upgrade', () => import('./UpgradePage').then((m) => m.UpgradePage), loadSpawns);
 export const CatchingPage = lazyPage('catching', () => import('./CatchingPage').then((m) => m.CatchingPage), loadSpawns);
 export const FishingPage = lazyPage('fishing', () => import('./FishingPage').then((m) => m.FishingPage), loadSpawns);
 export const RidePage = lazyPage('ride', () => import('./RidePage').then((m) => m.RidePage), loadSpawns);

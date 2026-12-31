@@ -40,6 +40,8 @@ import type {
   StatusMoveKind,
 } from "../types";
 import type { RarityLimit } from "../utils/teamAdvisor";
+import type { AbilityWish, UpgradeGoal } from '../utils/upgrade';
+import { DYNAMAX_LEVELS, POWER_SPOT_RANGE } from '../utils/upgradeRules';
 
 export interface Translations {
   appTitle: string;
@@ -62,6 +64,7 @@ export interface Translations {
   navShiny: string;
   navBreeding: string;
   navEvolution: string;
+  navUpgrade: string;
   navCatching: string;
   navRide: string;
   navFossils: string;
@@ -566,6 +569,45 @@ export interface Translations {
     toSpawns: string;
     toCatching: string;
     notes: string[];
+  };
+  upgrade: {
+    title: string;
+    subtitle: string;
+    goalsTitle: string;
+    /** Name and what it does. */
+    goals: Record<UpgradeGoal, [string, string]>;
+    clear: string;
+    raise: string;
+    lower: string;
+    neutral: string;
+    ivStat: string;
+    allStats: string;
+    ivValue: string;
+    ivMax: string;
+    ivZero: string;
+    abilityTitle: string;
+    abilities: Record<AbilityWish, string>;
+    teraTitle: string;
+    gmaxTitle: string;
+    gmaxMost: string;
+    gmaxList: string;
+    pickMore: string;
+    useThis: string;
+    resultTitle: string;
+    whereTitle: string;
+    battleTitle: string;
+    natureResult: (nature: string, up: string, down: string) => string;
+    natureNone: string;
+    /** No stat stands for all six. */
+    ivResult: (stat: string, value: number) => string;
+    abilityResults: Record<AbilityWish, string>;
+    teraResult: (type: string) => string;
+    dynamaxResult: string;
+    gmaxResult: string;
+    tips: Record<UpgradeGoal, string[]>;
+    moreTitle: string;
+    toEv: string;
+    toLevel: string;
   };
   fossilsPage: {
     title: string;
@@ -1158,6 +1200,8 @@ export interface Translations {
     ability: string;
     nature: string;
     natureNeutral: string;
+    /** Link to the item that changes the nature. */
+    natureMint: (nature: string) => string;
     evs: string;
     plans: Record<"fastAttack" | "bulkyAttack" | "physicalWall" | "specialWall", string>;
     statsAt: (level: number) => string;
@@ -1615,6 +1659,7 @@ const th: Translations = {
   navShiny: "หา Shiny",
   navBreeding: "ผสมพันธุ์",
   navEvolution: "วิวัฒนาการ",
+  navUpgrade: "อัปเกรด",
   navCatching: "จับโปเกม่อน",
   navRide: "ขี่โปเกม่อน",
   navFossils: "ชุบฟอสซิล",
@@ -2250,6 +2295,61 @@ const th: Translations = {
       "ระหว่างบิน: ลงกลางอากาศไม่ได้ ต้องร่อนลงพื้นก่อน",
       "ค่าสูงสุด: แต่ละตัวเพิ่มได้ไม่เท่ากัน และ Aprijuice ไม่ทำให้ค่าต่ำกว่าตอนเริ่มต้น",
     ],
+  },
+  upgrade: {
+    title: "อัปเกรดโปเกม่อน",
+    subtitle: "ปรับตัวที่มีอยู่ให้เก่งขึ้น ดูว่าต้องใช้อะไร กี่ชิ้น และหาจากไหน",
+    goalsTitle: "อยากแก้อะไร?",
+    goals: {
+      nature: ["นิสัย", "เพิ่มค่าหนึ่ง ลดอีกค่า"],
+      iv: ["IV", "ให้เต็ม 31 หรือเหลือ 0"],
+      ability: ["อบิลิตี้", "สลับ หรือใช้แบบซ่อน"],
+      tera: ["ธาตุ Tera", "เลือกธาตุตอน Tera"],
+      dynamax: ["Dynamax Level", "ให้ HP เยอะขึ้นตอนร่างใหญ่"],
+      gmax: ["Gigantamax", "ให้แปลงร่างพิเศษได้"],
+    },
+    clear: "เริ่มใหม่",
+    raise: "อยากเพิ่มค่าไหน",
+    lower: "ยอมลดค่าไหน",
+    neutral: "ไม่เพิ่มไม่ลด",
+    ivStat: "แก้ค่าไหน",
+    allStats: "ทั้ง 6 ค่า",
+    ivValue: "ให้เป็นเท่าไร",
+    ivMax: "31 (สูงสุด)",
+    ivZero: "0 (ต่ำสุด)",
+    abilityTitle: "อยากได้อบิลิตี้แบบไหน",
+    abilities: { other: "แบบธรรมดาอีกอัน", hidden: "แบบซ่อน", back: "จากแบบซ่อน กลับเป็นธรรมดา" },
+    teraTitle: "อยากให้เป็นธาตุไหน",
+    gmaxTitle: "ใช้กับตัวไหน",
+    gmaxMost: "ตัวอื่นทั้งหมด",
+    gmaxList: "ดูว่าตัวไหนมีร่าง Gigantamax",
+    pickMore: "เลือกด้านบนก่อน แล้วจะบอกว่าต้องใช้อะไร",
+    useThis: "ใช้",
+    resultTitle: "ผลที่ได้",
+    whereTitle: "หาจากไหน",
+    battleTitle: "ตอนสู้ต้องมี",
+    natureResult: (nature, up, down) => `ค่าพลังเป็นแบบนิสัย ${nature}: ${up} +10% และ${/^[A-Z]/.test(down) ? " " : ""}${down} −10%`,
+    natureNone: "ค่าพลังเป็นแบบนิสัย Serious: ไม่มีค่าไหนเพิ่มหรือลด",
+    ivResult: (stat, value) => (stat ? `IV ของ${/^[A-Z]/.test(stat) ? " " : ""}${stat}เป็น ${value}` : `IV ทั้ง 6 ค่าเป็น ${value}`),
+    abilityResults: {
+      other: "สลับไปเป็นอบิลิตี้ธรรมดาอีกอัน",
+      hidden: "เปลี่ยนเป็นอบิลิตี้ซ่อน",
+      back: "เปลี่ยนจากอบิลิตี้ซ่อนกลับเป็นแบบธรรมดา",
+    },
+    teraResult: (type) => `ธาตุ Tera เปลี่ยนเป็น${type === "Stellar" ? " " : "ธาตุ"}${type}`,
+    dynamaxResult: `ชิ้นละ 1 เลเวล ใช้ ${DYNAMAX_LEVELS} ชิ้นจาก 0 จนเต็ม`,
+    gmaxResult: "ตอน Dynamax จะกลายเป็นร่าง Gigantamax",
+    tips: {
+      nature: ["ใช้ได้ทุกเลเวล และเปลี่ยนใหม่ได้เรื่อย ๆ"],
+      iv: ["ใช้ได้ทุกเลเวล แต่ใช้ระหว่างสู้ไม่ได้", "ไม่ส่งต่อถึงลูก ถ้าจะผสมพันธุ์ต้องใช้ตัวที่ IV สูงมาแต่เกิด"],
+      ability: ["Ability Capsule ใช้ได้กับตัวที่มีอบิลิตี้ธรรมดา 2 แบบ", "Ability Patch ใช้ได้กับตัวที่มีอบิลิตี้ซ่อน"],
+      tera: ["ต้องเป็น Shard ธาตุเดียวกันครบทุกชิ้น", "Ogerpon กับ Terapagos เปลี่ยนไม่ได้"],
+      dynamax: [`Dynamax ได้เมื่อสู้ห่างจาก Power Spot ไม่เกิน ${POWER_SPOT_RANGE} บล็อก`, "Zacian, Zamazenta และ Eternatus ใช้ Dynamax ไม่ได้"],
+      gmax: ["อย่าป้อนซ้ำ: กินอีกครั้งจะกลับเป็นแบบเดิม", `แปลงร่างได้เมื่อสู้ห่างจาก Power Spot ไม่เกิน ${POWER_SPOT_RANGE} บล็อก`],
+    },
+    moreTitle: "อยากเก่งขึ้นแบบอื่น",
+    toEv: "ฝึก EV: ดูว่าต้องล้มกี่ตัว หรือใช้ไอเทมอะไร",
+    toLevel: "เพิ่มเลเวล: ดูว่าต้องใช้ลูกอมกี่เม็ด",
   },
   fossilsPage: {
     title: "ชุบฟอสซิล",
@@ -2954,6 +3054,7 @@ const th: Translations = {
     ability: "อบิลิตี้",
     nature: "นิสัย",
     natureNeutral: "ไม่เปลี่ยนค่าพลัง",
+    natureMint: (nature) => `เปลี่ยนด้วย ${nature} Mint`,
     evs: "นิสัยและ EV",
     plans: {
       fastAttack: "เน้นโจมตีก่อนและแรง",
@@ -3532,6 +3633,7 @@ const en: Translations = {
   navShiny: "Shiny",
   navBreeding: "Breeding",
   navEvolution: "Evolution",
+  navUpgrade: "Upgrade",
   navCatching: "Catching",
   navRide: "Ride",
   navFossils: "Fossils",
@@ -4162,6 +4264,61 @@ const en: Translations = {
       "In the air: You cannot get off while flying. Land first",
       "Highest value: It differs for each Pokémon. An Aprijuice never takes a stat below where it started",
     ],
+  },
+  upgrade: {
+    title: "Upgrade a Pokémon",
+    subtitle: "Improve one you already have: what to use, how many, and where to get it",
+    goalsTitle: "What do you want to change?",
+    goals: {
+      nature: ["Nature", "Raise one stat, lower another"],
+      iv: ["IVs", "Up to 31 or down to 0"],
+      ability: ["Ability", "Swap it, or get the hidden one"],
+      tera: ["Tera type", "Pick the type it turns into"],
+      dynamax: ["Dynamax Level", "More HP while Dynamaxed"],
+      gmax: ["Gigantamax", "Unlock the special form"],
+    },
+    clear: "Start over",
+    raise: "Which stat should go up?",
+    lower: "Which stat can go down?",
+    neutral: "No change",
+    ivStat: "Which stat?",
+    allStats: "All six",
+    ivValue: "Set it to",
+    ivMax: "31 (highest)",
+    ivZero: "0 (lowest)",
+    abilityTitle: "Which ability do you want?",
+    abilities: { other: "The other normal one", hidden: "The hidden one", back: "From hidden back to normal" },
+    teraTitle: "Which type should it be?",
+    gmaxTitle: "Which Pokémon is it for?",
+    gmaxMost: "Any other",
+    gmaxList: "See who has a Gigantamax form",
+    pickMore: "Choose above to see what you need",
+    useThis: "Use",
+    resultTitle: "What you get",
+    whereTitle: "Where to get it",
+    battleTitle: "Needed in battle",
+    natureResult: (nature, up, down) => `Stats of a${/^[AEIOU]/.test(nature) ? "n" : ""} ${nature} nature: ${up} +10%, ${down} −10%`,
+    natureNone: "Stats of a Serious nature: nothing goes up or down",
+    ivResult: (stat, value) => (stat ? `The ${stat} IV counts as ${value}` : `All six IVs count as ${value}`),
+    abilityResults: {
+      other: "Swaps to its other normal ability",
+      hidden: "Changes to its hidden ability",
+      back: "Changes from the hidden ability to a normal one",
+    },
+    teraResult: (type) => `Its Tera type becomes ${type}`,
+    dynamaxResult: `One level for each. It takes ${DYNAMAX_LEVELS} from level 0 to the top`,
+    gmaxResult: "It takes its Gigantamax form when it Dynamaxes",
+    tips: {
+      nature: ["Works at any level, and you can change it again"],
+      iv: ["Works at any level, but not during a battle", "Not passed on to eggs. For breeding, use a Pokémon born with high IVs"],
+      ability: ["Ability Capsule: only for Pokémon with two normal abilities", "Ability Patch: only for Pokémon with a hidden ability"],
+      tera: ["All the shards must be of the same type", "Ogerpon and Terapagos cannot change theirs"],
+      dynamax: [`Dynamax works within ${POWER_SPOT_RANGE} blocks of a Power Spot`, "Zacian, Zamazenta and Eternatus cannot Dynamax"],
+      gmax: ["Do not feed it twice: a second bowl turns it off again", `It works within ${POWER_SPOT_RANGE} blocks of a Power Spot`],
+    },
+    moreTitle: "Other ways to get stronger",
+    toEv: "EV training: how many to beat, or which items to use",
+    toLevel: "Leveling: how many candies it takes",
   },
   fossilsPage: {
     title: "Fossils",
@@ -4852,6 +5009,7 @@ const en: Translations = {
     ability: "Ability",
     nature: "Nature",
     natureNeutral: "no stat change",
+    natureMint: (nature) => `Change it with ${/^[AEIOU]/.test(nature) ? "an" : "a"} ${nature} Mint`,
     evs: "Nature & EVs",
     plans: {
       fastAttack: "Hit first and hard",

@@ -1,0 +1,62 @@
+import type { BaseStats, PokemonType } from '../types';
+import { STATS } from './breeding';
+import { NATURES, type Nature } from './damage';
+import { DYNAMAX_LEVELS, SHARDS_NEEDED } from './upgradeRules';
+
+export type UpgradeStat = Exclude<keyof BaseStats, 'bst'>;
+export type UpgradeGoal = 'nature' | 'iv' | 'ability' | 'tera' | 'dynamax' | 'gmax';
+export const UPGRADE_GOALS: UpgradeGoal[] = ['nature', 'iv', 'ability', 'tera', 'dynamax', 'gmax'];
+export const ABILITY_WISHES = ['other', 'hidden', 'back'] as const;
+export type AbilityWish = (typeof ABILITY_WISHES)[number];
+
+/** HP is never part of a nature. */
+export const NATURE_STATS = STATS.filter((s) => s !== 'hp') as UpgradeStat[];
+const CAPS: Record<string, string> = { hp: 'hp', atk: 'attack', def: 'defence', spa: 'special_attack', spd: 'special_defence', spe: 'speed' };
+
+export interface UpgradeChoice {
+  goal: UpgradeGoal | '';
+  /** Stats of the nature; "none" for one that changes nothing. */
+  up: string;
+  down: string;
+  stat: string;
+  zero: boolean;
+  wish: AbilityWish | '';
+  type: PokemonType | 'stellar' | '';
+  urshifu: boolean;
+}
+
+export interface UpgradeAnswer {
+  /** Item to use, and how many. */
+  item: string;
+  count: number;
+  /** Items a battle asks for on top. */
+  battle: string[];
+  nature?: string;
+}
+
+/** Mint that gives the stats of a nature; one does for all natures that change nothing. */
+export const getMint = ({ name, up }: Nature) => `cobblemon:${up ? name.toLowerCase() : 'serious'}_mint`;
+
+/** What to use; undefined while a choice is still open. */
+export function getUpgrade(c: UpgradeChoice): UpgradeAnswer | undefined {
+  const use = (item: string, count = 1, battle: string[] = []) => ({ item, count, battle });
+  switch (c.goal) {
+    case 'nature': {
+      if (c.up === 'none') return { ...use(getMint(NATURES.serious)), nature: 'Serious' };
+      const nature = Object.values(NATURES).find((n) => n.up && n.up === c.up && n.down === c.down);
+      return nature && { ...use(getMint(nature)), nature: nature.name };
+    }
+    case 'iv':
+      return use(`obc:bottle_cap_${CAPS[c.stat] ?? 'gold'}${c.zero ? '_withered' : ''}`);
+    case 'ability':
+      return c.wish ? use(c.wish === 'other' ? 'cobblemon:ability_capsule' : 'cobblemon:ability_patch') : undefined;
+    case 'tera':
+      return c.type ? use(`mega_showdown:${c.type}_tera_shard`, SHARDS_NEEDED, ['mega_showdown:tera_orb']) : undefined;
+    case 'dynamax':
+      return use('mega_showdown:dynamax_candy', DYNAMAX_LEVELS, ['mega_showdown:dynamax_band', 'mega_showdown:power_spot']);
+    case 'gmax':
+      return use(c.urshifu ? 'mega_showdown:sweet_max_soup' : 'mega_showdown:max_soup', 1, ['mega_showdown:dynamax_band', 'mega_showdown:power_spot']);
+    default:
+      return undefined;
+  }
+}

@@ -17,6 +17,7 @@ const KEYWORDS: Record<PageTab, string[]> = {
   shiny: ['shiny', 'shinies', 'shiny hunting', 'ชายนี่', 'ไชนี่', 'สีพิเศษ', 'หาshiny'],
   breeding: ['breed', 'breeding', 'egg', 'eggs', 'iv', 'ivs', 'nature', 'hatch', 'ditto', 'ผสมพันธุ์', 'ไข่', 'นิสัย', 'ฟักไข่'],
   evolution: ['evolve', 'evolution', 'evolves', 'evolution stone', 'วิวัฒนาการ', 'พัฒนาร่าง', 'หินวิวัฒนาการ'],
+  upgrade: ['upgrade', 'improve', 'nature', 'mint', 'mints', 'change nature', 'max iv', 'perfect iv', 'bottle cap', 'bottle caps', 'hyper training', 'change ability', 'tera type', 'tera shard', 'change tera', 'dynamax level', 'dynamax candy', 'max soup', 'อัปเกรด', 'อัพเกรด', 'เปลี่ยนนิสัย', 'นิสัย', 'มินต์', 'iv เต็ม', 'ไอวีเต็ม', 'เปลี่ยนอบิลิตี้', 'เปลี่ยนเทรา', 'เทรา'],
   start: ['start', 'starter', 'starters', 'guide', 'beginner', 'new player', 'first day', 'how to play', 'เริ่มเล่น', 'เริ่มต้น', 'ตัวเริ่มต้น', 'มือใหม่', 'วันแรก'],
   journey: ['journey', 'progress', 'gym', 'gyms', 'badge', 'level cap', 'เส้นทาง', 'ยิม', 'เข็มกลัด', 'เพดานเลเวล'],
   builds: ['build', 'builds', 'team', 'moveset', 'set', 'sets', 'จัดเซ็ต', 'จัดทีม', 'เซ็ต', 'ทีม'],
