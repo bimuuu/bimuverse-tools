@@ -1,25 +1,26 @@
 import React, { useDeferredValue, useMemo, useState } from 'react';
 import { ArrowLeftRight, Bomb, CloudSun, Flame, Heart, Moon, Search, Shield, Skull, TrendingDown, TrendingUp, X, Zap, ZapOff, type LucideIcon } from 'lucide-react';
-import type { BreedingSelection, Language, MoveCategory, MoveGoal, PokemonType, SpawnEntry } from '../types';
+import type { BreedingSelection, Language, MoveCategory, MoveGoal, MoveInfo, PokemonType, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { getThaiEffect } from '../utils/battleTerms';
-import { getMoveOrder, MOVE_GOALS, MOVE_ORDERS, type MoveOrder } from '../utils/moves';
+import { getMoveOrder, MOVE_GOALS, MOVE_ORDERS, MOVE_SORTS, type MoveOrder, type MoveSort } from '../utils/moves';
 import { useFilter } from '../utils/pageFilters';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
 import { useBattleData, useMoves } from '../utils/pokemonDetails';
 import { hasThai, matchPokemon } from '../utils/searchName';
 import { ALL_TYPES } from '../utils/typeEffectiveness';
 import { TYPE_LOOKS } from '../components/cardLooks';
-import { FilterSelect } from '../components/FilterSelect';
+import { FilterToggle } from '../components/FilterToggle';
 import { Modal } from '../components/Modal';
 import { MoveDetail } from '../components/moves/MoveDetail';
-import { MoveNumbers } from '../components/moves/MoveNumbers';
+import { MoveBoxes, MoveKind } from '../components/moves/MoveNumbers';
 import { PriorityBadge } from '../components/moves/PriorityBadge';
 import { PageNotes } from '../components/PageNotes';
 import { ClearButton } from '../components/ClearButton';
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
+import { TypeButtons } from '../components/TypeButtons';
 
 interface MovesPageProps {
   spawns: SpawnEntry[];
@@ -84,6 +85,8 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
   const [type, setType] = useFilter<PokemonType>('moves', 'type', ALL_TYPES);
   const [category, setCategory] = useFilter<MoveCategory>('moves', 'category', CATEGORIES);
   const [order, setOrder] = useFilter<MoveOrder>('moves', 'priority', MOVE_ORDERS);
+  const [sort, setSort] = useFilter<MoveSort>('moves', 'sort', MOVE_SORTS);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [visible, setVisible] = useState(SHOWN);
   const text = useDeferredValue(query).trim();
   const filtered = Boolean(query || goal || type || category || order);
@@ -91,21 +94,25 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
   const list = useMemo(() => {
     if (!moves.data || !battle.data) return [];
     const infos = battle.data.moves;
+    // Moves that never miss are the most accurate; those without a target have no accuracy at all.
+    const by = ({ move, info }: { move: { count: number }; info: MoveInfo }) =>
+      sort === 'power' ? (info.power ?? 0) : sort === 'accuracy' ? (info.accuracy ?? (info.category === 'status' ? 0 : 101)) : sort === 'learners' ? move.count : 0;
     return Object.entries(moves.data.moves)
       .map(([id, move]) => ({ id, move, info: infos[id], chance: goal ? (move.goals?.[goal] ?? 0) : 100, rank: text ? matchPokemon({ name: infos[id].name, th: move.th }, text) : 0 }))
       .filter((m) => m.chance > 0 && m.rank >= 0 && (!type || m.info.type === type) && (!category || m.info.category === category) && (!order || getMoveOrder(m.info.priority) === order))
       .sort(
         (a, b) =>
+          by(b) - by(a) ||
           a.rank - b.rank ||
           b.chance - a.chance ||
           // The most extreme come first.
           (order ? Math.abs(b.info.priority ?? 0) - Math.abs(a.info.priority ?? 0) : 0) ||
           // Without a wish, the moves that most Pokémon can use come first.
-          (goal || type || category || order ? (b.info.power ?? 0) - (a.info.power ?? 0) : 0) ||
+          (goal || type || category || order || sort ? (b.info.power ?? 0) - (a.info.power ?? 0) : 0) ||
           b.move.count - a.move.count ||
           a.info.name.localeCompare(b.info.name),
       );
-  }, [moves.data, battle.data, goal, type, category, order, text]);
+  }, [moves.data, battle.data, goal, type, category, order, sort, text]);
 
   const change = (set: () => void) => {
     set();
@@ -184,12 +191,27 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
           })}
         </div>
 
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="sm:col-span-2 lg:col-span-1">
-            <FilterSelect id="move-type" label={x.moveType} value={type} onChange={(value) => change(() => setType(value as PokemonType | ''))} options={ALL_TYPES.map((v) => ({ value: v, label: t.typeNames[v] }))} allLabel={t.moveAllTypes} accent="emerald" />
+        <div className="mt-3 sm:hidden">
+          <FilterToggle open={filtersOpen} onToggle={() => setFiltersOpen(!filtersOpen)} count={[type, category, order].filter(Boolean).length} controls="move-filters" t={t} />
+        </div>
+        <div id="move-filters" className={`mt-4 flex-col gap-3 sm:flex ${filtersOpen ? 'flex' : 'hidden'}`}>
+          <div>
+            <p aria-hidden className="mb-1.5 text-sm font-bold text-white">
+              {x.moveType}
+            </p>
+            <TypeButtons
+              selected={type ? [type] : []}
+              onToggle={(value) => change(() => setType(type === value ? '' : value))}
+              label={x.moveType}
+              stacked
+              className="grid-cols-3 md:grid-cols-6 lg:grid-cols-9 xl:grid-cols-[repeat(18,minmax(0,1fr))]"
+              t={t}
+            />
           </div>
-          <Choice label={t.moveCategoryLabel} value={category} options={CATEGORIES} names={t.moveCategories} onChange={(value) => change(() => setCategory(value))} t={t} />
-          <Choice label={t.movePriorityLabel} value={order} options={MOVE_ORDERS} names={t.moveOrders} onChange={(value) => change(() => setOrder(value))} t={t} />
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <Choice label={t.moveCategoryLabel} value={category} options={CATEGORIES} names={t.moveCategories} onChange={(value) => change(() => setCategory(value))} t={t} />
+            <Choice label={t.movePriorityLabel} value={order} options={MOVE_ORDERS} names={t.moveOrders} onChange={(value) => change(() => setOrder(value))} t={t} />
+          </div>
         </div>
       </Panel>
 
@@ -199,42 +221,61 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
         <div role="status" aria-label={t.detailsLoading} className="mt-4 h-96 animate-pulse rounded-2xl bg-slate-800/60" />
       ) : (
         <>
-          <div className="mb-3 mt-4 flex min-h-10 items-center justify-between gap-2">
+          <div className="mb-3 mt-4 flex min-h-10 flex-wrap items-center justify-between gap-x-4 gap-y-2">
             <p role="status" className="text-sm text-slate-300">
               {t.movesCount(list.length)}
             </p>
             {filtered && (
               <ClearButton onClick={clear}>{x.clear}</ClearButton>
             )}
+            <div role="group" aria-label={x.sortLabel} className="flex w-full flex-wrap items-center gap-1.5 md:ml-auto md:w-auto">
+              <span className="mr-1 text-xs text-slate-400">{x.sortLabel}</span>
+              {(['', ...MOVE_SORTS] as const).map((o) => (
+                <button
+                  key={o}
+                  type="button"
+                  aria-pressed={sort === o}
+                  onClick={() => change(() => setSort(o))}
+                  className={`min-h-10 rounded-lg border px-2.5 text-xs font-semibold cursor-pointer sm:min-h-9 sm:px-3 ${
+                    sort === o ? 'border-green-400 bg-green-400 text-slate-950' : 'border-slate-700 bg-slate-950/60 text-slate-300 hover:border-slate-500 hover:text-white'
+                  }`}
+                >
+                  {x.sorts[o]}
+                </button>
+              ))}
+            </div>
           </div>
           {list.length === 0 && <NoResults query={text} title={x.noMoves} t={t} />}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {list.slice(0, visible).map(({ id, move, info, chance }) => {
-              const { icon: TypeIcon, mark } = TYPE_LOOKS[info.type];
+              const { icon: TypeIcon, tile } = TYPE_LOOKS[info.type];
               return (
                 <Panel
                   as="button"
                   key={id}
                   type="button"
                   onClick={() => onSelect(id)}
-                  className="flex flex-col text-left transition-colors hover:border-green-400/60 hover:bg-slate-900 cursor-pointer"
+                  className="flex flex-col gap-2.5 text-left transition-colors hover:border-green-400/60 hover:bg-slate-900 cursor-pointer"
                 >
-                  <span className="flex w-full items-center gap-2.5">
-                    <span aria-hidden className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-800 ${mark}`}>
-                      <TypeIcon className="h-5 w-5" />
+                  <span className="flex w-full flex-wrap items-center gap-x-2.5 gap-y-1.5">
+                    <span aria-hidden className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-slate-950 ${tile}`}>
+                      <TypeIcon className="h-6 w-6" />
                     </span>
-                    <span className="min-w-0 flex-1">
+                    <span className="min-w-24 flex-1">
                       <span className="block text-base font-bold leading-tight text-white">{info.name}</span>
                       {hasThai(text) && move.th && <span className="block text-xs text-slate-400">{move.th}</span>}
+                      <span className="mt-1 block">
+                        <MoveKind info={info} t={t} />
+                      </span>
                     </span>
-                    <span className="flex shrink-0 flex-col items-end gap-1">
+                    <span className="ml-auto flex shrink-0 flex-col items-end gap-1">
                       <PriorityBadge priority={info.priority} t={t} />
                       {chance < 100 && <span className="rounded-lg bg-green-400/15 px-2 py-0.5 text-xs font-bold text-green-200">{x.chance(Math.round(chance))}</span>}
                     </span>
                   </span>
-                  <MoveNumbers info={info} className="mt-2" t={t} />
-                  <span className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-300">{(lang === 'th' && getThaiEffect('move', id)) || info.desc}</span>
-                  <span className="mt-auto pt-3 text-xs font-semibold text-green-200">{x.learners(move.count)}</span>
+                  <MoveBoxes info={info} t={t} />
+                  <span className="line-clamp-2 min-h-11 text-sm leading-relaxed text-slate-300">{(lang === 'th' && getThaiEffect('move', id)) || info.desc}</span>
+                  <span className="mt-auto text-xs font-semibold text-green-200">{x.learners(move.count)}</span>
                 </Panel>
               );
             })}

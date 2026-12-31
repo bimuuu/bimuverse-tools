@@ -3,7 +3,7 @@ import type { ShinyMethodId } from "../utils/shiny";
 import type { CatchTipId } from "../utils/catching";
 import type { RideStat, RideWay, SearchKind, BaseStats, BallNeed, BerryUse, CatchCondition, CatchHp, CatchStatus, DropsData, DropTableEntry, MoneyCalc, MoneyView, PlaceArea, PlaceWant } from "../types";
 import type { BaitGroup, Water } from "../utils/fishing";
-import type { LearnBy, MoveOrder } from "../utils/moves";
+import type { LearnBy, MoveOrder, MoveSort } from "../utils/moves";
 import type { AbilitySlot, AbilityWayId, WorldEffect } from "../utils/abilities";
 import type { FishingView } from "../types";
 import type { SellGroup } from "../utils/money";
@@ -259,32 +259,22 @@ export interface Translations {
   teamMembers: (count: number) => string;
 
   // Type Chart Page
-  typeChartTitle: string;
-  typeChartSubtitle: string;
-  dualCalcTitle: string;
-  dualCalcSubtitle: string;
-  calcModeDefense: string;
-  calcModeOffense: string;
-  offenseCalcTitle: string;
-  offenseCalcSubtitle: string;
-  quickPokemonSearchPlaceholder: string;
   quickPokemonNoMatch: string;
-  quickPokemonSelectedLabel: string;
+  typeChart: {
+    title: string;
+    subtitle: string;
+    pokemon: string;
+    clear: string;
+    none: string;
+    find: string;
+    typeOf: (type: string) => string;
+    zero: string;
+    zeroHint: string;
+    neutral: (count: number) => string;
+  } & Record<"defense" | "offense", { view: string; viewHint: string; pick: string; strong: string; strongHint: string; weak: string; weakHint: string }>;
   openMatrixBtn: string;
   primaryTypeLabel: string;
   secondaryTypeLabel: string;
-  noneOption: string;
-  clearTypes: string;
-  tierQuadWeak: string;
-  tierWeak: string;
-  tierNeutral: string;
-  tierResist: string;
-  tierQuadResist: string;
-  tierImmune: string;
-  tierSuperEffective: string;
-  tierNotVeryEffective: string;
-  tierNoEffect: string;
-  noTypesInTier: string;
   matrixTitle: string;
   matrixSubtitle: string;
   matrixAxisAtk: string;
@@ -616,6 +606,7 @@ export interface Translations {
     count: (count: number) => string;
     none: string;
     slots: Record<AbilitySlot, string>;
+    owners: (count: number) => string;
     slotLabel: string;
     worldBadge: string;
     worldTitle: string;
@@ -652,6 +643,8 @@ export interface Translations {
     chance: (percent: number) => string;
     learners: (count: number) => string;
     neverMisses: string;
+    sortLabel: string;
+    sorts: Record<MoveSort | "", string>;
     howTitle: string;
     easiest: string;
     otherWays: (count: number) => string;
@@ -1793,35 +1786,24 @@ const th: Translations = {
   noTeamData: "ไม่มีข้อมูลทีมสำหรับเทรนเนอร์นี้",
   teamMembers: (count) => `${count} ตัว`,
 
-  typeChartTitle: "ตารางธาตุ & วิเคราะห์ธาตุผสม",
-  typeChartSubtitle:
-    "คำนวณความแพ้ทาง-ต้านทางของธาตุเดี่ยว/ธาตุคู่ และตรวจสอบตารางธาตุ 18×18 มาตรฐาน",
-  dualCalcTitle: "ตัวช่วยคำนวณธาตุคู่ (ฝ่ายรับ)",
-  dualCalcSubtitle:
-    "เลือก 1 หรือ 2 ธาตุ แล้วคลิกป้ายธาตุในผลลัพธ์เพื่อไปค้นหาโปเกม่อนธาตุนั้นในหน้าคลังโปเกม่อน",
-  calcModeDefense: "ฝ่ายรับ",
-  calcModeOffense: "ฝ่ายบุก",
-  offenseCalcTitle: "ตัวช่วยคำนวณธาตุ (ฝ่ายบุก)",
-  offenseCalcSubtitle:
-    "เลือก 1 ธาตุ (ธาตุท่าโจมตี) เพื่อดูว่าโจมตีธาตุไหน ×2 / ×1 / ×0.5 / ×0 แล้วคลิกป้ายธาตุเพื่อไปค้นหาในหน้าคลังโปเกม่อน",
-  quickPokemonSearchPlaceholder: "ค้นหาเฉพาะโปเกม่อน (เช่น Garchomp)",
   quickPokemonNoMatch: "ไม่พบโปเกม่อนที่ค้นหา",
-  quickPokemonSelectedLabel: "เลือกจาก",
+  typeChart: {
+    title: "ตารางธาตุ",
+    subtitle: "ดูว่าธาตุไหนแพ้อะไร และท่าธาตุไหนตีแรง",
+    pokemon: "ค้นจากชื่อโปเกม่อน",
+    clear: "ล้างที่เลือก",
+    none: "ไม่มี",
+    find: "หาตัวในคลัง",
+    typeOf: (type) => `ธาตุ${type}`,
+    zero: "ไม่เข้า",
+    zeroHint: "ไม่โดนเลย",
+    neutral: (count) => `โดนปกติ ${count} ธาตุ`,
+    defense: { view: "แพ้ธาตุอะไร", viewHint: "เลือก 1–2 ธาตุ หรือค้นชื่อโปเกม่อน", pick: "เลือก 1–2 ธาตุ", strong: "แพ้", strongHint: "โดนธาตุเหล่านี้ตีแล้วเจ็บ", weak: "ต้าน", weakHint: "โดนธาตุเหล่านี้ตีแล้วเจ็บน้อย" },
+    offense: { view: "ตีธาตุไหนแรง", viewHint: "เลือกธาตุของท่าที่จะใช้", pick: "เลือกธาตุของท่า", strong: "ตีแรง", strongHint: "ใช้ตีธาตุเหล่านี้แล้วแรงขึ้น", weak: "ตีเบา", weakHint: "ธาตุเหล่านี้ต้านได้" },
+  },
   openMatrixBtn: "ดูตารางรวม",
   primaryTypeLabel: "ธาตุหลัก",
   secondaryTypeLabel: "ธาตุรอง (ถ้ามี)",
-  noneOption: "ไม่มี",
-  clearTypes: "ล้างการเลือก",
-  tierQuadWeak: "แพ้หนัก (×4)",
-  tierWeak: "แพ้ (×2)",
-  tierNeutral: "ปกติ (×1)",
-  tierResist: "ต้าน (×0.5)",
-  tierQuadResist: "ต้านหนัก (×0.25)",
-  tierImmune: "ไม่เข้า (×0)",
-  tierSuperEffective: "ชนะทาง (×2)",
-  tierNotVeryEffective: "ต้าน (×0.5)",
-  tierNoEffect: "ไม่เข้า (×0)",
-  noTypesInTier: "ไม่มี",
   matrixTitle: "ตารางธาตุรวม 18×18",
   matrixSubtitle:
     "แถวแนวนอน = ธาตุโจมตี · คอลัมน์แนวตั้ง = ธาตุป้องกัน (เลื่อนแนวนอนได้บนมือถือ)",
@@ -2218,6 +2200,7 @@ const th: Translations = {
     count: (count) => `${count} อบิลิตี้`,
     none: "ไม่พบอบิลิตี้ที่ตรงกับที่เลือก ลองล้างตัวกรอง",
     slots: { normal: "ปกติ", hidden: "ซ่อน", special: "ร่างพิเศษ" },
+    owners: (count) => `มี ${count} ตัว`,
     slotLabel: "ชนิดของอบิลิตี้",
     worldBadge: "มีผลนอกการต่อสู้",
     worldTitle: "ผลนอกการต่อสู้",
@@ -2264,6 +2247,8 @@ const th: Translations = {
     chance: (percent) => `โอกาส ${percent}%`,
     learners: (count) => `เรียนได้ ${count.toLocaleString("en-US")} ตัว`,
     neverMisses: "ไม่พลาด",
+    sortLabel: "เรียงตาม",
+    sorts: { "": "แนะนำ", power: "แรง", accuracy: "แม่น", learners: "เรียนได้มาก" },
     howTitle: "สอนอย่างไร",
     easiest: "ง่ายที่สุด",
     otherWays: (count) => `วิธีอื่น (${count})`,
@@ -3577,35 +3562,24 @@ const en: Translations = {
   noTeamData: "No team data available for this trainer",
   teamMembers: (count) => `${count} Pokémon`,
 
-  typeChartTitle: "Type Chart & Dual-Type Analyzer",
-  typeChartSubtitle:
-    "Analyze single or dual-type defensive matchups and view the standard 18×18 effectiveness matrix",
-  dualCalcTitle: "Dual-Type Calculator (Defensive)",
-  dualCalcSubtitle:
-    "Pick 1 or 2 types, then click any result badge to find Pokémon of that type in Spawn Lookup",
-  calcModeDefense: "Defense",
-  calcModeOffense: "Offense",
-  offenseCalcTitle: "Type Calculator (Offensive)",
-  offenseCalcSubtitle:
-    "Pick 1 attacking type to see ×2 / ×1 / ×0.5 / ×0 matchups, then click any badge to find Pokémon in Spawn Lookup",
-  quickPokemonSearchPlaceholder: "Search Pokémon only (e.g. Garchomp)",
   quickPokemonNoMatch: "No matching Pokémon",
-  quickPokemonSelectedLabel: "Selected from",
+  typeChart: {
+    title: "Type Chart",
+    subtitle: "See what a type is weak to, and what a move hits hard",
+    pokemon: "Search by Pokémon",
+    clear: "Clear",
+    none: "None",
+    find: "Find Pokémon",
+    typeOf: (type) => `${type} type`,
+    zero: "No effect",
+    zeroHint: "Takes no damage",
+    neutral: (count) => `Normal damage: ${count} types`,
+    defense: { view: "Weaknesses", viewHint: "Pick 1–2 types or search a Pokémon", pick: "Pick 1–2 types", strong: "Weak to", strongHint: "These types hit it hard", weak: "Resists", weakHint: "These types do less damage" },
+    offense: { view: "Best targets", viewHint: "Pick the type of the move", pick: "Pick the type of the move", strong: "Strong against", strongHint: "It hits these types hard", weak: "Weak against", weakHint: "These types resist it" },
+  },
   openMatrixBtn: "Full Chart",
   primaryTypeLabel: "Primary Type",
   secondaryTypeLabel: "Secondary Type (Optional)",
-  noneOption: "None",
-  clearTypes: "Clear",
-  tierQuadWeak: "Quad Weak (×4)",
-  tierWeak: "Weak (×2)",
-  tierNeutral: "Neutral (×1)",
-  tierResist: "Resists (×0.5)",
-  tierQuadResist: "Quad Resists (×0.25)",
-  tierImmune: "Immune (×0)",
-  tierSuperEffective: "Super Effective (×2)",
-  tierNotVeryEffective: "Not Very Effective (×0.5)",
-  tierNoEffect: "No Effect (×0)",
-  noTypesInTier: "None",
   matrixTitle: "18×18 Type Effectiveness Matrix",
   matrixSubtitle:
     "Rows = Attacking type · Columns = Defending type (scroll horizontally on mobile)",
@@ -4002,6 +3976,7 @@ const en: Translations = {
     count: (count) => `${count} ${count === 1 ? "ability" : "abilities"}`,
     none: "No abilities match. Try clearing the filters",
     slots: { normal: "Normal", hidden: "Hidden", special: "Special form" },
+    owners: (count) => `${count} Pokémon`,
     slotLabel: "Kind of ability",
     worldBadge: "Works outside battle",
     worldTitle: "Outside battle",
@@ -4048,6 +4023,8 @@ const en: Translations = {
     chance: (percent) => `${percent}% chance`,
     learners: (count) => `${count.toLocaleString("en-US")} Pokémon can learn it`,
     neverMisses: "Always hits",
+    sortLabel: "Sort by",
+    sorts: { "": "Suggested", power: "Power", accuracy: "Accuracy", learners: "Most learners" },
     howTitle: "How to teach it",
     easiest: "Easiest",
     otherWays: (count) => `Other ways (${count})`,

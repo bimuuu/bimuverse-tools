@@ -14,11 +14,11 @@ const FILTERS: Partial<Record<PageTab, string[]>> = {
   biomes: ['q', 'area'],
   places: ['q', 'area', 'want'],
   berries: ['q', 'use'],
-  moves: ['q', 'goal', 'type', 'category', 'priority'],
+  moves: ['q', 'goal', 'type', 'category', 'priority', 'sort'],
   abilities: ['q', 'goal'],
   ride: ['q', 'way', 'easy', 'group', 'sort'],
   fossils: ['view', 'have'],
-  'type-chart': ['types', 'mode'],
+  'type-chart': ['types', 'mode', 'from'],
 };
 
 export function readFilters(tab: PageTab, params: URLSearchParams): Record<string, string> {

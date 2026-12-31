@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import { RotateCcw, Shield, Swords, Grid3X3, Search, X } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { ChevronDown, Compass, Grid3X3, Shield, Swords, X } from "lucide-react";
 import type { PokemonType, SpawnEntry } from "../types";
 import type { Translations } from "../i18n/translations";
 import {
@@ -9,12 +9,15 @@ import {
   getOffensiveMatchupTiers,
   getMatchupMultiplier,
 } from "../utils/typeEffectiveness";
-import { PokemonSprite, TypeBadge } from "../components/TypeBadge";
-import { matchPokemon } from "../utils/searchName";
 import { useFilter } from "../utils/pageFilters";
 import { BackToClose } from "../utils/pageHistory";
+import { PokemonPicker } from "../components/builds/PokemonPicker";
+import { TYPE_LOOKS } from "../components/cardLooks";
+import { ClearButton } from "../components/ClearButton";
 import { PageHeader } from "../components/PageHeader";
 import { Panel } from "../components/Panel";
+import { PokemonBanner } from "../components/pokemon/PokemonBanner";
+import { TypeButtons } from "../components/TypeButtons";
 
 interface TypeChartPageProps {
   spawns: SpawnEntry[];
@@ -23,6 +26,12 @@ interface TypeChartPageProps {
 }
 
 type CalcMode = "defense" | "offense";
+type Hit = [type: PokemonType, times: string];
+
+const VIEWS = [
+  ["defense", Shield],
+  ["offense", Swords],
+] as const;
 
 const SHORT_LABEL: Record<PokemonType, string> = {
   normal: "NOR",
@@ -45,67 +54,54 @@ const SHORT_LABEL: Record<PokemonType, string> = {
   fairy: "FAI",
 };
 
-const TYPE_DOT_COLORS: Record<PokemonType, string> = {
-  normal: "bg-stone-400",
-  fire: "bg-orange-400",
-  water: "bg-sky-400",
-  electric: "bg-yellow-400",
-  grass: "bg-emerald-400",
-  ice: "bg-cyan-300",
-  fighting: "bg-red-500",
-  poison: "bg-purple-400",
-  ground: "bg-amber-500",
-  flying: "bg-indigo-300",
-  psychic: "bg-pink-400",
-  bug: "bg-lime-400",
-  rock: "bg-yellow-600",
-  ghost: "bg-violet-400",
-  dragon: "bg-indigo-500",
-  dark: "bg-zinc-400",
-  steel: "bg-slate-300",
-  fairy: "bg-rose-300",
+/** A type in its colour with how hard it hits. */
+const HitTile: React.FC<{ hit: Hit; big?: boolean; t: Translations }> = ({ hit: [type, times], big, t }) => {
+  const { icon: Icon, tile } = TYPE_LOOKS[type];
+  return (
+    <li className={`inline-flex items-center gap-1.5 rounded-xl font-extrabold text-slate-950 ${tile} ${big ? "min-h-11 px-3 text-base" : "min-h-9 px-2.5 text-sm"}`}>
+      <Icon aria-hidden className={big ? "h-5 w-5" : "h-4 w-4"} />
+      {t.typeNames[type]}
+      {times && <span className={`rounded-md px-1.5 py-0.5 text-xs text-white ${times === "×4" ? "bg-red-700" : "bg-slate-950/80"}`}>{times}</span>}
+    </li>
+  );
 };
 
-export const TypeChartPage: React.FC<TypeChartPageProps> = ({
-  spawns,
-  onJumpToSpawnType,
-  t,
-}) => {
+/** Types that are hit alike, under one heading. */
+const HitBox: React.FC<{ title: string; hint: string; hits: Hit[]; tone: string; big?: boolean; children?: React.ReactNode; t: Translations }> = ({ title, hint, hits, tone, big, children, t }) => (
+  <section className={`rounded-2xl border-2 p-3.5 ${tone}`}>
+    <h3 className={`font-extrabold text-white ${big ? "text-lg" : "text-base"}`}>{title}</h3>
+    <p className="text-xs text-slate-300">{hint}</p>
+    {hits.length > 0 ? (
+      <ul className="mt-2.5 flex flex-wrap gap-2">
+        {hits.map((hit) => (
+          <HitTile key={hit[0]} hit={hit} big={big} t={t} />
+        ))}
+      </ul>
+    ) : (
+      <p className="mt-2.5 text-sm font-semibold text-slate-300">{t.typeChart.none}</p>
+    )}
+    {children}
+  </section>
+);
+
+const WEAK = "border-rose-400/60 bg-rose-500/10";
+const GOOD = "border-emerald-400/50 bg-emerald-500/10";
+const ZERO = "border-slate-600 bg-slate-800/50";
+
+export const TypeChartPage: React.FC<TypeChartPageProps> = ({ spawns, onJumpToSpawnType, t }) => {
+  const x = t.typeChart;
   const [modeFilter, setModeFilter] = useFilter("type-chart", "mode", ["offense"]);
   const mode: CalcMode = modeFilter || "defense";
-  const setMode = (next: CalcMode) => setModeFilter(next === "offense" ? next : "");
+  const defense = mode === "defense";
   const [typesFilter, setTypesFilter] = useFilter("type-chart", "types");
-  const selectedTypes = useMemo(
-    () =>
-      [...new Set(typesFilter.split(","))]
-        .filter((x): x is PokemonType => ALL_TYPES.includes(x as PokemonType))
-        .slice(0, mode === "offense" ? 1 : 2),
-    [typesFilter, mode],
-  );
-  const setSelectedTypes = (next: PokemonType[] | ((prev: PokemonType[]) => PokemonType[])) =>
-    setTypesFilter((typeof next === "function" ? next(selectedTypes) : next).join(","));
-  const [selectedPokemon, setSelectedPokemon] = useState<SpawnEntry | null>(
-    null,
-  );
-  const [query, setQuery] = useState("");
-  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [from, setFrom] = useFilter("type-chart", "from");
   const [matrixOpen, setMatrixOpen] = useState(false);
-  const searchWrapRef = useRef<HTMLDivElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
 
-  // Close Pokémon dropdown on outside click
-  useEffect(() => {
-    if (!dropdownOpen) return;
-    const handlePointerDown = (e: PointerEvent) => {
-      if (
-        searchWrapRef.current &&
-        !searchWrapRef.current.contains(e.target as Node)
-      ) {
-        setDropdownOpen(false);
-      }
-    };
-    document.addEventListener("pointerdown", handlePointerDown);
-    return () => document.removeEventListener("pointerdown", handlePointerDown);
-  }, [dropdownOpen]);
+  const types = [...new Set(typesFilter.split(","))]
+    .filter((type): type is PokemonType => ALL_TYPES.includes(type as PokemonType))
+    .slice(0, defense ? 2 : 1);
+  const pokemon = defense && from ? spawns.find((s) => String(s.dexId) === from && s.types.join() === types.join()) : undefined;
 
   // Close matrix modal on Escape
   useEffect(() => {
@@ -117,432 +113,164 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [matrixOpen]);
 
-  const matchedPokemon = useMemo(() => {
-    const q = query.trim();
-    if (!q) return [];
-    return spawns
-      .map((s) => ({ s, rank: matchPokemon(s, q) }))
-      .filter(({ rank }) => rank >= 0)
-      .sort((a, b) => a.rank - b.rank)
-      .slice(0, 8)
-      .map(({ s }) => s);
-  }, [spawns, query]);
-
-  const handleModeChange = (nextMode: CalcMode) => {
-    setMode(nextMode);
-    if (nextMode === "offense") {
-      setSelectedPokemon(null);
-      setSelectedTypes((prev) => (prev.length > 0 ? [prev[0]] : []));
-    }
+  const select = (next: PokemonType[], dexId?: number) => {
+    setTypesFilter(next.join(","));
+    setFrom(dexId ? String(dexId) : "");
   };
+  // One more than fits takes the place of the oldest.
+  const toggle = (type: PokemonType) => select(types.includes(type) ? types.filter((other) => other !== type) : [...types, type].slice(defense ? -2 : -1));
 
-  const toggleType = (type: PokemonType) => {
-    setSelectedPokemon(null);
-    if (mode === "offense") {
-      setSelectedTypes((prev) => (prev[0] === type ? [] : [type]));
-      return;
-    }
-    setSelectedTypes((prev) => {
-      if (prev.includes(type)) {
-        return prev.filter((item) => item !== type);
-      }
-      if (prev.length >= 2) {
-        return prev;
-      }
-      return [...prev, type];
-    });
-  };
-
-  const handleSelectPokemon = (mon: SpawnEntry) => {
-    setMode("defense");
-    setSelectedTypes(mon.types.slice(0, 2));
-    setSelectedPokemon(mon);
-    setQuery(mon.name);
-    setDropdownOpen(false);
-  };
-
-  const handleClearQuery = () => {
-    setQuery("");
-    setSelectedPokemon(null);
-    setDropdownOpen(false);
-  };
-
-  const handleReset = () => {
-    setSelectedTypes([]);
-    setSelectedPokemon(null);
-    setQuery("");
-    setDropdownOpen(false);
-  };
-
-  const defenseTiers = useMemo(
-    () => getDefensiveMatchupTiers(selectedTypes),
-    [selectedTypes],
-  );
-
-  const offenseTiers = useMemo(
-    () => getOffensiveMatchupTiers(selectedTypes[0] || null),
-    [selectedTypes],
-  );
-
-  const tierRows: {
-    key: string;
-    label: string;
-    types: PokemonType[];
-    borderClass: string;
-    bgClass: string;
-    textClass: string;
-  }[] =
-    mode === "defense"
-      ? [
-          {
-            key: "quadWeak",
-            label: t.tierQuadWeak,
-            types: defenseTiers.quadWeak,
-            borderClass: "border-rose-500/40",
-            bgClass: "bg-rose-950/30",
-            textClass: "text-rose-300",
-          },
-          {
-            key: "weak",
-            label: t.tierWeak,
-            types: defenseTiers.weak,
-            borderClass: "border-orange-500/35",
-            bgClass: "bg-orange-950/25",
-            textClass: "text-orange-300",
-          },
-          {
-            key: "neutral",
-            label: t.tierNeutral,
-            types: defenseTiers.neutral,
-            borderClass: "border-slate-700/70",
-            bgClass: "bg-slate-900/60",
-            textClass: "text-slate-300",
-          },
-          {
-            key: "resist",
-            label: t.tierResist,
-            types: defenseTiers.resist,
-            borderClass: "border-emerald-500/35",
-            bgClass: "bg-emerald-950/25",
-            textClass: "text-emerald-300",
-          },
-          {
-            key: "quadResist",
-            label: t.tierQuadResist,
-            types: defenseTiers.quadResist,
-            borderClass: "border-teal-500/40",
-            bgClass: "bg-teal-950/30",
-            textClass: "text-teal-300",
-          },
-          {
-            key: "immune",
-            label: t.tierImmune,
-            types: defenseTiers.immune,
-            borderClass: "border-slate-600/60",
-            bgClass: "bg-slate-950/70",
-            textClass: "text-slate-200",
-          },
-        ]
-      : [
-          {
-            key: "superEffective",
-            label: t.tierSuperEffective,
-            types: offenseTiers.superEffective,
-            borderClass: "border-emerald-500/40",
-            bgClass: "bg-emerald-950/30",
-            textClass: "text-emerald-300",
-          },
-          {
-            key: "offenseNeutral",
-            label: t.tierNeutral,
-            types: offenseTiers.neutral,
-            borderClass: "border-slate-700/70",
-            bgClass: "bg-slate-900/60",
-            textClass: "text-slate-300",
-          },
-          {
-            key: "notVeryEffective",
-            label: t.tierNotVeryEffective,
-            types: offenseTiers.notVeryEffective,
-            borderClass: "border-orange-500/35",
-            bgClass: "bg-orange-950/25",
-            textClass: "text-orange-300",
-          },
-          {
-            key: "noEffect",
-            label: t.tierNoEffect,
-            types: offenseTiers.noEffect,
-            borderClass: "border-slate-600/60",
-            bgClass: "bg-slate-950/70",
-            textClass: "text-slate-200",
-          },
-        ];
+  const hits = (list: PokemonType[], times: string): Hit[] => list.map((type) => [type, times]);
+  const taken = getDefensiveMatchupTiers(types);
+  const dealt = getOffensiveMatchupTiers(types[0] ?? null);
+  const strong = defense ? [...hits(taken.quadWeak, "×4"), ...hits(taken.weak, "×2")] : hits(dealt.superEffective, "×2");
+  const weak = defense ? [...hits(taken.quadResist, "×¼"), ...hits(taken.resist, "×½")] : hits(dealt.notVeryEffective, "×½");
+  const zero = hits(defense ? taken.immune : dealt.noEffect, "×0");
+  const neutral = hits(defense ? taken.neutral : dealt.neutral, "");
+  // In defense mode, those to bring along: the types that hit it hardest.
+  const wanted = defense ? (taken.quadWeak.length ? taken.quadWeak : taken.weak) : types;
+  const texts = x[mode];
+  const title = types.map((type) => t.typeNames[type]).join(" + ");
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 flex flex-col gap-6">
-      {/* Page Title + Full Chart Modal Trigger */}
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <PageHeader title={t.typeChartTitle} subtitle={t.typeChartSubtitle} className="" />
-
+    <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-3 sm:mb-6">
+        <PageHeader title={x.title} subtitle={x.subtitle} className="" />
         <button
           type="button"
           onClick={() => setMatrixOpen(true)}
-          className="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2 text-xs font-semibold text-emerald-200 transition-colors hover:border-emerald-400/70 hover:bg-emerald-500/20 cursor-pointer shrink-0"
+          className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl border border-sky-400/50 bg-sky-400/10 px-3.5 text-sm font-semibold text-sky-100 hover:bg-sky-400/20 cursor-pointer"
         >
           <Grid3X3 className="h-4 w-4" />
-          <span>{t.openMatrixBtn}</span>
+          {t.openMatrixBtn}
         </button>
       </div>
 
-      {/* Main Type Calculator */}
-      <Panel raised className="sm:p-6">
-        {/* Header Row: Mode Title + Subtitle */}
-        <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <div className="flex items-center gap-2">
-              {mode === "defense" ? (
-                <Shield className="h-5 w-5 text-sky-400" />
-              ) : (
-                <Swords className="h-5 w-5 text-amber-400" />
-              )}
-              <h2 className="text-lg font-bold text-white">
-                {mode === "defense" ? t.dualCalcTitle : t.offenseCalcTitle}
-              </h2>
-            </div>
-            <p className="mt-1 text-xs text-slate-400">
-              {mode === "defense" ? t.dualCalcSubtitle : t.offenseCalcSubtitle}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={handleReset}
-            className="min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-semibold text-slate-200 transition-colors hover:border-slate-600 hover:bg-slate-800 cursor-pointer"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            <span>{t.clearTypes}</span>
-          </button>
-        </div>
-
-        {/* QoL Toolbar: Defense/Offense Toggle + Quick Pokémon Search */}
-        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
-          {/* Segmented Mode Toggle */}
-          <div className="inline-flex shrink-0 rounded-xl border border-slate-800 bg-slate-950/90 p-1">
+      <div role="group" aria-label={x.title} className="grid grid-cols-2 gap-2 sm:gap-4">
+        {VIEWS.map(([id, Icon]) => {
+          const active = mode === id;
+          return (
             <button
+              key={id}
               type="button"
-              onClick={() => handleModeChange("defense")}
-              aria-pressed={mode === "defense"}
-              className={`min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
-                mode === "defense"
-                  ? "bg-sky-500/20 text-sky-200 ring-1 ring-sky-500/50"
-                  : "text-slate-400 hover:text-slate-200"
+              aria-pressed={active}
+              onClick={() => setModeFilter(id === "offense" ? id : "")}
+              className={`flex min-h-14 items-center gap-2.5 rounded-2xl border-2 px-3 py-2.5 text-left transition-colors cursor-pointer sm:gap-3 sm:px-4 ${
+                active ? "border-sky-400 bg-sky-400 text-slate-950 shadow-lg shadow-sky-500/20" : "border-slate-600 bg-slate-800/80 text-white hover:border-sky-400"
               }`}
             >
-              <Shield className="h-3.5 w-3.5" />
-              <span>{t.calcModeDefense}</span>
+              <Icon className={`h-6 w-6 shrink-0 sm:h-7 sm:w-7 ${active ? "" : "text-sky-300"}`} />
+              <span className="min-w-0">
+                <span className="block text-[15px] font-extrabold leading-tight sm:text-lg">{x[id].view}</span>
+                <span className={`hidden text-sm sm:block ${active ? "text-slate-900" : "text-slate-300"}`}>{x[id].viewHint}</span>
+              </span>
             </button>
-            <button
-              type="button"
-              onClick={() => handleModeChange("offense")}
-              aria-pressed={mode === "offense"}
-              className={`min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
-                mode === "offense"
-                  ? "bg-amber-500/20 text-amber-200 ring-1 ring-amber-500/50"
-                  : "text-slate-400 hover:text-slate-200"
-              }`}
-            >
-              <Swords className="h-3.5 w-3.5" />
-              <span>{t.calcModeOffense}</span>
-            </button>
-          </div>
+          );
+        })}
+      </div>
 
-          {/* Quick Pokémon Search Combobox */}
-          <div ref={searchWrapRef} className="relative flex-1 sm:max-w-sm">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input
-              type="text"
-              value={query}
-              onFocus={() => {
-                if (query.trim()) setDropdownOpen(true);
-              }}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setDropdownOpen(Boolean(e.target.value.trim()));
-                if (!e.target.value.trim()) setSelectedPokemon(null);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && matchedPokemon.length > 0) {
-                  e.preventDefault();
-                  handleSelectPokemon(matchedPokemon[0]);
-                } else if (e.key === "Escape") {
-                  setDropdownOpen(false);
-                }
-              }}
-              placeholder={t.quickPokemonSearchPlaceholder}
-              className="w-full rounded-xl border border-slate-700/80 bg-slate-950/90 py-2 pl-9 pr-9 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-sky-500"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={handleClearQuery}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-0.5 text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer"
-                aria-label="Clear Pokémon search"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            )}
-
-            {dropdownOpen && query.trim() && (
-              <div className="absolute left-0 right-0 top-full z-30 mt-1.5 overflow-hidden rounded-xl border border-slate-700 bg-slate-900 shadow-2xl">
-                {matchedPokemon.length > 0 ? (
-                  <ul className="max-h-72 overflow-y-auto divide-y divide-slate-800/80">
-                    {matchedPokemon.map((mon) => (
-                      <li key={mon.id}>
-                        <button
-                          type="button"
-                          onClick={() => handleSelectPokemon(mon)}
-                          className="flex w-full items-center gap-2.5 px-3 py-2 text-left transition-colors hover:bg-slate-800 cursor-pointer"
-                        >
-                          <PokemonSprite
-                            src={mon.sprite}
-                            alt={mon.name}
-                            className="h-8 w-8 shrink-0"
-                          />
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-1.5">
-                              {mon.dexId && (
-                                <span className="text-[10px] font-mono text-slate-500">
-                                  #{String(mon.dexId).padStart(4, "0")}
-                                </span>
-                              )}
-                              <span className="truncate text-xs font-bold text-white">
-                                {mon.name}
-                              </span>
-                            </div>
-                          </div>
-                          <div className="flex shrink-0 items-center gap-1">
-                            {mon.types.map((type) => (
-                              <TypeBadge
-                                key={`${mon.id}-${type}`}
-                                type={type}
-                                label={t.typeNames[type]}
-                              />
-                            ))}
-                          </div>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <div className="px-3 py-3 text-center text-xs text-slate-400">
-                    {t.quickPokemonNoMatch}
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* 18-Type Chip Selector */}
-        <div className="mb-4 grid grid-cols-3 gap-2 sm:grid-cols-6 lg:grid-cols-9">
-          {ALL_TYPES.map((type) => {
-            const isSelected = selectedTypes.includes(type);
-            const isDisabled =
-              mode === "defense" && !isSelected && selectedTypes.length >= 2;
-            const color = TYPE_COLORS[type];
-            const dotColor = TYPE_DOT_COLORS[type];
-
-            return (
-              <button
-                key={type}
-                type="button"
-                disabled={isDisabled}
-                aria-pressed={isSelected}
-                onClick={() => toggleType(type)}
-                className={`min-h-10 sm:min-h-0 inline-flex items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs font-semibold transition-all duration-150 ${
-                  isSelected
-                    ? `${color.bg} ${color.text} ${color.border} ring-2 ring-white/50 shadow-md brightness-125 cursor-pointer`
-                    : isDisabled
-                      ? "border-slate-800/40 bg-slate-950/30 text-slate-600 opacity-45 cursor-not-allowed"
-                      : "border-slate-800 bg-slate-950/70 text-slate-300 hover:border-slate-600 hover:bg-slate-800/70 hover:text-white cursor-pointer"
-                }`}
-              >
-                <span
-                  className={`h-2.5 w-2.5 shrink-0 rounded-full ${dotColor} ${
-                    isDisabled ? "opacity-40" : ""
-                  }`}
-                />
-                <span className="truncate">{t.typeNames[type]}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Selected Combination Preview */}
-        <div className="mb-4 flex min-h-[46px] flex-wrap items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/60 px-3.5 py-2">
-          {selectedPokemon && mode === "defense" && (
-            <div className="mr-1 inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900 px-2 py-0.5 text-xs text-slate-200">
-              <PokemonSprite
-                src={selectedPokemon.sprite}
-                alt={selectedPokemon.name}
-                className="h-6 w-6"
+      <div className="mt-4 grid grid-cols-1 items-start gap-4 lg:grid-cols-[5fr_7fr]">
+        <Panel as="section" aria-label={texts.pick} className="min-w-0 lg:sticky lg:top-24">
+          {defense && (
+            <div className="mb-4">
+              <PokemonPicker
+                spawns={spawns}
+                label={x.pokemon}
+                selected={pokemon}
+                onSelect={(dexId) => select(spawns.find((s) => s.dexId === dexId)!.types.slice(0, 2), dexId)}
+                t={t}
               />
-              <span className="text-slate-400">
-                {t.quickPokemonSelectedLabel}:
-              </span>
-              <span className="font-bold text-white">
-                {selectedPokemon.name}
-              </span>
             </div>
           )}
-          {selectedTypes.length > 0 ? (
-            selectedTypes.map((type, idx) => (
-              <React.Fragment key={`preview-${type}`}>
-                {idx > 0 && <span className="font-bold text-slate-500">+</span>}
-                <TypeBadge type={type} label={t.typeNames[type]} size="md" />
-              </React.Fragment>
-            ))
-          ) : (
-            <span className="text-xs text-slate-500">{t.noneOption}</span>
-          )}
-        </div>
-
-        {/* Multiplier Tiers */}
-        <div className="grid grid-cols-1 gap-2.5">
-          {tierRows.map((row) => (
-            <div
-              key={row.key}
-              className={`flex flex-col gap-2 rounded-xl border p-3 sm:flex-row sm:items-center ${row.borderClass} ${row.bgClass}`}
+          <div className="mb-2 flex min-h-10 items-center justify-between gap-2">
+            <h2 className="text-sm font-bold text-white">{texts.pick}</h2>
+            {types.length > 0 && (
+              <ClearButton onClick={() => select([])} compact>
+                {x.clear}
+              </ClearButton>
+            )}
+          </div>
+          <TypeButtons selected={types} onToggle={toggle} label={texts.pick} className="grid-cols-3 md:grid-cols-6 lg:grid-cols-3" t={t} />
+          {types.length > 0 && (
+            <button
+              type="button"
+              onClick={() => resultRef.current?.scrollIntoView({ block: "start" })}
+              className="sticky bottom-0 z-10 -mx-4 -mb-4 mt-4 flex w-[calc(100%+2rem)] items-center gap-2 rounded-b-2xl border-t border-sky-400/40 bg-slate-900 px-4 py-2.5 text-left lg:hidden cursor-pointer"
             >
-              <div
-                className={`w-44 shrink-0 text-xs font-bold ${row.textClass}`}
-              >
-                {row.label}
-                <span className="ml-1.5 text-[11px] font-medium opacity-75">
-                  ({row.types.length})
-                </span>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {row.types.length > 0 ? (
-                  row.types.map((type) => (
-                    <TypeBadge
-                      key={`${row.key}-${type}`}
-                      type={type}
-                      label={t.typeNames[type]}
-                      size="md"
-                      onClick={onJumpToSpawnType}
-                      title={t.clickTypeHint}
-                    />
-                  ))
-                ) : (
-                  <span className="text-xs text-slate-500">
-                    {t.noTypesInTier}
+              <span className="shrink-0 text-sm font-bold text-white">{texts.strong}</span>
+              <span className="flex min-w-0 flex-1 flex-wrap gap-1">
+                {strong.length ? strong.map(([type, times]) => (
+                  <span key={type} className={`rounded-md px-1.5 py-0.5 text-xs font-bold text-slate-950 ${TYPE_LOOKS[type].tile}`}>
+                    {t.typeNames[type]}
+                    {times === "×4" && " ×4"}
                   </span>
-                )}
+                )) : <span className="text-sm text-slate-300">{x.none}</span>}
+              </span>
+              <ChevronDown aria-hidden className="h-5 w-5 shrink-0 text-sky-300" />
+            </button>
+          )}
+        </Panel>
+
+        {types.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 px-6 py-12 text-center">
+            <p className="text-base font-bold text-slate-200">{texts.pick}</p>
+            <p className="mt-1 text-sm text-slate-400">{texts.viewHint}</p>
+          </div>
+        ) : (
+          <div ref={resultRef} aria-live="polite" className="flex min-w-0 scroll-mt-32 flex-col gap-3 lg:scroll-mt-24">
+            {pokemon ? (
+              <PokemonBanner name={pokemon.name} sprite={pokemon.sprite} types={pokemon.types} className="rounded-2xl" t={t} />
+            ) : (
+              <div className={`flex items-center gap-3 rounded-2xl bg-gradient-to-r p-3 ${TYPE_LOOKS[types[0]].band}`}>
+                <span className="flex gap-1.5">
+                  {types.map((type) => {
+                    const { icon: Icon, tile } = TYPE_LOOKS[type];
+                    return (
+                      <span key={type} className={`flex h-11 w-11 items-center justify-center rounded-xl text-slate-950 ${tile}`}>
+                        <Icon aria-hidden className="h-6 w-6" />
+                      </span>
+                    );
+                  })}
+                </span>
+                <h2 className="text-xl font-extrabold text-white">{title}</h2>
               </div>
+            )}
+            <HitBox title={texts.strong} hint={texts.strongHint} hits={strong} tone={defense ? WEAK : GOOD} big t={t}>
+              {wanted.length > 0 && (
+                <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-white/10 pt-3">
+                  <span className="text-xs font-semibold text-slate-300">{x.find}</span>
+                  {wanted.map((type) => (
+                    <button
+                      key={type}
+                      type="button"
+                      onClick={() => onJumpToSpawnType(type)}
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-emerald-500/50 bg-emerald-500/15 px-3 text-xs font-semibold text-emerald-100 hover:bg-emerald-500/25 cursor-pointer sm:min-h-9"
+                    >
+                      <Compass aria-hidden className="h-4 w-4" />
+                      {x.typeOf(t.typeNames[type])}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </HitBox>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-[2fr_1fr]">
+              <HitBox title={texts.weak} hint={texts.weakHint} hits={weak} tone={defense ? GOOD : WEAK} t={t} />
+              <HitBox title={x.zero} hint={x.zeroHint} hits={zero} tone={ZERO} t={t} />
             </div>
-          ))}
-        </div>
-      </Panel>
+            <details className="group rounded-2xl border border-slate-800 bg-slate-900/75">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-4 text-sm font-semibold text-slate-200 hover:text-white [&::-webkit-details-marker]:hidden">
+                {x.neutral(neutral.length)}
+                <ChevronDown aria-hidden className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
+              </summary>
+              <ul className="flex flex-wrap gap-2 px-4 pb-4">
+                {neutral.map((hit) => (
+                  <HitTile key={hit[0]} hit={hit} t={t} />
+                ))}
+              </ul>
+            </details>
+          </div>
+        )}
+      </div>
 
       {/* 18x18 Matrix Modal */}
       {matrixOpen && <BackToClose onClose={() => setMatrixOpen(false)} />}

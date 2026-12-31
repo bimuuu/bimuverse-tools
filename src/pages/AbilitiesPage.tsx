@@ -1,5 +1,5 @@
 import React, { useDeferredValue, useMemo, useState } from 'react';
-import { CloudSun, Flame, Gauge, Globe, Heart, HeartPulse, Lock, Search, Shield, ShieldOff, Skull, Swords, TrendingDown, TrendingUp, X, Zap, type LucideIcon } from 'lucide-react';
+import { CloudSun, Fingerprint, Flame, Gauge, Globe, Heart, HeartPulse, Lock, Search, Shield, ShieldOff, Skull, Swords, TrendingDown, TrendingUp, X, Zap, type LucideIcon } from 'lucide-react';
 import type { AbilityGoal, BreedingSelection, Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { ABILITY_GOALS, ABILITY_SLOTS, countOwners, countSlots, getWorldEffect, type AbilitySlot } from '../utils/abilities';
@@ -152,8 +152,10 @@ export const AbilitiesPage: React.FC<AbilitiesPageProps> = ({ spawns, selectedId
           </div>
           {list.length === 0 && <NoResults query={text} title={x.none} t={t} />}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {list.slice(0, visible).map(({ id, ability, info }) => {
+            {list.slice(0, visible).map(({ id, ability, info, count }) => {
               const counts = countSlots(ability.who);
+              const kind = goal || ability.goals?.[0];
+              const [Icon, color] = kind ? GOAL_ICONS[kind] : [Fingerprint, 'text-slate-300'];
               return (
                 <Panel
                   as="button"
@@ -162,9 +164,12 @@ export const AbilitiesPage: React.FC<AbilitiesPageProps> = ({ spawns, selectedId
                   onClick={() => onSelect(id)}
                   className="flex flex-col text-left transition-colors hover:border-orange-300/60 hover:bg-slate-900 cursor-pointer"
                 >
-                  <span className="flex w-full items-start justify-between gap-2">
-                    <span className="min-w-0">
-                      <span className="block text-base font-bold text-white">{info.name}</span>
+                  <span className="flex w-full flex-wrap items-center gap-x-2.5 gap-y-1.5">
+                    <span aria-hidden className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-800 ${color}`}>
+                      <Icon className="h-5.5 w-5.5" />
+                    </span>
+                    <span className="min-w-24 flex-1">
+                      <span className="block text-base font-bold leading-tight text-white">{info.name}</span>
                       {hasThai(text) && ability.th && <span className="block text-xs text-slate-400">{ability.th}</span>}
                     </span>
                     {getWorldEffect(id) && (
@@ -175,8 +180,9 @@ export const AbilitiesPage: React.FC<AbilitiesPageProps> = ({ spawns, selectedId
                     )}
                   </span>
                   <span className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-300">{(lang === 'th' && getThaiEffect('ability', id)) || info.desc}</span>
-                  <span className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-3 text-xs">
-                    {ABILITY_SLOTS.filter((slot) => counts[slot]).map((slot) => (
+                  <span className="mt-auto flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-3 text-xs">
+                    <span className="text-sm font-extrabold tabular-nums text-white">{x.owners(count)}</span>
+                    {ABILITY_SLOTS.filter((slot) => counts[slot] && slot !== 'normal').map((slot) => (
                       <span key={slot} className={`font-semibold ${SLOT_COLORS[slot]}`}>
                         {x.slots[slot]} <span className="text-sm font-extrabold tabular-nums">{counts[slot]}</span>
                       </span>
