@@ -1294,10 +1294,13 @@ export interface Translations {
     suggestSpare: string;
     rarityLimits: Record<RarityLimit, string>;
     foundAs: (name: string, rarity: string) => string;
-    reasonBeats: (names: string) => string;
+    /** Over the foes nobody on the team is favoured against. */
+    fillsGap: string;
+    beatsWith: (foe: string, move?: string | null) => string;
+    moreGaps: (count: number) => string;
     reasonWins: (wins: number, total: number) => string;
-    reasonResists: (types: string) => string;
-    reasonCovers: (types: string) => string;
+    resistsTitle: string;
+    coversTitle: string;
     reasonStats: string;
     level: string;
     form: string;
@@ -3292,10 +3295,12 @@ const th: Translations = {
       special: "ทั้งหมด รวมตัวในตำนาน",
     },
     foundAs: (name, rarity) => `หาจาก ${name} (${rarity})`,
-    reasonBeats: (names) => `ได้เปรียบ ${names} ที่ทีมยังไม่ได้เปรียบ`,
+    fillsGap: "ช่วยจุดที่ทีมยังไม่ได้เปรียบ",
+    beatsWith: (foe, move) => `ได้เปรียบ ${foe}${move ? ` ใช้ ${move}` : ""}`,
+    moreGaps: (count) => `และอีก ${count} ตัว`,
     reasonWins: (wins, total) => `ได้เปรียบศัตรู ${wins}/${total} ตัว`,
-    reasonResists: (types) => `ทนธาตุ ${types} ที่ทีมแพ้`,
-    reasonCovers: (types) => `ตีชนะทาง ${types} ที่ทีมยังขาด`,
+    resistsTitle: "ทนธาตุที่ทีมแพ้",
+    coversTitle: "ตีธาตุที่ทีมยังตีไม่แรง",
     reasonStats: "ค่าพลังรวมสูง เข้ากับทีมได้โดยไม่เพิ่มจุดอ่อนมาก",
     level: "เลเวล",
     form: "ร่าง",
@@ -5419,10 +5424,12 @@ const en: Translations = {
       special: "All, with legendaries",
     },
     foundAs: (name, rarity) => `Find it as ${name} (${rarity})`,
-    reasonBeats: (names) => `Favoured against ${names}, where the team is not`,
+    fillsGap: "Fills a gap in your team",
+    beatsWith: (foe, move) => `Favoured against ${foe}${move ? `, use ${move}` : ""}`,
+    moreGaps: (count) => `And ${count} more`,
     reasonWins: (wins, total) => `Favoured against ${wins} of ${total} foes`,
-    reasonResists: (types) => `Covers weakness: ${types}`,
-    reasonCovers: (types) => `Adds coverage: ${types}`,
+    resistsTitle: "Resists what your team is weak to",
+    coversTitle: "Hits types your team cannot hit hard",
     reasonStats: "High stats, and adds few weaknesses to the team",
     level: "Level",
     form: "Form",

@@ -159,7 +159,7 @@ export interface Suggestion extends Candidate {
   covers: PokemonType[];
 }
 
-const MAX_SUGGESTIONS = 4;
+const MAX_SUGGESTIONS = 6;
 /** Abilities that hold back otherwise high stats. */
 export const HANDICAPS = new Set(['truant', 'slowstart', 'defeatist']);
 

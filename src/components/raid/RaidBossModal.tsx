@@ -13,8 +13,9 @@ import { LoadError } from '../LoadError';
 import { Modal } from '../Modal';
 import { TypeBadge } from '../TypeBadge';
 import { TypeButtons } from '../TypeButtons';
+import { TypeRow } from '../TypeRow';
 import { Fold } from '../WindowParts';
-import { AttackAdvice, TypeRow } from './AttackAdvice';
+import { AttackAdvice } from './AttackAdvice';
 import { LootList } from './LootList';
 import { LootTile } from './LootTile';
 
