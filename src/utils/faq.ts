@@ -1,0 +1,35 @@
+import type { FaqGroup, FaqId, PageTab } from '../types';
+
+export interface FaqEntry {
+  id: FaqId;
+  group: FaqGroup;
+  /** Pages that go with the answer. */
+  pages: PageTab[];
+  /** Ends with the button for reports. */
+  feedback?: boolean;
+  /** Other words for the question. They work in both languages, whichever is shown. */
+  words: string[];
+}
+
+export const FAQ_GROUPS: FaqGroup[] = ['find', 'read', 'site'];
+
+/** The questions in the order of the page: what people get stuck on most comes first. The texts are in translations.ts. */
+export const FAQ: FaqEntry[] = [
+  { id: 'missing', group: 'find', pages: ['spawns', 'food'], words: ['not spawning', "doesn't spawn", 'wont spawn', "won't spawn", 'no spawn', "can't find", 'cant find', 'ไม่เกิด', 'ไม่ยอมเกิด', 'หาไม่เจอ', 'ไม่เจอ', 'ไม่โผล่'] },
+  { id: 'where', group: 'find', pages: ['spawns'], words: ['where to find', 'how to find', 'find pokemon', 'หายังไง', 'หาอย่างไร', 'หาที่ไหน'] },
+  { id: 'names', group: 'find', pages: ['spawns', 'biomes', 'items'], words: ["don't know the name", 'dont know the name', 'unknown name', 'forgot name', 'ไม่รู้ชื่อ', 'จำชื่อไม่ได้', 'ลืมชื่อ'] },
+  { id: 'many', group: 'find', pages: ['hunt'], words: ['several', 'many pokemon', 'multiple pokemon', 'one trip', 'หลายตัว', 'รอบเดียว'] },
+  { id: 'item', group: 'find', pages: ['items', 'places'], words: ['where to get', 'how to get', 'find item', 'ได้จากไหน', 'หาไอเทมยังไง', 'ซื้อที่ไหน'] },
+  { id: 'next', group: 'find', pages: ['start', 'journey'], words: ['what next', 'what to do', 'where to go', 'stuck', 'ทำอะไรต่อ', 'ไปไหนต่อ', 'ไปต่อไม่ถูก', 'เริ่มยังไง'] },
+  { id: 'percent', group: 'read', pages: ['spawns'], words: ['%', 'percent', 'percentage', 'spawn chance', 'spawn rate', 'chance', 'เปอร์เซ็นต์', 'เปอเซ็น', 'โอกาสเกิด', '%การเกิด', 'อัตราเกิด'] },
+  { id: 'pokenav', group: 'read', pages: ['spawns'], words: ['pokenav', 'poke nav', 'cobblenav', 'apply bucket chance', 'bucket', 'โปเกแนฟ', 'โปเกแนป', 'ไม่ตรงกับเกม', '%ไม่ตรง'] },
+  { id: 'forms', group: 'read', pages: ['spawns', 'forms'], words: ['regional form', 'regional forms', 'alolan', 'alola', 'galarian', 'galar', 'hisuian', 'hisui', 'paldean', 'paldea', 'อโลลา', 'กาลาร์', 'ฮิซุย', 'พัลเดีย', 'ร่างภูมิภาค'] },
+  { id: 'legend', group: 'read', pages: ['legendary'], words: ['legendary spawn', 'legendary chance', 'ตำนานเกิดที่ไหน', 'ตัวในตำนานไม่เกิด'] },
+  { id: 'groups', group: 'read', pages: ['biomes'], words: ['all forest biomes', 'all biomes', 'biome group', 'กลุ่มไบโอม'] },
+  { id: 'saved', group: 'site', pages: ['builds', 'journey'], words: ['save', 'saved', 'lost', 'progress', 'new device', 'other device', 'sync', 'login', 'account', 'บันทึก', 'เซฟ', 'ข้อมูลหาย', 'ทีมหาย', 'เปลี่ยนเครื่อง', 'ล็อกอิน'] },
+  { id: 'share', group: 'site', pages: ['builds', 'hunt'], words: ['share', 'send', 'copy link', 'link', 'แชร์', 'ส่งให้เพื่อน', 'ลิงก์', 'ลิ้ง'] },
+  { id: 'server', group: 'site', pages: ['about'], words: ['server', 'version', 'different', 'เซิร์ฟเวอร์', 'เซิฟ', 'เวอร์ชัน', 'ไม่เหมือนในเกม'] },
+  { id: 'wrong', group: 'site', pages: [], feedback: true, words: ['wrong', 'bug', 'report', 'mistake', 'feedback', 'ข้อมูลผิด', 'แจ้งปัญหา', 'แจ้งข้อผิดพลาด', 'บั๊ก', 'เสนอแนะ'] },
+];
+
+export const getFaq = (id: string): FaqEntry | undefined => FAQ.find((q) => q.id === id);

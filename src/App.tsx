@@ -49,6 +49,7 @@ import {
   BiomesPage,
   PlacesPage,
   AboutPage,
+  HelpPage,
 } from "./pages/lazyPages";
 import { FiltersContext, readFilters, writeFilters, type PageFilters } from "./utils/pageFilters";
 import { chooseFreely, listenToHistory, OriginContext, syncAddress, useOrigin } from "./utils/pageHistory";
@@ -62,6 +63,7 @@ import { BackToOrigin } from "./components/BackToOrigin";
 import { ScrollTopButton } from "./components/ScrollTopButton";
 import { readMoney, writeMoney } from "./utils/money";
 import { toUpgradeFilters, type UpgradeSource } from "./utils/upgrade";
+import { getFaq } from "./utils/faq";
 import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenBiomeContext, OpenBiomeGroupContext, OpenCatchingContext, OpenHeldContext, OpenItemContext, OpenMoveContext, OpenPlaceContext, HuntContext } from "./utils/openItem";
 import {
   readJourney,
@@ -90,7 +92,7 @@ import {
 const loadSearch = () => import("./components/search/SearchDialog");
 const SearchDialog = lazy(() => loadSearch().then((m) => ({ default: m.SearchDialog })));
 
-const TABS: PageTab[] = ["spawns", "hunt", "forms", "legendary", "shiny", "breeding", "evolution", "upgrade", "catching", "fishing", "ride", "fossils", "start", "journey", "builds", "moves", "abilities", "held", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "biomes", "places", "berries", "money", "about"];
+const TABS: PageTab[] = ["spawns", "hunt", "forms", "legendary", "shiny", "breeding", "evolution", "upgrade", "catching", "fishing", "ride", "fossils", "start", "journey", "builds", "moves", "abilities", "held", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "biomes", "places", "berries", "money", "help", "about"];
 
 const readTab = (params: URLSearchParams): PageTab =>
   TABS.find((tab) => tab === params.get("tab")) ?? "spawns";
@@ -629,6 +631,11 @@ const App: React.FC = () => {
   };
   const handleSearchOpen = (entry: SearchEntry, tab: PageTab) => {
     if (entry.kind === "page") return handleOpenPage(tab);
+    if (entry.kind === "faq") {
+      // Only the questions of its group, so the open one is in sight.
+      setFilters((all) => ({ ...all, help: { group: getFaq(entry.id)!.group, open: entry.id } }));
+      return handleOpenPage(tab);
+    }
     if (entry.kind === "item" && tab === "held") return handleOpenHeld(entry.id);
     if (entry.kind === "item") return entry.berry ? handleOpenBerry(entry.id) : handleOpenItem(entry.id);
     if (entry.kind === "move") return handleOpenMove(entry.id);
@@ -1058,6 +1065,8 @@ const App: React.FC = () => {
             lang={lang}
             t={t}
           />
+        ) : activeTab === "help" ? (
+          <HelpPage onOpenPage={handleOpenPage} t={t} />
         ) : activeTab === "about" ? (
           <AboutPage onOpenPage={handleOpenPage} lang={lang} t={t} />
         ) : (

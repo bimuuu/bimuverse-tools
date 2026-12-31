@@ -71,4 +71,5 @@ export const BiomesPage = lazyPage('biomes', () => import('./BiomesPage').then((
 export const PlacesPage = lazyPage('places', () => import('./PlacesPage').then((m) => m.PlacesPage), loadSpawns);
 export const BerriesPage = lazyPage('berries', () => import('./BerriesPage').then((m) => m.BerriesPage), loadNothing);
 export const MoneyPage = lazyPage('money', () => import('./MoneyPage').then((m) => m.MoneyPage), loadTrainers);
+export const HelpPage = lazyPage('help', () => import('./HelpPage').then((m) => m.HelpPage), loadNothing);
 export const AboutPage = lazyPage('about', () => import('./AboutPage').then((m) => m.AboutPage), loadNothing);

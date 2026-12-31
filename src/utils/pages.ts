@@ -32,5 +32,6 @@ export const getPageLabels = (t: Translations): Record<PageTab, string> => ({
   trainers: t.navTrainers,
   training: t.navTraining,
   'type-chart': t.navTypeChart,
+  help: t.navHelp,
   about: t.aboutLabel,
 });

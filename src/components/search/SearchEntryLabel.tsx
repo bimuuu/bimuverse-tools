@@ -56,6 +56,8 @@ export function describeEntry(entry: SearchEntry, text: string, lang: Language, 
         name: entry.water ? t.fishing.waters[entry.water as Water] : t.fishing.wishes[entry.bait as BaitGroup],
         note: entry.water ? s.fishWater : s.fishBait,
       };
+    case 'faq':
+      return { icon: <PageIcon tab="help" />, name: t.faq.items[entry.id][0], note: '' };
     case 'page': {
       const group = getMenuGroup(entry.tab);
       return { icon: <PageIcon tab={entry.tab} />, name: getPageLabels(t)[entry.tab], note: group ? t.navGroups[group] : '' };

@@ -54,6 +54,8 @@ Use the search button to find any Pokémon, move, ability, item, place, trainer 
 | Places | Pick an area or what you want, and see which structures have it, what is inside with chances, how to get there, and which Pokémon spawn there |
 | Money | See what earns CobbleDollars, how much each way pays, and how long it takes to afford something |
 
+Not sure how to find something? Press **?** at the top for common questions.
+
 Most pages keep your selection in the address bar, so you can share a link to exactly what you are looking at.
 
 ## Where the data comes from

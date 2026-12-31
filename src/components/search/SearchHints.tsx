@@ -58,10 +58,16 @@ export const SearchHints: React.FC<SearchHintsProps> = ({ tab, query, onQuery, f
   if (!hits.length) {
     if (found || !index) return null;
     return (
-      <p role="status" className={`${BOX} ${TITLE}`}>
-        <SpellCheck2 className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" />
-        {h.nowhere(text)}
-      </p>
+      <div role="status" className={BOX}>
+        <p className={TITLE}>
+          <SpellCheck2 className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" />
+          {h.nowhere(text)}
+        </p>
+        <button type="button" onClick={() => openEntry({ kind: 'faq', id: 'names' }, 'help')} className={`${BUTTON} mt-2 w-full text-sm font-bold text-white sm:w-auto`}>
+          {h.howToFind}
+          <ArrowRight className="h-4 w-4 shrink-0 text-amber-300" />
+        </button>
+      </div>
     );
   }
   const Icon = close ? SpellCheck2 : Compass;

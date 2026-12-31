@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ChevronDown, Info, MessageSquare, Search } from "lucide-react";
+import { ChevronDown, CircleHelp, MessageSquare, Search } from "lucide-react";
 import type { Language, NavGroup, PageTab } from "../types";
 import type { Translations } from "../i18n/translations";
 import { preloadPage } from "../pages/lazyPages";
@@ -176,7 +176,7 @@ export const Header: React.FC<HeaderProps> = ({
           })}
         </nav>
 
-        {/* Feedback, data sources and language */}
+        {/* Feedback, help and language */}
         <div className="flex items-center gap-1.5 lg:justify-self-end">
           <a
             href={FEEDBACK_URL}
@@ -193,19 +193,19 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={() => {
               setOpen(null);
-              onTabChange("about");
+              onTabChange("help");
             }}
-            title={t.aboutLabel}
-            aria-label={t.aboutLabel}
-            aria-current={activeTab === "about" ? "page" : undefined}
+            title={t.navHelp}
+            aria-label={t.navHelp}
+            aria-current={activeTab === "help" ? "page" : undefined}
             className={`inline-flex h-9 w-9 shrink-0 items-center justify-center gap-1.5 rounded-xl border text-xs font-semibold transition-colors cursor-pointer xl:w-auto xl:px-2.5 ${
-              activeTab === "about"
-                ? "border-slate-200 bg-slate-200 text-slate-950"
-                : "border-slate-800 bg-slate-900/90 text-slate-300 hover:bg-slate-800 hover:text-white"
+              activeTab === "help"
+                ? "border-yellow-300 bg-yellow-300 text-slate-950"
+                : "border-yellow-300/50 bg-yellow-300/10 text-yellow-200 hover:bg-yellow-300/20"
             }`}
           >
-            <Info className="h-4 w-4 shrink-0" />
-            <span className="hidden xl:inline">{t.aboutLabel}</span>
+            <CircleHelp className="h-4.5 w-4.5 shrink-0" />
+            <span className="hidden xl:inline">{t.navHelp}</span>
           </button>
           <div
             className="flex items-center rounded-xl border border-slate-800 bg-slate-900/90 p-1"

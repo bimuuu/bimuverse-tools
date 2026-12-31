@@ -1,7 +1,7 @@
 import type { ItemWayKind } from '../utils/itemFinder';
 import type { ShinyMethodId } from "../utils/shiny";
 import type { CatchTipId } from "../utils/catching";
-import type { RideStat, RideWay, SearchKind, BaseStats, BallNeed, BerryUse, CatchCondition, CatchHp, CatchStatus, DropsData, DropTableEntry, MoneyCalc, MoneyView, PlaceArea, PlaceWant } from "../types";
+import type { RideStat, RideWay, FaqGroup, FaqId, SearchKind, BaseStats, BallNeed, BerryUse, CatchCondition, CatchHp, CatchStatus, DropsData, DropTableEntry, MoneyCalc, MoneyView, PlaceArea, PlaceWant } from "../types";
 import type { BaitGroup, Water } from "../utils/fishing";
 import type { LearnBy, MoveOrder, MoveSort } from "../utils/moves";
 import type { EvolutionItemGroup } from "../utils/evolutionWays";
@@ -75,6 +75,7 @@ export interface Translations {
   navJourney: string;
   navRaid: string;
   navTypeChart: string;
+  navHelp: string;
 
   // Spawn Lookup Page
   spawnTitle: string;
@@ -458,6 +459,20 @@ export interface Translations {
     openPage: string;
     searchThis: string;
     notHere: (text: string) => string;
+    howToFind: string;
+  };
+  faq: {
+    title: string;
+    subtitle: string;
+    searchPlaceholder: string;
+    /** Button that leads to the page. */
+    open: string;
+    all: string;
+    groups: Record<FaqGroup, string>;
+    none: string;
+    clear: string;
+    /** The question, the answer and things to check one by one. */
+    items: Record<FaqId, [question: string, answer: string, ...checks: string[]]>;
   };
   search: {
     /** On the button in the header. */
@@ -1744,6 +1759,7 @@ const th: Translations = {
   navJourney: "เส้นทาง",
   navRaid: "Raid Den",
   navTypeChart: "ตารางธาตุ",
+  navHelp: "ถาม-ตอบ",
 
   spawnTitle: "คลังโปเกม่อน & จุดเกิด",
   spawnSubtitle: "ค้นหาตำแหน่งเกิด ความหายาก ไบโอม และเงื่อนไขพิเศษใน Cobbleverse",
@@ -2226,6 +2242,47 @@ const th: Translations = {
     openPage: "เปิดหน้านี้",
     searchThis: "ค้นหาชื่อนี้",
     notHere: (text) => `ไม่พบ “${text}” ในหน้านี้`,
+    howToFind: "ดูวิธีหา",
+  },
+  faq: {
+    title: "ถาม-ตอบ",
+    subtitle: "หาของไม่เจอ หรือไม่แน่ใจว่าอ่านข้อมูลอย่างไร ดูที่นี่",
+    searchPlaceholder: "ค้นหาคำถาม",
+    open: "ดูคำถามที่พบบ่อย",
+    all: "ทั้งหมด",
+    groups: { find: "หาให้เจอ", read: "อ่านข้อมูลให้ถูก", site: "ใช้เว็บ" },
+    none: "ไม่มีคำถามที่ตรงกัน",
+    clear: "ดูทุกคำถาม",
+    items: {
+      missing: [
+        "ไปถูกไบโอมแล้ว ทำไมยังไม่เกิด",
+        "ไบโอมถูกอย่างเดียวยังไม่พอ เปิดการ์ดของตัวนั้นในหน้าคลัง แล้วเช็กทีละข้อ",
+        "เวลาและอากาศ: บางตัวเกิดเฉพาะกลางคืนหรือตอนฝนตก",
+        "ความสูง: บางตัวเกิดเฉพาะใต้ดิน หรือสูงเท่าที่การ์ดบอก",
+        "ของใกล้ตัว: บางตัวต้องอยู่ใกล้บล็อกหรือสถานที่ที่กำหนด",
+        "โอกาส: ถ้า % ต่ำต้องรอนาน ใช้อาหารช่วยเพิ่มโอกาสได้",
+      ],
+      where: ["อยากได้โปเกม่อนตัวหนึ่ง เริ่มที่ไหน", "กดค้นหาทั้งเว็บด้านบน พิมพ์ชื่อ แล้วเลือก “เกิดที่ไหน” การ์ดจะบอกไบโอม เวลา และเงื่อนไข"],
+      names: [
+        "ไม่รู้ชื่อโปเกม่อนหรือไอเทม หาอย่างไร",
+        "พิมพ์ชื่อไทยหรือสะกดผิดเล็กน้อยก็หาเจอ ถ้าไม่รู้ชื่อเลย เลือกดูแทนได้",
+        "โปเกม่อน: หน้าคลัง กรองด้วยธาตุ ความหายาก หรือ Gen",
+        "ตัวที่เห็นแถวนี้: หน้าไบโอม เลือกไบโอมที่อยู่",
+        "ไอเทม: หน้าหาไอเทม เลือกตามหมวด",
+      ],
+      many: ["อยากจับหลายตัวในรอบเดียว ทำอย่างไร", "ใส่ตัวที่อยากได้ในแผนล่า ได้ครั้งละ 12 ตัว แล้วแผนจะบอกว่าไปไบโอมไหนบ้างถึงจะครบโดยไปน้อยที่สุด"],
+      item: ["อยากได้ไอเทม หาได้จากไหน", "หน้าหาไอเทมบอกทุกวิธีที่ได้ เช่น คราฟต์ ซื้อ หรือดรอป ถ้าอยากรู้ว่าในสิ่งก่อสร้างมีอะไรให้ดูหน้าสถานที่"],
+      next: ["ไม่รู้ว่าต้องทำอะไรต่อในเกม", "ถ้าเพิ่งเริ่ม ทำตามหน้าวันแรกทีละขั้น ถ้าเล่นมาแล้ว หน้าเส้นทางบอกยิมถัดไปและวิธีไป"],
+      percent: ["% การเกิดบนการ์ดหมายถึงอะไร", "เป็นโอกาสที่จะเป็นตัวนั้น ทุกครั้งที่มีโปเกม่อนเกิดใกล้คุณ คิดจากจุดและเวลาที่ดีที่สุด เช่น 5% คือเฉลี่ย 1 ใน 20 ตัว ยังไม่รวมผลของอาหาร"],
+      pokenav: ["ทำไม % ไม่ตรงกับ PokéNav", "ติ๊ก Apply Bucket Chance ใน PokéNav ก่อน แล้วค่อยเทียบ เลขใน PokéNav คิดจากจุดที่ยืนอยู่ จึงมักต่ำกว่าบนการ์ด"],
+      forms: ["ร่าง Alolan, Galarian, Hisuian ดูตรงไหน", "อยู่ในกล่อง “ฟอร์มพิเศษ” บนการ์ดของตัวนั้นในหน้าคลัง ส่วน Mega และ Gigantamax อยู่ในหน้าร่างพิเศษ"],
+      legend: ["ทำไมตัวในตำนานหลายตัวไม่มี % การเกิด", "เพราะไม่ได้เกิดเองแบบสุ่ม ต้องไปที่เฉพาะหรือใช้ของอัญเชิญ หน้าตัวในตำนานบอกวิธีทีละขั้น"],
+      groups: ["“All Forest biomes” หมายถึงอะไร", "ไปไบโอมไหนก็ได้ในกลุ่มนั้น กดที่ชื่อบนการ์ดเพื่อดูว่ามีไบโอมอะไรบ้าง"],
+      saved: ["ทีมและความคืบหน้าจะหายไหม", "เก็บไว้ในเบราว์เซอร์ที่ใช้อยู่ เปลี่ยนเครื่องหรือล้างข้อมูลเบราว์เซอร์แล้วจะไม่เห็น ถ้าจะย้ายทีม ให้คัดลอกลิงก์ทีมไปเปิดในเครื่องใหม่"],
+      share: ["ส่งทีมหรือแผนให้เพื่อนอย่างไร", "ในหน้าจัดเซ็ตกด “คัดลอกลิงก์ทีม” (ในมือถือเป็นรูปโซ่) ส่วนแผนล่าให้คัดลอกที่อยู่เว็บส่งได้เลย ของเดิมที่เพื่อนบันทึกไว้จะไม่หาย"],
+      server: ["ทำไมในเซิร์ฟเวอร์ที่เล่นไม่เหมือนในเว็บ", "เว็บนี้ใช้ข้อมูลของ COBBLEVERSE แบบดั้งเดิม เซิร์ฟเวอร์ที่ปรับการตั้งค่าหรือเพิ่มม็อดเองจึงอาจต่างไป"],
+      wrong: ["เจอข้อมูลผิดหรืออยากเสนอแนะ แจ้งที่ไหน", "กดปุ่มด้านล่าง แล้วบอกว่าเจอที่หน้าไหนและควรเป็นอย่างไร ต้องมีบัญชี GitHub"],
+    },
   },
   search: {
     button: "ค้นหาทั้งเว็บ",
@@ -2246,7 +2303,7 @@ const th: Translations = {
       journey: "ดูว่าต้องไปไหนต่อ",
       shiny: "หาตัว Shiny",
     },
-    kinds: { pokemon: "โปเกม่อน", move: "ท่า", ability: "อบิลิตี้", item: "ไอเทม", biome: "ไบโอม", biomeGroup: "กลุ่มไบโอม", place: "สถานที่", trainer: "เทรนเนอร์", fishing: "ตกปลา", page: "หน้าในเว็บ" },
+    kinds: { pokemon: "โปเกม่อน", move: "ท่า", ability: "อบิลิตี้", item: "ไอเทม", biome: "ไบโอม", biomeGroup: "กลุ่มไบโอม", place: "สถานที่", trainer: "เทรนเนอร์", faq: "คำถาม", fishing: "ตกปลา", page: "หน้าในเว็บ" },
     moveNote: "ตัวที่เรียนได้และวิธีสอน",
     biomeNote: "โปเกม่อนที่เกิดในไบโอมนี้",
     placeNote: "ของข้างในและวิธีไป",
@@ -3792,6 +3849,7 @@ const en: Translations = {
   navJourney: "Journey",
   navRaid: "Raids",
   navTypeChart: "Types",
+  navHelp: "Help",
 
   spawnTitle: "Pokémon Spawn Lookup",
   spawnSubtitle:
@@ -4269,6 +4327,47 @@ const en: Translations = {
     openPage: "Open this page",
     searchThis: "Search this name",
     notHere: (text) => `No “${text}” on this page`,
+    howToFind: "How to find things",
+  },
+  faq: {
+    title: "Help",
+    subtitle: "Can't find something, or not sure how to read it? Look here",
+    searchPlaceholder: "Search questions",
+    open: "See common questions",
+    all: "All",
+    groups: { find: "Finding things", read: "Reading the info", site: "Using the site" },
+    none: "No question matches",
+    clear: "Show all questions",
+    items: {
+      missing: [
+        "I'm in the right biome. Why won't it spawn?",
+        "The biome is only one part. Open its card on the Spawns page and check these one by one",
+        "Time and weather: some only come at night or in the rain",
+        "Height: some only come underground, or at the height on the card",
+        "What is nearby: some need a certain block or place close by",
+        "Chance: a low % means a long wait. Food can raise it",
+      ],
+      where: ["I want a certain Pokémon. Where do I start?", "Press Search all at the top, type its name and pick “Where it spawns”. The card shows the biomes, time and conditions"],
+      names: [
+        "I don't know the name. How do I find it?",
+        "Small spelling mistakes are fine. If you don't know the name at all, browse instead",
+        "Pokémon: filter by type, rarity or Gen on the Spawns page",
+        "Something you saw nearby: pick your biome on the Biomes page",
+        "Items: browse the groups in the Item finder",
+      ],
+      many: ["How do I catch several Pokémon in one trip?", "Add up to 12 to the Hunt plan. It shows the fewest biomes you need to visit to find them all"],
+      item: ["Where do I get an item?", "The Item finder shows every way to get it, such as crafting, buying or drops. To see what is inside a structure, use the Places page"],
+      next: ["What should I do next in the game?", "Just started? Follow the First day page step by step. Already playing? The Journey page shows the next gym and how to get there"],
+      percent: ["What does the spawn % on a card mean?", "Each time a Pokémon spawns near you, this is the chance that it is that one, at the best spot and time. 5% is about 1 in 20. Food is not counted"],
+      pokenav: ["Why is the % different from the PokéNav?", "Tick Apply Bucket Chance in the PokéNav before you compare. The PokéNav counts the spot you stand on, so it is often lower than the card"],
+      forms: ["Where are Alolan, Galarian and Hisuian forms?", "In the “Special Forms” box on the Pokémon's card on the Spawns page. Mega and Gigantamax are on the Forms page"],
+      legend: ["Why do many legendaries have no spawn %?", "They don't spawn at random. You go to a certain place or use an item to summon them. The Legendary page shows each step"],
+      groups: ["What does “All Forest biomes” mean?", "Any biome in that group works. Press the name on the card to see which ones they are"],
+      saved: ["Can I lose my team and progress?", "They are kept in this browser. You won't see them on another device or after clearing browser data. To move a team, copy its link and open it on the new device"],
+      share: ["How do I send my team or plan to a friend?", "On the Builds page press “Copy team link” (a chain icon on phones). For the Hunt plan, copy the web address. What your friend has saved is kept"],
+      server: ["Why is my server different from this site?", "The site follows the original COBBLEVERSE. A server that changes settings or adds mods can differ"],
+      wrong: ["I found a mistake or have an idea. Where do I send it?", "Press the button below and say which page it is on and what it should be. You need a GitHub account"],
+    },
   },
   search: {
     button: "Search all",
@@ -4289,7 +4388,7 @@ const en: Translations = {
       journey: "See where to go next",
       shiny: "Hunt a shiny",
     },
-    kinds: { pokemon: "Pokémon", move: "Moves", ability: "Abilities", item: "Items", biome: "Biomes", biomeGroup: "Biome groups", place: "Places", trainer: "Trainers", fishing: "Fishing", page: "Pages" },
+    kinds: { pokemon: "Pokémon", move: "Moves", ability: "Abilities", item: "Items", biome: "Biomes", biomeGroup: "Biome groups", place: "Places", trainer: "Trainers", fishing: "Fishing", faq: "Questions", page: "Pages" },
     moveNote: "Who learns it",
     biomeNote: "What spawns there",
     placeNote: "What is inside and how to get there",

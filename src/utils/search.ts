@@ -1,4 +1,5 @@
 import type { PageTab, SearchData, SearchEntry, SearchKind } from '../types';
+import { FAQ } from './faq';
 import type { BaitGroup, Water } from './fishing';
 import { getThaiSound, hasThai, matchThai } from './searchName';
 
@@ -36,6 +37,7 @@ const KEYWORDS: Record<PageTab, string[]> = {
   money: ['money', 'cash', 'coins', 'cobbledollar', 'cobbledollars', 'sell', 'earn', 'เงิน', 'หาเงิน', 'ขาย', 'ขายของ'],
   abilities: ['ability', 'abilities', 'hidden ability', 'hidden abilities', 'ability patch', 'ability capsule', 'อบิลิตี้', 'อบิลิตี', 'อะบิลิตี้', 'ความสามารถ', 'อบิลิตี้ซ่อน'],
   held: ['held item', 'held items', 'hold item', 'holding', 'gem', 'gems', 'choice', 'ของถือ', 'ไอเทมถือ', 'ใส่ของ', 'ของสวมใส่', 'ให้โปเกม่อนถือ'],
+  help: ['help', 'faq', 'q&a', 'question', 'questions', 'how to use', 'ถามตอบ', 'ถาม-ตอบ', 'คำถาม', 'ช่วยเหลือ', 'วิธีใช้', 'ใช้ยังไง'],
   about: ['about', 'source', 'sources', 'credits', 'mods', 'ที่มา', 'ที่มาข้อมูล', 'ม็อด', 'เกี่ยวกับ'],
 };
 
@@ -69,9 +71,9 @@ const FISH_WORDS = ['fish', 'fishing', 'rod', 'ตกปลา', 'เบ็ด']
 const BAIT_NAMES = ['bait', 'baits', 'เหยื่อ'];
 
 /** Words of a question that name nothing. */
-const FILLER = new Set(['how', 'to', 'do', 'i', 'a', 'an', 'the', 'is', 'can', 'get', 'find', 'for', 'of', 'in', 'my', 'best', 'หา', 'ที่ไหน', 'ยังไง', 'อย่างไร', 'อยาก', 'วิธี', 'ไหน', 'ได้', 'คับ', 'ครับ', 'คะ', 'ค่ะ']);
+const FILLER = new Set(['why', 'how', 'to', 'do', 'i', 'a', 'an', 'the', 'is', 'can', 'get', 'find', 'for', 'of', 'in', 'my', 'best', 'ทำไม', 'หา', 'ที่ไหน', 'ยังไง', 'อย่างไร', 'อยาก', 'วิธี', 'ไหน', 'ได้', 'คับ', 'ครับ', 'คะ', 'ค่ะ']);
 
-const KIND_ORDER: SearchKind[] = ['pokemon', 'page', 'fishing', 'move', 'ability', 'item', 'biome', 'biomeGroup', 'place', 'trainer'];
+const KIND_ORDER: SearchKind[] = ['pokemon', 'page', 'faq', 'fishing', 'move', 'ability', 'item', 'biome', 'biomeGroup', 'place', 'trainer'];
 /** Kinds whose Thai names are English words, spelled in many ways. */
 const SPOKEN: SearchKind[] = ['pokemon', 'move', 'ability'];
 /** TMs come after everything else, there are so many, unless the whole name of the move is typed. */
@@ -218,6 +220,24 @@ function matchPages(text: string, tokens: string[]): Hit[] {
   });
 }
 
+/** Questions of the help page. */
+function matchFaq(text: string, tokens: string[]): Hit[] {
+  const query = plain(text).trim().replace(/\s+/g, ' ');
+  const thai = query.replace(/\s/g, '');
+  return FAQ.flatMap(({ id, words }) => {
+    const ranks = words.map((word) => {
+      if (word === query || word === thai) return 0;
+      // While it is being typed.
+      if (query.length > 2 && word.startsWith(hasThai(query) ? thai : query)) return 1;
+      if (hasThai(word) ? thai.includes(word) : word.includes(' ') ? query.includes(word) : tokens.includes(word)) return 2;
+      return Infinity;
+    });
+    // After names that start with the text.
+    const rank = Math.min(...ranks) + 1.5;
+    return rank < Infinity ? [{ entry: { kind: 'faq', id } as const, rank, length: 0 }] : [];
+  });
+}
+
 /** Waters and kinds of bait. `about` is false when fishing was only named as the topic, so all of them are offered. */
 function matchFishing(text: string, tokens: string[]): { hits: Hit[]; about: boolean } {
   const query = plain(text).trim().replace(/\s+/g, ' ');
@@ -247,7 +267,7 @@ function matchFishing(text: string, tokens: string[]): { hits: Hit[]; about: boo
 
 /** What is left of "garchomp shiny" or "Garchomp เกิดที่ไหน" without the words about pages. */
 function getName(tokens: string[]): string {
-  const known = Object.values(KEYWORDS).flat();
+  const known = [...Object.values(KEYWORDS), ...FAQ.map((q) => q.words)].flat();
   return tokens
     .filter((token) => !FILLER.has(token) && !known.some((word) => word === token || (/[\u0E00-\u0E7F]/.test(token) && word.length > 2 && token.includes(word))))
     .join(' ');
@@ -277,6 +297,7 @@ export function search(index: SearchIndex | null, text: string): SearchResult {
   // "garchompเกิดที่ไหน" is two words as well.
   const tokens = plain(text).replace(/([a-z0-9])([\u0E00-\u0E7F])|([\u0E00-\u0E7F])([a-z0-9])/g, '$1$3 $2$4').split(/\s+/).filter(Boolean);
   const pages = matchPages(text, tokens);
+  const faq = matchFaq(text, tokens);
   const fishing = matchFishing(text, tokens);
   let names = index ? matchNames(index, text) : [];
   let close = false;
@@ -288,7 +309,8 @@ export function search(index: SearchIndex | null, text: string): SearchResult {
     const name = getName(tokens);
     if (name) {
       names = matchNames(index, name);
-      if (!names.length) {
+      // A question is not a misspelled name.
+      if (!names.length && !faq.length) {
         names = matchClose(index, name);
         close = names.length > 0;
       }
@@ -296,7 +318,7 @@ export function search(index: SearchIndex | null, text: string): SearchResult {
       if (names.length) fishing.hits = [];
     }
   }
-  const hits = [...names, ...pages, ...fishing.hits].sort(
+  const hits = [...names, ...pages, ...faq, ...fishing.hits].sort(
     (a, b) => a.rank - b.rank || (a.entry.kind === 'pokemon' && b.entry.kind === 'pokemon' ? a.entry.dexId - b.entry.dexId : a.length - b.length),
   );
   // The kind with the best match comes first. After a name, pages are only a hint.
@@ -344,6 +366,8 @@ export function getEntryPage(entry: SearchEntry, from?: PageTab): PageTab {
       return 'trainers';
     case 'fishing':
       return 'fishing';
+    case 'faq':
+      return 'help';
     case 'page':
       return entry.tab;
   }
@@ -378,7 +402,7 @@ export function findElsewhere(index: SearchIndex, text: string, tab: PageTab, ha
     return (exact.length ? exact : entries)
       .map((entry) => ({ entry, target: close && mine && isOn(entry, tab) ? tab : getEntryPage(entry, tab) }))
       .filter((h) => (close && mine) || h.target !== tab)
-      .slice(0, kind === 'page' || kind === 'fishing' ? 1 : 3);
+      .slice(0, kind === 'page' || kind === 'fishing' || kind === 'faq' ? 1 : 3);
   });
   // A misspelled name of this page is the likeliest.
   if (close) hits.sort((a, b) => Number(b.target === tab) - Number(a.target === tab));

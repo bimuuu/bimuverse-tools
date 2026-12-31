@@ -22,7 +22,7 @@ interface SearchDialogProps {
 }
 
 const GOALS = ['start', 'spawns', 'catching', 'fishing', 'items', 'money', 'builds', 'training', 'journey', 'shiny'] as const;
-const SHOWN: Record<SearchKind, number> = { pokemon: 4, move: 4, ability: 4, item: 5, biome: 4, biomeGroup: 4, place: 4, trainer: 4, fishing: 6, page: 3 };
+const SHOWN: Record<SearchKind, number> = { pokemon: 4, move: 4, ability: 4, item: 5, biome: 4, biomeGroup: 4, place: 4, trainer: 4, fishing: 6, page: 3, faq: 3 };
 const MORE = 20;
 const SPRITES = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon';
 const ROW = 'flex min-h-13 w-full items-center gap-3 rounded-xl border border-slate-700/70 bg-slate-950/50 px-3 py-1.5 text-left outline-none hover:border-slate-500 hover:bg-slate-800 focus-visible:border-emerald-400 focus-visible:bg-slate-800 cursor-pointer';
@@ -53,7 +53,7 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, onG
   useEffect(() => inputRef.current?.focus(), []);
 
   const open = (entry: SearchEntry, tab: PageTab) => {
-    if (entry.kind !== 'page' && entry.kind !== 'fishing') saveRecent(getKey(entry));
+    if (entry.kind !== 'page' && entry.kind !== 'fishing' && entry.kind !== 'faq') saveRecent(getKey(entry));
     onClose();
     onOpen(entry, tab);
   };
@@ -124,7 +124,7 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, onG
         <button type="button" onClick={() => choose(entry)} className={ROW}>
           {icon}
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm font-semibold text-white">{name}</span>
+            <span className={`block text-sm font-semibold text-white ${entry.kind === 'faq' ? 'leading-snug' : 'truncate'}`}>{name}</span>
             {note && <span className="block truncate text-xs text-slate-400">{note}</span>}
           </span>
           <ChevronRight className="h-4 w-4 shrink-0 text-slate-500" />
@@ -145,6 +145,14 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, onG
         </li>
       ))}
     </ul>
+  );
+
+  const helpButton = (
+    <button type="button" onClick={() => open({ kind: 'page', tab: 'help' }, 'help')} className={`${ROW} mt-2`}>
+      <PageIcon tab="help" />
+      <span className="min-w-0 flex-1 text-sm font-semibold text-white">{t.faq.open}</span>
+      <ChevronRight className="h-4 w-4 shrink-0 text-slate-500" />
+    </button>
   );
 
   const heading = 'mb-2 text-sm font-bold text-slate-200';
@@ -225,6 +233,7 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, onG
                   <span className="min-w-0 flex-1 text-sm font-semibold text-white">{t.welcome.reopen}</span>
                   <ChevronRight className="h-4 w-4 shrink-0 text-slate-500" />
                 </button>
+                {helpButton}
               </section>
             </>
           ) : (
@@ -255,6 +264,7 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, onG
                   <section>
                     <p className="mb-3 rounded-xl border border-slate-700 bg-slate-950/50 px-3 py-3 text-sm text-slate-200">{s.none(text)}</p>
                     {goals(['spawns', 'items'])}
+                    {helpButton}
                   </section>
                 ) : (
                   <p className="text-sm text-slate-400">{t.detailsLoading}</p>

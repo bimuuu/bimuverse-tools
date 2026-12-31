@@ -5,6 +5,7 @@ import {
   BookOpen,
   Cherry,
   ChevronsUp,
+  CircleHelp,
   Coins,
   Compass,
   Crown,
@@ -87,10 +88,11 @@ export const MENU: { id: NavGroup; pages: MenuPage[] }[] = [
   },
 ];
 
+const HELP: MenuPage = { id: "help", icon: CircleHelp, activeClass: "bg-yellow-300" };
 const ABOUT: MenuPage = { id: "about", icon: Info, activeClass: "bg-slate-200" };
 
 export const getMenuPage = (tab: PageTab): MenuPage =>
-  MENU.flatMap((group) => group.pages).find((page) => page.id === tab) ?? ABOUT;
+  MENU.flatMap((group) => group.pages).find((page) => page.id === tab) ?? (tab === "help" ? HELP : ABOUT);
 
 export const getMenuGroup = (tab: PageTab): NavGroup | undefined =>
   MENU.find((group) => group.pages.some((page) => page.id === tab))?.id;
