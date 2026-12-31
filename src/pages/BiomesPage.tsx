@@ -6,12 +6,13 @@ import { findBiomes, findCard, getCardStars } from '../utils/biomes';
 import { useFilter } from '../utils/pageFilters';
 import { PLACE_AREAS } from '../utils/places';
 import { useBiomes } from '../utils/pokemonDetails';
+import { AreaCard, CardPicture, CardPictures } from '../components/AreaCard';
+import { BigSprite } from '../components/BigSprite';
 import { BiomeDetail } from '../components/biomes/BiomeDetail';
 import { AREA_ICONS, IconChoices } from '../components/IconChoices';
 import { Modal } from '../components/Modal';
 import { PageNotes } from '../components/PageNotes';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
-import { PokemonSprite } from '../components/TypeBadge';
 
 interface BiomesPageProps {
   spawns: SpawnEntry[];
@@ -24,7 +25,7 @@ interface BiomesPageProps {
 }
 
 const SHOWN = 24;
-const STARS = 5;
+const STARS = 3;
 
 /** Standing in a biome: what comes here? */
 export const BiomesPage: React.FC<BiomesPageProps> = ({ spawns, selectedId, onSelect, onOpenSpawn, lang, t }) => {
@@ -108,37 +109,26 @@ export const BiomesPage: React.FC<BiomesPageProps> = ({ spawns, selectedId, onSe
             )}
           </div>
           {list.length === 0 && <NoResults query={text} title={t.noResults} t={t} />}
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {list.slice(0, visible).map(({ index, members }) => {
               const biome = data.biomes[index];
-              const [Icon, color] = AREA_ICONS[biome.area];
               const stars = getCardStars(data, index, STARS).flatMap((r) => byDex.get(r.dex) ?? []);
               return (
-                <button
+                <AreaCard
                   key={biome.id}
-                  type="button"
+                  theme={biome.area}
+                  icon={AREA_ICONS[biome.area][0]}
+                  title={members.map((b) => b.name).join(' / ')}
+                  subtitle={(lang === 'th' && members.map((b) => b.th).filter(Boolean).join(' / ')) || t.placesPage.areas[biome.area]}
+                  badge={biome.hoenn && x.hoenn}
                   onClick={() => onSelect(biome.id)}
-                  className="flex flex-col rounded-2xl border border-slate-800 bg-slate-900/75 p-4 text-left transition-colors hover:border-green-300/60 hover:bg-slate-900 cursor-pointer"
                 >
-                  <span className="flex w-full items-start gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-800">
-                      <Icon className={`h-5 w-5 ${color}`} aria-label={t.placesPage.areas[biome.area]} />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-base font-bold leading-tight text-white">{members.map((b) => b.name).join(' / ')}</span>
-                      <span className="mt-0.5 block text-xs text-slate-400">{(lang === 'th' && members.map((b) => b.th).filter(Boolean).join(' / ')) || t.placesPage.areas[biome.area]}</span>
-                    </span>
-                    {biome.hoenn && <span className="shrink-0 rounded-md bg-amber-300 px-1.5 py-0.5 text-[11px] font-bold text-slate-950">{x.hoenn}</span>}
-                  </span>
-                  <span className="mt-auto block w-full pt-3">
-                    <span className="flex justify-between gap-1">
-                      {stars.map((p, i) => (
-                        <PokemonSprite key={`${p.id}${i}`} src={p.sprite} alt="" className="h-12 w-12 min-w-0 shrink" />
-                      ))}
-                    </span>
-                    <span className="mt-1 block text-xs leading-relaxed text-slate-200">{stars.map((p) => p.name).join(', ')}</span>
-                  </span>
-                </button>
+                  <CardPictures>
+                    {stars.map((p, i) => (
+                      <CardPicture key={`${p.id}${i}`} picture={<BigSprite src={p.sprite} className="h-18 w-18 sm:h-20 sm:w-20" />} name={p.name} />
+                    ))}
+                  </CardPictures>
+                </AreaCard>
               );
             })}
           </div>

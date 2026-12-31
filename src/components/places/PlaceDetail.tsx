@@ -7,7 +7,7 @@ import { formatMoney } from '../../utils/money';
 import { OpenBiomeContext, OpenItemContext, OpenPlaceContext } from '../../utils/openItem';
 import { getPlaceBiomes, getPlaceRows, type PlaceRow } from '../../utils/places';
 import { ItemIcon } from '../items/ItemIcon';
-import { PokemonSprite } from '../TypeBadge';
+import { BigSprite } from '../BigSprite';
 
 interface PlaceDetailProps {
   id: string;
@@ -240,7 +240,7 @@ export const PlaceDetail: React.FC<PlaceDetailProps> = ({ id, startKind, wanted,
               return (
                 <li key={dex}>
                   <button type="button" onClick={() => onOpenSpawn(pokemon.name)} className="flex min-h-12 w-full items-center gap-2 rounded-xl border border-slate-700/70 bg-slate-950/50 px-2 text-left hover:border-teal-300/70 hover:bg-slate-800 cursor-pointer">
-                    <PokemonSprite src={pokemon.sprite} alt="" className="h-10 w-10 shrink-0" />
+                    <BigSprite src={pokemon.sprite} className="my-1.5 h-12 w-12 shrink-0" />
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-semibold leading-tight text-white">{pokemon.name}</span>
                       <span className="block text-xs text-slate-400">{t.rarityLabel(rarity)}</span>

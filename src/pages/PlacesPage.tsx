@@ -1,5 +1,5 @@
 import React, { useDeferredValue, useMemo, useState } from 'react';
-import { CircleDot, Crown, Disc3, Gem, HeartPulse, Pickaxe, RotateCcw, Search, Sparkles, Swords, X, Cherry, Box, type LucideIcon } from 'lucide-react';
+import { CircleDot, Crown, Disc3, Gem, HeartPulse, MapPin, Pickaxe, RotateCcw, Search, Sparkles, Swords, X, Cherry, Box, type LucideIcon } from 'lucide-react';
 import type { Language, Place, PlaceArea, PlaceWant, Region, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { formatChance } from '../utils/drops';
@@ -9,10 +9,12 @@ import { PLACE_AREAS, PLACE_WANTS, findPlaces, getPlaceBiomes } from '../utils/p
 import { usePlaces } from '../utils/pokemonDetails';
 import { ItemIcon } from '../components/items/ItemIcon';
 import { PlaceDetail } from '../components/places/PlaceDetail';
+import { AreaCard, CardPicture, CardPictures } from '../components/AreaCard';
+import { BigSprite } from '../components/BigSprite';
+import { getPlaceIcon, getPlaceTheme } from '../components/places/placeLook';
 import { AREA_ICONS, IconChoices } from '../components/IconChoices';
 import { Modal } from '../components/Modal';
 import { PageNotes } from '../components/PageNotes';
-import { PokemonSprite } from '../components/TypeBadge';
 
 interface PlacesPageProps {
   spawns: SpawnEntry[];
@@ -142,68 +144,39 @@ export const PlacesPage: React.FC<PlacesPageProps> = ({ spawns, selectedId, onSe
               const kind = place.kinds[index];
               const legends = (kind.legends ?? []).flatMap((dex) => byDex.get(dex) ?? []);
               const mons = (kind.mons ?? []).flatMap(([dex]) => byDex.get(dex) ?? []);
-              const top = rows.slice(0, legends.length ? 2 : 3);
+              const pokemon = legends.length || rows.length || kind.blocks ? legends : mons;
+              const pictures = [
+                ...pokemon.slice(0, 3).map((p) => <CardPicture key={p.id} picture={<BigSprite src={p.sprite} className="h-14 w-14" />} name={p.name} />),
+                ...rows.map(({ id: item, chance }) => (
+                  <CardPicture key={item} picture={<ItemIcon id={item} className="h-14 w-14" />} name={data.items[item].name} note={chance === undefined ? x.lying : formatChance(chance)} />
+                )),
+              ].slice(0, 3);
               const biomes = getPlaceBiomes(data, kind, area).slice(0, 2).map((b) => (lang === 'th' && b.th) || b.en);
               const more = (kind.biomes?.length ?? 0) - biomes.length;
               return (
-                <button
+                <AreaCard
                   key={id}
-                  type="button"
+                  theme={getPlaceTheme(data, kind, area)}
+                  icon={getPlaceIcon(id, place)}
+                  title={place.en}
+                  subtitle={(lang === 'th' && place.th) || typeLabel(place)}
                   onClick={() => onSelect(id)}
-                  className="flex flex-col rounded-2xl border border-slate-800 bg-slate-900/75 p-4 text-left transition-colors hover:border-teal-300/60 hover:bg-slate-900 cursor-pointer"
                 >
-                  <span className="flex w-full items-start justify-between gap-2">
+                  <span className="flex items-start gap-1.5 text-xs leading-relaxed text-slate-200">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
                     <span className="min-w-0">
-                      <span className="block text-base font-bold leading-tight text-white">{place.en}</span>
-                      <span className="mt-0.5 block text-xs text-slate-400">{(lang === 'th' && place.th) || typeLabel(place)}</span>
-                    </span>
-                    <span className="flex max-w-28 shrink-0 flex-wrap justify-end gap-1">
-                      {kind.areas.map((a) => {
-                        const [Icon, color] = AREA_ICONS[a];
-                        return (
-                          <span key={a} title={x.areas[a]} className="flex h-6 w-6 items-center justify-center rounded-md bg-slate-800">
-                            <Icon className={`h-4 w-4 ${color}`} aria-label={x.areas[a]} />
-                          </span>
-                        );
-                      })}
+                      {(area || want) && place.kinds.length > 1 && <strong className="text-teal-200">{(lang === 'th' && kind.th) || kind.en} · </strong>}
+                      {kind.everywhere || (kind.cave && more > 58) ? x.everywhere : `${biomes.join(', ')}${more > 0 ? ` ${x.moreBiomes(more)}` : ''}`}
                     </span>
                   </span>
-                  <span className="mt-1.5 block text-xs leading-relaxed text-slate-300">
-                    {(area || want) && place.kinds.length > 1 && <strong className="text-teal-200">{(lang === 'th' && kind.th) || kind.en} · </strong>}
-                    {kind.everywhere || (kind.cave && more > 58) ? x.everywhere : `${biomes.join(', ')}${more > 0 ? ` ${x.moreBiomes(more)}` : ''}`}
-                  </span>
-                  <span className="mt-auto flex w-full flex-col gap-1 pt-3">
-                    {legends.length > 0 && (
-                      <span className="flex items-center gap-1.5 text-sm font-semibold text-fuchsia-200">
-                        {legends.map((p) => (
-                          <PokemonSprite key={p.id} src={p.sprite} alt="" className="h-9 w-9 shrink-0" />
-                        ))}
-                        <span className="min-w-0 truncate">{legends.map((p) => p.name).join(', ')}</span>
-                      </span>
-                    )}
-                    {top.map(({ id: item, chance }) => (
-                      <span key={item} className="flex items-center gap-2 text-sm">
-                        <ItemIcon id={item} className="h-7 w-7" />
-                        <span className="min-w-0 flex-1 truncate font-semibold text-slate-100">{data.items[item].name}</span>
-                        <span className="shrink-0 text-xs font-bold tabular-nums text-teal-200">{chance === undefined ? x.lying : formatChance(chance)}</span>
-                      </span>
-                    ))}
-                    {!top.length && kind.blocks && (
-                      <span className="flex items-center gap-2 text-sm font-semibold text-slate-100">
-                        <Pickaxe className="h-5 w-5 shrink-0 text-teal-300" />
-                        {x.mine(kind.blocks.map((b) => b.name).join(', '))}
-                      </span>
-                    )}
-                    {!top.length && !kind.blocks && !legends.length && mons.length > 0 && (
-                      <span className="flex items-center gap-1.5 text-sm font-semibold text-slate-100">
-                        {mons.slice(0, 3).map((p) => (
-                          <PokemonSprite key={p.id} src={p.sprite} alt="" className="h-9 w-9 shrink-0" />
-                        ))}
-                        <span className="min-w-0 truncate">{mons.map((p) => p.name).join(', ')}</span>
-                      </span>
-                    )}
-                  </span>
-                </button>
+                  {!rows.length && kind.blocks && (
+                    <span className="mt-auto flex items-center gap-2 rounded-xl bg-slate-800/80 px-3 py-4 text-sm font-bold text-white">
+                      <Pickaxe className="h-7 w-7 shrink-0 text-teal-300" />
+                      {x.mine(kind.blocks.map((b) => b.name).join(', '))}
+                    </span>
+                  )}
+                  {pictures.length > 0 && <CardPictures>{pictures}</CardPictures>}
+                </AreaCard>
               );
             })}
           </div>

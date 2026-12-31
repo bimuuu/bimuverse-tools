@@ -6,7 +6,7 @@ import { getBiomeSpots, getSpecial, getSpot, getStars, type BiomeCard, type Biom
 import { OpenPlaceContext } from '../../utils/openItem';
 import { formatShare } from '../../utils/spawnFood';
 import { placeName } from '../food/SpotCard';
-import { PokemonSprite } from '../TypeBadge';
+import { BigSprite } from '../BigSprite';
 
 interface BiomeDetailProps {
   card: BiomeCard;
@@ -89,7 +89,7 @@ export const BiomeDetail: React.FC<BiomeDetailProps> = ({ card, data, byDex, onO
             onClick={() => onOpenSpawn(byDex.get(row.dex)!.name)}
             className={`flex min-h-13 w-full items-center gap-2 rounded-xl border px-2 text-left cursor-pointer hover:bg-slate-800 ${star ? 'border-green-300/50 bg-green-300/10 hover:border-green-200' : 'border-slate-700/70 bg-slate-950/50 hover:border-green-300/70'}`}
           >
-            <PokemonSprite src={byDex.get(row.dex)!.sprite} alt="" className="h-11 w-11 shrink-0" />
+            <BigSprite src={byDex.get(row.dex)!.sprite} className="my-1.5 h-12 w-12 shrink-0" />
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-semibold leading-tight text-white">{pokemonName(row)}</span>
               <span className="block text-xs text-slate-400 first-letter:uppercase">{spot === 'water' ? t.food.positions[row.position] : t.rarityLabel(row.bucket)}</span>
@@ -193,7 +193,7 @@ export const BiomeDetail: React.FC<BiomeDetailProps> = ({ card, data, byDex, onO
                     onClick={() => onOpenSpawn(byDex.get(row.dex)!.name)}
                     className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 pl-1 pr-2 text-left text-xs font-semibold text-slate-100 hover:border-green-300/70 cursor-pointer"
                   >
-                    <PokemonSprite src={byDex.get(row.dex)!.sprite} alt="" className="h-8 w-8 shrink-0" />
+                    <BigSprite src={byDex.get(row.dex)!.sprite} className="m-1 h-8 w-8 shrink-0" />
                     <span>{pokemonName(row)}</span>
                   </button>
                 ))}
