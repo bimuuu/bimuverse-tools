@@ -10,6 +10,7 @@ import type { SellGroup } from "../utils/money";
 import type { MoneyStage, MoneyUnit } from "../utils/money";
 import type { DropGroup, DropWay } from "../utils/drops";
 import type { SpawnTime } from "../utils/spawnFood";
+import type { ConditionNote, MoonPhase, NamedCondition, PlainCondition } from "../utils/spawnConditions";
 import type { PastureJobKind } from "./pastureJobs";
 import type {
   BreedingItemPlace,
@@ -101,6 +102,25 @@ export interface Translations {
   noNaturalSpawn: string;
   labelCondition: string;
   labelForm: string;
+  spawnConditions: {
+    moreTitle: string;
+    plain: Record<PlainCondition, string>;
+    named: Record<NamedCondition, string>;
+    fishAny: string;
+    height: string;
+    range: (min: number | null, max: number | null) => string;
+    moreWhen: string;
+    moon: string;
+    or: string;
+    phases: Record<MoonPhase, string>;
+    form: (name: string) => string;
+    becomes: (name: string) => string;
+    /** Fossil Pokémon that also spawn. */
+    wild: string;
+    notes: Record<ConditionNote, string>;
+    /** Places and blocks to show with other words than their English name. */
+    names: Record<string, string>;
+  };
   bstLabel: string;
   statLabels: {
     bst: string;
@@ -191,9 +211,15 @@ export interface Translations {
   detailsLoading: string;
   detailsFailed: string;
   retry: string;
-  statRangeLabel: string;
-  statRangeNote: (level: number) => string;
+  statRangeTitle: string;
+  statRangeNote: string;
+  statLevels: Record<"great" | "good" | "fair" | "low", string>;
   matchupTitle: string;
+  matchupWeak: string;
+  matchupResist: string;
+  matchupNone: string;
+  /** Links to the other pages about this Pokémon. */
+  detailNext: string;
   hiddenAbility: string;
   moreInfoTitle: string;
   evYieldLabel: string;
@@ -1493,8 +1519,59 @@ const th: Translations = {
   noResultsHint: "ลองปรับคำค้นหาหรือล้างตัวกรองบางรายการ",
   labelBiome: "ไบโอมจุดเกิด",
   noNaturalSpawn: "ไม่เกิดตามธรรมชาติ / พิเศษ",
-  labelCondition: "เงื่อนไขพิเศษ",
+  labelCondition: "เงื่อนไขการเกิด",
   labelForm: "ฟอร์มพิเศษ",
+  spawnConditions: {
+    moreTitle: "ข้อมูลเพิ่มเติม",
+    plain: { day: "กลางวัน", night: "กลางคืน", dawn: "รุ่งสาง", dusk: "พลบค่ำ", morning: "ช่วงเช้า", clear: "อากาศแจ่มใส", rain: "ฝนตก", storm: "พายุฝนฟ้าคะนอง", under: "ใต้น้ำ", floor: "ก้นทะเล", dig: "ขุด Suspicious Sand / Gravel", revive: "ชุบด้วย Resurrection Machine", uncommon: "Uncommon" },
+    named: { in: "เกิดที่", at: "อยู่ที่", also: "พบได้อีกที่", more: "พบบ่อยขึ้นใน/ใกล้", morenight: "กลางคืนพบบ่อยขึ้นใกล้", near: "ต้องอยู่ใกล้", need: "ต้องมี", fish: "ตกปลาได้ด้วยที่", fishonly: "ตกปลาได้ที่", fishno: "ตกปลาได้ด้วย ยกเว้นที่", fishrare: "ตกปลาได้ด้วย (Ultra-Rare) ที่", nature: "นิสัย" },
+    fishAny: "ตกปลาได้ด้วย",
+    height: "ความสูง",
+    range: (min, max) => (min === null ? `Y ${max} ลงไป` : max === null ? `Y ${min} ขึ้นไป` : `Y ${min} ถึง ${max}`),
+    moreWhen: "พบบ่อยขึ้นตอน",
+    moon: "คืนที่เป็น",
+    or: " หรือ ",
+    phases: { full: "พระจันทร์เต็มดวง", new: "เดือนมืด", waninggibbous: "ข้างแรมค่อนดวง", lastquarter: "ข้างแรมครึ่งดวง", waningcrescent: "ข้างแรมเสี้ยว", waxingcrescent: "ข้างขึ้นเสี้ยว", firstquarter: "ข้างขึ้นครึ่งดวง", waxinggibbous: "ข้างขึ้นค่อนดวง" },
+    form: (name) => `ร่าง ${name}`,
+    becomes: (name) => `ตัวที่วิวัฒนาการเป็นร่าง ${name}`,
+    wild: "พบตามธรรมชาติได้ด้วย",
+    notes: {
+      firestone: "ใช้ Fire Stone กับ Vulpix ก็ได้",
+      skylight: "ตรงที่แสงจากฟ้ามากกว่า 8",
+      cobweb: "ในคืนที่อากาศแจ่มใส",
+      letters: "มีครบทุกตัวอักษร",
+      bronzor: "ในซากโบราณต้อง Y 48 ขึ้นไป ส่วน Stony Peaks ต้อง Y 0 ขึ้นไป",
+      yanmega: "ใน Lush Caves ต้องอยู่ที่ Y -41 ถึง 9",
+      origin: "มีร่าง Origin Forme",
+      vivillon: "มีมากกว่า 20 ลาย",
+      flabebe: "มี 6 สี แต่ละสีเกิดใกล้ดอกไม้สีเดียวกัน",
+      sixcolors: "สีฟ้า แดง ขาว เหลือง ชมพู ส้ม",
+      furfrou: "มี 9 ทรง เปลี่ยนได้ด้วยสีย้อม 9 สี",
+      zygarde: "Core และ Cell อยู่ใน Dripstone Caves และ Lush Caves",
+      rockday: "วิวัฒนาการ Rockruff ตอนกลางวัน",
+      rocknight: "วิวัฒนาการ Rockruff ตอนกลางคืน",
+      rockdusk: "วิวัฒนาการ Rockruff ร่าง Dusk ตอนพระอาทิตย์ตก (เวลา 11,000–13,000)",
+      meltan: "ที่ Beach หายากระดับ Ultra-Rare",
+      tartapple: "ใช้ Tart Apple กับ Applin",
+      sweetapple: "ใช้ Sweet Apple กับ Applin",
+      sinistea: "มีร่าง Phony และ Antique",
+      runerigus: "ใน Dark Forest ต้องเป็นกลางคืน และ Y 60 ขึ้นไป",
+      palafin: "สลับ Palafin ออกโดยไม่ให้หมดสติ แล้วส่งกลับลงสนาม",
+      kingambit: "ให้ Bisharp ชนะ Bisharp 3 ตัวติดกันโดยไม่หมดสติเลย",
+      gholdengo: "Gimmighoul วิวัฒนาการเมื่อมี Gimmighoul Coin 999 เหรียญในกระเป๋า",
+      stakes: "ต้องเก็บ Stake ชนิดเดียวกันให้ครบ 8 อันก่อน จึงใช้ศาลได้",
+      poltchageist: "มีร่าง Counterfeit และ Artisan",
+      sinistcha: "มีร่าง Unremarkable และ Masterpiece",
+    },
+    names: {
+      same: "ไบโอมเดียวกัน",
+      Village: "หมู่บ้าน (Village)", Mansion: "คฤหาสน์ (Mansion)", Beehive: "รังผึ้ง (Beehive)", Cobweb: "ใยแมงมุม (Cobweb)", Igloo: "อิกลู (Igloo)",
+      "Caves (Y 0 or lower)": "ถ้ำที่ Y 0 ลงไป", "Jungle Pyramid (Y 48+)": "Jungle Pyramid (Y 48 ขึ้นไป)", "Cobblemon Ruins (Y 48+)": "Cobblemon Ruins (Y 48 ขึ้นไป)",
+      Lava: "ลาวา (Lava)", Water: "น้ำ", Flowers: "ดอกไม้", "Red Flowers": "ดอกไม้สีแดง", "Blue Flowers": "ดอกไม้สีฟ้า", Pumpkin: "ฟักทอง (Pumpkin)", "Carved Pumpkin": "ฟักทองแกะสลัก (Carved Pumpkin)",
+      "White Bed": "เตียงสีขาว (White Bed)", Cake: "เค้ก (Cake)", Kelp: "สาหร่าย Kelp", Seagrass: "หญ้าทะเล (Seagrass)", "Dead Coral": "ปะการังตาย (Dead Coral)", Berries: "เบอร์รี่ของ Cobblemon",
+      "Coal Ore": "แร่ถ่านหิน (Coal Ore)", "Iron Ore": "แร่เหล็ก (Iron Ore)", "Diamond Ore": "แร่เพชร (Diamond Ore)", "Iron Block": "บล็อกเหล็ก (Iron Block)", "Lightning Rod": "สายล่อฟ้า (Lightning Rod)",
+    },
+  },
   bstLabel: "พลังรวม",
   statLabels: {
     bst: "พลังรวม",
@@ -1618,8 +1695,13 @@ const th: Translations = {
   detailsLoading: "กำลังโหลดข้อมูล",
   detailsFailed: "โหลดข้อมูลไม่สำเร็จ",
   retry: "ลองใหม่",
-  statRangeLabel: "ค่าจริงที่",
-  statRangeNote: (level) => `ตัวเลขขวาคือค่าจริงต่ำสุด–สูงสุดที่ Lv.${level} ขึ้นกับ IV, EV และนิสัย`,
+  statRangeTitle: "ค่าจริงที่ Lv.50 / Lv.100",
+  statRangeNote: "ต่ำสุด–สูงสุด ขึ้นกับ IV, EV และนิสัย",
+  statLevels: { great: "สูงมาก", good: "สูง", fair: "ปานกลาง", low: "ต่ำ" },
+  matchupWeak: "แพ้ธาตุ",
+  matchupResist: "ทนธาตุ",
+  matchupNone: "ไม่มี",
+  detailNext: "ดูต่อ",
   matchupTitle: "จุดอ่อนและความต้านทาน",
   hiddenAbility: "อบิลิตี้ซ่อน",
   moreInfoTitle: "ข้อมูลเพิ่มเติม",
@@ -3168,8 +3250,52 @@ const en: Translations = {
   noResultsHint: "Try adjusting your search or clearing some filters",
   labelBiome: "Biomes",
   noNaturalSpawn: "No natural spawn / Special",
-  labelCondition: "Conditions",
+  labelCondition: "Spawn conditions",
   labelForm: "Special Forms",
+  spawnConditions: {
+    moreTitle: "Good to know",
+    plain: { day: "Day", night: "Night", dawn: "Dawn", dusk: "Dusk", morning: "Morning", clear: "Clear weather", rain: "Rain", storm: "Thunderstorm", under: "Underwater", floor: "Seafloor", dig: "Dig Suspicious Sand / Gravel", revive: "Resurrection Machine", uncommon: "Uncommon" },
+    named: { in: "Found in", at: "Found at", also: "Also found at", more: "More common in or near", morenight: "More common at night near", near: "Must be near", need: "Needs", fish: "Also by fishing in", fishonly: "By fishing in", fishno: "Also by fishing, except in", fishrare: "Also by fishing (Ultra-Rare) in", nature: "Nature" },
+    fishAny: "Also by fishing",
+    height: "Height",
+    range: (min, max) => (min === null ? `Y ${max} or lower` : max === null ? `Y ${min} or higher` : `Y ${min} to ${max}`),
+    moreWhen: "More common:",
+    moon: "Moon:",
+    or: " or ",
+    phases: { full: "Full Moon", new: "New Moon", waninggibbous: "Waning Gibbous", lastquarter: "Last Quarter", waningcrescent: "Waning Crescent", waxingcrescent: "Waxing Crescent", firstquarter: "First Quarter", waxinggibbous: "Waxing Gibbous" },
+    form: (name) => `${name} form`,
+    becomes: (name) => `Evolves into the ${name} form`,
+    wild: "Also found in the wild",
+    notes: {
+      firestone: "Or use a Fire Stone on Vulpix",
+      skylight: "Where the sky light is above 8",
+      cobweb: "On clear nights",
+      letters: "Every letter can appear",
+      bronzor: "Ruins: Y 48 or higher. Stony Peaks: Y 0 or higher",
+      yanmega: "In Lush Caves: Y -41 to 9",
+      origin: "Has an Origin Forme",
+      vivillon: "More than 20 patterns",
+      flabebe: "6 colours, each near flowers of its own colour",
+      sixcolors: "Blue, red, white, yellow, pink, orange",
+      furfrou: "9 trims, one for each of 9 dyes",
+      zygarde: "Cores and cells are in Dripstone Caves and Lush Caves",
+      rockday: "Evolve Rockruff during the day",
+      rocknight: "Evolve Rockruff at night",
+      rockdusk: "Evolve a Dusk form Rockruff at sunset (time 11,000–13,000)",
+      meltan: "On Beach it is Ultra-Rare",
+      tartapple: "Use a Tart Apple on Applin",
+      sweetapple: "Use a Sweet Apple on Applin",
+      sinistea: "Phony and Antique forms",
+      runerigus: "In Dark Forest: at night, Y 60 or higher",
+      palafin: "Switch Palafin out without fainting, then send it back in",
+      kingambit: "Bisharp must defeat 3 Bisharp in a row without fainting",
+      gholdengo: "Gimmighoul evolves with 999 Gimmighoul Coins in your inventory",
+      stakes: "Collect 8 stakes of the same type first to use the shrine",
+      poltchageist: "Counterfeit and Artisan forms",
+      sinistcha: "Unremarkable and Masterpiece forms",
+    },
+    names: { same: "the same biomes", Berries: "Cobblemon Berries" },
+  },
   bstLabel: "BST",
   statLabels: {
     bst: "BST",
@@ -3295,8 +3421,13 @@ const en: Translations = {
   detailsLoading: "Loading data",
   detailsFailed: "Could not load the data",
   retry: "Try again",
-  statRangeLabel: "Actual at",
-  statRangeNote: (level) => `Numbers on the right are the lowest–highest actual stat at Lv.${level}, depending on IVs, EVs and nature`,
+  statRangeTitle: "Actual stats at Lv.50 / Lv.100",
+  statRangeNote: "Lowest–highest, depending on IVs, EVs and nature",
+  statLevels: { great: "Very high", good: "High", fair: "Average", low: "Low" },
+  matchupWeak: "Weak to",
+  matchupResist: "Resists",
+  matchupNone: "None",
+  detailNext: "See more",
   matchupTitle: "Weaknesses and resistances",
   hiddenAbility: "Hidden",
   moreInfoTitle: "More information",

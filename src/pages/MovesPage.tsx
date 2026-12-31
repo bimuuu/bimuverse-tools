@@ -210,18 +210,17 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
           {list.length === 0 && <NoResults query={text} title={x.noMoves} t={t} />}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {list.slice(0, visible).map(({ id, move, info, chance }) => {
-              const { icon: TypeIcon, tile } = TYPE_LOOKS[info.type];
+              const { icon: TypeIcon, mark } = TYPE_LOOKS[info.type];
               return (
                 <Panel
                   as="button"
                   key={id}
                   type="button"
                   onClick={() => onSelect(id)}
-                  padding="py-4 pl-5.5 pr-4" className="relative flex flex-col overflow-hidden text-left transition-colors hover:border-green-400/60 hover:bg-slate-900 cursor-pointer"
+                  className="flex flex-col text-left transition-colors hover:border-green-400/60 hover:bg-slate-900 cursor-pointer"
                 >
-                  <span aria-hidden className={`absolute inset-y-0 left-0 w-1.5 ${tile}`} />
                   <span className="flex w-full items-center gap-2.5">
-                    <span aria-hidden className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-950 ${tile}`}>
+                    <span aria-hidden className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-800 ${mark}`}>
                       <TypeIcon className="h-5 w-5" />
                     </span>
                     <span className="min-w-0 flex-1">

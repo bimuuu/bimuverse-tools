@@ -1,5 +1,5 @@
 import React, { useContext, useState } from 'react';
-import { ChevronRight, Utensils, Wand2, Route, Star, Target } from 'lucide-react';
+import { ChevronDown, ChevronRight, Gauge, Heart, Route, Shield, ShieldAlert, ShieldCheck, ShieldPlus, Sparkles, Star, Sword, Target, Utensils, Wand2, type LucideIcon } from 'lucide-react';
 import { OpenAbilityContext, OpenCatchingContext } from '../../utils/openItem';
 import type {
   BaseStats,
@@ -19,7 +19,12 @@ import { getTransforms } from '../../utils/specialForms';
 import { getBaseStatTotal, getStatRange } from '../../utils/statSummary';
 import { getDefensiveMatchupTiers } from '../../utils/typeEffectiveness';
 import { hasLegendaryGuide } from '../../utils/legendary';
-import { PokemonSprite, TypeBadge } from '../TypeBadge';
+import { getPokemonCategories } from '../../utils/pokemonCategories';
+import { BigSprite } from '../BigSprite';
+import { TYPE_LOOKS } from '../cardLooks';
+import { CategoryPill } from '../category/CategoryPill';
+import { getCategoryCard } from '../category/categoryLooks';
+import { TypeBadge } from '../TypeBadge';
 import { DropTables, PastureNotes } from '../drops/DropTables';
 import { PastureJobCard } from '../drops/PastureJobCard';
 import { PokemonMoves } from './PokemonMoves';
@@ -46,14 +51,25 @@ interface PokemonDetailProps {
   t: Translations;
 }
 
-const STATS: { key: keyof BaseStats; color: string }[] = [
-  { key: 'hp', color: 'bg-emerald-500' },
-  { key: 'atk', color: 'bg-orange-500' },
-  { key: 'def', color: 'bg-amber-400' },
-  { key: 'spa', color: 'bg-sky-400' },
-  { key: 'spd', color: 'bg-teal-400' },
-  { key: 'spe', color: 'bg-pink-400' },
+const STATS: { key: keyof BaseStats; icon: LucideIcon }[] = [
+  { key: 'hp', icon: Heart },
+  { key: 'atk', icon: Sword },
+  { key: 'def', icon: Shield },
+  { key: 'spa', icon: Sparkles },
+  { key: 'spd', icon: ShieldPlus },
+  { key: 'spe', icon: Gauge },
 ];
+/** The colour of a bar tells how good the stat is. */
+const STAT_LEVELS = [
+  { id: 'great', from: 110, bar: 'bg-emerald-400', text: 'text-emerald-300' },
+  { id: 'good', from: 85, bar: 'bg-lime-400', text: 'text-lime-300' },
+  { id: 'fair', from: 60, bar: 'bg-amber-400', text: 'text-amber-300' },
+  { id: 'low', from: 0, bar: 'bg-rose-400', text: 'text-rose-300' },
+] as const;
+const getStatLevel = (value: number) => STAT_LEVELS.find((l) => value >= l.from) ?? STAT_LEVELS[3];
+const BOX = 'rounded-xl border border-slate-700/70 bg-slate-950/50 p-3';
+const TITLE = 'text-base font-bold text-white';
+const SUMMARY = 'flex min-h-9 cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-slate-200 hover:text-white [&::-webkit-details-marker]:hidden';
 const MAX_STAT = 220;
 const LEVELS = [50, 100] as const;
 /** More variants than this (e.g. Arceus' 18 types) go in a dropdown. */
@@ -85,7 +101,7 @@ const AbilityRow: React.FC<{
   const openAbility = useContext(OpenAbilityContext);
   return (
     <button type="button" onClick={() => openAbility(id)} className="rounded-xl border border-slate-700/70 bg-slate-950/50 px-3 py-2 text-left hover:border-orange-300/70 hover:bg-slate-800/60 cursor-pointer">
-      <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-sky-200">
+      <div className="flex flex-wrap items-center gap-2 text-base font-bold text-sky-200">
         {info?.name ?? formatBattleTermName('ability', id)}
         {hidden && (
           <span className="rounded border border-slate-600 px-1.5 text-[12px] font-semibold text-slate-300">
@@ -94,7 +110,7 @@ const AbilityRow: React.FC<{
         )}
         <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-slate-400" />
       </div>
-      <p className="mt-0.5 text-xs leading-relaxed text-slate-400">
+      <p className="mt-0.5 text-[13px] leading-relaxed text-slate-300">
         {(lang === 'th' && getThaiEffect('ability', id)) || info?.desc}
       </p>
     </button>
@@ -159,12 +175,28 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
 
   const tiers = getDefensiveMatchupTiers(types);
   const matchups = [
-    { label: t.tierQuadWeak, list: tiers.quadWeak, color: 'text-rose-300' },
-    { label: t.tierWeak, list: tiers.weak, color: 'text-rose-300' },
-    { label: t.tierResist, list: tiers.resist, color: 'text-emerald-300' },
-    { label: t.tierQuadResist, list: tiers.quadResist, color: 'text-emerald-300' },
-    { label: t.tierImmune, list: tiers.immune, color: 'text-sky-300' },
-  ].filter((m) => m.list.length > 0);
+    {
+      title: t.matchupWeak,
+      icon: ShieldAlert,
+      box: 'border-rose-500/50 bg-rose-500/10',
+      color: 'text-rose-200',
+      rows: [
+        { times: '4', list: tiers.quadWeak },
+        { times: '2', list: tiers.weak },
+      ].filter((r) => r.list.length),
+    },
+    {
+      title: t.matchupResist,
+      icon: ShieldCheck,
+      box: 'border-emerald-500/50 bg-emerald-500/10',
+      color: 'text-emerald-200',
+      rows: [
+        { times: '0', list: tiers.immune },
+        { times: '0.25', list: tiers.quadResist },
+        { times: '0.5', list: tiers.resist },
+      ].filter((r) => r.list.length),
+    },
+  ];
 
   const specialOptions = [
     ...specialForms.map((f, idx) => ({ id: `s${idx}`, label: f.label })),
@@ -176,68 +208,47 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
     <LoadError onRetry={onRetry} t={t} />
   );
 
+  const categories = getPokemonCategories(pokemon.name, pokemon.dexId);
+  const rare = getCategoryCard(categories);
+  const look = TYPE_LOOKS[types[0] ?? 'normal'];
+  const Mark = rare?.icon ?? look.icon;
+  const dexId = pokemon.dexId ?? 0;
+  const links: { label: string; icon: LucideIcon; color: string; open: () => void }[] = [
+    { label: t.builds.open, icon: Wand2, color: 'text-teal-300', open: () => onOpenBuilds(dexId, form && getTransforms(special).includes(form) ? form.label : variant.label) },
+    { label: t.catching.open, icon: Target, color: 'text-red-300', open: () => openCatching(dexId, variant.label) },
+    { label: t.food.open, icon: Utensils, color: 'text-pink-300', open: () => onOpenFood(dexId, variant.label) },
+    { label: t.shiny.open, icon: Star, color: 'text-yellow-300', open: () => onOpenShiny(dexId) },
+    ...(hasLegendaryGuide(pokemon) ? [{ label: t.legendary.open, icon: Route, color: 'text-fuchsia-300', open: () => onOpenLegendary(dexId) }] : []),
+  ];
+
   return (
     <article className="flex flex-col gap-4">
-      <div className="flex items-center gap-4 pr-12">
-        <div className="shrink-0 rounded-xl border border-slate-800 bg-slate-950/70 p-1">
-          <PokemonSprite key={sprite} src={sprite} alt={pokemon.name} className="h-24 w-24" />
-        </div>
-        <div className="min-w-0">
-          <div className="text-xs font-semibold text-slate-400">#{String(pokemon.dexId).padStart(4, '0')}</div>
-          <h2 className="text-xl font-extrabold text-white">{special?.name ?? pokemon.name}</h2>
-          <div className="mt-1.5 flex flex-wrap gap-1.5">
-            {types.map((type) => (
-              <TypeBadge key={type} type={type} label={t.typeNames[type]} />
-            ))}
+      {/* Same colours as the card: the first type, under that of a rare kind. */}
+      <header className={`relative -mx-4 -mt-4 overflow-hidden bg-gradient-to-r px-4 pb-4 pt-5 sm:-mx-5 sm:-mt-5 sm:px-5 ${look.band}`}>
+        {rare && <span aria-hidden className={`absolute inset-0 bg-gradient-to-r ${rare.card.band}`} />}
+        <Mark aria-hidden className={`absolute -bottom-10 right-2 h-44 w-44 ${rare ? `opacity-25 ${rare.card.mark}` : `opacity-15 ${look.mark}`}`} />
+        <div className="relative flex items-center gap-4 pr-12">
+          <div className={`shrink-0 rounded-2xl p-2 ${rare ? rare.card.ring : 'bg-slate-950/50'}`}>
+            <BigSprite key={sprite} src={sprite} className="h-24 w-24 sm:h-32 sm:w-32" />
           </div>
-          {pokemon.dexId && (
-            <div className="mt-2 flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => onOpenBuilds(pokemon.dexId!, form && getTransforms(special).includes(form) ? form.label : variant.label)}
-                className="inline-flex min-h-10 sm:min-h-8 items-center gap-1.5 rounded-lg border border-teal-500/50 bg-teal-500/15 px-2.5 text-xs font-semibold text-teal-100 hover:bg-teal-500/25 cursor-pointer"
-              >
-                <Wand2 className="h-3.5 w-3.5" />
-                {t.builds.open}
-              </button>
-              <button
-                type="button"
-                onClick={() => openCatching(pokemon.dexId!, variant.label)}
-                className="inline-flex min-h-10 sm:min-h-8 items-center gap-1.5 rounded-lg border border-red-400/50 bg-red-400/15 px-2.5 text-xs font-semibold text-red-100 hover:bg-red-400/25 cursor-pointer"
-              >
-                <Target className="h-3.5 w-3.5" />
-                {t.catching.open}
-              </button>
-              <button
-                type="button"
-                onClick={() => onOpenFood(pokemon.dexId!, variant.label)}
-                className="inline-flex min-h-10 sm:min-h-8 items-center gap-1.5 rounded-lg border border-pink-400/50 bg-pink-400/15 px-2.5 text-xs font-semibold text-pink-100 hover:bg-pink-400/25 cursor-pointer"
-              >
-                <Utensils className="h-3.5 w-3.5" />
-                {t.food.open}
-              </button>
-              <button
-                type="button"
-                onClick={() => onOpenShiny(pokemon.dexId!)}
-                className="inline-flex min-h-10 sm:min-h-8 items-center gap-1.5 rounded-lg border border-yellow-300/50 bg-yellow-300/15 px-2.5 text-xs font-semibold text-yellow-100 hover:bg-yellow-300/25 cursor-pointer"
-              >
-                <Star className="h-3.5 w-3.5" />
-                {t.shiny.open}
-              </button>
-              {hasLegendaryGuide(pokemon) && (
-                <button
-                  type="button"
-                  onClick={() => onOpenLegendary(pokemon.dexId!)}
-                  className="inline-flex min-h-10 sm:min-h-8 items-center gap-1.5 rounded-lg border border-fuchsia-400/50 bg-fuchsia-400/15 px-2.5 text-xs font-semibold text-fuchsia-100 hover:bg-fuchsia-400/25 cursor-pointer"
-                >
-                  <Route className="h-3.5 w-3.5" />
-                  {t.legendary.open}
-                </button>
-              )}
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-sm font-bold text-slate-100">#{String(pokemon.dexId).padStart(4, '0')}</span>
+              {categories.map((c) => (
+                <CategoryPill key={c} category={c} t={t} />
+              ))}
             </div>
-          )}
+            <h2 className="mt-1 break-words text-2xl font-extrabold leading-tight text-white sm:text-3xl">{special?.name ?? pokemon.name}</h2>
+            <div className="mt-2 flex w-fit flex-wrap gap-1.5">
+              {types.map((type) => (
+                <span key={type} className="inline-flex rounded-md bg-slate-950/70">
+                  <TypeBadge type={type} label={t.typeNames[type]} size="md" />
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
+      </header>
 
       {(variants.length > 1 || specialOptions.length > 0) && (
         <div role="group" aria-label={t.battleFormLabel} className="flex flex-wrap gap-2">
@@ -290,8 +301,8 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
             role="tab"
             aria-selected={tab === id}
             onClick={() => setTab(id)}
-            className={`min-h-9 rounded-lg text-sm font-semibold cursor-pointer ${
-              tab === id ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-white'
+            className={`min-h-10 rounded-lg text-sm font-bold cursor-pointer ${
+              tab === id ? 'bg-violet-500 text-white' : 'text-slate-300 hover:text-white'
             }`}
           >
             {id === 'stats' ? t.detailTabStats : id === 'moves' ? t.detailTabMoves : t.navDrops}
@@ -363,83 +374,102 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
           )}
 
           {stats && (
-            <section>
-              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-baseline gap-x-2 text-sm">
-                  <h3 className="font-semibold text-slate-200">{t.baseStatsLabel}</h3>
-                  <span className="font-mono font-bold text-white">{getBaseStatTotal(stats)}</span>
-                  {bstDelta !== 0 && (
-                    <span className={`font-mono font-bold ${deltaColor(bstDelta)}`}>({formatDelta(bstDelta)})</span>
-                  )}
-                  {form?.base && <span className="text-xs text-slate-400">{t.comparedWith(form.base.label)}</span>}
-                </div>
-                <div role="group" aria-label={t.statRangeLabel} className="flex items-center gap-1 text-xs text-slate-400">
-                  {t.statRangeLabel}
-                  {LEVELS.map((lv) => (
-                    <button
-                      key={lv}
-                      type="button"
-                      aria-pressed={level === lv}
-                      onClick={() => setLevel(lv)}
-                      className={`min-h-10 sm:min-h-7 rounded-md border px-2 font-semibold cursor-pointer ${
-                        level === lv ? 'border-slate-500 bg-slate-700 text-white' : 'border-slate-800 text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      Lv.{lv}
-                    </button>
-                  ))}
-                </div>
+            <section className={BOX}>
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <h3 className={TITLE}>{t.baseStatsLabel}</h3>
+                <p className="flex flex-wrap items-baseline gap-x-2 text-sm text-slate-300">
+                  {t.statLabels.bst}
+                  <strong className="text-2xl font-extrabold leading-none tabular-nums text-white">{getBaseStatTotal(stats)}</strong>
+                  {bstDelta !== 0 && <strong className={`text-base tabular-nums ${deltaColor(bstDelta)}`}>{formatDelta(bstDelta)}</strong>}
+                  {form?.base && <span className="text-xs">{t.comparedWith(form.base.label)}</span>}
+                </p>
               </div>
-              <div className="flex flex-col gap-1.5">
-                {STATS.map(({ key, color }) => {
+              <div className="flex flex-col gap-2.5">
+                {STATS.map(({ key, icon: Icon }) => {
                   const delta = changed && compareStats ? stats[key] - compareStats[key] : 0;
-                  const [min, max] = getStatRange(key, stats[key], level);
+                  const { bar, text } = getStatLevel(stats[key]);
                   return (
-                    <div key={key} className="flex items-center gap-2 text-xs">
-                      <span className="w-20 shrink-0 font-medium text-slate-300">{t.statLabels[key]}</span>
-                      <span className="w-7 text-right font-mono font-bold text-white">{stats[key]}</span>
-                      {changed && (
-                        <span className={`w-8 text-right font-mono font-bold ${delta ? deltaColor(delta) : 'text-slate-500'}`}>
-                          {delta ? formatDelta(delta) : '–'}
-                        </span>
-                      )}
-                      <div className="h-2 min-w-6 flex-1 overflow-hidden rounded-full bg-slate-800">
-                        <div
-                          className={`h-full rounded-full ${color}`}
-                          style={{ width: `${Math.min(100, (stats[key] / MAX_STAT) * 100)}%` }}
-                        />
-                      </div>
-                      <span className="w-16 text-right font-mono text-slate-300">
-                        {min === max ? min : `${min}–${max}`}
+                    <div key={key} className="flex items-center gap-2.5 text-sm">
+                      <span className="flex w-28 shrink-0 items-center gap-1.5 font-semibold text-slate-100 sm:w-36">
+                        <Icon aria-hidden className="h-4 w-4 shrink-0 text-slate-400" />
+                        {t.statLabels[key]}
+                      </span>
+                      <strong className={`w-9 shrink-0 text-right text-lg leading-none tabular-nums ${text}`}>{stats[key]}</strong>
+                      {changed && <strong className={`w-9 shrink-0 text-right tabular-nums ${delta ? deltaColor(delta) : 'text-slate-500'}`}>{delta ? formatDelta(delta) : '–'}</strong>}
+                      <span className="h-3.5 min-w-6 flex-1 overflow-hidden rounded-full bg-slate-800">
+                        <span className={`block h-full rounded-full ${bar}`} style={{ width: `${Math.min(100, (stats[key] / MAX_STAT) * 100)}%` }} />
                       </span>
                     </div>
                   );
                 })}
               </div>
-              <p className="mt-2 text-xs text-slate-400">{t.statRangeNote(level)}</p>
-              {form?.kind === 'gmax' && <p className="mt-1 text-xs text-emerald-400">{t.gmaxHpNote}</p>}
-              {showZ && <p className="mt-1 text-xs text-slate-400">{t.zMoveNote}</p>}
+              <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-300">
+                {STAT_LEVELS.map(({ id, bar }) => (
+                  <li key={id} className="flex items-center gap-1.5">
+                    <span aria-hidden className={`h-2.5 w-2.5 rounded-full ${bar}`} />
+                    {t.statLevels[id]}
+                  </li>
+                ))}
+              </ul>
+              {form?.kind === 'gmax' && <p className="mt-2 text-xs text-emerald-300">{t.gmaxHpNote}</p>}
+              {showZ && <p className="mt-2 text-xs text-slate-300">{t.zMoveNote}</p>}
+              <details className="group mt-3 border-t border-slate-800 pt-2">
+                <summary className={SUMMARY}>
+                  {t.statRangeTitle}
+                  <ChevronDown aria-hidden className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
+                </summary>
+                <div role="group" aria-label={t.statRangeTitle} className="mt-2 flex gap-1.5">
+                  {LEVELS.map((lv) => (
+                    <button key={lv} type="button" aria-pressed={level === lv} onClick={() => setLevel(lv)} className={optionClass(level === lv)}>
+                      Lv.{lv}
+                    </button>
+                  ))}
+                </div>
+                <dl className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  {STATS.map(({ key }) => {
+                    const [min, max] = getStatRange(key, stats[key], level);
+                    return (
+                      <div key={key} className="rounded-lg bg-slate-800/60 px-3 py-2">
+                        <dt className="text-xs text-slate-300">{t.statLabels[key]}</dt>
+                        <dd className="text-base font-bold tabular-nums text-white">{min === max ? min : `${min}–${max}`}</dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+                <p className="mt-2 text-xs text-slate-300">{t.statRangeNote}</p>
+              </details>
             </section>
           )}
 
-          <section>
-            <h3 className="mb-1.5 text-sm font-semibold text-slate-200">{t.matchupTitle}</h3>
-            <div className="flex flex-col gap-2">
-              {matchups.map(({ label, list, color }) => (
-                <div key={label} className="flex flex-col gap-1 sm:flex-row sm:items-start sm:gap-3">
-                  <span className={`w-32 shrink-0 text-xs font-medium sm:pt-0.5 ${color}`}>{label}</span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {list.map((type) => (
-                      <TypeBadge key={type} type={type} label={t.typeNames[type]} onClick={onTypeClick} title={t.clickTypeHint} />
+          <section className="grid gap-3 sm:grid-cols-2" aria-label={t.matchupTitle}>
+            {matchups.map(({ title, icon: Icon, box, color, rows }) => (
+              <div key={title} className={`rounded-xl border p-3 ${box}`}>
+                <h3 className={`mb-2.5 flex items-center gap-2 text-base font-bold ${color}`}>
+                  <Icon aria-hidden className="h-5 w-5 shrink-0" />
+                  {title}
+                </h3>
+                {rows.length ? (
+                  <ul className="flex flex-col gap-2.5">
+                    {rows.map(({ times, list }) => (
+                      <li key={times} className="flex items-start gap-2.5">
+                        <strong className="w-11 shrink-0 pt-px text-base leading-6 tabular-nums text-white">×{times}</strong>
+                        <span className="flex flex-wrap gap-1.5">
+                          {list.map((type) => (
+                            <TypeBadge key={type} type={type} label={t.typeNames[type]} size="md" onClick={onTypeClick} title={t.clickTypeHint} />
+                          ))}
+                        </span>
+                      </li>
                     ))}
-                  </div>
-                </div>
-              ))}
-            </div>
+                  </ul>
+                ) : (
+                  <p className="text-sm text-slate-300">{t.matchupNone}</p>
+                )}
+              </div>
+            ))}
           </section>
 
           <section>
-            <h3 className="mb-1.5 text-sm font-semibold text-slate-200">{t.abilityLabel}</h3>
+            <h3 className={`${TITLE} mb-2`}>{t.abilityLabel}</h3>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {form?.ability ? (
                 <AbilityRow id={form.ability} battleData={battle.data} lang={lang} t={t} />
@@ -458,10 +488,27 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
             </div>
           </section>
 
+          {pokemon.dexId && (
+            <section>
+              <h3 className={`${TITLE} mb-2`}>{t.detailNext}</h3>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {links.map(({ label, icon: Icon, color, open }) => (
+                  <button key={label} type="button" onClick={open} className="flex min-h-12 items-center gap-2.5 rounded-xl border border-slate-700 bg-slate-800/60 px-3 py-2 text-left text-sm font-semibold text-white hover:border-slate-500 hover:bg-slate-800 cursor-pointer">
+                    <Icon aria-hidden className={`h-5 w-5 shrink-0 ${color}`} />
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+
           {details && (
-            <details className="rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2 text-sm">
-              <summary className="cursor-pointer font-semibold text-slate-300">{t.moreInfoTitle}</summary>
-              <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs">
+            <details className={`${BOX} group`}>
+              <summary className={SUMMARY}>
+                {t.moreInfoTitle}
+                <ChevronDown aria-hidden className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
+              </summary>
+              <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
                 {[
                   [t.evYieldLabel, Object.entries(details.ev).map(([k, v]) => `${t.statLabels[k as keyof BaseStats]} +${v}`).join(', ') || '–'],
                   [t.catchRateLabel, String(details.catchRate)],
@@ -478,9 +525,12 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
             </details>
           )}
 
-          <details className="rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2 text-sm">
-            <summary className="cursor-pointer font-semibold text-slate-300">{t.formsGeneralTitle}</summary>
-            <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 text-xs leading-relaxed text-slate-400">
+          <details className={`${BOX} group`}>
+            <summary className={SUMMARY}>
+              {t.formsGeneralTitle}
+              <ChevronDown aria-hidden className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
+            </summary>
+            <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 text-sm leading-relaxed text-slate-300">
               {t.formsGeneralItems.map((item) => (
                 <li key={item}>{item}</li>
               ))}

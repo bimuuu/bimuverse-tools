@@ -2,7 +2,7 @@ import React, { useContext } from "react";
 import biomeIds from "../../data/biome-ids.json";
 import { getGroupId, getGroupQuery } from "../../utils/biomeGroups";
 import { OpenBiomeContext, OpenBiomeGroupContext } from "../../utils/openItem";
-import { ChevronRight, MapPin, Sparkles, Clock, Layers, GitBranch } from "lucide-react";
+import { ChevronRight, GitBranch, MapPin } from "lucide-react";
 import type { EvolutionNode, SpawnEntry, PokemonType } from "../../types";
 import type { Translations } from "../../i18n/translations";
 import { hasEvolution } from "../../utils/evolution";
@@ -11,6 +11,7 @@ import { getBiomeLook, getGroupLook } from "../biomes/biomeLooks";
 import { SpecialFormBadges } from "../forms/SpecialFormBadges";
 import { RARITY_STYLES } from "../cardLooks";
 import { PokemonCard } from "../pokemon/PokemonCard";
+import { SpawnConditions } from "./SpawnConditions";
 
 interface SpawnCardProps {
   entry: SpawnEntry;
@@ -93,70 +94,7 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
             )}
           </div>
 
-          {/* Conditions & Special Forms */}
-          {((entry.conditions && entry.conditions.length > 0) ||
-            entry.condition ||
-            entry.forms) && (
-            <div className="flex flex-col gap-1.5 pt-0.5 text-xs">
-              {((entry.conditions && entry.conditions.length > 0) ||
-                entry.condition) && (
-                <div className="flex items-start gap-2 text-slate-300">
-                  <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-violet-400" />
-                  <div className="flex flex-col gap-1">
-                    {entry.conditions && entry.conditions.length > 0 && (
-                      <div className="flex flex-wrap gap-1">
-                        {entry.conditions.map((cond) => (
-                          <span
-                            key={cond}
-                            className="rounded-md border border-violet-500/35 bg-violet-500/15 px-1.5 py-0.5 text-[12px] font-semibold text-violet-200"
-                          >
-                            {t.conditionLabel(cond)}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                    {entry.condition &&
-                      (() => {
-                        const normText = (s: string) =>
-                          s.toLowerCase().replace(/[^a-z0-9]/g, "");
-                        const condTokens = (entry.conditions || []).map(normText);
-                        const rawNorm = normText(entry.condition);
-                        const isDuplicate =
-                          condTokens.length > 0 &&
-                          (condTokens.join("") === rawNorm ||
-                            condTokens.includes(rawNorm) ||
-                            entry.condition
-                              .split(/[,/]+/)
-                              .map((p) => normText(p))
-                              .filter(Boolean)
-                              .every((p) => condTokens.includes(p)));
-                        if (isDuplicate) return null;
-                        return (
-                          <span className="text-[12px] text-slate-400">
-                            {entry.condition}
-                          </span>
-                        );
-                      })()}
-                  </div>
-                </div>
-              )}
-              {entry.forms && (
-                <div className="flex items-start gap-2 text-amber-200/90">
-                  {entry.forms.includes(":") ? (
-                    <Layers className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
-                  ) : (
-                    <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
-                  )}
-                  <div>
-                    <span className="font-semibold text-amber-400/90">
-                      {t.labelForm}:{" "}
-                    </span>
-                    <span>{entry.forms}</span>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
+          <SpawnConditions entry={entry} t={t} />
         </>
       }
       action={

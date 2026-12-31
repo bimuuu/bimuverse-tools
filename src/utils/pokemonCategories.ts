@@ -12,17 +12,6 @@ export const ALL_CATEGORIES: PokemonCategory[] = [
   'baby',
 ];
 
-export const CATEGORY_STYLES: Record<PokemonCategory, string> = {
-  starter: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300',
-  'pseudo-legendary': 'border-indigo-500/45 bg-indigo-500/15 text-indigo-200',
-  fossil: 'border-amber-600/45 bg-amber-600/15 text-amber-200',
-  legendary: 'border-fuchsia-500/50 bg-fuchsia-500/15 text-fuchsia-200',
-  mythical: 'border-rose-500/50 bg-rose-500/15 text-rose-200',
-  'ultra-beast': 'border-cyan-500/45 bg-cyan-500/15 text-cyan-200',
-  paradox: 'border-violet-500/50 bg-violet-500/15 text-violet-200',
-  baby: 'border-pink-400/45 bg-pink-400/15 text-pink-200',
-};
-
 const rawMap = categoriesData as Record<PokemonCategory, string[]>;
 
 const categorySets: Record<PokemonCategory, Set<string>> = {

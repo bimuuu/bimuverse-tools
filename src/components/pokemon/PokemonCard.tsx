@@ -7,13 +7,12 @@ import {
   getStatRole,
   type StatRoleKey,
 } from "../../utils/statSummary";
-import {
-  CATEGORY_STYLES,
-  getPokemonCategories,
-} from "../../utils/pokemonCategories";
+import { getPokemonCategories } from "../../utils/pokemonCategories";
 import { prefetchPokemonDetails } from "../../utils/pokemonDetails";
 import { BigSprite } from "../BigSprite";
 import { TYPE_LOOKS } from "../cardLooks";
+import { CategoryPill } from "../category/CategoryPill";
+import { getCategoryCard } from "../category/categoryLooks";
 import { TypeBadge } from "../TypeBadge";
 
 const ROLE_STYLES: Record<StatRoleKey, string> = {
@@ -77,27 +76,28 @@ export const PokemonCard: React.FC<PokemonCardProps> = ({
   const statRole = entry.baseStats ? getStatRole(entry.baseStats) : null;
   const look = TYPE_LOOKS[entry.types[0] ?? "normal"];
   const categories = getPokemonCategories(entry.name, entry.dexId);
+  const special = getCategoryCard(categories);
+  const Mark = special?.icon ?? look.icon;
 
-  return (
+  const card = (
     // The details button stretches over the card; other controls sit above it (z-10).
     <article
       onPointerEnter={schedulePrefetch}
       onPointerLeave={cancelPrefetch}
-      className={`relative flex min-w-0 flex-col overflow-hidden rounded-2xl border-2 bg-slate-900 shadow-lg transition-[border-color,transform] hover:-translate-y-0.5 ${look.frame}`}
+      className={`relative flex min-w-0 flex-col overflow-hidden bg-slate-900 ${special ? "flex-1 rounded-[13px]" : `rounded-2xl border-2 shadow-lg transition-[border-color,transform] hover:-translate-y-0.5 ${look.frame}`}`}
     >
-      {/* The band has the colour of the first type. */}
+      {/* The band has the colour of the first type, under that of a rare kind. */}
       <div className={`relative flex items-center gap-3 overflow-hidden bg-gradient-to-r p-3 ${look.band}`}>
-        <look.icon aria-hidden className={`absolute -bottom-6 -right-4 h-28 w-28 opacity-15 ${look.mark}`} />
-        <div className="relative shrink-0 rounded-xl bg-slate-950/50 p-1.5">
+        {special && <span aria-hidden className={`absolute inset-0 bg-gradient-to-r ${special.card.band}`} />}
+        <Mark aria-hidden className={`absolute -bottom-6 -right-4 h-28 w-28 ${special ? `opacity-25 ${special.card.mark}` : `opacity-15 ${look.mark}`}`} />
+        <div className={`relative shrink-0 rounded-xl p-1.5 ${special ? special.card.ring : "bg-slate-950/50"}`}>
           <BigSprite src={entry.sprite} className="h-20 w-20" />
         </div>
         <div className="relative min-w-0 flex-1">
           <div className="flex min-h-6 flex-wrap items-center gap-1.5">
             {entry.dexId && <span className="text-xs font-bold text-slate-100">#{String(entry.dexId).padStart(4, "0")}</span>}
             {categories.map((cat) => (
-              <span key={cat} className="inline-flex rounded-md bg-slate-950/70">
-                <span className={`rounded-md border px-1.5 py-0.5 text-[12px] font-semibold leading-none ${CATEGORY_STYLES[cat]}`}>{t.categoryNames[cat]}</span>
-              </span>
+              <CategoryPill key={cat} category={cat} t={t} />
             ))}
             {corner && <span className="ml-auto inline-flex rounded-full bg-slate-950/70">{corner}</span>}
           </div>
@@ -149,5 +149,11 @@ export const PokemonCard: React.FC<PokemonCardProps> = ({
         </div>
       </div>
     </article>
+  );
+  // Rare kinds sit in a glowing gradient border.
+  return special ? (
+    <div className={`flex min-w-0 rounded-2xl bg-gradient-to-br p-[3px] transition-transform hover:-translate-y-0.5 ${special.card.border} ${special.card.glow}`}>{card}</div>
+  ) : (
+    card
   );
 };

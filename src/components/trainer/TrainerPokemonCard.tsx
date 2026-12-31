@@ -5,7 +5,8 @@ import { BigSprite } from '../BigSprite';
 import type { Translations } from '../../i18n/translations';
 import { getDefensiveWeaknesses } from '../../utils/typeEffectiveness';
 import { getBaseStatTotal } from '../../utils/statSummary';
-import { CATEGORY_STYLES, getPokemonCategories } from '../../utils/pokemonCategories';
+import { getPokemonCategories } from '../../utils/pokemonCategories';
+import { CategoryPill } from '../category/CategoryPill';
 import { formatBattleTermName, getMoveType } from '../../utils/battleTerms';
 import { applyForm, formatBoosts, formatDelta, getStatDelta } from '../../utils/battleForms';
 
@@ -116,12 +117,7 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
             <div className="flex min-w-0 flex-wrap items-center gap-1.5">
               <h4 className="truncate text-sm font-bold text-white">{mon.species}</h4>
               {categories.map((cat) => (
-                <span
-                  key={cat}
-                  className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[12px] font-semibold leading-none ${CATEGORY_STYLES[cat]}`}
-                >
-                  {t.categoryNames[cat]}
-                </span>
+                <CategoryPill key={cat} category={cat} t={t} />
               ))}
             </div>
             <span className="shrink-0 rounded-md bg-slate-800 px-1.5 py-0.5 text-[12px] font-bold text-slate-300">
