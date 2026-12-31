@@ -88,6 +88,7 @@ export interface CandidateContext {
   foes?: Foe[];
   level: number;
   levelMovesOnly: boolean;
+  balloonPops?: boolean;
   battle: BattleData;
   builds: BuildsData;
 }
@@ -116,6 +117,7 @@ export function evaluateCandidate(entry: CandidateEntry, data: CandidatesData, c
     special: getSpecialForms(entry.dex),
     level: ctx.level,
     levelMovesOnly: ctx.levelMovesOnly,
+    balloonPops: ctx.balloonPops,
     battle: ctx.battle,
     builds: ctx.builds,
   };
@@ -159,7 +161,7 @@ export interface Suggestion extends Candidate {
 
 const MAX_SUGGESTIONS = 4;
 /** Abilities that hold back otherwise high stats. */
-const HANDICAPS = new Set(['truant', 'slowstart', 'defeatist']);
+export const HANDICAPS = new Set(['truant', 'slowstart', 'defeatist']);
 
 /** The Pokémon that best fill the team's gaps: one per evolution line, and no more than two sharing a type. */
 export function rankCandidates(

@@ -31,6 +31,7 @@ import {
   JourneyPage,
   StartPage,
   BuildsPage,
+  CountersPage,
   TrainingPage,
   UpgradePage,
   TrainerScoutingPage,
@@ -64,7 +65,7 @@ import { ScrollTopButton } from "./components/ScrollTopButton";
 import { readMoney, writeMoney } from "./utils/money";
 import { toUpgradeFilters, type UpgradeSource } from "./utils/upgrade";
 import { getFaq } from "./utils/faq";
-import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenBiomeContext, OpenBiomeGroupContext, OpenCatchingContext, OpenHeldContext, OpenItemContext, OpenMoveContext, OpenPlaceContext, HuntContext } from "./utils/openItem";
+import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenBiomeContext, OpenBiomeGroupContext, OpenCatchingContext, OpenCountersContext, OpenHeldContext, OpenItemContext, OpenMoveContext, OpenPlaceContext, HuntContext } from "./utils/openItem";
 import {
   readJourney,
   saveJourney,
@@ -92,7 +93,7 @@ import {
 const loadSearch = () => import("./components/search/SearchDialog");
 const SearchDialog = lazy(() => loadSearch().then((m) => ({ default: m.SearchDialog })));
 
-const TABS: PageTab[] = ["spawns", "hunt", "forms", "legendary", "shiny", "breeding", "evolution", "upgrade", "catching", "fishing", "ride", "fossils", "start", "journey", "builds", "moves", "abilities", "held", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "biomes", "places", "berries", "money", "help", "about"];
+const TABS: PageTab[] = ["spawns", "hunt", "forms", "legendary", "shiny", "breeding", "evolution", "upgrade", "catching", "fishing", "ride", "fossils", "start", "journey", "builds", "counters", "moves", "abilities", "held", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "biomes", "places", "berries", "money", "help", "about"];
 
 const readTab = (params: URLSearchParams): PageTab =>
   TABS.find((tab) => tab === params.get("tab")) ?? "spawns";
@@ -570,6 +571,21 @@ const App: React.FC = () => {
       guest: undefined,
     }));
 
+  const handleOpenCounters = (foe: { dexId: number; form?: string } | { trainerId: string; slot: number }) => {
+    closeDetails();
+    const choice: Record<string, string> =
+      "dexId" in foe ? { pokemon: String(foe.dexId), form: foe.form ?? "" } : { trainer: foe.trainerId, slot: String(foe.slot) };
+    setFilters((all) => ({ ...all, counters: choice }));
+    setActiveTab("counters");
+    window.scrollTo({ top: 0 });
+  };
+  /** With the trainer it is meant for, so that the set is made for that fight. */
+  const handleBuildCounter = (dexId: number, form?: string, id?: string) =>
+    openBuilds((current) => ({
+      ...placeMember(current, { dexId, form }),
+      ...(id ? { trainerId: id, foeForms: undefined, level: undefined } : {}),
+    }));
+
   const handleOpenPage = (tab: PageTab) => {
     setActiveTab(tab);
     window.scrollTo({ top: 0 });
@@ -665,6 +681,7 @@ const App: React.FC = () => {
     if (tab === "ride") return handleOpenRide(dexId);
     if (tab === "fossils") return handleOpenFossil(dexId);
     if (tab === "builds") return handleBuildPokemon(dexId);
+    if (tab === "counters") return handleOpenCounters({ dexId });
     if (tab === "evolution") return handleOpenEvolution(dexId);
     if (tab === "shiny") return handleFindShiny(dexId);
     closeDetails();
@@ -709,6 +726,7 @@ const App: React.FC = () => {
       <OpenItemContext.Provider value={handleOpenItem}>
       <OpenBerryContext.Provider value={handleOpenBerry}>
       <OpenCatchingContext.Provider value={handleOpenCatching}>
+      <OpenCountersContext.Provider value={handleOpenCounters}>
       <OpenMoveContext.Provider value={handleOpenMove}>
       <OpenAbilityContext.Provider value={handleOpenAbility}>
       <OpenHeldContext.Provider value={handleOpenHeld}>
@@ -1065,6 +1083,15 @@ const App: React.FC = () => {
             lang={lang}
             t={t}
           />
+        ) : activeTab === "counters" ? (
+          <CountersPage
+            team={builds.shared ? loadTeam() : builds.team}
+            journey={journey}
+            onOpenBuilds={handleBuildCounter}
+            onOpenTeam={() => handleOpenPage("builds")}
+            lang={lang}
+            t={t}
+          />
         ) : activeTab === "help" ? (
           <HelpPage onOpenPage={handleOpenPage} t={t} />
         ) : activeTab === "about" ? (
@@ -1086,6 +1113,7 @@ const App: React.FC = () => {
       </OpenHeldContext.Provider>
       </OpenAbilityContext.Provider>
       </OpenMoveContext.Provider>
+      </OpenCountersContext.Provider>
       </OpenCatchingContext.Provider>
       </OpenBerryContext.Provider>
       </OpenItemContext.Provider>

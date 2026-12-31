@@ -57,6 +57,7 @@ export const FossilsPage = lazyPage('fossils', () => import('./FossilsPage').the
 export const StartPage = lazyPage('start', () => import('./StartPage').then((m) => m.StartPage), loadSpawns);
 export const JourneyPage = lazyPage('journey', () => import('./JourneyPage').then((m) => m.JourneyPage), loadTrainers);
 export const BuildsPage = lazyPage('builds', () => import('./BuildsPage').then((m) => m.BuildsPage), () => merge(loadSpawns(), loadTrainers()));
+export const CountersPage = lazyPage('counters', () => import('./CountersPage').then((m) => m.CountersPage), () => merge(loadSpawns(), loadTrainers()));
 export const MovesPage = lazyPage('moves', () => import('./MovesPage').then((m) => m.MovesPage), loadSpawns);
 export const AbilitiesPage = lazyPage('abilities', () => import('./AbilitiesPage').then((m) => m.AbilitiesPage), loadSpawns);
 export const HeldItemsPage = lazyPage('held', () => import('./HeldItemsPage').then((m) => m.HeldItemsPage), loadSpawns);

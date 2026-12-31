@@ -68,6 +68,8 @@ export interface BuildInput {
   level: number;
   /** Skip TMs, tutors and egg moves. */
   levelMovesOnly: boolean;
+  /** For a whole fight against one foe: its first hit pops an Air Balloon. */
+  balloonPops?: boolean;
   battle: BattleData;
   builds: BuildsData;
 }
@@ -520,6 +522,7 @@ function turnsToWin(value: number, first?: { value: number; turns: number }): nu
 
 export function getMatchups(build: Build, team: Foe[], input: BuildInput): Matchup[] {
   const me = toFighter(build, input);
+  const hurt = input.balloonPops && me.item === 'airballoon' ? { ...me, item: '' } : me;
   const myAttacks = toAttacks(build.moves.map((m) => m.id), input);
   return team.flatMap((foe) => {
     const target = toFoeFighter(foe, input.builds);
@@ -532,9 +535,9 @@ export function getMatchups(build: Build, team: Foe[], input: BuildInput): Match
         ? turnsToWin(later ? get(later) : 0, { value: best ? get(best) : 0, turns: DYNAMAX_TURNS })
         : turnsToWin(best ? get(best) : 0);
 
-    const worst = strongest(toAttacks(foe.mon.moves.map(norm), input), target, me);
+    const worst = strongest(toAttacks(foe.mon.moves.map(norm), input), target, hurt);
     const powered = getOpeners(foe, input);
-    const candidate = powered && strongest(powered.attacks, target, me);
+    const candidate = powered && strongest(powered.attacks, target, hurt);
     // Attacks turn into Max Moves whether that helps or not, but a Z-Move is a choice.
     const opener = powered && candidate && (target.dynamax || candidate.value > (worst?.value ?? 0)) ? { ...candidate, turns: powered.turns } : null;
     const theirsIn = (get: (attack: { damage: Damage; value: number }) => number) =>

@@ -76,6 +76,7 @@ export interface Translations {
   navRaid: string;
   navTypeChart: string;
   navHelp: string;
+  navCounters: string;
 
   // Spawn Lookup Page
   spawnTitle: string;
@@ -461,6 +462,42 @@ export interface Translations {
     notHere: (text: string) => string;
     howToFind: string;
   };
+  counters: {
+    /** Button that leads to the page. */
+    open: string;
+    title: string;
+    subtitle: string;
+    pick: string;
+    clear: string;
+    acesTitle: string;
+    acesHint: string;
+    examples: string;
+    useTypes: string;
+    avoidTypes: string;
+    itsAttacks: string;
+    noWeakness: string;
+    /** For Wonder Guard, which only super effective hits get through. */
+    everythingElse: string;
+    nothing: string;
+    watchAbility: string;
+    teamTitle: string;
+    noTeam: string;
+    noneWins: string;
+    bestTitle: string;
+    limits: Record<"Uncommon" | "Ultra-Rare" | "special", string>;
+    beatsIn: (hits: number) => string;
+    cannotBeat: string;
+    lasts: (hits: number) => string;
+    lastsLong: string;
+    against: (foe: string) => string;
+    ofTrainer: (trainer: string, pokemon: string) => string;
+    fightTitle: string;
+    ifSet: (role: string) => string;
+    setTitle: string;
+    noSets: string;
+    noneFound: string;
+    notes: string[];
+  };
   faq: {
     title: string;
     subtitle: string;
@@ -491,7 +528,7 @@ export interface Translations {
     abilityNote: string;
     fishWater: string;
     fishBait: string;
-    actions: Record<"legendary" | "spawns" | "catching" | "fishing" | "ride" | "fossils" | "builds" | "evolution" | "drops" | "shiny", string>;
+    actions: Record<"counters" | "legendary" | "spawns" | "catching" | "fishing" | "ride" | "fossils" | "builds" | "evolution" | "drops" | "shiny", string>;
     more: (count: number) => string;
     found: (count: number) => string;
     close: (text: string) => string;
@@ -1760,6 +1797,7 @@ const th: Translations = {
   navRaid: "Raid Den",
   navTypeChart: "ตารางธาตุ",
   navHelp: "ถาม-ตอบ",
+  navCounters: "แก้ทาง",
 
   spawnTitle: "คลังโปเกม่อน & จุดเกิด",
   spawnSubtitle: "ค้นหาตำแหน่งเกิด ความหายาก ไบโอม และเงื่อนไขพิเศษใน Cobbleverse",
@@ -2244,6 +2282,43 @@ const th: Translations = {
     notHere: (text) => `ไม่พบ “${text}” ในหน้านี้`,
     howToFind: "ดูวิธีหา",
   },
+  counters: {
+    open: "แก้ทางตัวนี้",
+    title: "แก้ทาง",
+    subtitle: "เลือกตัวที่สู้ไม่ผ่าน แล้วดูว่าใช้ตัวไหนกับท่าอะไรถึงจะชนะ",
+    pick: "อยากชนะตัวไหน",
+    clear: "เลือกตัวใหม่",
+    acesTitle: "ตัวเด่นของหัวหน้ายิมและแชมเปี้ยน",
+    acesHint: "คิดจากท่า ไอเทม และเลเวลที่เทรนเนอร์คนนั้นใช้จริง",
+    examples: "ตัวที่คนมักสู้ไม่ผ่าน",
+    useTypes: "ใช้ท่าธาตุนี้",
+    avoidTypes: "ท่าธาตุนี้ได้ผลน้อย",
+    itsAttacks: "มันโจมตีด้วยธาตุนี้",
+    noWeakness: "ไม่แพ้ธาตุไหน ใช้ท่าที่แรงที่สุด",
+    everythingElse: "ธาตุอื่นทั้งหมด",
+    nothing: "ไม่มี",
+    watchAbility: "ระวังอบิลิตี้",
+    teamTitle: "ในทีมของคุณ ใช้ตัวไหนดี",
+    noTeam: "ยังไม่มีทีม จัดทีมไว้แล้วจะบอกได้ว่าตัวไหนสู้ได้ดี",
+    noneWins: "ในทีมยังไม่มีตัวที่ได้เปรียบ ลองดูตัวแนะนำด้านล่าง",
+    bestTitle: "ตัวแนะนำ",
+    limits: { Uncommon: "หาง่าย", "Ultra-Rare": "ทุกตัว ไม่รวมตัวในตำนาน", special: "รวมตัวในตำนาน" },
+    beatsIn: (hits) => (hits === 1 ? "ล้มได้ในท่าเดียว" : `ล้มได้ใน ${hits} ท่า`),
+    cannotBeat: "ล้มได้ช้ามาก",
+    lasts: (hits) => (hits === 1 ? "โดนท่าเดียวก็ล้ม" : `โดน ${hits} ท่าถึงจะล้ม`),
+    lastsLong: "ทนได้นานมาก",
+    against: (foe) => `สู้กับ ${foe}`,
+    ofTrainer: (trainer, pokemon) => `${pokemon} ของ ${trainer}`,
+    fightTitle: "สู้กันแล้วเป็นอย่างไร",
+    ifSet: (role) => `ถ้าเป็นเซ็ต ${role}`,
+    setTitle: "เซ็ตที่ควรใช้",
+    noSets: "ยังไม่มีข้อมูลเซ็ตของตัวนี้ในเลเวลนี้",
+    noneFound: "ไม่มีตัวที่ได้เปรียบ ลองเลือกกลุ่มที่กว้างขึ้น",
+    notes: [
+      "คิดอย่างไร: สู้ 1 ต่อ 1 เลเวลเท่ากัน ตัวของเราฝึกตามเซ็ตและ IV เต็ม ไม่รวมสภาพอากาศ การเพิ่มพลัง และการฟื้น HP",
+      "ตัวป่า: ใช้เซ็ตที่ตัวนั้นมักใช้ ตัวจริงที่เจออาจมีท่าไม่เหมือนกัน",
+    ],
+  },
   faq: {
     title: "ถาม-ตอบ",
     subtitle: "หาของไม่เจอ หรือไม่แน่ใจว่าอ่านข้อมูลอย่างไร ดูที่นี่",
@@ -2311,6 +2386,7 @@ const th: Translations = {
     fishWater: "ดูว่าตกอะไรได้",
     fishBait: "เหยื่อที่ช่วยเรื่องนี้",
     actions: {
+      counters: "วิธีเอาชนะ",
       legendary: "วิธีเจอ",
       spawns: "เกิดที่ไหน",
       catching: "ใช้บอลอะไร",
@@ -3850,6 +3926,7 @@ const en: Translations = {
   navRaid: "Raids",
   navTypeChart: "Types",
   navHelp: "Help",
+  navCounters: "Counters",
 
   spawnTitle: "Pokémon Spawn Lookup",
   spawnSubtitle:
@@ -4329,6 +4406,43 @@ const en: Translations = {
     notHere: (text) => `No “${text}” on this page`,
     howToFind: "How to find things",
   },
+  counters: {
+    open: "How to beat it",
+    title: "Counters",
+    subtitle: "Pick the Pokémon you can't beat and see who to send and which move to use",
+    pick: "Who do you want to beat?",
+    clear: "Pick another",
+    acesTitle: "Star Pokémon of each Gym Leader and Champion",
+    acesHint: "Uses the moves, item and level that trainer really has",
+    examples: "Often hard to beat",
+    useTypes: "Hit it with",
+    avoidTypes: "These do little",
+    itsAttacks: "It attacks with",
+    noWeakness: "No weakness. Use your strongest move",
+    everythingElse: "Every other type",
+    nothing: "None",
+    watchAbility: "Watch out for its ability",
+    teamTitle: "Who to send from your team",
+    noTeam: "No team yet. Build one to see who does best",
+    noneWins: "No one in your team is favoured. See the picks below",
+    bestTitle: "Best picks",
+    limits: { Uncommon: "Easy to find", "Ultra-Rare": "All but legendaries", special: "With legendaries" },
+    beatsIn: (hits) => (hits === 1 ? "Beats it in one hit" : `Beats it in ${hits} hits`),
+    cannotBeat: "Takes very long to beat it",
+    lasts: (hits) => (hits === 1 ? "Faints in one hit" : `Faints after ${hits} hits`),
+    lastsLong: "Lasts very long",
+    against: (foe) => `Against ${foe}`,
+    ofTrainer: (trainer, pokemon) => `${trainer}'s ${pokemon}`,
+    fightTitle: "How the fight goes",
+    ifSet: (role) => `If it is a ${role}`,
+    setTitle: "Set to use",
+    noSets: "No sets known for this Pokémon at this level",
+    noneFound: "No one is favoured. Try a wider group",
+    notes: [
+      "How it is worked out: one-on-one at the same level, with yours trained as in the set and perfect IVs. Weather, stat boosts and healing are not counted",
+      "Wild Pokémon: uses the sets it commonly runs. The one you meet may have other moves",
+    ],
+  },
   faq: {
     title: "Help",
     subtitle: "Can't find something, or not sure how to read it? Look here",
@@ -4396,6 +4510,7 @@ const en: Translations = {
     fishWater: "See what bites there",
     fishBait: "Baits that help with this",
     actions: {
+      counters: "How to beat it",
       legendary: "How to find it",
       spawns: "Where it spawns",
       catching: "Best balls",

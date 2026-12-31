@@ -24,13 +24,14 @@ interface Situation {
   level: number;
   levelMovesOnly?: boolean;
   foes?: Foe[];
+  balloonPops?: boolean;
   battle: BattleData;
   builds: BuildsData;
 }
 
 export const DEFAULT_LEVEL = 50;
 
-export function evaluateMember(member: TeamMember, pokemon: SpawnEntry, details: PokemonDetails, { level, levelMovesOnly = false, foes, battle, builds }: Situation): Evaluated {
+export function evaluateMember(member: TeamMember, pokemon: SpawnEntry, details: PokemonDetails, { level, levelMovesOnly = false, foes, balloonPops, battle, builds }: Situation): Evaluated {
   const special = getSpecialForms(member.dexId);
   const transform = getTransforms(special).find((f) => f.label === member.form);
   const variant = details.forms.find((f) => f.label === (transform ? transform.base?.label : member.form)) ?? details.forms[0];
@@ -44,7 +45,7 @@ export function evaluateMember(member: TeamMember, pokemon: SpawnEntry, details:
         sprite: transform.sprite ?? variant.sprite,
       }
     : variant;
-  const options = getOptions({ id: toSetId(pokemon.name, form.label), form, details, special, transform, level, levelMovesOnly, battle, builds }, foes);
+  const options = getOptions({ id: toSetId(pokemon.name, form.label), form, details, special, transform, level, levelMovesOnly, balloonPops, battle, builds }, foes);
   const chosen = options.find((o) => o.index === member.set) ?? options[0];
   return { member, pokemon, details, variant, transform, form, options, chosen };
 }

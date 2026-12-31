@@ -1,5 +1,5 @@
 import React from 'react';
-import { GitBranch } from 'lucide-react';
+import { GitBranch, ShieldCheck } from 'lucide-react';
 import type { EvolutionNode, Language, PokemonType, TrainerPokemon, ZMoveOption } from '../../types';
 import { BigSprite } from '../BigSprite';
 import { TYPE_LOOKS } from '../cardLooks';
@@ -53,6 +53,7 @@ interface TrainerPokemonCardProps {
   /** Index into mon.forms, or -1 for the normal form. */
   selectedForm: number;
   onSelectForm: (formIndex: number) => void;
+  onOpenCounters: () => void;
   /** True when anyone in the team has a form, so every card keeps the row and stays aligned. */
   showFormRow: boolean;
   /** Stats and evolution line, for the whole team at once. */
@@ -84,6 +85,7 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
   mon: baseMon,
   selectedForm,
   onSelectForm,
+  onOpenCounters,
   showFormRow,
   showDetails,
   showDetailRow,
@@ -153,7 +155,18 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
 
       {/* What beats it comes first: that is what visitors look for. */}
       <div className="px-3">
-        <h5 className="mb-1.5 text-xs font-bold text-rose-200">{t.weakToLabel}</h5>
+        <div className="mb-1.5 flex items-center justify-between gap-2">
+          <h5 className="text-xs font-bold text-rose-200">{t.weakToLabel}</h5>
+          <button
+            type="button"
+            onClick={onOpenCounters}
+            aria-label={`${t.counters.open}: ${mon.species}`}
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-pink-300/60 bg-pink-300/10 px-3 text-xs font-bold text-pink-100 hover:bg-pink-300/25 cursor-pointer sm:min-h-8"
+          >
+            <ShieldCheck aria-hidden className="h-4 w-4 shrink-0" />
+            {t.counters.open}
+          </button>
+        </div>
         <div className="flex flex-wrap gap-1.5">
           {weaknesses.map((w) => (
             <TypeBadge key={w.type} type={w.type} label={t.typeNames[w.type]} multiplier={w.multiplier === 4 ? 4 : undefined} onClick={onWeaknessTypeClick} title={t.clickTypeHint} />

@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useEffect } from "react";
+import React, { useContext, useMemo, useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, ExternalLink, Wand2 } from "lucide-react";
 import type {
   EvolutionDataset,
@@ -13,6 +13,7 @@ import type { Translations } from "../i18n/translations";
 import { getTeamWeaknessSummary } from "../utils/typeEffectiveness";
 import { getEvolutionChain } from "../utils/evolution";
 import { applyForm } from "../utils/battleForms";
+import { OpenCountersContext } from "../utils/openItem";
 import { TeamWeaknessSummary } from "../components/trainer/TeamWeaknessSummary";
 import { TrainerPokemonCard } from "../components/trainer/TrainerPokemonCard";
 import { TrainerBanner } from "../components/trainer/TrainerBanner";
@@ -59,6 +60,7 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
   lang,
   t,
 }) => {
+  const openCounters = useContext(OpenCountersContext);
   // Mode and region follow from the selected trainer, so one id describes the whole view.
   const activeTrainer: TrainerEntry | undefined = useMemo(
     () =>
@@ -230,6 +232,7 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
                 showDetails={showDetails}
                 showDetailRow={showDetails || formChosen}
                 onSelectForm={(formIndex) => selectForm(idx, formIndex)}
+                onOpenCounters={() => openCounters({ trainerId: activeTrainer.id, slot: idx })}
                 evolutionChain={getEvolutionChain(evolutionData, mon.species)}
                 onJumpToPokemon={onJumpToPokemon}
                 onOpenEvolution={onOpenEvolution}

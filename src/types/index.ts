@@ -3,7 +3,7 @@ export type Language = 'th' | 'en';
 /** Menus of the header. */
 export type NavGroup = 'pokemon' | 'battle' | 'items';
 
-export type PageTab = 'spawns' | 'hunt' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'biomes' | 'places' | 'berries' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'upgrade' | 'catching' | 'fishing' | 'ride' | 'fossils' | 'moves' | 'abilities' | 'held' | 'start' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'help' | 'about';
+export type PageTab = 'spawns' | 'hunt' | 'forms' | 'legendary' | 'builds' | 'counters' | 'drops' | 'food' | 'items' | 'biomes' | 'places' | 'berries' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'upgrade' | 'catching' | 'fishing' | 'ride' | 'fossils' | 'moves' | 'abilities' | 'held' | 'start' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'help' | 'about';
 
 export type FaqGroup = 'find' | 'read' | 'site';
 export type FaqId = 'missing' | 'where' | 'names' | 'many' | 'item' | 'next' | 'percent' | 'pokenav' | 'forms' | 'legend' | 'groups' | 'saved' | 'share' | 'server' | 'wrong';

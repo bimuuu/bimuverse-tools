@@ -5,6 +5,9 @@ import type { HuntWish } from './hunt';
 /** Opens anything the site search knows on the page it belongs to, from anywhere. */
 export const OpenEntryContext = createContext<(entry: SearchEntry, tab: PageTab) => void>(() => undefined);
 
+/** Who to send against a Pokémon, or against one of a trainer's team. */
+export const OpenCountersContext = createContext<(foe: { dexId: number; form?: string } | { trainerId: string; slot: number }) => void>(() => undefined);
+
 /** Opens an item on the Item finder page, from anywhere. */
 export const OpenItemContext = createContext<(id: string) => void>(() => undefined);
 
