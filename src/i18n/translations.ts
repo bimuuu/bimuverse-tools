@@ -606,7 +606,9 @@ export interface Translations {
     step: (n: number, total: number) => string;
     back: string;
     skip: string;
-    questions: Record<"first" | "new" | "playing", string>;
+    questions: Record<"first" | "new" | "playing" | "beaten", string>;
+    beatenHint: string;
+    beatenNone: string;
     levels: Record<"new" | "playing", [title: string, hint: string]>;
     answers: Record<"choose" | "chosen" | "journey" | "builds" | "spawns" | "items", [title: string, hint: string]>;
   };
@@ -2301,7 +2303,9 @@ const th: Translations = {
     step: (n, total) => `คำถาม ${n} จาก ${total}`,
     back: "ย้อนกลับ",
     skip: "ข้าม",
-    questions: { first: "คุณเล่น COBBLEVERSE มาแค่ไหนแล้ว?", new: "เลือกตัวเริ่มต้นหรือยัง?", playing: "วันนี้อยากทำอะไร?" },
+    questions: { first: "คุณเล่น COBBLEVERSE มาแค่ไหนแล้ว?", new: "เลือกตัวเริ่มต้นหรือยัง?", playing: "วันนี้อยากทำอะไร?", beaten: "ชนะถึงใครแล้ว?" },
+    beatenHint: "เลือกคนล่าสุดที่ชนะ คนก่อนหน้าจะนับว่าชนะแล้วด้วย",
+    beatenNone: "ยังไม่ชนะใคร",
     levels: {
       new: ["มือใหม่", "เพิ่งเริ่ม หรือยังไม่ได้เข้าเกม"],
       playing: ["เล่นอยู่แล้ว", "รู้พื้นฐานแล้ว อยากหาข้อมูล"],
@@ -4209,7 +4213,9 @@ const en: Translations = {
     step: (n, total) => `Question ${n} of ${total}`,
     back: "Back",
     skip: "Skip",
-    questions: { first: "How long have you played COBBLEVERSE?", new: "Have you picked a starter yet?", playing: "What do you want to do today?" },
+    questions: { first: "How long have you played COBBLEVERSE?", new: "Have you picked a starter yet?", playing: "What do you want to do today?", beaten: "Who did you beat last?" },
+    beatenHint: "Everyone before them counts as beaten too",
+    beatenNone: "No one yet",
     levels: {
       new: ["I'm new", "Just started, or not in the game yet"],
       playing: ["I already play", "I know the basics and want to look things up"],

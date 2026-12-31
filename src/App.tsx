@@ -52,6 +52,7 @@ import { FiltersContext, readFilters, writeFilters, type PageFilters } from "./u
 import { listenToHistory, syncAddress } from "./utils/pageHistory";
 import { finishWelcome, isWelcomePending, tickStarter, type WelcomeAnswer } from "./utils/welcome";
 import type { StartPart, StartStep } from "./utils/start";
+import { REGION_TRAINERS } from "./utils/resume";
 import { ResumeCard } from "./components/welcome/ResumeCard";
 import { WelcomeCard } from "./components/welcome/WelcomeCard";
 import { getPageLabels } from "./utils/pages";
@@ -62,6 +63,7 @@ import {
   readJourney,
   saveJourney,
   type JourneySelection,
+  withProgress,
 } from "./utils/journey";
 import { readCatching, writeCatching } from "./utils/catching";
 import { readFishing, writeFishing } from "./utils/fishing";
@@ -652,7 +654,21 @@ const App: React.FC = () => {
       <OpenBiomeGroupContext.Provider value={handleOpenBiomeGroup}>
       <OpenEntryContext.Provider value={handleSearchOpen}>
       <main className="flex-1 pb-12">
-        {welcome && activeTab === "spawns" && <WelcomeCard onAnswer={handleWelcomeAnswer} onSkip={closeWelcome} t={t} />}
+        {welcome && activeTab === "spawns" && (
+          <WelcomeCard
+            onAnswer={handleWelcomeAnswer}
+            onProgress={
+              Object.values(journey.beaten).some(Boolean)
+                ? undefined
+                : (region, count) => {
+                    setJourney((current) => withProgress(current, region, count, REGION_TRAINERS));
+                    handleWelcomeAnswer("journey");
+                  }
+            }
+            onSkip={closeWelcome}
+            t={t}
+          />
+        )}
         {showResume && !welcome && (
           <ResumeCard
             journey={journey}

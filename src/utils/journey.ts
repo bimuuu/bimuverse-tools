@@ -19,6 +19,13 @@ export function getRewardItem(name: string, region: Region): string {
   return plain;
 }
 
+/** Regions open one after another, so those before the given one are done. */
+export function withProgress(journey: JourneySelection, region: Region, count: number, total: number): JourneySelection {
+  const at = REGIONS.indexOf(region);
+  const before = Object.fromEntries(REGIONS.slice(0, at).map((r) => [r, total]));
+  return { ...journey, region: (count >= total && REGIONS[at + 1]) || region, beaten: { ...journey.beaten, ...before, [region]: count } };
+}
+
 const KEY = 'bimuverse-journey';
 
 /** The link decides what is shown; progress is always the visitor's own. */
