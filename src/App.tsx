@@ -49,7 +49,7 @@ import { listenToHistory, syncAddress } from "./utils/pageHistory";
 import { getPageLabels } from "./utils/pages";
 import { ScrollTopButton } from "./components/ScrollTopButton";
 import { readMoney, writeMoney } from "./utils/money";
-import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenBiomeContext, OpenCatchingContext, OpenItemContext, OpenMoveContext, OpenPlaceContext } from "./utils/openItem";
+import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenBiomeContext, OpenBiomeGroupContext, OpenCatchingContext, OpenItemContext, OpenMoveContext, OpenPlaceContext } from "./utils/openItem";
 import {
   readJourney,
   saveJourney,
@@ -402,6 +402,14 @@ const App: React.FC = () => {
     window.scrollTo({ top: 0 });
   };
 
+  const handleOpenBiomeGroup = (query: string) => {
+    closeDetails();
+    setBiomeId(null);
+    setFilters((all) => ({ ...all, biomes: { q: query } }));
+    setActiveTab("biomes");
+    window.scrollTo({ top: 0 });
+  };
+
   const handleOpenPlace = (id: string) => {
     closeDetails();
     setPlaceId(id);
@@ -473,6 +481,7 @@ const App: React.FC = () => {
     if (entry.kind === "move") return handleOpenMove(entry.id);
     if (entry.kind === "place") return handleOpenPlace(entry.id);
     if (entry.kind === "biome") return handleOpenBiome(entry.id);
+    if (entry.kind === "biomeGroup") return handleOpenBiomeGroup(entry.name);
     if (entry.kind === "ability") return handleOpenAbility(entry.id);
     if (entry.kind === "trainer") {
       setTrainerId(entry.id);
@@ -531,6 +540,7 @@ const App: React.FC = () => {
       <OpenAbilityContext.Provider value={handleOpenAbility}>
       <OpenPlaceContext.Provider value={handleOpenPlace}>
       <OpenBiomeContext.Provider value={handleOpenBiome}>
+      <OpenBiomeGroupContext.Provider value={handleOpenBiomeGroup}>
       <OpenEntryContext.Provider value={handleSearchOpen}>
       <main className="flex-1 pb-12">
         <PageBoundary key={activeTab} t={t}>
@@ -783,6 +793,7 @@ const App: React.FC = () => {
         </PageBoundary>
       </main>
       </OpenEntryContext.Provider>
+      </OpenBiomeGroupContext.Provider>
       </OpenBiomeContext.Provider>
       </OpenPlaceContext.Provider>
       </OpenAbilityContext.Provider>

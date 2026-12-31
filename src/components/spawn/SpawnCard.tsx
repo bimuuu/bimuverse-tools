@@ -1,6 +1,7 @@
 import React, { useContext } from "react";
 import biomeIds from "../../data/biome-ids.json";
-import { OpenBiomeContext } from "../../utils/openItem";
+import { getGroupQuery } from "../../utils/biomeGroups";
+import { OpenBiomeContext, OpenBiomeGroupContext } from "../../utils/openItem";
 import { ChevronRight, MapPin, Sparkles, Clock, Layers, GitBranch } from "lucide-react";
 import type { EvolutionNode, SpawnEntry, PokemonType } from "../../types";
 import type { Translations } from "../../i18n/translations";
@@ -40,6 +41,7 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
 }) => {
   const rarityClass = RARITY_STYLES[entry.rarity] || RARITY_STYLES.Unknown;
   const openBiome = useContext(OpenBiomeContext);
+  const openGroup = useContext(OpenBiomeGroupContext);
   const canEvolve = hasEvolution(evolutionChain);
   const specialForms = getSpecialForms(entry.dexId);
 
@@ -68,14 +70,15 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
               <div className="flex flex-wrap gap-1">
                 {entry.biomes.map((biome) => {
                   const id = (biomeIds as Record<string, string>)[biome];
+                  const group = id ? undefined : getGroupQuery(biome);
                   const box = "inline-flex min-h-8 items-center rounded-md border bg-slate-800/70 px-2 py-1 text-xs";
-                  return id ? (
+                  return id || group ? (
                     <button
                       key={biome}
                       type="button"
                       title={t.biomesPage.open(biome)}
-                      onClick={() => openBiome(id)}
-                      className={`${box} relative z-10 border-emerald-500/40 text-emerald-100 hover:border-emerald-300 hover:text-white cursor-pointer`}
+                      onClick={() => (group ? openGroup(group) : openBiome(id))}
+                      className={`${box} text-left relative z-10 border-emerald-500/40 text-emerald-100 hover:border-emerald-300 hover:text-white cursor-pointer`}
                     >
                       {biome}
                     </button>

@@ -9,6 +9,8 @@ export const OpenItemContext = createContext<(id: string) => void>(() => undefin
 
 /** Opens a biome on the Biomes page, from anywhere. */
 export const OpenBiomeContext = createContext<(id: string) => void>(() => undefined);
+/** Opens the biomes of a group, such as "All Forest biomes", on the Biomes page. */
+export const OpenBiomeGroupContext = createContext<(query: string) => void>(() => undefined);
 /** Opens a place on the Places page, from anywhere. */
 export const OpenPlaceContext = createContext<(id: string) => void>(() => undefined);
 

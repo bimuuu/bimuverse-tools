@@ -408,6 +408,8 @@ export interface Biome {
 /** public/data/biomes.json. Leaves out alphas. */
 export interface BiomesData extends SpawnPool {
   biomes: Biome[];
+  /** "All Forest biomes" and the like; `biomes` are indexes. */
+  groups: { id: string; name: string; th: string; biomes: number[] }[];
   places: Record<string, { en: string; th?: string }>;
 }
 
@@ -759,6 +761,7 @@ export interface SearchData {
   abilities: [id: string, name: string, th: string][];
   places: [id: string, name: string, th: string][];
   biomes: [id: string, name: string, th: string][];
+  biomeGroups: [id: string, name: string, th: string, count: number][];
   trainers: [id: string, name: string, region: Region, role: TrainerRole][];
 }
 
@@ -770,6 +773,7 @@ export type SearchEntry =
   | { kind: 'ability'; id: string; name: string; th: string }
   | { kind: 'place'; id: string; name: string; th: string }
   | { kind: 'biome'; id: string; name: string; th: string }
+  | { kind: 'biomeGroup'; id: string; name: string; th: string; count: number }
   | { kind: 'fishing'; water?: string; bait?: string }
   | { kind: 'page'; tab: PageTab };
 export type SearchKind = SearchEntry['kind'];

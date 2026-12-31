@@ -1,4 +1,5 @@
 import type { Biome, BiomesData, PlaceArea, SpawnBucket, SpawnDetail, SpawnPosition } from '../types';
+import { findGroup } from './biomeGroups';
 import { matchPokemon } from './searchName';
 import { candidatesAt, type Place } from './spawnFood';
 
@@ -211,9 +212,12 @@ export function getSpecial(data: BiomesData, index: number): NeedGroup[] {
 }
 
 export function findBiomes(data: BiomesData, { text, area }: { text: string; area: PlaceArea | '' }): BiomeCard[] {
-  return getCards(data)
+  const group = text ? findGroup(data, text) : null;
+  const all = getCards(data);
+  const cards = group ? all.map((card) => ({ ...card, members: card.members.filter((b) => group.has(data.biomes.indexOf(b))) })).filter(({ members }) => members.length) : all;
+  return cards
     .filter(({ index }) => !area || data.biomes[index].area === area)
-    .map((card) => ({ card, rank: text ? Math.min(...card.members.map((b) => matchPokemon({ name: b.name, th: b.th }, text)).filter((r) => r >= 0)) : 0 }))
+    .map((card) => ({ card, rank: text && !group ? Math.min(...card.members.map((b) => matchPokemon({ name: b.name, th: b.th }, text)).filter((r) => r >= 0)) : 0 }))
     .filter(({ rank }) => rank !== Infinity)
     .sort((a, b) => a.rank - b.rank || (data.biomes[a.card.index].hoenn ?? 0) - (data.biomes[b.card.index].hoenn ?? 0) || data.biomes[a.card.index].name.localeCompare(data.biomes[b.card.index].name, 'en'))
     .map(({ card }) => card);

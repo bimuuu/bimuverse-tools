@@ -35,6 +35,8 @@ export function describeEntry(entry: SearchEntry, text: string, lang: Language, 
       return { icon: <PageIcon tab="abilities" />, name: entry.name, note: thai ? entry.th : s.abilityNote };
     case 'biome':
       return { icon: <PageIcon tab="biomes" />, name: entry.name, note: (thai && entry.th) || s.biomeNote };
+    case 'biomeGroup':
+      return { icon: <PageIcon tab="biomes" />, name: entry.name, note: [thai && entry.th, t.biomesPage.count(entry.count)].filter(Boolean).join(' · ') };
     case 'place':
       return { icon: <PageIcon tab="places" />, name: entry.name, note: (thai && entry.th) || s.placeNote };
     case 'trainer':

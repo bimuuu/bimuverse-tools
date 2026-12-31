@@ -65,7 +65,7 @@ const BAIT_NAMES = ['bait', 'baits', 'เหยื่อ'];
 /** Words of a question that name nothing. */
 const FILLER = new Set(['how', 'to', 'do', 'i', 'a', 'an', 'the', 'is', 'can', 'get', 'find', 'for', 'of', 'in', 'my', 'best', 'หา', 'ที่ไหน', 'ยังไง', 'อย่างไร', 'อยาก', 'วิธี', 'ไหน', 'ได้', 'คับ', 'ครับ', 'คะ', 'ค่ะ']);
 
-const KIND_ORDER: SearchKind[] = ['pokemon', 'page', 'fishing', 'move', 'ability', 'item', 'biome', 'place', 'trainer'];
+const KIND_ORDER: SearchKind[] = ['pokemon', 'page', 'fishing', 'move', 'ability', 'item', 'biome', 'biomeGroup', 'place', 'trainer'];
 /** Kinds whose Thai names are English words, spelled in many ways. */
 const SPOKEN: SearchKind[] = ['pokemon', 'move', 'ability'];
 /** TMs come after everything else, there are so many, unless the whole name of the move is typed. */
@@ -86,7 +86,7 @@ export type SearchIndex = Indexed[];
 
 export const getKey = (entry: SearchEntry): string => `${entry.kind}:${entry.kind === 'pokemon' ? entry.dexId : entry.kind === 'page' ? entry.tab : entry.kind === 'fishing' ? (entry.water ?? `bait:${entry.bait}`) : entry.id}`;
 
-export function createIndex({ pokemon, items, moves, abilities, places, biomes, trainers }: SearchData): SearchIndex {
+export function createIndex({ pokemon, items, moves, abilities, places, biomes, biomeGroups, trainers }: SearchData): SearchIndex {
   const add = (entry: SearchEntry, name: string, th = ''): Indexed => ({
     entry,
     name: slug(name),
@@ -100,6 +100,8 @@ export function createIndex({ pokemon, items, moves, abilities, places, biomes, 
     ...moves.map(([id, name, th]) => add({ kind: 'move', id, name, th }, name, th)),
     ...abilities.map(([id, name, th]) => add({ kind: 'ability', id, name, th }, name, th)),
     ...biomes.map(([id, name, th]) => add({ kind: 'biome', id, name, th }, name, th)),
+    // "forest", "forests" and "forest biomes" are the group as well.
+    ...biomeGroups.map(([id, name, th, count]) => ({ ...add({ kind: 'biomeGroup', id, name, th, count }, name, th), words: [id, `${id}s`, `${id}biomes`, 'biomes'] })),
     ...places.map(([id, name, th]) => add({ kind: 'place', id, name, th }, name, th)),
     ...trainers.map(([id, name, region, role]) => add({ kind: 'trainer', id, name, region, role }, name)),
   ];
@@ -168,7 +170,7 @@ function matchNames(index: SearchIndex, text: string): Hit[] {
       if (rank === 3 && !SPOKEN.includes(entry.kind)) rank = -1;
     }
     else if (!query) rank = -1;
-    else if (name === query) rank = 0;
+    else if (name === query || (entry.kind === 'biomeGroup' && query !== 'biomes' && words.includes(query))) rank = 0;
     else if (name.startsWith(query)) rank = 1;
     else if (words.some((word) => word.startsWith(query))) rank = 2;
     else if (query.length > 2 && name.includes(query)) rank = 3;
@@ -308,7 +310,7 @@ const OWN: Partial<Record<PageTab, SearchKind[]>> = {
   berries: ['item'],
   moves: ['move'],
   abilities: ['ability'],
-  biomes: ['biome'],
+  biomes: ['biome', 'biomeGroup'],
   places: ['place'],
 };
 
@@ -324,6 +326,7 @@ export function getEntryPage(entry: SearchEntry, from?: PageTab): PageTab {
     case 'ability':
       return 'abilities';
     case 'biome':
+    case 'biomeGroup':
       return 'biomes';
     case 'place':
       return 'places';
@@ -353,6 +356,9 @@ export function findElsewhere(index: SearchIndex, text: string, tab: PageTab, ha
     return { close: false, hits: unique(hits.filter((h) => h.target !== tab), 3) };
   }
   const { groups, close } = search(index, text);
+  // Half a group's name finds no biome yet.
+  const biomeGroups = tab === 'biomes' ? groups.find(({ kind }) => kind === 'biomeGroup') : undefined;
+  if (biomeGroups) return { close: true, hits: biomeGroups.entries.slice(0, 6).map((entry) => ({ entry, target: tab })) };
   const hits = groups.flatMap(({ kind, entries }) => {
     const mine = own.includes(kind);
     // "Fire Stone" is not its ore or its block.
