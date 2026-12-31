@@ -1,18 +1,23 @@
 import React, { useContext, useState } from 'react';
-import { ChevronDown, Crown, Flag, Map as MapIcon, Pickaxe, Shovel } from 'lucide-react';
+import { Backpack, Compass, Crown, Flag, Map as MapIcon, PawPrint, Pickaxe, Shovel, Store } from 'lucide-react';
 import type { Language, PlaceArea, PlacesData, Region, SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { formatChance } from '../../utils/drops';
 import { formatMoney } from '../../utils/money';
 import { OpenBiomeContext, OpenItemContext, OpenPlaceContext } from '../../utils/openItem';
-import { getPlaceBiomes, getPlaceRows, type PlaceRow } from '../../utils/places';
+import { getPlaceBiomes, getPlaceRows, type LookedFor, type LookedForWay, type PlaceRow } from '../../utils/places';
 import { ItemIcon } from '../items/ItemIcon';
 import { BigSprite } from '../BigSprite';
+import { AREA_LOOKS } from '../cardLooks';
+import { CameFor, Fold, WindowHeader, WindowTabs, type WindowTab } from '../WindowParts';
+import { getPlaceIcon, getPlaceTheme } from './placeLook';
 
 interface PlaceDetailProps {
   id: string;
   /** Kind to open on. */
   startKind: number;
+  /** Item whose link led here. */
+  lookedFor?: LookedFor;
   /** What the page is filtered by, to show first. */
   wanted: string[];
   area: PlaceArea | '';
@@ -25,29 +30,21 @@ interface PlaceDetailProps {
   t: Translations;
 }
 
-const TOP = 9;
+type Part = 'loot' | 'how' | 'shop' | 'mons';
+const TOP = 6;
 const BIOMES = 6;
-const MONS = 12;
+const MONS = 9;
 const CHIP = 'inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950/50 px-2.5 py-1 text-left text-xs font-semibold text-slate-100 hover:border-teal-300/70 hover:text-white cursor-pointer';
 const BOX = 'rounded-xl border border-slate-700/70 bg-slate-950/50 p-3';
 
-const Fold: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
-  <details className="group mt-2 rounded-xl border border-slate-800">
-    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3 text-sm font-semibold text-slate-200 hover:text-white [&::-webkit-details-marker]:hidden">
-      {label}
-      <ChevronDown className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
-    </summary>
-    <div className="px-2 pb-2">{children}</div>
-  </details>
-);
-
 /** How to get to a place, what is in it, and the Pokémon that come there. */
-export const PlaceDetail: React.FC<PlaceDetailProps> = ({ id, startKind, wanted, area, data, byDex, onOpenSpawn, onOpenLegendary, onOpenJourney, lang, t }) => {
+export const PlaceDetail: React.FC<PlaceDetailProps> = ({ id, startKind, lookedFor, wanted, area, data, byDex, onOpenSpawn, onOpenLegendary, onOpenJourney, lang, t }) => {
   const x = t.placesPage;
   const place = data.places[id];
   const [index, setIndex] = useState(startKind);
   const [allBiomes, setAllBiomes] = useState(false);
   const [allMons, setAllMons] = useState(false);
+  const [chosenPart, setPart] = useState<Part>(lookedFor ? 'how' : 'loot');
   const openItem = useContext(OpenItemContext);
   const openPlace = useContext(OpenPlaceContext);
   const openBiome = useContext(OpenBiomeContext);
@@ -85,17 +82,39 @@ export const PlaceDetail: React.FC<PlaceDetailProps> = ({ id, startKind, wanted,
       ))}
     </ul>
   );
-  const heading = 'mb-2 text-base font-bold text-white';
+  const goods = (list: [string, number][]) => (
+    <ul className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
+      {list.map(([item, price]) => (
+        <li key={item}>{itemButton(item, formatMoney(price))}</li>
+      ))}
+    </ul>
+  );
+  const wayText = (way: LookedForWay) => (way.type === 'lying' ? x.lying : way.type === 'shop' ? t.items.price(way.price) : t.items.chance[way.type](formatChance(way.chance)));
+  const hasLoot = rows.length > 0 || kind.blocks || kind.tms;
+  const parts = [
+    hasLoot && { id: 'loot', icon: Backpack, label: x.lootTitle, count: rows.length || undefined },
+    { id: 'how', icon: Compass, label: x.howTitle },
+    kind.shop && { id: 'shop', icon: Store, label: x.shopTab, count: kind.shop.length },
+    mons.length > 0 && { id: 'mons', icon: PawPrint, label: x.monsTab, count: mons.length },
+  ].filter(Boolean) as WindowTab<Part>[];
+  // Another kind may not have the part that was open.
+  const part = parts.some((p) => p.id === chosenPart) ? chosenPart : parts[0].id;
 
   return (
     <article className="flex flex-col gap-5 text-sm text-slate-200">
-      <header className="pr-14">
-        <h2 className="text-xl font-extrabold text-white">{place.en}</h2>
-        {lang === 'th' && place.th && <p className="text-sm text-slate-400">{place.th}</p>}
-        <p className="mt-0.5 text-xs font-semibold text-teal-200">
-          {[place.region && t.journey.regions[place.region], x.types[place.type === 'gym' && place.league ? 'league' : place.type]].filter(Boolean).join(' · ')}
-        </p>
-      </header>
+      <WindowHeader
+        look={AREA_LOOKS[getPlaceTheme(data, kind, area)]}
+        icon={getPlaceIcon(id, place)}
+        title={place.en}
+        subtitle={lang === 'th' ? place.th : undefined}
+        note={[place.region && t.journey.regions[place.region], x.types[place.type === 'gym' && place.league ? 'league' : place.type]].filter(Boolean).join(' · ')}
+      />
+
+      {lookedFor?.name && (
+        <CameFor label={t.cameFor} picture={<ItemIcon id={lookedFor.id} className="h-14 w-14" />} name={lookedFor.name} found={lookedFor.ways[index].length > 0}>
+          {lookedFor.ways[index].map(wayText).join(' · ') || (lookedFor.kind === undefined ? x.notListed : x.notInKind)}
+        </CameFor>
+      )}
 
       {place.kinds.length > 1 && (
         <div role="group" aria-label={x.kindTitle}>
@@ -114,14 +133,16 @@ export const PlaceDetail: React.FC<PlaceDetailProps> = ({ id, startKind, wanted,
                 className={`min-h-10 rounded-xl border-2 px-3 text-sm font-semibold cursor-pointer ${i === index ? 'border-teal-300 bg-teal-300 text-slate-950' : 'border-slate-700 bg-slate-800/80 text-white hover:border-teal-300/70'}`}
               >
                 {local(k)}
+                {lookedFor?.kind !== undefined && <span className="block text-[12px] font-medium">{lookedFor.ways[i].length ? lookedFor.ways[i].map(wayText).join(' · ') : x.notInKindShort}</span>}
               </button>
             ))}
           </div>
         </div>
       )}
 
-      <section>
-        <h3 className={heading}>{x.howTitle}</h3>
+      <WindowTabs tabs={parts} value={part} onChange={setPart} label={place.en} />
+
+      {part === 'how' && (
         <div className="grid gap-2 sm:grid-cols-2">
           <div className={BOX}>
             <p className="font-bold text-white">{kind.cave ? x.under : x.biome}</p>
@@ -184,7 +205,7 @@ export const PlaceDetail: React.FC<PlaceDetailProps> = ({ id, startKind, wanted,
             {!kind.finder && !kind.how && !kind.maps && <p className="mt-1 leading-relaxed text-slate-300">{x.noMap}</p>}
           </div>
         </div>
-      </section>
+      )}
 
       {(legends.length > 0 || place.type === 'gym') && (
         <div className="flex flex-wrap gap-2">
@@ -203,37 +224,29 @@ export const PlaceDetail: React.FC<PlaceDetailProps> = ({ id, startKind, wanted,
         </div>
       )}
 
-      {(rows.length > 0 || kind.blocks || kind.tms) && (
-        <section>
-          <h3 className={heading}>{x.lootTitle}</h3>
+      {part === 'loot' && hasLoot && (
+        <section className="flex flex-col gap-2">
           {kind.blocks && (
-            <p className={`${BOX} mb-2 flex items-center gap-2`}>
+            <p className={`${BOX} flex items-center gap-2`}>
               <Pickaxe className="h-4 w-4 shrink-0 text-teal-300" />
               {x.mine(kind.blocks.map((b) => b.name).join(', '))}
             </p>
           )}
-          {grid(first.slice(0, TOP))}
-          {kind.tms && <p className={`${BOX} mt-2`}>{x.tms(kind.tms[0], formatChance(kind.tms[1]))}</p>}
+          {rows.length > 0 && grid(first.slice(0, TOP))}
+          {kind.tms && <p className={BOX}>{x.tms(kind.tms[0], formatChance(kind.tms[1]))}</p>}
           {first.length > TOP && <Fold label={x.moreItems(first.length - TOP)}>{grid(first.slice(TOP))}</Fold>}
         </section>
       )}
 
-      {kind.shop && (
-        <section>
-          <h3 className={heading}>{x.shopTitle}</h3>
-          <Fold label={x.shopItems(kind.shop.length)}>
-            <ul className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
-              {kind.shop.map(([item, price]) => (
-                <li key={item}>{itemButton(item, formatMoney(price))}</li>
-              ))}
-            </ul>
-          </Fold>
+      {part === 'shop' && kind.shop && (
+        <section className="flex flex-col gap-2">
+          {goods(kind.shop.slice(0, TOP))}
+          {kind.shop.length > TOP && <Fold label={x.moreItems(kind.shop.length - TOP)}>{goods(kind.shop.slice(TOP))}</Fold>}
         </section>
       )}
 
-      {mons.length > 0 && (
+      {part === 'mons' && (
         <section>
-          <h3 className={heading}>{x.monsTitle(mons.length)}</h3>
           <ul className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
             {(allMons ? mons : mons.slice(0, MONS)).map(([dex, rarity, only]) => {
               const pokemon = byDex.get(dex)!;

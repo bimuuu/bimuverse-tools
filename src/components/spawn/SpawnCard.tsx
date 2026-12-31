@@ -71,7 +71,7 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
                       key={biome}
                       type="button"
                       title={t.biomesPage.open(biome)}
-                      onClick={() => (group ? openGroup(group) : openBiome(id))}
+                      onClick={() => (group ? openGroup(group, entry.dexId) : openBiome(id, entry.dexId))}
                       className={`${box} relative z-10 gap-1.5 bg-gradient-to-r text-left font-medium text-white hover:brightness-125 cursor-pointer ${look.band} ${look.frame}`}
                     >
                       <Icon aria-hidden className={`h-3.5 w-3.5 shrink-0 ${look.mark}`} />

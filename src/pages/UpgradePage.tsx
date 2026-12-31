@@ -258,7 +258,7 @@ export const UpgradePage: React.FC<UpgradePageProps> = ({ spawns, source, arrivi
             <h3 className="mb-1.5 font-bold text-white">
               {x.whereTitle} <span className="font-semibold text-amber-200">· {t.items.ways[way.kind]}</span>
             </h3>
-            <WayDetails way={way} texts={texts} onOpenItem={openItem} onOpenDrops={() => onOpenDrops(answer.item)} />
+            <WayDetails way={way} item={answer.item} texts={texts} onOpenItem={openItem} onOpenDrops={() => onOpenDrops(answer.item)} />
             <OpenItemButton id={answer.item} t={t} />
           </div>
         </div>

@@ -60,12 +60,12 @@ export function getWayLine(way: ItemWay, texts: WayTexts): string {
 const ROW = 'flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 rounded-lg bg-slate-950/50 px-3 py-2';
 
 /** The name of a place, which opens its card on the Places page where it has one. */
-const PlaceLink: React.FC<{ index: number; texts: WayTexts }> = ({ index, texts }) => {
+const PlaceLink: React.FC<{ index: number; item: string; texts: WayTexts }> = ({ index, item, texts }) => {
   const openPlace = useContext(OpenPlaceContext);
   const { id } = texts.data.places[index];
   if (!id) return <span className="text-slate-100">{placeName(texts, index)}</span>;
   return (
-    <button type="button" onClick={() => openPlace(id)} className="inline-flex min-h-10 items-center gap-1.5 text-left font-semibold text-teal-200 underline-offset-2 hover:text-teal-100 hover:underline cursor-pointer sm:min-h-6">
+    <button type="button" onClick={() => openPlace(id, item)} className="inline-flex min-h-10 items-center gap-1.5 text-left font-semibold text-teal-200 underline-offset-2 hover:text-teal-100 hover:underline cursor-pointer sm:min-h-6">
       <MapPin className="h-4 w-4 shrink-0 text-teal-300" />
       {placeName(texts, index)}
     </button>
@@ -106,7 +106,7 @@ const Recipe: React.FC<{ recipe: ItemRecipe; texts: WayTexts; onOpenItem: (id: s
 };
 
 /** Everything about one kind of way. */
-export const WayDetails: React.FC<{ way: ItemWay; texts: WayTexts; onOpenItem: (id: string) => void; onOpenDrops: () => void }> = ({ way, texts, onOpenItem, onOpenDrops }) => {
+export const WayDetails: React.FC<{ way: ItemWay; item: string; texts: WayTexts; onOpenItem: (id: string) => void; onOpenDrops: () => void }> = ({ way, item, texts, onOpenItem, onOpenDrops }) => {
   const { t, lang } = texts;
   const i = t.items;
   switch (way.kind) {
@@ -123,7 +123,7 @@ export const WayDetails: React.FC<{ way: ItemWay; texts: WayTexts; onOpenItem: (
         <ul className="flex flex-col gap-1.5">
           {way.shops.map(([place, price]) => (
             <li key={place} className={ROW}>
-              <PlaceLink index={place} texts={texts} />
+              <PlaceLink index={place} item={item} texts={texts} />
               <span className="text-xs font-semibold text-amber-200">{i.price(price)}</span>
             </li>
           ))}
@@ -158,7 +158,7 @@ export const WayDetails: React.FC<{ way: ItemWay; texts: WayTexts; onOpenItem: (
         <ul className="flex flex-col gap-1.5">
           {way.places.map((place) => (
             <li key={place} className={ROW}>
-              <PlaceLink index={place} texts={texts} />
+              <PlaceLink index={place} item={item} texts={texts} />
               <span className="text-xs text-slate-400">{i.always}</span>
             </li>
           ))}
@@ -195,7 +195,7 @@ export const WayDetails: React.FC<{ way: ItemWay; texts: WayTexts; onOpenItem: (
         <ul className="flex flex-col gap-1.5">
           {way.found.map((row) => (
             <li key={row[0]} className={ROW}>
-              <PlaceLink index={row[0]} texts={texts} />
+              <PlaceLink index={row[0]} item={item} texts={texts} />
               <span className="text-xs font-semibold text-amber-200">{chanceText(texts, row)}</span>
               {(row[2] === 1 || row[3]) && (
                 <span className="w-full text-xs text-slate-400">{[row[2] === 1 && i.once, row[3] && i.fromLevel(row[3])].filter(Boolean).join(' · ')}</span>

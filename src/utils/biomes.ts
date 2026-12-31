@@ -223,3 +223,27 @@ export function findBiomes(data: BiomesData, { text, area }: { text: string; are
     .map(({ card }) => card);
 }
 
+export interface SpotChances {
+  spot: BiomeSpot;
+  day?: number;
+  night?: number;
+}
+
+/** Where in a biome a Pokémon comes, the best spot first. */
+export function getSpotsOf(data: BiomesData, index: number, dex: number): SpotChances[] {
+  const at = (spot: BiomeSpot, time: BiomeTime) => getSpot(data, index, spot, time).find((r) => r.dex === dex)?.chance;
+  const best = (s: SpotChances) => Math.max(s.day ?? 0, s.night ?? 0);
+  return BIOME_SPOTS.map((spot) => ({ spot, day: at(spot, 'day'), night: at(spot, 'night') }))
+    .filter(best)
+    .sort((a, b) => best(b) - best(a));
+}
+
+/** Biomes where a Pokémon comes most. */
+export function getBestBiomes(data: BiomesData, dex: number, most: number): Biome[] {
+  return getCards(data)
+    .map(({ index }) => ({ biome: data.biomes[index], chance: Math.max(0, ...getSpotsOf(data, index, dex).flatMap((s) => [s.day ?? 0, s.night ?? 0])) }))
+    .filter(({ chance }) => chance)
+    .sort((a, b) => b.chance - a.chance)
+    .slice(0, most)
+    .map(({ biome }) => biome);
+}

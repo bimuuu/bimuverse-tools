@@ -7,12 +7,12 @@ export const OpenEntryContext = createContext<(entry: SearchEntry, tab: PageTab)
 /** Opens an item on the Item finder page, from anywhere. */
 export const OpenItemContext = createContext<(id: string) => void>(() => undefined);
 
-/** Opens a biome on the Biomes page, from anywhere. */
-export const OpenBiomeContext = createContext<(id: string) => void>(() => undefined);
+/** Opens a biome on the Biomes page, from anywhere. `forDex` is the Pokémon the player looks for there. */
+export const OpenBiomeContext = createContext<(id: string, forDex?: number | null) => void>(() => undefined);
 /** Opens the biomes of a group, such as "All Forest biomes", on the Biomes page. */
-export const OpenBiomeGroupContext = createContext<(query: string) => void>(() => undefined);
-/** Opens a place on the Places page, from anywhere. */
-export const OpenPlaceContext = createContext<(id: string) => void>(() => undefined);
+export const OpenBiomeGroupContext = createContext<(query: string, forDex?: number | null) => void>(() => undefined);
+/** Opens a place on the Places page, from anywhere. `forItem` is what the player looks for there. */
+export const OpenPlaceContext = createContext<(id: string, forItem?: string) => void>(() => undefined);
 
 /** Opens a berry on the Berries page, from anywhere. */
 export const OpenBerryContext = createContext<(id: string) => void>(() => undefined);

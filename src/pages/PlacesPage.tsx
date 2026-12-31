@@ -5,9 +5,9 @@ import type { Translations } from '../i18n/translations';
 import { formatChance } from '../utils/drops';
 import { useFilter } from '../utils/pageFilters';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
-import { PLACE_AREAS, PLACE_WANTS, findPlaces, getPlaceBiomes } from '../utils/places';
+import { PLACE_AREAS, PLACE_WANTS, findPlaces, getLookedFor, getPlaceBiomes } from '../utils/places';
 import { useShownCount } from '../utils/shownCount';
-import { usePlaces } from '../utils/pokemonDetails';
+import { useItems, usePlaces } from '../utils/pokemonDetails';
 import { ItemIcon } from '../components/items/ItemIcon';
 import { PlaceDetail } from '../components/places/PlaceDetail';
 import { AreaCard, CardPicture, CardPictures } from '../components/AreaCard';
@@ -59,6 +59,8 @@ export const PlacesPage: React.FC<PlacesPageProps> = ({ spawns, selectedId, onSe
   const [query, setQuery] = useFilter('places', 'q');
   const [area, setArea] = useFilter<PlaceArea>('places', 'area', PLACE_AREAS);
   const [want, setWant] = useFilter<PlaceWant>('places', 'want', PLACE_WANTS);
+  const [forItem, setForItem] = useFilter('places', 'for');
+  const items = useItems(Boolean(forItem));
   const [visible, setVisible] = useShownCount('places', SHOWN);
   const text = useDeferredValue(query).trim();
   const list = useMemo(() => (data ? findPlaces(data, { text, area, want }) : []), [data, text, area, want]);
@@ -75,6 +77,11 @@ export const PlacesPage: React.FC<PlacesPageProps> = ({ spawns, selectedId, onSe
     });
   const selected = data && selectedId ? data.places[selectedId] : undefined;
   const match = list.find((m) => m.id === selectedId);
+  const lookedFor = selected && forItem ? getLookedFor(data!, items.data, selectedId!, forItem) : undefined;
+  const select = (id: string | null) => {
+    setForItem('');
+    onSelect(id);
+  };
   const typeLabel = (place: Place) => (place.type === 'gym' ? `${x.types[place.league ? 'league' : 'gym']} · ${t.journey.regions[place.region!]}` : x.types[place.type]);
 
   return (
@@ -155,7 +162,7 @@ export const PlacesPage: React.FC<PlacesPageProps> = ({ spawns, selectedId, onSe
                   icon={getPlaceIcon(id, place)}
                   title={place.en}
                   subtitle={(lang === 'th' && place.th) || typeLabel(place)}
-                  onClick={() => onSelect(id)}
+                  onClick={() => select(id)}
                 >
                   <span className="flex items-start gap-1.5 text-xs leading-relaxed text-slate-200">
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
@@ -183,8 +190,8 @@ export const PlacesPage: React.FC<PlacesPageProps> = ({ spawns, selectedId, onSe
           <PageNotes notes={x.notes} className="mt-6" t={t} />
 
           {selected && (
-            <Modal key={selectedId} label={selected.en} closeLabel={t.closeModal} onClose={() => onSelect(null)}>
-              <PlaceDetail id={selectedId!} startKind={match?.index ?? 0} area={area} wanted={want && match ? match.rows.map((r) => r.id) : []} data={data} byDex={byDex} {...open} lang={lang} t={t} />
+            <Modal key={selectedId + forItem} label={selected.en} closeLabel={t.closeModal} onClose={() => select(null)}>
+              <PlaceDetail key={lookedFor?.kind} id={selectedId!} startKind={lookedFor?.kind ?? match?.index ?? 0} lookedFor={lookedFor} area={area} wanted={want && match ? match.rows.map((r) => r.id) : []} data={data} byDex={byDex} {...open} lang={lang} t={t} />
             </Modal>
           )}
         </>

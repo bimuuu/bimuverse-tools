@@ -46,6 +46,7 @@ export const BiomesPage: React.FC<BiomesPageProps> = ({ spawns, selectedId, onSe
   }, [spawns]);
   const [query, setQuery] = useFilter('biomes', 'q');
   const [area, setArea] = useFilter<PlaceArea>('biomes', 'area', PLACE_AREAS);
+  const [forDex, setForDex] = useFilter('biomes', 'for');
   const [visible, setVisible] = useShownCount('biomes', SHOWN);
   const text = useDeferredValue(query).trim();
   const list = useMemo(() => (data ? findBiomes(data, { text, area }) : []), [data, text, area]);
@@ -53,7 +54,13 @@ export const BiomesPage: React.FC<BiomesPageProps> = ({ spawns, selectedId, onSe
   const count = list.reduce((sum, { members }) => sum + members.length, 0);
   const change = (set: () => void) => {
     set();
+    setForDex('');
     setVisible(SHOWN);
+  };
+  const select = (id: string | null) => {
+    // In a group the Pokémon stays the same for the next biome.
+    if (!group) setForDex('');
+    onSelect(id);
   };
   const selected = data && selectedId ? findCard(data, selectedId) : undefined;
 
@@ -124,7 +131,7 @@ export const BiomesPage: React.FC<BiomesPageProps> = ({ spawns, selectedId, onSe
                   title={members.map((b) => b.name).join(' / ')}
                   subtitle={(lang === 'th' && members.map((b) => b.th).filter(Boolean).join(' / ')) || (isRiver(biome.id) ? t.fishing.waters.river : t.placesPage.areas[biome.area])}
                   badge={biome.hoenn && x.hoenn}
-                  onClick={() => onSelect(biome.id)}
+                  onClick={() => select(biome.id)}
                 >
                   <CardPictures>
                     {stars.map((p, i) => (
@@ -143,8 +150,8 @@ export const BiomesPage: React.FC<BiomesPageProps> = ({ spawns, selectedId, onSe
           <PageNotes notes={x.notes} className="mt-6" t={t} />
 
           {selected && (
-            <Modal key={selectedId} label={selected.members[0].name} closeLabel={t.closeModal} onClose={() => onSelect(null)}>
-              <BiomeDetail card={selected} data={data} byDex={byDex} onOpenSpawn={onOpenSpawn} lang={lang} t={t} />
+            <Modal key={selectedId + forDex} label={selected.members[0].name} closeLabel={t.closeModal} onClose={() => select(null)}>
+              <BiomeDetail card={selected} lookedFor={byDex.get(Number(forDex))} data={data} byDex={byDex} onOpenSpawn={onOpenSpawn} lang={lang} t={t} />
             </Modal>
           )}
         </>

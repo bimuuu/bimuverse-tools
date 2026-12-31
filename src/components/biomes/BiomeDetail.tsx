@@ -1,15 +1,19 @@
 import React, { useContext, useMemo, useState } from 'react';
-import { ChevronDown, Fish, MapPin, Moon, Mountain, Pickaxe, Sun, Waves, type LucideIcon } from 'lucide-react';
+import { CloudLightning, Fish, MapPin, Moon, Mountain, PawPrint, Pickaxe, Sun, Waves, type LucideIcon } from 'lucide-react';
 import type { BiomesData, Language, SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
-import { getBiomeSpots, getSpecial, getSpot, getStars, type BiomeCard, type BiomeRow, type BiomeSpot, type BiomeTime, type Need } from '../../utils/biomes';
-import { OpenPlaceContext } from '../../utils/openItem';
+import { getBestBiomes, getBiomeSpots, getSpecial, getSpot, getSpotsOf, getStars, type BiomeCard, type BiomeRow, type BiomeSpot, type BiomeTime, type Need } from '../../utils/biomes';
+import { OpenBiomeContext, OpenPlaceContext } from '../../utils/openItem';
 import { formatShare } from '../../utils/spawnFood';
 import { placeName } from '../food/SpotCard';
 import { BigSprite } from '../BigSprite';
+import { CameFor, Fold, WindowHeader, WindowTabs, type WindowTab } from '../WindowParts';
+import { getBiomeLook } from './biomeLooks';
 
 interface BiomeDetailProps {
   card: BiomeCard;
+  /** Pokémon whose link led here. */
+  lookedFor?: SpawnEntry;
   data: BiomesData;
   byDex: Map<number, SpawnEntry>;
   onOpenSpawn: (name: string) => void;
@@ -17,23 +21,30 @@ interface BiomeDetailProps {
   t: Translations;
 }
 
+type Part = 'mons' | 'special' | 'places';
 const STARS = 6;
 const SHOWN = 9;
+const BEST = 3;
+const CONDITIONS = 8;
 const PLACES = 8;
 const CHIPS = 8;
 const SPOT_ICONS: Record<BiomeSpot, LucideIcon> = { land: Mountain, water: Waves, cave: Pickaxe, fishing: Fish };
 const MORE = 'mt-2 min-h-11 w-full rounded-xl border border-slate-700 text-sm font-semibold text-slate-200 hover:border-green-300/60 hover:text-white cursor-pointer';
-const SUMMARY = 'flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-sm font-bold text-white [&::-webkit-details-marker]:hidden';
 
 /** The Pokémon of one biome: by day or night, at the kind of spot the player stands at. */
-export const BiomeDetail: React.FC<BiomeDetailProps> = ({ card, data, byDex, onOpenSpawn, lang, t }) => {
+export const BiomeDetail: React.FC<BiomeDetailProps> = ({ card, lookedFor, data, byDex, onOpenSpawn, lang, t }) => {
   const x = t.biomesPage;
   const biome = data.biomes[card.index];
   const spots = useMemo(() => getBiomeSpots(data, card.index), [data, card]);
-  const [spot, setSpot] = useState<BiomeSpot>(() => (/ocean/.test(biome.id) ? 'water' : spots[0]));
-  const [time, setTime] = useState<BiomeTime>('day');
+  const dex = lookedFor?.dexId;
+  const comesAt = useMemo(() => (dex ? getSpotsOf(data, card.index, dex) : []), [data, card, dex]);
+  // Open where the Pokémon someone came for is easiest to find.
+  const [spot, setSpot] = useState<BiomeSpot>(() => comesAt[0]?.spot ?? (/ocean/.test(biome.id) ? 'water' : spots[0]));
+  const [time, setTime] = useState<BiomeTime>(() => ((comesAt[0]?.night ?? 0) > (comesAt[0]?.day ?? 0) ? 'night' : 'day'));
   const [open, setOpen] = useState<Record<string, boolean>>({});
-  const [special, setSpecial] = useState(false);
+  const [part, setPart] = useState<Part>('mons');
+  const special = part === 'special' || Boolean(dex && !comesAt.length);
+  const openBiome = useContext(OpenBiomeContext);
   const openPlace = useContext(OpenPlaceContext);
 
   const rows = useMemo(() => getSpot(data, card.index, spot, time).filter((r) => byDex.has(r.dex)), [data, card, spot, time, byDex]);
@@ -102,16 +113,22 @@ export const BiomeDetail: React.FC<BiomeDetailProps> = ({ card, data, byDex, onO
   );
   const section = (id: 'common' | 'rare', list: BiomeRow[]) =>
     list.length > 0 && (
-      <section>
-        <h3 className="text-base font-bold text-white">{x[id]}</h3>
-        <p className="mb-2 text-xs text-slate-400">{x.sorted}</p>
+      <Fold
+        key={`${id}${spot}${time}`}
+        open={!stars.length}
+        label={
+          <>
+            {x[id]} <span className="font-medium text-slate-300">{list.length}</span>
+          </>
+        }
+      >
         {grid(open[id] ? list : list.slice(0, SHOWN))}
         {list.length > SHOWN && (
           <button type="button" aria-expanded={Boolean(open[id])} onClick={() => setOpen({ ...open, [id]: !open[id] })} className={MORE}>
             {open[id] ? x.fewer : x.more(list.length - SHOWN)}
           </button>
         )}
-      </section>
+      </Fold>
     );
   function toggle<T extends string>(ids: T[], icons: Record<T, LucideIcon>, labels: Record<T, string>, value: T, set: (id: T) => void, title: string) {
     return (
@@ -144,47 +161,97 @@ export const BiomeDetail: React.FC<BiomeDetailProps> = ({ card, data, byDex, onO
   }
 
   const places = biome.places ?? [];
+  const parts = [
+    { id: 'mons', icon: PawPrint, label: x.monsTab },
+    { id: 'special', icon: CloudLightning, label: x.specialTab },
+    places.length > 0 && { id: 'places', icon: MapPin, label: t.placesPage.title, count: places.length },
+  ].filter(Boolean) as WindowTab<Part>[];
+  const needs = groups.filter(([, list]) => list.some((r) => r.dex === dex)).map(([text]) => text);
+  // The condition of the Pokémon someone came for goes first.
+  const conditions = [...groups.filter(([text]) => needs.includes(text)), ...groups.filter(([text]) => !needs.includes(text))];
+  const answer = () => {
+    if (comesAt.length)
+      return (
+        <ul className="grid gap-0.5">
+          {comesAt.map((s) => (
+            <li key={s.spot}>
+              {x.spots[s.spot]}: {(['day', 'night'] as const).flatMap((when) => (s[when] ? `${t.food.dayTimes[when]} ${formatShare(s[when]!)}` : [])).join(' · ')}
+            </li>
+          ))}
+        </ul>
+      );
+    if (needs.length) return `${x.onlyWhen} · ${needs.join(' / ')}`;
+    const best = getBestBiomes(data, dex!, BEST);
+    return (
+      <>
+        {x.notListed}
+        {best.length > 0 && (
+          <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
+            {x.tryAt}
+            {best.map((b) => (
+              <button key={b.id} type="button" onClick={() => openBiome(b.id, dex)} className="min-h-10 rounded-lg border border-green-300/60 bg-slate-950/60 px-2.5 text-xs font-bold text-green-100 hover:border-green-200 cursor-pointer">
+                {(lang === 'th' && b.th) || b.name}
+              </button>
+            ))}
+          </span>
+        )}
+      </>
+    );
+  };
   return (
     <article className="flex flex-col gap-5 text-sm text-slate-200">
-      <header className="pr-14">
-        <h2 className="text-xl font-extrabold text-white">{card.members.map((b) => b.name).join(' / ')}</h2>
-        {lang === 'th' && <p className="text-sm text-slate-400">{card.members.map((b) => b.th).filter(Boolean).join(' / ')}</p>}
-        {card.members.length > 1 && <p className="mt-0.5 text-xs font-semibold text-green-200">{x.sameSpawns}</p>}
-        {biome.hoenn && (
-          <p className="mt-2 rounded-lg border border-amber-300/40 bg-amber-300/10 px-2.5 py-1.5 text-amber-100">
-            {t.legendary.unlock} {t.journey.regions.hoenn}: {t.legendary.unlockText.hoenn} {t.legendary.reopen}
-          </p>
-        )}
-      </header>
-
-      <div className="grid gap-3 rounded-2xl border border-slate-700/70 bg-slate-950/50 p-3 sm:grid-cols-[2fr_3fr]">
-        {toggle(['day', 'night'], { day: Sun, night: Moon }, { day: t.food.dayTimes.day, night: t.food.dayTimes.night }, time, setTime, x.timeTitle)}
-        {spots.length > 1 && toggle(spots, SPOT_ICONS, x.spots, spot, setSpot, x.spotTitle)}
-      </div>
-
-      {rows.length === 0 && <p className="rounded-xl border border-dashed border-slate-700 px-3 py-6 text-center text-slate-300">{x.empty}</p>}
-      {stars.length > 0 && (
-        <section>
-          <h3 className="text-base font-bold text-white">{x.stars}</h3>
-          <p className="mb-2 text-xs text-slate-400">{x.starsHint}</p>
-          {grid(stars, true)}
-        </section>
+      <WindowHeader
+        {...getBiomeLook(biome.id)}
+        title={card.members.map((b) => b.name).join(' / ')}
+        subtitle={lang === 'th' ? card.members.map((b) => b.th).filter(Boolean).join(' / ') : undefined}
+        note={card.members.length > 1 ? x.sameSpawns : undefined}
+      />
+      {biome.hoenn && (
+        <p className="rounded-lg border border-amber-300/40 bg-amber-300/10 px-2.5 py-1.5 text-amber-100">
+          {t.legendary.unlock} {t.journey.regions.hoenn}: {t.legendary.unlockText.hoenn} {t.legendary.reopen}
+        </p>
       )}
-      {section('common', rest.filter((r) => r.bucket === 'common'))}
-      {section('rare', rest.filter((r) => r.bucket !== 'common'))}
+      {lookedFor && (
+        <CameFor label={t.cameFor} picture={<BigSprite src={lookedFor.sprite} className="h-16 w-16" />} name={lookedFor.name} found={comesAt.length > 0 || needs.length > 0}>
+          {answer()}
+        </CameFor>
+      )}
 
-      <details className="group rounded-xl border border-slate-700" onToggle={(e) => e.currentTarget.open && setSpecial(true)}>
-        <summary className={SUMMARY}>
-          <span>
-            {x.special}
-            <span className="block text-xs font-medium text-slate-400">{x.specialHint}</span>
-          </span>
-          <ChevronDown className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
-        </summary>
-        <ul className="grid gap-2 px-2 pb-2 sm:grid-cols-2">
-          {groups.map(([text, list]) => (
-            <li key={text} className="rounded-xl border border-slate-700/70 bg-slate-950/50 p-2.5">
-              <p className="mb-1.5 text-sm font-bold text-amber-200">{text}</p>
+      <WindowTabs tabs={parts} value={part} onChange={setPart} label={biome.name} />
+
+      {part === 'mons' && (
+        <>
+          <div className="grid gap-3 rounded-2xl border border-slate-700/70 bg-slate-950/50 p-3 sm:grid-cols-[2fr_3fr]">
+            {toggle(['day', 'night'], { day: Sun, night: Moon }, { day: t.food.dayTimes.day, night: t.food.dayTimes.night }, time, setTime, x.timeTitle)}
+            {spots.length > 1 && toggle(spots, SPOT_ICONS, x.spots, spot, setSpot, x.spotTitle)}
+          </div>
+
+          {rows.length === 0 && <p className="rounded-xl border border-dashed border-slate-700 px-3 py-6 text-center text-slate-300">{x.empty}</p>}
+          {stars.length > 0 && (
+            <section>
+              <h3 className="text-base font-bold text-white">{x.stars}</h3>
+              <p className="mb-2 text-xs text-slate-400">{x.starsHint}</p>
+              {grid(stars, true)}
+            </section>
+          )}
+          {section('common', rest.filter((r) => r.bucket === 'common'))}
+          {section('rare', rest.filter((r) => r.bucket !== 'common'))}
+        </>
+      )}
+
+      {part === 'special' && (
+        <section className="flex flex-col gap-2">
+          <p className="text-sm text-slate-300">{x.specialHint}</p>
+          {(open.conditions ? conditions : conditions.slice(0, CONDITIONS)).map(([text, list]) => (
+            <Fold
+              key={text}
+              open={needs.includes(text)}
+              label={
+                <>
+                  <span className="text-amber-200">{text}</span> <span className="font-medium text-slate-300">{list.length}</span>
+                </>
+              }
+            >
               <div className="flex flex-wrap gap-1.5">
                 {(open[text] ? list : list.slice(0, CHIPS)).map((row) => (
                   <button
@@ -203,14 +270,18 @@ export const BiomeDetail: React.FC<BiomeDetailProps> = ({ card, data, byDex, onO
                   </button>
                 )}
               </div>
-            </li>
+            </Fold>
           ))}
-        </ul>
-      </details>
+          {conditions.length > CONDITIONS && (
+            <button type="button" aria-expanded={Boolean(open.conditions)} onClick={() => setOpen({ ...open, conditions: !open.conditions })} className={MORE}>
+              {open.conditions ? x.fewer : `${t.loadMore} (${conditions.length - CONDITIONS})`}
+            </button>
+          )}
+        </section>
+      )}
 
-      {places.length > 0 && (
+      {part === 'places' && (
         <section>
-          <h3 className="mb-2 text-base font-bold text-white">{x.places}</h3>
           <div className="flex flex-wrap gap-1.5">
             {(open.places ? places : places.slice(0, PLACES)).map((id) => (
               <button key={id} type="button" onClick={() => openPlace(id)} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950/50 px-3 text-left text-sm font-semibold text-slate-100 hover:border-teal-300/70 cursor-pointer">

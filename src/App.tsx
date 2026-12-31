@@ -461,23 +461,25 @@ const App: React.FC = () => {
     window.scrollTo({ top: 0 });
   };
 
-  const handleOpenBiome = (id: string) => {
+  const handleOpenBiome = (id: string, forDex?: number | null) => {
     closeDetails();
+    setFilters((all) => ({ ...all, biomes: { ...all.biomes, for: String(forDex ?? "") } }));
     setBiomeId(id);
     setActiveTab("biomes");
     window.scrollTo({ top: 0 });
   };
 
-  const handleOpenBiomeGroup = (query: string) => {
+  const handleOpenBiomeGroup = (query: string, forDex?: number | null) => {
     closeDetails();
     setBiomeId(null);
-    setFilters((all) => ({ ...all, biomes: { q: query } }));
+    setFilters((all) => ({ ...all, biomes: { q: query, for: String(forDex ?? "") } }));
     setActiveTab("biomes");
     window.scrollTo({ top: 0 });
   };
 
-  const handleOpenPlace = (id: string) => {
+  const handleOpenPlace = (id: string, forItem = "") => {
     closeDetails();
+    setFilters((all) => ({ ...all, places: { ...all.places, for: forItem } }));
     setPlaceId(id);
     setActiveTab("places");
     window.scrollTo({ top: 0 });

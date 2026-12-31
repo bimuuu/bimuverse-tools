@@ -104,6 +104,8 @@ export interface Translations {
   backToTop: string;
   /** Way back after a link. */
   backToPage: (page: string) => string;
+  /** Above what the player followed a link for. */
+  cameFor: string;
   resultsCount: (shown: number, total: number) => string;
   noResults: string;
   noResultsHint: string;
@@ -471,6 +473,12 @@ export interface Translations {
     none: (text: string) => string;
   };
   biomesPage: {
+    monsTab: string;
+    specialTab: string;
+    onlyWhen: string;
+    notListed: string;
+    /** Before the biomes where it does come. */
+    tryAt: string;
     title: string;
     subtitle: string;
     searchPlaceholder: string;
@@ -487,18 +495,20 @@ export interface Translations {
     starsHint: string;
     common: string;
     rare: string;
-    sorted: string;
     more: (count: number) => string;
     fewer: string;
     empty: string;
-    special: string;
     specialHint: string;
     needs: Record<"lure" | "other", string>;
-    places: string;
     morePlaces: (count: number) => string;
     notes: string[];
   };
   placesPage: {
+    shopTab: string;
+    monsTab: string;
+    notInKind: string;
+    notInKindShort: string;
+    notListed: string;
     title: string;
     subtitle: string;
     searchPlaceholder: string;
@@ -532,9 +542,6 @@ export interface Translations {
     dig: string;
     tms: (count: number, chance: string) => string;
     moreItems: (count: number) => string;
-    shopTitle: string;
-    shopItems: (count: number) => string;
-    monsTitle: (count: number) => string;
     only: string;
     moreMons: (count: number) => string;
     notes: string[];
@@ -1716,6 +1723,7 @@ const th: Translations = {
   filtersButton: "ตัวกรอง",
   backToTop: "กลับขึ้นบน",
   backToPage: (page) => `กลับไปหน้า${/^[A-Z]/.test(page) ? " " : ""}${page}`,
+  cameFor: "ที่คุณกดมาดู",
   resultsCount: (shown, total) => `แสดง ${shown} จาก ${total} รายการ`,
   noResults: "ไม่พบโปเกม่อนที่ตรงกับตัวกรอง",
   noResultsHint: "ลองปรับคำค้นหาหรือล้างตัวกรองบางรายการ",
@@ -2194,6 +2202,11 @@ const th: Translations = {
     none: (text) => `ไม่พบ "${text}" ลองเลือกดูจากหน้าเหล่านี้`,
   },
   biomesPage: {
+    monsTab: "โปเกม่อน",
+    specialTab: "มีเงื่อนไข",
+    onlyWhen: "เกิดเมื่อมีเงื่อนไขนี้",
+    notListed: "ไม่พบว่าเกิดตามปกติในไบโอมนี้",
+    tryAt: "ลองหาที่",
     title: "ไบโอม",
     subtitle: "เลือกไบโอมที่อยู่ตอนนี้ แล้วดูว่าแถวนี้มีโปเกม่อนอะไรบ้าง",
     searchPlaceholder: "ค้นหาเฉพาะไบโอม",
@@ -2209,14 +2222,11 @@ const th: Translations = {
     starsHint: "หาที่นี่ง่ายกว่าไบโอมอื่นส่วนใหญ่",
     common: "เจอบ่อย",
     rare: "หายาก",
-    sorted: "เรียงจากโอกาสสูงสุด",
     more: (count) => `ดูอีก ${count} ตัว`,
     fewer: "ย่อ",
     empty: "ไม่มีโปเกม่อนในจุดนี้ช่วงเวลานี้ ลองเปลี่ยนเวลาหรือจุดที่อยู่",
-    special: "ตัวที่ต้องมีเงื่อนไขพิเศษ",
     specialHint: "เช่น ฝนตก ใกล้ดอกไม้ หรืออยู่ในสิ่งก่อสร้าง",
     needs: { lure: "ตกปลาด้วยเบ็ดที่มี Lure", other: "ความสูง ความลึก หรือแสงเฉพาะจุด" },
-    places: "สถานที่ในไบโอมนี้",
     morePlaces: (count) => `ดูอีก ${count} แห่ง`,
     notes: [
       "โอกาส: ต่อการเกิด 1 ครั้งในจุดแบบนั้น ตอนอากาศแจ่มใสและไม่ใช้อาหาร",
@@ -2226,6 +2236,11 @@ const th: Translations = {
     ],
   },
   placesPage: {
+    shopTab: "ร้านค้า",
+    monsTab: "โปเกม่อน",
+    notInKind: "แบบนี้ไม่มี ลองเลือกแบบอื่น",
+    notInKindShort: "ไม่มี",
+    notListed: "ไม่มีข้อมูลของชิ้นนี้ในสถานที่นี้",
     title: "สถานที่",
     subtitle: "เลือกพื้นที่หรือของที่อยากได้ แล้วดูว่าควรไปที่ไหน ข้างในมีอะไร และไปอย่างไร",
     searchPlaceholder: "ค้นหาเฉพาะสถานที่",
@@ -2258,9 +2273,6 @@ const th: Translations = {
     dig: "ขุดด้วยแปรง",
     tms: (count, chance) => `TM แบบสุ่ม ${count} แบบ โอกาสได้อย่างน้อย 1 แผ่น ${chance}`,
     moreItems: (count) => `ของอื่น ๆ อีก ${count} อย่าง`,
-    shopTitle: "ร้านค้าข้างใน",
-    shopItems: (count) => `ของขาย ${count} อย่าง`,
-    monsTitle: (count) => `โปเกม่อนที่เกิดที่นี่ ${count} ตัว`,
     only: "เฉพาะที่นี่",
     moreMons: (count) => `ดูอีก ${count} ตัว`,
     notes: [
@@ -3700,6 +3712,7 @@ const en: Translations = {
   filtersButton: "Filters",
   backToTop: "Back to top",
   backToPage: (page) => `Back to ${page}`,
+  cameFor: "What you came for",
   resultsCount: (shown, total) => `Showing ${shown} of ${total} Pokémon`,
   noResults: "No Pokémon match your filters",
   noResultsHint: "Try adjusting your search or clearing some filters",
@@ -4172,6 +4185,11 @@ const en: Translations = {
     none: (text) => `Nothing found for "${text}". Try browsing these pages`,
   },
   biomesPage: {
+    monsTab: "Pokémon",
+    specialTab: "Conditions",
+    onlyWhen: "Only with this condition",
+    notListed: "No normal spawn found in this biome",
+    tryAt: "Try",
     title: "Biomes",
     subtitle: "Pick the biome you are in and see which Pokémon spawn around you",
     searchPlaceholder: "Search biomes only",
@@ -4187,14 +4205,11 @@ const en: Translations = {
     starsHint: "Easier to find here than in most biomes",
     common: "Often seen",
     rare: "Rare",
-    sorted: "Best chance first",
     more: (count) => `Show ${count} more`,
     fewer: "Show less",
     empty: "Nothing spawns at this spot at this time. Try another time or spot.",
-    special: "Pokémon that need something special",
     specialHint: "Such as rain, flowers nearby, or a structure",
     needs: { lure: "Fishing with a Lure rod", other: "A certain height, depth or light" },
-    places: "Places in this biome",
     morePlaces: (count) => `${count} more`,
     notes: [
       "Chance: For one spawn at that kind of spot, in clear weather and without food",
@@ -4204,6 +4219,11 @@ const en: Translations = {
     ],
   },
   placesPage: {
+    shopTab: "Shop",
+    monsTab: "Pokémon",
+    notInKind: "Not in this kind. Try another one",
+    notInKindShort: "Not here",
+    notListed: "There is no data on this item here",
     title: "Places",
     subtitle: "Pick an area or what you want, and see where to go, what is inside and how to get there",
     searchPlaceholder: "Search places only",
@@ -4236,9 +4256,6 @@ const en: Translations = {
     dig: "Dug up with a brush",
     tms: (count, chance) => `${count} random TMs, ${chance} to get at least one`,
     moreItems: (count) => `${count} more items`,
-    shopTitle: "Shops inside",
-    shopItems: (count) => `${count} items for sale`,
-    monsTitle: (count) => `${count} Pokémon spawn here`,
     only: "Only here",
     moreMons: (count) => `Show ${count} more`,
     notes: [

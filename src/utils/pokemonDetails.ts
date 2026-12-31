@@ -101,7 +101,7 @@ export const useJourney = () => useData<JourneyData>('journey.json');
 export const useRaid = () => useData<RaidData>('raid.json');
 export const useBreeding = () => useData<BreedingData>('breeding.json');
 export const useEvolution = () => useData<EvolutionData>('evolution.json');
-export const useItems = () => useData<ItemFinderData>('items.json');
+export const useItems = (wanted = true) => useData<ItemFinderData>(wanted ? 'items.json' : null);
 export const useBiomes = () => useData<BiomesData>('biomes.json');
 export const usePlaces = () => useData<PlacesData>('places.json');
 export const useMoves = () => useData<MovesData>('moves.json');

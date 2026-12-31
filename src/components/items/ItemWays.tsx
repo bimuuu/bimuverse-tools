@@ -15,7 +15,7 @@ export const ItemWays: React.FC<ItemWaysProps> = ({ id, texts, onOpenItem, onOpe
   const { data, t } = texts;
   const i = t.items;
   const [best, ...others] = useMemo(() => getItemWays(data, data.items[id]), [data, id]);
-  const details = { texts, onOpenItem, onOpenDrops: () => onOpenDrops(id) };
+  const details = { item: id, texts, onOpenItem, onOpenDrops: () => onOpenDrops(id) };
   return (
     <>
       {best ? (

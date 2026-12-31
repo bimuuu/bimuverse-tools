@@ -1,4 +1,4 @@
-import type { ItemGroup, Place, PlaceArea, PlaceKind, PlacesData, PlaceWant } from '../types';
+import type { ItemFinderData, ItemGroup, Place, PlaceArea, PlaceKind, PlacesData, PlaceWant } from '../types';
 import { matchPokemon } from './searchName';
 
 export const PLACE_AREAS: PlaceArea[] = ['plains', 'forest', 'desert', 'snow', 'mountain', 'ocean', 'cave', 'nether', 'end'];
@@ -81,4 +81,37 @@ export function findPlaces(data: PlacesData, { text, area, want }: { text: strin
   }
   const type = (m: PlaceMatch) => TYPE_ORDER.indexOf(m.place.type);
   return found.sort((a, b) => a.rank - b.rank || (want && b.score - a.score) || type(a) - type(b));
+}
+
+/** An item someone came to a place for. */
+export interface LookedFor {
+  id: string;
+  name?: string;
+  /** Kind to open on: the one with the best chance. */
+  kind?: number;
+  /** For each kind of the place; empty where it is not there. */
+  ways: LookedForWay[][];
+}
+export type LookedForWay = { type: 'chest' | 'dig'; chance: number } | { type: 'lying' } | { type: 'shop'; price: number };
+
+export function getLookedFor(data: PlacesData, items: ItemFinderData | null, placeId: string, id: string): LookedFor {
+  const { kinds } = data.places[placeId];
+  const item = items?.items[id];
+  let ways = kinds.map((kind) => {
+    const list: LookedForWay[] = [];
+    const row = getPlaceRows(data, kind).find((r) => r.id === id);
+    if (row) list.push(row.chance === undefined ? { type: 'lying' } : { type: row.dig ? 'dig' : 'chest', chance: row.chance });
+    const sold = kind.shop?.find(([sale]) => sale === id);
+    if (sold) list.push({ type: 'shop', price: sold[1] });
+    return list;
+  });
+  if (!ways.some((list) => list.length)) {
+    // TMs count as one group on this page: only the item finder knows the chance of each.
+    const row = item?.found?.find(([place, chance]) => chance && items!.places[place].id === placeId);
+    const type = row && items!.places[row[0]].kind === 'dig' ? 'dig' : 'chest';
+    if (row) ways = kinds.map((kind) => (id.startsWith('tm:') && !kind.tms ? [] : [{ type, chance: row[1]! }]));
+  }
+  const score = (list: LookedForWay[]) => Math.max(0, ...list.map((w) => ('chance' in w ? w.chance : 1)));
+  const best = ways.reduce((top, list, i) => (score(list) > score(ways[top]) ? i : top), 0);
+  return { id, name: item?.name ?? data.items[id]?.name, kind: score(ways[best]) ? best : undefined, ways };
 }
