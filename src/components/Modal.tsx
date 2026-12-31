@@ -8,6 +8,9 @@ interface ModalProps {
   children: React.ReactNode;
 }
 
+/** Open windows. They can close in any order, so the page scrolls again only when the last one is gone. */
+let openCount = 0;
+
 /** The dialog every details window uses: full screen on phones, centred card above. */
 export const Modal: React.FC<ModalProps> = ({ label, closeLabel, onClose, children }) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -15,10 +18,11 @@ export const Modal: React.FC<ModalProps> = ({ label, closeLabel, onClose, childr
   useEffect(() => {
     const dialog = dialogRef.current;
     if (dialog && !dialog.open) dialog.showModal();
-    const previous = document.body.style.overflow;
+    openCount += 1;
     document.body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = previous;
+      openCount -= 1;
+      if (!openCount) document.body.style.overflow = '';
       dialog?.close(); // returns focus to the card
     };
   }, []);
