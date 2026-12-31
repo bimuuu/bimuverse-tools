@@ -28,6 +28,7 @@ import { FilterToggle } from "../components/FilterToggle";
 import { NoResults, SearchHints } from "../components/search/SearchHints";
 import { ClearButton } from "../components/ClearButton";
 import { PageHeader } from "../components/PageHeader";
+import { PageNotes } from "../components/PageNotes";
 import { Panel } from "../components/Panel";
 
 interface SpawnLookupPageProps {
@@ -463,6 +464,8 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
           t={t}
         />
       </Panel>
+
+      <PageNotes title={t.spawnConditions.chanceTitle} notes={t.spawnConditions.chanceNotes} className="mt-4" t={t} />
 
       {/* Count */}
       <div className="my-4 flex items-center justify-between text-xs font-medium text-slate-400">

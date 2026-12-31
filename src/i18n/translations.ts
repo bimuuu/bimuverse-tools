@@ -119,6 +119,9 @@ export interface Translations {
   spawnConditions: {
     moreTitle: string;
     plain: Record<PlainCondition, string>;
+    /** What the chances on the cards mean. */
+    chanceTitle: string;
+    chanceNotes: string[];
     /** Chance per spawn at the best spot of a place. */
     upTo: (chance: string) => string;
     /** The best ordinary spot, to compare with. */
@@ -1790,6 +1793,11 @@ const th: Translations = {
   spawnConditions: {
     moreTitle: "ข้อมูลเพิ่มเติม",
     plain: { day: "กลางวัน", night: "กลางคืน", dawn: "รุ่งสาง", dusk: "พลบค่ำ", morning: "ช่วงเช้า", clear: "อากาศแจ่มใส", rain: "ฝนตก", storm: "พายุฝนฟ้าคะนอง", under: "ใต้น้ำ", floor: "ก้นทะเล", dig: "ขุด Suspicious Sand / Gravel", revive: "ชุบด้วย Resurrection Machine", uncommon: "Uncommon" },
+    chanceTitle: "% การเกิดบนการ์ดคืออะไร",
+    chanceNotes: [
+      "% บนการ์ด: โอกาสต่อการเกิด 1 ครั้ง ตรงจุดและเวลาที่ดีที่สุด ยังไม่รวมผลของอาหาร",
+      "เทียบกับ PokéNav: ติ๊ก Apply Bucket Chance ก่อน เลขใน PokéNav คิดจากจุดที่ยืนอยู่ จึงมักต่ำกว่าบนการ์ด",
+    ],
     upTo: (chance) => (chance.startsWith('<') ? chance : `สูงสุด ${chance}`),
     usually: (chance) => `ที่ทั่วไป ${chance}`,
     named: { in: "เกิดที่", at: "อยู่ที่", also: "พบได้อีกที่", more: "พบบ่อยขึ้นใน/ใกล้", morenight: "กลางคืนพบบ่อยขึ้นใกล้", near: "ต้องอยู่ใกล้", need: "ต้องมี", fish: "ตกปลาได้ด้วยที่", fishonly: "ตกปลาได้ที่", fishno: "ตกปลาได้ด้วย ยกเว้นที่", fishrare: "ตกปลาได้ด้วย (Ultra-Rare) ที่", nature: "นิสัย" },
@@ -3834,6 +3842,11 @@ const en: Translations = {
   spawnConditions: {
     moreTitle: "Good to know",
     plain: { day: "Day", night: "Night", dawn: "Dawn", dusk: "Dusk", morning: "Morning", clear: "Clear weather", rain: "Rain", storm: "Thunderstorm", under: "Underwater", floor: "Seafloor", dig: "Dig Suspicious Sand / Gravel", revive: "Resurrection Machine", uncommon: "Uncommon" },
+    chanceTitle: "What the spawn % means",
+    chanceNotes: [
+      "% on the cards: The chance per spawn at the best spot and time, without food",
+      "Comparing with the PokéNav: Tick Apply Bucket Chance first. The PokéNav counts the spot you stand on, so it is often lower than the card",
+    ],
     upTo: (chance) => (chance.startsWith('<') ? chance : `up to ${chance}`),
     usually: (chance) => `elsewhere ${chance}`,
     named: { in: "Found in", at: "Found at", also: "Also found at", more: "More common in or near", morenight: "More common at night near", near: "Must be near", need: "Needs", fish: "Also by fishing in", fishonly: "By fishing in", fishno: "Also by fishing, except in", fishrare: "Also by fishing (Ultra-Rare) in", nature: "Nature" },
