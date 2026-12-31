@@ -401,6 +401,17 @@ const App: React.FC = () => {
       setTrainerId(entry.id);
       return handleOpenPage(tab);
     }
+    if (entry.kind === "fishing") {
+      const { water, bait } = entry;
+      setFishing((current) => ({
+        view: bait ? "bait" : undefined,
+        water: water === "river" ? undefined : water,
+        bait: bait === "rarity" ? undefined : bait,
+        lure: current.lure,
+        luck: current.luck,
+      }));
+      return handleOpenPage(tab);
+    }
     const { dexId, name } = entry;
     if (tab === "legendary") return handleOpenLegendary(dexId);
     if (tab === "catching") return handleOpenCatching(dexId);

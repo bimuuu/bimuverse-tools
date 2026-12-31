@@ -402,8 +402,10 @@ export interface Translations {
     recent: string;
     clearRecent: string;
     goalsTitle: string;
-    goals: Record<"spawns" | "catching" | "items" | "money" | "builds" | "training" | "journey" | "shiny", string>;
+    goals: Record<"spawns" | "catching" | "fishing" | "items" | "money" | "builds" | "training" | "journey" | "shiny", string>;
     kinds: Record<SearchKind, string>;
+    fishWater: string;
+    fishBait: string;
     actions: Record<"legendary" | "spawns" | "catching" | "fishing" | "builds" | "evolution" | "drops" | "shiny", string>;
     more: (count: number) => string;
     found: (count: number) => string;
@@ -1237,7 +1239,7 @@ const th: Translations = {
 
   spawnTitle: "คลังโปเกม่อน & จุดเกิด",
   spawnSubtitle: "ค้นหาตำแหน่งเกิด ความหายาก ไบโอม และเงื่อนไขพิเศษใน Cobbleverse",
-  searchPlaceholder: "ค้นหาชื่อโปเกม่อน...",
+  searchPlaceholder: "ชื่อโปเกม่อน ไทยหรืออังกฤษ",
   filterRarity: "ความหายาก",
   filterGen: "Gen",
   filterBiome: "สถานที่ / ไบโอม",
@@ -1649,6 +1651,7 @@ const th: Translations = {
     goals: {
       spawns: "หาโปเกม่อน",
       catching: "จับให้ติด",
+      fishing: "ตกปลา",
       items: "หาไอเทม",
       money: "หาเงิน",
       builds: "จัดทีมไปสู้",
@@ -1656,7 +1659,9 @@ const th: Translations = {
       journey: "ดูว่าต้องไปไหนต่อ",
       shiny: "หาตัว Shiny",
     },
-    kinds: { pokemon: "โปเกม่อน", item: "ไอเทม", trainer: "เทรนเนอร์", page: "หน้าในเว็บ" },
+    kinds: { pokemon: "โปเกม่อน", item: "ไอเทม", trainer: "เทรนเนอร์", fishing: "ตกปลา", page: "หน้าในเว็บ" },
+    fishWater: "ดูว่าตกอะไรได้",
+    fishBait: "เหยื่อที่ช่วยเรื่องนี้",
     actions: {
       legendary: "วิธีเจอ",
       spawns: "เกิดที่ไหน",
@@ -3088,6 +3093,7 @@ const en: Translations = {
     goals: {
       spawns: "Find a Pokémon",
       catching: "Catch it",
+      fishing: "Go fishing",
       items: "Find an item",
       money: "Earn money",
       builds: "Build a team",
@@ -3095,7 +3101,9 @@ const en: Translations = {
       journey: "See where to go next",
       shiny: "Hunt a shiny",
     },
-    kinds: { pokemon: "Pokémon", item: "Items", trainer: "Trainers", page: "Pages" },
+    kinds: { pokemon: "Pokémon", item: "Items", trainer: "Trainers", fishing: "Fishing", page: "Pages" },
+    fishWater: "See what bites there",
+    fishBait: "Baits that help with this",
     actions: {
       legendary: "How to find it",
       spawns: "Where it spawns",

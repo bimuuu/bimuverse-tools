@@ -15,7 +15,7 @@ import {
   type DropSource,
   type DropWay,
 } from '../utils/drops';
-import { normalizeName } from '../utils/searchName';
+import { matchPokemon } from '../utils/searchName';
 import { FilterSelect } from '../components/FilterSelect';
 import { PokemonSprite } from '../components/TypeBadge';
 import { PastureNotes } from '../components/drops/DropTables';
@@ -74,7 +74,6 @@ export const DropsPage: React.FC<DropsPageProps> = ({
   const items = useMemo(() => (data ? getDropItems(data, spawns) : []), [data, spawns]);
   const results = useMemo(() => {
     const query = search.trim().toLowerCase();
-    const nameQuery = normalizeName(query);
     const filtered = items.filter(
       (item) =>
         (!group || item.group === group) &&
@@ -82,12 +81,15 @@ export const DropsPage: React.FC<DropsPageProps> = ({
     );
     if (!query) return filtered;
     const byItem = filtered.filter((i) => i.name.toLowerCase().includes(query) || i.th?.includes(query));
-    // Also what a Pokémon drops, when its name is typed.
+    // Also what a Pokémon drops, when its name is typed. Another spelling only counts if none starts that way.
+    const ranked = spawns.map((s) => ({ s, rank: matchPokemon(s, query) }));
+    const starting = ranked.filter(({ rank }) => rank === 0 || rank === 1);
+    const dropping = new Set((starting.length ? starting : ranked.filter(({ rank }) => rank === 3)).map(({ s }) => s));
     const byPokemon = filtered.filter(
-      (i) => !byItem.includes(i) && nameQuery.length > 2 && i.sources.some((s) => normalizeName(s.pokemon.name).startsWith(nameQuery)),
+      (i) => !byItem.includes(i) && query.length > 2 && i.sources.some((s) => dropping.has(s.pokemon)),
     );
     return [...byItem, ...byPokemon];
-  }, [items, search, group, way]);
+  }, [items, spawns, search, group, way]);
 
   const shown = results.slice(0, visibleCount);
   const selected = selection.item ? items.find((i) => i.id === selection.item) : undefined;

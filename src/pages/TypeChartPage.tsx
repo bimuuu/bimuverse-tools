@@ -10,6 +10,7 @@ import {
   getMatchupMultiplier,
 } from "../utils/typeEffectiveness";
 import { PokemonSprite, TypeBadge } from "../components/TypeBadge";
+import { matchPokemon } from "../utils/searchName";
 import { useFilter } from "../utils/pageFilters";
 import { BackToClose } from "../utils/pageHistory";
 
@@ -115,21 +116,14 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({
   }, [matrixOpen]);
 
   const matchedPokemon = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = query.trim();
     if (!q) return [];
-    const exactPrefix: SpawnEntry[] = [];
-    const partial: SpawnEntry[] = [];
-    for (const s of spawns) {
-      const nameLower = s.name.toLowerCase();
-      const idStr = s.dexId ? String(s.dexId) : "";
-      if (nameLower.startsWith(q) || idStr === q) {
-        exactPrefix.push(s);
-      } else if (nameLower.includes(q)) {
-        partial.push(s);
-      }
-      if (exactPrefix.length >= 8) break;
-    }
-    return [...exactPrefix, ...partial].slice(0, 8);
+    return spawns
+      .map((s) => ({ s, rank: matchPokemon(s, q) }))
+      .filter(({ rank }) => rank >= 0)
+      .sort((a, b) => a.rank - b.rank)
+      .slice(0, 8)
+      .map(({ s }) => s);
   }, [spawns, query]);
 
   const handleModeChange = (nextMode: CalcMode) => {

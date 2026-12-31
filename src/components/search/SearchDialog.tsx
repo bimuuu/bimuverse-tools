@@ -9,6 +9,8 @@ import { getMenuGroup, getMenuPage } from '../../utils/menu';
 import { BackToClose } from '../../utils/pageHistory';
 import { getPageLabels } from '../../utils/pages';
 import { useSearchData } from '../../utils/pokemonDetails';
+import type { BaitGroup, Water } from '../../utils/fishing';
+import { hasThai } from '../../utils/searchName';
 import { clearRecent, createIndex, getKey, getPokemonPages, readRecent, saveRecent, search } from '../../utils/search';
 
 interface SearchDialogProps {
@@ -19,8 +21,8 @@ interface SearchDialogProps {
   t: Translations;
 }
 
-const GOALS = ['spawns', 'catching', 'items', 'money', 'builds', 'training', 'journey', 'shiny'] as const;
-const SHOWN: Record<SearchKind, number> = { pokemon: 4, item: 5, trainer: 4, page: 3 };
+const GOALS = ['spawns', 'catching', 'fishing', 'items', 'money', 'builds', 'training', 'journey', 'shiny'] as const;
+const SHOWN: Record<SearchKind, number> = { pokemon: 4, item: 5, trainer: 4, fishing: 6, page: 3 };
 const MORE = 20;
 const SPRITES = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon';
 const ROW = 'flex min-h-13 w-full items-center gap-3 rounded-xl border border-slate-700/70 bg-slate-950/50 px-3 py-1.5 text-left outline-none hover:border-slate-500 hover:bg-slate-800 focus-visible:border-emerald-400 focus-visible:bg-slate-800 cursor-pointer';
@@ -61,13 +63,13 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, lan
   useEffect(() => inputRef.current?.focus(), []);
 
   const open = (entry: SearchEntry, tab: PageTab) => {
-    if (entry.kind !== 'page') saveRecent(getKey(entry));
+    if (entry.kind !== 'page' && entry.kind !== 'fishing') saveRecent(getKey(entry));
     onClose();
     onOpen(entry, tab);
   };
   const choose = (entry: SearchEntry) => {
     if (entry.kind === 'pokemon') setToggled({ text, key: openKey === getKey(entry) ? null : getKey(entry) });
-    else open(entry, entry.kind === 'page' ? entry.tab : entry.kind === 'trainer' ? 'trainers' : entry.berry ? 'berries' : 'items');
+    else open(entry, entry.kind === 'page' ? entry.tab : entry.kind === 'trainer' ? 'trainers' : entry.kind === 'fishing' ? 'fishing' : entry.berry ? 'berries' : 'items');
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -100,7 +102,10 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, lan
         <li key={key} className={isOpen ? 'rounded-2xl border border-emerald-500/50 bg-emerald-950/20 p-1.5 sm:col-span-2' : ''}>
           <button type="button" aria-expanded={isOpen} onClick={() => choose(entry)} className={ROW}>
             <PokemonSprite src={`${SPRITES}/${entry.dexId}.png`} alt="" className="h-10 w-10 shrink-0" />
-            <span className="min-w-0 flex-1 truncate text-sm font-semibold text-white">{entry.name}</span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm font-semibold text-white">{entry.name}</span>
+              {(lang === 'th' || hasThai(text)) && <span className="block truncate text-xs text-slate-400">{entry.th}</span>}
+            </span>
             <span className="shrink-0 text-xs tabular-nums text-slate-400">#{entry.dexId}</span>
             <ChevronDown className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
           </button>
@@ -132,7 +137,13 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, lan
               entry.name,
               `${t.journey.regions[entry.region]} · ${t.journey.roles[entry.role]}`,
             ]
-          : [<PageIcon tab={entry.tab} />, labels[entry.tab], getMenuGroup(entry.tab) ? t.navGroups[getMenuGroup(entry.tab)!] : ''];
+          : entry.kind === 'fishing'
+            ? [
+                <PageIcon tab="fishing" />,
+                entry.water ? t.fishing.waters[entry.water as Water] : t.fishing.wishes[entry.bait as BaitGroup],
+                entry.water ? s.fishWater : s.fishBait,
+              ]
+            : [<PageIcon tab={entry.tab} />, labels[entry.tab], getMenuGroup(entry.tab) ? t.navGroups[getMenuGroup(entry.tab)!] : ''];
     return (
       <li key={key}>
         <button type="button" onClick={() => choose(entry)} className={ROW}>
@@ -148,7 +159,7 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, lan
   };
 
   const goals = (tabs: readonly (typeof GOALS)[number][]) => (
-    <ul className="grid gap-2 sm:grid-cols-2">
+    <ul className={`grid gap-2 ${tabs.length > 2 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
       {tabs.map((tab) => (
         <li key={tab}>
           <button type="button" onClick={() => open({ kind: 'page', tab }, tab)} className={ROW}>

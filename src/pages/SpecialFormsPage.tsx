@@ -8,7 +8,7 @@ import {
   SPECIAL_FORM_FILTERS,
   type SpecialFormFilter,
 } from '../utils/specialForms';
-import { normalizeName } from '../utils/searchName';
+import { matchPokemon } from '../utils/searchName';
 import { ALL_TYPES } from '../utils/typeEffectiveness';
 import { FilterSelect } from '../components/FilterSelect';
 import { SpecialFormCard } from '../components/forms/SpecialFormCard';
@@ -61,13 +61,12 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
   // No query: only Pokémon with something special. With a query: everyone, so "has none" is also an answer.
   const results = useMemo(() => {
     const query = search.trim();
-    const nameQuery = normalizeName(query);
     const matches = all.filter(({ pokemon, special }) => {
       if (kind && !countSpecialForms(special, kind)) return false;
       if (gen && pokemon.gen !== Number(gen)) return false;
       if (type && !pokemon.types.includes(type)) return false;
       if (!query) return special !== null;
-      return (nameQuery !== '' && normalizeName(pokemon.name).includes(nameQuery)) || String(pokemon.dexId) === query;
+      return matchPokemon(pokemon, query) >= 0;
     });
     return query ? matches.sort((a, b) => Number(b.special !== null) - Number(a.special !== null)) : matches;
   }, [all, search, kind, gen, type]);

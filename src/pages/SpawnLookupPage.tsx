@@ -15,7 +15,7 @@ import {
   getPokemonCategories,
 } from "../utils/pokemonCategories";
 import { getEvolutionChain } from "../utils/evolution";
-import { normalizeName } from "../utils/searchName";
+import { matchPokemon } from "../utils/searchName";
 import { SpawnCard } from "../components/spawn/SpawnCard";
 import { PokemonDetailModal } from "../components/pokemon/PokemonDetailModal";
 import { EvolutionModal } from "../components/EvolutionModal";
@@ -111,16 +111,9 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   }, [spawns]);
 
   const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    const nameQuery = normalizeName(q);
+    const q = search.trim();
     return spawns.filter((entry) => {
-      if (
-        q &&
-        !(nameQuery && normalizeName(entry.name).includes(nameQuery)) &&
-        String(entry.dexId || "") !== q
-      ) {
-        return false;
-      }
+      if (q && matchPokemon(entry, q) < 0) return false;
       if (selectedRarity && entry.rarity !== selectedRarity) return false;
       if (selectedGen && entry.gen !== Number(selectedGen)) return false;
       if (

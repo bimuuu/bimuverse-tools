@@ -60,6 +60,8 @@ export interface SpawnEntry {
   dexId: number | null;
   gen: number;
   name: string;
+  /** Only for searching: pages show the name above. */
+  th: string;
   types: PokemonType[];
   baseStats?: BaseStats | null;
   rarity: string;
@@ -632,15 +634,16 @@ export interface MoneySelection {
 
 /** public/data/search.json: the names the search box looks through. `has` is read by getPokemonPages. */
 export interface SearchData {
-  pokemon: [dexId: number, name: string, has: number][];
+  pokemon: [dexId: number, name: string, has: number, th: string][];
   items: [id: string, name: string, th: string, berry?: 1][];
   trainers: [id: string, name: string, region: Region, role: TrainerRole][];
 }
 
 export type SearchEntry =
-  | { kind: 'pokemon'; dexId: number; name: string; has: number }
+  | { kind: 'pokemon'; dexId: number; name: string; has: number; th: string }
   | { kind: 'item'; id: string; name: string; th: string; berry: boolean }
   | { kind: 'trainer'; id: string; name: string; region: Region; role: TrainerRole }
+  | { kind: 'fishing'; water?: string; bait?: string }
   | { kind: 'page'; tab: PageTab };
 export type SearchKind = SearchEntry['kind'];
 

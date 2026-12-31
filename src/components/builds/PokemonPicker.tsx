@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Search } from 'lucide-react';
 import type { SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
-import { normalizeName } from '../../utils/searchName';
+import { hasThai, matchPokemon } from '../../utils/searchName';
 import { PokemonSprite, TypeBadge } from '../TypeBadge';
 
 interface PokemonPickerProps {
@@ -23,12 +23,13 @@ export const PokemonPicker: React.FC<PokemonPickerProps> = ({ spawns, label, sel
 
   const matches = useMemo(() => {
     const text = query?.trim() ?? '';
-    const name = normalizeName(text);
     if (!text) return [];
     return spawns
-      .filter((s) => s.dexId && ((name && normalizeName(s.name).includes(name)) || String(s.dexId) === text))
-      .sort((a, b) => Number(normalizeName(b.name).startsWith(name)) - Number(normalizeName(a.name).startsWith(name)))
-      .slice(0, MAX_RESULTS);
+      .map((s) => ({ s, rank: s.dexId ? matchPokemon(s, text) : -1 }))
+      .filter(({ rank }) => rank >= 0)
+      .sort((a, b) => a.rank - b.rank)
+      .slice(0, MAX_RESULTS)
+      .map(({ s }) => s);
   }, [spawns, query]);
 
   useEffect(() => {
@@ -95,7 +96,10 @@ export const PokemonPicker: React.FC<PokemonPickerProps> = ({ spawns, label, sel
               className={`flex cursor-pointer items-center gap-2.5 px-3 py-2 ${idx === active ? 'bg-slate-800' : ''}`}
             >
               <PokemonSprite src={s.sprite} alt="" className="h-8 w-8 shrink-0" />
-              <span className="min-w-0 flex-1 truncate text-sm font-semibold text-white">{s.name}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-semibold text-white">{s.name}</span>
+                {hasThai(query ?? '') && <span className="block truncate text-xs text-slate-400">{s.th}</span>}
+              </span>
               <span className="flex shrink-0 gap-1">
                 {s.types.map((type) => (
                   <TypeBadge key={type} type={type} label={t.typeNames[type]} />

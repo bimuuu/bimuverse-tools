@@ -1,4 +1,6 @@
 import type { PageTab, SearchData, SearchEntry, SearchKind } from '../types';
+import type { BaitGroup, Water } from './fishing';
+import { getThaiSound, hasThai, matchThai } from './searchName';
 
 /** Same bits as in scripts/lib/search.mjs. */
 const HAS = { builds: 1, evolution: 2, drops: 4, legendary: 8, fishing: 16 } as const;
@@ -27,36 +29,67 @@ const KEYWORDS: Record<PageTab, string[]> = {
   about: ['about', 'source', 'sources', 'credits', 'mods', 'ที่มา', 'ที่มาข้อมูล', 'ม็อด', 'เกี่ยวกับ'],
 };
 
+/** What the fishing page is asked for, in both languages. */
+const WATER_WORDS: Record<Water, string[]> = {
+  river: ['river', 'rivers', 'แม่น้ำ', 'ลำธาร'],
+  ocean: ['ocean', 'oceans', 'sea', 'deep ocean', 'ทะเล', 'มหาสมุทร'],
+  coast: ['beach', 'coast', 'shore', 'ชายหาด', 'หาดทราย', 'ชายฝั่ง'],
+  swamp: ['swamp', 'mangrove', 'หนองน้ำ', 'บึง', 'ป่าชายเลน'],
+  jungle: ['jungle', 'ป่าดงดิบ', 'ป่าดิบ'],
+  forest: ['forest', 'woods', 'ป่าไม้', 'ป่า'],
+  plains: ['plains', 'meadow', 'ทุ่งราบ', 'ทุ่งหญ้า'],
+  dry: ['desert', 'savanna', 'badlands', 'ทะเลทราย', 'ที่แห้งแล้ง'],
+  cold: ['snow', 'snowy', 'mountain', 'mountains', 'ภูเขา', 'หิมะ', 'ที่หนาว'],
+  mushroom: ['mushroom', 'mushroom fields', 'เกาะเห็ด'],
+  cave: ['cave', 'caves', 'underground', 'ถ้ำ', 'ใต้ดิน'],
+  structure: ['structure', 'structures', 'สิ่งก่อสร้าง'],
+};
+const BAIT_WORDS: Record<BaitGroup, string[]> = {
+  rarity: ['rare', 'rarity', 'หายาก'],
+  bite: ['fast', 'faster', 'wait', 'time', 'เร็ว', 'รอนาน', 'รอสั้น'],
+  shiny: ['shiny', 'ชายนี่', 'ไชนี่', 'สีพิเศษ'],
+  type: ['type', 'types', 'ธาตุ'],
+  egg: ['egg', 'egg group', 'กลุ่มไข่', 'ไข่'],
+  ev: ['ev', 'evs'],
+  iv: ['iv', 'ivs'],
+  nature: ['nature', 'natures', 'นิสัย'],
+  other: ['level', 'size', 'mark', 'alpha', 'gender', 'ability', 'เลเวล', 'ขนาด', 'เพศ'],
+};
+const FISH_WORDS = ['fish', 'fishing', 'rod', 'ตกปลา', 'เบ็ด'];
+const BAIT_NAMES = ['bait', 'baits', 'เหยื่อ'];
+
 /** Words of a question that name nothing. */
 const FILLER = new Set(['how', 'to', 'do', 'i', 'a', 'an', 'the', 'is', 'can', 'get', 'find', 'for', 'of', 'in', 'my', 'best', 'หา', 'ที่ไหน', 'ยังไง', 'อย่างไร', 'อยาก', 'วิธี', 'ไหน', 'ได้', 'คับ', 'ครับ', 'คะ', 'ค่ะ']);
 
-const KIND_ORDER: SearchKind[] = ['pokemon', 'page', 'item', 'trainer'];
+const KIND_ORDER: SearchKind[] = ['pokemon', 'page', 'fishing', 'item', 'trainer'];
 /** TMs come after everything else, there are so many, unless the whole name of the move is typed. */
 const TM_RANK = 10;
 
 const plain = (text: string) => text.toLowerCase().replace(/é/g, 'e');
 const slug = (text: string) => plain(text).replace(/♀/g, 'f').replace(/♂/g, 'm').replace(/[^a-z0-9]/g, '');
-const squashThai = (text: string) => text.toLowerCase().replace(/\s/g, '');
 
 interface Indexed {
   entry: SearchEntry;
   name: string;
   words: string[];
   th: string;
+  /** Set for names that are spelled in many ways in Thai. */
+  sound: string;
 }
 export type SearchIndex = Indexed[];
 
-export const getKey = (entry: SearchEntry): string => `${entry.kind}:${entry.kind === 'pokemon' ? entry.dexId : entry.kind === 'page' ? entry.tab : entry.id}`;
+export const getKey = (entry: SearchEntry): string => `${entry.kind}:${entry.kind === 'pokemon' ? entry.dexId : entry.kind === 'page' ? entry.tab : entry.kind === 'fishing' ? (entry.water ?? `bait:${entry.bait}`) : entry.id}`;
 
 export function createIndex({ pokemon, items, trainers }: SearchData): SearchIndex {
   const add = (entry: SearchEntry, name: string, th = ''): Indexed => ({
     entry,
     name: slug(name),
     words: name.split(/[\s-]+/).slice(1).map(slug).filter(Boolean),
-    th: squashThai(th),
+    th,
+    sound: entry.kind === 'pokemon' ? getThaiSound(th) : '',
   });
   return [
-    ...pokemon.map(([dexId, name, has]) => add({ kind: 'pokemon', dexId, name, has }, name)),
+    ...pokemon.map(([dexId, name, has, th]) => add({ kind: 'pokemon', dexId, name, has, th }, name, th)),
     ...items.map(([id, name, th, berry]) => add({ kind: 'item', id, name, th, berry: Boolean(berry) }, id.startsWith('tm:') ? name.replace(/^TM /, '') : name, th)),
     ...trainers.map(([id, name, region, role]) => add({ kind: 'trainer', id, name, region, role }, name)),
   ];
@@ -103,7 +136,7 @@ interface Hit {
 function matchNames(index: SearchIndex, text: string): Hit[] {
   const query = slug(text);
   const move = /^tms?\s/i.test(text.trim()) ? slug(text.trim().replace(/^tms?\s+/i, '')) : '';
-  const thai = /[\u0E00-\u0E7F]/.test(text) ? squashThai(text) : '';
+  const thai = hasThai(text);
   const dexId = /^#?\d+$/.test(text.trim()) ? Number(text.trim().replace('#', '')) : 0;
   const hits: Hit[] = [];
   for (const { entry, name, words, th } of index) {
@@ -112,7 +145,10 @@ function matchNames(index: SearchIndex, text: string): Hit[] {
     if (isMove && name === (move || query)) rank = 0.5;
     else if (isMove && move) rank = name.startsWith(move) ? 1 : name.includes(move) ? 3 : -1;
     else if (dexId && entry.kind === 'pokemon' && entry.dexId === dexId) rank = 0;
-    else if (thai) rank = !th.includes(thai) ? -1 : th === thai ? 0 : th.startsWith(thai) ? 1 : 2;
+    else if (thai) {
+      rank = matchThai(th, text);
+      if (rank === 3 && entry.kind !== 'pokemon') rank = -1;
+    }
     else if (!query) rank = -1;
     else if (name === query) rank = 0;
     else if (name.startsWith(query)) rank = 1;
@@ -125,11 +161,14 @@ function matchNames(index: SearchIndex, text: string): Hit[] {
 }
 
 function matchClose(index: SearchIndex, text: string): Hit[] {
-  const query = slug(text);
+  const thai = hasThai(text);
+  const query = thai ? getThaiSound(text) : slug(text);
   if (query.length < 4) return [];
   const max = query.length > 6 ? 2 : 1;
   const hits: Hit[] = [];
-  for (const { entry, name } of index) {
+  for (const { entry, name: latin, sound } of index) {
+    const name = thai ? sound : latin;
+    if (!name) continue;
     const mistakes = countMistakes(query, name, max);
     if (mistakes <= max) hits.push({ entry, rank: mistakes + Math.abs(name.length - query.length) / 100, length: name.length });
   }
@@ -138,7 +177,7 @@ function matchClose(index: SearchIndex, text: string): Hit[] {
 
 function matchPages(text: string, tokens: string[]): Hit[] {
   const query = plain(text).trim();
-  const thai = /[\u0E00-\u0E7F]/.test(query) ? squashThai(query) : '';
+  const thai = hasThai(query) ? query.replace(/\s/g, '') : '';
   return (Object.keys(KEYWORDS) as PageTab[]).flatMap((tab) => {
     const ranks = KEYWORDS[tab].map((word) => {
       if (word === query || word === thai) return 0;
@@ -151,12 +190,48 @@ function matchPages(text: string, tokens: string[]): Hit[] {
   });
 }
 
+/** Waters and kinds of bait. `about` is false when fishing was only named as the topic, so all of them are offered. */
+function matchFishing(text: string, tokens: string[]): { hits: Hit[]; about: boolean } {
+  const query = plain(text).trim().replace(/\s+/g, ' ');
+  const thai = query.replace(/\s/g, '');
+  const has = (word: string) => (hasThai(word) ? thai.includes(word) : word.includes(' ') ? query.includes(word) : tokens.includes(word));
+  // While it is being typed.
+  const starts = (word: string) => query.length > 2 && word.startsWith(query);
+  const fishing = FISH_WORDS.some(has);
+  const bait = BAIT_NAMES.some(has);
+  // "ป่าดงดิบ" is not "ป่า", and "ทะเลทราย" not "ทะเล": the longest word counts.
+  const find = <K extends string>(all: Record<K, string[]>, typing: boolean) => {
+    const found = (Object.entries(all) as [K, string[]][]).flatMap(([key, words]) => words.filter(has).map((word) => ({ key, word })));
+    const kept = found.filter(({ word }) => !found.some((other) => other.word !== word && other.word.includes(word)));
+    const exact = [...new Set(kept.map(({ key }) => key))];
+    if (exact.length || !typing) return exact.map((key) => ({ key, rank: fishing || bait || kept.some(({ word }) => word === query) ? 0 : 2 }));
+    return (Object.keys(all) as K[]).filter((key) => all[key].some(starts)).map((key) => ({ key, rank: 1 }));
+  };
+  const hit = (entry: SearchEntry, rank: number): Hit => ({ entry, rank, length: 0 });
+  const waters = find(WATER_WORDS, !fishing && !bait).map(({ key, rank }) => hit({ kind: 'fishing', water: key }, rank));
+  const baits = fishing || bait ? find(BAIT_WORDS, false).map(({ key, rank }) => hit({ kind: 'fishing', bait: key }, rank)) : [];
+  if (waters.length || baits.length) return { hits: [...baits, ...waters], about: true };
+  if (!fishing && !bait) return { hits: [], about: false };
+  const allWaters = Object.keys(WATER_WORDS).map((water) => hit({ kind: 'fishing', water }, 1));
+  const allBaits = Object.keys(BAIT_WORDS).map((group) => hit({ kind: 'fishing', bait: group }, 1));
+  return { hits: bait && !fishing ? [...allBaits, ...allWaters] : [...allWaters, ...allBaits], about: false };
+}
+
 /** What is left of "garchomp shiny" or "Garchomp เกิดที่ไหน" without the words about pages. */
 function getName(tokens: string[]): string {
   const known = Object.values(KEYWORDS).flat();
   return tokens
     .filter((token) => !FILLER.has(token) && !known.some((word) => word === token || (/[\u0E00-\u0E7F]/.test(token) && word.length > 2 && token.includes(word))))
     .join(' ');
+}
+
+/** Thai has no spaces: finds the Pokémon in "ลาพลาซตกปลา". The longest name counts. */
+function matchInside(index: SearchIndex, text: string): Hit[] {
+  if (!hasThai(text)) return [];
+  const query = getThaiSound(text);
+  const found = index.filter(({ sound }) => sound.length > 3 && query.includes(sound));
+  const longest = Math.max(...found.map(({ sound }) => sound.length));
+  return found.filter(({ sound }) => sound.length === longest).map(({ entry, name }) => ({ entry, rank: 1, length: name.length }));
 }
 
 export interface SearchGroup {
@@ -174,9 +249,14 @@ export function search(index: SearchIndex | null, text: string): SearchResult {
   // "garchompเกิดที่ไหน" is two words as well.
   const tokens = plain(text).replace(/([a-z0-9])([\u0E00-\u0E7F])|([\u0E00-\u0E7F])([a-z0-9])/g, '$1$3 $2$4').split(/\s+/).filter(Boolean);
   const pages = matchPages(text, tokens);
+  const fishing = matchFishing(text, tokens);
   let names = index ? matchNames(index, text) : [];
   let close = false;
   if (index && !names.length) {
+    names = matchInside(index, text);
+    if (names.length) fishing.hits = [];
+  }
+  if (index && !names.length && !fishing.about) {
     const name = getName(tokens);
     if (name) {
       names = matchNames(index, name);
@@ -184,9 +264,11 @@ export function search(index: SearchIndex | null, text: string): SearchResult {
         names = matchClose(index, name);
         close = names.length > 0;
       }
+      // "Lapras ตกปลา" asks about Lapras only.
+      if (names.length) fishing.hits = [];
     }
   }
-  const hits = [...names, ...pages].sort(
+  const hits = [...names, ...pages, ...fishing.hits].sort(
     (a, b) => a.rank - b.rank || (a.entry.kind === 'pokemon' && b.entry.kind === 'pokemon' ? a.entry.dexId - b.entry.dexId : a.length - b.length),
   );
   // The kind with the best match comes first. After a name, pages are only a hint.

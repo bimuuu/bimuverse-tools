@@ -4,6 +4,7 @@
     "dexId": 1,
     "gen": 1,
     "name": "Bulbasaur",
+    "th": "ฟุชิกิดาเนะ",
     "types": [
       "grass",
       "poison"
@@ -32,6 +33,7 @@
     "dexId": 2,
     "gen": 1,
     "name": "Ivysaur",
+    "th": "ฟุชิกิโซ",
     "types": [
       "grass",
       "poison"
@@ -60,6 +62,7 @@
     "dexId": 3,
     "gen": 1,
     "name": "Venusaur",
+    "th": "ฟุชิกิบานะ",
     "types": [
       "grass",
       "poison"
@@ -88,6 +91,7 @@
     "dexId": 4,
     "gen": 1,
     "name": "Charmander",
+    "th": "ฮิโตคาเงะ",
     "types": [
       "fire"
     ],
@@ -119,6 +123,7 @@
     "dexId": 5,
     "gen": 1,
     "name": "Charmeleon",
+    "th": "ลิซาร์โดะ",
     "types": [
       "fire"
     ],
@@ -148,6 +153,7 @@
     "dexId": 6,
     "gen": 1,
     "name": "Charizard",
+    "th": "ลิซาร์ดอน",
     "types": [
       "fire",
       "flying"
@@ -178,6 +184,7 @@
     "dexId": 7,
     "gen": 1,
     "name": "Squirtle",
+    "th": "เซนิกาเมะ",
     "types": [
       "water"
     ],
@@ -210,6 +217,7 @@
     "dexId": 8,
     "gen": 1,
     "name": "Wartortle",
+    "th": "คาเมล",
     "types": [
       "water"
     ],
@@ -242,6 +250,7 @@
     "dexId": 9,
     "gen": 1,
     "name": "Blastoise",
+    "th": "คาเม็กซ์",
     "types": [
       "water"
     ],
@@ -274,6 +283,7 @@
     "dexId": 10,
     "gen": 1,
     "name": "Caterpie",
+    "th": "คาเตอร์ปี",
     "types": [
       "bug"
     ],
@@ -307,6 +317,7 @@
     "dexId": 11,
     "gen": 1,
     "name": "Metapod",
+    "th": "ทรานเซล",
     "types": [
       "bug"
     ],
@@ -340,6 +351,7 @@
     "dexId": 12,
     "gen": 1,
     "name": "Butterfree",
+    "th": "บัตเตอร์ฟรี",
     "types": [
       "bug",
       "flying"
@@ -374,6 +386,7 @@
     "dexId": 13,
     "gen": 1,
     "name": "Weedle",
+    "th": "บีเดิล",
     "types": [
       "bug",
       "poison"
@@ -407,6 +420,7 @@
     "dexId": 14,
     "gen": 1,
     "name": "Kakuna",
+    "th": "โคคูน",
     "types": [
       "bug",
       "poison"
@@ -440,6 +454,7 @@
     "dexId": 15,
     "gen": 1,
     "name": "Beedrill",
+    "th": "สเปียร์",
     "types": [
       "bug",
       "poison"
@@ -474,6 +489,7 @@
     "dexId": 16,
     "gen": 1,
     "name": "Pidgey",
+    "th": "ป็อปโปะ",
     "types": [
       "normal",
       "flying"
@@ -509,6 +525,7 @@
     "dexId": 17,
     "gen": 1,
     "name": "Pidgeotto",
+    "th": "พีเจียน",
     "types": [
       "normal",
       "flying"
@@ -544,6 +561,7 @@
     "dexId": 18,
     "gen": 1,
     "name": "Pidgeot",
+    "th": "พีเจียต",
     "types": [
       "normal",
       "flying"
@@ -579,6 +597,7 @@
     "dexId": 19,
     "gen": 1,
     "name": "Rattata",
+    "th": "โครัตตา",
     "types": [
       "normal"
     ],
@@ -611,6 +630,7 @@
     "dexId": 20,
     "gen": 1,
     "name": "Raticate",
+    "th": "รัตตา",
     "types": [
       "normal"
     ],
@@ -643,6 +663,7 @@
     "dexId": 21,
     "gen": 1,
     "name": "Spearow",
+    "th": "โอนิสึซึเมะ",
     "types": [
       "normal",
       "flying"
@@ -674,6 +695,7 @@
     "dexId": 22,
     "gen": 1,
     "name": "Fearow",
+    "th": "โอนิดริล",
     "types": [
       "normal",
       "flying"
@@ -705,6 +727,7 @@
     "dexId": 23,
     "gen": 1,
     "name": "Ekans",
+    "th": "อาร์โบ",
     "types": [
       "poison"
     ],
@@ -736,6 +759,7 @@
     "dexId": 24,
     "gen": 1,
     "name": "Arbok",
+    "th": "อาร์บ็อก",
     "types": [
       "poison"
     ],
@@ -765,6 +789,7 @@
     "dexId": 25,
     "gen": 1,
     "name": "Pikachu",
+    "th": "พิคาชู",
     "types": [
       "electric"
     ],
@@ -794,6 +819,7 @@
     "dexId": 26,
     "gen": 1,
     "name": "Raichu",
+    "th": "ไรชู",
     "types": [
       "electric"
     ],
@@ -823,6 +849,7 @@
     "dexId": 27,
     "gen": 1,
     "name": "Sandshrew",
+    "th": "แซนด์",
     "types": [
       "ground"
     ],
@@ -851,6 +878,7 @@
     "dexId": 28,
     "gen": 1,
     "name": "Sandslash",
+    "th": "แซนด์แพน",
     "types": [
       "ground"
     ],
@@ -879,6 +907,7 @@
     "dexId": 29,
     "gen": 1,
     "name": "Nidoran♀",
+    "th": "นิโดรัน♀",
     "types": [
       "poison"
     ],
@@ -906,6 +935,7 @@
     "dexId": 30,
     "gen": 1,
     "name": "Nidorina",
+    "th": "นิโดรินา",
     "types": [
       "poison"
     ],
@@ -933,6 +963,7 @@
     "dexId": 31,
     "gen": 1,
     "name": "Nidoqueen",
+    "th": "นิโดควีน",
     "types": [
       "poison",
       "ground"
@@ -961,6 +992,7 @@
     "dexId": 32,
     "gen": 1,
     "name": "Nidoran♂",
+    "th": "นิโดรัน♂",
     "types": [
       "poison"
     ],
@@ -988,6 +1020,7 @@
     "dexId": 33,
     "gen": 1,
     "name": "Nidorino",
+    "th": "นิโดริโน",
     "types": [
       "poison"
     ],
@@ -1015,6 +1048,7 @@
     "dexId": 34,
     "gen": 1,
     "name": "Nidoking",
+    "th": "นิโดคิง",
     "types": [
       "poison",
       "ground"
@@ -1043,6 +1077,7 @@
     "dexId": 35,
     "gen": 1,
     "name": "Clefairy",
+    "th": "ปิปปี",
     "types": [
       "fairy"
     ],
@@ -1073,6 +1108,7 @@
     "dexId": 36,
     "gen": 1,
     "name": "Clefable",
+    "th": "ปิคซี",
     "types": [
       "fairy"
     ],
@@ -1103,6 +1139,7 @@
     "dexId": 37,
     "gen": 1,
     "name": "Vulpix",
+    "th": "โรคอน",
     "types": [
       "fire"
     ],
@@ -1134,6 +1171,7 @@
     "dexId": 38,
     "gen": 1,
     "name": "Ninetales",
+    "th": "คิวคอน",
     "types": [
       "fire"
     ],
@@ -1165,6 +1203,7 @@
     "dexId": 39,
     "gen": 1,
     "name": "Jigglypuff",
+    "th": "พูริน",
     "types": [
       "normal",
       "fairy"
@@ -1198,6 +1237,7 @@
     "dexId": 40,
     "gen": 1,
     "name": "Wigglytuff",
+    "th": "พูคูริน",
     "types": [
       "normal",
       "fairy"
@@ -1232,6 +1272,7 @@
     "dexId": 41,
     "gen": 1,
     "name": "Zubat",
+    "th": "ซูแบท",
     "types": [
       "poison",
       "flying"
@@ -1267,6 +1308,7 @@
     "dexId": 42,
     "gen": 1,
     "name": "Golbat",
+    "th": "โกลแบท",
     "types": [
       "poison",
       "flying"
@@ -1302,6 +1344,7 @@
     "dexId": 43,
     "gen": 1,
     "name": "Oddish",
+    "th": "นาโซโนะคุสะ",
     "types": [
       "grass",
       "poison"
@@ -1335,6 +1378,7 @@
     "dexId": 44,
     "gen": 1,
     "name": "Gloom",
+    "th": "คุไซฮานะ",
     "types": [
       "grass",
       "poison"
@@ -1368,6 +1412,7 @@
     "dexId": 45,
     "gen": 1,
     "name": "Vileplume",
+    "th": "รัฟเฟรเซีย",
     "types": [
       "grass",
       "poison"
@@ -1401,6 +1446,7 @@
     "dexId": 46,
     "gen": 1,
     "name": "Paras",
+    "th": "พารัส",
     "types": [
       "bug",
       "grass"
@@ -1432,6 +1478,7 @@
     "dexId": 47,
     "gen": 1,
     "name": "Parasect",
+    "th": "พาราเซ็คท์",
     "types": [
       "bug",
       "grass"
@@ -1463,6 +1510,7 @@
     "dexId": 48,
     "gen": 1,
     "name": "Venonat",
+    "th": "คองปัง",
     "types": [
       "bug",
       "poison"
@@ -1494,6 +1542,7 @@
     "dexId": 49,
     "gen": 1,
     "name": "Venomoth",
+    "th": "มอร์ฟอน",
     "types": [
       "bug",
       "poison"
@@ -1526,6 +1575,7 @@
     "dexId": 50,
     "gen": 1,
     "name": "Diglett",
+    "th": "ดิกดา",
     "types": [
       "ground"
     ],
@@ -1556,6 +1606,7 @@
     "dexId": 51,
     "gen": 1,
     "name": "Dugtrio",
+    "th": "ดักทริโอ",
     "types": [
       "ground"
     ],
@@ -1586,6 +1637,7 @@
     "dexId": 52,
     "gen": 1,
     "name": "Meowth",
+    "th": "เนียส",
     "types": [
       "normal"
     ],
@@ -1621,6 +1673,7 @@
     "dexId": 53,
     "gen": 1,
     "name": "Persian",
+    "th": "เปอร์เซียน",
     "types": [
       "normal"
     ],
@@ -1650,6 +1703,7 @@
     "dexId": 54,
     "gen": 1,
     "name": "Psyduck",
+    "th": "โคดัก",
     "types": [
       "water"
     ],
@@ -1682,6 +1736,7 @@
     "dexId": 55,
     "gen": 1,
     "name": "Golduck",
+    "th": "โกลดัก",
     "types": [
       "water"
     ],
@@ -1714,6 +1769,7 @@
     "dexId": 56,
     "gen": 1,
     "name": "Mankey",
+    "th": "แมนคี",
     "types": [
       "fighting"
     ],
@@ -1748,6 +1804,7 @@
     "dexId": 57,
     "gen": 1,
     "name": "Primeape",
+    "th": "โอโคริซารุ",
     "types": [
       "fighting"
     ],
@@ -1782,6 +1839,7 @@
     "dexId": 58,
     "gen": 1,
     "name": "Growlithe",
+    "th": "การ์ดี",
     "types": [
       "fire"
     ],
@@ -1809,6 +1867,7 @@
     "dexId": 59,
     "gen": 1,
     "name": "Arcanine",
+    "th": "วินดี",
     "types": [
       "fire"
     ],
@@ -1836,6 +1895,7 @@
     "dexId": 60,
     "gen": 1,
     "name": "Poliwag",
+    "th": "เนียวโรโมะ",
     "types": [
       "water"
     ],
@@ -1874,6 +1934,7 @@
     "dexId": 61,
     "gen": 1,
     "name": "Poliwhirl",
+    "th": "เนียวโรโซ",
     "types": [
       "water"
     ],
@@ -1911,6 +1972,7 @@
     "dexId": 62,
     "gen": 1,
     "name": "Poliwrath",
+    "th": "เนียวโรบอน",
     "types": [
       "water",
       "fighting"
@@ -1949,6 +2011,7 @@
     "dexId": 63,
     "gen": 1,
     "name": "Abra",
+    "th": "เคซี",
     "types": [
       "psychic"
     ],
@@ -1980,6 +2043,7 @@
     "dexId": 64,
     "gen": 1,
     "name": "Kadabra",
+    "th": "ยุนเกเรอร์",
     "types": [
       "psychic"
     ],
@@ -2011,6 +2075,7 @@
     "dexId": 65,
     "gen": 1,
     "name": "Alakazam",
+    "th": "ฟูดิน",
     "types": [
       "psychic"
     ],
@@ -2042,6 +2107,7 @@
     "dexId": 66,
     "gen": 1,
     "name": "Machop",
+    "th": "วันริกี",
     "types": [
       "fighting"
     ],
@@ -2071,6 +2137,7 @@
     "dexId": 67,
     "gen": 1,
     "name": "Machoke",
+    "th": "โกริกี",
     "types": [
       "fighting"
     ],
@@ -2100,6 +2167,7 @@
     "dexId": 68,
     "gen": 1,
     "name": "Machamp",
+    "th": "ไคริกี",
     "types": [
       "fighting"
     ],
@@ -2129,6 +2197,7 @@
     "dexId": 69,
     "gen": 1,
     "name": "Bellsprout",
+    "th": "มาดาซึโบมิ",
     "types": [
       "grass",
       "poison"
@@ -2159,6 +2228,7 @@
     "dexId": 70,
     "gen": 1,
     "name": "Weepinbell",
+    "th": "อุซึดง",
     "types": [
       "grass",
       "poison"
@@ -2189,6 +2259,7 @@
     "dexId": 71,
     "gen": 1,
     "name": "Victreebel",
+    "th": "อุซึบ็อท",
     "types": [
       "grass",
       "poison"
@@ -2219,6 +2290,7 @@
     "dexId": 72,
     "gen": 1,
     "name": "Tentacool",
+    "th": "เมโนคุราเกะ",
     "types": [
       "water",
       "poison"
@@ -2250,6 +2322,7 @@
     "dexId": 73,
     "gen": 1,
     "name": "Tentacruel",
+    "th": "โดคุคุราเกะ",
     "types": [
       "water",
       "poison"
@@ -2281,6 +2354,7 @@
     "dexId": 74,
     "gen": 1,
     "name": "Geodude",
+    "th": "อิชิซึบูเตะ",
     "types": [
       "rock",
       "ground"
@@ -2310,6 +2384,7 @@
     "dexId": 75,
     "gen": 1,
     "name": "Graveler",
+    "th": "โกโลน",
     "types": [
       "rock",
       "ground"
@@ -2339,6 +2414,7 @@
     "dexId": 76,
     "gen": 1,
     "name": "Golem",
+    "th": "โกโลเนีย",
     "types": [
       "rock",
       "ground"
@@ -2368,6 +2444,7 @@
     "dexId": 77,
     "gen": 1,
     "name": "Ponyta",
+    "th": "โพนีตะ",
     "types": [
       "fire"
     ],
@@ -2400,6 +2477,7 @@
     "dexId": 78,
     "gen": 1,
     "name": "Rapidash",
+    "th": "แกลล็อป",
     "types": [
       "fire"
     ],
@@ -2429,6 +2507,7 @@
     "dexId": 79,
     "gen": 1,
     "name": "Slowpoke",
+    "th": "ยาดง",
     "types": [
       "water",
       "psychic"
@@ -2460,6 +2539,7 @@
     "dexId": 80,
     "gen": 1,
     "name": "Slowbro",
+    "th": "ยาโดรัน",
     "types": [
       "water",
       "psychic"
@@ -2490,6 +2570,7 @@
     "dexId": 81,
     "gen": 1,
     "name": "Magnemite",
+    "th": "คอยล์",
     "types": [
       "electric",
       "steel"
@@ -2520,6 +2601,7 @@
     "dexId": 82,
     "gen": 1,
     "name": "Magneton",
+    "th": "แรคอยล์",
     "types": [
       "electric",
       "steel"
@@ -2550,6 +2632,7 @@
     "dexId": 83,
     "gen": 1,
     "name": "Farfetch'd",
+    "th": "คาโมเนกิ",
     "types": [
       "normal",
       "flying"
@@ -2578,6 +2661,7 @@
     "dexId": 84,
     "gen": 1,
     "name": "Doduo",
+    "th": "โดโด",
     "types": [
       "normal",
       "flying"
@@ -2608,6 +2692,7 @@
     "dexId": 85,
     "gen": 1,
     "name": "Dodrio",
+    "th": "โดโดริโอ",
     "types": [
       "normal",
       "flying"
@@ -2638,6 +2723,7 @@
     "dexId": 86,
     "gen": 1,
     "name": "Seel",
+    "th": "เพาเวา",
     "types": [
       "water"
     ],
@@ -2670,6 +2756,7 @@
     "dexId": 87,
     "gen": 1,
     "name": "Dewgong",
+    "th": "จูกอน",
     "types": [
       "water",
       "ice"
@@ -2703,6 +2790,7 @@
     "dexId": 88,
     "gen": 1,
     "name": "Grimer",
+    "th": "เบโตเบตา",
     "types": [
       "poison"
     ],
@@ -2731,6 +2819,7 @@
     "dexId": 89,
     "gen": 1,
     "name": "Muk",
+    "th": "เบโตเบตัน",
     "types": [
       "poison"
     ],
@@ -2759,6 +2848,7 @@
     "dexId": 90,
     "gen": 1,
     "name": "Shellder",
+    "th": "เชลเดอร์",
     "types": [
       "water"
     ],
@@ -2792,6 +2882,7 @@
     "dexId": 91,
     "gen": 1,
     "name": "Cloyster",
+    "th": "พาร์เชน",
     "types": [
       "water",
       "ice"
@@ -2826,6 +2917,7 @@
     "dexId": 92,
     "gen": 1,
     "name": "Gastly",
+    "th": "โกส",
     "types": [
       "ghost",
       "poison"
@@ -2856,6 +2948,7 @@
     "dexId": 93,
     "gen": 1,
     "name": "Haunter",
+    "th": "โกสท์",
     "types": [
       "ghost",
       "poison"
@@ -2886,6 +2979,7 @@
     "dexId": 94,
     "gen": 1,
     "name": "Gengar",
+    "th": "เก็งกา",
     "types": [
       "ghost",
       "poison"
@@ -2916,6 +3010,7 @@
     "dexId": 95,
     "gen": 1,
     "name": "Onix",
+    "th": "อิวาร์ค",
     "types": [
       "rock",
       "ground"
@@ -2944,6 +3039,7 @@
     "dexId": 96,
     "gen": 1,
     "name": "Drowzee",
+    "th": "สลีป",
     "types": [
       "psychic"
     ],
@@ -2977,6 +3073,7 @@
     "dexId": 97,
     "gen": 1,
     "name": "Hypno",
+    "th": "สลีปเปอร์",
     "types": [
       "psychic"
     ],
@@ -3010,6 +3107,7 @@
     "dexId": 98,
     "gen": 1,
     "name": "Krabby",
+    "th": "แครบ",
     "types": [
       "water"
     ],
@@ -3040,6 +3138,7 @@
     "dexId": 99,
     "gen": 1,
     "name": "Kingler",
+    "th": "คิงเกลอร์",
     "types": [
       "water"
     ],
@@ -3070,6 +3169,7 @@
     "dexId": 100,
     "gen": 1,
     "name": "Voltorb",
+    "th": "บิริริดามา",
     "types": [
       "electric"
     ],
@@ -3099,6 +3199,7 @@
     "dexId": 101,
     "gen": 1,
     "name": "Electrode",
+    "th": "มารุมายน์",
     "types": [
       "electric"
     ],
@@ -3128,6 +3229,7 @@
     "dexId": 102,
     "gen": 1,
     "name": "Exeggcute",
+    "th": "ทามะทามะ",
     "types": [
       "grass",
       "psychic"
@@ -3158,6 +3260,7 @@
     "dexId": 103,
     "gen": 1,
     "name": "Exeggutor",
+    "th": "นัชชี",
     "types": [
       "grass",
       "psychic"
@@ -3188,6 +3291,7 @@
     "dexId": 104,
     "gen": 1,
     "name": "Cubone",
+    "th": "คาระคาระ",
     "types": [
       "ground"
     ],
@@ -3217,6 +3321,7 @@
     "dexId": 105,
     "gen": 1,
     "name": "Marowak",
+    "th": "การะการะ",
     "types": [
       "ground"
     ],
@@ -3246,6 +3351,7 @@
     "dexId": 106,
     "gen": 1,
     "name": "Hitmonlee",
+    "th": "ซาวามูลาร์",
     "types": [
       "fighting"
     ],
@@ -3275,6 +3381,7 @@
     "dexId": 107,
     "gen": 1,
     "name": "Hitmonchan",
+    "th": "เอบิวาลาร์",
     "types": [
       "fighting"
     ],
@@ -3304,6 +3411,7 @@
     "dexId": 108,
     "gen": 1,
     "name": "Lickitung",
+    "th": "เบโรรินกา",
     "types": [
       "normal"
     ],
@@ -3332,6 +3440,7 @@
     "dexId": 109,
     "gen": 1,
     "name": "Koffing",
+    "th": "โดกาซ",
     "types": [
       "poison"
     ],
@@ -3362,6 +3471,7 @@
     "dexId": 110,
     "gen": 1,
     "name": "Weezing",
+    "th": "มาตาโดกัซ",
     "types": [
       "poison"
     ],
@@ -3391,6 +3501,7 @@
     "dexId": 111,
     "gen": 1,
     "name": "Rhyhorn",
+    "th": "ไซฮอร์น",
     "types": [
       "ground",
       "rock"
@@ -3423,6 +3534,7 @@
     "dexId": 112,
     "gen": 1,
     "name": "Rhydon",
+    "th": "ไซดอน",
     "types": [
       "ground",
       "rock"
@@ -3455,6 +3567,7 @@
     "dexId": 113,
     "gen": 1,
     "name": "Chansey",
+    "th": "ลัคกี",
     "types": [
       "normal"
     ],
@@ -3485,6 +3598,7 @@
     "dexId": 114,
     "gen": 1,
     "name": "Tangela",
+    "th": "มอนจารา",
     "types": [
       "grass"
     ],
@@ -3515,6 +3629,7 @@
     "dexId": 115,
     "gen": 1,
     "name": "Kangaskhan",
+    "th": "การูรา",
     "types": [
       "normal"
     ],
@@ -3543,6 +3658,7 @@
     "dexId": 116,
     "gen": 1,
     "name": "Horsea",
+    "th": "ทัททู",
     "types": [
       "water"
     ],
@@ -3576,6 +3692,7 @@
     "dexId": 117,
     "gen": 1,
     "name": "Seadra",
+    "th": "ซีดรา",
     "types": [
       "water"
     ],
@@ -3610,6 +3727,7 @@
     "dexId": 118,
     "gen": 1,
     "name": "Goldeen",
+    "th": "โทซาคินโตะ",
     "types": [
       "water"
     ],
@@ -3653,6 +3771,7 @@
     "dexId": 119,
     "gen": 1,
     "name": "Seaking",
+    "th": "อซึมาโอ",
     "types": [
       "water"
     ],
@@ -3696,6 +3815,7 @@
     "dexId": 120,
     "gen": 1,
     "name": "Staryu",
+    "th": "ฮิโตเดมัน",
     "types": [
       "water"
     ],
@@ -3729,6 +3849,7 @@
     "dexId": 121,
     "gen": 1,
     "name": "Starmie",
+    "th": "สตาร์มี",
     "types": [
       "water",
       "psychic"
@@ -3760,6 +3881,7 @@
     "dexId": 122,
     "gen": 1,
     "name": "Mr.Mime",
+    "th": "บาร์เรียด",
     "types": [
       "psychic",
       "fairy"
@@ -3791,6 +3913,7 @@
     "dexId": 123,
     "gen": 1,
     "name": "Scyther",
+    "th": "สไตรค์",
     "types": [
       "bug",
       "flying"
@@ -3826,6 +3949,7 @@
     "dexId": 124,
     "gen": 1,
     "name": "Jynx",
+    "th": "รูจูลา",
     "types": [
       "ice",
       "psychic"
@@ -3860,6 +3984,7 @@
     "dexId": 125,
     "gen": 1,
     "name": "Electabuzz",
+    "th": "เอเลบู",
     "types": [
       "electric"
     ],
@@ -3897,6 +4022,7 @@
     "dexId": 126,
     "gen": 1,
     "name": "Magmar",
+    "th": "บูเบอร์",
     "types": [
       "fire"
     ],
@@ -3930,6 +4056,7 @@
     "dexId": 127,
     "gen": 1,
     "name": "Pinsir",
+    "th": "ไคลอส",
     "types": [
       "bug"
     ],
@@ -3959,6 +4086,7 @@
     "dexId": 128,
     "gen": 1,
     "name": "Tauros",
+    "th": "เคนเทารอส",
     "types": [
       "normal"
     ],
@@ -3989,6 +4117,7 @@
     "dexId": 129,
     "gen": 1,
     "name": "Magikarp",
+    "th": "คอยคิง",
     "types": [
       "water"
     ],
@@ -4019,6 +4148,7 @@
     "dexId": 130,
     "gen": 1,
     "name": "Gyarados",
+    "th": "เกียราดอส",
     "types": [
       "water",
       "flying"
@@ -4050,6 +4180,7 @@
     "dexId": 131,
     "gen": 1,
     "name": "Lapras",
+    "th": "ลาพลาซ",
     "types": [
       "water",
       "ice"
@@ -4083,6 +4214,7 @@
     "dexId": 132,
     "gen": 1,
     "name": "Ditto",
+    "th": "เมตามอน",
     "types": [
       "normal"
     ],
@@ -4110,6 +4242,7 @@
     "dexId": 133,
     "gen": 1,
     "name": "Eevee",
+    "th": "อีวุย",
     "types": [
       "normal"
     ],
@@ -4143,6 +4276,7 @@
     "dexId": 134,
     "gen": 1,
     "name": "Vaporeon",
+    "th": "ชาวเวอร์ส",
     "types": [
       "water"
     ],
@@ -4182,6 +4316,7 @@
     "dexId": 135,
     "gen": 1,
     "name": "Jolteon",
+    "th": "ธันเดอร์ส",
     "types": [
       "electric"
     ],
@@ -4213,6 +4348,7 @@
     "dexId": 136,
     "gen": 1,
     "name": "Flareon",
+    "th": "บูสเตอร์",
     "types": [
       "fire"
     ],
@@ -4245,6 +4381,7 @@
     "dexId": 137,
     "gen": 1,
     "name": "Porygon",
+    "th": "โพรีกอน",
     "types": [
       "normal"
     ],
@@ -4272,6 +4409,7 @@
     "dexId": 138,
     "gen": 1,
     "name": "Omanyte",
+    "th": "ออมไนต์",
     "types": [
       "rock",
       "water"
@@ -4307,6 +4445,7 @@
     "dexId": 139,
     "gen": 1,
     "name": "Omastar",
+    "th": "ออมสตาร์",
     "types": [
       "rock",
       "water"
@@ -4337,6 +4476,7 @@
     "dexId": 140,
     "gen": 1,
     "name": "Kabuto",
+    "th": "คาบูโตะ",
     "types": [
       "rock",
       "water"
@@ -4371,6 +4511,7 @@
     "dexId": 141,
     "gen": 1,
     "name": "Kabutops",
+    "th": "คาบูท็อปส์",
     "types": [
       "rock",
       "water"
@@ -4401,6 +4542,7 @@
     "dexId": 142,
     "gen": 1,
     "name": "Aerodactyl",
+    "th": "พเทอรา",
     "types": [
       "rock",
       "flying"
@@ -4434,6 +4576,7 @@
     "dexId": 143,
     "gen": 1,
     "name": "Snorlax",
+    "th": "คาบิกอน",
     "types": [
       "normal"
     ],
@@ -4467,6 +4610,7 @@
     "dexId": 144,
     "gen": 1,
     "name": "Articuno",
+    "th": "ฟรีเซอร์",
     "types": [
       "ice",
       "flying"
@@ -4497,6 +4641,7 @@
     "dexId": 145,
     "gen": 1,
     "name": "Zapdos",
+    "th": "ธันเดอร์",
     "types": [
       "electric",
       "flying"
@@ -4527,6 +4672,7 @@
     "dexId": 146,
     "gen": 1,
     "name": "Moltres",
+    "th": "ไฟเยอร์",
     "types": [
       "fire",
       "flying"
@@ -4557,6 +4703,7 @@
     "dexId": 147,
     "gen": 1,
     "name": "Dratini",
+    "th": "มินิริว",
     "types": [
       "dragon"
     ],
@@ -4587,6 +4734,7 @@
     "dexId": 148,
     "gen": 1,
     "name": "Dragonair",
+    "th": "ฮาคุริว",
     "types": [
       "dragon"
     ],
@@ -4617,6 +4765,7 @@
     "dexId": 149,
     "gen": 1,
     "name": "Dragonite",
+    "th": "ไคริว",
     "types": [
       "dragon",
       "flying"
@@ -4648,6 +4797,7 @@
     "dexId": 150,
     "gen": 1,
     "name": "Mewtwo",
+    "th": "มิวทู",
     "types": [
       "psychic"
     ],
@@ -4677,6 +4827,7 @@
     "dexId": 151,
     "gen": 1,
     "name": "Mew",
+    "th": "มิว",
     "types": [
       "psychic"
     ],
@@ -4706,6 +4857,7 @@
     "dexId": 152,
     "gen": 2,
     "name": "Chikorita",
+    "th": "จิโคริตา",
     "types": [
       "grass"
     ],
@@ -4737,6 +4889,7 @@
     "dexId": 153,
     "gen": 2,
     "name": "Bayleef",
+    "th": "เบย์ลีฟ",
     "types": [
       "grass"
     ],
@@ -4767,6 +4920,7 @@
     "dexId": 154,
     "gen": 2,
     "name": "Meganium",
+    "th": "เมกาเนียม",
     "types": [
       "grass"
     ],
@@ -4797,6 +4951,7 @@
     "dexId": 155,
     "gen": 2,
     "name": "Cyndaquil",
+    "th": "ฮิโนอาราชิ",
     "types": [
       "fire"
     ],
@@ -4829,6 +4984,7 @@
     "dexId": 156,
     "gen": 2,
     "name": "Quilava",
+    "th": "แม็กมาราชิ",
     "types": [
       "fire"
     ],
@@ -4861,6 +5017,7 @@
     "dexId": 157,
     "gen": 2,
     "name": "Typhlosion",
+    "th": "บาคุฟูน",
     "types": [
       "fire"
     ],
@@ -4893,6 +5050,7 @@
     "dexId": 158,
     "gen": 2,
     "name": "Totodile",
+    "th": "วานิโนโกะ",
     "types": [
       "water"
     ],
@@ -4923,6 +5081,7 @@
     "dexId": 159,
     "gen": 2,
     "name": "Croconaw",
+    "th": "อัลลิเกต",
     "types": [
       "water"
     ],
@@ -4953,6 +5112,7 @@
     "dexId": 160,
     "gen": 2,
     "name": "Feraligatr",
+    "th": "ออไดล์",
     "types": [
       "water"
     ],
@@ -4983,6 +5143,7 @@
     "dexId": 161,
     "gen": 2,
     "name": "Sentret",
+    "th": "โอทาจิ",
     "types": [
       "normal"
     ],
@@ -5018,6 +5179,7 @@
     "dexId": 162,
     "gen": 2,
     "name": "Furret",
+    "th": "โอโอทาจิ",
     "types": [
       "normal"
     ],
@@ -5053,6 +5215,7 @@
     "dexId": 163,
     "gen": 2,
     "name": "Hoothoot",
+    "th": "โฮโฮ",
     "types": [
       "normal",
       "flying"
@@ -5083,6 +5246,7 @@
     "dexId": 164,
     "gen": 2,
     "name": "Noctowl",
+    "th": "โยรุโนะซึคุ",
     "types": [
       "normal",
       "flying"
@@ -5113,6 +5277,7 @@
     "dexId": 165,
     "gen": 2,
     "name": "Ledyba",
+    "th": "เรดิบา",
     "types": [
       "bug",
       "flying"
@@ -5147,6 +5312,7 @@
     "dexId": 166,
     "gen": 2,
     "name": "Ledian",
+    "th": "เรเดียน",
     "types": [
       "bug",
       "flying"
@@ -5181,6 +5347,7 @@
     "dexId": 167,
     "gen": 2,
     "name": "Spinarak",
+    "th": "อิโตมารุ",
     "types": [
       "bug",
       "poison"
@@ -5214,6 +5381,7 @@
     "dexId": 168,
     "gen": 2,
     "name": "Ariados",
+    "th": "อาริอาโดส",
     "types": [
       "bug",
       "poison"
@@ -5247,6 +5415,7 @@
     "dexId": 169,
     "gen": 2,
     "name": "Crobat",
+    "th": "โครแบท",
     "types": [
       "poison",
       "flying"
@@ -5280,6 +5449,7 @@
     "dexId": 170,
     "gen": 2,
     "name": "Chinchou",
+    "th": "ชอนชี",
     "types": [
       "water",
       "electric"
@@ -5315,6 +5485,7 @@
     "dexId": 171,
     "gen": 2,
     "name": "Lanturn",
+    "th": "แลนเทอร์น",
     "types": [
       "water",
       "electric"
@@ -5350,6 +5521,7 @@
     "dexId": 172,
     "gen": 2,
     "name": "Pichu",
+    "th": "พิชู",
     "types": [
       "electric"
     ],
@@ -5381,6 +5553,7 @@
     "dexId": 173,
     "gen": 2,
     "name": "Cleffa",
+    "th": "ปี",
     "types": [
       "fairy"
     ],
@@ -5417,6 +5590,7 @@
     "dexId": 174,
     "gen": 2,
     "name": "Igglybuff",
+    "th": "พูพูริน",
     "types": [
       "normal",
       "fairy"
@@ -5448,6 +5622,7 @@
     "dexId": 175,
     "gen": 2,
     "name": "Togepi",
+    "th": "โทเกปี",
     "types": [
       "fairy"
     ],
@@ -5480,6 +5655,7 @@
     "dexId": 176,
     "gen": 2,
     "name": "Togetic",
+    "th": "โทเกชิก",
     "types": [
       "fairy",
       "flying"
@@ -5512,6 +5688,7 @@
     "dexId": 177,
     "gen": 2,
     "name": "Natu",
+    "th": "เนที",
     "types": [
       "psychic",
       "flying"
@@ -5544,6 +5721,7 @@
     "dexId": 178,
     "gen": 2,
     "name": "Xatu",
+    "th": "เนทิโอ",
     "types": [
       "psychic",
       "flying"
@@ -5576,6 +5754,7 @@
     "dexId": 179,
     "gen": 2,
     "name": "Mareep",
+    "th": "เมรีป",
     "types": [
       "electric"
     ],
@@ -5607,6 +5786,7 @@
     "dexId": 180,
     "gen": 2,
     "name": "Flaaffy",
+    "th": "โมโคโค",
     "types": [
       "electric"
     ],
@@ -5638,6 +5818,7 @@
     "dexId": 181,
     "gen": 2,
     "name": "Ampharos",
+    "th": "เด็นริว",
     "types": [
       "electric"
     ],
@@ -5669,6 +5850,7 @@
     "dexId": 182,
     "gen": 2,
     "name": "Bellossom",
+    "th": "คิเรอิฮานะ",
     "types": [
       "grass"
     ],
@@ -5704,6 +5886,7 @@
     "dexId": 183,
     "gen": 2,
     "name": "Marill",
+    "th": "มาริล",
     "types": [
       "water",
       "fairy"
@@ -5740,6 +5923,7 @@
     "dexId": 184,
     "gen": 2,
     "name": "Azumarill",
+    "th": "มาริลลิ",
     "types": [
       "water",
       "fairy"
@@ -5776,6 +5960,7 @@
     "dexId": 185,
     "gen": 2,
     "name": "Sudowoodo",
+    "th": "อุซกกี",
     "types": [
       "rock"
     ],
@@ -5809,6 +5994,7 @@
     "dexId": 186,
     "gen": 2,
     "name": "Politoed",
+    "th": "เนียวโรโทโนะ",
     "types": [
       "water"
     ],
@@ -5845,6 +6031,7 @@
     "dexId": 187,
     "gen": 2,
     "name": "Hoppip",
+    "th": "ฮาเน็กโกะ",
     "types": [
       "grass",
       "flying"
@@ -5877,6 +6064,7 @@
     "dexId": 188,
     "gen": 2,
     "name": "Skiploom",
+    "th": "โพพ็อกโกะ",
     "types": [
       "grass",
       "flying"
@@ -5909,6 +6097,7 @@
     "dexId": 189,
     "gen": 2,
     "name": "Jumpluff",
+    "th": "วาทักโกะ",
     "types": [
       "grass",
       "flying"
@@ -5941,6 +6130,7 @@
     "dexId": 190,
     "gen": 2,
     "name": "Aipom",
+    "th": "เอย์แพม",
     "types": [
       "normal"
     ],
@@ -5972,6 +6162,7 @@
     "dexId": 191,
     "gen": 2,
     "name": "Sunkern",
+    "th": "ฮิมานัทส์",
     "types": [
       "grass"
     ],
@@ -6001,6 +6192,7 @@
     "dexId": 192,
     "gen": 2,
     "name": "Sunflora",
+    "th": "คิมาวาริ",
     "types": [
       "grass"
     ],
@@ -6030,6 +6222,7 @@
     "dexId": 193,
     "gen": 2,
     "name": "Yanma",
+    "th": "ยันยันมา",
     "types": [
       "bug",
       "flying"
@@ -6064,6 +6257,7 @@
     "dexId": 194,
     "gen": 2,
     "name": "Wooper",
+    "th": "อูปา",
     "types": [
       "water",
       "ground"
@@ -6097,6 +6291,7 @@
     "dexId": 195,
     "gen": 2,
     "name": "Quagsire",
+    "th": "นูโอ",
     "types": [
       "water",
       "ground"
@@ -6130,6 +6325,7 @@
     "dexId": 196,
     "gen": 2,
     "name": "Espeon",
+    "th": "เอฟี",
     "types": [
       "psychic"
     ],
@@ -6166,6 +6362,7 @@
     "dexId": 197,
     "gen": 2,
     "name": "Umbreon",
+    "th": "แบล็กกี",
     "types": [
       "dark"
     ],
@@ -6195,6 +6392,7 @@
     "dexId": 198,
     "gen": 2,
     "name": "Murkrow",
+    "th": "ยามิคาราซึ",
     "types": [
       "dark",
       "flying"
@@ -6228,6 +6426,7 @@
     "dexId": 199,
     "gen": 2,
     "name": "Slowking",
+    "th": "ยาโดคิง",
     "types": [
       "water",
       "psychic"
@@ -6260,6 +6459,7 @@
     "dexId": 200,
     "gen": 2,
     "name": "Misdreavus",
+    "th": "มูมา",
     "types": [
       "ghost"
     ],
@@ -6292,6 +6492,7 @@
     "dexId": 201,
     "gen": 2,
     "name": "Unown",
+    "th": "อันโนน",
     "types": [
       "psychic"
     ],
@@ -6319,6 +6520,7 @@
     "dexId": 202,
     "gen": 2,
     "name": "Wobbuffet",
+    "th": "โซนานส์",
     "types": [
       "psychic"
     ],
@@ -6349,6 +6551,7 @@
     "dexId": 203,
     "gen": 2,
     "name": "Girafarig",
+    "th": "คิรินริกิ",
     "types": [
       "normal",
       "psychic"
@@ -6378,6 +6581,7 @@
     "dexId": 204,
     "gen": 2,
     "name": "Pineco",
+    "th": "คุนุกิดามะ",
     "types": [
       "bug"
     ],
@@ -6407,6 +6611,7 @@
     "dexId": 205,
     "gen": 2,
     "name": "Forretress",
+    "th": "ฟอเรทอส",
     "types": [
       "bug",
       "steel"
@@ -6437,6 +6642,7 @@
     "dexId": 206,
     "gen": 2,
     "name": "Dunsparce",
+    "th": "โนก็อจจิ",
     "types": [
       "normal"
     ],
@@ -6464,6 +6670,7 @@
     "dexId": 207,
     "gen": 2,
     "name": "Gligar",
+    "th": "ไกลกา",
     "types": [
       "ground",
       "flying"
@@ -6495,6 +6702,7 @@
     "dexId": 208,
     "gen": 2,
     "name": "Steelix",
+    "th": "ฮากาเนล",
     "types": [
       "steel",
       "ground"
@@ -6525,6 +6733,7 @@
     "dexId": 209,
     "gen": 2,
     "name": "Snubbull",
+    "th": "บูล",
     "types": [
       "fairy"
     ],
@@ -6555,6 +6764,7 @@
     "dexId": 210,
     "gen": 2,
     "name": "Granbull",
+    "th": "แกรนบูล",
     "types": [
       "fairy"
     ],
@@ -6585,6 +6795,7 @@
     "dexId": 211,
     "gen": 2,
     "name": "Qwilfish",
+    "th": "ฮารีเซน",
     "types": [
       "water",
       "poison"
@@ -6616,6 +6827,7 @@
     "dexId": 212,
     "gen": 2,
     "name": "Scizor",
+    "th": "ฮัซซัม",
     "types": [
       "bug",
       "steel"
@@ -6648,6 +6860,7 @@
     "dexId": 213,
     "gen": 2,
     "name": "Shuckle",
+    "th": "สึโบสึโบะ",
     "types": [
       "bug",
       "rock"
@@ -6680,6 +6893,7 @@
     "dexId": 214,
     "gen": 2,
     "name": "Heracross",
+    "th": "เฮราครอส",
     "types": [
       "bug",
       "fighting"
@@ -6713,6 +6927,7 @@
     "dexId": 215,
     "gen": 2,
     "name": "Sneasel",
+    "th": "นิวลา",
     "types": [
       "dark",
       "ice"
@@ -6743,6 +6958,7 @@
     "dexId": 216,
     "gen": 2,
     "name": "Teddiursa",
+    "th": "ฮิเมกุมะ",
     "types": [
       "normal"
     ],
@@ -6776,6 +6992,7 @@
     "dexId": 217,
     "gen": 2,
     "name": "Ursaring",
+    "th": "ริงกุมะ",
     "types": [
       "normal"
     ],
@@ -6809,6 +7026,7 @@
     "dexId": 218,
     "gen": 2,
     "name": "Slugma",
+    "th": "มักแม็ก",
     "types": [
       "fire"
     ],
@@ -6837,6 +7055,7 @@
     "dexId": 219,
     "gen": 2,
     "name": "Magcargo",
+    "th": "มักคาร์โก",
     "types": [
       "fire",
       "rock"
@@ -6866,6 +7085,7 @@
     "dexId": 220,
     "gen": 2,
     "name": "Swinub",
+    "th": "อุริมู",
     "types": [
       "ice",
       "ground"
@@ -6895,6 +7115,7 @@
     "dexId": 221,
     "gen": 2,
     "name": "Piloswine",
+    "th": "อิโนมู",
     "types": [
       "ice",
       "ground"
@@ -6924,6 +7145,7 @@
     "dexId": 222,
     "gen": 2,
     "name": "Corsola",
+    "th": "ซันนีโก",
     "types": [
       "water",
       "rock"
@@ -6955,6 +7177,7 @@
     "dexId": 223,
     "gen": 2,
     "name": "Remoraid",
+    "th": "เทปโปโอ",
     "types": [
       "water"
     ],
@@ -6988,6 +7211,7 @@
     "dexId": 224,
     "gen": 2,
     "name": "Octillery",
+    "th": "ออคตัน",
     "types": [
       "water"
     ],
@@ -7021,6 +7245,7 @@
     "dexId": 225,
     "gen": 2,
     "name": "Delibird",
+    "th": "เดลิเบิร์ด",
     "types": [
       "ice",
       "flying"
@@ -7053,6 +7278,7 @@
     "dexId": 226,
     "gen": 2,
     "name": "Mantine",
+    "th": "แมนไทน์",
     "types": [
       "water",
       "flying"
@@ -7085,6 +7311,7 @@
     "dexId": 227,
     "gen": 2,
     "name": "Skarmory",
+    "th": "แอร์มุโด",
     "types": [
       "steel",
       "flying"
@@ -7116,6 +7343,7 @@
     "dexId": 228,
     "gen": 2,
     "name": "Houndour",
+    "th": "เดลวิล",
     "types": [
       "dark",
       "fire"
@@ -7147,6 +7375,7 @@
     "dexId": 229,
     "gen": 2,
     "name": "Houndoom",
+    "th": "เฮลการ์",
     "types": [
       "dark",
       "fire"
@@ -7178,6 +7407,7 @@
     "dexId": 230,
     "gen": 2,
     "name": "Kingdra",
+    "th": "คิงดรา",
     "types": [
       "water",
       "dragon"
@@ -7210,6 +7440,7 @@
     "dexId": 231,
     "gen": 2,
     "name": "Phanpy",
+    "th": "โกมาโซ",
     "types": [
       "ground"
     ],
@@ -7240,6 +7471,7 @@
     "dexId": 232,
     "gen": 2,
     "name": "Donphan",
+    "th": "ดอนแฟน",
     "types": [
       "ground"
     ],
@@ -7270,6 +7502,7 @@
     "dexId": 233,
     "gen": 2,
     "name": "Porygon2",
+    "th": "โพรีกอน2",
     "types": [
       "normal"
     ],
@@ -7297,6 +7530,7 @@
     "dexId": 234,
     "gen": 2,
     "name": "Stantler",
+    "th": "โอโดชิชิ",
     "types": [
       "normal"
     ],
@@ -7326,6 +7560,7 @@
     "dexId": 235,
     "gen": 2,
     "name": "Smeargle",
+    "th": "โดเบิล",
     "types": [
       "normal"
     ],
@@ -7355,6 +7590,7 @@
     "dexId": 236,
     "gen": 2,
     "name": "Tyrogue",
+    "th": "บัลกี",
     "types": [
       "fighting"
     ],
@@ -7386,6 +7622,7 @@
     "dexId": 237,
     "gen": 2,
     "name": "Hitmontop",
+    "th": "คาโพเอลาร์",
     "types": [
       "fighting"
     ],
@@ -7415,6 +7652,7 @@
     "dexId": 238,
     "gen": 2,
     "name": "Smoochum",
+    "th": "มุจูล",
     "types": [
       "ice",
       "psychic"
@@ -7449,6 +7687,7 @@
     "dexId": 239,
     "gen": 2,
     "name": "Elekid",
+    "th": "เอเลคิด",
     "types": [
       "electric"
     ],
@@ -7483,6 +7722,7 @@
     "dexId": 240,
     "gen": 2,
     "name": "Magby",
+    "th": "บูบี",
     "types": [
       "fire"
     ],
@@ -7514,6 +7754,7 @@
     "dexId": 241,
     "gen": 2,
     "name": "Miltank",
+    "th": "มิลแทงค์",
     "types": [
       "normal"
     ],
@@ -7544,6 +7785,7 @@
     "dexId": 242,
     "gen": 2,
     "name": "Blissey",
+    "th": "แฮปปีนาส",
     "types": [
       "normal"
     ],
@@ -7571,6 +7813,7 @@
     "dexId": 243,
     "gen": 2,
     "name": "Raikou",
+    "th": "ไรโค",
     "types": [
       "electric"
     ],
@@ -7600,6 +7843,7 @@
     "dexId": 244,
     "gen": 2,
     "name": "Entei",
+    "th": "เอ็นเต",
     "types": [
       "fire"
     ],
@@ -7629,6 +7873,7 @@
     "dexId": 245,
     "gen": 2,
     "name": "Suicune",
+    "th": "ซุยคูน",
     "types": [
       "water"
     ],
@@ -7658,6 +7903,7 @@
     "dexId": 246,
     "gen": 2,
     "name": "Larvitar",
+    "th": "โยกิราส",
     "types": [
       "rock",
       "ground"
@@ -7689,6 +7935,7 @@
     "dexId": 247,
     "gen": 2,
     "name": "Pupitar",
+    "th": "ซานากิราส",
     "types": [
       "rock",
       "ground"
@@ -7719,6 +7966,7 @@
     "dexId": 248,
     "gen": 2,
     "name": "Tyranitar",
+    "th": "บันกิราส",
     "types": [
       "rock",
       "dark"
@@ -7749,6 +7997,7 @@
     "dexId": 249,
     "gen": 2,
     "name": "Lugia",
+    "th": "ลูเกีย",
     "types": [
       "psychic",
       "flying"
@@ -7779,6 +8028,7 @@
     "dexId": 250,
     "gen": 2,
     "name": "Ho-Oh",
+    "th": "โฮโอ",
     "types": [
       "fire",
       "flying"
@@ -7809,6 +8059,7 @@
     "dexId": 251,
     "gen": 2,
     "name": "Celebi",
+    "th": "เซเลบี",
     "types": [
       "psychic",
       "grass"
@@ -7839,6 +8090,7 @@
     "dexId": 252,
     "gen": 3,
     "name": "Treecko",
+    "th": "คิโมริ",
     "types": [
       "grass"
     ],
@@ -7866,6 +8118,7 @@
     "dexId": 253,
     "gen": 3,
     "name": "Grovyle",
+    "th": "จุปไทล์",
     "types": [
       "grass"
     ],
@@ -7893,6 +8146,7 @@
     "dexId": 254,
     "gen": 3,
     "name": "Sceptile",
+    "th": "จูไคน์",
     "types": [
       "grass"
     ],
@@ -7920,6 +8174,7 @@
     "dexId": 255,
     "gen": 3,
     "name": "Torchic",
+    "th": "อาชาโม",
     "types": [
       "fire"
     ],
@@ -7947,6 +8202,7 @@
     "dexId": 256,
     "gen": 3,
     "name": "Combusken",
+    "th": "วาคาชาโม",
     "types": [
       "fire",
       "fighting"
@@ -7975,6 +8231,7 @@
     "dexId": 257,
     "gen": 3,
     "name": "Blaziken",
+    "th": "บาชาโม",
     "types": [
       "fire",
       "fighting"
@@ -8003,6 +8260,7 @@
     "dexId": 258,
     "gen": 3,
     "name": "Mudkip",
+    "th": "มิซึโกโร",
     "types": [
       "water"
     ],
@@ -8040,6 +8298,7 @@
     "dexId": 259,
     "gen": 3,
     "name": "Marshtomp",
+    "th": "นูมาโคร",
     "types": [
       "water",
       "ground"
@@ -8078,6 +8337,7 @@
     "dexId": 260,
     "gen": 3,
     "name": "Swampert",
+    "th": "ลากลาจ",
     "types": [
       "water",
       "ground"
@@ -8116,6 +8376,7 @@
     "dexId": 261,
     "gen": 3,
     "name": "Poochyena",
+    "th": "โปชิเอนา",
     "types": [
       "dark"
     ],
@@ -8146,6 +8407,7 @@
     "dexId": 262,
     "gen": 3,
     "name": "Mightyena",
+    "th": "กราเอนา",
     "types": [
       "dark"
     ],
@@ -8176,6 +8438,7 @@
     "dexId": 263,
     "gen": 3,
     "name": "Zigzagoon",
+    "th": "จิกุซากุมะ",
     "types": [
       "normal"
     ],
@@ -8204,6 +8467,7 @@
     "dexId": 264,
     "gen": 3,
     "name": "Linoone",
+    "th": "มัสสึกุมะ",
     "types": [
       "normal"
     ],
@@ -8236,6 +8500,7 @@
     "dexId": 265,
     "gen": 3,
     "name": "Wurmple",
+    "th": "เคมุตโสะ",
     "types": [
       "bug"
     ],
@@ -8266,6 +8531,7 @@
     "dexId": 266,
     "gen": 3,
     "name": "Silcoon",
+    "th": "คาราซาลิส",
     "types": [
       "bug"
     ],
@@ -8296,6 +8562,7 @@
     "dexId": 267,
     "gen": 3,
     "name": "Beautifly",
+    "th": "อาเกฮันท์",
     "types": [
       "bug",
       "flying"
@@ -8334,6 +8601,7 @@
     "dexId": 268,
     "gen": 3,
     "name": "Cascoon",
+    "th": "มายูลด์",
     "types": [
       "bug"
     ],
@@ -8364,6 +8632,7 @@
     "dexId": 269,
     "gen": 3,
     "name": "Dustox",
+    "th": "โดคุเคล",
     "types": [
       "bug",
       "poison"
@@ -8394,6 +8663,7 @@
     "dexId": 270,
     "gen": 3,
     "name": "Lotad",
+    "th": "ฮาซึโบ",
     "types": [
       "water",
       "grass"
@@ -8431,6 +8701,7 @@
     "dexId": 271,
     "gen": 3,
     "name": "Lombre",
+    "th": "ฮาซึเบรโร",
     "types": [
       "water",
       "grass"
@@ -8468,6 +8739,7 @@
     "dexId": 272,
     "gen": 3,
     "name": "Ludicolo",
+    "th": "รุนปัปปา",
     "types": [
       "water",
       "grass"
@@ -8504,6 +8776,7 @@
     "dexId": 273,
     "gen": 3,
     "name": "Seedot",
+    "th": "ทาเนโบ",
     "types": [
       "grass"
     ],
@@ -8533,6 +8806,7 @@
     "dexId": 274,
     "gen": 3,
     "name": "Nuzleaf",
+    "th": "โคโนฮานะ",
     "types": [
       "grass",
       "dark"
@@ -8563,6 +8837,7 @@
     "dexId": 275,
     "gen": 3,
     "name": "Shiftry",
+    "th": "ดาเทนกุ",
     "types": [
       "grass",
       "dark"
@@ -8593,6 +8868,7 @@
     "dexId": 276,
     "gen": 3,
     "name": "Taillow",
+    "th": "สึบาเมะ",
     "types": [
       "normal",
       "flying"
@@ -8627,6 +8903,7 @@
     "dexId": 277,
     "gen": 3,
     "name": "Swellow",
+    "th": "โอโอสึบาเมะ",
     "types": [
       "normal",
       "flying"
@@ -8661,6 +8938,7 @@
     "dexId": 278,
     "gen": 3,
     "name": "Wingull",
+    "th": "คาโมเมะ",
     "types": [
       "water",
       "flying"
@@ -8694,6 +8972,7 @@
     "dexId": 279,
     "gen": 3,
     "name": "Pelipper",
+    "th": "เพลิปเปอร์",
     "types": [
       "water",
       "flying"
@@ -8727,6 +9006,7 @@
     "dexId": 280,
     "gen": 3,
     "name": "Ralts",
+    "th": "ราลทซ์",
     "types": [
       "psychic",
       "fairy"
@@ -8762,6 +9042,7 @@
     "dexId": 281,
     "gen": 3,
     "name": "Kirlia",
+    "th": "เคอเรีย",
     "types": [
       "psychic",
       "fairy"
@@ -8798,6 +9079,7 @@
     "dexId": 282,
     "gen": 3,
     "name": "Gardevoir",
+    "th": "เซอไนท์",
     "types": [
       "psychic",
       "fairy"
@@ -8834,6 +9116,7 @@
     "dexId": 283,
     "gen": 3,
     "name": "Surskit",
+    "th": "อาเมทามะ",
     "types": [
       "bug",
       "water"
@@ -8864,6 +9147,7 @@
     "dexId": 284,
     "gen": 3,
     "name": "Masquerain",
+    "th": "อาเมมอธ",
     "types": [
       "bug",
       "flying"
@@ -8894,6 +9178,7 @@
     "dexId": 285,
     "gen": 3,
     "name": "Shroomish",
+    "th": "คิโนโคโค",
     "types": [
       "grass"
     ],
@@ -8924,6 +9209,7 @@
     "dexId": 286,
     "gen": 3,
     "name": "Breloom",
+    "th": "คิโนกัซซา",
     "types": [
       "grass",
       "fighting"
@@ -8955,6 +9241,7 @@
     "dexId": 287,
     "gen": 3,
     "name": "Slakoth",
+    "th": "นามาเคโร",
     "types": [
       "normal"
     ],
@@ -8984,6 +9271,7 @@
     "dexId": 288,
     "gen": 3,
     "name": "Vigoroth",
+    "th": "ยารุคิโมโนะ",
     "types": [
       "normal"
     ],
@@ -9013,6 +9301,7 @@
     "dexId": 289,
     "gen": 3,
     "name": "Slaking",
+    "th": "เค็คคิง",
     "types": [
       "normal"
     ],
@@ -9042,6 +9331,7 @@
     "dexId": 290,
     "gen": 3,
     "name": "Nincada",
+    "th": "สึจินิน",
     "types": [
       "bug",
       "ground"
@@ -9075,6 +9365,7 @@
     "dexId": 291,
     "gen": 3,
     "name": "Ninjask",
+    "th": "เท็คคานิน",
     "types": [
       "bug",
       "flying"
@@ -9111,6 +9402,7 @@
     "dexId": 292,
     "gen": 3,
     "name": "Shedinja",
+    "th": "นูเคนิน",
     "types": [
       "bug",
       "ghost"
@@ -9147,6 +9439,7 @@
     "dexId": 293,
     "gen": 3,
     "name": "Whismur",
+    "th": "โกเนียวเนียว",
     "types": [
       "normal"
     ],
@@ -9174,6 +9467,7 @@
     "dexId": 294,
     "gen": 3,
     "name": "Loudred",
+    "th": "โดกอม",
     "types": [
       "normal"
     ],
@@ -9201,6 +9495,7 @@
     "dexId": 295,
     "gen": 3,
     "name": "Exploud",
+    "th": "บาคุองก์",
     "types": [
       "normal"
     ],
@@ -9228,6 +9523,7 @@
     "dexId": 296,
     "gen": 3,
     "name": "Makuhita",
+    "th": "มาคุโนชิตะ",
     "types": [
       "fighting"
     ],
@@ -9261,6 +9557,7 @@
     "dexId": 297,
     "gen": 3,
     "name": "Hariyama",
+    "th": "ฮาริเทยามะ",
     "types": [
       "fighting"
     ],
@@ -9294,6 +9591,7 @@
     "dexId": 298,
     "gen": 3,
     "name": "Azurill",
+    "th": "รูริริ",
     "types": [
       "normal",
       "fairy"
@@ -9324,6 +9622,7 @@
     "dexId": 299,
     "gen": 3,
     "name": "Nosepass",
+    "th": "โนซพาส",
     "types": [
       "rock"
     ],
@@ -9354,6 +9653,7 @@
     "dexId": 300,
     "gen": 3,
     "name": "Skitty",
+    "th": "เอเนโค",
     "types": [
       "normal"
     ],
@@ -9387,6 +9687,7 @@
     "dexId": 301,
     "gen": 3,
     "name": "Delcatty",
+    "th": "เอเนโคโรโระ",
     "types": [
       "normal"
     ],
@@ -9420,6 +9721,7 @@
     "dexId": 302,
     "gen": 3,
     "name": "Sableye",
+    "th": "ยามิรามิ",
     "types": [
       "dark",
       "ghost"
@@ -9448,6 +9750,7 @@
     "dexId": 303,
     "gen": 3,
     "name": "Mawile",
+    "th": "คูชีท",
     "types": [
       "steel",
       "fairy"
@@ -9476,6 +9779,7 @@
     "dexId": 304,
     "gen": 3,
     "name": "Aron",
+    "th": "โคโคโดรา",
     "types": [
       "steel",
       "rock"
@@ -9510,6 +9814,7 @@
     "dexId": 305,
     "gen": 3,
     "name": "Lairon",
+    "th": "โคโดรา",
     "types": [
       "steel",
       "rock"
@@ -9544,6 +9849,7 @@
     "dexId": 306,
     "gen": 3,
     "name": "Aggron",
+    "th": "บอสโกโดรา",
     "types": [
       "steel",
       "rock"
@@ -9578,6 +9884,7 @@
     "dexId": 307,
     "gen": 3,
     "name": "Meditite",
+    "th": "อาซานัน",
     "types": [
       "fighting",
       "psychic"
@@ -9609,6 +9916,7 @@
     "dexId": 308,
     "gen": 3,
     "name": "Medicham",
+    "th": "ชาเรม",
     "types": [
       "fighting",
       "psychic"
@@ -9640,6 +9948,7 @@
     "dexId": 309,
     "gen": 3,
     "name": "Electrike",
+    "th": "ราคุไร",
     "types": [
       "electric"
     ],
@@ -9673,6 +9982,7 @@
     "dexId": 310,
     "gen": 3,
     "name": "Manectric",
+    "th": "ไลโวลต์",
     "types": [
       "electric"
     ],
@@ -9706,6 +10016,7 @@
     "dexId": 311,
     "gen": 3,
     "name": "Plusle",
+    "th": "พราเซิล",
     "types": [
       "electric"
     ],
@@ -9736,6 +10047,7 @@
     "dexId": 312,
     "gen": 3,
     "name": "Minun",
+    "th": "ไมนัน",
     "types": [
       "electric"
     ],
@@ -9766,6 +10078,7 @@
     "dexId": 313,
     "gen": 3,
     "name": "Volbeat",
+    "th": "บารูบีท",
     "types": [
       "bug"
     ],
@@ -9799,6 +10112,7 @@
     "dexId": 314,
     "gen": 3,
     "name": "Illumise",
+    "th": "อิลูมิเซะ",
     "types": [
       "bug"
     ],
@@ -9832,6 +10146,7 @@
     "dexId": 315,
     "gen": 3,
     "name": "Roselia",
+    "th": "โรเซเลีย",
     "types": [
       "grass",
       "poison"
@@ -9863,6 +10178,7 @@
     "dexId": 316,
     "gen": 3,
     "name": "Gulpin",
+    "th": "โกคูลิน",
     "types": [
       "poison"
     ],
@@ -9891,6 +10207,7 @@
     "dexId": 317,
     "gen": 3,
     "name": "Swalot",
+    "th": "มารุโนม",
     "types": [
       "poison"
     ],
@@ -9919,6 +10236,7 @@
     "dexId": 318,
     "gen": 3,
     "name": "Carvanha",
+    "th": "คิบาเนีย",
     "types": [
       "water",
       "dark"
@@ -9951,6 +10269,7 @@
     "dexId": 319,
     "gen": 3,
     "name": "Sharpedo",
+    "th": "ซาเมฮาเดอร์",
     "types": [
       "water",
       "dark"
@@ -9981,6 +10300,7 @@
     "dexId": 320,
     "gen": 3,
     "name": "Wailmer",
+    "th": "เวลโกะ",
     "types": [
       "water"
     ],
@@ -10012,6 +10332,7 @@
     "dexId": 321,
     "gen": 3,
     "name": "Wailord",
+    "th": "เวลโอ",
     "types": [
       "water"
     ],
@@ -10043,6 +10364,7 @@
     "dexId": 322,
     "gen": 3,
     "name": "Numel",
+    "th": "ดอนเมล",
     "types": [
       "fire",
       "ground"
@@ -10072,6 +10394,7 @@
     "dexId": 323,
     "gen": 3,
     "name": "Camerupt",
+    "th": "บาคูดา",
     "types": [
       "fire",
       "ground"
@@ -10101,6 +10424,7 @@
     "dexId": 324,
     "gen": 3,
     "name": "Torkoal",
+    "th": "โคทอยซ์",
     "types": [
       "fire"
     ],
@@ -10131,6 +10455,7 @@
     "dexId": 325,
     "gen": 3,
     "name": "Spoink",
+    "th": "บาเนบู",
     "types": [
       "psychic"
     ],
@@ -10161,6 +10486,7 @@
     "dexId": 326,
     "gen": 3,
     "name": "Grumpig",
+    "th": "บูพิก",
     "types": [
       "psychic"
     ],
@@ -10191,6 +10517,7 @@
     "dexId": 327,
     "gen": 3,
     "name": "Spinda",
+    "th": "พัทชีล",
     "types": [
       "normal"
     ],
@@ -10220,6 +10547,7 @@
     "dexId": 328,
     "gen": 3,
     "name": "Trapinch",
+    "th": "นัคครา",
     "types": [
       "ground"
     ],
@@ -10249,6 +10577,7 @@
     "dexId": 329,
     "gen": 3,
     "name": "Vibrava",
+    "th": "วิบราวา",
     "types": [
       "ground",
       "dragon"
@@ -10279,6 +10608,7 @@
     "dexId": 330,
     "gen": 3,
     "name": "Flygon",
+    "th": "ฟลายกอน",
     "types": [
       "ground",
       "dragon"
@@ -10309,6 +10639,7 @@
     "dexId": 331,
     "gen": 3,
     "name": "Cacnea",
+    "th": "ซาโบเนีย",
     "types": [
       "grass"
     ],
@@ -10337,6 +10668,7 @@
     "dexId": 332,
     "gen": 3,
     "name": "Cacturne",
+    "th": "น็อคทัส",
     "types": [
       "grass",
       "dark"
@@ -10366,6 +10698,7 @@
     "dexId": 333,
     "gen": 3,
     "name": "Swablu",
+    "th": "ทิลท์โท",
     "types": [
       "normal",
       "flying"
@@ -10398,6 +10731,7 @@
     "dexId": 334,
     "gen": 3,
     "name": "Altaria",
+    "th": "ทิลทาลิส",
     "types": [
       "dragon",
       "flying"
@@ -10430,6 +10764,7 @@
     "dexId": 335,
     "gen": 3,
     "name": "Zangoose",
+    "th": "แซงกูส",
     "types": [
       "normal"
     ],
@@ -10457,6 +10792,7 @@
     "dexId": 336,
     "gen": 3,
     "name": "Seviper",
+    "th": "ฮาบูเนค",
     "types": [
       "poison"
     ],
@@ -10485,6 +10821,7 @@
     "dexId": 337,
     "gen": 3,
     "name": "Lunatone",
+    "th": "ลูนาโทน",
     "types": [
       "rock",
       "psychic"
@@ -10521,6 +10858,7 @@
     "dexId": 338,
     "gen": 3,
     "name": "Solrock",
+    "th": "โซลร็อก",
     "types": [
       "rock",
       "psychic"
@@ -10557,6 +10895,7 @@
     "dexId": 339,
     "gen": 3,
     "name": "Barboach",
+    "th": "โดโจทช์",
     "types": [
       "water",
       "ground"
@@ -10592,6 +10931,7 @@
     "dexId": 340,
     "gen": 3,
     "name": "Whiscash",
+    "th": "นามาซูน",
     "types": [
       "water",
       "ground"
@@ -10627,6 +10967,7 @@
     "dexId": 341,
     "gen": 3,
     "name": "Corphish",
+    "th": "เฮกานิ",
     "types": [
       "water"
     ],
@@ -10663,6 +11004,7 @@
     "dexId": 342,
     "gen": 3,
     "name": "Crawdaunt",
+    "th": "ชิซาริเกอร์",
     "types": [
       "water",
       "dark"
@@ -10700,6 +11042,7 @@
     "dexId": 343,
     "gen": 3,
     "name": "Baltoy",
+    "th": "ยาจิลอน",
     "types": [
       "ground",
       "psychic"
@@ -10729,6 +11072,7 @@
     "dexId": 344,
     "gen": 3,
     "name": "Claydol",
+    "th": "เนนดอลล์",
     "types": [
       "ground",
       "psychic"
@@ -10758,6 +11102,7 @@
     "dexId": 345,
     "gen": 3,
     "name": "Lileep",
+    "th": "ลิลีลา",
     "types": [
       "rock",
       "grass"
@@ -10786,6 +11131,7 @@
     "dexId": 346,
     "gen": 3,
     "name": "Cradily",
+    "th": "ยูเรเดิล",
     "types": [
       "rock",
       "grass"
@@ -10814,6 +11160,7 @@
     "dexId": 347,
     "gen": 3,
     "name": "Anorith",
+    "th": "อน็อปธ์",
     "types": [
       "rock",
       "bug"
@@ -10851,6 +11198,7 @@
     "dexId": 348,
     "gen": 3,
     "name": "Armaldo",
+    "th": "อามัลโด",
     "types": [
       "rock",
       "bug"
@@ -10879,6 +11227,7 @@
     "dexId": 349,
     "gen": 3,
     "name": "Feebas",
+    "th": "ฮินบาส",
     "types": [
       "water"
     ],
@@ -10908,6 +11257,7 @@
     "dexId": 350,
     "gen": 3,
     "name": "Milotic",
+    "th": "มิโลคารอส",
     "types": [
       "water"
     ],
@@ -10937,6 +11287,7 @@
     "dexId": 351,
     "gen": 3,
     "name": "Castform",
+    "th": "โปวาลุน",
     "types": [
       "normal"
     ],
@@ -10978,6 +11329,7 @@
     "dexId": 352,
     "gen": 3,
     "name": "Kecleon",
+    "th": "คาคุเลียน",
     "types": [
       "normal"
     ],
@@ -11007,6 +11359,7 @@
     "dexId": 353,
     "gen": 3,
     "name": "Shuppet",
+    "th": "คาเงะโบสึ",
     "types": [
       "ghost"
     ],
@@ -11037,6 +11390,7 @@
     "dexId": 354,
     "gen": 3,
     "name": "Banette",
+    "th": "จุปเป็ตตะ",
     "types": [
       "ghost"
     ],
@@ -11065,6 +11419,7 @@
     "dexId": 355,
     "gen": 3,
     "name": "Duskull",
+    "th": "โยมาวารุ",
     "types": [
       "ghost"
     ],
@@ -11095,6 +11450,7 @@
     "dexId": 356,
     "gen": 3,
     "name": "Dusclops",
+    "th": "ซามาโยรุ",
     "types": [
       "ghost"
     ],
@@ -11125,6 +11481,7 @@
     "dexId": 357,
     "gen": 3,
     "name": "Tropius",
+    "th": "โทรพิอุส",
     "types": [
       "grass",
       "flying"
@@ -11157,6 +11514,7 @@
     "dexId": 358,
     "gen": 3,
     "name": "Chimecho",
+    "th": "ชิรีน",
     "types": [
       "psychic"
     ],
@@ -11194,6 +11552,7 @@
     "dexId": 359,
     "gen": 3,
     "name": "Absol",
+    "th": "แอบโซล",
     "types": [
       "dark"
     ],
@@ -11231,6 +11590,7 @@
     "dexId": 360,
     "gen": 3,
     "name": "Wynaut",
+    "th": "โซนาโนะ",
     "types": [
       "psychic"
     ],
@@ -11259,6 +11619,7 @@
     "dexId": 361,
     "gen": 3,
     "name": "Snorunt",
+    "th": "ยูกิวาราชิ",
     "types": [
       "ice"
     ],
@@ -11291,6 +11652,7 @@
     "dexId": 362,
     "gen": 3,
     "name": "Glalie",
+    "th": "โอนิโกริ",
     "types": [
       "ice"
     ],
@@ -11325,6 +11687,7 @@
     "dexId": 363,
     "gen": 3,
     "name": "Spheal",
+    "th": "ทามาซาราชิ",
     "types": [
       "ice",
       "water"
@@ -11357,6 +11720,7 @@
     "dexId": 364,
     "gen": 3,
     "name": "Sealeo",
+    "th": "โทดอกเกลอร์",
     "types": [
       "ice",
       "water"
@@ -11389,6 +11753,7 @@
     "dexId": 365,
     "gen": 3,
     "name": "Walrein",
+    "th": "โทโดเซรุกา",
     "types": [
       "ice",
       "water"
@@ -11421,6 +11786,7 @@
     "dexId": 366,
     "gen": 3,
     "name": "Clamperl",
+    "th": "ปาลูลุ",
     "types": [
       "water"
     ],
@@ -11457,6 +11823,7 @@
     "dexId": 367,
     "gen": 3,
     "name": "Huntail",
+    "th": "ฮันเทล",
     "types": [
       "water"
     ],
@@ -11493,6 +11860,7 @@
     "dexId": 368,
     "gen": 3,
     "name": "Gorebyss",
+    "th": "ซาคุราบิส",
     "types": [
       "water"
     ],
@@ -11529,6 +11897,7 @@
     "dexId": 369,
     "gen": 3,
     "name": "Relicanth",
+    "th": "จีแลนซ์",
     "types": [
       "water",
       "rock"
@@ -11564,6 +11933,7 @@
     "dexId": 370,
     "gen": 3,
     "name": "Luvdisc",
+    "th": "เลิฟคัส",
     "types": [
       "water"
     ],
@@ -11594,6 +11964,7 @@
     "dexId": 371,
     "gen": 3,
     "name": "Bagon",
+    "th": "ทัทซึเบ",
     "types": [
       "dragon"
     ],
@@ -11625,6 +11996,7 @@
     "dexId": 372,
     "gen": 3,
     "name": "Shelgon",
+    "th": "โคโมรู",
     "types": [
       "dragon"
     ],
@@ -11652,6 +12024,7 @@
     "dexId": 373,
     "gen": 3,
     "name": "Salamence",
+    "th": "โบมันเดอร์",
     "types": [
       "dragon",
       "flying"
@@ -11681,6 +12054,7 @@
     "dexId": 374,
     "gen": 3,
     "name": "Beldum",
+    "th": "ดันบัล",
     "types": [
       "steel",
       "psychic"
@@ -11713,6 +12087,7 @@
     "dexId": 375,
     "gen": 3,
     "name": "Metang",
+    "th": "เมแทงก์",
     "types": [
       "steel",
       "psychic"
@@ -11745,6 +12120,7 @@
     "dexId": 376,
     "gen": 3,
     "name": "Metagross",
+    "th": "เมทากรอส",
     "types": [
       "steel",
       "psychic"
@@ -11777,6 +12153,7 @@
     "dexId": 377,
     "gen": 3,
     "name": "Regirock",
+    "th": "เรจิร็อก",
     "types": [
       "rock"
     ],
@@ -11806,6 +12183,7 @@
     "dexId": 378,
     "gen": 3,
     "name": "Regice",
+    "th": "เรจิไอซ์",
     "types": [
       "ice"
     ],
@@ -11835,6 +12213,7 @@
     "dexId": 379,
     "gen": 3,
     "name": "Registeel",
+    "th": "เรจิสตีล",
     "types": [
       "steel"
     ],
@@ -11864,6 +12243,7 @@
     "dexId": 380,
     "gen": 3,
     "name": "Latias",
+    "th": "ลาทิอาส",
     "types": [
       "dragon",
       "psychic"
@@ -11894,6 +12274,7 @@
     "dexId": 381,
     "gen": 3,
     "name": "Latios",
+    "th": "ลาทิโอส",
     "types": [
       "dragon",
       "psychic"
@@ -11924,6 +12305,7 @@
     "dexId": 382,
     "gen": 3,
     "name": "Kyogre",
+    "th": "ไคออกา",
     "types": [
       "water"
     ],
@@ -11954,6 +12336,7 @@
     "dexId": 383,
     "gen": 3,
     "name": "Groudon",
+    "th": "กราดอน",
     "types": [
       "ground"
     ],
@@ -11983,6 +12366,7 @@
     "dexId": 384,
     "gen": 3,
     "name": "Rayquaza",
+    "th": "เร็คควอซา",
     "types": [
       "dragon",
       "flying"
@@ -12013,6 +12397,7 @@
     "dexId": 385,
     "gen": 3,
     "name": "Jirachi",
+    "th": "จิราชิ",
     "types": [
       "steel",
       "psychic"
@@ -12044,6 +12429,7 @@
     "dexId": 386,
     "gen": 3,
     "name": "Deoxys",
+    "th": "ดีอ็อกซิส",
     "types": [
       "psychic"
     ],
@@ -12073,6 +12459,7 @@
     "dexId": 387,
     "gen": 4,
     "name": "Turtwig",
+    "th": "นาเอเติล",
     "types": [
       "grass"
     ],
@@ -12102,6 +12489,7 @@
     "dexId": 388,
     "gen": 4,
     "name": "Grotle",
+    "th": "ฮายาชิกาเมะ",
     "types": [
       "grass"
     ],
@@ -12131,6 +12519,7 @@
     "dexId": 389,
     "gen": 4,
     "name": "Torterra",
+    "th": "โดไดโทส",
     "types": [
       "grass",
       "ground"
@@ -12161,6 +12550,7 @@
     "dexId": 390,
     "gen": 4,
     "name": "Chimchar",
+    "th": "ฮิโกซารุ",
     "types": [
       "fire"
     ],
@@ -12194,6 +12584,7 @@
     "dexId": 391,
     "gen": 4,
     "name": "Monferno",
+    "th": "โมคาซารุ",
     "types": [
       "fire",
       "fighting"
@@ -12228,6 +12619,7 @@
     "dexId": 392,
     "gen": 4,
     "name": "Infernape",
+    "th": "โกคาซารุ",
     "types": [
       "fire",
       "fighting"
@@ -12259,6 +12651,7 @@
     "dexId": 393,
     "gen": 4,
     "name": "Piplup",
+    "th": "โพจจามะ",
     "types": [
       "water"
     ],
@@ -12290,6 +12683,7 @@
     "dexId": 394,
     "gen": 4,
     "name": "Prinplup",
+    "th": "โพจไทชิ",
     "types": [
       "water"
     ],
@@ -12321,6 +12715,7 @@
     "dexId": 395,
     "gen": 4,
     "name": "Empoleon",
+    "th": "เอ็มเพลท์",
     "types": [
       "water",
       "steel"
@@ -12353,6 +12748,7 @@
     "dexId": 396,
     "gen": 4,
     "name": "Starly",
+    "th": "มุคคูรุ",
     "types": [
       "normal",
       "flying"
@@ -12387,6 +12783,7 @@
     "dexId": 397,
     "gen": 4,
     "name": "Staravia",
+    "th": "มุคูเบิร์ด",
     "types": [
       "normal",
       "flying"
@@ -12421,6 +12818,7 @@
     "dexId": 398,
     "gen": 4,
     "name": "Staraptor",
+    "th": "มุคูฮอว์ก",
     "types": [
       "normal",
       "flying"
@@ -12455,6 +12853,7 @@
     "dexId": 399,
     "gen": 4,
     "name": "Bidoof",
+    "th": "บิปปา",
     "types": [
       "normal"
     ],
@@ -12490,6 +12889,7 @@
     "dexId": 400,
     "gen": 4,
     "name": "Bibarel",
+    "th": "บีดารุ",
     "types": [
       "normal",
       "water"
@@ -12526,6 +12926,7 @@
     "dexId": 401,
     "gen": 4,
     "name": "Kricketot",
+    "th": "โคโรโบชิ",
     "types": [
       "bug"
     ],
@@ -12560,6 +12961,7 @@
     "dexId": 402,
     "gen": 4,
     "name": "Kricketune",
+    "th": "โคโรท็อก",
     "types": [
       "bug"
     ],
@@ -12594,6 +12996,7 @@
     "dexId": 403,
     "gen": 4,
     "name": "Shinx",
+    "th": "โคลิงก์",
     "types": [
       "electric"
     ],
@@ -12625,6 +13028,7 @@
     "dexId": 404,
     "gen": 4,
     "name": "Luxio",
+    "th": "ลุคซิโอ",
     "types": [
       "electric"
     ],
@@ -12656,6 +13060,7 @@
     "dexId": 405,
     "gen": 4,
     "name": "Luxray",
+    "th": "เร็นโทรา",
     "types": [
       "electric"
     ],
@@ -12687,6 +13092,7 @@
     "dexId": 406,
     "gen": 4,
     "name": "Budew",
+    "th": "ซึโบมี",
     "types": [
       "grass",
       "poison"
@@ -12720,6 +13126,7 @@
     "dexId": 407,
     "gen": 4,
     "name": "Roserade",
+    "th": "โรสเรด",
     "types": [
       "grass",
       "poison"
@@ -12753,6 +13160,7 @@
     "dexId": 408,
     "gen": 4,
     "name": "Cranidos",
+    "th": "ซึไกโดส",
     "types": [
       "rock"
     ],
@@ -12786,6 +13194,7 @@
     "dexId": 409,
     "gen": 4,
     "name": "Rampardos",
+    "th": "แรมพาร์ด",
     "types": [
       "rock"
     ],
@@ -12813,6 +13222,7 @@
     "dexId": 410,
     "gen": 4,
     "name": "Shieldon",
+    "th": "ทาเทท็อปส์",
     "types": [
       "rock",
       "steel"
@@ -12848,6 +13258,7 @@
     "dexId": 411,
     "gen": 4,
     "name": "Bastiodon",
+    "th": "โทริเด็ปส์",
     "types": [
       "rock",
       "steel"
@@ -12876,6 +13287,7 @@
     "dexId": 412,
     "gen": 4,
     "name": "Burmy",
+    "th": "มิโนมุจจิ",
     "types": [
       "bug"
     ],
@@ -12912,6 +13324,7 @@
     "dexId": 413,
     "gen": 4,
     "name": "Wormadam",
+    "th": "มิโนมาดาม",
     "types": [
       "bug",
       "grass"
@@ -12949,6 +13362,7 @@
     "dexId": 414,
     "gen": 4,
     "name": "Mothim",
+    "th": "กาเมล",
     "types": [
       "bug",
       "flying"
@@ -12981,6 +13395,7 @@
     "dexId": 415,
     "gen": 4,
     "name": "Combee",
+    "th": "มิทซึฮันนี",
     "types": [
       "bug",
       "flying"
@@ -13018,6 +13433,7 @@
     "dexId": 416,
     "gen": 4,
     "name": "Vespiquen",
+    "th": "บีควิน",
     "types": [
       "bug",
       "flying"
@@ -13055,6 +13471,7 @@
     "dexId": 417,
     "gen": 4,
     "name": "Pachirisu",
+    "th": "พาจิริซึ",
     "types": [
       "electric"
     ],
@@ -13087,6 +13504,7 @@
     "dexId": 418,
     "gen": 4,
     "name": "Buizel",
+    "th": "บุยเซล",
     "types": [
       "water"
     ],
@@ -13126,6 +13544,7 @@
     "dexId": 419,
     "gen": 4,
     "name": "Floatzel",
+    "th": "โฟลเซล",
     "types": [
       "water"
     ],
@@ -13165,6 +13584,7 @@
     "dexId": 420,
     "gen": 4,
     "name": "Cherubi",
+    "th": "เชอรินโบ",
     "types": [
       "grass"
     ],
@@ -13200,6 +13620,7 @@
     "dexId": 421,
     "gen": 4,
     "name": "Cherrim",
+    "th": "เชอริม",
     "types": [
       "grass"
     ],
@@ -13235,6 +13656,7 @@
     "dexId": 422,
     "gen": 4,
     "name": "Shellos",
+    "th": "คารานะคูชิ",
     "types": [
       "water"
     ],
@@ -13271,6 +13693,7 @@
     "dexId": 423,
     "gen": 4,
     "name": "Gastrodon",
+    "th": "ไทรโทดอน",
     "types": [
       "water",
       "ground"
@@ -13308,6 +13731,7 @@
     "dexId": 424,
     "gen": 4,
     "name": "Ambipom",
+    "th": "เอเทโบธ",
     "types": [
       "normal"
     ],
@@ -13337,6 +13761,7 @@
     "dexId": 425,
     "gen": 4,
     "name": "Drifloon",
+    "th": "ฟูวันเต",
     "types": [
       "ghost",
       "flying"
@@ -13375,6 +13800,7 @@
     "dexId": 426,
     "gen": 4,
     "name": "Drifblim",
+    "th": "ฟูวาไรด์",
     "types": [
       "ghost",
       "flying"
@@ -13413,6 +13839,7 @@
     "dexId": 427,
     "gen": 4,
     "name": "Buneary",
+    "th": "มิมิโรล",
     "types": [
       "normal"
     ],
@@ -13450,6 +13877,7 @@
     "dexId": 428,
     "gen": 4,
     "name": "Lopunny",
+    "th": "มิมิล็อป",
     "types": [
       "normal"
     ],
@@ -13487,6 +13915,7 @@
     "dexId": 429,
     "gen": 4,
     "name": "Mismagius",
+    "th": "มูมาจิ",
     "types": [
       "ghost"
     ],
@@ -13519,6 +13948,7 @@
     "dexId": 430,
     "gen": 4,
     "name": "Honchkrow",
+    "th": "ดอนคาราซึ",
     "types": [
       "dark",
       "flying"
@@ -13551,6 +13981,7 @@
     "dexId": 431,
     "gen": 4,
     "name": "Glameow",
+    "th": "เนียรุมา",
     "types": [
       "normal"
     ],
@@ -13588,6 +14019,7 @@
     "dexId": 432,
     "gen": 4,
     "name": "Purugly",
+    "th": "บูเนียตโตะ",
     "types": [
       "normal"
     ],
@@ -13625,6 +14057,7 @@
     "dexId": 433,
     "gen": 4,
     "name": "Chingling",
+    "th": "ลีชาน",
     "types": [
       "psychic"
     ],
@@ -13663,6 +14096,7 @@
     "dexId": 434,
     "gen": 4,
     "name": "Stunky",
+    "th": "สกังพู",
     "types": [
       "poison",
       "dark"
@@ -13694,6 +14128,7 @@
     "dexId": 435,
     "gen": 4,
     "name": "Skuntank",
+    "th": "สกาแทงค์",
     "types": [
       "poison",
       "dark"
@@ -13725,6 +14160,7 @@
     "dexId": 436,
     "gen": 4,
     "name": "Bronzor",
+    "th": "โดมิเรอร์",
     "types": [
       "steel",
       "psychic"
@@ -13761,6 +14197,7 @@
     "dexId": 437,
     "gen": 4,
     "name": "Bronzong",
+    "th": "โดทาคุน",
     "types": [
       "steel",
       "psychic"
@@ -13797,6 +14234,7 @@
     "dexId": 438,
     "gen": 4,
     "name": "Bonsly",
+    "th": "อุโซฮาจิ",
     "types": [
       "rock"
     ],
@@ -13830,6 +14268,7 @@
     "dexId": 439,
     "gen": 4,
     "name": "Mime Jr.",
+    "th": "มาเนเน",
     "types": [
       "psychic",
       "fairy"
@@ -13864,6 +14303,7 @@
     "dexId": 440,
     "gen": 4,
     "name": "Happiny",
+    "th": "พินพูคุ",
     "types": [
       "normal"
     ],
@@ -13893,6 +14333,7 @@
     "dexId": 441,
     "gen": 4,
     "name": "Chatot",
+    "th": "เพแรป",
     "types": [
       "normal",
       "flying"
@@ -13925,6 +14366,7 @@
     "dexId": 442,
     "gen": 4,
     "name": "Spiritomb",
+    "th": "มิคารูเกะ",
     "types": [
       "ghost",
       "dark"
@@ -13957,6 +14399,7 @@
     "dexId": 443,
     "gen": 4,
     "name": "Gible",
+    "th": "ฟุคามารุ",
     "types": [
       "dragon",
       "ground"
@@ -13992,6 +14435,7 @@
     "dexId": 444,
     "gen": 4,
     "name": "Gabite",
+    "th": "กาไบต์",
     "types": [
       "dragon",
       "ground"
@@ -14027,6 +14471,7 @@
     "dexId": 445,
     "gen": 4,
     "name": "Garchomp",
+    "th": "กาเบรียส",
     "types": [
       "dragon",
       "ground"
@@ -14062,6 +14507,7 @@
     "dexId": 446,
     "gen": 4,
     "name": "Munchlax",
+    "th": "กอนเบะ",
     "types": [
       "normal"
     ],
@@ -14093,6 +14539,7 @@
     "dexId": 447,
     "gen": 4,
     "name": "Riolu",
+    "th": "ริโอลุ",
     "types": [
       "fighting"
     ],
@@ -14125,6 +14572,7 @@
     "dexId": 448,
     "gen": 4,
     "name": "Lucario",
+    "th": "ลูคาริโอ",
     "types": [
       "fighting",
       "steel"
@@ -14158,6 +14606,7 @@
     "dexId": 449,
     "gen": 4,
     "name": "Hippopotas",
+    "th": "ฮิปโปโปตัส",
     "types": [
       "ground"
     ],
@@ -14187,6 +14636,7 @@
     "dexId": 450,
     "gen": 4,
     "name": "Hippowdon",
+    "th": "คาบัลดอน",
     "types": [
       "ground"
     ],
@@ -14216,6 +14666,7 @@
     "dexId": 451,
     "gen": 4,
     "name": "Skorupi",
+    "th": "สกอร์ปี",
     "types": [
       "poison",
       "bug"
@@ -14249,6 +14700,7 @@
     "dexId": 452,
     "gen": 4,
     "name": "Drapion",
+    "th": "โดราเปียน",
     "types": [
       "poison",
       "dark"
@@ -14282,6 +14734,7 @@
     "dexId": 453,
     "gen": 4,
     "name": "Croagunk",
+    "th": "กูเรกกรู",
     "types": [
       "poison",
       "fighting"
@@ -14316,6 +14769,7 @@
     "dexId": 454,
     "gen": 4,
     "name": "Toxicroak",
+    "th": "โดคูร็อก",
     "types": [
       "poison",
       "fighting"
@@ -14348,6 +14802,7 @@
     "dexId": 455,
     "gen": 4,
     "name": "Carnivine",
+    "th": "มัสคิปปา",
     "types": [
       "grass"
     ],
@@ -14378,6 +14833,7 @@
     "dexId": 456,
     "gen": 4,
     "name": "Finneon",
+    "th": "เคโคโอ",
     "types": [
       "water"
     ],
@@ -14411,6 +14867,7 @@
     "dexId": 457,
     "gen": 4,
     "name": "Lumineon",
+    "th": "เนโอแลนท์",
     "types": [
       "water"
     ],
@@ -14443,6 +14900,7 @@
     "dexId": 458,
     "gen": 4,
     "name": "Mantyke",
+    "th": "ทาแมนทา",
     "types": [
       "water",
       "flying"
@@ -14475,6 +14933,7 @@
     "dexId": 459,
     "gen": 4,
     "name": "Snover",
+    "th": "ยูกิคาบูริ",
     "types": [
       "grass",
       "ice"
@@ -14503,6 +14962,7 @@
     "dexId": 460,
     "gen": 4,
     "name": "Abomasnow",
+    "th": "ยูกิโนะโอ",
     "types": [
       "grass",
       "ice"
@@ -14531,6 +14991,7 @@
     "dexId": 461,
     "gen": 4,
     "name": "Weavile",
+    "th": "มานิวลา",
     "types": [
       "dark",
       "ice"
@@ -14564,6 +15025,7 @@
     "dexId": 462,
     "gen": 4,
     "name": "Magnezone",
+    "th": "จิบะคอยล์",
     "types": [
       "electric",
       "steel"
@@ -14595,6 +15057,7 @@
     "dexId": 463,
     "gen": 4,
     "name": "Lickilicky",
+    "th": "เบโรเบลท์",
     "types": [
       "normal"
     ],
@@ -14624,6 +15087,7 @@
     "dexId": 464,
     "gen": 4,
     "name": "Rhyperior",
+    "th": "โดไซดอน",
     "types": [
       "ground",
       "rock"
@@ -14655,6 +15119,7 @@
     "dexId": 465,
     "gen": 4,
     "name": "Tangrowth",
+    "th": "โมจัมโบ",
     "types": [
       "grass"
     ],
@@ -14686,6 +15151,7 @@
     "dexId": 466,
     "gen": 4,
     "name": "Electivire",
+    "th": "เอเลคิเบิล",
     "types": [
       "electric"
     ],
@@ -14719,6 +15185,7 @@
     "dexId": 467,
     "gen": 4,
     "name": "Magmortar",
+    "th": "บูเบิร์น",
     "types": [
       "fire"
     ],
@@ -14753,6 +15220,7 @@
     "dexId": 468,
     "gen": 4,
     "name": "Togekiss",
+    "th": "โทเกคิส",
     "types": [
       "fairy",
       "flying"
@@ -14785,6 +15253,7 @@
     "dexId": 469,
     "gen": 4,
     "name": "Yanmega",
+    "th": "เมกะยันมา",
     "types": [
       "bug",
       "flying"
@@ -14820,6 +15289,7 @@
     "dexId": 470,
     "gen": 4,
     "name": "Leafeon",
+    "th": "ลีเฟีย",
     "types": [
       "grass"
     ],
@@ -14851,6 +15321,7 @@
     "dexId": 471,
     "gen": 4,
     "name": "Glaceon",
+    "th": "กราเซีย",
     "types": [
       "ice"
     ],
@@ -14886,6 +15357,7 @@
     "dexId": 472,
     "gen": 4,
     "name": "Gliscor",
+    "th": "ไกลออน",
     "types": [
       "ground",
       "flying"
@@ -14919,6 +15391,7 @@
     "dexId": 473,
     "gen": 4,
     "name": "Mamoswine",
+    "th": "แมมมู",
     "types": [
       "ice",
       "ground"
@@ -14950,6 +15423,7 @@
     "dexId": 474,
     "gen": 4,
     "name": "Porygon-Z",
+    "th": "โพรีกอน-แซด",
     "types": [
       "normal"
     ],
@@ -14977,6 +15451,7 @@
     "dexId": 475,
     "gen": 4,
     "name": "Gallade",
+    "th": "เอรูเรโด",
     "types": [
       "psychic",
       "fighting"
@@ -15009,6 +15484,7 @@
     "dexId": 476,
     "gen": 4,
     "name": "Probopass",
+    "th": "ไดโนซ",
     "types": [
       "rock",
       "steel"
@@ -15039,6 +15515,7 @@
     "dexId": 477,
     "gen": 4,
     "name": "Dusknoir",
+    "th": "โยนัวร์",
     "types": [
       "ghost"
     ],
@@ -15069,6 +15546,7 @@
     "dexId": 478,
     "gen": 4,
     "name": "Froslass",
+    "th": "ยูกิเมโนโกะ",
     "types": [
       "ice",
       "ghost"
@@ -15108,6 +15586,7 @@
     "dexId": 479,
     "gen": 4,
     "name": "Rotom",
+    "th": "โรตอม",
     "types": [
       "electric",
       "ghost"
@@ -15136,6 +15615,7 @@
     "dexId": 480,
     "gen": 4,
     "name": "Uxie",
+    "th": "ยุคซี",
     "types": [
       "psychic"
     ],
@@ -15165,6 +15645,7 @@
     "dexId": 481,
     "gen": 4,
     "name": "Mesprit",
+    "th": "เอ็มริต",
     "types": [
       "psychic"
     ],
@@ -15194,6 +15675,7 @@
     "dexId": 482,
     "gen": 4,
     "name": "Azelf",
+    "th": "อักนอม",
     "types": [
       "psychic"
     ],
@@ -15223,6 +15705,7 @@
     "dexId": 483,
     "gen": 4,
     "name": "Dialga",
+    "th": "ดีอัลกา",
     "types": [
       "steel",
       "dragon"
@@ -15253,6 +15736,7 @@
     "dexId": 484,
     "gen": 4,
     "name": "Palkia",
+    "th": "พัลเกีย",
     "types": [
       "water",
       "dragon"
@@ -15283,6 +15767,7 @@
     "dexId": 485,
     "gen": 4,
     "name": "Heatran",
+    "th": "ฮีดราน",
     "types": [
       "fire",
       "steel"
@@ -15313,6 +15798,7 @@
     "dexId": 486,
     "gen": 4,
     "name": "Regigigas",
+    "th": "เรจิกิกัส",
     "types": [
       "normal"
     ],
@@ -15342,6 +15828,7 @@
     "dexId": 487,
     "gen": 4,
     "name": "Giratina",
+    "th": "กิราตินา",
     "types": [
       "ghost",
       "dragon"
@@ -15372,6 +15859,7 @@
     "dexId": 488,
     "gen": 4,
     "name": "Cresselia",
+    "th": "เครเซเลีย",
     "types": [
       "psychic"
     ],
@@ -15401,6 +15889,7 @@
     "dexId": 489,
     "gen": 4,
     "name": "Phione",
+    "th": "ฟีโอเน",
     "types": [
       "water"
     ],
@@ -15426,6 +15915,7 @@
     "dexId": 490,
     "gen": 4,
     "name": "Manaphy",
+    "th": "มานาฟี",
     "types": [
       "water"
     ],
@@ -15453,6 +15943,7 @@
     "dexId": 491,
     "gen": 4,
     "name": "Darkrai",
+    "th": "ดาร์กไร",
     "types": [
       "dark"
     ],
@@ -15482,6 +15973,7 @@
     "dexId": 492,
     "gen": 4,
     "name": "Shaymin",
+    "th": "เชมิน",
     "types": [
       "grass"
     ],
@@ -15511,6 +16003,7 @@
     "dexId": 493,
     "gen": 4,
     "name": "Arceus",
+    "th": "อาร์เซอุส",
     "types": [
       "normal"
     ],
@@ -15540,6 +16033,7 @@
     "dexId": 494,
     "gen": 5,
     "name": "Victini",
+    "th": "วิคทินี",
     "types": [
       "psychic",
       "fire"
@@ -15568,6 +16062,7 @@
     "dexId": 495,
     "gen": 5,
     "name": "Snivy",
+    "th": "สึทาจะ",
     "types": [
       "grass"
     ],
@@ -15597,6 +16092,7 @@
     "dexId": 496,
     "gen": 5,
     "name": "Servine",
+    "th": "จาโนวี",
     "types": [
       "grass"
     ],
@@ -15626,6 +16122,7 @@
     "dexId": 497,
     "gen": 5,
     "name": "Serperior",
+    "th": "จาโลดา",
     "types": [
       "grass"
     ],
@@ -15655,6 +16152,7 @@
     "dexId": 498,
     "gen": 5,
     "name": "Tepig",
+    "th": "โพคาบู",
     "types": [
       "fire"
     ],
@@ -15688,6 +16186,7 @@
     "dexId": 499,
     "gen": 5,
     "name": "Pignite",
+    "th": "จาโอบู",
     "types": [
       "fire",
       "fighting"
@@ -15722,6 +16221,7 @@
     "dexId": 500,
     "gen": 5,
     "name": "Emboar",
+    "th": "เอ็นบูโอ",
     "types": [
       "fire",
       "fighting"
@@ -15756,6 +16256,7 @@
     "dexId": 501,
     "gen": 5,
     "name": "Oshawott",
+    "th": "มิจูมารุ",
     "types": [
       "water"
     ],
@@ -15789,6 +16290,7 @@
     "dexId": 502,
     "gen": 5,
     "name": "Dewott",
+    "th": "ฟุตาจิมารุ",
     "types": [
       "water"
     ],
@@ -15822,6 +16324,7 @@
     "dexId": 503,
     "gen": 5,
     "name": "Samurott",
+    "th": "ไดเคนคิ",
     "types": [
       "water"
     ],
@@ -15855,6 +16358,7 @@
     "dexId": 504,
     "gen": 5,
     "name": "Patrat",
+    "th": "มิเนซูมิ",
     "types": [
       "normal"
     ],
@@ -15887,6 +16391,7 @@
     "dexId": 505,
     "gen": 5,
     "name": "Watchog",
+    "th": "มิรูฮอก",
     "types": [
       "normal"
     ],
@@ -15919,6 +16424,7 @@
     "dexId": 506,
     "gen": 5,
     "name": "Lillipup",
+    "th": "โยเทอรี",
     "types": [
       "normal"
     ],
@@ -15948,6 +16454,7 @@
     "dexId": 507,
     "gen": 5,
     "name": "Herdier",
+    "th": "เฮอเดอเรีย",
     "types": [
       "normal"
     ],
@@ -15977,6 +16484,7 @@
     "dexId": 508,
     "gen": 5,
     "name": "Stoutland",
+    "th": "มูแลนด์",
     "types": [
       "normal"
     ],
@@ -16006,6 +16514,7 @@
     "dexId": 509,
     "gen": 5,
     "name": "Purrloin",
+    "th": "โจโรเนโกะ",
     "types": [
       "dark"
     ],
@@ -16043,6 +16552,7 @@
     "dexId": 510,
     "gen": 5,
     "name": "Liepard",
+    "th": "เลพัลดัส",
     "types": [
       "dark"
     ],
@@ -16083,6 +16593,7 @@
     "dexId": 511,
     "gen": 5,
     "name": "Pansage",
+    "th": "ยานัปปุ",
     "types": [
       "grass"
     ],
@@ -16113,6 +16624,7 @@
     "dexId": 512,
     "gen": 5,
     "name": "Simisage",
+    "th": "ยานักกี",
     "types": [
       "grass"
     ],
@@ -16143,6 +16655,7 @@
     "dexId": 513,
     "gen": 5,
     "name": "Pansear",
+    "th": "บาอปปุ",
     "types": [
       "fire"
     ],
@@ -16173,6 +16686,7 @@
     "dexId": 514,
     "gen": 5,
     "name": "Simisear",
+    "th": "บาอกกี",
     "types": [
       "fire"
     ],
@@ -16203,6 +16717,7 @@
     "dexId": 515,
     "gen": 5,
     "name": "Panpour",
+    "th": "ฮิยัปปุ",
     "types": [
       "water"
     ],
@@ -16233,6 +16748,7 @@
     "dexId": 516,
     "gen": 5,
     "name": "Simipour",
+    "th": "ฮิยักกี",
     "types": [
       "water"
     ],
@@ -16263,6 +16779,7 @@
     "dexId": 517,
     "gen": 5,
     "name": "Munna",
+    "th": "มุนนะ",
     "types": [
       "psychic"
     ],
@@ -16292,6 +16809,7 @@
     "dexId": 518,
     "gen": 5,
     "name": "Musharna",
+    "th": "มุชานา",
     "types": [
       "psychic"
     ],
@@ -16321,6 +16839,7 @@
     "dexId": 519,
     "gen": 5,
     "name": "Pidove",
+    "th": "มาเมพาโตะ",
     "types": [
       "normal",
       "flying"
@@ -16357,6 +16876,7 @@
     "dexId": 520,
     "gen": 5,
     "name": "Tranquill",
+    "th": "ฮาโทโบ",
     "types": [
       "normal",
       "flying"
@@ -16393,6 +16913,7 @@
     "dexId": 521,
     "gen": 5,
     "name": "Unfezant",
+    "th": "เคนโฮโล",
     "types": [
       "normal",
       "flying"
@@ -16429,6 +16950,7 @@
     "dexId": 522,
     "gen": 5,
     "name": "Blitzle",
+    "th": "ชิมามา",
     "types": [
       "electric"
     ],
@@ -16460,6 +16982,7 @@
     "dexId": 523,
     "gen": 5,
     "name": "Zebstrika",
+    "th": "ซีบรายกา",
     "types": [
       "electric"
     ],
@@ -16491,6 +17014,7 @@
     "dexId": 524,
     "gen": 5,
     "name": "Roggenrola",
+    "th": "ดันโกโร",
     "types": [
       "rock"
     ],
@@ -16518,6 +17042,7 @@
     "dexId": 525,
     "gen": 5,
     "name": "Boldore",
+    "th": "กันเทิล",
     "types": [
       "rock"
     ],
@@ -16545,6 +17070,7 @@
     "dexId": 526,
     "gen": 5,
     "name": "Gigalith",
+    "th": "กิไกอาซ",
     "types": [
       "rock"
     ],
@@ -16572,6 +17098,7 @@
     "dexId": 527,
     "gen": 5,
     "name": "Woobat",
+    "th": "โคโรโมริ",
     "types": [
       "psychic",
       "flying"
@@ -16605,6 +17132,7 @@
     "dexId": 528,
     "gen": 5,
     "name": "Swoobat",
+    "th": "โคโคโรโมริ",
     "types": [
       "psychic",
       "flying"
@@ -16638,6 +17166,7 @@
     "dexId": 529,
     "gen": 5,
     "name": "Drilbur",
+    "th": "โมกุริว",
     "types": [
       "ground"
     ],
@@ -16667,6 +17196,7 @@
     "dexId": 530,
     "gen": 5,
     "name": "Excadrill",
+    "th": "โดริวซึ",
     "types": [
       "ground",
       "steel"
@@ -16697,6 +17227,7 @@
     "dexId": 531,
     "gen": 5,
     "name": "Audino",
+    "th": "ทาบุนเนะ",
     "types": [
       "normal"
     ],
@@ -16732,6 +17263,7 @@
     "dexId": 532,
     "gen": 5,
     "name": "Timburr",
+    "th": "ด็อคโคเรอร์",
     "types": [
       "fighting"
     ],
@@ -16762,6 +17294,7 @@
     "dexId": 533,
     "gen": 5,
     "name": "Gurdurr",
+    "th": "โดเท็คคทซึ",
     "types": [
       "fighting"
     ],
@@ -16792,6 +17325,7 @@
     "dexId": 534,
     "gen": 5,
     "name": "Conkeldurr",
+    "th": "โรบูชิน",
     "types": [
       "fighting"
     ],
@@ -16822,6 +17356,7 @@
     "dexId": 535,
     "gen": 5,
     "name": "Tympole",
+    "th": "โอทามาโร",
     "types": [
       "water"
     ],
@@ -16852,6 +17387,7 @@
     "dexId": 536,
     "gen": 5,
     "name": "Palpitoad",
+    "th": "กามาการุ",
     "types": [
       "water",
       "ground"
@@ -16885,6 +17421,7 @@
     "dexId": 537,
     "gen": 5,
     "name": "Seismitoad",
+    "th": "กามาเกโรเกะ",
     "types": [
       "water",
       "ground"
@@ -16916,6 +17453,7 @@
     "dexId": 538,
     "gen": 5,
     "name": "Throh",
+    "th": "นาเกคิ",
     "types": [
       "fighting"
     ],
@@ -16946,6 +17484,7 @@
     "dexId": 539,
     "gen": 5,
     "name": "Sawk",
+    "th": "ดาเกคิ",
     "types": [
       "fighting"
     ],
@@ -16976,6 +17515,7 @@
     "dexId": 540,
     "gen": 5,
     "name": "Sewaddle",
+    "th": "คูรูมีรุ",
     "types": [
       "bug",
       "grass"
@@ -17009,6 +17549,7 @@
     "dexId": 541,
     "gen": 5,
     "name": "Swadloon",
+    "th": "คูรูมายุ",
     "types": [
       "bug",
       "grass"
@@ -17042,6 +17583,7 @@
     "dexId": 542,
     "gen": 5,
     "name": "Leavanny",
+    "th": "ฮาฮาโคโมริ",
     "types": [
       "bug",
       "grass"
@@ -17075,6 +17617,7 @@
     "dexId": 543,
     "gen": 5,
     "name": "Venipede",
+    "th": "ฟูชิเดะ",
     "types": [
       "bug",
       "poison"
@@ -17111,6 +17654,7 @@
     "dexId": 544,
     "gen": 5,
     "name": "Whirlipede",
+    "th": "วีกา",
     "types": [
       "bug",
       "poison"
@@ -17145,6 +17689,7 @@
     "dexId": 545,
     "gen": 5,
     "name": "Scolipede",
+    "th": "เพนโดรา",
     "types": [
       "bug",
       "poison"
@@ -17179,6 +17724,7 @@
     "dexId": 546,
     "gen": 5,
     "name": "Cottonee",
+    "th": "โมนเมน",
     "types": [
       "grass",
       "fairy"
@@ -17212,6 +17758,7 @@
     "dexId": 547,
     "gen": 5,
     "name": "Whimsicott",
+    "th": "เอลฟูน",
     "types": [
       "grass",
       "fairy"
@@ -17245,6 +17792,7 @@
     "dexId": 548,
     "gen": 5,
     "name": "Petilil",
+    "th": "จูริเน",
     "types": [
       "grass"
     ],
@@ -17279,6 +17827,7 @@
     "dexId": 549,
     "gen": 5,
     "name": "Lilligant",
+    "th": "เดรเดีย",
     "types": [
       "grass"
     ],
@@ -17313,6 +17862,7 @@
     "dexId": 550,
     "gen": 5,
     "name": "Basculin",
+    "th": "บาสราโอ",
     "types": [
       "water"
     ],
@@ -17344,6 +17894,7 @@
     "dexId": 551,
     "gen": 5,
     "name": "Sandile",
+    "th": "เมะกุโรโกะ",
     "types": [
       "ground",
       "dark"
@@ -17374,6 +17925,7 @@
     "dexId": 552,
     "gen": 5,
     "name": "Krokorok",
+    "th": "วารุวิล",
     "types": [
       "ground",
       "dark"
@@ -17404,6 +17956,7 @@
     "dexId": 553,
     "gen": 5,
     "name": "Krookodile",
+    "th": "วารุเวียล",
     "types": [
       "ground",
       "dark"
@@ -17434,6 +17987,7 @@
     "dexId": 554,
     "gen": 5,
     "name": "Darumaka",
+    "th": "ดารุมักกะ",
     "types": [
       "fire"
     ],
@@ -17468,6 +18022,7 @@
     "dexId": 555,
     "gen": 5,
     "name": "Darmanitan",
+    "th": "ฮิฮิดารุมะ",
     "types": [
       "fire"
     ],
@@ -17500,6 +18055,7 @@
     "dexId": 556,
     "gen": 5,
     "name": "Maractus",
+    "th": "มาราคัจจิ",
     "types": [
       "grass"
     ],
@@ -17528,6 +18084,7 @@
     "dexId": 557,
     "gen": 5,
     "name": "Dwebble",
+    "th": "อิชิซึไม",
     "types": [
       "bug",
       "rock"
@@ -17556,6 +18113,7 @@
     "dexId": 558,
     "gen": 5,
     "name": "Crustle",
+    "th": "อิวาพาเลซ",
     "types": [
       "bug",
       "rock"
@@ -17584,6 +18142,7 @@
     "dexId": 559,
     "gen": 5,
     "name": "Scraggy",
+    "th": "ซึรุกกุ",
     "types": [
       "dark",
       "fighting"
@@ -17615,6 +18174,7 @@
     "dexId": 560,
     "gen": 5,
     "name": "Scrafty",
+    "th": "ซึรุซึคิน",
     "types": [
       "dark",
       "fighting"
@@ -17646,6 +18206,7 @@
     "dexId": 561,
     "gen": 5,
     "name": "Sigilyph",
+    "th": "ซิมโบลา",
     "types": [
       "psychic",
       "flying"
@@ -17679,6 +18240,7 @@
     "dexId": 562,
     "gen": 5,
     "name": "Yamask",
+    "th": "เดธมาส",
     "types": [
       "ghost"
     ],
@@ -17706,6 +18268,7 @@
     "dexId": 563,
     "gen": 5,
     "name": "Cofagrigus",
+    "th": "เดธคาน",
     "types": [
       "ghost"
     ],
@@ -17733,6 +18296,7 @@
     "dexId": 564,
     "gen": 5,
     "name": "Tirtouga",
+    "th": "โปรโตกา",
     "types": [
       "water",
       "rock"
@@ -17770,6 +18334,7 @@
     "dexId": 565,
     "gen": 5,
     "name": "Carracosta",
+    "th": "อบาโกรา",
     "types": [
       "water",
       "rock"
@@ -17798,6 +18363,7 @@
     "dexId": 566,
     "gen": 5,
     "name": "Archen",
+    "th": "อาเคน",
     "types": [
       "rock",
       "flying"
@@ -17833,6 +18399,7 @@
     "dexId": 567,
     "gen": 5,
     "name": "Archeops",
+    "th": "อาเคโอส",
     "types": [
       "rock",
       "flying"
@@ -17861,6 +18428,7 @@
     "dexId": 568,
     "gen": 5,
     "name": "Trubbish",
+    "th": "ยาบุคุรอน",
     "types": [
       "poison"
     ],
@@ -17889,6 +18457,7 @@
     "dexId": 569,
     "gen": 5,
     "name": "Garbodor",
+    "th": "ดัสต์ดาส",
     "types": [
       "poison"
     ],
@@ -17917,6 +18486,7 @@
     "dexId": 570,
     "gen": 5,
     "name": "Zorua",
+    "th": "โซรัว",
     "types": [
       "dark"
     ],
@@ -17949,6 +18519,7 @@
     "dexId": 571,
     "gen": 5,
     "name": "Zoroark",
+    "th": "โซโรอาร์ค",
     "types": [
       "dark"
     ],
@@ -17981,6 +18552,7 @@
     "dexId": 572,
     "gen": 5,
     "name": "Minccino",
+    "th": "จิลามี",
     "types": [
       "normal"
     ],
@@ -18010,6 +18582,7 @@
     "dexId": 573,
     "gen": 5,
     "name": "Cinccino",
+    "th": "จิลาจีโน",
     "types": [
       "normal"
     ],
@@ -18039,6 +18612,7 @@
     "dexId": 574,
     "gen": 5,
     "name": "Gothita",
+    "th": "โกธิมู",
     "types": [
       "psychic"
     ],
@@ -18069,6 +18643,7 @@
     "dexId": 575,
     "gen": 5,
     "name": "Gothorita",
+    "th": "โกธิมิรุ",
     "types": [
       "psychic"
     ],
@@ -18099,6 +18674,7 @@
     "dexId": 576,
     "gen": 5,
     "name": "Gothitelle",
+    "th": "โกธิรูเซล",
     "types": [
       "psychic"
     ],
@@ -18129,6 +18705,7 @@
     "dexId": 577,
     "gen": 5,
     "name": "Solosis",
+    "th": "ยูนิรัน",
     "types": [
       "psychic"
     ],
@@ -18159,6 +18736,7 @@
     "dexId": 578,
     "gen": 5,
     "name": "Duosion",
+    "th": "ดาบูลัน",
     "types": [
       "psychic"
     ],
@@ -18189,6 +18767,7 @@
     "dexId": 579,
     "gen": 5,
     "name": "Reuniclus",
+    "th": "แลนคูลัส",
     "types": [
       "psychic"
     ],
@@ -18219,6 +18798,7 @@
     "dexId": 580,
     "gen": 5,
     "name": "Ducklett",
+    "th": "โคอารูฮี",
     "types": [
       "water",
       "flying"
@@ -18249,6 +18829,7 @@
     "dexId": 581,
     "gen": 5,
     "name": "Swanna",
+    "th": "สวอนนา",
     "types": [
       "water",
       "flying"
@@ -18278,6 +18859,7 @@
     "dexId": 582,
     "gen": 5,
     "name": "Vanillite",
+    "th": "วานิเพ็ตติ",
     "types": [
       "ice"
     ],
@@ -18310,6 +18892,7 @@
     "dexId": 583,
     "gen": 5,
     "name": "Vanillish",
+    "th": "วานิริช",
     "types": [
       "ice"
     ],
@@ -18342,6 +18925,7 @@
     "dexId": 584,
     "gen": 5,
     "name": "Vanilluxe",
+    "th": "ไบวานิลลา",
     "types": [
       "ice"
     ],
@@ -18374,6 +18958,7 @@
     "dexId": 585,
     "gen": 5,
     "name": "Deerling",
+    "th": "ชิคิจิกะ",
     "types": [
       "normal",
       "grass"
@@ -18409,6 +18994,7 @@
     "dexId": 586,
     "gen": 5,
     "name": "Sawsbuck",
+    "th": "เมบูคิจิกะ",
     "types": [
       "normal",
       "grass"
@@ -18444,6 +19030,7 @@
     "dexId": 587,
     "gen": 5,
     "name": "Emolga",
+    "th": "เอมอนกา",
     "types": [
       "electric",
       "flying"
@@ -18477,6 +19064,7 @@
     "dexId": 588,
     "gen": 5,
     "name": "Karrablast",
+    "th": "คาบูรูโมะ",
     "types": [
       "bug"
     ],
@@ -18507,6 +19095,7 @@
     "dexId": 589,
     "gen": 5,
     "name": "Escavalier",
+    "th": "ชูวัลโก",
     "types": [
       "bug",
       "steel"
@@ -18536,6 +19125,7 @@
     "dexId": 590,
     "gen": 5,
     "name": "Foongus",
+    "th": "ทามาเกะทาเคะ",
     "types": [
       "grass",
       "poison"
@@ -18566,6 +19156,7 @@
     "dexId": 591,
     "gen": 5,
     "name": "Amoonguss",
+    "th": "โมโรบาเรรุ",
     "types": [
       "grass",
       "poison"
@@ -18596,6 +19187,7 @@
     "dexId": 592,
     "gen": 5,
     "name": "Frillish",
+    "th": "พูรูริล",
     "types": [
       "water",
       "ghost"
@@ -18627,6 +19219,7 @@
     "dexId": 593,
     "gen": 5,
     "name": "Jellicent",
+    "th": "บูรุนเจล",
     "types": [
       "water",
       "ghost"
@@ -18658,6 +19251,7 @@
     "dexId": 594,
     "gen": 5,
     "name": "Alomomola",
+    "th": "มามันโบ",
     "types": [
       "water"
     ],
@@ -18689,6 +19283,7 @@
     "dexId": 595,
     "gen": 5,
     "name": "Joltik",
+    "th": "บาชูรุ",
     "types": [
       "bug",
       "electric"
@@ -18723,6 +19318,7 @@
     "dexId": 596,
     "gen": 5,
     "name": "Galvantula",
+    "th": "เดนทูลา",
     "types": [
       "bug",
       "electric"
@@ -18757,6 +19353,7 @@
     "dexId": 597,
     "gen": 5,
     "name": "Ferroseed",
+    "th": "เทสซีด",
     "types": [
       "grass",
       "steel"
@@ -18787,6 +19384,7 @@
     "dexId": 598,
     "gen": 5,
     "name": "Ferrothorn",
+    "th": "นัทเทรย์",
     "types": [
       "grass",
       "steel"
@@ -18817,6 +19415,7 @@
     "dexId": 599,
     "gen": 5,
     "name": "Klink",
+    "th": "เกียร์",
     "types": [
       "steel"
     ],
@@ -18848,6 +19447,7 @@
     "dexId": 600,
     "gen": 5,
     "name": "Klang",
+    "th": "กิเกียร์",
     "types": [
       "steel"
     ],
@@ -18879,6 +19479,7 @@
     "dexId": 601,
     "gen": 5,
     "name": "Klinklang",
+    "th": "กิกิเกียร์",
     "types": [
       "steel"
     ],
@@ -18906,6 +19507,7 @@
     "dexId": 602,
     "gen": 5,
     "name": "Tynamo",
+    "th": "ชิบิชิราซึ",
     "types": [
       "electric"
     ],
@@ -18943,6 +19545,7 @@
     "dexId": 603,
     "gen": 5,
     "name": "Eelektrik",
+    "th": "ชิบิบีล",
     "types": [
       "electric"
     ],
@@ -18980,6 +19583,7 @@
     "dexId": 604,
     "gen": 5,
     "name": "Eelektross",
+    "th": "ชิบิรูดอน",
     "types": [
       "electric"
     ],
@@ -19017,6 +19621,7 @@
     "dexId": 605,
     "gen": 5,
     "name": "Elgyem",
+    "th": "ลีเกรย์",
     "types": [
       "psychic"
     ],
@@ -19044,6 +19649,7 @@
     "dexId": 606,
     "gen": 5,
     "name": "Beheeyem",
+    "th": "โอเบ็ม",
     "types": [
       "psychic"
     ],
@@ -19071,6 +19677,7 @@
     "dexId": 607,
     "gen": 5,
     "name": "Litwick",
+    "th": "ฮิโตโมชิ",
     "types": [
       "ghost",
       "fire"
@@ -19099,6 +19706,7 @@
     "dexId": 608,
     "gen": 5,
     "name": "Lampent",
+    "th": "แลมพูลา",
     "types": [
       "ghost",
       "fire"
@@ -19127,6 +19735,7 @@
     "dexId": 609,
     "gen": 5,
     "name": "Chandelure",
+    "th": "แชนเดลา",
     "types": [
       "ghost",
       "fire"
@@ -19155,6 +19764,7 @@
     "dexId": 610,
     "gen": 5,
     "name": "Axew",
+    "th": "คิบาโกะ",
     "types": [
       "dragon"
     ],
@@ -19189,6 +19799,7 @@
     "dexId": 611,
     "gen": 5,
     "name": "Fraxure",
+    "th": "โอโนนโดะ",
     "types": [
       "dragon"
     ],
@@ -19223,6 +19834,7 @@
     "dexId": 612,
     "gen": 5,
     "name": "Haxorus",
+    "th": "โอโนโนคุส",
     "types": [
       "dragon"
     ],
@@ -19257,6 +19869,7 @@
     "dexId": 613,
     "gen": 5,
     "name": "Cubchoo",
+    "th": "คูมะชุน",
     "types": [
       "ice"
     ],
@@ -19286,6 +19899,7 @@
     "dexId": 614,
     "gen": 5,
     "name": "Beartic",
+    "th": "ทันแบร์",
     "types": [
       "ice"
     ],
@@ -19313,6 +19927,7 @@
     "dexId": 615,
     "gen": 5,
     "name": "Cryogonal",
+    "th": "ฟรีจิโอ",
     "types": [
       "ice"
     ],
@@ -19346,6 +19961,7 @@
     "dexId": 616,
     "gen": 5,
     "name": "Shelmet",
+    "th": "โชโบมากิ",
     "types": [
       "bug"
     ],
@@ -19376,6 +19992,7 @@
     "dexId": 617,
     "gen": 5,
     "name": "Accelgor",
+    "th": "อกิลดา",
     "types": [
       "bug"
     ],
@@ -19406,6 +20023,7 @@
     "dexId": 618,
     "gen": 5,
     "name": "Stunfisk",
+    "th": "มักเกียว",
     "types": [
       "ground",
       "electric"
@@ -19440,6 +20058,7 @@
     "dexId": 619,
     "gen": 5,
     "name": "Mienfoo",
+    "th": "โคโจฟู",
     "types": [
       "fighting"
     ],
@@ -19470,6 +20089,7 @@
     "dexId": 620,
     "gen": 5,
     "name": "Mienshao",
+    "th": "โคโจนโดะ",
     "types": [
       "fighting"
     ],
@@ -19500,6 +20120,7 @@
     "dexId": 621,
     "gen": 5,
     "name": "Druddigon",
+    "th": "คริมแกน",
     "types": [
       "dragon"
     ],
@@ -19535,6 +20156,7 @@
     "dexId": 622,
     "gen": 5,
     "name": "Golett",
+    "th": "โกบิท",
     "types": [
       "ground",
       "ghost"
@@ -19565,6 +20187,7 @@
     "dexId": 623,
     "gen": 5,
     "name": "Golurk",
+    "th": "โกลูก",
     "types": [
       "ground",
       "ghost"
@@ -19595,6 +20218,7 @@
     "dexId": 624,
     "gen": 5,
     "name": "Pawniard",
+    "th": "โคมาทานา",
     "types": [
       "dark",
       "steel"
@@ -19623,6 +20247,7 @@
     "dexId": 625,
     "gen": 5,
     "name": "Bisharp",
+    "th": "คิริคิซัน",
     "types": [
       "dark",
       "steel"
@@ -19651,6 +20276,7 @@
     "dexId": 626,
     "gen": 5,
     "name": "Bouffalant",
+    "th": "บัฟฟรอน",
     "types": [
       "normal"
     ],
@@ -19679,6 +20305,7 @@
     "dexId": 627,
     "gen": 5,
     "name": "Rufflet",
+    "th": "วาชิบอน",
     "types": [
       "normal",
       "flying"
@@ -19708,6 +20335,7 @@
     "dexId": 628,
     "gen": 5,
     "name": "Braviary",
+    "th": "วอร์เกิล",
     "types": [
       "normal",
       "flying"
@@ -19740,6 +20368,7 @@
     "dexId": 629,
     "gen": 5,
     "name": "Vullaby",
+    "th": "วัลไจ",
     "types": [
       "dark",
       "flying"
@@ -19769,6 +20398,7 @@
     "dexId": 630,
     "gen": 5,
     "name": "Mandibuzz",
+    "th": "วัลจีนา",
     "types": [
       "dark",
       "flying"
@@ -19798,6 +20428,7 @@
     "dexId": 631,
     "gen": 5,
     "name": "Heatmor",
+    "th": "คุยทาแรน",
     "types": [
       "fire"
     ],
@@ -19830,6 +20461,7 @@
     "dexId": 632,
     "gen": 5,
     "name": "Durant",
+    "th": "ไอแอนท์",
     "types": [
       "bug",
       "steel"
@@ -19863,6 +20495,7 @@
     "dexId": 633,
     "gen": 5,
     "name": "Deino",
+    "th": "โมโนซึ",
     "types": [
       "dark",
       "dragon"
@@ -19891,6 +20524,7 @@
     "dexId": 634,
     "gen": 5,
     "name": "Zweilous",
+    "th": "จิเฮด",
     "types": [
       "dark",
       "dragon"
@@ -19919,6 +20553,7 @@
     "dexId": 635,
     "gen": 5,
     "name": "Hydreigon",
+    "th": "ซาซันดรา",
     "types": [
       "dark",
       "dragon"
@@ -19947,6 +20582,7 @@
     "dexId": 636,
     "gen": 5,
     "name": "Larvesta",
+    "th": "เมลาร์วา",
     "types": [
       "bug",
       "fire"
@@ -19981,6 +20617,7 @@
     "dexId": 637,
     "gen": 5,
     "name": "Volcarona",
+    "th": "อุลกามอธ",
     "types": [
       "bug",
       "fire"
@@ -20015,6 +20652,7 @@
     "dexId": 638,
     "gen": 5,
     "name": "Cobalion",
+    "th": "โคบัลออน",
     "types": [
       "steel",
       "fighting"
@@ -20043,6 +20681,7 @@
     "dexId": 639,
     "gen": 5,
     "name": "Terrakion",
+    "th": "เทราคิออน",
     "types": [
       "rock",
       "fighting"
@@ -20072,6 +20711,7 @@
     "dexId": 640,
     "gen": 5,
     "name": "Virizion",
+    "th": "วิริซิออน",
     "types": [
       "grass",
       "fighting"
@@ -20100,6 +20740,7 @@
     "dexId": 641,
     "gen": 5,
     "name": "Tornadus",
+    "th": "ทอร์เนลอส",
     "types": [
       "flying"
     ],
@@ -20129,6 +20770,7 @@
     "dexId": 642,
     "gen": 5,
     "name": "Thundurus",
+    "th": "โวลโทลอส",
     "types": [
       "electric",
       "flying"
@@ -20160,6 +20802,7 @@
     "dexId": 643,
     "gen": 5,
     "name": "Reshiram",
+    "th": "เรชิรัม",
     "types": [
       "dragon",
       "fire"
@@ -20196,6 +20839,7 @@
     "dexId": 644,
     "gen": 5,
     "name": "Zekrom",
+    "th": "เซครอม",
     "types": [
       "dragon",
       "electric"
@@ -20232,6 +20876,7 @@
     "dexId": 645,
     "gen": 5,
     "name": "Landorus",
+    "th": "แลนโดลอส",
     "types": [
       "ground",
       "flying"
@@ -20262,6 +20907,7 @@
     "dexId": 646,
     "gen": 5,
     "name": "Kyurem",
+    "th": "คิวเรม",
     "types": [
       "dragon",
       "ice"
@@ -20292,6 +20938,7 @@
     "dexId": 647,
     "gen": 5,
     "name": "Keldeo",
+    "th": "เคลดิโอ",
     "types": [
       "water",
       "fighting"
@@ -20321,6 +20968,7 @@
     "dexId": 648,
     "gen": 5,
     "name": "Meloetta",
+    "th": "เมโลเอตตา",
     "types": [
       "normal",
       "psychic"
@@ -20349,6 +20997,7 @@
     "dexId": 649,
     "gen": 5,
     "name": "Genesect",
+    "th": "เกโนเซ็กท์",
     "types": [
       "bug",
       "steel"
@@ -20380,6 +21029,7 @@
     "dexId": 650,
     "gen": 6,
     "name": "Chespin",
+    "th": "ฮาริมารอน",
     "types": [
       "grass"
     ],
@@ -20411,6 +21061,7 @@
     "dexId": 651,
     "gen": 6,
     "name": "Quilladin",
+    "th": "ฮาริบอร์ก",
     "types": [
       "grass"
     ],
@@ -20442,6 +21093,7 @@
     "dexId": 652,
     "gen": 6,
     "name": "Chesnaught",
+    "th": "บริการอน",
     "types": [
       "grass",
       "fighting"
@@ -20474,6 +21126,7 @@
     "dexId": 653,
     "gen": 6,
     "name": "Fennekin",
+    "th": "ฟ็อกโกะ",
     "types": [
       "fire"
     ],
@@ -20503,6 +21156,7 @@
     "dexId": 654,
     "gen": 6,
     "name": "Braixen",
+    "th": "เทลนาร์",
     "types": [
       "fire"
     ],
@@ -20532,6 +21186,7 @@
     "dexId": 655,
     "gen": 6,
     "name": "Delphox",
+    "th": "มาฟ็อกซี",
     "types": [
       "fire",
       "psychic"
@@ -20562,6 +21217,7 @@
     "dexId": 656,
     "gen": 6,
     "name": "Froakie",
+    "th": "เคโรมัตซึ",
     "types": [
       "water"
     ],
@@ -20594,6 +21250,7 @@
     "dexId": 657,
     "gen": 6,
     "name": "Frogadier",
+    "th": "เกโคกาชิระ",
     "types": [
       "water"
     ],
@@ -20626,6 +21283,7 @@
     "dexId": 658,
     "gen": 6,
     "name": "Greninja",
+    "th": "เก็คโคกะ",
     "types": [
       "water",
       "dark"
@@ -20659,6 +21317,7 @@
     "dexId": 659,
     "gen": 6,
     "name": "Bunnelby",
+    "th": "โฮรุบี",
     "types": [
       "normal"
     ],
@@ -20694,6 +21353,7 @@
     "dexId": 660,
     "gen": 6,
     "name": "Diggersby",
+    "th": "โฮรุโด",
     "types": [
       "normal",
       "ground"
@@ -20730,6 +21390,7 @@
     "dexId": 661,
     "gen": 6,
     "name": "Fletchling",
+    "th": "ยายาโคมะ",
     "types": [
       "normal",
       "flying"
@@ -20768,6 +21429,7 @@
     "dexId": 662,
     "gen": 6,
     "name": "Fletchinder",
+    "th": "ฮิโนยาโคมะ",
     "types": [
       "fire",
       "flying"
@@ -20806,6 +21468,7 @@
     "dexId": 663,
     "gen": 6,
     "name": "Talonflame",
+    "th": "ไฟร์แอโรว์",
     "types": [
       "fire",
       "flying"
@@ -20844,6 +21507,7 @@
     "dexId": 664,
     "gen": 6,
     "name": "Scatterbug",
+    "th": "โคฟูคิมูชิ",
     "types": [
       "bug"
     ],
@@ -20878,6 +21542,7 @@
     "dexId": 665,
     "gen": 6,
     "name": "Spewpa",
+    "th": "โคฟูไร",
     "types": [
       "bug"
     ],
@@ -20912,6 +21577,7 @@
     "dexId": 666,
     "gen": 6,
     "name": "Vivillon",
+    "th": "วิวิญอง",
     "types": [
       "bug",
       "flying"
@@ -20950,6 +21616,7 @@
     "dexId": 667,
     "gen": 6,
     "name": "Litleo",
+    "th": "ชิชิโกะ",
     "types": [
       "fire",
       "normal"
@@ -20983,6 +21650,7 @@
     "dexId": 668,
     "gen": 6,
     "name": "Pyroar",
+    "th": "คาเอ็นจิชิ",
     "types": [
       "fire",
       "normal"
@@ -21016,6 +21684,7 @@
     "dexId": 669,
     "gen": 6,
     "name": "Flabébé",
+    "th": "ฟลาเบเบ",
     "types": [
       "fairy"
     ],
@@ -21043,6 +21712,7 @@
     "dexId": 670,
     "gen": 6,
     "name": "Floette",
+    "th": "ฟลาเอตเต",
     "types": [
       "fairy"
     ],
@@ -21070,6 +21740,7 @@
     "dexId": 671,
     "gen": 6,
     "name": "Florges",
+    "th": "ฟลาเจส",
     "types": [
       "fairy"
     ],
@@ -21097,6 +21768,7 @@
     "dexId": 672,
     "gen": 6,
     "name": "Skiddo",
+    "th": "เมเคิล",
     "types": [
       "grass"
     ],
@@ -21128,6 +21800,7 @@
     "dexId": 673,
     "gen": 6,
     "name": "Gogoat",
+    "th": "โกโกท",
     "types": [
       "grass"
     ],
@@ -21159,6 +21832,7 @@
     "dexId": 674,
     "gen": 6,
     "name": "Pancham",
+    "th": "ยันชัม",
     "types": [
       "fighting"
     ],
@@ -21192,6 +21866,7 @@
     "dexId": 675,
     "gen": 6,
     "name": "Pangoro",
+    "th": "โกรอนดะ",
     "types": [
       "fighting",
       "dark"
@@ -21226,6 +21901,7 @@
     "dexId": 676,
     "gen": 6,
     "name": "Furfrou",
+    "th": "ทริมเมียน",
     "types": [
       "normal"
     ],
@@ -21258,6 +21934,7 @@
     "dexId": 677,
     "gen": 6,
     "name": "Espurr",
+    "th": "เนียสเปอร์",
     "types": [
       "psychic"
     ],
@@ -21287,6 +21964,7 @@
     "dexId": 678,
     "gen": 6,
     "name": "Meowstic",
+    "th": "เนียโอนิกซ์",
     "types": [
       "psychic"
     ],
@@ -21316,6 +21994,7 @@
     "dexId": 679,
     "gen": 6,
     "name": "Honedge",
+    "th": "ฮิโตทซึกิ",
     "types": [
       "steel",
       "ghost"
@@ -21344,6 +22023,7 @@
     "dexId": 680,
     "gen": 6,
     "name": "Doublade",
+    "th": "นิดังกิล",
     "types": [
       "steel",
       "ghost"
@@ -21372,6 +22052,7 @@
     "dexId": 681,
     "gen": 6,
     "name": "Aegislash",
+    "th": "กิลการ์ด",
     "types": [
       "steel",
       "ghost"
@@ -21400,6 +22081,7 @@
     "dexId": 682,
     "gen": 6,
     "name": "Spritzee",
+    "th": "ชูชูป",
     "types": [
       "fairy"
     ],
@@ -21433,6 +22115,7 @@
     "dexId": 683,
     "gen": 6,
     "name": "Aromatisse",
+    "th": "เฟรฟุวัน",
     "types": [
       "fairy"
     ],
@@ -21466,6 +22149,7 @@
     "dexId": 684,
     "gen": 6,
     "name": "Swirlix",
+    "th": "เพร็อพพัฟ",
     "types": [
       "fairy"
     ],
@@ -21494,6 +22178,7 @@
     "dexId": 685,
     "gen": 6,
     "name": "Slurpuff",
+    "th": "เพโรรีม",
     "types": [
       "fairy"
     ],
@@ -21522,6 +22207,7 @@
     "dexId": 686,
     "gen": 6,
     "name": "Inkay",
+    "th": "มาอีกะ",
     "types": [
       "dark",
       "psychic"
@@ -21552,6 +22238,7 @@
     "dexId": 687,
     "gen": 6,
     "name": "Malamar",
+    "th": "คาลามาเนโร",
     "types": [
       "dark",
       "psychic"
@@ -21582,6 +22269,7 @@
     "dexId": 688,
     "gen": 6,
     "name": "Binacle",
+    "th": "คาเมเทเทะ",
     "types": [
       "rock",
       "water"
@@ -21613,6 +22301,7 @@
     "dexId": 689,
     "gen": 6,
     "name": "Barbaracle",
+    "th": "กาเมโนเดส",
     "types": [
       "rock",
       "water"
@@ -21644,6 +22333,7 @@
     "dexId": 690,
     "gen": 6,
     "name": "Skrelp",
+    "th": "คูซูโม",
     "types": [
       "poison",
       "water"
@@ -21674,6 +22364,7 @@
     "dexId": 691,
     "gen": 6,
     "name": "Dragalge",
+    "th": "ดรามิโดโร",
     "types": [
       "poison",
       "dragon"
@@ -21704,6 +22395,7 @@
     "dexId": 692,
     "gen": 6,
     "name": "Clauncher",
+    "th": "อุเด็ปโป",
     "types": [
       "water"
     ],
@@ -21733,6 +22425,7 @@
     "dexId": 693,
     "gen": 6,
     "name": "Clawitzer",
+    "th": "บลอสเตอร์",
     "types": [
       "water"
     ],
@@ -21762,6 +22455,7 @@
     "dexId": 694,
     "gen": 6,
     "name": "Helioptile",
+    "th": "เอลิคิเทล",
     "types": [
       "electric",
       "normal"
@@ -21794,6 +22488,7 @@
     "dexId": 695,
     "gen": 6,
     "name": "Heliolisk",
+    "th": "เอเลซาร์ด",
     "types": [
       "electric",
       "normal"
@@ -21826,6 +22521,7 @@
     "dexId": 696,
     "gen": 6,
     "name": "Tyrunt",
+    "th": "จิโกรัส",
     "types": [
       "rock",
       "dragon"
@@ -21860,6 +22556,7 @@
     "dexId": 697,
     "gen": 6,
     "name": "Tyrantrum",
+    "th": "กาจิโกรัส",
     "types": [
       "rock",
       "dragon"
@@ -21888,6 +22585,7 @@
     "dexId": 698,
     "gen": 6,
     "name": "Amaura",
+    "th": "อมารุส",
     "types": [
       "rock",
       "ice"
@@ -21922,6 +22620,7 @@
     "dexId": 699,
     "gen": 6,
     "name": "Aurorus",
+    "th": "อมารูรูกา",
     "types": [
       "rock",
       "ice"
@@ -21950,6 +22649,7 @@
     "dexId": 700,
     "gen": 6,
     "name": "Sylveon",
+    "th": "นิมเฟีย",
     "types": [
       "fairy"
     ],
@@ -21979,6 +22679,7 @@
     "dexId": 701,
     "gen": 6,
     "name": "Hawlucha",
+    "th": "ลูจาบูล",
     "types": [
       "fighting",
       "flying"
@@ -22011,6 +22712,7 @@
     "dexId": 702,
     "gen": 6,
     "name": "Dedenne",
+    "th": "เดเด็นเนะ",
     "types": [
       "electric",
       "fairy"
@@ -22042,6 +22744,7 @@
     "dexId": 703,
     "gen": 6,
     "name": "Carbink",
+    "th": "เมเลซี",
     "types": [
       "rock",
       "fairy"
@@ -22071,6 +22774,7 @@
     "dexId": 704,
     "gen": 6,
     "name": "Goomy",
+    "th": "นูเมรา",
     "types": [
       "dragon"
     ],
@@ -22102,6 +22806,7 @@
     "dexId": 705,
     "gen": 6,
     "name": "Sliggoo",
+    "th": "นูเมล",
     "types": [
       "dragon"
     ],
@@ -22133,6 +22838,7 @@
     "dexId": 706,
     "gen": 6,
     "name": "Goodra",
+    "th": "นูเมลกอน",
     "types": [
       "dragon"
     ],
@@ -22164,6 +22870,7 @@
     "dexId": 707,
     "gen": 6,
     "name": "Klefki",
+    "th": "เคลฟฟี",
     "types": [
       "steel",
       "fairy"
@@ -22194,6 +22901,7 @@
     "dexId": 708,
     "gen": 6,
     "name": "Phantump",
+    "th": "โบคุเร",
     "types": [
       "ghost",
       "grass"
@@ -22228,6 +22936,7 @@
     "dexId": 709,
     "gen": 6,
     "name": "Trevenant",
+    "th": "โอร็อต",
     "types": [
       "ghost",
       "grass"
@@ -22262,6 +22971,7 @@
     "dexId": 710,
     "gen": 6,
     "name": "Pumpkaboo",
+    "th": "บาเค็จจะ",
     "types": [
       "ghost",
       "grass"
@@ -22290,6 +23000,7 @@
     "dexId": 711,
     "gen": 6,
     "name": "Gourgeist",
+    "th": "พัมพ์จิน",
     "types": [
       "ghost",
       "grass"
@@ -22318,6 +23029,7 @@
     "dexId": 712,
     "gen": 6,
     "name": "Bergmite",
+    "th": "คาจิคอล",
     "types": [
       "ice"
     ],
@@ -22347,6 +23059,7 @@
     "dexId": 713,
     "gen": 6,
     "name": "Avalugg",
+    "th": "เครเบส",
     "types": [
       "ice"
     ],
@@ -22376,6 +23089,7 @@
     "dexId": 714,
     "gen": 6,
     "name": "Noibat",
+    "th": "ออนแบท",
     "types": [
       "flying",
       "dragon"
@@ -22407,6 +23121,7 @@
     "dexId": 715,
     "gen": 6,
     "name": "Noivern",
+    "th": "ออนเวิร์น",
     "types": [
       "flying",
       "dragon"
@@ -22438,6 +23153,7 @@
     "dexId": 716,
     "gen": 6,
     "name": "Xerneas",
+    "th": "เซอเนียส",
     "types": [
       "fairy"
     ],
@@ -22467,6 +23183,7 @@
     "dexId": 717,
     "gen": 6,
     "name": "Yveltal",
+    "th": "อีเวลทอล",
     "types": [
       "dark",
       "flying"
@@ -22497,6 +23214,7 @@
     "dexId": 718,
     "gen": 6,
     "name": "Zygarde",
+    "th": "ซีการ์ด",
     "types": [
       "dragon",
       "ground"
@@ -22525,6 +23243,7 @@
     "dexId": 719,
     "gen": 6,
     "name": "Diancie",
+    "th": "ดีแอนซี",
     "types": [
       "rock",
       "fairy"
@@ -22553,6 +23272,7 @@
     "dexId": 720,
     "gen": 6,
     "name": "Hoopa",
+    "th": "ฮูปา",
     "types": [
       "psychic",
       "ghost"
@@ -22581,6 +23301,7 @@
     "dexId": 721,
     "gen": 6,
     "name": "Volcanion",
+    "th": "โวลเคเนียน",
     "types": [
       "fire",
       "water"
@@ -22614,6 +23335,7 @@
     "dexId": 722,
     "gen": 7,
     "name": "Rowlet",
+    "th": "โมคุโร",
     "types": [
       "grass",
       "flying"
@@ -22647,6 +23369,7 @@
     "dexId": 723,
     "gen": 7,
     "name": "Dartrix",
+    "th": "ฟุคุซึโร",
     "types": [
       "grass",
       "flying"
@@ -22680,6 +23403,7 @@
     "dexId": 724,
     "gen": 7,
     "name": "Decidueye",
+    "th": "จูไนเปอร์",
     "types": [
       "grass",
       "ghost"
@@ -22713,6 +23437,7 @@
     "dexId": 725,
     "gen": 7,
     "name": "Litten",
+    "th": "เนียบี",
     "types": [
       "fire"
     ],
@@ -22745,6 +23470,7 @@
     "dexId": 726,
     "gen": 7,
     "name": "Torracat",
+    "th": "เนียฮีท",
     "types": [
       "fire"
     ],
@@ -22777,6 +23503,7 @@
     "dexId": 727,
     "gen": 7,
     "name": "Incineroar",
+    "th": "กาโอกาเอ็น",
     "types": [
       "fire",
       "dark"
@@ -22810,6 +23537,7 @@
     "dexId": 728,
     "gen": 7,
     "name": "Popplio",
+    "th": "อชิมาริ",
     "types": [
       "water"
     ],
@@ -22845,6 +23573,7 @@
     "dexId": 729,
     "gen": 7,
     "name": "Brionne",
+    "th": "โอชามาริ",
     "types": [
       "water"
     ],
@@ -22880,6 +23609,7 @@
     "dexId": 730,
     "gen": 7,
     "name": "Primarina",
+    "th": "อชิเรน",
     "types": [
       "water",
       "fairy"
@@ -22916,6 +23646,7 @@
     "dexId": 731,
     "gen": 7,
     "name": "Pikipek",
+    "th": "สึสึเคระ",
     "types": [
       "normal",
       "flying"
@@ -22948,6 +23679,7 @@
     "dexId": 732,
     "gen": 7,
     "name": "Trumbeak",
+    "th": "เครารัปปา",
     "types": [
       "normal",
       "flying"
@@ -22980,6 +23712,7 @@
     "dexId": 733,
     "gen": 7,
     "name": "Toucannon",
+    "th": "โดเดคาบาชิ",
     "types": [
       "normal",
       "flying"
@@ -23012,6 +23745,7 @@
     "dexId": 734,
     "gen": 7,
     "name": "Yungoos",
+    "th": "ยังกูส",
     "types": [
       "normal"
     ],
@@ -23042,6 +23776,7 @@
     "dexId": 735,
     "gen": 7,
     "name": "Gumshoos",
+    "th": "เดคากูส",
     "types": [
       "normal"
     ],
@@ -23072,6 +23807,7 @@
     "dexId": 736,
     "gen": 7,
     "name": "Grubbin",
+    "th": "อโกจิมูชิ",
     "types": [
       "bug"
     ],
@@ -23102,6 +23838,7 @@
     "dexId": 737,
     "gen": 7,
     "name": "Charjabug",
+    "th": "เด็นจิมูชิ",
     "types": [
       "bug",
       "electric"
@@ -23135,6 +23872,7 @@
     "dexId": 738,
     "gen": 7,
     "name": "Vikavolt",
+    "th": "คุวากานอน",
     "types": [
       "bug",
       "electric"
@@ -23168,6 +23906,7 @@
     "dexId": 739,
     "gen": 7,
     "name": "Crabrawler",
+    "th": "มาเค็นคานิ",
     "types": [
       "fighting"
     ],
@@ -23199,6 +23938,7 @@
     "dexId": 740,
     "gen": 7,
     "name": "Crabominable",
+    "th": "เคเค็นคานิ",
     "types": [
       "fighting",
       "ice"
@@ -23232,6 +23972,7 @@
     "dexId": 741,
     "gen": 7,
     "name": "Oricorio",
+    "th": "โอโดริโดริ",
     "types": [
       "fire",
       "flying"
@@ -23260,6 +24001,7 @@
     "dexId": 742,
     "gen": 7,
     "name": "Cutiefly",
+    "th": "อบูรี",
     "types": [
       "bug",
       "fairy"
@@ -23293,6 +24035,7 @@
     "dexId": 743,
     "gen": 7,
     "name": "Ribombee",
+    "th": "อบูริบง",
     "types": [
       "bug",
       "fairy"
@@ -23326,6 +24069,7 @@
     "dexId": 744,
     "gen": 7,
     "name": "Rockruff",
+    "th": "อิวังโค",
     "types": [
       "rock"
     ],
@@ -23359,6 +24103,7 @@
     "dexId": 745,
     "gen": 7,
     "name": "Lycanroc",
+    "th": "ลูกาลูกัน",
     "types": [
       "rock"
     ],
@@ -23394,6 +24139,7 @@
     "dexId": 746,
     "gen": 7,
     "name": "Wishiwashi",
+    "th": "โยวาชิ",
     "types": [
       "water"
     ],
@@ -23423,6 +24169,7 @@
     "dexId": 747,
     "gen": 7,
     "name": "Mareanie",
+    "th": "ฮิโดอิเดะ",
     "types": [
       "poison",
       "water"
@@ -23455,6 +24202,7 @@
     "dexId": 748,
     "gen": 7,
     "name": "Toxapex",
+    "th": "โดฮิโดอิเดะ",
     "types": [
       "poison",
       "water"
@@ -23487,6 +24235,7 @@
     "dexId": 749,
     "gen": 7,
     "name": "Mudbray",
+    "th": "โดโรบังโค",
     "types": [
       "ground"
     ],
@@ -23518,6 +24267,7 @@
     "dexId": 750,
     "gen": 7,
     "name": "Mudsdale",
+    "th": "บัมบะโดโร",
     "types": [
       "ground"
     ],
@@ -23549,6 +24299,7 @@
     "dexId": 751,
     "gen": 7,
     "name": "Dewpider",
+    "th": "ชิซึคุโม",
     "types": [
       "water",
       "bug"
@@ -23589,6 +24340,7 @@
     "dexId": 752,
     "gen": 7,
     "name": "Araquanid",
+    "th": "โอนิชิซึคุโม",
     "types": [
       "water",
       "bug"
@@ -23629,6 +24381,7 @@
     "dexId": 753,
     "gen": 7,
     "name": "Fomantis",
+    "th": "คาริคิริ",
     "types": [
       "grass"
     ],
@@ -23661,6 +24414,7 @@
     "dexId": 754,
     "gen": 7,
     "name": "Lurantis",
+    "th": "รารันเทส",
     "types": [
       "grass"
     ],
@@ -23693,6 +24447,7 @@
     "dexId": 755,
     "gen": 7,
     "name": "Morelull",
+    "th": "เนมาชู",
     "types": [
       "grass",
       "fairy"
@@ -23728,6 +24483,7 @@
     "dexId": 756,
     "gen": 7,
     "name": "Shiinotic",
+    "th": "มาเชโดะ",
     "types": [
       "grass",
       "fairy"
@@ -23763,6 +24519,7 @@
     "dexId": 757,
     "gen": 7,
     "name": "Salandit",
+    "th": "ยาโทโมริ",
     "types": [
       "poison",
       "fire"
@@ -23801,6 +24558,7 @@
     "dexId": 758,
     "gen": 7,
     "name": "Salazzle",
+    "th": "เอ็นนิวท์",
     "types": [
       "poison",
       "fire"
@@ -23839,6 +24597,7 @@
     "dexId": 759,
     "gen": 7,
     "name": "Stufful",
+    "th": "นุยโคกุมะ",
     "types": [
       "normal",
       "fighting"
@@ -23869,6 +24628,7 @@
     "dexId": 760,
     "gen": 7,
     "name": "Bewear",
+    "th": "คิเทรุกุมะ",
     "types": [
       "normal",
       "fighting"
@@ -23899,6 +24659,7 @@
     "dexId": 761,
     "gen": 7,
     "name": "Bounsweet",
+    "th": "อมาคาจิ",
     "types": [
       "grass"
     ],
@@ -23930,6 +24691,7 @@
     "dexId": 762,
     "gen": 7,
     "name": "Steenee",
+    "th": "อมามาอิโกะ",
     "types": [
       "grass"
     ],
@@ -23961,6 +24723,7 @@
     "dexId": 763,
     "gen": 7,
     "name": "Tsareena",
+    "th": "อมาโจ",
     "types": [
       "grass"
     ],
@@ -23992,6 +24755,7 @@
     "dexId": 764,
     "gen": 7,
     "name": "Comfey",
+    "th": "คิววะวา",
     "types": [
       "fairy"
     ],
@@ -24024,6 +24788,7 @@
     "dexId": 765,
     "gen": 7,
     "name": "Oranguru",
+    "th": "ยาเรยูตัน",
     "types": [
       "normal",
       "psychic"
@@ -24054,6 +24819,7 @@
     "dexId": 766,
     "gen": 7,
     "name": "Passimian",
+    "th": "นาเกสึเคซารุ",
     "types": [
       "fighting"
     ],
@@ -24083,6 +24849,7 @@
     "dexId": 767,
     "gen": 7,
     "name": "Wimpod",
+    "th": "โคโซคูมูชิ",
     "types": [
       "bug",
       "water"
@@ -24114,6 +24881,7 @@
     "dexId": 768,
     "gen": 7,
     "name": "Golisopod",
+    "th": "กูโซคูมูฉะ",
     "types": [
       "bug",
       "water"
@@ -24145,6 +24913,7 @@
     "dexId": 769,
     "gen": 7,
     "name": "Sandygast",
+    "th": "ซึนาบา",
     "types": [
       "ghost",
       "ground"
@@ -24175,6 +24944,7 @@
     "dexId": 770,
     "gen": 7,
     "name": "Palossand",
+    "th": "ชิโรเดซึนะ",
     "types": [
       "ghost",
       "ground"
@@ -24205,6 +24975,7 @@
     "dexId": 771,
     "gen": 7,
     "name": "Pyukumuku",
+    "th": "นามาโคบูชิ",
     "types": [
       "water"
     ],
@@ -24238,6 +25009,7 @@
     "dexId": 772,
     "gen": 7,
     "name": "Type: Null",
+    "th": "ไทป์: นัล",
     "types": [
       "normal"
     ],
@@ -24268,6 +25040,7 @@
     "dexId": 773,
     "gen": 7,
     "name": "Silvally",
+    "th": "ซิลวาดี",
     "types": [
       "normal"
     ],
@@ -24295,6 +25068,7 @@
     "dexId": 774,
     "gen": 7,
     "name": "Minior",
+    "th": "เมเทโน",
     "types": [
       "rock",
       "flying"
@@ -24326,6 +25100,7 @@
     "dexId": 775,
     "gen": 7,
     "name": "Komala",
+    "th": "เน็คโคอาลา",
     "types": [
       "normal"
     ],
@@ -24354,6 +25129,7 @@
     "dexId": 776,
     "gen": 7,
     "name": "Turtonator",
+    "th": "บาคุกาเมส",
     "types": [
       "fire",
       "dragon"
@@ -24382,6 +25158,7 @@
     "dexId": 777,
     "gen": 7,
     "name": "Togedemaru",
+    "th": "โทเกะเดมารุ",
     "types": [
       "electric",
       "steel"
@@ -24414,6 +25191,7 @@
     "dexId": 778,
     "gen": 7,
     "name": "Mimikyu",
+    "th": "มิมิคคิว",
     "types": [
       "ghost",
       "fairy"
@@ -24444,6 +25222,7 @@
     "dexId": 779,
     "gen": 7,
     "name": "Bruxish",
+    "th": "ฮากิกิชิริ",
     "types": [
       "water",
       "psychic"
@@ -24474,6 +25253,7 @@
     "dexId": 780,
     "gen": 7,
     "name": "Drampa",
+    "th": "จิจีลอน",
     "types": [
       "normal",
       "dragon"
@@ -24504,6 +25284,7 @@
     "dexId": 781,
     "gen": 7,
     "name": "Dhelmise",
+    "th": "ดาดาริน",
     "types": [
       "ghost",
       "grass"
@@ -24537,6 +25318,7 @@
     "dexId": 782,
     "gen": 7,
     "name": "Jangmo-o",
+    "th": "จาราโค",
     "types": [
       "dragon"
     ],
@@ -24566,6 +25348,7 @@
     "dexId": 783,
     "gen": 7,
     "name": "Hakamo-o",
+    "th": "จารังโก",
     "types": [
       "dragon",
       "fighting"
@@ -24596,6 +25379,7 @@
     "dexId": 784,
     "gen": 7,
     "name": "Kommo-o",
+    "th": "จารารังกา",
     "types": [
       "dragon",
       "fighting"
@@ -24626,6 +25410,7 @@
     "dexId": 785,
     "gen": 7,
     "name": "Tapu Koko",
+    "th": "คาปู โคเคโค",
     "types": [
       "electric",
       "fairy"
@@ -24656,6 +25441,7 @@
     "dexId": 786,
     "gen": 7,
     "name": "Tapu Lele",
+    "th": "คาปู เทเทฟู",
     "types": [
       "psychic",
       "fairy"
@@ -24687,6 +25473,7 @@
     "dexId": 787,
     "gen": 7,
     "name": "Tapu Bulu",
+    "th": "คาปู บูลูลู",
     "types": [
       "grass",
       "fairy"
@@ -24716,6 +25503,7 @@
     "dexId": 788,
     "gen": 7,
     "name": "Tapu Fini",
+    "th": "คาปู เรฮิเร",
     "types": [
       "water",
       "fairy"
@@ -24745,6 +25533,7 @@
     "dexId": 789,
     "gen": 7,
     "name": "Cosmog",
+    "th": "คอสม็อก",
     "types": [
       "psychic"
     ],
@@ -24772,6 +25561,7 @@
     "dexId": 790,
     "gen": 7,
     "name": "Cosmoem",
+    "th": "คอสโมม",
     "types": [
       "psychic"
     ],
@@ -24799,6 +25589,7 @@
     "dexId": 791,
     "gen": 7,
     "name": "Solgaleo",
+    "th": "โซลกาเลโอ",
     "types": [
       "psychic",
       "steel"
@@ -24831,6 +25622,7 @@
     "dexId": 792,
     "gen": 7,
     "name": "Lunala",
+    "th": "ลูนาอาลา",
     "types": [
       "psychic",
       "ghost"
@@ -24862,6 +25654,7 @@
     "dexId": 793,
     "gen": 7,
     "name": "Nihilego",
+    "th": "อุทซึรอยด์",
     "types": [
       "rock",
       "poison"
@@ -24890,6 +25683,7 @@
     "dexId": 794,
     "gen": 7,
     "name": "Buzzwole",
+    "th": "มัสชิบูน",
     "types": [
       "bug",
       "fighting"
@@ -24918,6 +25712,7 @@
     "dexId": 795,
     "gen": 7,
     "name": "Pheromosa",
+    "th": "เฟโรเช",
     "types": [
       "bug",
       "fighting"
@@ -24949,6 +25744,7 @@
     "dexId": 796,
     "gen": 7,
     "name": "Xurkitree",
+    "th": "เด็นจูโมคุ",
     "types": [
       "electric"
     ],
@@ -24976,6 +25772,7 @@
     "dexId": 797,
     "gen": 7,
     "name": "Celesteela",
+    "th": "เท็คคากูยะ",
     "types": [
       "steel",
       "flying"
@@ -25004,6 +25801,7 @@
     "dexId": 798,
     "gen": 7,
     "name": "Kartana",
+    "th": "คามิทซึรูกิ",
     "types": [
       "grass",
       "steel"
@@ -25032,6 +25830,7 @@
     "dexId": 799,
     "gen": 7,
     "name": "Guzzlord",
+    "th": "อคูจิคิง",
     "types": [
       "dark",
       "dragon"
@@ -25060,6 +25859,7 @@
     "dexId": 800,
     "gen": 7,
     "name": "Necrozma",
+    "th": "เนครอสมา",
     "types": [
       "psychic"
     ],
@@ -25087,6 +25887,7 @@
     "dexId": 801,
     "gen": 7,
     "name": "Magearna",
+    "th": "มาเกียนา",
     "types": [
       "steel",
       "fairy"
@@ -25115,6 +25916,7 @@
     "dexId": 802,
     "gen": 7,
     "name": "Marshadow",
+    "th": "มาร์ชาโดว์",
     "types": [
       "fighting",
       "ghost"
@@ -25143,6 +25945,7 @@
     "dexId": 803,
     "gen": 7,
     "name": "Poipole",
+    "th": "เบเวนอม",
     "types": [
       "poison"
     ],
@@ -25174,6 +25977,7 @@
     "dexId": 804,
     "gen": 7,
     "name": "Naganadel",
+    "th": "อาโกโยง",
     "types": [
       "poison",
       "dragon"
@@ -25202,6 +26006,7 @@
     "dexId": 805,
     "gen": 7,
     "name": "Stakataka",
+    "th": "สึนเดะสึนเดะ",
     "types": [
       "rock",
       "steel"
@@ -25230,6 +26035,7 @@
     "dexId": 806,
     "gen": 7,
     "name": "Blacephalon",
+    "th": "ซุกะโด้ง",
     "types": [
       "fire",
       "ghost"
@@ -25258,6 +26064,7 @@
     "dexId": 807,
     "gen": 7,
     "name": "Zeraora",
+    "th": "เซราโอรา",
     "types": [
       "electric"
     ],
@@ -25286,6 +26093,7 @@
     "dexId": 808,
     "gen": 7,
     "name": "Meltan",
+    "th": "เมลตัน",
     "types": [
       "steel"
     ],
@@ -25313,6 +26121,7 @@
     "dexId": 809,
     "gen": 7,
     "name": "Melmetal",
+    "th": "เมลเมทัล",
     "types": [
       "steel"
     ],
@@ -25340,6 +26149,7 @@
     "dexId": 810,
     "gen": 8,
     "name": "Grookey",
+    "th": "ซารุโนริ",
     "types": [
       "grass"
     ],
@@ -25369,6 +26179,7 @@
     "dexId": 811,
     "gen": 8,
     "name": "Thwackey",
+    "th": "บาจินคี",
     "types": [
       "grass"
     ],
@@ -25398,6 +26209,7 @@
     "dexId": 812,
     "gen": 8,
     "name": "Rillaboom",
+    "th": "กอริลลันดา",
     "types": [
       "grass"
     ],
@@ -25427,6 +26239,7 @@
     "dexId": 813,
     "gen": 8,
     "name": "Scorbunny",
+    "th": "ฮิบานี",
     "types": [
       "fire"
     ],
@@ -25458,6 +26271,7 @@
     "dexId": 814,
     "gen": 8,
     "name": "Raboot",
+    "th": "แรบบิฟุต",
     "types": [
       "fire"
     ],
@@ -25489,6 +26303,7 @@
     "dexId": 815,
     "gen": 8,
     "name": "Cinderace",
+    "th": "เอสเบิร์น",
     "types": [
       "fire"
     ],
@@ -25520,6 +26335,7 @@
     "dexId": 816,
     "gen": 8,
     "name": "Sobble",
+    "th": "เมซซอน",
     "types": [
       "water"
     ],
@@ -25555,6 +26371,7 @@
     "dexId": 817,
     "gen": 8,
     "name": "Drizzile",
+    "th": "จิเมเลียน",
     "types": [
       "water"
     ],
@@ -25590,6 +26407,7 @@
     "dexId": 818,
     "gen": 8,
     "name": "Inteleon",
+    "th": "อินเทเลียน",
     "types": [
       "water"
     ],
@@ -25625,6 +26443,7 @@
     "dexId": 819,
     "gen": 8,
     "name": "Skwovet",
+    "th": "โฮชิกะริสึ",
     "types": [
       "normal"
     ],
@@ -25660,6 +26479,7 @@
     "dexId": 820,
     "gen": 8,
     "name": "Greedent",
+    "th": "โยคุบะริสึ",
     "types": [
       "normal"
     ],
@@ -25695,6 +26515,7 @@
     "dexId": 821,
     "gen": 8,
     "name": "Rookidee",
+    "th": "โคโคการะ",
     "types": [
       "flying"
     ],
@@ -25730,6 +26551,7 @@
     "dexId": 822,
     "gen": 8,
     "name": "Corvisquire",
+    "th": "อาโอการาสึ",
     "types": [
       "flying"
     ],
@@ -25765,6 +26587,7 @@
     "dexId": 823,
     "gen": 8,
     "name": "Corviknight",
+    "th": "อาร์เมอร์การ์",
     "types": [
       "flying",
       "steel"
@@ -25801,6 +26624,7 @@
     "dexId": 824,
     "gen": 8,
     "name": "Blipbug",
+    "th": "ซัจจิมุชิ",
     "types": [
       "bug"
     ],
@@ -25833,6 +26657,7 @@
     "dexId": 825,
     "gen": 8,
     "name": "Dottler",
+    "th": "เรโดมุชิ",
     "types": [
       "bug",
       "psychic"
@@ -25866,6 +26691,7 @@
     "dexId": 826,
     "gen": 8,
     "name": "Orbeetle",
+    "th": "อิออร์บ",
     "types": [
       "bug",
       "psychic"
@@ -25895,6 +26721,7 @@
     "dexId": 827,
     "gen": 8,
     "name": "Nickit",
+    "th": "คุสุเนะ",
     "types": [
       "dark"
     ],
@@ -25932,6 +26759,7 @@
     "dexId": 828,
     "gen": 8,
     "name": "Thievul",
+    "th": "ฟ็อกสไล",
     "types": [
       "dark"
     ],
@@ -25969,6 +26797,7 @@
     "dexId": 829,
     "gen": 8,
     "name": "Gossifleur",
+    "th": "ฮิเมงกะ",
     "types": [
       "grass"
     ],
@@ -26000,6 +26829,7 @@
     "dexId": 830,
     "gen": 8,
     "name": "Eldegoss",
+    "th": "วาตะชิรากะ",
     "types": [
       "grass"
     ],
@@ -26031,6 +26861,7 @@
     "dexId": 831,
     "gen": 8,
     "name": "Wooloo",
+    "th": "วูลู",
     "types": [
       "normal"
     ],
@@ -26063,6 +26894,7 @@
     "dexId": 832,
     "gen": 8,
     "name": "Dubwool",
+    "th": "ไบวูลู",
     "types": [
       "normal"
     ],
@@ -26095,6 +26927,7 @@
     "dexId": 833,
     "gen": 8,
     "name": "Chewtle",
+    "th": "คามุคาเมะ",
     "types": [
       "water"
     ],
@@ -26130,6 +26963,7 @@
     "dexId": 834,
     "gen": 8,
     "name": "Drednaw",
+    "th": "คาจิริกาเมะ",
     "types": [
       "water",
       "rock"
@@ -26166,6 +27000,7 @@
     "dexId": 835,
     "gen": 8,
     "name": "Yamper",
+    "th": "วันปาจิ",
     "types": [
       "electric"
     ],
@@ -26199,6 +27034,7 @@
     "dexId": 836,
     "gen": 8,
     "name": "Boltund",
+    "th": "พัลส์วัน",
     "types": [
       "electric"
     ],
@@ -26232,6 +27068,7 @@
     "dexId": 837,
     "gen": 8,
     "name": "Rolycoly",
+    "th": "ทันด้ง",
     "types": [
       "rock"
     ],
@@ -26266,6 +27103,7 @@
     "dexId": 838,
     "gen": 8,
     "name": "Carkol",
+    "th": "โทร็อกกอน",
     "types": [
       "rock",
       "fire"
@@ -26301,6 +27139,7 @@
     "dexId": 839,
     "gen": 8,
     "name": "Coalossal",
+    "th": "เซคิทันซัง",
     "types": [
       "rock",
       "fire"
@@ -26336,6 +27175,7 @@
     "dexId": 840,
     "gen": 8,
     "name": "Applin",
+    "th": "คาจิชชู",
     "types": [
       "grass",
       "dragon"
@@ -26367,6 +27207,7 @@
     "dexId": 841,
     "gen": 8,
     "name": "Flapple",
+    "th": "แอปปริว",
     "types": [
       "grass",
       "dragon"
@@ -26398,6 +27239,7 @@
     "dexId": 842,
     "gen": 8,
     "name": "Appletun",
+    "th": "ทารุปเปิล",
     "types": [
       "grass",
       "dragon"
@@ -26429,6 +27271,7 @@
     "dexId": 843,
     "gen": 8,
     "name": "Silicobra",
+    "th": "ซึนะเฮบิ",
     "types": [
       "ground"
     ],
@@ -26458,6 +27301,7 @@
     "dexId": 844,
     "gen": 8,
     "name": "Sandaconda",
+    "th": "ซาไดจา",
     "types": [
       "ground"
     ],
@@ -26487,6 +27331,7 @@
     "dexId": 845,
     "gen": 8,
     "name": "Cramorant",
+    "th": "อุ๊อุ",
     "types": [
       "flying",
       "water"
@@ -26523,6 +27368,7 @@
     "dexId": 846,
     "gen": 8,
     "name": "Arrokuda",
+    "th": "ซาชิคามาสึ",
     "types": [
       "water"
     ],
@@ -26559,6 +27405,7 @@
     "dexId": 847,
     "gen": 8,
     "name": "Barraskewda",
+    "th": "คามาสึโจ",
     "types": [
       "water"
     ],
@@ -26590,6 +27437,7 @@
     "dexId": 848,
     "gen": 8,
     "name": "Toxel",
+    "th": "เอเลซัน",
     "types": [
       "electric",
       "poison"
@@ -26622,6 +27470,7 @@
     "dexId": 849,
     "gen": 8,
     "name": "Toxtricity",
+    "th": "สตรินเดอร์",
     "types": [
       "electric",
       "poison"
@@ -26654,6 +27503,7 @@
     "dexId": 850,
     "gen": 8,
     "name": "Sizzlipede",
+    "th": "ยาคุเดะ",
     "types": [
       "fire",
       "bug"
@@ -26686,6 +27536,7 @@
     "dexId": 851,
     "gen": 8,
     "name": "Centiskorch",
+    "th": "มารุยาคุเดะ",
     "types": [
       "fire",
       "bug"
@@ -26718,6 +27569,7 @@
     "dexId": 852,
     "gen": 8,
     "name": "Clobbopus",
+    "th": "ทาทักโกะ",
     "types": [
       "fighting"
     ],
@@ -26754,6 +27606,7 @@
     "dexId": 853,
     "gen": 8,
     "name": "Grapploct",
+    "th": "โอโทสพัส",
     "types": [
       "fighting"
     ],
@@ -26790,6 +27643,7 @@
     "dexId": 854,
     "gen": 8,
     "name": "Sinistea",
+    "th": "ยาบาฉะ",
     "types": [
       "ghost"
     ],
@@ -26824,6 +27678,7 @@
     "dexId": 855,
     "gen": 8,
     "name": "Polteageist",
+    "th": "พอตเดธ",
     "types": [
       "ghost"
     ],
@@ -26859,6 +27714,7 @@
     "dexId": 856,
     "gen": 8,
     "name": "Hatenna",
+    "th": "มิบริม",
     "types": [
       "psychic"
     ],
@@ -26889,6 +27745,7 @@
     "dexId": 857,
     "gen": 8,
     "name": "Hattrem",
+    "th": "เทบริม",
     "types": [
       "psychic"
     ],
@@ -26919,6 +27776,7 @@
     "dexId": 858,
     "gen": 8,
     "name": "Hatterene",
+    "th": "บริมออน",
     "types": [
       "psychic",
       "fairy"
@@ -26950,6 +27808,7 @@
     "dexId": 859,
     "gen": 8,
     "name": "Impidimp",
+    "th": "เบโรบา",
     "types": [
       "dark",
       "fairy"
@@ -26984,6 +27843,7 @@
     "dexId": 860,
     "gen": 8,
     "name": "Morgrem",
+    "th": "กิโม",
     "types": [
       "dark",
       "fairy"
@@ -27018,6 +27878,7 @@
     "dexId": 861,
     "gen": 8,
     "name": "Grimmsnarl",
+    "th": "โอลองเกะ",
     "types": [
       "dark",
       "fairy"
@@ -27052,6 +27913,7 @@
     "dexId": 862,
     "gen": 8,
     "name": "Obstagoon",
+    "th": "ทาจิฟุซากุมะ",
     "types": [
       "dark",
       "normal"
@@ -27083,6 +27945,7 @@
     "dexId": 863,
     "gen": 8,
     "name": "Perrserker",
+    "th": "เนียคิง",
     "types": [
       "steel"
     ],
@@ -27117,6 +27980,7 @@
     "dexId": 864,
     "gen": 8,
     "name": "Cursola",
+    "th": "ซานิกอน",
     "types": [
       "ghost"
     ],
@@ -27147,6 +28011,7 @@
     "dexId": 865,
     "gen": 8,
     "name": "Sirfetch'd",
+    "th": "เนกิกะไนท์",
     "types": [
       "fighting"
     ],
@@ -27177,6 +28042,7 @@
     "dexId": 866,
     "gen": 8,
     "name": "Mr. Rime",
+    "th": "บาริโคโอรุ",
     "types": [
       "ice",
       "psychic"
@@ -27209,6 +28075,7 @@
     "dexId": 867,
     "gen": 8,
     "name": "Runerigus",
+    "th": "เดธบาน",
     "types": [
       "ground",
       "ghost"
@@ -27240,6 +28107,7 @@
     "dexId": 868,
     "gen": 8,
     "name": "Milcery",
+    "th": "มาโฮมิล",
     "types": [
       "fairy"
     ],
@@ -27267,6 +28135,7 @@
     "dexId": 869,
     "gen": 8,
     "name": "Alcremie",
+    "th": "มาวิป",
     "types": [
       "fairy"
     ],
@@ -27294,6 +28163,7 @@
     "dexId": 870,
     "gen": 8,
     "name": "Falinks",
+    "th": "ไทเรสึ",
     "types": [
       "fighting"
     ],
@@ -27326,6 +28196,7 @@
     "dexId": 871,
     "gen": 8,
     "name": "Pincurchin",
+    "th": "บาจินอุนิ",
     "types": [
       "electric"
     ],
@@ -27357,6 +28228,7 @@
     "dexId": 872,
     "gen": 8,
     "name": "Snom",
+    "th": "ยูกิฮามิ",
     "types": [
       "ice",
       "bug"
@@ -27393,6 +28265,7 @@
     "dexId": 873,
     "gen": 8,
     "name": "Frosmoth",
+    "th": "มอสโนว์",
     "types": [
       "ice",
       "bug"
@@ -27429,6 +28302,7 @@
     "dexId": 874,
     "gen": 8,
     "name": "Stonjourner",
+    "th": "อิชิเฮนจิน",
     "types": [
       "rock"
     ],
@@ -27461,6 +28335,7 @@
     "dexId": 875,
     "gen": 8,
     "name": "Eiscue",
+    "th": "โคโอริปโปะ",
     "types": [
       "ice"
     ],
@@ -27495,6 +28370,7 @@
     "dexId": 876,
     "gen": 8,
     "name": "Indeedee",
+    "th": "อิเอซซัน",
     "types": [
       "psychic",
       "normal"
@@ -27526,6 +28402,7 @@
     "dexId": 877,
     "gen": 8,
     "name": "Morpeko",
+    "th": "โมรุเปโกะ",
     "types": [
       "electric",
       "dark"
@@ -27558,6 +28435,7 @@
     "dexId": 878,
     "gen": 8,
     "name": "Cufant",
+    "th": "โซโด",
     "types": [
       "steel"
     ],
@@ -27589,6 +28467,7 @@
     "dexId": 879,
     "gen": 8,
     "name": "Copperajah",
+    "th": "ไดโอโด",
     "types": [
       "steel"
     ],
@@ -27620,6 +28499,7 @@
     "dexId": 880,
     "gen": 8,
     "name": "Dracozolt",
+    "th": "พัจจิรากอน",
     "types": [
       "electric",
       "dragon"
@@ -27661,6 +28541,7 @@
     "dexId": 881,
     "gen": 8,
     "name": "Arctozolt",
+    "th": "พัจจิรุดอน",
     "types": [
       "electric",
       "ice"
@@ -27700,6 +28581,7 @@
     "dexId": 882,
     "gen": 8,
     "name": "Dracovish",
+    "th": "อุโอโนรากอน",
     "types": [
       "water",
       "dragon"
@@ -27745,6 +28627,7 @@
     "dexId": 883,
     "gen": 8,
     "name": "Arctovish",
+    "th": "อุโอจิรุดอน",
     "types": [
       "water",
       "ice"
@@ -27788,6 +28671,7 @@
     "dexId": 884,
     "gen": 8,
     "name": "Duraludon",
+    "th": "ดิวรัลดอน",
     "types": [
       "steel",
       "dragon"
@@ -27816,6 +28700,7 @@
     "dexId": 885,
     "gen": 8,
     "name": "Dreepy",
+    "th": "โดราเมชิยะ",
     "types": [
       "dragon",
       "ghost"
@@ -27850,6 +28735,7 @@
     "dexId": 886,
     "gen": 8,
     "name": "Drakloak",
+    "th": "โดรอนจิ",
     "types": [
       "dragon",
       "ghost"
@@ -27884,6 +28770,7 @@
     "dexId": 887,
     "gen": 8,
     "name": "Dragapult",
+    "th": "โดราพัลท์",
     "types": [
       "dragon",
       "ghost"
@@ -27918,6 +28805,7 @@
     "dexId": 888,
     "gen": 8,
     "name": "Zacian",
+    "th": "ซาเชียน",
     "types": [
       "fairy"
     ],
@@ -27945,6 +28833,7 @@
     "dexId": 889,
     "gen": 8,
     "name": "Zamazenta",
+    "th": "ซามาเซนตา",
     "types": [
       "fighting"
     ],
@@ -27972,6 +28861,7 @@
     "dexId": 890,
     "gen": 8,
     "name": "Eternatus",
+    "th": "มุเก็นไดนา",
     "types": [
       "poison",
       "dragon"
@@ -28000,6 +28890,7 @@
     "dexId": 891,
     "gen": 8,
     "name": "Kubfu",
+    "th": "ดาคุมะ",
     "types": [
       "fighting"
     ],
@@ -28027,6 +28918,7 @@
     "dexId": 892,
     "gen": 8,
     "name": "Urshifu",
+    "th": "วูลาโอส",
     "types": [
       "fighting",
       "dark"
@@ -28055,6 +28947,7 @@
     "dexId": 893,
     "gen": 8,
     "name": "Zarude",
+    "th": "ซารู้ด",
     "types": [
       "dark",
       "grass"
@@ -28083,6 +28976,7 @@
     "dexId": 894,
     "gen": 8,
     "name": "Regieleki",
+    "th": "เรจิเอเลคิ",
     "types": [
       "electric"
     ],
@@ -28112,6 +29006,7 @@
     "dexId": 895,
     "gen": 8,
     "name": "Regidrago",
+    "th": "เรจิดราโก",
     "types": [
       "dragon"
     ],
@@ -28141,6 +29036,7 @@
     "dexId": 896,
     "gen": 8,
     "name": "Glastrier",
+    "th": "บลิซซาพอส",
     "types": [
       "ice"
     ],
@@ -28170,6 +29066,7 @@
     "dexId": 897,
     "gen": 8,
     "name": "Spectrier",
+    "th": "เรสพอส",
     "types": [
       "ghost"
     ],
@@ -28199,6 +29096,7 @@
     "dexId": 898,
     "gen": 8,
     "name": "Calyrex",
+    "th": "บัดเดร็กซ์",
     "types": [
       "psychic",
       "grass"
@@ -28230,6 +29128,7 @@
     "dexId": 899,
     "gen": 8,
     "name": "Wyrdeer",
+    "th": "อายาชิชิ",
     "types": [
       "normal",
       "psychic"
@@ -28260,6 +29159,7 @@
     "dexId": 900,
     "gen": 8,
     "name": "Kleavor",
+    "th": "บาซากิริ",
     "types": [
       "bug",
       "rock"
@@ -28295,6 +29195,7 @@
     "dexId": 901,
     "gen": 8,
     "name": "Ursaluna",
+    "th": "กาจิกุมะ",
     "types": [
       "ground",
       "normal"
@@ -28332,6 +29233,7 @@
     "dexId": 902,
     "gen": 8,
     "name": "Basculegion",
+    "th": "อิไดโต",
     "types": [
       "water",
       "ghost"
@@ -28360,6 +29262,7 @@
     "dexId": 903,
     "gen": 8,
     "name": "Sneasler",
+    "th": "โอนิวลา",
     "types": [
       "fighting",
       "poison"
@@ -28392,6 +29295,7 @@
     "dexId": 904,
     "gen": 8,
     "name": "Overqwil",
+    "th": "ฮารีมัน",
     "types": [
       "dark",
       "poison"
@@ -28425,6 +29329,7 @@
     "dexId": 905,
     "gen": 8,
     "name": "Enamorus",
+    "th": "เลิฟโทลอส",
     "types": [
       "fairy",
       "flying"
@@ -28460,6 +29365,7 @@
     "dexId": 906,
     "gen": 9,
     "name": "Sprigatito",
+    "th": "เนียวฮะ",
     "types": [
       "grass"
     ],
@@ -28490,6 +29396,7 @@
     "dexId": 907,
     "gen": 9,
     "name": "Floragato",
+    "th": "เนียโรเต",
     "types": [
       "grass"
     ],
@@ -28520,6 +29427,7 @@
     "dexId": 908,
     "gen": 9,
     "name": "Meowscarada",
+    "th": "มาสเคอเนีย",
     "types": [
       "grass",
       "dark"
@@ -28551,6 +29459,7 @@
     "dexId": 909,
     "gen": 9,
     "name": "Fuecoco",
+    "th": "โฮเกเตอร์",
     "types": [
       "fire"
     ],
@@ -28583,6 +29492,7 @@
     "dexId": 910,
     "gen": 9,
     "name": "Crocalor",
+    "th": "อาจิเกเตอร์",
     "types": [
       "fire"
     ],
@@ -28615,6 +29525,7 @@
     "dexId": 911,
     "gen": 9,
     "name": "Skeledirge",
+    "th": "ลาวด์โบน",
     "types": [
       "fire",
       "ghost"
@@ -28648,6 +29559,7 @@
     "dexId": 912,
     "gen": 9,
     "name": "Quaxly",
+    "th": "แคว็กซ์",
     "types": [
       "water"
     ],
@@ -28684,6 +29596,7 @@
     "dexId": 913,
     "gen": 9,
     "name": "Quaxwell",
+    "th": "เวลคาโมะ",
     "types": [
       "water"
     ],
@@ -28720,6 +29633,7 @@
     "dexId": 914,
     "gen": 9,
     "name": "Quaquaval",
+    "th": "เวนิวัล",
     "types": [
       "water",
       "fighting"
@@ -28757,6 +29671,7 @@
     "dexId": 915,
     "gen": 9,
     "name": "Lechonk",
+    "th": "กูร์ตง",
     "types": [
       "normal"
     ],
@@ -28790,6 +29705,7 @@
     "dexId": 916,
     "gen": 9,
     "name": "Oinkologne",
+    "th": "เพอร์ฟูตง",
     "types": [
       "normal"
     ],
@@ -28823,6 +29739,7 @@
     "dexId": 917,
     "gen": 9,
     "name": "Tarountula",
+    "th": "ทามันทูล่า",
     "types": [
       "bug"
     ],
@@ -28855,6 +29772,7 @@
     "dexId": 918,
     "gen": 9,
     "name": "Spidops",
+    "th": "วาไนเดอร์",
     "types": [
       "bug"
     ],
@@ -28888,6 +29806,7 @@
     "dexId": 919,
     "gen": 9,
     "name": "Nymble",
+    "th": "มาเมะบัตตะ",
     "types": [
       "bug"
     ],
@@ -28917,6 +29836,7 @@
     "dexId": 920,
     "gen": 9,
     "name": "Lokix",
+    "th": "เอ็กซ์เลก",
     "types": [
       "bug",
       "dark"
@@ -28947,6 +29867,7 @@
     "dexId": 921,
     "gen": 9,
     "name": "Pawmi",
+    "th": "พาโม",
     "types": [
       "electric"
     ],
@@ -28975,6 +29896,7 @@
     "dexId": 922,
     "gen": 9,
     "name": "Pawmo",
+    "th": "พาม็อต",
     "types": [
       "electric",
       "fighting"
@@ -29004,6 +29926,7 @@
     "dexId": 923,
     "gen": 9,
     "name": "Pawmot",
+    "th": "เพอร์ม็อต",
     "types": [
       "electric",
       "fighting"
@@ -29033,6 +29956,7 @@
     "dexId": 924,
     "gen": 9,
     "name": "Tandemaus",
+    "th": "วักคาเนซูมิ",
     "types": [
       "normal"
     ],
@@ -29069,6 +29993,7 @@
     "dexId": 925,
     "gen": 9,
     "name": "Maushold",
+    "th": "อิกคาเนซูมิ",
     "types": [
       "normal"
     ],
@@ -29105,6 +30030,7 @@
     "dexId": 926,
     "gen": 9,
     "name": "Fidough",
+    "th": "พาปิม็อตจิ",
     "types": [
       "fairy"
     ],
@@ -29134,6 +30060,7 @@
     "dexId": 927,
     "gen": 9,
     "name": "Dachsbun",
+    "th": "บัลซ์เซล",
     "types": [
       "fairy"
     ],
@@ -29163,6 +30090,7 @@
     "dexId": 928,
     "gen": 9,
     "name": "Smoliv",
+    "th": "มินีฟ",
     "types": [
       "grass",
       "normal"
@@ -29197,6 +30125,7 @@
     "dexId": 929,
     "gen": 9,
     "name": "Dolliv",
+    "th": "โอลีเนียว",
     "types": [
       "grass",
       "normal"
@@ -29231,6 +30160,7 @@
     "dexId": 930,
     "gen": 9,
     "name": "Arboliva",
+    "th": "โอลีวา",
     "types": [
       "grass",
       "normal"
@@ -29265,6 +30195,7 @@
     "dexId": 931,
     "gen": 9,
     "name": "Squawkabilly",
+    "th": "อิคิริงโกะ",
     "types": [
       "normal",
       "flying"
@@ -29301,6 +30232,7 @@
     "dexId": 932,
     "gen": 9,
     "name": "Nacli",
+    "th": "โคจีโอ",
     "types": [
       "rock"
     ],
@@ -29332,6 +30264,7 @@
     "dexId": 933,
     "gen": 9,
     "name": "Naclstack",
+    "th": "จีโอซึมู",
     "types": [
       "rock"
     ],
@@ -29363,6 +30296,7 @@
     "dexId": 934,
     "gen": 9,
     "name": "Garganacl",
+    "th": "เคียวจีโอน",
     "types": [
       "rock"
     ],
@@ -29392,6 +30326,7 @@
     "dexId": 935,
     "gen": 9,
     "name": "Charcadet",
+    "th": "คาร์โบ",
     "types": [
       "fire"
     ],
@@ -29423,6 +30358,7 @@
     "dexId": 936,
     "gen": 9,
     "name": "Armarouge",
+    "th": "กุเร็นอาร์มา",
     "types": [
       "fire",
       "psychic"
@@ -29455,6 +30391,7 @@
     "dexId": 937,
     "gen": 9,
     "name": "Ceruledge",
+    "th": "โซเบลดส์",
     "types": [
       "fire",
       "ghost"
@@ -29487,6 +30424,7 @@
     "dexId": 938,
     "gen": 9,
     "name": "Tadbulb",
+    "th": "ซุพีคา",
     "types": [
       "electric"
     ],
@@ -29518,6 +30456,7 @@
     "dexId": 939,
     "gen": 9,
     "name": "Bellibolt",
+    "th": "ฮาราบารี",
     "types": [
       "electric"
     ],
@@ -29549,6 +30488,7 @@
     "dexId": 940,
     "gen": 9,
     "name": "Wattrel",
+    "th": "ไคเด็น",
     "types": [
       "electric",
       "flying"
@@ -29582,6 +30522,7 @@
     "dexId": 941,
     "gen": 9,
     "name": "Kilowattrel",
+    "th": "ไทไคเด็น",
     "types": [
       "electric",
       "flying"
@@ -29615,6 +30556,7 @@
     "dexId": 942,
     "gen": 9,
     "name": "Maschiff",
+    "th": "โอราทิฟ",
     "types": [
       "dark"
     ],
@@ -29644,6 +30586,7 @@
     "dexId": 943,
     "gen": 9,
     "name": "Mabosstiff",
+    "th": "มาฟีทิฟ",
     "types": [
       "dark"
     ],
@@ -29673,6 +30616,7 @@
     "dexId": 944,
     "gen": 9,
     "name": "Shroodle",
+    "th": "ชิรุชูลู",
     "types": [
       "poison",
       "normal"
@@ -29705,6 +30649,7 @@
     "dexId": 945,
     "gen": 9,
     "name": "Grafaiai",
+    "th": "ทากิงกูลู",
     "types": [
       "poison",
       "normal"
@@ -29737,6 +30682,7 @@
     "dexId": 946,
     "gen": 9,
     "name": "Bramblin",
+    "th": "อาโนะคุสะ",
     "types": [
       "grass",
       "ghost"
@@ -29766,6 +30712,7 @@
     "dexId": 947,
     "gen": 9,
     "name": "Brambleghast",
+    "th": "อาโนะโฮรากุสะ",
     "types": [
       "grass",
       "ghost"
@@ -29795,6 +30742,7 @@
     "dexId": 948,
     "gen": 9,
     "name": "Toedscool",
+    "th": "โนโนะคุราเกะ",
     "types": [
       "ground",
       "grass"
@@ -29825,6 +30773,7 @@
     "dexId": 949,
     "gen": 9,
     "name": "Toedscruel",
+    "th": "ริคุคุราเกะ",
     "types": [
       "ground",
       "grass"
@@ -29855,6 +30804,7 @@
     "dexId": 950,
     "gen": 9,
     "name": "Klawf",
+    "th": "กาเคกานิ",
     "types": [
       "rock"
     ],
@@ -29884,6 +30834,7 @@
     "dexId": 951,
     "gen": 9,
     "name": "Capsakid",
+    "th": "แคปไซจิ",
     "types": [
       "grass"
     ],
@@ -29916,6 +30867,7 @@
     "dexId": 952,
     "gen": 9,
     "name": "Scovillain",
+    "th": "สโกวิลเลิน",
     "types": [
       "grass",
       "fire"
@@ -29949,6 +30901,7 @@
     "dexId": 953,
     "gen": 9,
     "name": "Rellor",
+    "th": "ชิกาโรโค",
     "types": [
       "bug"
     ],
@@ -29979,6 +30932,7 @@
     "dexId": 954,
     "gen": 9,
     "name": "Rabsca",
+    "th": "เบราคาสุ",
     "types": [
       "bug",
       "psychic"
@@ -30010,6 +30964,7 @@
     "dexId": 955,
     "gen": 9,
     "name": "Flittle",
+    "th": "ฮิราฮินะ",
     "types": [
       "psychic"
     ],
@@ -30040,6 +30995,7 @@
     "dexId": 956,
     "gen": 9,
     "name": "Espathra",
+    "th": "เควสพัตรา",
     "types": [
       "psychic"
     ],
@@ -30070,6 +31026,7 @@
     "dexId": 957,
     "gen": 9,
     "name": "Tinkatink",
+    "th": "คานุจัง",
     "types": [
       "fairy",
       "steel"
@@ -30100,6 +31057,7 @@
     "dexId": 958,
     "gen": 9,
     "name": "Tinkatuff",
+    "th": "นาคานุจัง",
     "types": [
       "fairy",
       "steel"
@@ -30130,6 +31088,7 @@
     "dexId": 959,
     "gen": 9,
     "name": "Tinkaton",
+    "th": "เดคานุจัง",
     "types": [
       "fairy",
       "steel"
@@ -30160,6 +31119,7 @@
     "dexId": 960,
     "gen": 9,
     "name": "Wiglett",
+    "th": "อุมิดิกดา",
     "types": [
       "water"
     ],
@@ -30189,6 +31149,7 @@
     "dexId": 961,
     "gen": 9,
     "name": "Wugtrio",
+    "th": "อุมิทริโอ",
     "types": [
       "water"
     ],
@@ -30218,6 +31179,7 @@
     "dexId": 962,
     "gen": 9,
     "name": "Bombirdier",
+    "th": "โอโตชิโดริ",
     "types": [
       "flying",
       "dark"
@@ -30247,6 +31209,7 @@
     "dexId": 963,
     "gen": 9,
     "name": "Finizen",
+    "th": "นามิอิรุกะ",
     "types": [
       "water"
     ],
@@ -30276,6 +31239,7 @@
     "dexId": 964,
     "gen": 9,
     "name": "Palafin",
+    "th": "อิรุกะแมน",
     "types": [
       "water"
     ],
@@ -30305,6 +31269,7 @@
     "dexId": 965,
     "gen": 9,
     "name": "Varoom",
+    "th": "โบรรอน",
     "types": [
       "steel",
       "poison"
@@ -30335,6 +31300,7 @@
     "dexId": 966,
     "gen": 9,
     "name": "Revavroom",
+    "th": "โบรโรโรม",
     "types": [
       "steel",
       "poison"
@@ -30365,6 +31331,7 @@
     "dexId": 967,
     "gen": 9,
     "name": "Cyclizar",
+    "th": "โมโตโทคาเงะ",
     "types": [
       "dragon",
       "normal"
@@ -30399,6 +31366,7 @@
     "dexId": 968,
     "gen": 9,
     "name": "Orthworm",
+    "th": "มิมิซึซึ",
     "types": [
       "steel"
     ],
@@ -30428,6 +31396,7 @@
     "dexId": 969,
     "gen": 9,
     "name": "Glimmet",
+    "th": "คิราเมะ",
     "types": [
       "rock",
       "poison"
@@ -30456,6 +31425,7 @@
     "dexId": 970,
     "gen": 9,
     "name": "Glimmora",
+    "th": "คิราฟลอร์",
     "types": [
       "rock",
       "poison"
@@ -30484,6 +31454,7 @@
     "dexId": 971,
     "gen": 9,
     "name": "Greavard",
+    "th": "โบจิ",
     "types": [
       "ghost"
     ],
@@ -30513,6 +31484,7 @@
     "dexId": 972,
     "gen": 9,
     "name": "Houndstone",
+    "th": "ฮากาด็อก",
     "types": [
       "ghost"
     ],
@@ -30542,6 +31514,7 @@
     "dexId": 973,
     "gen": 9,
     "name": "Flamigo",
+    "th": "คลามิงโก้",
     "types": [
       "flying",
       "fighting"
@@ -30574,6 +31547,7 @@
     "dexId": 974,
     "gen": 9,
     "name": "Cetoddle",
+    "th": "อารุคุจิระ",
     "types": [
       "ice"
     ],
@@ -30606,6 +31580,7 @@
     "dexId": 975,
     "gen": 9,
     "name": "Cetitan",
+    "th": "ฮัลค์จิระ",
     "types": [
       "ice"
     ],
@@ -30638,6 +31613,7 @@
     "dexId": 976,
     "gen": 9,
     "name": "Veluza",
+    "th": "มิกาลูซา",
     "types": [
       "water",
       "psychic"
@@ -30668,6 +31644,7 @@
     "dexId": 977,
     "gen": 9,
     "name": "Dondozo",
+    "th": "เฮรัชเชอร์",
     "types": [
       "water"
     ],
@@ -30703,6 +31680,7 @@
     "dexId": 978,
     "gen": 9,
     "name": "Tatsugiri",
+    "th": "ชาริทัตสึ",
     "types": [
       "dragon",
       "water"
@@ -30739,6 +31717,7 @@
     "dexId": 979,
     "gen": 9,
     "name": "Annihilape",
+    "th": "โคโนะโยซารุ",
     "types": [
       "fighting",
       "ghost"
@@ -30769,6 +31748,7 @@
     "dexId": 980,
     "gen": 9,
     "name": "Clodsire",
+    "th": "โดะโอ",
     "types": [
       "poison",
       "ground"
@@ -30801,6 +31781,7 @@
     "dexId": 981,
     "gen": 9,
     "name": "Farigiraf",
+    "th": "ริกิคิริน",
     "types": [
       "normal",
       "psychic"
@@ -30830,6 +31811,7 @@
     "dexId": 982,
     "gen": 9,
     "name": "Dudunsparce",
+    "th": "โนโกก็อจจิ",
     "types": [
       "normal"
     ],
@@ -30857,6 +31839,7 @@
     "dexId": 983,
     "gen": 9,
     "name": "Kingambit",
+    "th": "โดโดเกซัน",
     "types": [
       "dark",
       "steel"
@@ -30885,6 +31868,7 @@
     "dexId": 984,
     "gen": 9,
     "name": "Great Tusk",
+    "th": "งายักษ์",
     "types": [
       "ground",
       "fighting"
@@ -30916,6 +31900,7 @@
     "dexId": 985,
     "gen": 9,
     "name": "Scream Tail",
+    "th": "หางตะเบ็ง",
     "types": [
       "fairy",
       "psychic"
@@ -30949,6 +31934,7 @@
     "dexId": 986,
     "gen": 9,
     "name": "Brute Bonnet",
+    "th": "เห็ดคลุ้มคลั่ง",
     "types": [
       "grass",
       "dark"
@@ -30979,6 +31965,7 @@
     "dexId": 987,
     "gen": 9,
     "name": "Flutter Mane",
+    "th": "เกศากระพือ",
     "types": [
       "ghost",
       "fairy"
@@ -31010,6 +31997,7 @@
     "dexId": 988,
     "gen": 9,
     "name": "Slither Wing",
+    "th": "ปีกไล้พสุธา",
     "types": [
       "bug",
       "fighting"
@@ -31039,6 +32027,7 @@
     "dexId": 989,
     "gen": 9,
     "name": "Sandy Shocks",
+    "th": "ขนทราย",
     "types": [
       "electric",
       "ground"
@@ -31069,6 +32058,7 @@
     "dexId": 990,
     "gen": 9,
     "name": "Iron Treads",
+    "th": "รอยล้อเหล็ก",
     "types": [
       "ground",
       "steel"
@@ -31104,6 +32094,7 @@
     "dexId": 991,
     "gen": 9,
     "name": "Iron Bundle",
+    "th": "ถุงเหล็ก",
     "types": [
       "ice",
       "water"
@@ -31138,6 +32129,7 @@
     "dexId": 992,
     "gen": 9,
     "name": "Iron Hands",
+    "th": "แขนเหล็ก",
     "types": [
       "fighting",
       "electric"
@@ -31168,6 +32160,7 @@
     "dexId": 993,
     "gen": 9,
     "name": "Iron Jugulis",
+    "th": "คอเหล็ก",
     "types": [
       "dark",
       "flying"
@@ -31203,6 +32196,7 @@
     "dexId": 994,
     "gen": 9,
     "name": "Iron Moth",
+    "th": "แมลงมอธเหล็ก",
     "types": [
       "fire",
       "poison"
@@ -31234,6 +32228,7 @@
     "dexId": 995,
     "gen": 9,
     "name": "Iron Thorns",
+    "th": "หนามเหล็ก",
     "types": [
       "rock",
       "electric"
@@ -31267,6 +32262,7 @@
     "dexId": 996,
     "gen": 9,
     "name": "Frigibax",
+    "th": "เซบิเอะ",
     "types": [
       "dragon",
       "ice"
@@ -31298,6 +32294,7 @@
     "dexId": 997,
     "gen": 9,
     "name": "Arctibax",
+    "th": "เซโกล",
     "types": [
       "dragon",
       "ice"
@@ -31329,6 +32326,7 @@
     "dexId": 998,
     "gen": 9,
     "name": "Baxcalibur",
+    "th": "เซเกลฟ",
     "types": [
       "dragon",
       "ice"
@@ -31360,6 +32358,7 @@
     "dexId": 999,
     "gen": 9,
     "name": "Gimmighoul",
+    "th": "คอลเลคเรย์",
     "types": [
       "ghost"
     ],
@@ -31389,6 +32388,7 @@
     "dexId": 1000,
     "gen": 9,
     "name": "Gholdengo",
+    "th": "ซาร์ฟโก",
     "types": [
       "steel",
       "ghost"
@@ -31415,6 +32415,7 @@
     "dexId": 1001,
     "gen": 9,
     "name": "Wo-Chien",
+    "th": "ฉงเจี่ยน",
     "types": [
       "dark",
       "grass"
@@ -31445,6 +32446,7 @@
     "dexId": 1002,
     "gen": 9,
     "name": "Chien-Pao",
+    "th": "เป้าเจี้ยน",
     "types": [
       "dark",
       "ice"
@@ -31475,6 +32477,7 @@
     "dexId": 1003,
     "gen": 9,
     "name": "Ting-Lu",
+    "th": "ติ่งลู่",
     "types": [
       "dark",
       "ground"
@@ -31505,6 +32508,7 @@
     "dexId": 1004,
     "gen": 9,
     "name": "Chi-Yu",
+    "th": "อวี้อวี๋",
     "types": [
       "dark",
       "fire"
@@ -31535,6 +32539,7 @@
     "dexId": 1005,
     "gen": 9,
     "name": "Roaring Moon",
+    "th": "จันทร์คำรน",
     "types": [
       "dragon",
       "dark"
@@ -31570,6 +32575,7 @@
     "dexId": 1006,
     "gen": 9,
     "name": "Iron Valiant",
+    "th": "นักรบเหล็ก",
     "types": [
       "fairy",
       "fighting"
@@ -31600,6 +32606,7 @@
     "dexId": 1007,
     "gen": 9,
     "name": "Koraidon",
+    "th": "โคไรดอน",
     "types": [
       "fighting",
       "dragon"
@@ -31628,6 +32635,7 @@
     "dexId": 1008,
     "gen": 9,
     "name": "Miraidon",
+    "th": "มิไรดอน",
     "types": [
       "electric",
       "dragon"
@@ -31656,6 +32664,7 @@
     "dexId": 1009,
     "gen": 9,
     "name": "Walking Wake",
+    "th": "คลื่นน้ำกระเพื่อม",
     "types": [
       "water",
       "dragon"
@@ -31691,6 +32700,7 @@
     "dexId": 1010,
     "gen": 9,
     "name": "Iron Leaves",
+    "th": "ใบด่างเหล็ก",
     "types": [
       "grass",
       "psychic"
@@ -31721,6 +32731,7 @@
     "dexId": 1011,
     "gen": 9,
     "name": "Dipplin",
+    "th": "คามิชชู",
     "types": [
       "grass",
       "dragon"
@@ -31761,6 +32772,7 @@
     "dexId": 1012,
     "gen": 9,
     "name": "Poltchageist",
+    "th": "ฉะเดธ",
     "types": [
       "grass",
       "ghost"
@@ -31800,6 +32812,7 @@
     "dexId": 1013,
     "gen": 9,
     "name": "Sinistcha",
+    "th": "ยาบาโซฉะ",
     "types": [
       "grass",
       "ghost"
@@ -31839,6 +32852,7 @@
     "dexId": 1014,
     "gen": 9,
     "name": "Okidogi",
+    "th": "อี้เนะอินุ",
     "types": [
       "poison",
       "fighting"
@@ -31868,6 +32882,7 @@
     "dexId": 1015,
     "gen": 9,
     "name": "Munkidori",
+    "th": "มาชิมาชิระ",
     "types": [
       "poison",
       "psychic"
@@ -31898,6 +32913,7 @@
     "dexId": 1016,
     "gen": 9,
     "name": "Fezandipiti",
+    "th": "คิจิคิกิสึ",
     "types": [
       "poison",
       "fairy"
@@ -31928,6 +32944,7 @@
     "dexId": 1017,
     "gen": 9,
     "name": "Ogerpon",
+    "th": "โอการ์ปอง",
     "types": [
       "grass"
     ],
@@ -31955,6 +32972,7 @@
     "dexId": 1018,
     "gen": 9,
     "name": "Archaludon",
+    "th": "บริดิวรัส",
     "types": [
       "steel",
       "dragon"
@@ -31987,6 +33005,7 @@
     "dexId": 1019,
     "gen": 9,
     "name": "Hydrapple",
+    "th": "คามิสึโอโรจิ",
     "types": [
       "grass",
       "dragon"
@@ -32026,6 +33045,7 @@
     "dexId": 1020,
     "gen": 9,
     "name": "Gouging Fire",
+    "th": "เพลิงทะลวง",
     "types": [
       "fire",
       "dragon"
@@ -32054,6 +33074,7 @@
     "dexId": 1021,
     "gen": 9,
     "name": "Raging Bolt",
+    "th": "ฟ้าคะนองคลั่ง",
     "types": [
       "electric",
       "dragon"
@@ -32085,6 +33106,7 @@
     "dexId": 1022,
     "gen": 9,
     "name": "Iron Boulder",
+    "th": "ศิลาเหล็ก",
     "types": [
       "rock",
       "psychic"
@@ -32115,6 +33137,7 @@
     "dexId": 1023,
     "gen": 9,
     "name": "Iron Crown",
+    "th": "หัวเหล็ก",
     "types": [
       "steel",
       "psychic"
@@ -32145,6 +33168,7 @@
     "dexId": 1024,
     "gen": 9,
     "name": "Terapagos",
+    "th": "เทราปากอส",
     "types": [
       "normal"
     ],
@@ -32172,6 +33196,7 @@
     "dexId": 1025,
     "gen": 9,
     "name": "Pecharunt",
+    "th": "โมโมวาโร่",
     "types": [
       "poison",
       "ghost"

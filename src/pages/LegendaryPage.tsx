@@ -4,7 +4,7 @@ import type { Language, LegendaryRegion, LegendaryWay, PokemonType, SpawnEntry }
 import type { Translations } from '../i18n/translations';
 import { LEGENDARY_REGIONS, LEGENDARY_WAYS, WAY_STYLES, getLevels, getPlaceLabel } from '../utils/legendary';
 import { useLegendary } from '../utils/pokemonDetails';
-import { normalizeName } from '../utils/searchName';
+import { matchPokemon } from '../utils/searchName';
 import { FilterSelect } from '../components/FilterSelect';
 import { LegendaryModal } from '../components/legendary/LegendaryModal';
 import { PokemonCard } from '../components/pokemon/PokemonCard';
@@ -40,9 +40,9 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
 
   const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId, s])), [spawns]);
   const results = useMemo(() => {
-    const query = normalizeName(search);
+    const query = search.trim();
     return (data?.list ?? []).filter(
-      (e) => (!way || e.way === way) && (!region || e.region === region) && (!query || normalizeName(byDex.get(e.dexId)!.name).includes(query)),
+      (e) => (!way || e.way === way) && (!region || e.region === region) && (!query || matchPokemon(byDex.get(e.dexId)!, query) >= 0),
     );
   }, [data, byDex, search, way, region]);
 

@@ -4,7 +4,7 @@ import type { Language, PokemonType, RaidBoss, RaidSelection, SpawnEntry } from 
 import type { Translations } from '../i18n/translations';
 import { useRaid } from '../utils/pokemonDetails';
 import { KIND_STYLES, RAID_STARS, fits, formatPercent } from '../utils/raid';
-import { normalizeName } from '../utils/searchName';
+import { matchPokemon } from '../utils/searchName';
 import { ALL_TYPES } from '../utils/typeEffectiveness';
 import { PageNotes } from '../components/PageNotes';
 import { FilterSelect } from '../components/FilterSelect';
@@ -46,9 +46,9 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange,
     return map;
   }, [data]);
   const results = useMemo(() => {
-    const query = normalizeName(search);
+    const query = search.trim();
     return [...groups]
-      .filter(([id]) => !query || normalizeName(byDex.get(id)!.name).includes(query))
+      .filter(([id]) => !query || matchPokemon(byDex.get(id)!, query) >= 0)
       .map(([id, list]) => ({ id, list: list.filter((b) => fits(b, { tier, type })) }))
       .filter(({ list }) => list.length > 0);
   }, [groups, byDex, search, tier, type]);
