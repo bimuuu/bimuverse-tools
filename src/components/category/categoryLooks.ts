@@ -5,7 +5,7 @@ export interface CategoryLook {
   icon: LucideIcon;
   /** Solid colours of the badge. */
   pill: string;
-  /** The rarest kinds change the whole card: gradient border with a glow, colour over the band, ring around the picture. */
+  /** The rarest kinds change the whole card: gradient border with a glow, a band that is dark behind the name and picture, ring around the picture. */
   card?: { border: string; glow: string; band: string; ring: string; mark: string };
 }
 
@@ -14,10 +14,10 @@ export const CATEGORY_LOOKS: Record<PokemonCategory, CategoryLook> = {
     icon: Crown,
     pill: 'bg-gradient-to-r from-amber-200 to-yellow-400 text-slate-950',
     card: {
-      border: 'from-amber-200 via-yellow-500 to-amber-700',
-      glow: 'shadow-[0_0_22px_-4px_rgb(251_191_36/0.6)]',
-      band: 'from-amber-300/65 via-amber-400/20 to-transparent',
-      ring: 'ring-2 ring-amber-300 bg-[radial-gradient(circle,rgb(251_191_36/0.5),rgb(2_6_23/0.75)_72%)]',
+      border: 'from-amber-300/80 via-yellow-600/60 to-amber-800/70',
+      glow: 'shadow-[0_0_14px_-6px_rgb(251_191_36/0.5)] hover:shadow-[0_0_30px_-2px_rgb(251_191_36/0.65)]',
+      band: 'from-slate-950 via-slate-950/90 to-amber-500/45',
+      ring: 'bg-slate-900 ring-1 ring-amber-300/50 group-hover/card:ring-amber-300',
       mark: 'text-amber-100',
     },
   },
@@ -25,10 +25,10 @@ export const CATEGORY_LOOKS: Record<PokemonCategory, CategoryLook> = {
     icon: Sparkles,
     pill: 'bg-gradient-to-r from-pink-300 to-rose-400 text-slate-950',
     card: {
-      border: 'from-pink-200 via-rose-500 to-fuchsia-500',
-      glow: 'shadow-[0_0_22px_-4px_rgb(244_114_182/0.65)]',
-      band: 'from-pink-400/70 via-rose-400/25 to-transparent',
-      ring: 'ring-2 ring-pink-300 bg-[radial-gradient(circle,rgb(244_114_182/0.5),rgb(2_6_23/0.75)_72%)]',
+      border: 'from-pink-300/80 via-rose-600/60 to-fuchsia-700/70',
+      glow: 'shadow-[0_0_14px_-6px_rgb(244_114_182/0.5)] hover:shadow-[0_0_30px_-2px_rgb(244_114_182/0.65)]',
+      band: 'from-slate-950 via-slate-950/90 to-pink-500/45',
+      ring: 'bg-slate-900 ring-1 ring-pink-300/50 group-hover/card:ring-pink-300',
       mark: 'text-pink-100',
     },
   },
@@ -36,10 +36,10 @@ export const CATEGORY_LOOKS: Record<PokemonCategory, CategoryLook> = {
     icon: Atom,
     pill: 'bg-gradient-to-r from-cyan-200 to-sky-400 text-slate-950',
     card: {
-      border: 'from-cyan-100 via-sky-500 to-indigo-500',
-      glow: 'shadow-[0_0_22px_-4px_rgb(56_189_248/0.65)]',
-      band: 'from-cyan-300/60 via-sky-400/20 to-transparent',
-      ring: 'ring-2 ring-cyan-200 bg-[radial-gradient(circle,rgb(34_211_238/0.5),rgb(2_6_23/0.75)_72%)]',
+      border: 'from-cyan-200/80 via-sky-600/60 to-indigo-600/70',
+      glow: 'shadow-[0_0_14px_-6px_rgb(56_189_248/0.5)] hover:shadow-[0_0_30px_-2px_rgb(56_189_248/0.65)]',
+      band: 'from-slate-950 via-slate-950/90 to-sky-500/45',
+      ring: 'bg-slate-900 ring-1 ring-cyan-300/50 group-hover/card:ring-cyan-300',
       mark: 'text-cyan-100',
     },
   },
@@ -47,10 +47,10 @@ export const CATEGORY_LOOKS: Record<PokemonCategory, CategoryLook> = {
     icon: Hourglass,
     pill: 'bg-gradient-to-r from-violet-300 to-purple-400 text-slate-950',
     card: {
-      border: 'from-orange-400 via-violet-500 to-violet-300',
-      glow: 'shadow-[0_0_22px_-4px_rgb(167_139_250/0.7)]',
-      band: 'from-violet-400/75 via-violet-500/25 to-transparent',
-      ring: 'ring-2 ring-violet-300 bg-[radial-gradient(circle,rgb(167_139_250/0.55),rgb(2_6_23/0.75)_72%)]',
+      border: 'from-orange-400/80 via-violet-600/60 to-violet-400/70',
+      glow: 'shadow-[0_0_14px_-6px_rgb(167_139_250/0.5)] hover:shadow-[0_0_30px_-2px_rgb(167_139_250/0.65)]',
+      band: 'from-slate-950 via-slate-950/90 to-violet-500/50',
+      ring: 'bg-slate-900 ring-1 ring-violet-300/50 group-hover/card:ring-violet-300',
       mark: 'text-violet-100',
     },
   },

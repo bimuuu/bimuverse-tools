@@ -84,13 +84,15 @@ export const PokemonCard: React.FC<PokemonCardProps> = ({
     <article
       onPointerEnter={schedulePrefetch}
       onPointerLeave={cancelPrefetch}
-      className={`relative flex min-w-0 flex-col overflow-hidden bg-slate-900 ${special ? "flex-1 rounded-[13px]" : `rounded-2xl border-2 shadow-lg transition-[border-color,transform] hover:-translate-y-0.5 ${look.frame}`}`}
+      className={`relative flex min-w-0 flex-col overflow-hidden bg-slate-900 ${special ? "flex-1 rounded-[14px]" : `rounded-2xl border-2 shadow-lg transition-[border-color,transform] hover:-translate-y-0.5 ${look.frame}`}`}
     >
-      {/* The band has the colour of the first type, under that of a rare kind. */}
-      <div className={`relative flex items-center gap-3 overflow-hidden bg-gradient-to-r p-3 ${look.band}`}>
-        {special && <span aria-hidden className={`absolute inset-0 bg-gradient-to-r ${special.card.band}`} />}
-        <Mark aria-hidden className={`absolute -bottom-6 -right-4 h-28 w-28 ${special ? `opacity-25 ${special.card.mark}` : `opacity-15 ${look.mark}`}`} />
-        <div className={`relative shrink-0 rounded-xl p-1.5 ${special ? special.card.ring : "bg-slate-950/50"}`}>
+      {/* The band has the colour of the first type, or of a rare kind, with a shine passing over it on hover. */}
+      <div className={`relative flex items-center gap-3 overflow-hidden bg-gradient-to-r p-3 ${special ? special.card.band : look.band}`}>
+        {special && (
+          <span aria-hidden className="absolute inset-y-0 left-0 w-1/3 -translate-x-[150%] -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent motion-safe:group-hover/card:translate-x-[450%] motion-safe:group-hover/card:transition-transform motion-safe:group-hover/card:duration-700" />
+        )}
+        <Mark aria-hidden className={`absolute -bottom-6 -right-4 h-28 w-28 ${special ? `opacity-20 transition duration-500 group-hover/card:opacity-45 motion-safe:group-hover/card:-rotate-12 group-hover/card:scale-110 ${special.card.mark}` : `opacity-15 ${look.mark}`}`} />
+        <div className={`relative shrink-0 rounded-xl p-1.5 ${special ? `transition duration-300 group-hover/card:scale-105 ${special.card.ring}` : "bg-slate-950/50"}`}>
           <BigSprite src={entry.sprite} className="h-20 w-20" />
         </div>
         <div className="relative min-w-0 flex-1">
@@ -152,7 +154,7 @@ export const PokemonCard: React.FC<PokemonCardProps> = ({
   );
   // Rare kinds sit in a glowing gradient border.
   return special ? (
-    <div className={`flex min-w-0 rounded-2xl bg-gradient-to-br p-[3px] transition-transform hover:-translate-y-0.5 ${special.card.border} ${special.card.glow}`}>{card}</div>
+    <div className={`group/card flex min-w-0 rounded-2xl bg-gradient-to-br p-[2px] transition duration-300 hover:-translate-y-1 ${special.card.border} ${special.card.glow}`}>{card}</div>
   ) : (
     card
   );
