@@ -1,7 +1,7 @@
 import type { ItemWayKind } from '../utils/itemFinder';
 import type { ShinyMethodId } from "../utils/shiny";
 import type { CatchTipId } from "../utils/catching";
-import type { BallNeed, BerryUse, CatchCondition, CatchHp, CatchStatus, DropsData, DropTableEntry, MoneyCalc, MoneyView } from "../types";
+import type { BaseStats, BallNeed, BerryUse, CatchCondition, CatchHp, CatchStatus, DropsData, DropTableEntry, MoneyCalc, MoneyView } from "../types";
 import type { SellGroup } from "../utils/money";
 import type { MoneyStage, MoneyUnit } from "../utils/money";
 import type { DropGroup, DropWay } from "../utils/drops";
@@ -42,6 +42,7 @@ export interface Translations {
   navLegendary: string;
   navGroups: Record<NavGroup, string>;
   navBuilds: string;
+  navTraining: string;
   navDrops: string;
   navBerries: string;
   navMoney: string;
@@ -388,6 +389,63 @@ export interface Translations {
     bait: { type: (type: string) => string; egg: (group: string) => string; ev: (stat: string) => string };
     crossesInto: (n: number) => string;
     rules: string[];
+  };
+  training: {
+    title: string;
+    subtitle: string;
+    views: Record<"ev" | "level", string>;
+    viewHints: Record<"ev" | "level", string>;
+    /** Full names: this page is for people new to EVs. */
+    stats: Record<keyof BaseStats, string>;
+    statLabel: string;
+    /** Name of the Pokémon the set is for. */
+    planTitle: (name?: string) => string;
+    clearPlan: string;
+    amountLabel: string;
+    full: (n: number) => string;
+    fightTitle: (n: number, stat: string) => string;
+    heldItem: string;
+    withItem: string;
+    withoutItem: string;
+    gives: (n: number, stat: string) => string;
+    givesOther: string;
+    toBeat: string;
+    never: string;
+    holdItem: (name: string) => string;
+    powerParts: string;
+    otherWarning: (total: number) => string;
+    spotsTitle: (stat: string) => string;
+    spotsHint: string;
+    drinkTitle: (name: string) => string;
+    drinkText: (stat: string) => string;
+    giveIt: string;
+    moreBiomes: (n: number) => string;
+    showAll: (n: number) => string;
+    showLess: string;
+    appears: (chance: string) => string;
+    alsoIn: string;
+    giversTitle: (stat: string, share: string) => string;
+    othersTitle: (n: number) => string;
+    itemsTitle: string;
+    cheapest: string;
+    each: (n: number, price: string) => string;
+    undoTitle: string;
+    lowers: (stat: string, n: number) => string;
+    resets: string;
+    trainThis: string;
+    pick: string;
+    usualGrowth: string;
+    from: string;
+    to: string;
+    badLevels: string;
+    expTitle: (from: number, to: number) => string;
+    withCandies: string;
+    orBeat: (n: string) => string;
+    tipsTitle: string;
+    eggTip: (times: number) => string;
+    shareTip: string;
+    xlTip: string;
+    rules: Record<"ev" | "level", string[]>;
   };
   money: {
     title: string;
@@ -1071,6 +1129,7 @@ const th: Translations = {
   navLegendary: "ตัวในตำนาน",
   navGroups: { pokemon: "โปเกม่อน", battle: "ต่อสู้", items: "หาของ" },
   navBuilds: "จัดเซ็ต",
+  navTraining: "ฝึก EV",
   navDrops: "ของดรอป",
   navBerries: "เบอร์รี่",
   navMoney: "หาเงิน",
@@ -1488,6 +1547,76 @@ const th: Translations = {
       "Bone Meal: ช่วยให้โตขึ้นทีละขั้น แต่ไม่ติดทุกครั้ง",
       "เก็บอัตโนมัติ: โปเกม่อนธาตุพืชใน Pasture Block ช่วยเก็บได้ (ส่วนเสริม Cobbleworkers)",
     ],
+  },
+  training: {
+    title: "ฝึก EV และเลเวล",
+    subtitle: "เลือกค่าพลังที่อยากเพิ่ม แล้วดูว่าต้องสู้กี่ตัว ไปที่ไหน หรือซื้ออะไรแทนได้",
+    views: { ev: "เก็บ EV", level: "เพิ่มเลเวล" },
+    viewHints: { ev: "ทำให้ค่าพลังที่ต้องการสูงขึ้น", level: "ต้องใช้ลูกอมกี่ชิ้น เงินเท่าไร" },
+    stats: { hp: "HP", atk: "โจมตี", def: "ป้องกัน", spa: "โจมตีพิเศษ", spd: "ป้องกันพิเศษ", spe: "ความเร็ว" },
+    statLabel: "อยากเพิ่มค่าไหน",
+    planTitle: (name) => (name ? `EV ของเซ็ต ${name}` : "EV ของเซ็ตที่เลือก"),
+    clearPlan: "ล้างเซ็ต",
+    amountLabel: "EV ที่ต้องเพิ่ม",
+    full: (n) => `เต็ม ${n}`,
+    fightTitle: (n, stat) => `ล้มกี่ตัวถึงได้ ${stat} +${n}`,
+    heldItem: "ของถือ",
+    withItem: "ถือของ Power",
+    withoutItem: "ไม่ถือ",
+    gives: (n, stat) => `ตัวที่ให้ ${stat} ${n}`,
+    givesOther: "ตัวอื่น ๆ",
+    toBeat: "ตัว",
+    never: "ไม่ได้ค่านี้",
+    holdItem: (name) => `ให้ตัวที่ฝึกถือ ${name} ได้เพิ่ม +8 ทุกตัวที่ล้ม`,
+    powerParts: "คราฟต์จากเพชร 2 ใบมินต์ 2 และคอนกรีต 4 ใช้ซ้ำได้ตลอด",
+    otherWarning: (total) => `ตัวอื่น ๆ ให้ EV ค่าอื่นติดมาด้วย และรวมทุกค่าได้ไม่เกิน ${total} สู้กับตัวที่ให้ค่านี้จึงดีกว่า`,
+    spotsTitle: (stat) => `ไปเก็บ ${stat} ที่ไหนดี`,
+    spotsHint: "เรียงจากที่ได้ EV เฉลี่ยต่อตัวมากสุด กดการ์ดเพื่อดูทุกตัวที่เกิด",
+    drinkTitle: (name) => `ดื่ม ${name} ก่อน`,
+    drinkText: (stat) => `ตัวที่เกิดใกล้คุณจะมีแต่ตัวที่ให้ ${stat}`,
+    giveIt: "ให้ค่านี้",
+    moreBiomes: (n) => `และอีก ${n} ไบโอม`,
+    showAll: (n) => `ดูทั้งหมด ${n} ที่`,
+    showLess: "แสดงน้อยลง",
+    appears: (chance) => `โอกาสเจอ ${chance}`,
+    alsoIn: "ไบโอมอื่นที่เหมือนกัน:",
+    giversTitle: (stat, share) => `ตัวที่ให้ ${stat} (${share})`,
+    othersTitle: (n) => `ตัวอื่นที่เจอที่นี่ (${n})`,
+    itemsTitle: "ใช้ของแทนการสู้",
+    cheapest: "ถูกสุด",
+    each: (n, price) => `ชิ้นละ +${n} · ${price}`,
+    undoTitle: "ใส่ผิดค่า อยากเอาออก",
+    lowers: (stat, n) => `ลด ${stat} ครั้งละ ${n}`,
+    resets: "ล้าง EV ทุกค่าเป็น 0",
+    trainThis: "ไปเก็บ EV ชุดนี้",
+    pick: "โปเกม่อน (ไม่เลือกก็ได้)",
+    usualGrowth: "ยังไม่ได้เลือกโปเกม่อน จึงใช้ค่า EXP แบบที่พบบ่อยที่สุด",
+    from: "เลเวลตอนนี้",
+    to: "เลเวลที่ต้องการ",
+    badLevels: "เลเวลที่ต้องการต้องสูงกว่าเลเวลตอนนี้",
+    expTitle: (from, to) => `เลเวล ${from} ถึง ${to} ต้องใช้`,
+    withCandies: "ใช้ลูกอมเท่านี้",
+    orBeat: (n) => `หรือล้มโปเกม่อนป่าเลเวลเท่ากันราว ${n} ตัว`,
+    tipsTitle: "ช่วยให้คุ้มขึ้น",
+    eggTip: (times) => `ถือไว้ได้ EXP จากการสู้ ${times} เท่า`,
+    shareTip: "ตัวที่ถือได้ EXP ครึ่งหนึ่งโดยไม่ต้องลงสู้",
+    xlTip: "ซื้อแพงกว่า 2.5 เท่า ใช้ขนาด L 3 ชิ้นคราฟต์แทน",
+    rules: {
+      ev: [
+        "เพดาน: ค่าละ 252 รวมทุกค่าไม่เกิน 510",
+        "ได้ผลจริง: ที่เลเวล 100 ทุก 4 EV เพิ่มค่าพลัง 1 หน่วย",
+        "ใครได้ EV: ตัวที่ได้เจอศัตรูที่ล้ม และตัวที่ถือ Exp. Share ซึ่งได้ EV เต็ม",
+        "จับแทนล้ม: จับระหว่างสู้ได้ EV แต่ปาบอลนอกการสู้ไม่ได้",
+        "ถึงเพดานเลเวล: เลเวลไม่ขึ้นแล้ว แต่ยังเก็บ EV ได้",
+        "โอกาสเจอ: คิดจากที่โล่งในอากาศแจ่มใส ฝน สิ่งก่อสร้าง และบล็อกพิเศษทำให้ตัวที่เกิดต่างไป",
+      ],
+      level: [
+        "เพดานเลเวล: ถึงเพดานของยิมถัดไปแล้ว EXP จะไม่ขึ้น รวมถึงจากลูกอมและ Rare Candy ดูเพดานได้ในหน้าเส้นทาง",
+        "ลูกอม: ขนาด XS ถึง L ราคาเท่ากันเมื่อเทียบต่อ EXP",
+        "Rare Candy: เพิ่ม 1 เลเวล ราคา 100,000 ซึ่งเกือบทุกครั้งแพงกว่าลูกอม EXP",
+        "ได้ EXP มากขึ้น: ตัวที่แลกมาได้ 1.5 เท่า และตัวที่สนิทมากได้ 1.2 เท่า",
+      ],
+    },
   },
   money: {
     title: "หาเงิน (CobbleDollars)",
@@ -2322,6 +2451,7 @@ const en: Translations = {
   navLegendary: "Legendary",
   navGroups: { pokemon: "Pokémon", battle: "Battle", items: "Items" },
   navBuilds: "Builds",
+  navTraining: "Training",
   navDrops: "Drops",
   navBerries: "Berries",
   navMoney: "Money",
@@ -2742,6 +2872,76 @@ const en: Translations = {
       "Bone Meal: Moves the plant on by one stage, but not every time",
       "Automatic picking: Grass-type Pokémon in a Pasture Block pick berries (Cobbleworkers, an add-on)",
     ],
+  },
+  training: {
+    title: "EV & Level Training",
+    subtitle: "Pick a stat to raise, then see how many Pokémon to beat, where to go, and what to buy instead",
+    views: { ev: "Train EVs", level: "Gain levels" },
+    viewHints: { ev: "Raise the stats you want", level: "How many candies, and what they cost" },
+    stats: { hp: "HP", atk: "Attack", def: "Defense", spa: "Sp. Atk", spd: "Sp. Def", spe: "Speed" },
+    statLabel: "Which stat do you want to raise?",
+    planTitle: (name) => (name ? `EVs of the ${name} set` : "EVs of your set"),
+    clearPlan: "Clear set",
+    amountLabel: "EVs to gain",
+    full: (n) => `Max ${n}`,
+    fightTitle: (n, stat) => `How many to beat for +${n} ${stat}`,
+    heldItem: "Held item",
+    withItem: "Power item",
+    withoutItem: "No item",
+    gives: (n, stat) => `Gives ${n} ${stat}`,
+    givesOther: "Any other",
+    toBeat: "Pokémon",
+    never: "Never gives it",
+    holdItem: (name) => `Let it hold a ${name}: +8 for every Pokémon beaten`,
+    powerParts: "Craft it from 2 Diamonds, 2 Mint Leaves and 4 Concrete. It never wears out",
+    otherWarning: (total) => `Others also give EVs you do not want, and all stats together stop at ${total}. Pokémon that give this stat are better`,
+    spotsTitle: (stat) => `Where to train ${stat}`,
+    spotsHint: "Most EVs per Pokémon first. Open a card to see all that appear",
+    drinkTitle: (name) => `Drink a ${name} first`,
+    drinkText: (stat) => `Only Pokémon that give ${stat} will appear near you`,
+    giveIt: "give it",
+    moreBiomes: (n) => `+${n} more ${n === 1 ? "biome" : "biomes"}`,
+    showAll: (n) => `Show all ${n} places`,
+    showLess: "Show fewer",
+    appears: (chance) => `${chance} of what appears`,
+    alsoIn: "Same in:",
+    giversTitle: (stat, share) => `Pokémon that give ${stat} (${share})`,
+    othersTitle: (n) => `Others found here (${n})`,
+    itemsTitle: "Use items instead",
+    cheapest: "Cheapest",
+    each: (n, price) => `+${n} each · ${price}`,
+    undoTitle: "Raised the wrong stat?",
+    lowers: (stat, n) => `Lowers ${stat} by ${n} each`,
+    resets: "Sets all EVs to 0",
+    trainThis: "Train these EVs",
+    pick: "Pokémon (optional)",
+    usualGrowth: "No Pokémon picked, so this uses the most common EXP curve",
+    from: "Level now",
+    to: "Level you want",
+    badLevels: "The level you want must be higher than the level now",
+    expTitle: (from, to) => `Level ${from} to ${to} takes`,
+    withCandies: "With candies",
+    orBeat: (n) => `Or beat about ${n} wild Pokémon of the same level`,
+    tipsTitle: "Get more out of it",
+    eggTip: (times) => `${times} times the EXP from battles for the holder`,
+    shareTip: "The holder gets half the EXP without fighting",
+    xlTip: "Costs 2.5 times as much to buy. Craft it from 3 of size L",
+    rules: {
+      ev: [
+        "Limits: 252 in one stat, 510 in all together",
+        "What counts: At level 100, every 4 EVs add 1 point to the stat",
+        "Who gets EVs: Pokémon that faced the one beaten, and any holding an Exp. Share, which gets them in full",
+        "Catching: A catch during a battle gives EVs. A ball thrown outside of battle does not",
+        "At the level cap: Levels stop, but EVs still go up",
+        "Chances: For open ground in clear weather. Rain, structures and special blocks change what appears",
+      ],
+      level: [
+        "Level cap: At the cap of the next gym, EXP stops, from candies and Rare Candy too. See the cap on the Journey page",
+        "Candies: Sizes XS to L cost the same for each point of EXP",
+        "Rare Candy: One level for 100,000, nearly always more than EXP candies",
+        "More EXP: Traded Pokémon get 1.5 times, and very friendly ones 1.2 times",
+      ],
+    },
   },
   money: {
     title: "Earn CobbleDollars",

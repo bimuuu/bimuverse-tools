@@ -3,7 +3,7 @@ export type Language = 'th' | 'en';
 /** Menus of the header. */
 export type NavGroup = 'pokemon' | 'battle' | 'items';
 
-export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'berries' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'catching' | 'journey' | 'raid' | 'trainers' | 'type-chart' | 'about';
+export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'berries' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'catching' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'about';
 
 export type PokemonType =
   | 'normal'
@@ -628,6 +628,44 @@ export interface MoneySelection {
   calc?: MoneyCalc;
   /** Item picked in the calculator. */
   sell?: string;
+}
+
+/** public/data/training.json */
+export interface TrainingData {
+  /** Most EVs in one stat, and in all together. */
+  max: number;
+  total: number;
+  items: Record<string, { name: string; th?: string; price?: number; /** EVs or experience it gives. */ amount?: number; parts?: [item: string, count: number][] }>;
+  /** One item for each stat, in the order hp, atk, def, spa, spd, spe. */
+  power: string[];
+  mochi: string[];
+  vitamin: string[];
+  feather: string[];
+  berry: string[];
+  reset: string;
+  candies: string[];
+  share: string;
+  egg: string;
+  /** `usual`: base experience of a typical wild Pokémon. */
+  exp: { multiplier: number; egg: number; share: number; usual: number };
+  groups: string[];
+  /** By dex number: growth (index in `groups`), then the EVs it gives. */
+  pokemon: Record<number, number[]>;
+  /** Drinks that let only Pokémon with that EV appear. */
+  meals: Record<keyof BaseStats, { id: string; name: string }>;
+}
+/** What is chosen on the EV and level page. */
+export interface TrainingSelection {
+  view?: 'level';
+  stat?: keyof BaseStats;
+  amount?: number;
+  /** EVs of a set from the Builds page. */
+  plan?: Partial<BaseStats>;
+  /** Without a Power item. */
+  noItem?: boolean;
+  dexId?: number;
+  from?: number;
+  to?: number;
 }
 
 export type CatchHp = 'full' | 'half' | 'low' | 'one';

@@ -26,6 +26,7 @@ A fan-made companion site for the [COBBLEVERSE](https://modrinth.com/modpack/cob
 | --- | --- |
 | Journey | See which gym comes next, its level cap and its rewards |
 | Builds | Get moves, items and EVs for a team of six, adjusted to the trainer you face |
+| Training | See how many Pokémon to beat for an EV spread, where to find them, and what items or candies cost instead |
 | Trainers | Scout the teams of gym leaders, the Elite Four and champions in five modes |
 | Raids | Check Raid Den bosses, their weaknesses and the loot by star level |
 | Types | Look up type matchups for attack and defense |

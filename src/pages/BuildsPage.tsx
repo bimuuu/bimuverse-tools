@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Egg } from 'lucide-react';
-import type { BattleData, BreedingSelection, BuildsData, Language, PokemonDetailForm, PokemonDetails, SpawnEntry, SpecialForm, TrainerEntry, TrainerMode, TrainersDataset } from '../types';
+import type { BaseStats, BattleData, BreedingSelection, BuildsData, Language, PokemonDetailForm, PokemonDetails, SpawnEntry, SpecialForm, TrainerEntry, TrainerMode, TrainersDataset } from '../types';
 import type { Translations } from '../i18n/translations';
 import { BuildCard } from '../components/builds/BuildCard';
 import { MatchupList } from '../components/builds/MatchupList';
@@ -28,6 +28,7 @@ interface BuildsPageProps {
   selection: BuildsSelection;
   onChange: (selection: BuildsSelection) => void;
   onOpenBreeding: (selection: BreedingSelection) => void;
+  onOpenTraining: (evs: Partial<BaseStats>, dexId: number) => void;
   lang: Language;
   t: Translations;
 }
@@ -55,7 +56,7 @@ interface Evaluated {
   chosen: BuildOption | undefined;
 }
 
-export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, selection, onChange, onOpenBreeding, lang, t }) => {
+export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, selection, onChange, onOpenBreeding, onOpenTraining, lang, t }) => {
   const trainer: TrainerEntry | undefined = useMemo(
     () => Object.values(trainersData).flat().find((tr) => tr.id === selection.trainerId),
     [trainersData, selection.trainerId],
@@ -325,6 +326,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
             key={`${memberIndex}-${shown.dexId}`}
             evaluated={evaluated[memberIndex]!}
             onOpenBreeding={onOpenBreeding}
+            onOpenTraining={onOpenTraining}
             onFormChange={(form) => updateShown({ form, set: undefined })}
             onSetChange={(set) => updateShown({ set })}
             level={level}
@@ -431,6 +433,7 @@ function sendList(team: { name: string; sprite: string; matchups: Matchup[] }[])
 interface BuildResultProps {
   evaluated: Evaluated;
   onOpenBreeding: (selection: BreedingSelection) => void;
+  onOpenTraining: (evs: Partial<BaseStats>, dexId: number) => void;
   onFormChange: (form: string | undefined) => void;
   onSetChange: (index: number) => void;
   level: number;
@@ -447,6 +450,7 @@ interface BuildResultProps {
 const BuildResult: React.FC<BuildResultProps> = ({
   evaluated: { pokemon, details, variant, transform, form, options, chosen: current },
   onOpenBreeding,
+  onOpenTraining,
   onFormChange,
   onSetChange,
   level,
@@ -630,7 +634,7 @@ const BuildResult: React.FC<BuildResultProps> = ({
                 ),
             )}
             <div className="mt-4">
-              <BuildCard build={current.build} level={level} battle={battle} data={builds} lang={lang} t={t} />
+              <BuildCard build={current.build} level={level} battle={battle} data={builds} onTrain={() => onOpenTraining(current.build.evs, pokemon.dexId!)} lang={lang} t={t} />
             </div>
             {special && !transform && (
               <SignaturePowers

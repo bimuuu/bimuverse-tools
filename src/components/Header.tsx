@@ -5,6 +5,7 @@ import {
   Coins,
   Compass,
   Crown,
+  Dumbbell,
   Egg,
   Flag,
   Gem,
@@ -65,6 +66,7 @@ const GROUPS: { id: NavGroup; pages: Page[] }[] = [
     pages: [
       { id: "journey", icon: Flag, activeClass: "bg-indigo-400" },
       { id: "builds", icon: Wand2, activeClass: "bg-teal-400" },
+      { id: "training", icon: Dumbbell, activeClass: "bg-purple-400" },
       { id: "trainers", icon: Swords, activeClass: "bg-amber-500" },
       { id: "raid", icon: Gem, activeClass: "bg-rose-400" },
       { id: "type-chart", icon: Grid3X3, activeClass: "bg-sky-500" },

@@ -211,6 +211,40 @@ function placesFor(data: SpawnFoodData, detail: SpawnDetail): Place[] {
   return found;
 }
 
+export interface WildPlace {
+  biome: number;
+  position: 'grounded' | 'surface';
+  time: 'day' | 'night';
+}
+
+/**
+ * Everything that appears at an ordinary spot of a biome, with its share. Structures, rain and special blocks are left out.
+ * Empty where nothing common appears: waiting there for the rare ones takes far too long.
+ */
+export function getWild(data: SpawnFoodData, { biome, position, time }: WildPlace): { form: number; chance: number }[] {
+  const { id, dim } = data.biomes[biome];
+  const open = dim === 'overworld' && !CAVES.has(id);
+  const place: Place = {
+    biome, position, time, tick: time === 'day' ? 9000 : 18000, weather: 'clear', sky: open ? 15 : 0, see: open, y: CAVES.has(id) ? 30 : 70, x: 100,
+    moon: 2, slime: false, lure: 0, fluid: 'water', base: data.refs.findIndex((r) => r.id === '#cobblemon:natural'),
+  };
+  const list = candidatesAt(data, place, new Set(), false);
+  const weights: Record<string, number> = {};
+  for (const c of list) weights[c.bucket] = (weights[c.bucket] ?? 0) + c.weight;
+  if (!weights.common) return [];
+  const total = Object.keys(weights).reduce((sum, b) => sum + (weights[b] ? data.buckets.world[b] ?? 0 : 0), 0);
+  const found = new Map<number, number>();
+  for (const { detail, bucket, weight } of list) {
+    if (!weight) continue;
+    const share = ((data.buckets.world[bucket] ?? 0) / total) * (weight / weights[bucket]);
+    const who = detail[7];
+    const members = typeof who === 'number' ? [[who, 1]] : who;
+    const all = members.reduce((sum, m) => sum + m[1], 0);
+    for (const [form, part] of members) found.set(form, (found.get(form) ?? 0) + (share * part) / all);
+  }
+  return [...found].map(([form, chance]) => ({ form, chance }));
+}
+
 /** Forms of a species that food treats alike are one choice. */
 export interface SpawnTarget {
   key: string;

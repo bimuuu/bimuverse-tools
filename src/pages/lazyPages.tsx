@@ -51,6 +51,7 @@ export const EvolutionPage = lazyPage('evolution', () => import('./EvolutionPage
 export const CatchingPage = lazyPage('catching', () => import('./CatchingPage').then((m) => m.CatchingPage), loadSpawns);
 export const JourneyPage = lazyPage('journey', () => import('./JourneyPage').then((m) => m.JourneyPage), loadTrainers);
 export const BuildsPage = lazyPage('builds', () => import('./BuildsPage').then((m) => m.BuildsPage), () => merge(loadSpawns(), loadTrainers()));
+export const TrainingPage = lazyPage('training', () => import('./TrainingPage').then((m) => m.TrainingPage), loadSpawns);
 export const TrainerScoutingPage = lazyPage('trainers', () => import('./TrainerScoutingPage').then((m) => m.TrainerScoutingPage), () => merge(loadTrainers(), loadEvolutions()));
 export const RaidPage = lazyPage('raid', () => import('./RaidPage').then((m) => m.RaidPage), loadSpawns);
 export const TypeChartPage = lazyPage('type-chart', () => import('./TypeChartPage').then((m) => m.TypeChartPage), loadSpawns);

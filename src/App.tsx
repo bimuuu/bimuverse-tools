@@ -8,6 +8,7 @@ import type {
   PageTab,
   PokemonType,
   RaidSelection,
+  TrainingSelection,
 } from "./types";
 import { translations } from "./i18n/translations";
 import { Header } from "./components/Header";
@@ -24,6 +25,7 @@ import {
   CatchingPage,
   JourneyPage,
   BuildsPage,
+  TrainingPage,
   TrainerScoutingPage,
   RaidPage,
   TypeChartPage,
@@ -48,6 +50,7 @@ import {
 import { readCatching, writeCatching } from "./utils/catching";
 import { readBreeding, writeBreeding } from "./utils/breeding";
 import { readEvolution, writeEvolution } from "./utils/evolutionWays";
+import { readTraining, writeTraining } from "./utils/training";
 import { readRaid, writeRaid } from "./utils/raid";
 import {
   placeMember,
@@ -58,7 +61,7 @@ import {
 } from "./utils/team";
 
 
-const TABS: PageTab[] = ["spawns", "forms", "legendary", "shiny", "breeding", "evolution", "catching", "journey", "builds", "trainers", "raid", "type-chart", "drops", "food", "items", "berries", "money", "about"];
+const TABS: PageTab[] = ["spawns", "forms", "legendary", "shiny", "breeding", "evolution", "catching", "journey", "builds", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "berries", "money", "about"];
 
 const readTab = (params: URLSearchParams): PageTab =>
   TABS.find((tab) => tab === params.get("tab")) ?? "spawns";
@@ -158,6 +161,10 @@ const App: React.FC = () => {
     readMoney(initial),
   );
 
+  const [training, setTraining] = useState<TrainingSelection>(() =>
+    readTraining(initial),
+  );
+
   const [food, setFood] = useState(() => readFood(initial));
 
   const [trainerId, setTrainerId] = useState(() => initial.get("trainer") || "");
@@ -186,6 +193,7 @@ const App: React.FC = () => {
         if (tab === "drops") setDrops(readDrops(params));
         if (tab === "items") setItemId(readItem(params));
         if (tab === "berries") setBerryId(readBerry(params));
+        if (tab === "training") setTraining(readTraining(params));
         if (tab === "money") setMoney(readMoney(params));
         if (tab === "food") setFood(readFood(params));
         if (tab === "trainers") setTrainerId(params.get("trainer") || "");
@@ -239,6 +247,9 @@ const App: React.FC = () => {
     if (activeTab === "berries" && berryId) {
       params.set("item", berryId);
     }
+    if (activeTab === "training") {
+      writeTraining(params, training);
+    }
     if (activeTab === "money") {
       writeMoney(params, money);
     }
@@ -252,7 +263,7 @@ const App: React.FC = () => {
       params.set("trainer", trainerId);
     }
     syncAddress(`${window.location.pathname}?${params.toString()}`);
-  }, [activeTab, filters, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, journey, raid, builds, drops, food, itemId, berryId, money, trainerId]);
+  }, [activeTab, filters, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, journey, raid, builds, drops, food, itemId, berryId, money, training, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setFilters((all) => ({ ...all, spawns: { type } }));
@@ -424,6 +435,22 @@ const App: React.FC = () => {
             selection={builds}
             onChange={setBuilds}
             onOpenBreeding={handleOpenBreeding}
+            onOpenTraining={(plan, dexId) => {
+              setTraining({ plan, dexId });
+              handleOpenPage("training");
+            }}
+            lang={lang}
+            t={t}
+          />
+        ) : activeTab === "training" ? (
+          <TrainingPage
+            selection={training}
+            onChange={setTraining}
+            onJumpToPokemon={handleJumpToPokemon}
+            onOpenMoney={(goal) => {
+              setMoney({ goal });
+              handleOpenPage("money");
+            }}
             lang={lang}
             t={t}
           />

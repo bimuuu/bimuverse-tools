@@ -1,4 +1,5 @@
 import React from 'react';
+import { Dumbbell } from 'lucide-react';
 import type { BaseStats, BattleData, BuildsData, Language } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import type { Build, PlannedMove } from '../../utils/buildAdvisor';
@@ -13,6 +14,7 @@ interface BuildCardProps {
   level: number;
   battle: BattleData;
   data: BuildsData;
+  onTrain: () => void;
   lang: Language;
   t: Translations;
 }
@@ -33,7 +35,7 @@ const Section: React.FC<{ title: string; note?: string; children: React.ReactNod
   </section>
 );
 
-export const BuildCard: React.FC<BuildCardProps> = ({ build, level, battle, data, lang, t }) => {
+export const BuildCard: React.FC<BuildCardProps> = ({ build, level, battle, data, onTrain, lang, t }) => {
   const nature = NATURES[build.nature.toLowerCase()];
   const [mainItem, ...otherItems] = build.items;
 
@@ -162,6 +164,14 @@ export const BuildCard: React.FC<BuildCardProps> = ({ build, level, battle, data
               );
             })}
           </dl>
+          <button
+            type="button"
+            onClick={onTrain}
+            className="mt-2.5 inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950/50 px-3 py-1 text-xs font-semibold text-slate-200 hover:border-purple-400/60 hover:text-white cursor-pointer"
+          >
+            <Dumbbell className="h-3.5 w-3.5 text-purple-300" />
+            {t.training.trainThis}
+          </button>
         </Section>
       </div>
     </div>

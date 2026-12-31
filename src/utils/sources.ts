@@ -89,7 +89,7 @@ export const PACK_SOURCES: SourceText[] = [
     name: 'Cobblemon',
     files: ['cobblemon'],
     text: { en: 'Stats, moves, abilities, evolutions, drops, spawns, items, berries with their pictures, and the battle system.', th: 'ค่าพลัง ท่า อบิลิตี้ การวิวัฒนาการ ของดรอป การเกิด ไอเทม เบอร์รี่และรูปเบอร์รี่ และระบบต่อสู้' },
-    pages: ['spawns', 'catching', 'builds', 'drops', 'food', 'shiny', 'breeding', 'evolution', 'items', 'berries'],
+    pages: ['spawns', 'catching', 'builds', 'training', 'drops', 'food', 'shiny', 'breeding', 'evolution', 'items', 'berries'],
   },
   {
     name: 'COBBLEVERSE datapacks',
@@ -133,7 +133,7 @@ export const PACK_SOURCES: SourceText[] = [
     name: 'CobbleDollars',
     files: ['cobbledollars'],
     text: { en: 'What battles pay, the prices of the standard shop, and what merchants buy.', th: 'เงินที่ได้จากการสู้ ราคาของร้านมาตรฐาน และของที่พ่อค้ารับซื้อ' },
-    pages: ['money', 'items', 'catching'],
+    pages: ['money', 'items', 'catching', 'training'],
   },
   {
     name: 'Cobbreeding',
@@ -145,7 +145,7 @@ export const PACK_SOURCES: SourceText[] = [
     name: 'CobbleCuisine',
     files: ['cuisine'],
     text: { en: 'Extra ingredients and dishes that change spawns and catching.', th: 'วัตถุดิบและอาหารเพิ่มเติมที่มีผลต่อการเกิดและการจับ' },
-    pages: ['food', 'catching', 'shiny', 'items', 'berries'],
+    pages: ['food', 'catching', 'shiny', 'training', 'items', 'berries'],
   },
   {
     name: 'Tim Core',
