@@ -12,9 +12,11 @@ export const VERDICT_BADGES: Record<Verdict, string> = {
 /** Ten turns or more is as good as never. */
 const LONG = 10;
 
+export const sayBeats = (hits: number, t: Translations) => (hits < LONG ? t.counters.beatsIn(hits) : t.counters.cannotBeat);
+export const sayLasts = (hits: number, t: Translations) => (hits < LONG ? t.counters.lasts(hits) : t.counters.lastsLong);
+
 /** One line per thing to know, for all the sets the foe may have: the least favourable one counts. */
 export function describeCounter(matchups: Matchup[], battle: BattleData, t: Translations) {
-  const x = t.counters;
   const wins = countWins(matchups);
   const verdict: Verdict = wins === matchups.length ? 'good' : wins || matchups.some((m) => m.verdict === 'even') ? 'even' : 'avoid';
   const toWin = Math.max(...matchups.map((m) => (m.best && m.best.damage.max > 0 ? m.best.hits : Infinity)));
@@ -23,8 +25,8 @@ export function describeCounter(matchups: Matchup[], battle: BattleData, t: Tran
   return {
     verdict,
     move: best ? battle.moves[best.id] : undefined,
-    beats: toWin < LONG ? x.beatsIn(toWin) : x.cannotBeat,
-    lasts: toLose < LONG ? x.lasts(toLose) : x.lastsLong,
+    beats: sayBeats(toWin, t),
+    lasts: sayLasts(toLose, t),
     faster: matchups.every((m) => m.faster),
   };
 }

@@ -1,7 +1,9 @@
-import React, { useContext, useState } from 'react';
-import { ChevronDown, ShieldCheck } from 'lucide-react';
+import React, { useContext } from 'react';
+import { Gauge, Shield, ShieldCheck, Swords, type LucideIcon } from 'lucide-react';
 import type { BattleData } from '../../types';
 import { BigSprite } from '../BigSprite';
+import { TYPE_LOOKS } from '../cardLooks';
+import { sayBeats, sayLasts, VERDICT_BADGES } from '../counters/counterText';
 import type { Translations } from '../../i18n/translations';
 import type { Attack, Matchup, Verdict } from '../../utils/buildAdvisor';
 import { applyForm, formatBoosts, getStatDelta, NORMAL_FORM, type Foe } from '../../utils/battleForms';
@@ -11,11 +13,6 @@ import { FormSwitcher } from '../trainer/FormSwitcher';
 import { TypeBadge } from '../TypeBadge';
 import { Panel } from '../Panel';
 
-const VERDICT_STYLES: Record<Verdict, string> = {
-  good: 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200',
-  even: 'border-amber-500/50 bg-amber-500/15 text-amber-200',
-  avoid: 'border-rose-500/50 bg-rose-500/15 text-rose-200',
-};
 const VERDICTS: Verdict[] = ['good', 'even', 'avoid'];
 
 /** The team member to send against a foe. */
@@ -53,6 +50,17 @@ function describeForm({ mon, form }: Foe, t: Translations): string {
   return [form.ability && `${t.abilityLabel}: ${formatBattleTermName('ability', form.ability)}`, formatBoosts(deltas, t)].filter(Boolean).join(' · ');
 }
 
+/** One thing to know about the fight, with the numbers behind it in small. */
+const Fact: React.FC<{ icon: LucideIcon; color: string; title: string; children?: React.ReactNode }> = ({ icon: Icon, color, title, children }) => (
+  <div className="flex items-start gap-2.5">
+    <Icon aria-hidden className={`mt-0.5 h-5 w-5 shrink-0 ${color}`} />
+    <div className="min-w-0">
+      <p className="text-base font-bold leading-snug text-white">{title}</p>
+      {children && <div className="text-sm leading-snug text-slate-300">{children}</div>}
+    </div>
+  </div>
+);
+
 export const MatchupList: React.FC<MatchupListProps> = ({
   matchups,
   senders,
@@ -64,7 +72,6 @@ export const MatchupList: React.FC<MatchupListProps> = ({
   t,
 }) => {
   const openCounters = useContext(OpenCountersContext);
-  const [open, setOpen] = useState<number | null>(null);
   const unhandled = senders ? matchups.filter((m) => m.verdict === 'avoid').map((m) => m.foe.mon.species) : [];
 
   const formIndex = ({ mon, form }: Foe) => (form ? mon.forms!.indexOf(form) : NORMAL_FORM);
@@ -73,34 +80,30 @@ export const MatchupList: React.FC<MatchupListProps> = ({
   const allNormal = withForms.every((f) => !f.form);
   const allSpecial = withForms.every((f) => f.form);
 
-  const moveLine = (move: Attack, showHits = true) => {
-    const { min, max } = move.damage;
-    return (
-      <>
-        <span className="font-semibold text-white">{move.name ?? battle.moves[move.id].name}</span>{' '}
-        <span>{t.builds.ofHp(Math.round(min), Math.round(max))}</span>
-        {showHits && max > 0 && <span className="text-slate-400"> · {t.builds.hitsToKo(move.hits)}</span>}
-      </>
-    );
-  };
+  /** "Earthquake 146–173%" */
+  const attack = ({ id, name, damage: { min, max } }: Attack) => (
+    <>
+      <strong className="font-bold text-slate-100">{name ?? battle.moves[id].name}</strong> <span className="whitespace-nowrap tabular-nums">{t.builds.ofHp(Math.round(min), Math.round(max))}</span>
+    </>
+  );
 
   return (
     <Panel as="section" raised className="sm:p-5">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-base font-bold text-white">{senders ? t.builds.teamMatchups(trainerName) : t.builds.matchups(trainerName)}</h2>
-          <p className="text-xs text-slate-400">{t.builds.matchupsHint}</p>
+          <h2 className="text-lg font-extrabold text-white">{senders ? t.builds.teamMatchups(trainerName) : t.builds.matchups(trainerName)}</h2>
+          {withForms.length > 0 && <p className="mt-0.5 text-sm text-slate-300">{t.builds.matchupsHint}</p>}
         </div>
-        <div className="flex flex-wrap gap-1.5 text-xs font-semibold">
-          {VERDICTS.map((v) => (
-            <span key={v} className={`rounded-lg border px-2 py-0.5 ${VERDICT_STYLES[v]}`}>
+        <div className="flex flex-wrap gap-1.5 text-sm font-bold">
+          {VERDICTS.filter((v) => matchups.some((m) => m.verdict === v)).map((v) => (
+            <span key={v} className={`rounded-lg px-2.5 py-1 ${VERDICT_BADGES[v]}`}>
               {t.builds.verdicts[v]} {matchups.filter((m) => m.verdict === v).length}
             </span>
           ))}
         </div>
       </div>
       {unhandled.length > 0 && (
-        <p className="mb-3 rounded-lg border border-rose-500/30 bg-rose-950/20 px-3 py-2 text-xs leading-relaxed text-rose-200">
+        <p className="mb-3 rounded-lg border border-rose-500/30 bg-rose-950/20 px-3 py-2 text-sm leading-relaxed text-rose-200">
           {t.builds.unhandled(unhandled.join(', '))}
         </p>
       )}
@@ -126,98 +129,101 @@ export const MatchupList: React.FC<MatchupListProps> = ({
           ))}
         </div>
       )}
-      <ul className="grid grid-cols-1 items-start gap-2 lg:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-3 md:auto-rows-fr md:grid-cols-2 md:gap-4 xl:grid-cols-3">
         {matchups.map(({ foe, verdict, faster, best, worst, opener }, idx) => {
           const { form } = foe;
           const mon = applyForm(foe.mon, form);
+          const look = TYPE_LOOKS[mon.types[0] ?? 'normal'];
+          const Mark = look.icon;
           const usable = best && best.damage.max > 0 ? best : null;
           const threat = worst && worst.damage.max > 0 ? worst : null;
           const first = opener && opener.damage.max > 0 ? opener : null;
-          const expanded = open === idx;
           const sender = senders?.[idx];
           return (
-            <li key={foe.slot} className="rounded-xl border border-slate-800 bg-slate-950/50">
-              <button
-                type="button"
-                aria-expanded={expanded}
-                onClick={() => setOpen(expanded ? null : idx)}
-                className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left hover:bg-slate-800/50 cursor-pointer"
-              >
-                <BigSprite src={mon.sprite} className="h-14 w-14 shrink-0 sm:h-16 sm:w-16" />
-                <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold text-white [overflow-wrap:anywhere]">
-                    {mon.species}{' '}
-                    <span className="text-xs font-normal text-slate-400">Lv.{mon.level}</span>
-                  </span>
-                  <span className="block text-xs leading-relaxed text-slate-300">
-                    {sender && (
-                      <>
-                        <img src={sender.sprite} alt="" className="-my-1 mr-0.5 inline-block h-6 w-6 object-contain" />
-                        {t.builds.send} <span className="font-semibold text-white">{sender.name}</span> ·{' '}
-                      </>
-                    )}
-                    {usable ? (
-                      <>
-                        {t.builds.use} <span className="font-semibold text-teal-200">{battle.moves[usable.id].name}</span>
-                      </>
-                    ) : (
-                      t.builds.nothingWorks
-                    )}
-                  </span>
-                </span>
-                <span className={`shrink-0 rounded-lg border px-2 py-0.5 text-xs font-semibold ${VERDICT_STYLES[verdict]}`}>
-                  {t.builds.verdicts[verdict]}
-                </span>
-                <ChevronDown className={`h-4 w-4 shrink-0 text-slate-400 ${expanded ? 'rotate-180' : ''}`} />
-              </button>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 pb-2">
-                <div className="flex gap-1.5">
-                  {mon.types.map((type) => (
-                    <TypeBadge key={type} type={type} label={t.typeNames[type]} />
-                  ))}
+            <li key={foe.slot} className={`flex flex-col overflow-hidden rounded-2xl border-2 bg-slate-900 shadow-lg ${look.frame}`}>
+              <div className={`relative flex items-center gap-3 overflow-hidden bg-gradient-to-r p-3 ${look.band}`}>
+                <Mark aria-hidden className={`absolute -bottom-6 -right-4 h-28 w-28 opacity-15 ${look.mark}`} />
+                <div className="relative shrink-0 rounded-xl bg-slate-950/50 p-1.5">
+                  <BigSprite src={mon.sprite} className="h-20 w-20" />
                 </div>
-                {foe.mon.forms ? (
-                  <FormSwitcher
-                    forms={foe.mon.forms}
-                    selected={formIndex(foe)}
-                    onSelect={(next) => setForms((f) => (f.slot === foe.slot ? next : formIndex(f)))}
-                    owner={mon.species}
-                    t={t}
-                  />
-                ) : (
-                  <span className="flex min-h-10 sm:min-h-8 items-center text-[12px] text-slate-500">{t.noBattleForm}</span>
-                )}
-                <button
-                  type="button"
-                  onClick={() => openCounters({ trainerId, slot: foe.slot, form: foe.mon.forms && formIndex(foe) })}
-                  aria-label={`${t.counters.open}: ${mon.species}`}
-                  className="inline-flex min-h-10 w-full shrink-0 items-center justify-center gap-1.5 rounded-lg border border-pink-300/60 bg-pink-300/10 px-3 text-xs font-bold text-pink-100 hover:bg-pink-300/25 cursor-pointer sm:ml-auto sm:min-h-8 sm:w-auto"
-                >
-                  <ShieldCheck aria-hidden className="h-4 w-4 shrink-0" />
-                  {t.counters.open}
-                </button>
+                <div className="relative min-w-0 flex-1">
+                  <h3 className="break-words text-lg font-extrabold leading-tight text-white">
+                    {mon.species} <span className="whitespace-nowrap text-sm font-semibold text-slate-100">Lv. {mon.level}</span>
+                  </h3>
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {mon.types.map((type) => (
+                      <span key={type} className="inline-flex rounded-md bg-slate-950/70">
+                        <TypeBadge type={type} label={t.typeNames[type]} />
+                      </span>
+                    ))}
+                  </div>
+                  <span className={`mt-1.5 inline-block rounded-lg px-2.5 py-0.5 text-sm font-bold ${VERDICT_BADGES[verdict]}`}>{t.builds.verdicts[verdict]}</span>
+                </div>
               </div>
-              {expanded && (
-                <div className="flex flex-col gap-1 border-t border-slate-800 px-3 py-2 text-xs leading-relaxed text-slate-300">
-                  <p className={faster ? 'text-emerald-300' : 'text-rose-300'}>{faster ? t.builds.faster : t.builds.slower}</p>
-                  {form && <p className="text-slate-400">{describeForm(foe, t)}</p>}
-                  <p>{usable ? <>{t.builds.use}: {moveLine(usable)}</> : t.builds.nothingWorks}</p>
-                  {sender && sender.others.length > 0 && <p>{t.builds.othersToo(sender.others.join(', '))}</p>}
-                  {first && (
+
+              {/* The answer, bigger than everything that explains it. */}
+              <div className="flex items-center gap-3 border-b border-slate-800 bg-slate-950/50 px-3 py-2.5">
+                {sender && <BigSprite src={sender.sprite} className="h-14 w-14 shrink-0" />}
+                <div className="min-w-0 text-sm leading-snug text-slate-300">
+                  {sender && (
                     <p>
-                      {first.turns > 1 ? t.builds.firstTurns(first.turns) : t.builds.once}: {moveLine(first)}
+                      {t.builds.send} <strong className="break-words text-lg font-extrabold text-white">{sender.name}</strong>
                     </p>
                   )}
-                  {/* After a Max Move or Z-Move the hit count above already includes what follows. */}
-                  {threat ? (
+                  {usable ? (
                     <p>
-                      {first ? t.builds.afterwards : t.builds.foeBest}: {moveLine(threat, !first)}
+                      {t.builds.use} <strong className="break-words text-lg font-extrabold text-teal-200">{battle.moves[usable.id].name}</strong>
                     </p>
                   ) : (
-                    !first && <p>{t.builds.foeNothing}</p>
+                    <p>{t.builds.nothingWorks}</p>
                   )}
                 </div>
-              )}
+              </div>
+
+              <div className="flex flex-1 flex-col gap-2.5 p-3">
+                {usable && (
+                  <Fact icon={Swords} color="text-emerald-300" title={sayBeats(usable.hits, t)}>
+                    {t.builds.ofHp(Math.round(usable.damage.min), Math.round(usable.damage.max))}
+                  </Fact>
+                )}
+                {/* After a Max Move or Z-Move the hit count already includes what follows. */}
+                <Fact icon={Shield} color="text-sky-300" title={first || threat ? sayLasts((first ?? threat)!.hits, t) : t.builds.foeNothing}>
+                  {first && (
+                    <span className="block">
+                      {first.turns > 1 ? t.builds.firstTurns(first.turns) : t.builds.once}: {attack(first)}
+                    </span>
+                  )}
+                  {threat && (
+                    <span className="block">
+                      {first ? t.builds.afterwards : t.builds.foeBest}: {attack(threat)}
+                    </span>
+                  )}
+                </Fact>
+                <Fact icon={Gauge} color={faster ? 'text-yellow-300' : 'text-slate-400'} title={faster ? t.builds.faster : t.builds.slower} />
+                {sender && sender.others.length > 0 && <p className="text-sm leading-snug text-slate-300">{t.builds.othersToo(sender.others.join(', '))}</p>}
+
+                <div className="mt-auto flex flex-col gap-2.5 pt-1">
+                  {foe.mon.forms && (
+                    <FormSwitcher
+                      forms={foe.mon.forms}
+                      selected={formIndex(foe)}
+                      onSelect={(next) => setForms((f) => (f.slot === foe.slot ? next : formIndex(f)))}
+                      owner={mon.species}
+                      t={t}
+                    />
+                  )}
+                  {form && <p className="text-xs leading-relaxed text-slate-400">{describeForm(foe, t)}</p>}
+                  <button
+                    type="button"
+                    onClick={() => openCounters({ trainerId, slot: foe.slot, form: foe.mon.forms && formIndex(foe) })}
+                    aria-label={`${t.counters.open}: ${mon.species}`}
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-pink-300/60 bg-pink-300/10 px-3 text-sm font-bold text-pink-100 hover:bg-pink-300/25 cursor-pointer"
+                  >
+                    <ShieldCheck aria-hidden className="h-4.5 w-4.5 shrink-0" />
+                    {t.counters.open}
+                  </button>
+                </div>
+              </div>
             </li>
           );
         })}

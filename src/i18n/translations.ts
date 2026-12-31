@@ -1354,7 +1354,6 @@ export interface Translations {
     allNormal: string;
     foeNothing: string;
     ofHp: (min: number, max: number) => string;
-    hitsToKo: (hits: number) => string;
     limits: string;
   };
 
@@ -3362,7 +3361,7 @@ const th: Translations = {
     covers: (types) => `ชนะทาง ${types}`,
     neutralMove: "ท่าโจมตีเสริม",
     matchups: (name) => `เจอทีมของ ${name}`,
-    matchupsHint: "กดร่างของศัตรูเพื่อคำนวณใหม่ กดที่ชื่อเพื่อดูตัวเลข",
+    matchupsHint: "เปลี่ยนร่างของศัตรูได้ ผลจะคิดใหม่ให้",
     verdicts: { good: "ได้เปรียบ", even: "สูสี", avoid: "ควรเลี่ยง" },
     faster: "เราเร็วกว่า",
     slower: "ศัตรูเร็วกว่า",
@@ -3376,7 +3375,6 @@ const th: Translations = {
     allNormal: "ร่างปกติทุกตัว",
     foeNothing: "ศัตรูทำดาเมจใส่เราไม่ได้",
     ofHp: (min, max) => `${min}–${max}% ของ HP`,
-    hitsToKo: (hits) => (hits === 1 ? "ล้มได้ในท่าเดียว" : `ล้มใน ${hits} ท่า`),
     limits:
       "คิดแบบ 1 ต่อ 1 ไม่รวมสภาพอากาศ การเพิ่มพลัง การฟื้น HP และการสลับตัว",
   },
@@ -5473,7 +5471,7 @@ const en: Translations = {
     covers: (types) => `Strong against ${types}`,
     neutralMove: "Extra attack",
     matchups: (name) => `Against ${name}'s team`,
-    matchupsHint: "Pick a foe's form to recalculate; select its name for the numbers",
+    matchupsHint: "Change a foe's form and the result updates",
     verdicts: { good: "Favoured", even: "Even", avoid: "Avoid" },
     faster: "You are faster",
     slower: "Foe is faster",
@@ -5487,7 +5485,6 @@ const en: Translations = {
     allNormal: "All in normal form",
     foeNothing: "The foe cannot damage you",
     ofHp: (min, max) => `${min}–${max}% of HP`,
-    hitsToKo: (hits) => (hits === 1 ? "one-hit KO" : `KO in ${hits} hits`),
     limits:
       "One-on-one only: weather, stat boosts, healing and switching are not counted",
   },
