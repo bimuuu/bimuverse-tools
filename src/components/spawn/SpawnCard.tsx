@@ -68,7 +68,7 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
               <div className="flex flex-wrap gap-1">
                 {entry.biomes.map((biome) => {
                   const id = (biomeIds as Record<string, string>)[biome];
-                  const box = "inline-flex min-h-8 items-center rounded-md border bg-slate-800/70 px-2 text-xs";
+                  const box = "inline-flex min-h-8 items-center rounded-md border bg-slate-800/70 px-2 py-1 text-xs";
                   return id ? (
                     <button
                       key={biome}
