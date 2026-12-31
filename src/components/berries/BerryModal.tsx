@@ -99,7 +99,7 @@ export const BerryModal: React.FC<BerryModalProps> = ({ data, berry, routes, onC
               {berry.wild && (
                 <li className={ROW}>
                   <strong className="block text-white">{b.pickWild}</strong>
-                  <span className="text-slate-300">{berry.wild === 'any' ? b.anyBiome : biomes}</span>
+                  <span className="text-slate-300">{berry.wild === 'any' ? b.anyBiome : berry.wild === 'mirage' ? b.mirage : biomes}</span>
                 </li>
               )}
               {berry.shop && (

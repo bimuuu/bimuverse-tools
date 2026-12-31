@@ -22,7 +22,7 @@ interface SearchDialogProps {
 }
 
 const GOALS = ['spawns', 'catching', 'fishing', 'items', 'money', 'builds', 'training', 'journey', 'shiny'] as const;
-const SHOWN: Record<SearchKind, number> = { pokemon: 4, move: 4, ability: 4, item: 5, trainer: 4, fishing: 6, page: 3 };
+const SHOWN: Record<SearchKind, number> = { pokemon: 4, move: 4, ability: 4, item: 5, place: 4, trainer: 4, fishing: 6, page: 3 };
 const MORE = 20;
 const SPRITES = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon';
 const ROW = 'flex min-h-13 w-full items-center gap-3 rounded-xl border border-slate-700/70 bg-slate-950/50 px-3 py-1.5 text-left outline-none hover:border-slate-500 hover:bg-slate-800 focus-visible:border-emerald-400 focus-visible:bg-slate-800 cursor-pointer';
@@ -69,7 +69,7 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, lan
   };
   const choose = (entry: SearchEntry) => {
     if (entry.kind === 'pokemon') setToggled({ text, key: openKey === getKey(entry) ? null : getKey(entry) });
-    else open(entry, entry.kind === 'page' ? entry.tab : entry.kind === 'trainer' ? 'trainers' : entry.kind === 'fishing' ? 'fishing' : entry.kind === 'move' ? 'moves' : entry.kind === 'ability' ? 'abilities' : entry.berry ? 'berries' : 'items');
+    else open(entry, entry.kind === 'page' ? entry.tab : entry.kind === 'trainer' ? 'trainers' : entry.kind === 'fishing' ? 'fishing' : entry.kind === 'move' ? 'moves' : entry.kind === 'ability' ? 'abilities' : entry.kind === 'place' ? 'places' : entry.berry ? 'berries' : 'items');
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -133,6 +133,8 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, lan
           ? [<PageIcon tab="moves" />, entry.name, lang === 'th' || hasThai(text) ? entry.th : s.moveNote]
         : entry.kind === 'ability'
           ? [<PageIcon tab="abilities" />, entry.name, lang === 'th' || hasThai(text) ? entry.th : s.abilityNote]
+        : entry.kind === 'place'
+          ? [<PageIcon tab="places" />, entry.name, ((lang === 'th' || hasThai(text)) && entry.th) || s.placeNote]
         : entry.kind === 'trainer'
           ? [
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-500 text-slate-950">

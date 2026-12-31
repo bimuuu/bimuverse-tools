@@ -1,0 +1,84 @@
+import type { ItemGroup, Place, PlaceArea, PlaceKind, PlacesData, PlaceWant } from '../types';
+import { matchPokemon } from './searchName';
+
+export const PLACE_AREAS: PlaceArea[] = ['plains', 'forest', 'desert', 'snow', 'mountain', 'ocean', 'cave', 'nether', 'end'];
+export const PLACE_WANTS: PlaceWant[] = ['evolution', 'ball', 'battle', 'care', 'berry', 'forms', 'legendary', 'tm', 'minecraft'];
+const GROUPS_OF: Partial<Record<PlaceWant, ItemGroup[]>> = { care: ['care', 'food'] };
+
+/** `chance` is left out for things that simply lie there. */
+export interface PlaceRow {
+  id: string;
+  chance?: number;
+  dig?: boolean;
+}
+
+/** Nobody travels for these, however sure they are. */
+const PLAIN = /^cobblemon:(poke_ball|premier_ball|(azure|citrine|roseate|slate|verdant)_ball|potion|antidote|awakening|\w+_heal|remedy|exp_candy_(xs|s)|\w+_apricorn|\w+_seeds|galarica_nuts)$/;
+const TREASURE = /^minecraft:(diamond|netherite|elytra|enchanted_golden_apple|totem|trident|heart_of|echo_shard|music_disc|\w+_smithing_template|golden_apple)/;
+const WEIGHT: Record<ItemGroup, number> = { legendary: 4, forms: 4, evolution: 4, tm: 4, battle: 3, ball: 2.5, care: 2, other: 1.2, food: 1, berry: 1, minecraft: 0.4 };
+
+function worth(data: PlacesData, { id, chance = 1 }: PlaceRow): number {
+  const weight = PLAIN.test(id) ? 0.5 : TREASURE.test(id) ? 3.5 : Math.max(...(data.items[id].groups ?? ['minecraft']).map((g) => WEIGHT[g]));
+  return weight * Math.sqrt(chance);
+}
+
+const cache = new WeakMap<PlaceKind, PlaceRow[]>();
+/** Everything in one kind of a place, what stands out first. */
+export function getPlaceRows(data: PlacesData, kind: PlaceKind): PlaceRow[] {
+  let rows = cache.get(kind);
+  if (!rows) {
+    const lying = new Set(kind.inside);
+    rows = [
+      ...(kind.inside ?? []).map((id): PlaceRow => ({ id })),
+      ...(kind.found ?? []).filter(([id]) => !lying.has(id)).map(([id, chance, dig]): PlaceRow => ({ id, chance, ...(dig && { dig: true }) })),
+    ].sort((a, b) => worth(data, b) - worth(data, a) || data.items[a.id].name.localeCompare(data.items[b.id].name, 'en'));
+    cache.set(kind, rows);
+  }
+  return rows;
+}
+
+/** A town's houses differ, so what lies in one of them is not sure to be there. */
+const LYING_IN_WORLD = 0.3;
+const LEAST = 0.01;
+
+/** Biomes of a kind, those of the chosen area first. */
+export function getPlaceBiomes(data: PlacesData, kind: PlaceKind, area: PlaceArea | '') {
+  const biomes = (kind.biomes ?? []).map((b) => data.biomes[b]);
+  return area ? [...biomes.filter((b) => b.area === area), ...biomes.filter((b) => b.area !== area)] : biomes;
+}
+
+export interface PlaceMatch {
+  id: string;
+  place: Place;
+  /** Kind that fits the filters best. */
+  index: number;
+  rows: PlaceRow[];
+}
+
+const TYPE_ORDER: Place['type'][] = ['world', 'special', 'gym'];
+
+export function findPlaces(data: PlacesData, { text, area, want }: { text: string; area: PlaceArea | ''; want: PlaceWant | '' }): PlaceMatch[] {
+  const groups = want ? (GROUPS_OF[want] ?? [want]) : [];
+  const found: (PlaceMatch & { rank: number; score: number })[] = [];
+  for (const [id, place] of Object.entries(data.places)) {
+    const rank = text ? matchPokemon({ name: place.en, th: place.th }, text) : 0;
+    if (rank < 0) continue;
+    const chance = (row: PlaceRow) => row.chance ?? (place.type === 'world' ? LYING_IN_WORLD : 1);
+    let best: (typeof found)[number] | undefined;
+    place.kinds.forEach((kind, index) => {
+      if (area ? !kind.areas.includes(area) : !want && index) return;
+      let rows = getPlaceRows(data, kind);
+      let score: number;
+      if (want) {
+        rows = rows.filter((r) => chance(r) >= LEAST && data.items[r.id].groups?.some((g) => groups.includes(g))).sort((a, b) => chance(b) - chance(a));
+        const mined = want === 'forms' && kind.blocks;
+        if (!rows.length && !mined) return;
+        score = mined ? 1 : chance(rows[0]) + Math.min(rows.length, 90) / 1000;
+      } else score = -index;
+      if (!best || score > best.score) best = { id, place, index, rows, rank, score };
+    });
+    if (best) found.push(best);
+  }
+  const type = (m: PlaceMatch) => TYPE_ORDER.indexOf(m.place.type);
+  return found.sort((a, b) => a.rank - b.rank || (want && b.score - a.score) || type(a) - type(b));
+}

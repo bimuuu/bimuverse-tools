@@ -3,7 +3,7 @@ export type Language = 'th' | 'en';
 /** Menus of the header. */
 export type NavGroup = 'pokemon' | 'battle' | 'items';
 
-export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'berries' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'catching' | 'fishing' | 'moves' | 'abilities' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'about';
+export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'places' | 'berries' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'catching' | 'fishing' | 'moves' | 'abilities' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'about';
 
 export type PokemonType =
   | 'normal'
@@ -569,6 +569,56 @@ export interface ItemRecipe {
   at?: RecipeStation;
 }
 
+export type PlaceArea = 'plains' | 'forest' | 'desert' | 'snow' | 'mountain' | 'ocean' | 'cave' | 'nether' | 'end';
+export type PlaceWant = 'evolution' | 'ball' | 'battle' | 'care' | 'berry' | 'forms' | 'legendary' | 'tm' | 'minecraft';
+
+/** One kind of a place, such as the villages of the Nether. */
+export interface PlaceKind {
+  en: string;
+  th?: string;
+  areas: PlaceArea[];
+  /** Any biome of the Overworld. */
+  everywhere?: 1;
+  /** Indexes of `biomes`. */
+  biomes?: number[];
+  cave?: 1;
+  /** Region that has to be open first. */
+  opens?: Exclude<Region, 'kanto'>;
+  /** Average blocks between two of them. */
+  apart?: number;
+  /** Item that makes a map to it, and the table for that. */
+  finder?: string;
+  table?: string;
+  how?: 'cartographer' | 'trader' | 'eye';
+  /** Places with maps to it in their chests. */
+  maps?: string[];
+  found?: [item: string, chance: number, dig?: 1][];
+  /** TMs with a small chance each: how many, and the chance of any TM. */
+  tms?: [count: number, chance: number];
+  /** Lies there as a part of the building. */
+  inside?: string[];
+  blocks?: { name: string; th?: string }[];
+  shop?: [item: string, price: number][];
+  mons?: [dex: number, rarity: SpawnBucket, onlyInStructures?: 1][];
+  legends?: number[];
+}
+
+export interface Place {
+  en: string;
+  th?: string;
+  type: 'world' | 'gym' | 'special';
+  region?: Region;
+  league?: 1;
+  kinds: PlaceKind[];
+}
+
+/** public/data/places.json */
+export interface PlacesData {
+  places: Record<string, Place>;
+  biomes: { en: string; th?: string; area: PlaceArea | 'distortion' }[];
+  items: Record<string, { name: string; th?: string; /** Left out for things without a page. */ groups?: ItemGroup[] }>;
+}
+
 /** An item with every way to get it. Places are indexes of `places`. */
 export interface FinderItem {
   name: string;
@@ -588,14 +638,15 @@ export interface FinderItem {
   dropCount?: number;
   /** Blocks that give it when broken. */
   blocks?: string[];
-  grow?: { wild?: 'any' | 'some' | 'tree'; cross?: [string, string][] };
+  grow?: { wild?: 'any' | 'some' | 'tree' | 'mirage'; cross?: [string, string][] };
   notes?: LocalText[];
   gacha?: true;
 }
 
 /** public/data/items.json */
 export interface ItemFinderData {
-  places: { en: string; th?: string; kind: ItemPlaceKind }[];
+  /** `id`: its card on the Places page. */
+  places: { en: string; th?: string; kind: ItemPlaceKind; id?: string }[];
   items: Record<string, FinderItem>;
 }
 
@@ -619,8 +670,8 @@ export interface Berry {
   use: BerryUse;
   /** PNG in base64. */
   img: string;
-  /** Grows by itself in any biome, or only in those it prefers. */
-  wild?: 'any' | 'some';
+  /** Grows by itself in any biome, only in those it prefers, or only on the Mirage Isles. */
+  wild?: 'any' | 'some' | 'mirage';
   shop?: { price: number } & LocalText;
   /** The biomes it prefers; index in `biomeSets`. */
   biomes: number;
@@ -683,6 +734,7 @@ export interface SearchData {
   items: [id: string, name: string, th: string, berry?: 1][];
   moves: [id: string, name: string, th: string][];
   abilities: [id: string, name: string, th: string][];
+  places: [id: string, name: string, th: string][];
   trainers: [id: string, name: string, region: Region, role: TrainerRole][];
 }
 
@@ -692,6 +744,7 @@ export type SearchEntry =
   | { kind: 'trainer'; id: string; name: string; region: Region; role: TrainerRole }
   | { kind: 'move'; id: string; name: string; th: string }
   | { kind: 'ability'; id: string; name: string; th: string }
+  | { kind: 'place'; id: string; name: string; th: string }
   | { kind: 'fishing'; water?: string; bait?: string }
   | { kind: 'page'; tab: PageTab };
 export type SearchKind = SearchEntry['kind'];

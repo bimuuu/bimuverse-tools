@@ -8,7 +8,7 @@ A fan-made companion site for the [COBBLEVERSE](https://modrinth.com/modpack/cob
 
 ## What you can do
 
-Use the search button to find any Pokémon, move, ability, item, trainer or page from anywhere on the site.
+Use the search button to find any Pokémon, move, ability, item, place, trainer or page from anywhere on the site.
 
 ### Pokémon
 
@@ -44,6 +44,7 @@ Use the search button to find any Pokémon, move, ability, item, trainer or page
 | Food | Choose meals, Poké Snacks and bait that raise the chance of a spawn |
 | Item finder | Look up any item or TM, Minecraft items that matter for the modpack included, and see the easiest way to get it, with shop prices and chances |
 | Berries | See where to find each of the 70 berries, which two to cross for the rest, and how to grow them faster |
+| Places | Pick an area or what you want, and see which structures have it, what is inside with chances, how to get there, and which Pokémon spawn there |
 | Money | See what earns CobbleDollars, how much each way pays, and how long it takes to afford something |
 
 Most pages keep your selection in the address bar, so you can share a link to exactly what you are looking at.

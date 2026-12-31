@@ -1,7 +1,7 @@
 import type { ItemWayKind } from '../utils/itemFinder';
 import type { ShinyMethodId } from "../utils/shiny";
 import type { CatchTipId } from "../utils/catching";
-import type { SearchKind, BaseStats, BallNeed, BerryUse, CatchCondition, CatchHp, CatchStatus, DropsData, DropTableEntry, MoneyCalc, MoneyView } from "../types";
+import type { SearchKind, BaseStats, BallNeed, BerryUse, CatchCondition, CatchHp, CatchStatus, DropsData, DropTableEntry, MoneyCalc, MoneyView, PlaceArea, PlaceWant } from "../types";
 import type { BaitGroup, Water } from "../utils/fishing";
 import type { LearnBy, MoveOrder } from "../utils/moves";
 import type { AbilitySlot, AbilityWayId, WorldEffect } from "../utils/abilities";
@@ -51,6 +51,7 @@ export interface Translations {
   navTraining: string;
   navDrops: string;
   navBerries: string;
+  navPlaces: string;
   navMoney: string;
   navItems: string;
   navFood: string;
@@ -340,7 +341,7 @@ export interface Translations {
     fromLevel: (level: number) => string;
     always: string;
     topOnly: string;
-    wild: Record<"any" | "some" | "tree", string>;
+    wild: Record<"any" | "some" | "tree" | "mirage", string>;
     cross: (a: string, b: string) => string;
     plantMore: string;
     breakBlock: (blocks: string) => string;
@@ -388,6 +389,7 @@ export interface Translations {
     again: string;
     amount: string;
     bestBiomes: (amount: string) => string;
+    mirage: string;
     sameBiomes: string;
     mulchTitle: string;
     goals: Record<"fast" | "more" | "cross", string>;
@@ -414,6 +416,7 @@ export interface Translations {
     kinds: Record<SearchKind, string>;
     /** Under the name of a move. */
     moveNote: string;
+    placeNote: string;
     abilityNote: string;
     fishWater: string;
     fishBait: string;
@@ -422,6 +425,47 @@ export interface Translations {
     found: (count: number) => string;
     close: (text: string) => string;
     none: (text: string) => string;
+  };
+  placesPage: {
+    title: string;
+    subtitle: string;
+    searchPlaceholder: string;
+    areaTitle: string;
+    areas: Record<PlaceArea, string>;
+    wantTitle: string;
+    wants: Record<PlaceWant, string>;
+    count: (count: number) => string;
+    sorted: string;
+    none: string;
+    types: Record<"world" | "special" | "gym" | "league", string>;
+    everywhere: string;
+    moreBiomes: (count: number) => string;
+    fewer: string;
+    /** Instead of a chance, for things that are part of the building. */
+    lying: string;
+    mine: (blocks: string) => string;
+    kindTitle: string;
+    howTitle: string;
+    biome: string;
+    under: string;
+    apart: (blocks: string) => string;
+    mapTitle: string;
+    how: Record<"cartographer" | "trader" | "eye", string>;
+    mapsIn: string;
+    sameKind: string;
+    noMap: string;
+    legend: (name: string) => string;
+    journey: (region: string) => string;
+    lootTitle: string;
+    dig: string;
+    tms: (count: number, chance: string) => string;
+    moreItems: (count: number) => string;
+    shopTitle: string;
+    shopItems: (count: number) => string;
+    monsTitle: (count: number) => string;
+    only: string;
+    moreMons: (count: number) => string;
+    notes: string[];
   };
   abilitiesPage: {
     title: string;
@@ -1317,6 +1361,7 @@ const th: Translations = {
   navTraining: "ฝึก EV",
   navDrops: "ของดรอป",
   navBerries: "เบอร์รี่",
+  navPlaces: "สถานที่",
   navMoney: "หาเงิน",
   navItems: "หาไอเทม",
   navFood: "อาหาร",
@@ -1664,7 +1709,7 @@ const th: Translations = {
     fromLevel: (level) => `โอกาสขึ้นกับเลเวล นี่คือที่ Lv. ${level}`,
     always: "มีแน่นอน",
     topOnly: "แสดง 3 อันดับที่โอกาสสูงสุด",
-    wild: { any: "เก็บจากต้นที่ขึ้นเองในธรรมชาติ ได้ทุกไบโอม", some: "เก็บจากต้นที่ขึ้นเองในธรรมชาติ เฉพาะไบโอมที่ผลนี้ชอบ", tree: "เก็บจากต้น Apricorn ในธรรมชาติ" },
+    wild: { mirage: "เก็บจากต้นที่ขึ้นเองในไบโอม Mirage Isles ซึ่งมาพร้อมภาค Hoenn", any: "เก็บจากต้นที่ขึ้นเองในธรรมชาติ ได้ทุกไบโอม", some: "เก็บจากต้นที่ขึ้นเองในธรรมชาติ เฉพาะไบโอมที่ผลนี้ชอบ", tree: "เก็บจากต้น Apricorn ในธรรมชาติ" },
     cross: (a, b) => `ปลูก ${a} ติดกับ ${b} มีโอกาสได้ผลนี้`,
     plantMore: "ได้มาแล้วปลูกเพิ่มเองได้",
     breakBlock: (blocks) => `ทุบ ${blocks}`,
@@ -1716,6 +1761,7 @@ const th: Translations = {
     again: "ครั้งต่อไปทุก",
     amount: "ได้ต่อครั้ง (ผล)",
     bestBiomes: (amount) => `ปลูกในไบโอมนี้ได้ ${amount} ผล`,
+    mirage: "เฉพาะไบโอม Mirage Isles ซึ่งมาพร้อมภาค Hoenn",
     sameBiomes: "ไบโอมเดียวกับที่เก็บได้ในธรรมชาติ",
     mulchTitle: "เลือกปุ๋ยตามเป้าหมาย",
     goals: { fast: "อยากให้โตเร็ว", more: "อยากได้หลายผล", cross: "อยากผสมให้ติด" },
@@ -1755,8 +1801,9 @@ const th: Translations = {
       journey: "ดูว่าต้องไปไหนต่อ",
       shiny: "หาตัว Shiny",
     },
-    kinds: { pokemon: "โปเกม่อน", move: "ท่า", ability: "อบิลิตี้", item: "ไอเทม", trainer: "เทรนเนอร์", fishing: "ตกปลา", page: "หน้าในเว็บ" },
+    kinds: { pokemon: "โปเกม่อน", move: "ท่า", ability: "อบิลิตี้", item: "ไอเทม", place: "สถานที่", trainer: "เทรนเนอร์", fishing: "ตกปลา", page: "หน้าในเว็บ" },
     moveNote: "ตัวที่เรียนได้และวิธีสอน",
+    placeNote: "ของข้างในและวิธีไป",
     abilityNote: "ตัวที่มีและวิธีได้",
     fishWater: "ดูว่าตกอะไรได้",
     fishBait: "เหยื่อที่ช่วยเรื่องนี้",
@@ -1774,6 +1821,51 @@ const th: Translations = {
     found: (count) => `พบ ${count} รายการ`,
     close: (text) => `ไม่มีชื่อ "${text}" ที่ใกล้เคียงคือ`,
     none: (text) => `ไม่พบ "${text}" ลองเลือกดูจากหน้าเหล่านี้`,
+  },
+  placesPage: {
+    title: "สถานที่",
+    subtitle: "เลือกพื้นที่หรือของที่อยากได้ แล้วดูว่าควรไปที่ไหน ข้างในมีอะไร และไปอย่างไร",
+    searchPlaceholder: "ชื่อสถานที่ ไทยหรืออังกฤษ",
+    areaTitle: "พื้นที่",
+    areas: { plains: "ทุ่งหญ้า", forest: "ป่า", desert: "ทะเลทราย", snow: "หิมะ", mountain: "ภูเขา", ocean: "ทะเล", cave: "ใต้ดิน", nether: "Nether", end: "End" },
+    wantTitle: "อยากได้อะไร",
+    wants: { evolution: "ของวิวัฒนาการ", ball: "บอล", battle: "ของใช้สู้", care: "ยา ลูกอม อาหาร", berry: "เบอร์รี่", forms: "ของร่างพิเศษ", legendary: "ของตัวในตำนาน", tm: "TM", minecraft: "ของ Minecraft" },
+    count: (count) => `${count} สถานที่`,
+    sorted: "เรียงจากโอกาสสูงสุด",
+    none: "ไม่พบสถานที่ที่ตรงกับที่เลือก ลองล้างตัวกรอง",
+    types: { world: "พบได้หลายแห่ง", special: "สถานที่พิเศษ", gym: "ยิม", league: "ลีก" },
+    everywhere: "เกือบทุกไบโอมใน Overworld",
+    moreBiomes: (count) => `+${count} ไบโอม`,
+    fewer: "ย่อ",
+    lying: "วางอยู่",
+    mine: (blocks) => `ขุด ${blocks}`,
+    kindTitle: "เลือกแบบ",
+    howTitle: "ไปอย่างไร",
+    biome: "ไบโอม",
+    under: "อยู่ใต้ดินของ",
+    apart: (blocks) => `ห่างกันเฉลี่ย ${blocks} บล็อก`,
+    mapTitle: "ตัวช่วยนำทาง",
+    how: { cartographer: "ซื้อแผนที่จากชาวบ้าน Cartographer", trader: "ซื้อแผนที่จาก Wandering Trader", eye: "ขว้าง Eye of Ender แล้วเดินตาม" },
+    mapsIn: "มีแผนที่ในหีบของ",
+    sameKind: "สถานที่แบบเดียวกัน",
+    noMap: "ไม่มีแผนที่หรือไอเทมนำทาง ต้องเดินสำรวจในไบโอมนี้",
+    legend: (name) => `วิธีเจอ ${name}`,
+    journey: (region) => `ดูเส้นทาง ${region}`,
+    lootTitle: "ของข้างใน",
+    dig: "ขุดด้วยแปรง",
+    tms: (count, chance) => `TM แบบสุ่ม ${count} แบบ โอกาสได้อย่างน้อย 1 แผ่น ${chance}`,
+    moreItems: (count) => `ของอื่น ๆ อีก ${count} อย่าง`,
+    shopTitle: "ร้านค้าข้างใน",
+    shopItems: (count) => `ของขาย ${count} อย่าง`,
+    monsTitle: (count) => `โปเกม่อนที่เกิดที่นี่ ${count} ตัว`,
+    only: "เฉพาะที่นี่",
+    moreMons: (count) => `ดูอีก ${count} ตัว`,
+    notes: [
+      "โอกาส: คิดต่อ 1 หีบหรือ 1 จุดขุดที่ดีที่สุดของสถานที่นั้น อาคารแต่ละแบบมีหีบไม่เหมือนกัน ของที่ขึ้น 100% จึงอาจมีแค่ในบางแบบ",
+      "วางอยู่: เป็นของที่อยู่ในตัวอาคาร เช่น ในหีบที่จัดไว้แล้วหรือบนชั้น เมืองแต่ละแห่งมีอาคารไม่เหมือนกัน",
+      "ภาคที่ยังไม่เปิด: สถานที่ของ Johto, Hoenn และ Sinnoh จะเกิดหลังเปิดภาคนั้น และเกิดเฉพาะพื้นที่ที่ยังไม่เคยไป",
+      "ไบโอมของ Terralith: มาพร้อมภาค Hoenn เช่น Mirage Isles และ Sakura Grove",
+    ],
   },
   abilitiesPage: {
     title: "ค้นหาอบิลิตี้",
@@ -2857,6 +2949,7 @@ const en: Translations = {
   navTraining: "Training",
   navDrops: "Drops",
   navBerries: "Berries",
+  navPlaces: "Places",
   navMoney: "Money",
   navItems: "Item finder",
   navFood: "Food",
@@ -3207,7 +3300,7 @@ const en: Translations = {
     fromLevel: (level) => `Depends on level; this is at Lv. ${level}`,
     always: "Always there",
     topOnly: "The 3 best chances",
-    wild: { any: "Pick it from wild plants, in any biome", some: "Pick it from wild plants, in the biomes this berry prefers", tree: "Pick it from wild Apricorn trees" },
+    wild: { mirage: "Pick it from wild plants in the Mirage Isles, a biome that comes with Hoenn", any: "Pick it from wild plants, in any biome", some: "Pick it from wild plants, in the biomes this berry prefers", tree: "Pick it from wild Apricorn trees" },
     cross: (a, b) => `Plant ${a} next to ${b} for a chance at it`,
     plantMore: "Once you have one, you can plant more",
     breakBlock: (blocks) => `Break ${blocks}`,
@@ -3259,6 +3352,7 @@ const en: Translations = {
     again: "Then every",
     amount: "Berries each time",
     bestBiomes: (amount) => `${amount} berries when planted here`,
+    mirage: "Only the Mirage Isles, a biome that comes with Hoenn",
     sameBiomes: "The same biomes where it grows wild",
     mulchTitle: "Pick a mulch by goal",
     goals: { fast: "Grow faster", more: "More berries", cross: "Easier crossing" },
@@ -3298,8 +3392,9 @@ const en: Translations = {
       journey: "See where to go next",
       shiny: "Hunt a shiny",
     },
-    kinds: { pokemon: "Pokémon", move: "Moves", ability: "Abilities", item: "Items", trainer: "Trainers", fishing: "Fishing", page: "Pages" },
+    kinds: { pokemon: "Pokémon", move: "Moves", ability: "Abilities", item: "Items", place: "Places", trainer: "Trainers", fishing: "Fishing", page: "Pages" },
     moveNote: "Who learns it",
+    placeNote: "What is inside and how to get there",
     abilityNote: "Who has it",
     fishWater: "See what bites there",
     fishBait: "Baits that help with this",
@@ -3317,6 +3412,51 @@ const en: Translations = {
     found: (count) => `${count} found`,
     close: (text) => `Nothing is called "${text}". Closest names:`,
     none: (text) => `Nothing found for "${text}". Try browsing these pages`,
+  },
+  placesPage: {
+    title: "Places",
+    subtitle: "Pick an area or what you want, and see where to go, what is inside and how to get there",
+    searchPlaceholder: "Name of a place",
+    areaTitle: "Area",
+    areas: { plains: "Plains", forest: "Forest", desert: "Desert", snow: "Snow", mountain: "Mountain", ocean: "Ocean", cave: "Underground", nether: "Nether", end: "End" },
+    wantTitle: "What do you want?",
+    wants: { evolution: "Evolution items", ball: "Balls", battle: "Battle items", care: "Medicine, candy, food", berry: "Berries", forms: "Special forms", legendary: "For legendaries", tm: "TMs", minecraft: "Minecraft items" },
+    count: (count) => `${count} ${count === 1 ? "place" : "places"}`,
+    sorted: "best chance first",
+    none: "No place matches. Try clearing the filters.",
+    types: { world: "Found in many spots", special: "Special place", gym: "Gym", league: "League" },
+    everywhere: "Almost any Overworld biome",
+    moreBiomes: (count) => `+${count} ${count === 1 ? "biome" : "biomes"}`,
+    fewer: "Show less",
+    lying: "Placed there",
+    mine: (blocks) => `Mine ${blocks}`,
+    kindTitle: "Pick a kind",
+    howTitle: "How to get there",
+    biome: "Biomes",
+    under: "Underground, below",
+    apart: (blocks) => `about ${blocks} blocks apart`,
+    mapTitle: "What leads there",
+    how: { cartographer: "Buy a map from a Cartographer villager", trader: "Buy a map from a Wandering Trader", eye: "Throw an Eye of Ender and follow it" },
+    mapsIn: "Chests with a map to it are in",
+    sameKind: "Places of the same kind",
+    noMap: "No map or item leads there. Explore these biomes.",
+    legend: (name) => `How to find ${name}`,
+    journey: (region) => `See the ${region} journey`,
+    lootTitle: "What is inside",
+    dig: "Dug up with a brush",
+    tms: (count, chance) => `${count} random TMs, ${chance} to get at least one`,
+    moreItems: (count) => `${count} more items`,
+    shopTitle: "Shops inside",
+    shopItems: (count) => `${count} items for sale`,
+    monsTitle: (count) => `${count} Pokémon spawn here`,
+    only: "Only here",
+    moreMons: (count) => `Show ${count} more`,
+    notes: [
+      "Chance: For one chest or one spot to dig, the best of the place. Buildings differ, so an item at 100% may be in only some of them",
+      "Placed there: Part of the building, such as in a filled chest or on a shelf. Towns do not all have the same buildings",
+      "Regions not open yet: Places of Johto, Hoenn and Sinnoh appear once that region is open, and only in areas nobody has visited yet",
+      "Terralith biomes: They come with Hoenn, such as the Mirage Isles and Sakura Grove",
+    ],
   },
   abilitiesPage: {
     title: "Ability Finder",

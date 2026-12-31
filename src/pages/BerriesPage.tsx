@@ -29,6 +29,7 @@ export const BerriesPage: React.FC<BerriesPageProps> = ({ selectedId, onSelect, 
   /** The easiest way in two short lines. */
   const howToGet = (berry: Berry): [string, string] => {
     if (berry.wild === 'any') return [b.pickWild, b.anyBiome];
+    if (berry.wild === 'mirage') return [b.pickWild, b.mirage];
     if (berry.wild) return [b.pickWild, biomesOfBerry(data!, berry).map((x) => (lang === 'th' && x.th) || x.name).join(', ')];
     if (berry.shop) return [b.buy(t.items.price(berry.shop.price)), berry.shop[lang]];
     const route = routes!.get(berry.id)!;
