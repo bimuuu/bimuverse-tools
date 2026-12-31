@@ -7,6 +7,7 @@ import { NATURES } from '../../utils/damage';
 import { formatBattleTermName, getThaiEffect } from '../../utils/battleTerms';
 import { ItemIcon } from '../items/ItemIcon';
 import { OpenItemButton } from '../items/OpenItemButton';
+import { PriorityBadge } from '../moves/PriorityBadge';
 import { TypeBadge } from '../TypeBadge';
 
 interface BuildCardProps {
@@ -83,6 +84,7 @@ export const BuildCard: React.FC<BuildCardProps> = ({ build, level, battle, data
                     <span className="text-sm font-semibold text-white">{info.name}</span>
                     <TypeBadge type={move.type} label={t.typeNames[move.type]} />
                     <span className="text-[12px] text-slate-400">{t.moveCategories[info.category]}</span>
+                    <PriorityBadge priority={info.priority} t={t} />
                   </span>
                   <span className="shrink-0 rounded border border-slate-700 px-1.5 py-0.5 text-[12px] font-semibold text-slate-300">
                     {source === 'level' ? t.moveLevel(at ?? 1) : t.moveSources[source]}

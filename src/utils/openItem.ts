@@ -6,5 +6,8 @@ export const OpenItemContext = createContext<(id: string) => void>(() => undefin
 /** Opens a berry on the Berries page, from anywhere. */
 export const OpenBerryContext = createContext<(id: string) => void>(() => undefined);
 
+/** Opens a move on the Moves page, from anywhere. */
+export const OpenMoveContext = createContext<(id: string) => void>(() => undefined);
+
 /** Opens a Pokémon on the Catching page, from anywhere. */
 export const OpenCatchingContext = createContext<(dexId: number, form?: string) => void>(() => undefined);

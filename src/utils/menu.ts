@@ -1,4 +1,5 @@
 import {
+  BookOpen,
   Cherry,
   Coins,
   Compass,
@@ -49,6 +50,7 @@ export const MENU: { id: NavGroup; pages: MenuPage[] }[] = [
     pages: [
       { id: "journey", icon: Flag, activeClass: "bg-indigo-400" },
       { id: "builds", icon: Wand2, activeClass: "bg-teal-400" },
+      { id: "moves", icon: BookOpen, activeClass: "bg-green-400" },
       { id: "training", icon: Dumbbell, activeClass: "bg-purple-400" },
       { id: "trainers", icon: Swords, activeClass: "bg-amber-500" },
       { id: "raid", icon: Gem, activeClass: "bg-rose-400" },

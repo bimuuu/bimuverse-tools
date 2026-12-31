@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import versionData from '../data/pokemon-details-version.json';
 import type { BattleData, BreedingData, BuildsData, CandidatesData, CatchingData, DropsData, EvolutionData,
-  BerriesData, FishingData, ItemFinderData, JourneyData, LegendaryData, MoneyData, PokemonDetails, RaidData, SearchData, ShinyData, SpawnFoodData, TrainingData } from '../types';
+  BerriesData, FishingData, ItemFinderData, JourneyData, LegendaryData, MoneyData, MoveLearner, MovesData, PokemonDetails, RaidData, SearchData, ShinyData, SpawnFoodData, TrainingData } from '../types';
 
 // Files under public/data, written by scripts/extract-pokemon-details.mjs. They are loaded on
 // demand, kept in memory for the visit and in Cache Storage between visits.
@@ -101,6 +101,8 @@ export const useRaid = () => useData<RaidData>('raid.json');
 export const useBreeding = () => useData<BreedingData>('breeding.json');
 export const useEvolution = () => useData<EvolutionData>('evolution.json');
 export const useItems = () => useData<ItemFinderData>('items.json');
+export const useMoves = () => useData<MovesData>('moves.json');
+export const useMoveLearners = (id: string) => useData<MoveLearner[]>(`moves/${id}.json`);
 export const useCatching = () => useData<CatchingData>('catching.json');
 export const useFishing = () => useData<FishingData>('fishing.json');
 export const useBerries = () => useData<BerriesData>('berries.json');

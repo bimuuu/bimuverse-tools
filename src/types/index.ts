@@ -3,7 +3,7 @@ export type Language = 'th' | 'en';
 /** Menus of the header. */
 export type NavGroup = 'pokemon' | 'battle' | 'items';
 
-export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'berries' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'catching' | 'fishing' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'about';
+export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'berries' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'catching' | 'fishing' | 'moves' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'about';
 
 export type PokemonType =
   | 'normal'
@@ -454,7 +454,35 @@ export interface BreedingData {
   /** Egg a parent gives, by "dex" or "dex/form"; left out when it is that Pokémon itself. */
   babies: Record<string, [dex: number, form?: string]>;
   items: Record<string, GuidedItem>;
+  /** Egg moves the Pokémon Breeder villager sells. */
+  breeder: Record<string, VillagerPrice>;
 }
+
+export type VillagerPrice = [emeralds: number, gems: number];
+export type MoveGoal = 'first' | 'heal' | 'up' | 'down' | 'sleep' | 'par' | 'brn' | 'psn' | 'protect' | 'hazard' | 'swap' | 'field';
+export interface MoveEntry {
+  /** Thai name, where it differs. */
+  th?: string;
+  /** Pokémon that can learn it. */
+  count: number;
+  /** Stat its damage comes from. */
+  stat?: keyof BaseStats;
+  /** What it is good for, with the chance in percent. */
+  goals?: Partial<Record<MoveGoal, number>>;
+  /** Has a TM. */
+  tm?: 1;
+  /** Price at the Pokémon Breeder, and at the Move Tutor. */
+  egg?: VillagerPrice;
+  tutor?: VillagerPrice;
+}
+/** public/data/moves.json */
+export interface MovesData {
+  moves: Record<string, MoveEntry>;
+  /** Forms that learn something else than their species, by "dex/form". */
+  forms: Record<string, { types: PokemonType[]; baseStats: BaseStats | null; sprite?: string }>;
+}
+/** public/data/moves/<id>.json. `level` is -1 when it is not learned by level; `ways` are the bits of utils/moves.ts. */
+export type MoveLearner = [dex: number, level: number, ways: number, form?: string];
 
 /** What an evolution asks for besides items and levels. Numbers after 'biomes' are indexes of `biomeSets`. */
 export type EvolutionNeed =
@@ -636,6 +664,7 @@ export interface MoneySelection {
 export interface SearchData {
   pokemon: [dexId: number, name: string, has: number, th: string][];
   items: [id: string, name: string, th: string, berry?: 1][];
+  moves: [id: string, name: string, th: string][];
   trainers: [id: string, name: string, region: Region, role: TrainerRole][];
 }
 
@@ -643,6 +672,7 @@ export type SearchEntry =
   | { kind: 'pokemon'; dexId: number; name: string; has: number; th: string }
   | { kind: 'item'; id: string; name: string; th: string; berry: boolean }
   | { kind: 'trainer'; id: string; name: string; region: Region; role: TrainerRole }
+  | { kind: 'move'; id: string; name: string; th: string }
   | { kind: 'fishing'; water?: string; bait?: string }
   | { kind: 'page'; tab: PageTab };
 export type SearchKind = SearchEntry['kind'];

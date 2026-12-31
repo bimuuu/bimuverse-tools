@@ -89,7 +89,7 @@ export const PACK_SOURCES: SourceText[] = [
     name: 'Cobblemon',
     files: ['cobblemon'],
     text: { en: 'Stats, moves, abilities, evolutions, drops, spawns, items, berries with their pictures, and the battle system.', th: 'ค่าพลัง ท่า อบิลิตี้ การวิวัฒนาการ ของดรอป การเกิด ไอเทม เบอร์รี่และรูปเบอร์รี่ และระบบต่อสู้' },
-    pages: ['spawns', 'catching', 'fishing', 'builds', 'training', 'drops', 'food', 'shiny', 'breeding', 'evolution', 'items', 'berries'],
+    pages: ['spawns', 'catching', 'fishing', 'builds', 'moves', 'training', 'drops', 'food', 'shiny', 'breeding', 'evolution', 'items', 'berries'],
   },
   {
     name: 'COBBLEVERSE datapacks',
@@ -156,8 +156,8 @@ export const PACK_SOURCES: SourceText[] = [
   {
     name: 'TMCraft',
     files: ['tmcraft'],
-    text: { en: 'Recipes of the TMs.', th: 'สูตรคราฟต์ TM' },
-    pages: ['items'],
+    text: { en: 'Recipes of the TMs, and the items and villagers that teach moves.', th: 'สูตรคราฟต์ TM รวมถึงไอเทมและชาวบ้านที่สอนท่า' },
+    pages: ['moves', 'items', 'breeding'],
   },
   {
     name: 'Cobblemon Pasture Loot',

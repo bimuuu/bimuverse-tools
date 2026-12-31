@@ -7,7 +7,7 @@ const HAS = { builds: 1, evolution: 2, drops: 4, legendary: 8, fishing: 16 } as 
 
 /** Other words for what a page is about. They work in both languages, whichever is shown. */
 const KEYWORDS: Record<PageTab, string[]> = {
-  spawns: ['spawn', 'spawns', 'pokedex', 'dex', 'pokemon', 'biome', 'biomes', 'location', 'where', 'stats', 'moves', 'คลัง', 'โปเกม่อน', 'โปเกมอน', 'เกิดที่ไหน', 'ที่เกิด', 'ไบโอม', 'ค่าพลัง', 'หาโปเกม่อน'],
+  spawns: ['spawn', 'spawns', 'pokedex', 'dex', 'pokemon', 'biome', 'biomes', 'location', 'where', 'stats', 'คลัง', 'โปเกม่อน', 'โปเกมอน', 'เกิดที่ไหน', 'ที่เกิด', 'ไบโอม', 'ค่าพลัง', 'หาโปเกม่อน'],
   forms: ['forms', 'mega', 'mega evolution', 'gigantamax', 'gmax', 'dynamax', 'primal', 'z-move', 'z move', 'ร่างพิเศษ', 'เมก้า', 'ไดแมกซ์'],
   catching: ['catch', 'catching', 'capture', 'poke ball', 'pokeball', 'balls', 'catch rate', 'จับ', 'จับโปเกม่อน', 'บอล', 'โปเกบอล', 'โอกาสจับ'],
   fishing: ['fishing', 'fish', 'rod', 'rods', 'poke rod', 'bait', 'baits', 'lure', 'luck of the sea', 'water', 'ตกปลา', 'เบ็ด', 'เหยื่อ', 'เบ็ดตกปลา'],
@@ -16,7 +16,8 @@ const KEYWORDS: Record<PageTab, string[]> = {
   breeding: ['breed', 'breeding', 'egg', 'eggs', 'iv', 'ivs', 'nature', 'hatch', 'ditto', 'ผสมพันธุ์', 'ไข่', 'นิสัย', 'ฟักไข่'],
   evolution: ['evolve', 'evolution', 'evolves', 'evolution stone', 'วิวัฒนาการ', 'พัฒนาร่าง', 'หินวิวัฒนาการ'],
   journey: ['journey', 'progress', 'gym', 'gyms', 'badge', 'level cap', 'start', 'guide', 'เส้นทาง', 'ยิม', 'เริ่มเล่น', 'เริ่มต้น', 'เข็มกลัด', 'เพดานเลเวล'],
-  builds: ['build', 'builds', 'team', 'moveset', 'set', 'sets', 'held item', 'จัดเซ็ต', 'จัดทีม', 'เซ็ต', 'ทีม', 'ท่า'],
+  builds: ['build', 'builds', 'team', 'moveset', 'set', 'sets', 'held item', 'จัดเซ็ต', 'จัดทีม', 'เซ็ต', 'ทีม'],
+  moves: ['move', 'moves', 'attack', 'attacks', 'tm', 'tms', 'move tutor', 'learn', 'learnset', 'priority', 'ท่า', 'สอนท่า', 'เรียนท่า', 'ท่าโจมตี'],
   training: ['training', 'train', 'ev', 'evs', 'level', 'levels', 'level up', 'leveling', 'exp', 'xp', 'candy', 'ฝึก', 'เลเวล', 'เก็บเลเวล', 'ฝึกev', 'ลูกอม', 'อัพเลเวล'],
   trainers: ['trainer', 'trainers', 'gym leader', 'gym leaders', 'elite four', 'champion', 'เทรนเนอร์', 'หัวหน้ายิม', 'จตุรเทพ', 'แชมเปี้ยน'],
   raid: ['raid', 'raids', 'raid den', 'boss', 'bosses', 'เรด', 'บอส'],
@@ -61,7 +62,7 @@ const BAIT_NAMES = ['bait', 'baits', 'เหยื่อ'];
 /** Words of a question that name nothing. */
 const FILLER = new Set(['how', 'to', 'do', 'i', 'a', 'an', 'the', 'is', 'can', 'get', 'find', 'for', 'of', 'in', 'my', 'best', 'หา', 'ที่ไหน', 'ยังไง', 'อย่างไร', 'อยาก', 'วิธี', 'ไหน', 'ได้', 'คับ', 'ครับ', 'คะ', 'ค่ะ']);
 
-const KIND_ORDER: SearchKind[] = ['pokemon', 'page', 'fishing', 'item', 'trainer'];
+const KIND_ORDER: SearchKind[] = ['pokemon', 'page', 'fishing', 'move', 'item', 'trainer'];
 /** TMs come after everything else, there are so many, unless the whole name of the move is typed. */
 const TM_RANK = 10;
 
@@ -80,17 +81,18 @@ export type SearchIndex = Indexed[];
 
 export const getKey = (entry: SearchEntry): string => `${entry.kind}:${entry.kind === 'pokemon' ? entry.dexId : entry.kind === 'page' ? entry.tab : entry.kind === 'fishing' ? (entry.water ?? `bait:${entry.bait}`) : entry.id}`;
 
-export function createIndex({ pokemon, items, trainers }: SearchData): SearchIndex {
+export function createIndex({ pokemon, items, moves, trainers }: SearchData): SearchIndex {
   const add = (entry: SearchEntry, name: string, th = ''): Indexed => ({
     entry,
     name: slug(name),
     words: name.split(/[\s-]+/).slice(1).map(slug).filter(Boolean),
     th,
-    sound: entry.kind === 'pokemon' ? getThaiSound(th) : '',
+    sound: entry.kind === 'pokemon' || entry.kind === 'move' ? getThaiSound(th) : '',
   });
   return [
     ...pokemon.map(([dexId, name, has, th]) => add({ kind: 'pokemon', dexId, name, has, th }, name, th)),
     ...items.map(([id, name, th, berry]) => add({ kind: 'item', id, name, th, berry: Boolean(berry) }, id.startsWith('tm:') ? name.replace(/^TM /, '') : name, th)),
+    ...moves.map(([id, name, th]) => add({ kind: 'move', id, name, th }, name, th)),
     ...trainers.map(([id, name, region, role]) => add({ kind: 'trainer', id, name, region, role }, name)),
   ];
 }
@@ -147,7 +149,7 @@ function matchNames(index: SearchIndex, text: string): Hit[] {
     else if (dexId && entry.kind === 'pokemon' && entry.dexId === dexId) rank = 0;
     else if (thai) {
       rank = matchThai(th, text);
-      if (rank === 3 && entry.kind !== 'pokemon') rank = -1;
+      if (rank === 3 && entry.kind !== 'pokemon' && entry.kind !== 'move') rank = -1;
     }
     else if (!query) rank = -1;
     else if (name === query) rank = 0;
@@ -229,7 +231,7 @@ function getName(tokens: string[]): string {
 function matchInside(index: SearchIndex, text: string): Hit[] {
   if (!hasThai(text)) return [];
   const query = getThaiSound(text);
-  const found = index.filter(({ sound }) => sound.length > 3 && query.includes(sound));
+  const found = index.filter(({ entry, sound }) => entry.kind === 'pokemon' && sound.length > 3 && query.includes(sound));
   const longest = Math.max(...found.map(({ sound }) => sound.length));
   return found.filter(({ sound }) => sound.length === longest).map(({ entry, name }) => ({ entry, rank: 1, length: name.length }));
 }

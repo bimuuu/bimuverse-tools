@@ -29,7 +29,7 @@ const address = () => window.location.pathname + window.location.search;
 function placeOf(url: string) {
   const params = new URL(url, window.location.origin).searchParams;
   const tab = params.get('tab') ?? 'spawns';
-  const detail = tab === 'builds' || tab === 'money' ? '' : (params.get('pokemon') ?? params.get('item') ?? '');
+  const detail = tab === 'builds' || tab === 'money' ? '' : (params.get('pokemon') ?? params.get('item') ?? params.get('move') ?? '');
   return { tab, detail };
 }
 

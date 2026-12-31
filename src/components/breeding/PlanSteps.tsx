@@ -4,6 +4,7 @@ import type { BattleData, BreedingData, BreedingSelection, CandidateEntry, Candi
 import type { Translations } from '../../i18n/translations';
 import { getDonors, MIRROR_HERB, VOLT_TACKLE, type BreedingPlan, type GoalChances } from '../../utils/breeding';
 import { NATURES } from '../../utils/damage';
+import { getGemName } from '../../utils/moves';
 import { formatShare } from '../../utils/spawnFood';
 import { PokemonSprite } from '../TypeBadge';
 import { BreedingItem } from './BreedingItem';
@@ -174,6 +175,7 @@ export const PlanSteps: React.FC<PlanStepsProps> = ({ data, candidates, battle, 
                         ? b.moveFrom(donors.map((d) => `${nameOfEntry(d.entry)} (${d.way.source === 'level' ? t.moveLevel(d.way.level!) : t.moveSources[d.way.source]})`).join(', '))
                         : b.moveFromNone}
                     </span>
+                    {data.breeder[id] && <span className="mt-1 block text-xs text-orange-200">{b.moveBuy(...data.breeder[id], getGemName(battle.moves[id].type))}</span>}
                   </li>
                 );
               })}

@@ -3,6 +3,7 @@ import type { ShinyMethodId } from "../utils/shiny";
 import type { CatchTipId } from "../utils/catching";
 import type { SearchKind, BaseStats, BallNeed, BerryUse, CatchCondition, CatchHp, CatchStatus, DropsData, DropTableEntry, MoneyCalc, MoneyView } from "../types";
 import type { BaitGroup, Water } from "../utils/fishing";
+import type { LearnBy } from "../utils/moves";
 import type { FishingView } from "../types";
 import type { SellGroup } from "../utils/money";
 import type { MoneyStage, MoneyUnit } from "../utils/money";
@@ -17,7 +18,7 @@ import type {
   EvolutionNeed,
   EvolutionSelection,
   Language,
-  MoveCategory,
+  MoveCategory, MoveGoal,
   MoveLearned,
   ItemSource,
   LegendaryRegion,
@@ -44,6 +45,7 @@ export interface Translations {
   navLegendary: string;
   navGroups: Record<NavGroup, string>;
   navBuilds: string;
+  navMoves: string;
   navTraining: string;
   navDrops: string;
   navBerries: string;
@@ -210,6 +212,8 @@ export interface Translations {
   moveAccuracy: string;
   moveLevel: (level: number) => string;
   movePriority: (priority: number) => string;
+  /** What the number means in battle. */
+  movePriorityHint: (priority: number) => string;
   stabHint: string;
   viewPaste: string;
   noTeamData: string;
@@ -404,6 +408,8 @@ export interface Translations {
     goalsTitle: string;
     goals: Record<"spawns" | "catching" | "fishing" | "items" | "money" | "builds" | "training" | "journey" | "shiny", string>;
     kinds: Record<SearchKind, string>;
+    /** Under the name of a move. */
+    moveNote: string;
     fishWater: string;
     fishBait: string;
     actions: Record<"legendary" | "spawns" | "catching" | "fishing" | "builds" | "evolution" | "drops" | "shiny", string>;
@@ -411,6 +417,51 @@ export interface Translations {
     found: (count: number) => string;
     close: (text: string) => string;
     none: (text: string) => string;
+  };
+  movesPage: {
+    title: string;
+    subtitle: string;
+    searchPlaceholder: string;
+    goalsTitle: string;
+    goals: Record<MoveGoal, string>;
+    moveType: string;
+    clear: string;
+    noMoves: string;
+    chance: (percent: number) => string;
+    learners: (count: number) => string;
+    neverMisses: string;
+    howTitle: string;
+    easiest: string;
+    otherWays: (count: number) => string;
+    worksFor: (count: number) => string;
+    ways: Record<LearnBy, string>;
+    how: {
+      tm: string;
+      level: (name: string, level: number) => string;
+      levelAll: string;
+      breed: string;
+      breeder: (emeralds: number, gems: number, gem: string) => string;
+      tutor: (emeralds: number, gems: number, gem: string) => string;
+      legacy: string;
+      form: string;
+      star: string;
+    };
+    getTm: string;
+    getBlock: string;
+    planBreeding: string;
+    whoTitle: (count: number) => string;
+    whoHint: string;
+    sortedBy: (stat: string) => string;
+    wayLabel: string;
+    pokemonLabel: string;
+    pokemonPlaceholder: string;
+    pokemonType: string;
+    pokemonCount: (count: number) => string;
+    noPokemon: string;
+    atLevel: (level: number) => string;
+    /** Link in the details of a Pokémon. */
+    open: string;
+    notes: string[];
   };
   fishing: {
     title: string;
@@ -942,6 +993,7 @@ export interface Translations {
     moveFrom: (names: string) => string;
     moveFromNone: string;
     moveOr: string;
+    moveBuy: (emeralds: number, gems: number, gem: string) => string;
     whereToGet: string;
     buy: (price: number, shop: string) => string;
     craft: string;
@@ -1221,6 +1273,7 @@ const th: Translations = {
   navLegendary: "ตัวในตำนาน",
   navGroups: { pokemon: "โปเกม่อน", battle: "ต่อสู้", items: "หาของ" },
   navBuilds: "จัดเซ็ต",
+  navMoves: "ท่า",
   navTraining: "ฝึก EV",
   navDrops: "ของดรอป",
   navBerries: "เบอร์รี่",
@@ -1435,7 +1488,8 @@ const th: Translations = {
   movePower: "แรง",
   moveAccuracy: "แม่น",
   moveLevel: (level) => `Lv.${level}`,
-  movePriority: (priority) => `ลำดับความเร็วท่า ${priority > 0 ? "+" : ""}${priority}`,
+  movePriority: (priority) => `Priority ${priority > 0 ? "+" : ""}${priority} ${priority > 0 ? "ออกก่อน" : "ออกทีหลัง"}`,
+  movePriorityHint: (priority) => (priority > 0 ? "ออกก่อนท่าทั่วไปเสมอ แม้ตัวเราจะช้ากว่า" : "ออกทีหลังท่าทั่วไปเสมอ แม้ตัวเราจะเร็วกว่า"),
   stabHint: "ธาตุตรงกับตัวเอง แรงขึ้น ×1.5",
   viewPaste: "เปิด PokePaste",
   noTeamData: "ไม่มีข้อมูลทีมสำหรับเทรนเนอร์นี้",
@@ -1644,7 +1698,7 @@ const th: Translations = {
   search: {
     button: "ค้นหา",
     title: "ค้นหาทั้งเว็บ",
-    placeholder: "โปเกม่อน ไอเทม เทรนเนอร์",
+    placeholder: "โปเกม่อน ท่า ไอเทม เทรนเนอร์",
     recent: "เพิ่งเปิดดู",
     clearRecent: "ล้างรายการ",
     goalsTitle: "อยากทำอะไร",
@@ -1659,7 +1713,8 @@ const th: Translations = {
       journey: "ดูว่าต้องไปไหนต่อ",
       shiny: "หาตัว Shiny",
     },
-    kinds: { pokemon: "โปเกม่อน", item: "ไอเทม", trainer: "เทรนเนอร์", fishing: "ตกปลา", page: "หน้าในเว็บ" },
+    kinds: { pokemon: "โปเกม่อน", move: "ท่า", item: "ไอเทม", trainer: "เทรนเนอร์", fishing: "ตกปลา", page: "หน้าในเว็บ" },
+    moveNote: "ตัวที่เรียนได้และวิธีสอน",
     fishWater: "ดูว่าตกอะไรได้",
     fishBait: "เหยื่อที่ช่วยเรื่องนี้",
     actions: {
@@ -1676,6 +1731,55 @@ const th: Translations = {
     found: (count) => `พบ ${count} รายการ`,
     close: (text) => `ไม่มีชื่อ "${text}" ที่ใกล้เคียงคือ`,
     none: (text) => `ไม่พบ "${text}" ลองเลือกดูจากหน้าเหล่านี้`,
+  },
+  movesPage: {
+    title: "ค้นหาท่า",
+    subtitle: "เลือกท่าที่อยากได้ แล้วดูว่าตัวไหนเรียนได้ และสอนอย่างไรง่ายที่สุด",
+    searchPlaceholder: "ชื่อท่า ไทยหรืออังกฤษ",
+    goalsTitle: "อยากได้ท่าแบบไหน",
+    goals: { first: "โจมตีก่อน", heal: "ฟื้นเลือด", up: "เพิ่มพลังตัวเอง", down: "ลดพลังศัตรู", sleep: "ทำให้หลับ", par: "ทำให้ชา", brn: "ทำให้ไหม้", psn: "ใส่พิษ", protect: "ป้องกัน", hazard: "วางกับดัก", swap: "สลับตัว", field: "เปลี่ยนอากาศหรือสนาม" },
+    moveType: "ธาตุของท่า",
+    clear: "ล้างตัวกรอง",
+    noMoves: "ไม่พบท่าที่ตรงกับที่เลือก ลองล้างตัวกรอง",
+    chance: (percent) => `โอกาส ${percent}%`,
+    learners: (count) => `เรียนได้ ${count.toLocaleString("en-US")} ตัว`,
+    neverMisses: "ไม่พลาด",
+    howTitle: "สอนอย่างไร",
+    easiest: "ง่ายที่สุด",
+    otherWays: (count) => `วิธีอื่น (${count})`,
+    worksFor: (count) => `ใช้ได้กับ ${count.toLocaleString("en-US")} ตัว`,
+    ways: { tm: "ใช้ TM", level: "เก็บเลเวล", breed: "ผสมพันธุ์", breeder: "ซื้อจาก Pokémon Breeder", tutor: "ซื้อจาก Move Tutor", legacy: "ใช้ท่า Legacy", form: "เปลี่ยนร่าง", star: "ยังไม่มีวิธีได้" },
+    how: {
+      tm: "ถือ TM แล้วคลิกขวาที่โปเกม่อนของเรา ใช้แล้วหมดไป ตัวที่ได้ท่านี้จากเลเวลก็ใช้ได้ทันที ไม่ต้องรอให้เลเวลถึง",
+      level: (name, level) => (level <= 1 ? `${name} มีท่านี้ตั้งแต่แรก` : `เก็บเลเวล ${name} ให้ถึง ${level}`),
+      levelAll: "เก็บเลเวลให้ถึงที่กำหนด เลเวลของแต่ละตัวอยู่ในรายชื่อด้านล่าง",
+      breed: "เป็น Egg Move ต้องให้ตัวที่มีท่านี้ช่วยส่งต่อ หน้าผสมพันธุ์จัดคู่ให้ได้",
+      breeder: (emeralds, gems, gem) => `ชาวบ้านอาชีพ Pokémon Breeder ขายในราคา ${emeralds} Emerald + ${gem} ${gems} ชิ้น ท่าที่ขายเป็นแบบสุ่ม`,
+      tutor: (emeralds, gems, gem) => `ชาวบ้านอาชีพ Move Tutor ขายในราคา ${emeralds} Emerald + ${gem} ${gems} ชิ้น ท่าที่ขายเป็นแบบสุ่ม`,
+      legacy: "เผา TM ของท่านี้ในเตาเผา จะได้ไอเทมแบบ Legacy แล้วคลิกขวาที่โปเกม่อนของเรา",
+      form: "ได้ท่านี้เมื่อเปลี่ยนร่าง",
+      star: "ต้องใช้ไอเทมสอนท่าที่ยังไม่มีทางหาได้ใน modpack",
+    },
+    getTm: "วิธีหา TM",
+    getBlock: "วิธีทำโต๊ะอาชีพ",
+    planBreeding: "วางแผนผสมพันธุ์",
+    whoTitle: (count) => `ตัวที่เรียนได้ ${count.toLocaleString("en-US")} ตัว`,
+    whoHint: "กดที่ตัวเพื่อดูวิธีสอน",
+    sortedBy: (stat) => `เรียงตาม ${stat} มากไปน้อย`,
+    wayLabel: "วิธีได้ท่า",
+    pokemonLabel: "หาโปเกม่อน",
+    pokemonPlaceholder: "ชื่อโปเกม่อน",
+    pokemonType: "ธาตุของโปเกม่อน",
+    pokemonCount: (count) => `${count.toLocaleString("en-US")} ตัว`,
+    noPokemon: "ไม่มีตัวที่ตรงกับที่เลือก",
+    atLevel: (level) => (level <= 1 ? "มีตั้งแต่แรก" : `เลเวล ${level}`),
+    open: "ตัวไหนเรียนได้บ้าง และวิธีสอน",
+    notes: [
+      "TM ใช้ได้กว้าง: ใช้กับตัวที่ได้ท่าจากเลเวลหรือจาก TM และใช้ได้ครั้งเดียว",
+      "ชาวบ้านสอนท่า: วางโต๊ะอาชีพใกล้ชาวบ้านที่ยังไม่มีงาน ท่าราคาแพงจะมาเมื่อชาวบ้านเลเวลสูงขึ้น",
+      "Legacy: ทำได้โดยเผา TM ในเตาเผา ใช้ได้เฉพาะตัวที่เรียนแบบ Legacy ได้",
+      "ลำดับรายชื่อ: เรียงตามค่าพลังที่ท่านั้นใช้ ท่ากายภาพดู Attack ท่าพิเศษดู Sp. Atk",
+    ],
   },
   fishing: {
     title: "ตกปลา",
@@ -2289,6 +2393,7 @@ const th: Translations = {
     moveHow: (name, seconds) => `ให้ ${name} ที่ฟักแล้วถือ Mirror Herb แล้วใส่ Pasture Block เดียวกับตัวที่มีท่านี้ รอราว ${seconds} วินาที ท่าจะไปอยู่ในรายการที่สลับมาใช้ได้ ตัวที่ให้ท่าเป็นสายพันธุ์ใดก็ได้`,
     moveFrom: (names) => `หาจาก ${names}`,
     moveFromNone: "ไม่มีตัวไหนเรียนท่านี้เองได้ ต้องใช้ตัวที่มีท่านี้อยู่แล้ว",
+    moveBuy: (emeralds, gems, gem) => `หรือซื้อจากชาวบ้านอาชีพ Pokémon Breeder: ${emeralds} Emerald + ${gem} ${gems} ชิ้น`,
     moveOr: "อีกวิธีคือใช้พ่อที่มีท่านี้ผสมโดยตรง ตัวที่ให้ท่าได้ขึ้นเป็นอันดับแรกในรายการคู่ด้านล่าง",
     whereToGet: "วิธีหา",
     buy: (price, shop) => `ซื้อ ${price.toLocaleString("en-US")} CobbleDollars ที่${shop}`,
@@ -2660,6 +2765,7 @@ const en: Translations = {
   navLegendary: "Legendary",
   navGroups: { pokemon: "Pokémon", battle: "Battle", items: "Items" },
   navBuilds: "Builds",
+  navMoves: "Moves",
   navTraining: "Training",
   navDrops: "Drops",
   navBerries: "Berries",
@@ -2877,7 +2983,8 @@ const en: Translations = {
   movePower: "Pow",
   moveAccuracy: "Acc",
   moveLevel: (level) => `Lv.${level}`,
-  movePriority: (priority) => `Priority ${priority > 0 ? "+" : ""}${priority}`,
+  movePriority: (priority) => `Priority ${priority > 0 ? "+" : ""}${priority}: ${priority > 0 ? "goes first" : "goes last"}`,
+  movePriorityHint: (priority) => (priority > 0 ? "Goes before normal moves, even if your Pokémon is slower" : "Goes after normal moves, even if your Pokémon is faster"),
   stabHint: "Matches its own type: ×1.5 damage",
   viewPaste: "Open PokePaste",
   noTeamData: "No team data available for this trainer",
@@ -3086,7 +3193,7 @@ const en: Translations = {
   search: {
     button: "Search",
     title: "Search the whole site",
-    placeholder: "Pokémon, item or trainer",
+    placeholder: "Pokémon, move, item, trainer",
     recent: "Recently opened",
     clearRecent: "Clear list",
     goalsTitle: "What do you want to do?",
@@ -3101,7 +3208,8 @@ const en: Translations = {
       journey: "See where to go next",
       shiny: "Hunt a shiny",
     },
-    kinds: { pokemon: "Pokémon", item: "Items", trainer: "Trainers", fishing: "Fishing", page: "Pages" },
+    kinds: { pokemon: "Pokémon", move: "Moves", item: "Items", trainer: "Trainers", fishing: "Fishing", page: "Pages" },
+    moveNote: "Who learns it",
     fishWater: "See what bites there",
     fishBait: "Baits that help with this",
     actions: {
@@ -3118,6 +3226,55 @@ const en: Translations = {
     found: (count) => `${count} found`,
     close: (text) => `Nothing is called "${text}". Closest names:`,
     none: (text) => `Nothing found for "${text}". Try browsing these pages`,
+  },
+  movesPage: {
+    title: "Move Finder",
+    subtitle: "Pick a move, then see which Pokémon can learn it and the easiest way to teach it",
+    searchPlaceholder: "Name of a move",
+    goalsTitle: "What should the move do?",
+    goals: { first: "Strike first", heal: "Restore HP", up: "Raise own stats", down: "Lower foe's stats", sleep: "Put to sleep", par: "Paralyze", brn: "Burn", psn: "Poison", protect: "Protect", hazard: "Set hazards", swap: "Switch out", field: "Weather or terrain" },
+    moveType: "Type of the move",
+    clear: "Clear filters",
+    noMoves: "No moves match. Try clearing the filters",
+    chance: (percent) => `${percent}% chance`,
+    learners: (count) => `${count.toLocaleString("en-US")} Pokémon can learn it`,
+    neverMisses: "Always hits",
+    howTitle: "How to teach it",
+    easiest: "Easiest",
+    otherWays: (count) => `Other ways (${count})`,
+    worksFor: (count) => `Works for ${count.toLocaleString("en-US")} Pokémon`,
+    ways: { tm: "Use a TM", level: "Level up", breed: "Breed for it", breeder: "Buy from a Pokémon Breeder", tutor: "Buy from a Move Tutor", legacy: "Legacy move", form: "Change form", star: "No known way" },
+    how: {
+      tm: "Hold the TM and right-click your Pokémon. It is used up. Pokémon that learn the move by level can use it right away, before they reach the level",
+      level: (name, level) => (level <= 1 ? `${name} knows it from the start` : `Train ${name} to level ${level}`),
+      levelAll: "Train it to the right level. The list below shows the level for each Pokémon",
+      breed: "It is an egg move: a Pokémon that knows it has to pass it on. The Breeding page finds a pair",
+      breeder: (emeralds, gems, gem) => `Villagers with the Pokémon Breeder job sell it for ${emeralds} Emeralds + ${gems} ${gem}${gems > 1 ? "s" : ""}. Which moves they offer is random`,
+      tutor: (emeralds, gems, gem) => `Villagers with the Move Tutor job sell it for ${emeralds} Emeralds + ${gems} ${gem}${gems > 1 ? "s" : ""}. Which moves they offer is random`,
+      legacy: "Smelt the TM of this move in a furnace. Hold the Legacy item you get and right-click your Pokémon",
+      form: "It gets the move when it changes form",
+      star: "It needs a teaching item that cannot be obtained in the modpack",
+    },
+    getTm: "How to get the TM",
+    getBlock: "How to make the job block",
+    planBreeding: "Plan the breeding",
+    whoTitle: (count) => `${count.toLocaleString("en-US")} Pokémon can learn it`,
+    whoHint: "Select one to see how to teach it",
+    sortedBy: (stat) => `Highest ${stat} first`,
+    wayLabel: "Way of learning",
+    pokemonLabel: "Find a Pokémon",
+    pokemonPlaceholder: "Name of a Pokémon",
+    pokemonType: "Type of the Pokémon",
+    pokemonCount: (count) => `${count.toLocaleString("en-US")} Pokémon`,
+    noPokemon: "No Pokémon match",
+    atLevel: (level) => (level <= 1 ? "From the start" : `Level ${level}`),
+    open: "Who learns it and how to teach it",
+    notes: [
+      "TMs reach far: They work on Pokémon that learn the move by level or by TM, and are used up after one use",
+      "Villagers that teach: Place the job block near a villager without a job. The expensive moves come once the villager has levelled up",
+      "Legacy: Smelt a TM in a furnace to get it. It only works on Pokémon that can learn the move as a Legacy move",
+      "Order of the list: Sorted by the stat the move uses: Attack for physical moves, Sp. Atk for special ones",
+    ],
   },
   fishing: {
     title: "Fishing",
@@ -3717,6 +3874,7 @@ const en: Translations = {
     moveHow: (name, seconds) => `Let the hatched ${name} hold a Mirror Herb and put it in the same Pasture Block as a Pokémon that knows the move. After about ${seconds} seconds the move is among those it can switch to. The other Pokémon can be of any kind`,
     moveFrom: (names) => `Get it from ${names}`,
     moveFromNone: "Nothing learns it by itself: you need a Pokémon that already has it",
+    moveBuy: (emeralds, gems, gem) => `Or buy it from a Pokémon Breeder villager: ${emeralds} Emeralds + ${gems} ${gem}${gems > 1 ? "s" : ""}`,
     moveOr: "A father that knows the move also passes it on. Those come first in the list of partners below",
     whereToGet: "Where to get it",
     buy: (price, shop) => `Buy for ${price.toLocaleString("en-US")} CobbleDollars: ${shop}`,
