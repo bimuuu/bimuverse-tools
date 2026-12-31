@@ -7,6 +7,7 @@ import { useFilter } from '../utils/pageFilters';
 import { PLACE_AREAS } from '../utils/places';
 import { useBiomes } from '../utils/pokemonDetails';
 import { AreaCard, CardPicture, CardPictures } from '../components/AreaCard';
+import { AREA_LOOKS } from '../components/cardLooks';
 import { BigSprite } from '../components/BigSprite';
 import { BiomeDetail } from '../components/biomes/BiomeDetail';
 import { AREA_ICONS, IconChoices } from '../components/IconChoices';
@@ -116,7 +117,7 @@ export const BiomesPage: React.FC<BiomesPageProps> = ({ spawns, selectedId, onSe
               return (
                 <AreaCard
                   key={biome.id}
-                  theme={biome.area}
+                  look={AREA_LOOKS[biome.area]}
                   icon={AREA_ICONS[biome.area][0]}
                   title={members.map((b) => b.name).join(' / ')}
                   subtitle={(lang === 'th' && members.map((b) => b.th).filter(Boolean).join(' / ')) || t.placesPage.areas[biome.area]}

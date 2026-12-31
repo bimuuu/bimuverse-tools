@@ -1,6 +1,6 @@
 import React, { useContext, useMemo, useState } from 'react';
 import { MapPin, PackageSearch } from 'lucide-react';
-import type { BaseStats, Language, SpawnEntry, SpawnFoodData, TrainingData } from '../../types';
+import type { BaseStats, Language, PlaceArea, SpawnEntry, SpawnFoodData, TrainingData } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { useSpawnFood } from '../../utils/pokemonDetails';
 import { OpenItemContext } from '../../utils/openItem';
@@ -9,7 +9,11 @@ import { formatShare } from '../../utils/spawnFood';
 import { getTrainingSpots, type TrainingFoe, type TrainingSpot } from '../../utils/training';
 import { ItemIcon } from '../items/ItemIcon';
 import { Modal } from '../Modal';
-import { PokemonSprite } from '../TypeBadge';
+import biomeAreas from '../../data/biome-areas.json';
+import { AreaCard, CardPicture, CardPictures } from '../AreaCard';
+import { BigSprite } from '../BigSprite';
+import { AREA_LOOKS } from '../cardLooks';
+import { AREA_ICONS } from '../IconChoices';
 
 interface TrainingSpotsProps {
   data: TrainingData;
@@ -21,8 +25,7 @@ interface TrainingSpotsProps {
 }
 
 const SHOWN = 6;
-const FACES = 4;
-const NAMES = 2;
+const FACES = 3;
 /** Rarer ones are not worth a line. */
 const MIN_CHANCE = 0.005;
 
@@ -72,35 +75,29 @@ export const TrainingSpots: React.FC<TrainingSpotsProps> = ({ data, pokemon, sta
           {(all ? spots : spots.slice(0, SHOWN)).map((spot) => {
             const givers = spot.foes.filter((f) => f.ev);
             const names = biomeNames(spawns, spot, lang);
+            const area = (biomeAreas as Record<string, PlaceArea>)[spawns.biomes[spot.biomes[0]].id.split(':')[1]];
             return (
-              <button
+              <AreaCard
                 key={spot.key}
-                type="button"
+                look={AREA_LOOKS[area]}
+                icon={AREA_ICONS[area][0]}
+                title={names[0]}
+                subtitle={[names.length > 1 && x.moreBiomes(names.length - 1), describe(spawns, spot, t)].filter(Boolean).join(' · ')}
+                corner={
+                  <span className="block rounded-xl bg-slate-950/70 px-2.5 py-1.5 text-center">
+                    <span className="block text-xl font-extrabold leading-none tabular-nums text-white">{percent(spot.share)}</span>
+                    <span className="text-xs text-slate-200">{x.giveIt}</span>
+                  </span>
+                }
                 onClick={() => setOpen(spot)}
-                className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 text-left transition-colors hover:border-slate-700 hover:bg-slate-900 cursor-pointer"
               >
-                <span className="flex w-full items-start justify-between gap-3">
-                  <span className="min-w-0">
-                    <span className="block truncate text-base font-bold text-white">{names[0]}</span>
-                    <span className="block truncate text-xs text-slate-400">
-                      {names.length > 1 && `${x.moreBiomes(names.length - 1)} · `}
-                      {describe(spawns, spot, t)}
-                    </span>
-                  </span>
-                  <span className="shrink-0 text-right">
-                    <span className="block text-xl font-extrabold leading-none tabular-nums text-purple-200">{percent(spot.share)}</span>
-                    <span className="text-xs text-slate-400">{x.giveIt}</span>
-                  </span>
-                </span>
-                <span className="mt-auto flex w-full gap-1 rounded-xl border border-slate-800/80 bg-slate-950/50 px-2 py-1.5">
-                  {givers.slice(0, FACES).map((f) => (
-                    <PokemonSprite key={`${f.dex}${f.label}`} src={byDex.get(f.dex)?.sprite ?? ''} alt="" className="h-12 w-12" />
-                  ))}
-                </span>
-                <span className="w-full truncate text-sm text-slate-200">
-                  {givers.slice(0, NAMES).map((f) => `${byDex.get(f.dex)?.name} +${f.ev}`).join(' · ')}
-                </span>
-              </button>
+                <CardPictures>
+                  {givers.slice(0, FACES).map((f) => {
+                    const entry = byDex.get(f.dex);
+                    return entry && <CardPicture key={`${f.dex}${f.label}`} picture={<BigSprite src={entry.sprite} className="h-18 w-18 sm:h-20 sm:w-20" />} name={entry.name} note={`+${f.ev}`} />;
+                  })}
+                </CardPictures>
+              </AreaCard>
             );
           })}
         </div>
@@ -152,7 +149,7 @@ const SpotDetails: React.FC<{
           entry && (
             <li key={`${f.dex}${f.label}`}>
               <button type="button" onClick={() => onJumpToPokemon(entry.name)} className="flex w-full items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-950/50 px-2.5 py-1.5 text-left hover:border-purple-400/60 cursor-pointer">
-                <PokemonSprite src={entry.sprite} alt="" className="h-11 w-11 shrink-0" />
+                <BigSprite src={entry.sprite} className="my-1 h-12 w-12 shrink-0" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold text-white">
                     {entry.name}

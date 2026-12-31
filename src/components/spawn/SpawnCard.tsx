@@ -68,21 +68,21 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
               <div className="flex flex-wrap gap-1">
                 {entry.biomes.map((biome) => {
                   const id = (biomeIds as Record<string, string>)[biome];
-                  const box = "rounded-md border bg-slate-800/70 px-2 text-xs";
+                  const box = "inline-flex min-h-8 items-center rounded-md border bg-slate-800/70 px-2 text-xs";
                   return id ? (
                     <button
                       key={biome}
                       type="button"
                       title={t.biomesPage.open(biome)}
                       onClick={() => openBiome(id)}
-                      className={`${box} min-h-8 border-emerald-500/40 text-emerald-100 hover:border-emerald-300 hover:text-white cursor-pointer`}
+                      className={`${box} relative z-10 border-emerald-500/40 text-emerald-100 hover:border-emerald-300 hover:text-white cursor-pointer`}
                     >
                       {biome}
                     </button>
                   ) : (
                     <span
                       key={biome}
-                      className={`${box} py-0.5 border-slate-700/70 text-slate-200`}
+                      className={`${box} border-slate-700/70 text-slate-200`}
                     >
                       {biome}
                     </span>
@@ -184,7 +184,7 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
           onClick={() => onOpenForms(entry.dexId!)}
           title={t.formsViewDetail}
           aria-label={`${t.formsViewDetail}: ${entry.name}`}
-          className="relative z-10 mt-1.5 inline-flex flex-wrap items-center gap-1 rounded-md text-left hover:brightness-125 cursor-pointer"
+          className="relative z-10 inline-flex flex-wrap items-center gap-1 rounded-md text-left hover:brightness-125 cursor-pointer"
         >
           <SpecialFormBadges entry={specialForms} />
           <ChevronRight className="h-3.5 w-3.5 text-slate-400" />

@@ -10,6 +10,7 @@ import { usePlaces } from '../utils/pokemonDetails';
 import { ItemIcon } from '../components/items/ItemIcon';
 import { PlaceDetail } from '../components/places/PlaceDetail';
 import { AreaCard, CardPicture, CardPictures } from '../components/AreaCard';
+import { AREA_LOOKS } from '../components/cardLooks';
 import { BigSprite } from '../components/BigSprite';
 import { getPlaceIcon, getPlaceTheme } from '../components/places/placeLook';
 import { AREA_ICONS, IconChoices } from '../components/IconChoices';
@@ -156,7 +157,7 @@ export const PlacesPage: React.FC<PlacesPageProps> = ({ spawns, selectedId, onSe
               return (
                 <AreaCard
                   key={id}
-                  theme={getPlaceTheme(data, kind, area)}
+                  look={AREA_LOOKS[getPlaceTheme(data, kind, area)]}
                   icon={getPlaceIcon(id, place)}
                   title={place.en}
                   subtitle={(lang === 'th' && place.th) || typeLabel(place)}

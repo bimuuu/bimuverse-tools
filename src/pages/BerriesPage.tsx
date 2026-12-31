@@ -7,6 +7,8 @@ import { BERRY_USES, biomesOfBerry, findBerry, planRoutes, searchBerries } from 
 import { useFilter } from '../utils/pageFilters';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
 import { PageNotes } from '../components/PageNotes';
+import { AreaCard } from '../components/AreaCard';
+import { BERRY_LOOKS } from '../components/cardLooks';
 import { BerryPicture } from '../components/berries/BerryPicture';
 import { BerryModal } from '../components/berries/BerryModal';
 
@@ -82,19 +84,23 @@ export const BerriesPage: React.FC<BerriesPageProps> = ({ selectedId, onSelect, 
           {b.useLabel}
         </p>
         <div role="group" aria-labelledby="berry-uses" className="mt-1.5 flex flex-wrap gap-1.5">
-          {(['', ...BERRY_USES] as const).map((u) => (
-            <button
-              key={u}
-              type="button"
-              aria-pressed={use === u}
-              onClick={() => setUse(u)}
-              className={`min-h-10 sm:min-h-9 rounded-lg border px-3 text-xs font-semibold cursor-pointer ${
-                use === u ? 'border-blue-400 bg-blue-400 text-slate-950' : 'border-slate-700 bg-slate-950/60 text-slate-300 hover:border-slate-500 hover:text-white'
-              }`}
-            >
-              {u ? b.uses[u] : t.items.all}
-            </button>
-          ))}
+          {(['', ...BERRY_USES] as const).map((u) => {
+            const look = u && BERRY_LOOKS[u];
+            return (
+              <button
+                key={u}
+                type="button"
+                aria-pressed={use === u}
+                onClick={() => setUse(u)}
+                className={`inline-flex min-h-10 sm:min-h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold cursor-pointer ${
+                  use === u ? 'border-blue-400 bg-blue-400 text-slate-950' : 'border-slate-700 bg-slate-950/60 text-slate-300 hover:border-slate-500 hover:text-white'
+                }`}
+              >
+                {look && <look.icon className={`h-4 w-4 ${use === u ? '' : look.mark}`} />}
+                {u ? b.uses[u] : t.items.all}
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -137,25 +143,25 @@ export const BerriesPage: React.FC<BerriesPageProps> = ({ selectedId, onSelect, 
               {results.map((berry) => {
                 const [how, where] = howToGet(berry);
                 return (
-                  <button
+                  <AreaCard
                     key={berry.id}
-                    type="button"
-                    onClick={() => onSelect(berry.id)}
-                    className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 text-left transition-colors hover:border-slate-700 hover:bg-slate-900 cursor-pointer"
-                  >
-                    <span className="flex w-full items-center gap-3">
-                      <BerryPicture berry={berry} className="h-11 w-11" />
-                      <span className="min-w-0">
-                        <span className="block truncate text-base font-bold text-white">{berry.name}</span>
-                        <span className="block truncate text-xs text-slate-400">{(lang === 'th' && berry.th) || b.uses[berry.use]}</span>
+                    look={BERRY_LOOKS[berry.use]}
+                    icon={BERRY_LOOKS[berry.use].icon}
+                    picture={
+                      <span className="relative shrink-0 rounded-xl bg-slate-950/50 p-2">
+                        <BerryPicture berry={berry} className="h-16 w-16" />
                       </span>
+                    }
+                    title={berry.name}
+                    subtitle={[lang === 'th' && berry.th, b.uses[berry.use]].filter(Boolean).join(' · ')}
+                    onClick={() => onSelect(berry.id)}
+                  >
+                    <span className="w-full rounded-xl bg-slate-800/80 px-3 py-2">
+                      <span className="block text-xs font-bold text-amber-200">{how}</span>
+                      <span className="block truncate text-sm font-semibold text-white">{where}</span>
                     </span>
-                    <span className="w-full rounded-xl border border-slate-800/80 bg-slate-950/50 px-3 py-2">
-                      <span className="block text-[12px] font-semibold text-blue-200">{how}</span>
-                      <span className="block truncate text-sm text-slate-200">{where}</span>
-                    </span>
-                    <span className="line-clamp-2 min-h-8 text-xs leading-4 text-slate-300">{(lang === 'th' && berry.descTh) || berry.desc}</span>
-                  </button>
+                    <span className="line-clamp-2 min-h-8 px-1 text-xs leading-4 text-slate-200">{(lang === 'th' && berry.descTh) || berry.desc}</span>
+                  </AreaCard>
                 );
               })}
             </div>
