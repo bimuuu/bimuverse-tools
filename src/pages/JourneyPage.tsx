@@ -1,10 +1,11 @@
 import React, { useRef, useState } from 'react';
-import { Check, Crown, PartyPopper, Trophy } from 'lucide-react';
+import { Check, Crown, PartyPopper, Trophy, Undo2 } from 'lucide-react';
 import type { Language, Region, TrainersDataset } from '../types';
 import type { Translations } from '../i18n/translations';
 import { REGIONS, type JourneySelection } from '../utils/journey';
 import { getStructureBiomes } from '../utils/legendary';
 import { useJourney } from '../utils/pokemonDetails';
+import { ClearButton } from '../components/ClearButton';
 import { PageNotes } from '../components/PageNotes';
 import { StopCard } from '../components/journey/StopCard';
 import { UnlockGuide } from '../components/journey/UnlockGuide';
@@ -31,6 +32,8 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ trainersData, selectio
   const { data, failed, retry } = useJourney();
   /** Trainer looked at instead of the next one. */
   const [viewed, setViewed] = useState<number | null>(null);
+  /** Progress just cleared, to bring it back after a slip of the finger. */
+  const [cleared, setCleared] = useState<JourneySelection['beaten'] | null>(null);
   const detailRef = useRef<HTMLDivElement>(null);
 
   const current = data?.regions.find((r) => r.id === region);
@@ -44,7 +47,19 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ trainersData, selectio
     onChange({ ...selection, ...part });
   };
   /** Beating someone means everyone before them is beaten too; undoing takes back everyone after. */
-  const toggle = (i: number) => show({ beaten: { ...beaten, [region]: i < done ? i : i + 1 } });
+  const toggle = (i: number) => {
+    setCleared(null);
+    show({ beaten: { ...beaten, [region]: i < done ? i : i + 1 } });
+  };
+  const hasProgress = Object.values(beaten).some(Boolean);
+  const clear = () => {
+    setCleared(beaten);
+    show({ beaten: {} });
+  };
+  const restore = () => {
+    if (cleared) show({ beaten: cleared });
+    setCleared(null);
+  };
   const view = (i: number) => {
     setViewed(i === done ? null : i);
     // On a phone the card is above the list.
@@ -124,8 +139,24 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ trainersData, selectio
           <aside className="flex min-w-0 flex-col gap-4 lg:order-1 lg:col-span-4">
             <Panel padding="p-3">
               <div className="flex items-center justify-between gap-2 px-1 pb-2">
-                <h2 className="text-sm font-bold text-white">{j.list}</h2>
-                <span className="text-xs font-semibold text-slate-400">{j.progress(done, total)}</span>
+                <div>
+                  <h2 className="text-sm font-bold text-white">{j.list}</h2>
+                  <p role="status" className="mt-0.5 text-xs font-semibold text-slate-300">
+                    {j.progress(done, total)}
+                  </p>
+                </div>
+                {hasProgress ? (
+                  <ClearButton onClick={clear} className="shrink-0">
+                    {j.clear}
+                  </ClearButton>
+                ) : (
+                  cleared && (
+                    <button type="button" onClick={restore} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg bg-indigo-400 px-2.5 text-xs font-semibold text-slate-950 hover:bg-indigo-300 cursor-pointer sm:min-h-9">
+                      <Undo2 className="h-3.5 w-3.5" />
+                      {j.restore}
+                    </button>
+                  )
+                )}
               </div>
               <div role="progressbar" aria-label={j.progress(done, total)} aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} className="mx-1 mb-2 h-2.5 overflow-hidden rounded-full bg-slate-800">
                 <div className="h-full rounded-full bg-indigo-400" style={{ width: `${(100 * done) / total}%` }} />

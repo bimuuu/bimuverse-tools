@@ -1494,6 +1494,8 @@ export interface Translations {
     list: string;
     progress: (done: number, total: number) => string;
     saved: string;
+    clear: string;
+    restore: string;
     states: Record<'next' | 'done' | 'later', string>;
     stop: (n: number) => string;
     roles: Record<TrainerRole, string>;
@@ -3443,6 +3445,8 @@ const th: Translations = {
     addon: "โหมดนี้มาจากส่วนเสริม Doctors AIO Series ไม่ใช่ของ COBBLEVERSE เปลี่ยนโหมดได้ที่ป้ายในยิม แล้วคุยกับ Trainer Association เพื่อเปลี่ยน series ให้ตรงกัน แต่การเปลี่ยนกลางทางจะเริ่มนับชัยชนะใหม่",
     list: "ลำดับการสู้",
     progress: (done, total) => `ชนะแล้ว ${done}/${total}`,
+    clear: "ล้างทุกภาค",
+    restore: "เอากลับคืน",
     saved: "กดวงกลมเมื่อชนะ เว็บจะจำไว้ในเครื่องนี้",
     states: { next: "คนถัดไป", done: "ชนะแล้ว", later: "ยังไม่ถึง" },
     stop: (n) => `ลำดับที่ ${n}`,
@@ -5339,6 +5343,8 @@ const en: Translations = {
     addon: "This mode comes from the Doctors AIO Series add-on, not from COBBLEVERSE. Switch modes at the signs in a gym, then talk to the Trainer Association to change your series to match. Changing midway starts your wins over",
     list: "Battle order",
     progress: (done, total) => `${done}/${total} beaten`,
+    clear: "Clear all regions",
+    restore: "Bring it back",
     saved: "Tick the circle when you win. It is remembered on this device",
     states: { next: "Up next", done: "Beaten", later: "Not yet" },
     stop: (n) => `No. ${n}`,
