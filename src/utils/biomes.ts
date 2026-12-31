@@ -214,7 +214,7 @@ export function getSpecial(data: BiomesData, index: number): NeedGroup[] {
 export function findBiomes(data: BiomesData, { text, area }: { text: string; area: PlaceArea | '' }): BiomeCard[] {
   const group = text ? findGroup(data, text) : null;
   const all = getCards(data);
-  const cards = group ? all.map((card) => ({ ...card, members: card.members.filter((b) => group.has(data.biomes.indexOf(b))) })).filter(({ members }) => members.length) : all;
+  const cards = group ? all.map((card) => ({ ...card, members: card.members.filter((b) => group.biomes.has(data.biomes.indexOf(b))) })).filter(({ members }) => members.length) : all;
   return cards
     .filter(({ index }) => !area || data.biomes[index].area === area)
     .map((card) => ({ card, rank: text && !group ? Math.min(...card.members.map((b) => matchPokemon({ name: b.name, th: b.th }, text)).filter((r) => r >= 0)) : 0 }))

@@ -3,12 +3,14 @@ import { RotateCcw, Search, X } from 'lucide-react';
 import type { Language, PlaceArea, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { findBiomes, findCard, getCardStars } from '../utils/biomes';
+import { findGroup } from '../utils/biomeGroups';
 import { useFilter } from '../utils/pageFilters';
 import { PLACE_AREAS } from '../utils/places';
 import { useBiomes } from '../utils/pokemonDetails';
 import { AreaCard, CardPicture, CardPictures } from '../components/AreaCard';
-import { AREA_LOOKS } from '../components/cardLooks';
 import { BigSprite } from '../components/BigSprite';
+import { GroupBanner } from '../components/biomes/GroupBanner';
+import { getBiomeLook, isRiver } from '../components/biomes/biomeLooks';
 import { BiomeDetail } from '../components/biomes/BiomeDetail';
 import { AREA_ICONS, IconChoices } from '../components/IconChoices';
 import { Modal } from '../components/Modal';
@@ -42,6 +44,8 @@ export const BiomesPage: React.FC<BiomesPageProps> = ({ spawns, selectedId, onSe
   const [visible, setVisible] = useState(SHOWN);
   const text = useDeferredValue(query).trim();
   const list = useMemo(() => (data ? findBiomes(data, { text, area }) : []), [data, text, area]);
+  const group = useMemo(() => (data && text ? findGroup(data, text) : null), [data, text]);
+  const count = list.reduce((sum, { members }) => sum + members.length, 0);
   const change = (set: () => void) => {
     set();
     setVisible(SHOWN);
@@ -98,10 +102,13 @@ export const BiomesPage: React.FC<BiomesPageProps> = ({ spawns, selectedId, onSe
         <div role="status" aria-label={t.detailsLoading} className="mt-4 h-96 animate-pulse rounded-2xl bg-slate-800/60" />
       ) : (
         <>
-          <div className="mb-3 mt-4 flex min-h-10 items-center justify-between gap-2">
-            <p role="status" className="text-sm text-slate-300">
-              {x.count(list.reduce((sum, { members }) => sum + members.length, 0))}
-            </p>
+          {group && <GroupBanner group={group} count={count} lang={lang} t={t} />}
+          <div className={`mb-3 flex min-h-10 items-center gap-2 ${group ? 'mt-2 justify-end' : 'mt-4 justify-between'}`}>
+            {!group && (
+              <p role="status" className="text-sm text-slate-300">
+                {x.count(count)}
+              </p>
+            )}
             {(query || area) && (
               <button type="button" onClick={() => change(() => { setQuery(''); setArea(''); })} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 text-xs font-semibold text-slate-200 hover:border-rose-500/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer sm:min-h-9">
                 <RotateCcw className="h-3.5 w-3.5" />
@@ -113,14 +120,15 @@ export const BiomesPage: React.FC<BiomesPageProps> = ({ spawns, selectedId, onSe
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {list.slice(0, visible).map(({ index, members }) => {
               const biome = data.biomes[index];
+              const { look, icon } = getBiomeLook(biome.id);
               const stars = getCardStars(data, index, STARS).flatMap((r) => byDex.get(r.dex) ?? []);
               return (
                 <AreaCard
                   key={biome.id}
-                  look={AREA_LOOKS[biome.area]}
-                  icon={AREA_ICONS[biome.area][0]}
+                  look={look}
+                  icon={icon}
                   title={members.map((b) => b.name).join(' / ')}
-                  subtitle={(lang === 'th' && members.map((b) => b.th).filter(Boolean).join(' / ')) || t.placesPage.areas[biome.area]}
+                  subtitle={(lang === 'th' && members.map((b) => b.th).filter(Boolean).join(' / ')) || (isRiver(biome.id) ? t.fishing.waters.river : t.placesPage.areas[biome.area])}
                   badge={biome.hoenn && x.hoenn}
                   onClick={() => onSelect(biome.id)}
                 >

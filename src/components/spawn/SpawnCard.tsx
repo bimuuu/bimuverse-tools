@@ -1,12 +1,13 @@
 import React, { useContext } from "react";
 import biomeIds from "../../data/biome-ids.json";
-import { getGroupQuery } from "../../utils/biomeGroups";
+import { getGroupId, getGroupQuery } from "../../utils/biomeGroups";
 import { OpenBiomeContext, OpenBiomeGroupContext } from "../../utils/openItem";
 import { ChevronRight, MapPin, Sparkles, Clock, Layers, GitBranch } from "lucide-react";
 import type { EvolutionNode, SpawnEntry, PokemonType } from "../../types";
 import type { Translations } from "../../i18n/translations";
 import { hasEvolution } from "../../utils/evolution";
 import { getSpecialForms } from "../../utils/specialForms";
+import { getBiomeLook, getGroupLook } from "../biomes/biomeLooks";
 import { SpecialFormBadges } from "../forms/SpecialFormBadges";
 import { PokemonCard } from "../pokemon/PokemonCard";
 
@@ -71,21 +72,23 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
                 {entry.biomes.map((biome) => {
                   const id = (biomeIds as Record<string, string>)[biome];
                   const group = id ? undefined : getGroupQuery(biome);
-                  const box = "inline-flex min-h-8 items-center rounded-md border bg-slate-800/70 px-2 py-1 text-xs";
+                  const box = "inline-flex min-h-8 items-center rounded-md border px-2 py-1 text-xs";
+                  const { look, icon: Icon } = group ? getGroupLook(getGroupId(group)) : getBiomeLook(id);
                   return id || group ? (
                     <button
                       key={biome}
                       type="button"
                       title={t.biomesPage.open(biome)}
                       onClick={() => (group ? openGroup(group) : openBiome(id))}
-                      className={`${box} text-left relative z-10 border-emerald-500/40 text-emerald-100 hover:border-emerald-300 hover:text-white cursor-pointer`}
+                      className={`${box} relative z-10 gap-1.5 bg-gradient-to-r text-left font-medium text-white hover:brightness-125 cursor-pointer ${look.band} ${look.frame}`}
                     >
+                      <Icon aria-hidden className={`h-3.5 w-3.5 shrink-0 ${look.mark}`} />
                       {biome}
                     </button>
                   ) : (
                     <span
                       key={biome}
-                      className={`${box} border-slate-700/70 text-slate-200`}
+                      className={`${box} border-slate-700/70 bg-slate-800/70 text-slate-200`}
                     >
                       {biome}
                     </span>

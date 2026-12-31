@@ -447,6 +447,8 @@ export interface Translations {
     searchPlaceholder: string;
     count: (count: number) => string;
     open: (biome: string) => string;
+    /** Before the biomes left out of a group. */
+    except: string;
     hoenn: string;
     sameSpawns: string;
     timeTitle: string;
@@ -1883,6 +1885,7 @@ const th: Translations = {
     searchPlaceholder: "ค้นหาเฉพาะไบโอม (ไทย/EN)",
     count: (count) => `${count} ไบโอม`,
     open: (biome) => `ดูโปเกม่อนใน ${biome}`,
+    except: "ยกเว้น",
     hoenn: "มาพร้อม Hoenn",
     sameSpawns: "ไบโอมเหล่านี้มีโปเกม่อนเหมือนกัน",
     timeTitle: "เวลา",
@@ -3519,6 +3522,7 @@ const en: Translations = {
     searchPlaceholder: "Search biomes only",
     count: (count) => `${count} ${count === 1 ? "biome" : "biomes"}`,
     open: (biome) => `See what spawns in ${biome}`,
+    except: "Except",
     hoenn: "With Hoenn",
     sameSpawns: "These biomes have the same Pokémon",
     timeTitle: "Time",

@@ -6,6 +6,7 @@ import type { BaitGroup, Water } from '../../utils/fishing';
 import { getMenuGroup, getMenuPage } from '../../utils/menu';
 import { getPageLabels } from '../../utils/pages';
 import { hasThai } from '../../utils/searchName';
+import { BiomeTile, getBiomeLook, getGroupLook } from '../biomes/biomeLooks';
 import { ItemIcon } from '../items/ItemIcon';
 import { PokemonSprite } from '../TypeBadge';
 
@@ -34,9 +35,9 @@ export function describeEntry(entry: SearchEntry, text: string, lang: Language, 
     case 'ability':
       return { icon: <PageIcon tab="abilities" />, name: entry.name, note: thai ? entry.th : s.abilityNote };
     case 'biome':
-      return { icon: <PageIcon tab="biomes" />, name: entry.name, note: (thai && entry.th) || s.biomeNote };
+      return { icon: <BiomeTile biome={getBiomeLook(entry.id)} />, name: entry.name, note: (thai && entry.th) || s.biomeNote };
     case 'biomeGroup':
-      return { icon: <PageIcon tab="biomes" />, name: entry.name, note: [thai && entry.th, t.biomesPage.count(entry.count)].filter(Boolean).join(' · ') };
+      return { icon: <BiomeTile biome={getGroupLook(entry.id)} />, name: entry.name, note: [thai && entry.th, t.biomesPage.count(entry.count)].filter(Boolean).join(' · ') };
     case 'place':
       return { icon: <PageIcon tab="places" />, name: entry.name, note: (thai && entry.th) || s.placeNote };
     case 'trainer':
