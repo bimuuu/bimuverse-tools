@@ -1,4 +1,4 @@
-import type { BaseStats, PokemonType } from '../types';
+import type { BaseStats, PokemonDetailForm, PokemonType } from '../types';
 import { STATS } from './breeding';
 import { NATURES, type Nature } from './damage';
 import { DYNAMAX_LEVELS, SHARDS_NEEDED } from './upgradeRules';
@@ -23,6 +23,26 @@ export interface UpgradeChoice {
   wish: AbilityWish | '';
   type: PokemonType | 'stellar' | '';
   urshifu: boolean;
+}
+
+export const NO_CHOICE: UpgradeChoice = { goal: '', up: '', down: '', stat: '', zero: false, wish: '', type: '', urshifu: false };
+
+/** Ogerpon and Terapagos keep their Tera type. */
+export const NO_TERA_CHANGE = [1017, 1024];
+
+/** The choices as filters of the Upgrade page. */
+export function toUpgradeFilters(choice: Partial<UpgradeChoice>): Record<string, string> {
+  const c = { ...NO_CHOICE, ...choice };
+  return { goal: c.goal, up: c.up, down: c.down, stat: c.stat, iv: c.zero ? '0' : '', ability: c.wish, type: c.type, who: c.urshifu ? 'urshifu' : '' };
+}
+
+/** How a Pokémon without this ability gets it: "" where that depends on the one it has, null where it always has it. */
+export function getAbilityWish({ abilities, hidden }: PokemonDetailForm, wanted: string): AbilityWish | '' | null {
+  const normal = abilities.filter((a) => !hidden.includes(a));
+  if (new Set([...normal, ...hidden]).size < 2) return null;
+  if (hidden.includes(wanted)) return 'hidden';
+  if (normal.length < 2) return 'back';
+  return hidden.length ? '' : 'other';
 }
 
 export interface UpgradeAnswer {

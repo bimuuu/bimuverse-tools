@@ -1,12 +1,10 @@
-import React, { useContext } from 'react';
-import { ArrowRight, ChevronDown, Dumbbell } from 'lucide-react';
+import React from 'react';
+import { ChevronDown } from 'lucide-react';
 import type { BaseStats, BattleData, BuildsData, Language } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import type { Build, PlannedMove } from '../../utils/buildAdvisor';
 import { NATURES } from '../../utils/damage';
 import { formatBattleTermName, getThaiEffect } from '../../utils/battleTerms';
-import { OpenItemContext } from '../../utils/openItem';
-import { getMint } from '../../utils/upgrade';
 import { ItemIcon } from '../items/ItemIcon';
 import { OpenItemButton } from '../items/OpenItemButton';
 import { PriorityBadge } from '../moves/PriorityBadge';
@@ -17,7 +15,8 @@ interface BuildCardProps {
   level: number;
   battle: BattleData;
   data: BuildsData;
-  onTrain: () => void;
+  /** Shown under the set. */
+  children?: React.ReactNode;
   lang: Language;
   t: Translations;
 }
@@ -38,8 +37,7 @@ const Section: React.FC<{ title: string; note?: string; children: React.ReactNod
   </section>
 );
 
-export const BuildCard: React.FC<BuildCardProps> = ({ build, level, battle, data, onTrain, lang, t }) => {
-  const openItem = useContext(OpenItemContext);
+export const BuildCard: React.FC<BuildCardProps> = ({ build, level, battle, data, children, lang, t }) => {
   const nature = NATURES[build.nature.toLowerCase()];
   const [mainItem, ...otherItems] = build.items;
 
@@ -138,15 +136,6 @@ export const BuildCard: React.FC<BuildCardProps> = ({ build, level, battle, data
                     <span className="text-slate-400">{t.builds.natureNeutral}</span>
                   )}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => openItem(getMint(nature))}
-                  className="mt-1.5 mb-1 flex min-h-11 items-center gap-2 rounded-xl border border-emerald-400/60 bg-emerald-500/15 px-3 py-1 text-left text-sm font-bold text-white hover:border-emerald-300 hover:bg-emerald-500/25 cursor-pointer"
-                >
-                  <ItemIcon id={getMint(nature)} className="h-7 w-7" />
-                  {t.builds.natureMint(nature.up ? nature.name : 'Serious')}
-                  <ArrowRight aria-hidden className="h-4 w-4 shrink-0 text-emerald-300" />
-                </button>
               </dd>
             </div>
             {build.ability && (
@@ -185,16 +174,10 @@ export const BuildCard: React.FC<BuildCardProps> = ({ build, level, battle, data
               );
             })}
           </dl>
-          <button
-            type="button"
-            onClick={onTrain}
-            className="mt-2.5 inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950/50 px-3 py-1 text-xs font-semibold text-slate-200 hover:border-purple-400/60 hover:text-white cursor-pointer"
-          >
-            <Dumbbell className="h-3.5 w-3.5 text-purple-300" />
-            {t.training.trainThis}
-          </button>
         </Section>
       </div>
+
+      {children}
     </div>
   );
 };

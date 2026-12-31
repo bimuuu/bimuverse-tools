@@ -1,5 +1,5 @@
-import React, { useContext, useMemo, useRef } from 'react';
-import { ArrowRight, ChevronsUp, Dna, Dumbbell, Fingerprint, Gem, Leaf, Maximize2, Sparkles, type LucideIcon } from 'lucide-react';
+import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ChevronsUp, Dumbbell, Sparkles, type LucideIcon } from 'lucide-react';
 import type { Language, PokemonType, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { STATS } from '../utils/breeding';
@@ -9,7 +9,6 @@ import { useFilter } from '../utils/pageFilters';
 import { useItems } from '../utils/pokemonDetails';
 import { ALL_TYPES } from '../utils/typeEffectiveness';
 import { ABILITY_WISHES, getUpgrade, NATURE_STATS, UPGRADE_GOALS, type AbilityWish, type UpgradeGoal } from '../utils/upgrade';
-import { TYPE_LOOKS, type CardLook } from '../components/cardLooks';
 import { ClearButton } from '../components/ClearButton';
 import { ItemIcon } from '../components/items/ItemIcon';
 import { OpenItemButton } from '../components/items/OpenItemButton';
@@ -18,9 +17,13 @@ import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
 import { TypeButtons } from '../components/TypeButtons';
+import { GOAL_LOOKS } from '../components/upgrade/goalLooks';
 
 interface UpgradePageProps {
   spawns: SpawnEntry[];
+  /** Pokémon whose set led here. */
+  setOf: string | null;
+  onBackToSet: () => void;
   onOpenDrops: (id: string) => void;
   onOpenTraining: (view?: 'level') => void;
   /** Shows the Pokémon with a Gigantamax form. */
@@ -28,15 +31,6 @@ interface UpgradePageProps {
   lang: Language;
   t: Translations;
 }
-
-const LOOKS: Record<UpgradeGoal, CardLook & { icon: LucideIcon; picture: string }> = {
-  nature: { ...TYPE_LOOKS.grass, icon: Leaf, picture: 'cobblemon:adamant_mint' },
-  iv: { ...TYPE_LOOKS.electric, icon: Dna, picture: 'obc:bottle_cap_gold' },
-  ability: { ...TYPE_LOOKS.water, icon: Fingerprint, picture: 'cobblemon:ability_capsule' },
-  tera: { ...TYPE_LOOKS.ice, icon: Gem, picture: 'mega_showdown:stellar_tera_shard' },
-  dynamax: { ...TYPE_LOOKS.fighting, icon: Maximize2, picture: 'mega_showdown:dynamax_candy' },
-  gmax: { ...TYPE_LOOKS.psychic, icon: Sparkles, picture: 'mega_showdown:max_soup' },
-};
 
 interface OptionsProps {
   title: string;
@@ -68,12 +62,17 @@ const Options: React.FC<OptionsProps> = ({ title, options, value, onChange, clas
   </div>
 );
 
-export const UpgradePage: React.FC<UpgradePageProps> = ({ spawns, onOpenDrops, onOpenTraining, onOpenGmax, lang, t }) => {
+export const UpgradePage: React.FC<UpgradePageProps> = ({ spawns, setOf, onBackToSet, onOpenDrops, onOpenTraining, onOpenGmax, lang, t }) => {
   const x = t.upgrade;
   const items = useItems();
   const openItem = useContext(OpenItemContext);
   const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId!, s])), [spawns]);
   const planRef = useRef<HTMLDivElement>(null);
+  // The choices are made already: go straight to the answer, and show it above them.
+  const [prefilled, setPrefilled] = useState(Boolean(setOf));
+  useEffect(() => {
+    if (prefilled) planRef.current?.scrollIntoView({ block: 'start' });
+  }, []);
 
   const [goal, setGoal] = useFilter<UpgradeGoal>('upgrade', 'goal', UPGRADE_GOALS);
   const [up, setUp] = useFilter('upgrade', 'up', ['none', ...NATURE_STATS]);
@@ -87,6 +86,7 @@ export const UpgradePage: React.FC<UpgradePageProps> = ({ spawns, onOpenDrops, o
   const choose = (next: UpgradeGoal | '') => {
     for (const reset of [setUp, setDown, setStat, setZero, setWish, setType, setWho]) reset('');
     setGoal(next);
+    setPrefilled(false);
     if (next) requestAnimationFrame(() => planRef.current && planRef.current.getBoundingClientRect().top > window.innerHeight / 2 && planRef.current.scrollIntoView({ block: 'start' }));
   };
   const answer = getUpgrade({ goal, up, down, stat, zero: zero === '0', wish, type, urshifu: who === 'urshifu' });
@@ -151,7 +151,7 @@ export const UpgradePage: React.FC<UpgradePageProps> = ({ spawns, onOpenDrops, o
     if (!answer) return <p className="rounded-2xl border border-dashed border-slate-700 px-4 py-8 text-center font-semibold text-slate-300">{x.pickMore}</p>;
     if (!texts) return <div role="status" aria-label={t.detailsLoading} className="h-72 animate-pulse rounded-2xl bg-slate-800/60" />;
     const item = texts.data.items[answer.item];
-    const look = LOOKS[goal as UpgradeGoal];
+    const look = GOAL_LOOKS[goal as UpgradeGoal];
     const [way] = getItemWays(texts.data, item);
     return (
       <section aria-live="polite" className={`overflow-hidden rounded-2xl border-2 bg-slate-900 ${look.frame}`}>
@@ -237,7 +237,7 @@ export const UpgradePage: React.FC<UpgradePageProps> = ({ spawns, onOpenDrops, o
       </div>
       <div role="group" aria-label={x.goalsTitle} className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {UPGRADE_GOALS.map((id) => {
-          const { picture, frame, band, mark, icon: Icon } = LOOKS[id];
+          const { picture, frame, band, mark, icon: Icon } = GOAL_LOOKS[id];
           const active = goal === id;
           return (
             <button
@@ -260,14 +260,21 @@ export const UpgradePage: React.FC<UpgradePageProps> = ({ spawns, onOpenDrops, o
         })}
       </div>
 
-      {goal && (
-        <div ref={planRef} className="mt-5 flex scroll-mt-36 flex-col gap-4">
-          {goal !== 'dynamax' && (
+      {(goal || setOf) && (
+        <div ref={planRef} className="mt-5 flex scroll-mt-36 flex-col gap-4 lg:scroll-mt-24">
+          {setOf && (
+            <button type="button" onClick={onBackToSet} className="inline-flex min-h-12 items-center gap-2 self-start rounded-xl bg-teal-300 px-4 text-left text-sm font-bold text-slate-950 hover:bg-teal-200 cursor-pointer">
+              <ArrowLeft aria-hidden className="h-5 w-5 shrink-0" />
+              {x.backToSet(setOf)}
+            </button>
+          )}
+          {prefilled && answer && result()}
+          {goal && goal !== 'dynamax' && (
             <Panel raised className="flex flex-col gap-4">
               {choices()}
             </Panel>
           )}
-          {result()}
+          {goal && !(prefilled && answer) && result()}
         </div>
       )}
 

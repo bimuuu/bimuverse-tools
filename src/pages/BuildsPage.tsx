@@ -6,6 +6,7 @@ import { ExampleCards } from '../components/pokemon/ExampleCards';
 import type { Translations } from '../i18n/translations';
 import { BuildCard } from '../components/builds/BuildCard';
 import { OpponentPicker } from '../components/builds/OpponentPicker';
+import { MatchSet } from '../components/builds/MatchSet';
 import { MatchupList } from '../components/builds/MatchupList';
 import { PokemonPicker } from '../components/builds/PokemonPicker';
 import { SignaturePowers } from '../components/builds/SignaturePowers';
@@ -21,6 +22,7 @@ import { formatDelta, getFoes, type Foe } from '../utils/battleForms';
 import { getSpecialForms, getTransforms } from '../utils/specialForms';
 import { hasLegendaryGuide } from '../utils/legendary';
 import { NATURES } from '../utils/damage';
+import type { UpgradeChoice } from '../utils/upgrade';
 import { STATS } from '../utils/breeding';
 import { getBaseStatTotal } from '../utils/statSummary';
 import { loadTeam, placeMember, TEAM_SIZE, type BuildsSelection, type TeamMember } from '../utils/team';
@@ -36,6 +38,10 @@ interface BuildsPageProps {
   onChange: (selection: BuildsSelection) => void;
   onOpenBreeding: (selection: BreedingSelection) => void;
   onOpenTraining: (evs: Partial<BaseStats>, dexId: number) => void;
+  onOpenUpgrade: (choice: Partial<UpgradeChoice>, pokemon: string) => void;
+  /** Back from the Upgrade page. */
+  returning: boolean;
+  onReturned: () => void;
   lang: Language;
   t: Translations;
 }
@@ -62,7 +68,7 @@ interface Evaluated {
   chosen: BuildOption | undefined;
 }
 
-export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, selection, onChange, onOpenBreeding, onOpenTraining, lang, t }) => {
+export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, selection, onChange, onOpenBreeding, onOpenTraining, onOpenUpgrade, returning, onReturned, lang, t }) => {
   const trainer: TrainerEntry | undefined = useMemo(
     () => Object.values(trainersData).flat().find((tr) => tr.id === selection.trainerId),
     [trainersData, selection.trainerId],
@@ -281,6 +287,9 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
             evaluated={evaluated[memberIndex]!}
             onOpenBreeding={onOpenBreeding}
             onOpenTraining={onOpenTraining}
+            onOpenUpgrade={onOpenUpgrade}
+            returning={returning}
+            onReturned={onReturned}
             onFormChange={(form) => updateShown({ form, set: undefined })}
             onSetChange={(set) => updateShown({ set })}
             level={level}
@@ -375,6 +384,10 @@ interface BuildResultProps {
   evaluated: Evaluated;
   onOpenBreeding: (selection: BreedingSelection) => void;
   onOpenTraining: (evs: Partial<BaseStats>, dexId: number) => void;
+  onOpenUpgrade: (choice: Partial<UpgradeChoice>, pokemon: string) => void;
+  /** Back from the Upgrade page. */
+  returning: boolean;
+  onReturned: () => void;
   onFormChange: (form: string | undefined) => void;
   onSetChange: (index: number) => void;
   level: number;
@@ -392,6 +405,9 @@ const BuildResult: React.FC<BuildResultProps> = ({
   evaluated: { pokemon, details, variant, transform, form, options, chosen: current },
   onOpenBreeding,
   onOpenTraining,
+  onOpenUpgrade,
+  returning,
+  onReturned,
   onFormChange,
   onSetChange,
   level,
@@ -580,7 +596,19 @@ const BuildResult: React.FC<BuildResultProps> = ({
                 ),
             )}
             <div className="mt-4">
-              <BuildCard build={current.build} level={level} battle={battle} data={builds} onTrain={() => onOpenTraining(current.build.evs, pokemon.dexId!)} lang={lang} t={t} />
+              <BuildCard build={current.build} level={level} battle={battle} data={builds} lang={lang} t={t}>
+                <MatchSet
+                  build={current.build}
+                  dexId={pokemon.dexId!}
+                  form={transform ? null : variant}
+                  battle={battle}
+                  onUpgrade={(choice) => onOpenUpgrade(choice, pokemon.name)}
+                  onTrain={() => onOpenTraining(current.build.evs, pokemon.dexId!)}
+                  returning={returning}
+                  onReturned={onReturned}
+                  t={t}
+                />
+              </BuildCard>
             </div>
             {special && !transform && (
               <SignaturePowers

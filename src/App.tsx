@@ -59,6 +59,7 @@ import { WelcomeCard } from "./components/welcome/WelcomeCard";
 import { getPageLabels } from "./utils/pages";
 import { ScrollTopButton } from "./components/ScrollTopButton";
 import { readMoney, writeMoney } from "./utils/money";
+import { toUpgradeFilters } from "./utils/upgrade";
 import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenBiomeContext, OpenBiomeGroupContext, OpenCatchingContext, OpenHeldContext, OpenItemContext, OpenMoveContext, OpenPlaceContext } from "./utils/openItem";
 import {
   readJourney,
@@ -190,6 +191,14 @@ const App: React.FC = () => {
   useEffect(() => {
     if (!builds.shared) saveTeam(builds.team);
   }, [builds.team, builds.shared]);
+
+  // The set that led to the Upgrade page, for the way back.
+  const [upgradeOf, setUpgradeOf] = useState<string | null>(null);
+  const [backToSet, setBackToSet] = useState(false);
+  const handleBackAtSet = useCallback(() => setBackToSet(false), []);
+  useEffect(() => {
+    if (activeTab === "builds") setUpgradeOf(null);
+  }, [activeTab]);
 
   const [drops, setDrops] = useState(() => readDrops(initial));
 
@@ -732,6 +741,13 @@ const App: React.FC = () => {
               setTraining({ plan, dexId });
               handleOpenPage("training");
             }}
+            onOpenUpgrade={(choice, pokemon) => {
+              setUpgradeOf(pokemon);
+              setFilters((all) => ({ ...all, upgrade: toUpgradeFilters(choice) }));
+              handleOpenPage("upgrade");
+            }}
+            returning={backToSet}
+            onReturned={handleBackAtSet}
             lang={lang}
             t={t}
           />
@@ -853,6 +869,11 @@ const App: React.FC = () => {
           <RidePage selectedDexId={rideId} onSelect={setRideId} onOpenSpawn={handleJumpToPokemon} lang={lang} t={t} />
         ) : activeTab === "upgrade" ? (
           <UpgradePage
+            setOf={upgradeOf}
+            onBackToSet={() => {
+              setBackToSet(true);
+              handleOpenPage("builds");
+            }}
             onOpenDrops={(item) => {
               setDrops({ view: "items", item });
               handleOpenPage("drops");

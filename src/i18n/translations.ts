@@ -571,6 +571,8 @@ export interface Translations {
     notes: string[];
   };
   upgrade: {
+    /** Back to the Builds page. */
+    backToSet: (pokemon: string) => string;
     title: string;
     subtitle: string;
     goalsTitle: string;
@@ -934,7 +936,6 @@ export interface Translations {
     undoTitle: string;
     lowers: (stat: string, n: number) => string;
     resets: string;
-    trainThis: string;
     pick: string;
     usualGrowth: string;
     from: string;
@@ -1200,8 +1201,9 @@ export interface Translations {
     ability: string;
     nature: string;
     natureNeutral: string;
-    /** Link to the item that changes the nature. */
-    natureMint: (nature: string) => string;
+    fixTitle: string;
+    fixNote: string;
+    fixIv: string;
     evs: string;
     plans: Record<"fastAttack" | "bulkyAttack" | "physicalWall" | "specialWall", string>;
     statsAt: (level: number) => string;
@@ -2297,6 +2299,7 @@ const th: Translations = {
     ],
   },
   upgrade: {
+    backToSet: (pokemon) => `กลับไปที่เซ็ตของ ${pokemon}`,
     title: "อัปเกรดโปเกม่อน",
     subtitle: "ปรับตัวที่มีอยู่ให้เก่งขึ้น ดูว่าต้องใช้อะไร กี่ชิ้น และหาจากไหน",
     goalsTitle: "อยากแก้อะไร?",
@@ -2744,7 +2747,6 @@ const th: Translations = {
     undoTitle: "ใส่ผิดค่า อยากเอาออก",
     lowers: (stat, n) => `ลด ${stat} ครั้งละ ${n}`,
     resets: "ล้าง EV ทุกค่าเป็น 0",
-    trainThis: "ไปเก็บ EV ชุดนี้",
     pick: "โปเกม่อน (ไม่เลือกก็ได้)",
     usualGrowth: "ยังไม่ได้เลือกโปเกม่อน จึงใช้ค่า EXP แบบที่พบบ่อยที่สุด",
     from: "เลเวลตอนนี้",
@@ -3054,7 +3056,9 @@ const th: Translations = {
     ability: "อบิลิตี้",
     nature: "นิสัย",
     natureNeutral: "ไม่เปลี่ยนค่าพลัง",
-    natureMint: (nature) => `เปลี่ยนด้วย ${nature} Mint`,
+    fixTitle: "ตัวของคุณยังไม่ตรงเซ็ต?",
+    fixNote: "กดเรื่องที่ยังไม่ตรง ดูว่าต้องใช้อะไรแก้",
+    fixIv: "31 ทุกค่า",
     evs: "นิสัยและ EV",
     plans: {
       fastAttack: "เน้นโจมตีก่อนและแรง",
@@ -4266,6 +4270,7 @@ const en: Translations = {
     ],
   },
   upgrade: {
+    backToSet: (pokemon) => `Back to the set of ${pokemon}`,
     title: "Upgrade a Pokémon",
     subtitle: "Improve one you already have: what to use, how many, and where to get it",
     goalsTitle: "What do you want to change?",
@@ -4713,7 +4718,6 @@ const en: Translations = {
     undoTitle: "Raised the wrong stat?",
     lowers: (stat, n) => `Lowers ${stat} by ${n} each`,
     resets: "Sets all EVs to 0",
-    trainThis: "Train these EVs",
     pick: "Pokémon (optional)",
     usualGrowth: "No Pokémon picked, so this uses the most common EXP curve",
     from: "Level now",
@@ -5009,7 +5013,9 @@ const en: Translations = {
     ability: "Ability",
     nature: "Nature",
     natureNeutral: "no stat change",
-    natureMint: (nature) => `Change it with ${/^[AEIOU]/.test(nature) ? "an" : "a"} ${nature} Mint`,
+    fixTitle: "Yours does not match this set?",
+    fixNote: "Pick what is different to see how to change it",
+    fixIv: "All 31",
     evs: "Nature & EVs",
     plans: {
       fastAttack: "Hit first and hard",
