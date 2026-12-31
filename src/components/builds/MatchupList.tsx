@@ -141,7 +141,7 @@ export const MatchupList: React.FC<MatchupListProps> = ({
               >
                 <BigSprite src={mon.sprite} className="h-14 w-14 shrink-0 sm:h-16 sm:w-16" />
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold text-white">
+                  <span className="block text-sm font-semibold text-white [overflow-wrap:anywhere]">
                     {mon.species}{' '}
                     <span className="text-xs font-normal text-slate-400">Lv.{mon.level}</span>
                   </span>

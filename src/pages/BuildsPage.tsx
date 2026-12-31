@@ -1,16 +1,18 @@
 import React, { useMemo, useState } from 'react';
 import { Egg } from 'lucide-react';
-import type { BaseStats, BattleData, BreedingSelection, BuildsData, Language, PokemonDetailForm, PokemonDetails, SpawnEntry, SpecialForm, TrainerEntry, TrainerMode, TrainersDataset } from '../types';
+import type { BaseStats, BattleData, BreedingSelection, BuildsData, Language, PokemonDetailForm, PokemonDetails, SpawnEntry, SpecialForm, TrainerEntry, TrainersDataset } from '../types';
 import { BigSprite } from '../components/BigSprite';
 import { ExampleCards } from '../components/pokemon/ExampleCards';
 import type { Translations } from '../i18n/translations';
 import { BuildCard } from '../components/builds/BuildCard';
+import { OpponentPicker } from '../components/builds/OpponentPicker';
 import { MatchupList } from '../components/builds/MatchupList';
 import { PokemonPicker } from '../components/builds/PokemonPicker';
 import { SignaturePowers } from '../components/builds/SignaturePowers';
 import { Suggestions } from '../components/builds/Suggestions';
-import { TeamBar } from '../components/builds/TeamBar';
+import { StepNumber, TeamBar } from '../components/builds/TeamBar';
 import { TeamTypesCard } from '../components/builds/TeamTypesCard';
+import { TYPE_LOOKS } from '../components/cardLooks';
 import { FilterSelect } from '../components/FilterSelect';
 import { TypeBadge } from '../components/TypeBadge';
 import { toSetId, type Build, type Matchup } from '../utils/buildAdvisor';
@@ -40,7 +42,6 @@ interface BuildsPageProps {
 
 const DEFAULT_LEVEL = 50;
 const EXAMPLES = [445, 448, 94, 6, 658, 149];
-const REGIONS = ['kanto', 'johto', 'hoenn', 'sinnoh'];
 const PICKER_ID = 'builds-pokemon';
 /** More forms than this (Arceus, Silvally) go in a dropdown instead of buttons. */
 const MAX_FORM_BUTTONS = 8;
@@ -67,8 +68,6 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
     [trainersData, selection.trainerId],
   );
   const foes = useMemo(() => trainer && getFoes(trainer.team, selection.foeForms), [trainer, selection.foeForms]);
-  const [chosenMode, setMode] = useState<TrainerMode>('default');
-  const mode = trainer?.mode ?? chosenMode;
   const [levelMovesOnly, setLevelMovesOnly] = useState(false);
   const { team, guest } = selection;
 
@@ -77,32 +76,8 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
   // Text while typing, so the box can be emptied.
   const [levelText, setLevelText] = useState<string | null>(null);
 
-  const modes: { value: TrainerMode; label: string }[] = [
-    { value: 'default', label: t.modeDefault },
-    { value: 'tough-gyms', label: t.modeToughGyms },
-    { value: 'hell-mode', label: t.modeHellMode },
-    { value: 'tough-triples', label: t.modeToughTriples },
-    { value: 'hell-mode-triples', label: t.modeHellModeTriples },
-  ];
-  const trainerOptions = REGIONS.flatMap((region) =>
-    (trainersData[mode] ?? [])
-      .filter((tr) => tr.region === region && tr.team.length > 0)
-      .sort((a, b) => a.order - b.order)
-      .map((tr) => ({
-        value: tr.id,
-        label: `${tr.name} (Lv.${Math.max(...tr.team.map((m) => m.level))})`,
-        group: region[0].toUpperCase() + region.slice(1),
-      })),
-  );
   // Which set is best depends on the opponent, its forms and the level, so picked sets are dropped when those change.
   const withBestSets = team.map(({ dexId, form }) => ({ dexId, form }));
-  const changeMode = (next: TrainerMode) => {
-    setMode(next);
-    if (!trainer) return;
-    // Same trainer in the other mode, if there is one.
-    const same = (trainersData[next] ?? []).find((tr) => tr.region === trainer.region && tr.order === trainer.order);
-    onChange({ ...selection, team: withBestSets, trainerId: same?.id, foeForms: undefined, level: undefined });
-  };
   const changeFoeForms = (foeForms: BuildsSelection['foeForms']) => onChange({ ...selection, team: withBestSets, foeForms });
 
   const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId, s])), [spawns]);
@@ -207,70 +182,8 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       <PageHeader title={t.builds.title} subtitle={t.builds.subtitle} />
 
-      <Panel raised className="mb-4">
-        <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-[minmax(0,2fr)_6rem_minmax(0,1.3fr)_minmax(0,2fr)]">
-          <PokemonPicker
-            spawns={spawns}
-            label={shown && !guest ? t.builds.pickForSlot(memberIndex! + 1) : t.builds.pickForTeam}
-            selected={shown && !guest ? byDex.get(shown.dexId) : undefined}
-            onSelect={pick}
-            t={t}
-          />
-          <div>
-            <label htmlFor="builds-level" className="mb-1 block text-[12px] font-medium text-slate-400">
-              {t.builds.level}
-            </label>
-            <input
-              id="builds-level"
-              type="number"
-              inputMode="numeric"
-              min={1}
-              max={100}
-              value={levelText ?? level}
-              onFocus={(e) => e.target.select()}
-              onChange={(e) => {
-                setLevelText(e.target.value);
-                const value = Math.round(Number(e.target.value));
-                if (e.target.value && value >= 1 && value <= 100) onChange({ ...selection, team: withBestSets, level: value });
-              }}
-              onBlur={() => setLevelText(null)}
-              className="w-full rounded-xl border border-slate-700/80 bg-slate-950/90 px-3 py-2 text-sm text-white outline-none focus:border-teal-500"
-            />
-          </div>
-          <FilterSelect
-            id="builds-mode"
-            label={t.builds.mode}
-            value={mode}
-            onChange={(v) => changeMode(v as TrainerMode)}
-            options={modes}
-            accent="teal"
-          />
-          <FilterSelect
-            id="builds-trainer"
-            label={t.builds.opponent}
-            value={trainer?.id ?? ''}
-            onChange={(id) => {
-              setMode(mode);
-              onChange({ ...selection, team: withBestSets, trainerId: id || undefined, foeForms: undefined, level: undefined });
-            }}
-            options={trainerOptions}
-            allLabel={t.builds.noOpponent}
-            accent="teal"
-          />
-        </div>
-        <label className="mt-3 inline-flex cursor-pointer items-center gap-2 text-xs text-slate-300">
-          <input
-            type="checkbox"
-            checked={levelMovesOnly}
-            onChange={(e) => setLevelMovesOnly(e.target.checked)}
-            className="h-4 w-4 accent-teal-500"
-          />
-          {t.builds.levelMovesOnly}
-        </label>
-      </Panel>
-
       <TeamBar
-        team={team.map((m) => ({ name: nameOf(m), sprite: spriteOf(m) }))}
+        team={team.map((m) => ({ name: nameOf(m), sprite: spriteOf(m), type: byDex.get(m.dexId)?.types[0] }))}
         slot={slot}
         onSlot={openSlot}
         onRemove={removeAt}
@@ -283,7 +196,15 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
         onBackToMine={() => onChange({ ...selection, team: loadTeam(), slot: null, guest: undefined, shared: false })}
         onKeepShared={() => onChange({ ...selection, shared: false })}
         t={t}
-      />
+      >
+        <PokemonPicker
+          spawns={spawns}
+          label={shown && !guest ? t.builds.pickForSlot(memberIndex! + 1) : t.builds.pickForTeam}
+          selected={shown && !guest ? byDex.get(shown.dexId) : undefined}
+          onSelect={pick}
+          t={t}
+        />
+      </TeamBar>
 
       {guest && (
         <div className="mb-4 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4">
@@ -310,6 +231,46 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
           </div>
         </div>
       )}
+
+      <Panel as="section" aria-labelledby="builds-opponent" raised className="mb-4">
+        <h2 id="builds-opponent" className="mb-3 flex items-center gap-2.5 text-base font-extrabold text-white">
+          <StepNumber n={2} />
+          {t.builds.opponent}
+        </h2>
+        <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+          <OpponentPicker
+            trainersData={trainersData}
+            trainer={trainer}
+            onChange={(trainerId) => onChange({ ...selection, team: withBestSets, trainerId, foeForms: undefined, level: undefined })}
+            t={t}
+          />
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <label htmlFor="builds-level" className="flex items-center gap-2 text-sm font-semibold text-slate-200">
+              {t.builds.level}
+              <input
+                id="builds-level"
+                type="number"
+                inputMode="numeric"
+                min={1}
+                max={100}
+                value={levelText ?? level}
+                onFocus={(e) => e.target.select()}
+                onChange={(e) => {
+                  setLevelText(e.target.value);
+                  const value = Math.round(Number(e.target.value));
+                  if (e.target.value && value >= 1 && value <= 100) onChange({ ...selection, team: withBestSets, level: value });
+                }}
+                onBlur={() => setLevelText(null)}
+                className="min-h-11 w-20 rounded-xl border border-slate-700/80 bg-slate-950/90 px-3 text-center text-base font-extrabold text-white outline-none focus:border-teal-500"
+              />
+            </label>
+            <label className="inline-flex min-h-11 max-w-64 cursor-pointer items-center gap-2 text-xs text-slate-300">
+              <input type="checkbox" checked={levelMovesOnly} onChange={(e) => setLevelMovesOnly(e.target.checked)} className="h-5 w-5 shrink-0 accent-teal-500" />
+              {t.builds.levelMovesOnly}
+            </label>
+          </div>
+        </div>
+      </Panel>
 
       {failed ? (
         <LoadError onRetry={retry} t={t} />
@@ -461,6 +422,8 @@ const BuildResult: React.FC<BuildResultProps> = ({
     })),
   ];
   const transformFrom = transform?.base?.baseStats ?? variant.baseStats;
+  const look = TYPE_LOOKS[form.types[0] ?? 'normal'];
+  const Mark = look.icon;
   const roleName = (role: string | null) => (role ? t.builds.roles[role] ?? role : t.builds.customRole);
   // Eevee can become several Pokémon, so its buttons name the evolution too.
   const finalName = (id: string) =>
@@ -495,18 +458,21 @@ const BuildResult: React.FC<BuildResultProps> = ({
 
   return (
     <div className="flex flex-col gap-4">
-      <Panel as="article" raised className="sm:p-5">
-        <div className="mb-4 flex flex-wrap items-center gap-4">
-          <div className="shrink-0 rounded-xl border border-slate-800 bg-slate-950/70 p-1">
+      <Panel as="article" raised border={`border-2 ${look.frame}`} className="overflow-hidden sm:p-5">
+        <div className={`relative -mx-4 -mt-4 mb-4 flex flex-wrap items-center gap-4 overflow-hidden bg-gradient-to-r p-3 sm:-mx-5 sm:-mt-5 sm:p-4 ${look.band}`}>
+          <Mark aria-hidden className={`pointer-events-none absolute -bottom-8 -right-6 h-36 w-36 opacity-15 ${look.mark}`} />
+          <div className="relative shrink-0 rounded-xl bg-slate-950/50 p-1.5">
             <BigSprite src={form.sprite ?? pokemon.sprite} className="h-24 w-24 sm:h-28 sm:w-28" />
           </div>
-          <div className="min-w-0 flex-1">
-            <h2 className="text-xl font-extrabold text-white">
-              {pokemon.name} <span className="text-sm font-semibold text-slate-400">Lv.{level}</span>
+          <div className="relative min-w-0 flex-1 basis-36">
+            <h2 className="text-xl font-extrabold text-white sm:text-2xl">
+              {pokemon.name} <span className="text-sm font-semibold text-slate-100">Lv. {level}</span>
             </h2>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {form.types.map((type) => (
-                <TypeBadge key={type} type={type} label={t.typeNames[type]} />
+                <span key={type} className="inline-flex rounded-md bg-slate-950/70">
+                  <TypeBadge type={type} label={t.typeNames[type]} />
+                </span>
               ))}
             </div>
           </div>
@@ -514,14 +480,14 @@ const BuildResult: React.FC<BuildResultProps> = ({
             <button
               type="button"
               onClick={() => breed(current.build)}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-orange-400/50 bg-orange-400/15 px-3 text-xs font-semibold text-orange-100 hover:bg-orange-400/25 cursor-pointer"
+              className="relative inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-orange-300/60 bg-slate-950/70 px-3 text-xs font-semibold text-orange-100 hover:bg-slate-950 cursor-pointer"
             >
               <Egg className="h-3.5 w-3.5" />
               {t.breeding.openSet}
             </button>
           )}
           {choices.length > MAX_FORM_BUTTONS && (
-            <div className="w-full sm:w-52">
+            <div className="relative w-full sm:w-52">
               <FilterSelect
                 id="builds-form"
                 label={t.builds.form}

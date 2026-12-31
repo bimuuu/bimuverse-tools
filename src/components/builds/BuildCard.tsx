@@ -1,5 +1,5 @@
 import React from 'react';
-import { Dumbbell } from 'lucide-react';
+import { ChevronDown, Dumbbell } from 'lucide-react';
 import type { BaseStats, BattleData, BuildsData, Language } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import type { Build, PlannedMove } from '../../utils/buildAdvisor';
@@ -106,9 +106,16 @@ export const BuildCard: React.FC<BuildCardProps> = ({ build, level, battle, data
           <Section title={t.builds.items}>
             <ul className="flex flex-col gap-2">
               {itemRow(mainItem, true)}
-              {otherItems.length > 0 && <li className="text-xs text-slate-400">{t.builds.otherItems}</li>}
-              {otherItems.map((id) => itemRow(id, false))}
             </ul>
+            {otherItems.length > 0 && (
+              <details className="group mt-2">
+                <summary className="inline-flex min-h-10 cursor-pointer list-none items-center gap-1.5 text-sm font-semibold text-slate-200 hover:text-white [&::-webkit-details-marker]:hidden">
+                  {t.builds.otherItems} ({otherItems.length})
+                  <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
+                </summary>
+                <ul className="mt-1 flex flex-col gap-2">{otherItems.map((id) => itemRow(id, false))}</ul>
+              </details>
+            )}
           </Section>
         )}
 

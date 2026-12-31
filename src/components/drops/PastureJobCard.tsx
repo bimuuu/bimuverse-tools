@@ -1,11 +1,12 @@
 import React from 'react';
+import { Tractor } from 'lucide-react';
 import type { DropsData, Language, PokemonType } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { formatBattleTermName } from '../../utils/battleTerms';
 import { formatChance, type JobGroup } from '../../utils/drops';
 import { ItemIcon } from '../items/ItemIcon';
 import { TypeBadge } from '../TypeBadge';
-import { Panel } from '../Panel';
+import { AREA_LOOKS, TYPE_LOOKS } from '../cardLooks';
 
 /** One thing a Pokémon can do in a pasture: what, who, how often. */
 export const PastureJobCard: React.FC<{
@@ -16,6 +17,8 @@ export const PastureJobCard: React.FC<{
   t: Translations;
 }> = ({ group: { text, jobs }, data, onTypeClick, lang, t }) => {
   const { needs, inWater } = jobs[0];
+  const look = needs.types ? TYPE_LOOKS[needs.types[0]] : { ...AREA_LOOKS.plains, icon: Tractor };
+  const Icon = look.icon;
   const cooldown = Math.max(...jobs.map((j) => j.cooldown ?? 0));
   const loot = jobs.flatMap((j) => j.loot ?? []);
   const names =
@@ -25,8 +28,13 @@ export const PastureJobCard: React.FC<{
   const label = needs.moves ? t.drops.needsMove(needs.moves.length) : needs.abilities ? t.drops.needsAbility : needs.species ? t.drops.needsSpecies : t.drops.needsType;
 
   return (
-    <Panel as="article" className="flex flex-col gap-2 text-sm">
-      <h3 className="font-bold text-white">{text.text[lang].name}</h3>
+    <article className={`flex flex-col gap-2 overflow-hidden rounded-2xl border-2 bg-slate-900 p-3 text-sm shadow-lg ${look.frame}`}>
+      <h3 className={`relative -mx-3 -mt-3 mb-1 flex min-h-14 items-center gap-2.5 overflow-hidden bg-gradient-to-r px-3 py-2 text-base font-extrabold leading-tight text-white ${look.band}`}>
+        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-950 ${look.tile}`}>
+          <Icon className="h-5 w-5" />
+        </span>
+        {text.text[lang].name}
+      </h3>
       {/* Room for two lines, so the rows below line up across cards. */}
       <p className="min-h-[2lh] leading-relaxed text-slate-300">{text.text[lang].does}</p>
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 border-t border-slate-800/70 pt-2.5 text-xs">
@@ -55,6 +63,6 @@ export const PastureJobCard: React.FC<{
           </ul>
         </details>
       )}
-    </Panel>
+    </article>
   );
 };

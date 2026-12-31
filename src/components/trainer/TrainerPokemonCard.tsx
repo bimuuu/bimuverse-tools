@@ -1,7 +1,9 @@
 import React from 'react';
-import { Package, Sparkles, GitBranch } from 'lucide-react';
+import { GitBranch } from 'lucide-react';
 import type { EvolutionNode, Language, PokemonType, TrainerPokemon, ZMoveOption } from '../../types';
 import { BigSprite } from '../BigSprite';
+import { TYPE_LOOKS } from '../cardLooks';
+import { ItemIcon } from '../items/ItemIcon';
 import type { Translations } from '../../i18n/translations';
 import { getDefensiveWeaknesses } from '../../utils/typeEffectiveness';
 import { getBaseStatTotal } from '../../utils/statSummary';
@@ -53,6 +55,10 @@ interface TrainerPokemonCardProps {
   onSelectForm: (formIndex: number) => void;
   /** True when anyone in the team has a form, so every card keeps the row and stays aligned. */
   showFormRow: boolean;
+  /** Stats and evolution line, for the whole team at once. */
+  showDetails: boolean;
+  /** True when any card has something in the last row. */
+  showDetailRow: boolean;
   evolutionChain: EvolutionNode | null;
   onJumpToPokemon: (name: string) => void;
   onOpenEvolution: (dexId: number) => void;
@@ -71,12 +77,16 @@ const STAT_BARS: { key: keyof NonNullable<TrainerPokemon['baseStats']>; color: s
 ];
 
 const MAX_STAT = 220;
+/** Written out so that the styles exist. */
+const ROW_SPANS: Record<number, string> = { 4: 'md:row-span-4', 5: 'md:row-span-5', 6: 'md:row-span-6' };
 
 export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
   mon: baseMon,
   selectedForm,
   onSelectForm,
   showFormRow,
+  showDetails,
+  showDetailRow,
   evolutionChain,
   onJumpToPokemon,
   onOpenEvolution,
@@ -99,159 +109,109 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
     : [];
   const currentSlug = toSpeciesSlug(mon.species);
 
-  return (
-    // Subgrid: each section shares its row with the card beside it, so sections line up
-    // whatever their height. The row span must equal the number of sections below.
-    <article
-      className={`flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/80 p-4 transition-colors hover:border-slate-700 md:grid md:grid-cols-1 md:grid-rows-subgrid ${
-        showFormRow ? 'md:row-span-7' : 'md:row-span-6'
-      }`}
-    >
-      {/* Header: Sprite, Name, Level, Types */}
-      <div className="flex items-start gap-3">
-        <div className="shrink-0 rounded-xl border border-slate-800 bg-slate-950/75 p-1.5">
-          <BigSprite src={mon.sprite} className="h-20 w-20 sm:h-24 sm:w-24" />
-        </div>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-              <h4 className="truncate text-sm font-bold text-white">{mon.species}</h4>
-              {categories.map((cat) => (
-                <CategoryPill key={cat} category={cat} t={t} />
-              ))}
-            </div>
-            <span className="shrink-0 rounded-md bg-slate-800 px-1.5 py-0.5 text-[12px] font-bold text-slate-300">
-              {t.levelLabel} {mon.level}
-            </span>
-          </div>
+  const look = TYPE_LOOKS[mon.types[0] ?? 'normal'];
+  const Mark = look.icon;
+  const showStats = Boolean(mon.baseStats && (showDetails || activeForm));
 
+  return (
+    // Subgrid: each section shares its row with the cards beside it, so sections line up
+    // whatever their height. The row span must equal the number of sections below.
+    <article className={`flex flex-col gap-3 rounded-2xl border-2 bg-slate-900 pb-3 shadow-lg md:grid md:grid-cols-1 md:grid-rows-subgrid ${look.frame} ${ROW_SPANS[4 + Number(showFormRow) + Number(showDetailRow)]}`}>
+      <div className={`relative flex items-center gap-3 overflow-hidden rounded-t-[14px] bg-gradient-to-r p-3 ${look.band}`}>
+        <Mark aria-hidden className={`absolute -bottom-6 -right-4 h-28 w-28 opacity-15 ${look.mark}`} />
+        <div className="relative shrink-0 rounded-xl bg-slate-950/50 p-1.5">
+          <BigSprite src={mon.sprite} className="h-20 w-20" />
+        </div>
+        <div className="relative min-w-0 flex-1">
+          <div className="flex items-start justify-between gap-2">
+            <h4 className="min-w-0 break-words text-lg font-extrabold leading-tight text-white">{mon.species}</h4>
+            <span className="shrink-0 rounded-lg bg-slate-950/70 px-2 py-0.5 text-sm font-extrabold text-white">Lv. {mon.level}</span>
+          </div>
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
             {mon.types.map((type) => (
-              <TypeBadge key={type} type={type} label={t.typeNames[type]} />
-            ))}
-            {mon.role && (
-              <span className="rounded-md border border-slate-700/70 bg-slate-800/60 px-1.5 py-0.5 text-[12px] font-medium text-slate-300">
-                {t.trainerRoleLabels[mon.role] || mon.role}
+              <span key={type} className="inline-flex rounded-md bg-slate-950/70">
+                <TypeBadge type={type} label={t.typeNames[type]} />
               </span>
-            )}
+            ))}
+            {categories.map((cat) => (
+              <CategoryPill key={cat} category={cat} t={t} />
+            ))}
           </div>
         </div>
       </div>
 
       {/* Battle form switcher (Mega / Dynamax / Tera / Z-Move) */}
-      {showFormRow && forms.length === 0 && (
-        <div className="flex min-h-10 sm:min-h-8 items-center rounded-md border border-dashed border-slate-800 px-2.5 text-[12px] text-slate-400">
-          {t.noBattleForm}
+      {showFormRow && (
+        <div className="px-3">
+          {forms.length > 0 ? (
+            <FormSwitcher forms={forms} selected={selectedForm} onSelect={onSelectForm} owner={mon.species} t={t} />
+          ) : (
+            <p className="flex min-h-10 items-center text-xs text-slate-400 sm:min-h-8">{t.noBattleForm}</p>
+          )}
         </div>
       )}
-      {forms.length > 0 && <FormSwitcher forms={forms} selected={selectedForm} onSelect={onSelectForm} t={t} />}
 
-      {/* Compact Evolution Line (always rendered for consistent card alignment) */}
-      <div className="flex min-h-[30px] flex-wrap items-center gap-1 rounded-lg border border-slate-800/70 bg-slate-950/50 px-2.5 py-1.5 text-[12px]">
-        {compactPath.length > 1 ? (
-          <>
-            <button
-              type="button"
-              onClick={() => onOpenEvolution(compactPath[0].dexId!)}
-              title={t.evolution.open}
-              className="mr-0.5 inline-flex items-center gap-1 font-medium text-emerald-300 underline decoration-dotted underline-offset-2 hover:text-emerald-200 cursor-pointer"
-            >
-              <GitBranch className="h-3 w-3 shrink-0" />
-              {t.evolutionLineLabel}:
-            </button>
-            {compactPath.map((node, idx) => {
-              const isCurrent = node.slug === currentSlug || node.slug === currentSlug.split('-')[0];
-              return (
-                <React.Fragment key={`evo-${node.slug}`}>
-                  {idx > 0 && <span className="text-slate-600">→</span>}
-                  <button
-                    type="button"
-                    onClick={() => onJumpToPokemon(node.name)}
-                    title={t.clickToFindPokemon}
-                    className={`transition-colors cursor-pointer hover:underline ${
-                      isCurrent
-                        ? 'font-bold text-emerald-300'
-                        : 'text-slate-300 hover:text-sky-300'
-                    }`}
-                  >
-                    {node.name}
-                  </button>
-                </React.Fragment>
-              );
-            })}
-          </>
-        ) : (
-          <>
-            <GitBranch className="h-3 w-3 shrink-0 text-slate-600 mr-0.5" />
-            <span className="text-slate-400">{t.noEvolutionShort}</span>
-          </>
-        )}
-      </div>
-
-      {/* Held Item & Ability */}
-      <div className="grid grid-cols-2 gap-2 text-xs">
-        <div className="rounded-lg border border-slate-800/80 bg-slate-950/50 px-2.5 py-1.5 transition-colors hover:border-amber-500/40">
-          <div className="flex items-center gap-1 text-[12px] font-semibold uppercase tracking-wider text-slate-400">
-            <Package className="h-3 w-3" />
-            <span>{t.itemLabel}</span>
-          </div>
-          {mon.item ? (
-            <BattleTermTooltip kind="item" name={mon.item} lang={lang} align="left">
-              <div className="truncate font-medium text-amber-200 mt-0.5 underline decoration-dotted decoration-amber-400/40 underline-offset-2">
-                {mon.item}
-              </div>
-            </BattleTermTooltip>
-          ) : (
-            <div className="truncate font-medium text-amber-200 mt-0.5">—</div>
-          )}
-        </div>
-        <div className="rounded-lg border border-slate-800/80 bg-slate-950/50 px-2.5 py-1.5 transition-colors hover:border-sky-500/40">
-          <div className="flex items-center gap-1 text-[12px] font-semibold uppercase tracking-wider text-slate-400">
-            <Sparkles className="h-3 w-3" />
-            <span>{t.abilityLabel}</span>
-          </div>
-          {mon.ability ? (
-            <BattleTermTooltip kind="ability" name={mon.ability} lang={lang} align="right">
-              <div className="truncate font-medium text-sky-200 mt-0.5 underline decoration-dotted decoration-sky-400/40 underline-offset-2">
-                {formatBattleTermName('ability', mon.ability)}
-              </div>
-            </BattleTermTooltip>
-          ) : (
-            <div className="truncate font-medium text-sky-200 mt-0.5">—</div>
-          )}
+      {/* What beats it comes first: that is what visitors look for. */}
+      <div className="px-3">
+        <h5 className="mb-1.5 text-xs font-bold text-rose-200">{t.weakToLabel}</h5>
+        <div className="flex flex-wrap gap-1.5">
+          {weaknesses.map((w) => (
+            <TypeBadge key={w.type} type={w.type} label={t.typeNames[w.type]} multiplier={w.multiplier === 4 ? 4 : undefined} onClick={onWeaknessTypeClick} title={t.clickTypeHint} />
+          ))}
+          {weaknesses.length === 0 && '—'}
         </div>
       </div>
 
-      {/* 4 Moves */}
-      <div>
-        <div className="mb-1 text-[12px] font-semibold uppercase tracking-wider text-slate-400">
-          {t.movesLabel}
-        </div>
+      <div className="px-3">
+        <h5 className="mb-1.5 text-xs font-bold text-slate-300">{t.movesLabel}</h5>
         <div className="grid grid-cols-2 gap-1.5">
           {mon.moves.map((move, idx) => {
             const moveType = getMoveType(move);
-            const dotColor = moveType ? TYPE_DOT_COLORS[moveType] : 'bg-slate-600';
             return (
-              <BattleTermTooltip
-                key={`${move}-${idx}`}
-                kind="move"
-                name={move}
-                lang={lang}
-                align={idx % 2 === 1 ? 'right' : 'left'}
-              >
-                <div className="flex items-center gap-1.5 rounded-md border border-slate-800 bg-slate-950/60 px-2 py-1 text-xs font-medium text-slate-200 transition-colors hover:border-slate-600 hover:bg-slate-900">
-                  <span
-                    className={`h-2 w-2 shrink-0 rounded-full ${dotColor}`}
-                    aria-hidden="true"
-                  />
-                  <span className="truncate">{formatBattleTermName('move', move)}</span>
+              <BattleTermTooltip key={`${move}-${idx}`} kind="move" name={move} lang={lang} align={idx % 2 === 1 ? 'right' : 'left'}>
+                <div className="flex min-h-9 items-center gap-2 rounded-lg bg-slate-800/80 px-2 py-1 text-xs font-semibold text-slate-100 transition-colors hover:bg-slate-700">
+                  <span className={`h-3 w-3 shrink-0 rounded-full ${moveType ? TYPE_DOT_COLORS[moveType] : 'bg-slate-600'}`} aria-hidden="true" />
+                  <span className="min-w-0 break-words leading-tight">{formatBattleTermName('move', move)}</span>
                 </div>
               </BattleTermTooltip>
             );
           })}
         </div>
+      </div>
+
+      <div className="grid grid-cols-2 gap-1.5 px-3">
+        <div className="min-w-0">
+          <h5 className="mb-1.5 text-xs font-bold text-slate-300">{t.itemLabel}</h5>
+          {mon.item ? (
+            <BattleTermTooltip kind="item" name={mon.item} lang={lang} align="left">
+              <div className="flex min-h-10 items-center gap-1.5 rounded-lg bg-slate-800/80 px-2 py-1 text-xs font-semibold leading-tight text-amber-200 transition-colors hover:bg-slate-700">
+                <ItemIcon id={mon.item} className="h-7 w-7" />
+                <span className="min-w-0 break-words">{mon.item}</span>
+              </div>
+            </BattleTermTooltip>
+          ) : (
+            <div className="flex min-h-10 items-center rounded-lg bg-slate-800/40 px-2 text-xs text-slate-400">{t.noHeldItem}</div>
+          )}
+        </div>
+        <div className="min-w-0">
+          <h5 className="mb-1.5 text-xs font-bold text-slate-300">{t.abilityLabel}</h5>
+          {mon.ability ? (
+            <BattleTermTooltip kind="ability" name={mon.ability} lang={lang} align="right">
+              <div className="flex min-h-10 items-center rounded-lg bg-slate-800/80 px-2 py-1 text-xs font-semibold leading-tight text-sky-200 transition-colors hover:bg-slate-700">
+                <span className="min-w-0 break-words">{formatBattleTermName('ability', mon.ability)}</span>
+              </div>
+            </BattleTermTooltip>
+          ) : (
+            <div className="flex min-h-10 items-center rounded-lg bg-slate-800/40 px-2 text-xs text-slate-400">—</div>
+          )}
+        </div>
+      </div>
+
+      {/* Stats, evolution line and what the chosen form changes */}
+      {showDetailRow && (
+        <div className="flex flex-col gap-2.5 px-3">
         {activeForm?.zMoves && (
-          <div className="mt-2 flex flex-col gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/5 p-2 text-[12px]">
+          <div className="flex flex-col gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/5 p-2 text-[12px]">
             {activeForm.zMoves.map((z) => (
               <div key={z.slot}>
                 <div className="flex flex-wrap items-center gap-x-1.5 text-slate-400">
@@ -280,30 +240,21 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
             <div className="text-[12px] text-slate-400">{t.zMoveNote}</div>
           </div>
         )}
-      </div>
-
-      {/* Compact Base Stats */}
-      {!mon.baseStats && <div className="text-[12px] text-slate-400">{t.noStatData}</div>}
-      {mon.baseStats && (
-        <div className="rounded-lg border border-slate-800/60 bg-slate-950/40 p-2">
-          <div className="mb-1 flex flex-wrap items-center justify-between gap-1 text-[12px] font-semibold uppercase tracking-wider text-slate-400">
-            <span className="flex items-center gap-1.5">
-              <span>{t.baseStatsLabel}</span>
-              <span className="normal-case rounded bg-slate-800/90 px-1.5 py-0.5 font-mono text-[12px] font-bold text-slate-200">
-                {t.statLabels.bst} {getBaseStatTotal(mon.baseStats)}
-                {bstDelta !== 0 && (
-                  <span className={bstDelta > 0 ? 'text-emerald-400' : 'text-rose-400'}>
-                    {' '}({formatDelta(bstDelta)})
+          {showDetails && !mon.baseStats && <div className="text-[12px] text-slate-400">{t.noStatData}</div>}
+          {showStats && (
+            <div className="border-t border-slate-800 pt-2.5">
+              <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs font-bold text-slate-300">
+                <span>
+                  {t.baseStatsLabel} <span className="tabular-nums text-white">{getBaseStatTotal(mon.baseStats!)}</span>
+                  {bstDelta !== 0 && <span className={bstDelta > 0 ? 'text-emerald-400' : 'text-rose-400'}> ({formatDelta(bstDelta)})</span>}
+                </span>
+                {mon.nature && (
+                  <span className="font-medium text-slate-400">
+                    {t.natureLabel}: {mon.nature}
+                    {mon.role && ` · ${t.trainerRoleLabels[mon.role] || mon.role}`}
                   </span>
                 )}
-              </span>
-            </span>
-            {mon.nature && (
-              <span className="normal-case text-slate-400">
-                {t.natureLabel}: {mon.nature}
-              </span>
-            )}
-          </div>
+              </div>
           <div
             className="grid grid-cols-2 gap-x-3 gap-y-1"
           >
@@ -355,28 +306,50 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
               {t.teraNote}
             </div>
           )}
-        </div>
-      )}
-
-      {/* Weaknesses (Cross-link to Page 1) */}
-      {weaknesses.length === 0 && <div />}
-      {weaknesses.length > 0 && (
-        <div className="border-t border-slate-800/80 pt-2.5">
-          <div className="mb-1.5 text-[12px] font-semibold uppercase tracking-wider text-rose-400/90">
-            {t.weakToLabel}
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {weaknesses.map((w) => (
-              <TypeBadge
-                key={w.type}
-                type={w.type}
-                label={t.typeNames[w.type]}
-                multiplier={w.multiplier}
-                onClick={onWeaknessTypeClick}
-                title={t.clickTypeHint}
-              />
-            ))}
-          </div>
+            </div>
+          )}
+          {showDetails && (
+            <div className="flex flex-wrap items-center gap-1 text-[12px]">
+        {compactPath.length > 1 ? (
+          <>
+            <button
+              type="button"
+              onClick={() => onOpenEvolution(compactPath[0].dexId!)}
+              title={t.evolution.open}
+              className="mr-0.5 inline-flex items-center gap-1 font-medium text-emerald-300 underline decoration-dotted underline-offset-2 hover:text-emerald-200 cursor-pointer"
+            >
+              <GitBranch className="h-3 w-3 shrink-0" />
+              {t.evolutionLineLabel}:
+            </button>
+            {compactPath.map((node, idx) => {
+              const isCurrent = node.slug === currentSlug || node.slug === currentSlug.split('-')[0];
+              return (
+                <React.Fragment key={`evo-${node.slug}`}>
+                  {idx > 0 && <span className="text-slate-600">→</span>}
+                  <button
+                    type="button"
+                    onClick={() => onJumpToPokemon(node.name)}
+                    title={t.clickToFindPokemon}
+                    className={`transition-colors cursor-pointer hover:underline ${
+                      isCurrent
+                        ? 'font-bold text-emerald-300'
+                        : 'text-slate-300 hover:text-sky-300'
+                    }`}
+                  >
+                    {node.name}
+                  </button>
+                </React.Fragment>
+              );
+            })}
+          </>
+        ) : (
+          <>
+            <GitBranch className="h-3 w-3 shrink-0 text-slate-600 mr-0.5" />
+            <span className="text-slate-400">{t.noEvolutionShort}</span>
+          </>
+        )}
+            </div>
+          )}
         </div>
       )}
     </article>

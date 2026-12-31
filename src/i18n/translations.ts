@@ -158,12 +158,17 @@ export interface Translations {
   roleGym: string;
   roleEliteFour: string;
   roleChampion: string;
-  trainerListTitle: string;
+  previousTrainer: string;
+  nextTrainer: string;
+  weakOf: (weak: number, total: number) => string;
+  upToLevel: (level: number) => string;
+  teamOf: (name: string) => string;
+  showTeamDetails: string;
+  noHeldItem: string;
   selectTrainer: string;
   teamWeaknessTitle: string;
   teamWeaknessHint: string;
   weakToLabel: string;
-  quadWeakBadge: string;
   clickTypeHint: string;
   itemLabel: string;
   abilityLabel: string;
@@ -312,9 +317,7 @@ export interface Translations {
     noItems: string;
     noItemsHint: string;
     best: string;
-    sources: (n: number) => string;
-    defeatOnly: string;
-    jobOnly: string;
+    moreSources: (n: number) => string;
     item: string;
     perHour: string;
     pieces: (n: string) => string;
@@ -1031,9 +1034,11 @@ export interface Translations {
     reasonStats: string;
     level: string;
     form: string;
-    mode: string;
     opponent: string;
     noOpponent: string;
+    pickOpponent: string;
+    changeOpponent: string;
+    clearOpponent: string;
     levelMovesOnly: string;
     none: string;
     noneHint: string;
@@ -1671,12 +1676,17 @@ const th: Translations = {
   roleGym: "Gym Leader",
   roleEliteFour: "Elite Four",
   roleChampion: "Champion",
-  trainerListTitle: "ลำดับการต่อสู้",
+  previousTrainer: "คนก่อนหน้า",
+  nextTrainer: "คนถัดไป",
+  weakOf: (weak, total) => `แพ้ ${weak} จาก ${total} ตัว`,
+  upToLevel: (level) => `สูงสุด Lv.\u00a0${level}`,
+  teamOf: (name) => `ทีมของ ${name}`,
+  showTeamDetails: "ดูค่าพลังและสายวิวัฒนาการ",
+  noHeldItem: "ไม่ถือไอเทม",
   selectTrainer: "เลือกเทรนเนอร์",
-  teamWeaknessTitle: "ธาตุที่ทีมนี้แพ้ทางบ่อย",
-  teamWeaknessHint: "คลิกป้ายธาตุเพื่อไปค้นหาโปเกม่อนธาตุนั้นในหน้าคลังโปเกม่อน",
+  teamWeaknessTitle: "ธาตุที่ควรพาไปสู้",
+  teamWeaknessHint: "กดธาตุเพื่อหาโปเกม่อนธาตุนั้น",
   weakToLabel: "แพ้ทาง",
-  quadWeakBadge: "×4",
   clickTypeHint: "คลิกเพื่อค้นหาในหน้าจุดเกิด",
   itemLabel: "ไอเทม",
   abilityLabel: "อบิลิตี้",
@@ -1838,9 +1848,7 @@ const th: Translations = {
     noItems: "ไม่พบไอเทมที่ค้นหา",
     noItemsHint: "ของที่เก็บจากพืชหรือแร่ อยู่ในแท็บ \"งานใน Pasture\"",
     best: "ได้เยอะสุดจาก",
-    sources: (n) => `โปเกม่อน ${n} ตัว`,
-    defeatOnly: "ได้จากการสู้เท่านั้น",
-    jobOnly: "ได้จากงานเท่านั้น",
+    moreSources: (n) => `และโปเกม่อนอีก ${n} ตัว`,
     item: "ไอเทม",
     perHour: "ชิ้น/ชม.",
     pieces: (n) => `${n} ชิ้น`,
@@ -2676,9 +2684,11 @@ const th: Translations = {
     reasonStats: "ค่าพลังรวมสูง เข้ากับทีมได้โดยไม่เพิ่มจุดอ่อนมาก",
     level: "เลเวล",
     form: "ร่าง",
-    mode: "โหมด",
-    opponent: "คู่ต่อสู้ (ไม่บังคับ)",
-    noOpponent: "ไม่ระบุ — เซ็ตทั่วไป",
+    opponent: "จะสู้กับใคร (ไม่บังคับ)",
+    noOpponent: "ยังไม่ได้เลือก ตอนนี้แสดงเซ็ตทั่วไป",
+    pickOpponent: "เลือกคู่ต่อสู้",
+    changeOpponent: "เปลี่ยน",
+    clearOpponent: "ไม่ระบุคู่ต่อสู้",
     levelMovesOnly: "ใช้เฉพาะท่าที่ได้จากเลเวล (ยังไม่มี TM หรือท่า Egg)",
     none: "ยังไม่มีท่าให้แนะนำ",
     noneHint: "ลองเพิ่มเลเวล หรือปิดตัวเลือกใช้เฉพาะท่าจากเลเวล",
@@ -3206,20 +3216,20 @@ const th: Translations = {
     states: { next: "คนถัดไป", done: "ชนะแล้ว", later: "ยังไม่ถึง" },
     stop: (n) => `ลำดับที่ ${n}`,
     roles: { gym: "หัวหน้ายิม", "elite-four": "จตุรเทพ", champion: "แชมเปี้ยน" },
-    cap: "Level Cap ของคุณ",
-    teamLevel: (level) => `ทีมคู่ต่อสู้สูงสุด Lv. ${level}`,
+    cap: "Level Cap",
+    teamLevel: (level) => `ทีมคู่ต่อสู้ สูงสุด Lv. ${level}`,
     beat: "ชนะแล้ว ไปคนถัดไป",
     beatUpTo: "ชนะถึงคนนี้แล้ว",
     beatName: (name) => `ชนะ ${name} แล้ว`,
     undo: "ยังไม่ชนะคนนี้",
-    team: "ดูทีม",
+    team: "ดูทีมเต็ม",
     findGym: "หายิม",
     findLeague: "หาลีก",
     gymOf: (name) => `ยิมของ ${name}`,
     sameLeague: "อยู่ในลีกเดียวกับคนก่อนหน้า",
     inDimension: (dim) => `ต้องทำแผนที่ใน ${dim}`,
     mapGuide: "ซื้อแผนที่ยิมจาก Map Guide ในหมู่บ้านบางแห่งก็ได้",
-    before: "ก่อนสู้",
+    before: "เตรียมทีม",
     capRule: (cap) => `ถ้าในทีมมีตัวที่เกิน Lv. ${cap} คู่ต่อสู้จะไม่ยอมสู้ด้วย`,
     orderRule: "ต้องชนะทุกคนก่อนหน้าในภาคนี้ก่อน",
     rewards: "รางวัลเมื่อชนะ",
@@ -3446,13 +3456,17 @@ const en: Translations = {
   roleGym: "Gym Leader",
   roleEliteFour: "Elite Four",
   roleChampion: "Champion",
-  trainerListTitle: "Battle Order",
+  previousTrainer: "Previous trainer",
+  nextTrainer: "Next trainer",
+  weakOf: (weak, total) => `${weak} of ${total} weak`,
+  upToLevel: (level) => `up to Lv.\u00a0${level}`,
+  teamOf: (name) => `${name}'s team`,
+  showTeamDetails: "Show stats and evolutions",
+  noHeldItem: "No item",
   selectTrainer: "Select Trainer",
-  teamWeaknessTitle: "Common Team Weaknesses",
-  teamWeaknessHint:
-    "Click a type badge to search matching Pokémon in Spawn Lookup",
+  teamWeaknessTitle: "Types to bring",
+  teamWeaknessHint: "Pick a type to find Pokémon of it",
   weakToLabel: "Weak to",
-  quadWeakBadge: "×4",
   clickTypeHint: "Click to find in Spawn Lookup",
   itemLabel: "Held Item",
   abilityLabel: "Ability",
@@ -3614,9 +3628,7 @@ const en: Translations = {
     noItems: "No items found",
     noItemsHint: "Things harvested from plants or crystals are under \"Pasture jobs\"",
     best: "Most from",
-    sources: (n) => `${n} Pokémon`,
-    defeatOnly: "Only on defeat",
-    jobOnly: "Only from a job",
+    moreSources: (n) => `+${n} more Pokémon`,
     item: "Item",
     perHour: "per hour",
     pieces: (n) => `×${n}`,
@@ -4452,9 +4464,11 @@ const en: Translations = {
     reasonStats: "High stats, and adds few weaknesses to the team",
     level: "Level",
     form: "Form",
-    mode: "Mode",
-    opponent: "Opponent (optional)",
-    noOpponent: "None — general sets",
+    opponent: "Who will you battle? (optional)",
+    noOpponent: "Not chosen yet, showing general sets",
+    pickOpponent: "Pick an opponent",
+    changeOpponent: "Change",
+    clearOpponent: "No opponent",
     levelMovesOnly: "Level-up moves only (no TMs or egg moves yet)",
     none: "No moves to suggest yet",
     noneHint: "Try a higher level, or turn off level-up moves only",
@@ -4968,8 +4982,8 @@ const en: Translations = {
     states: { next: "Up next", done: "Beaten", later: "Not yet" },
     stop: (n) => `No. ${n}`,
     roles: { gym: "Gym Leader", "elite-four": "Elite Four", champion: "Champion" },
-    cap: "Your level cap",
-    teamLevel: (level) => `Their team goes up to Lv. ${level}`,
+    cap: "Level cap",
+    teamLevel: (level) => `Their team, up to Lv. ${level}`,
     beat: "Beaten, show the next",
     beatUpTo: "Beaten up to here",
     beatName: (name) => `${name} is beaten`,
@@ -4981,7 +4995,7 @@ const en: Translations = {
     sameLeague: "In the same league as the one before",
     inDimension: (dim) => `Make the map in ${dim}`,
     mapGuide: "Map Guides in some villages sell gym maps too.",
-    before: "Before the battle",
+    before: "Get your team ready",
     capRule: (cap) => `They will not battle you with a Pokémon above Lv. ${cap} in your party`,
     orderRule: "Everyone before them in this region has to be beaten first",
     rewards: "Rewards for winning",

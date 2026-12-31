@@ -1,8 +1,8 @@
 import React, { useRef, useState } from 'react';
 import { Check, Crown, PartyPopper, Trophy } from 'lucide-react';
-import type { Language, Region, TrainerMode, TrainersDataset } from '../types';
+import type { Language, Region, TrainersDataset } from '../types';
 import type { Translations } from '../i18n/translations';
-import { MODES, REGIONS, type JourneySelection } from '../utils/journey';
+import { REGIONS, type JourneySelection } from '../utils/journey';
 import { getStructureBiomes } from '../utils/legendary';
 import { useJourney } from '../utils/pokemonDetails';
 import { PageNotes } from '../components/PageNotes';
@@ -11,6 +11,8 @@ import { UnlockGuide } from '../components/journey/UnlockGuide';
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
+import { RegionModeBar } from '../components/trainer/RegionModeBar';
+import { TrainerEmblem } from '../components/trainer/TrainerEmblem';
 
 interface JourneyPageProps {
   trainersData: TrainersDataset;
@@ -31,13 +33,6 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ trainersData, selectio
   const [viewed, setViewed] = useState<number | null>(null);
   const detailRef = useRef<HTMLDivElement>(null);
 
-  const modeLabels: Record<TrainerMode, string> = {
-    default: t.modeDefault,
-    'tough-gyms': t.modeToughGyms,
-    'hell-mode': t.modeHellMode,
-    'tough-triples': t.modeToughTriples,
-    'hell-mode-triples': t.modeHellModeTriples,
-  };
   const current = data?.regions.find((r) => r.id === region);
   const total = current?.stops.length ?? 13;
   const done = beaten[region] ?? 0;
@@ -55,45 +50,23 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ trainersData, selectio
     // On a phone the card is above the list.
     if (detailRef.current && detailRef.current.getBoundingClientRect().top < 0) detailRef.current.scrollIntoView({ block: 'start' });
   };
-  const trainerId = (i: number) => trainersData[mode].find((x) => x.region === region && x.order === i + 1)!.id;
+  const trainerAt = (i: number) => trainersData[mode].find((x) => x.region === region && x.order === i + 1)!;
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       <PageHeader title={j.title} subtitle={j.subtitle} />
 
-      <Panel raised className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-        <div role="group" aria-label={j.region} className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:w-[36rem]">
-          {REGIONS.map((r) => (
-            <button
-              key={r}
-              type="button"
-              aria-pressed={region === r}
-              onClick={() => show({ region: r })}
-              className={`flex min-h-11 items-center justify-between gap-2 rounded-xl border px-3.5 text-sm font-bold cursor-pointer ${
-                region === r ? 'border-indigo-400 bg-indigo-400 text-slate-950' : 'border-slate-700 bg-slate-950/70 text-slate-200 hover:border-slate-500'
-              }`}
-            >
-              {j.regions[r]}
-              <span className={`text-xs font-semibold ${region === r ? 'text-slate-900' : 'text-slate-400'}`}>
-                {beaten[r] ?? 0}/{total}
-              </span>
-            </button>
-          ))}
-        </div>
-        <label className="flex flex-col gap-1.5 text-xs font-medium text-slate-400 lg:w-64">
-          {t.modeLabel}
-          <select
-            value={mode}
-            onChange={(e) => onChange({ ...selection, mode: e.target.value as TrainerMode })}
-            className="min-h-11 rounded-xl border border-slate-700/80 bg-slate-950/90 px-3 text-sm font-semibold text-white outline-none focus:border-indigo-400"
-          >
-            {MODES.map((m) => (
-              <option key={m} value={m}>
-                {modeLabels[m]}
-              </option>
-            ))}
-          </select>
-        </label>
+      <Panel raised>
+        <RegionModeBar
+          id="journey-mode"
+          region={region}
+          mode={mode}
+          onRegion={(r) => show({ region: r })}
+          onMode={(m) => onChange({ ...selection, mode: m })}
+          count={(r) => `${beaten[r] ?? 0}/${total}`}
+          accent="indigo"
+          t={t}
+        />
       </Panel>
       {mode !== 'default' && (
         <p className="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2.5 text-sm text-amber-100">{j.addon}</p>
@@ -129,14 +102,15 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ trainersData, selectio
                 key={`${region}|${index}`}
                 data={data}
                 stop={current.stops[index]}
+                trainer={trainerAt(index)}
                 order={index + 1}
                 cap={current.caps[mode][index]}
                 level={current.levels[mode][index]}
                 state={index < done ? 'done' : index === done ? 'next' : 'later'}
                 ownRewards={mode === 'default'}
                 onBeaten={() => toggle(index)}
-                onOpenTeam={() => onOpenTrainer(trainerId(index))}
-                onOpenBuilds={() => onOpenBuilds(trainerId(index))}
+                onOpenTeam={() => onOpenTrainer(trainerAt(index).id)}
+                onOpenBuilds={() => onOpenBuilds(trainerAt(index).id)}
                 lang={lang}
                 t={t}
               />
@@ -153,7 +127,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ trainersData, selectio
                 <h2 className="text-sm font-bold text-white">{j.list}</h2>
                 <span className="text-xs font-semibold text-slate-400">{j.progress(done, total)}</span>
               </div>
-              <div role="progressbar" aria-label={j.progress(done, total)} aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} className="mx-1 mb-2 h-1.5 overflow-hidden rounded-full bg-slate-800">
+              <div role="progressbar" aria-label={j.progress(done, total)} aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} className="mx-1 mb-2 h-2.5 overflow-hidden rounded-full bg-slate-800">
                 <div className="h-full rounded-full bg-indigo-400" style={{ width: `${(100 * done) / total}%` }} />
               </div>
               <ol className="flex flex-col gap-1">
@@ -181,14 +155,15 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ trainersData, selectio
                         type="button"
                         aria-current={i === index ? 'step' : undefined}
                         onClick={() => view(i)}
-                        className="flex min-h-11 min-w-0 flex-1 items-center justify-between gap-2 py-1 pr-3 text-left cursor-pointer"
+                        className="flex min-h-12 min-w-0 flex-1 items-center gap-2.5 py-1 pr-3 text-left cursor-pointer"
                       >
-                        <span className="min-w-0">
-                          <span className={`flex items-center gap-1.5 text-sm font-semibold ${isDone ? 'text-slate-400' : 'text-slate-100'}`}>
+                        <TrainerEmblem spot={{ region, order: i + 1 }} className={`h-8 w-8 ${isDone || i === index ? '' : 'opacity-60'}`} />
+                        <span className="min-w-0 flex-1">
+                          <span className={`flex items-center gap-1.5 text-sm font-bold ${isDone ? 'text-slate-400' : 'text-slate-100'}`}>
                             {stop.name}
                             {stop.role === 'champion' && <Trophy className="h-3.5 w-3.5 shrink-0 text-amber-400" />}
                           </span>
-                          <span className="block truncate text-xs text-slate-400">
+                          <span className="block text-xs leading-tight text-slate-400">
                             {stop.role === 'gym' ? getStructureBiomes(data, stop.place, lang, t) : j.roles[stop.role]}
                           </span>
                         </span>

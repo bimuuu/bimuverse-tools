@@ -152,11 +152,11 @@ export const MoneyCalculator: React.FC<MoneyCalculatorProps> = ({ data, trainers
                   onClick={() => setModesOpen(!modesOpen)}
                   className="inline-flex min-h-10 items-center gap-1.5 text-[13px] text-slate-400 hover:text-white cursor-pointer sm:min-h-8"
                 >
-                  {t.builds.mode}: <span className="font-semibold text-slate-100">{modeNames[mode]}</span>
+                  {t.modeLabel}: <span className="font-semibold text-slate-100">{modeNames[mode]}</span>
                   <ChevronDown className={`h-4 w-4 transition-transform ${modesOpen ? 'rotate-180' : ''}`} />
                 </button>
                 {modesOpen && (
-                  <div role="group" aria-label={t.builds.mode} className="mt-1 flex flex-wrap gap-1.5">
+                  <div role="group" aria-label={t.modeLabel} className="mt-1 flex flex-wrap gap-1.5">
                     {MODES.map((id) => (
                       <Choice
                         key={id}

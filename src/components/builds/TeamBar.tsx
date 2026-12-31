@@ -1,13 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { Check, LayoutGrid, Link2, Plus, Trash2, X } from 'lucide-react';
 import { BigSprite } from '../BigSprite';
+import type { PokemonType } from '../../types';
 import type { Translations } from '../../i18n/translations';
+import { TYPE_LOOKS } from '../cardLooks';
 import { TEAM_SIZE } from '../../utils/team';
 import { Panel } from '../Panel';
 
 export interface TeamSlot {
   name: string;
   sprite: string;
+  type?: PokemonType;
 }
 
 interface TeamBarProps {
@@ -22,15 +25,22 @@ interface TeamBarProps {
   shared: boolean;
   onBackToMine: () => void;
   onKeepShared: () => void;
+  /** The search box that fills the team. */
+  children: React.ReactNode;
   t: Translations;
 }
+
+/** Marks the order in which the page is filled in. */
+export const StepNumber: React.FC<{ n: number }> = ({ n }) => (
+  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal-300 text-base font-extrabold text-slate-950">{n}</span>
+);
 
 const button =
   'inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-3 py-1 text-xs font-semibold transition-colors cursor-pointer';
 const plain = 'border-slate-700 bg-slate-950/60 text-slate-300 hover:border-slate-500 hover:text-white';
 const active = 'border-teal-500/70 bg-teal-500/20 text-teal-100';
 
-export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, onRemove, onClear, onUndoClear, shared, onBackToMine, onKeepShared, t }) => {
+export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, onRemove, onClear, onUndoClear, shared, onBackToMine, onKeepShared, children, t }) => {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -53,8 +63,9 @@ export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, onRemove, 
         </div>
       )}
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <h2 className="mr-auto text-base font-bold text-white">
-          {t.builds.team}{' '}
+        <h2 className="mr-auto flex items-center gap-2.5 text-base font-extrabold text-white">
+          <StepNumber n={1} />
+          {t.builds.team}
           <span className="text-sm font-semibold text-slate-400">
             {team.length}/{TEAM_SIZE}
           </span>
@@ -88,11 +99,13 @@ export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, onRemove, 
           </button>
         </div>
       )}
+      <div className="mb-3 lg:max-w-md">{children}</div>
       <ul className="grid grid-cols-3 gap-2 sm:grid-cols-6">
         {Array.from({ length: TEAM_SIZE }, (_, i) => {
           const mon = team[i];
           // Every empty box adds to the next free position.
           const selected = slot === i;
+          const look = mon && TYPE_LOOKS[mon.type ?? 'normal'];
           return (
             <li key={i} className="relative">
               <button
@@ -100,18 +113,16 @@ export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, onRemove, 
                 aria-pressed={selected}
                 aria-label={mon ? mon.name : `${t.builds.emptySlot} ${i + 1}`}
                 onClick={() => onSlot(Math.min(i, team.length))}
-                className={`flex h-full min-h-28 w-full flex-col items-center justify-center rounded-xl border px-1 py-1.5 text-center transition-colors cursor-pointer ${
-                  selected
-                    ? 'border-teal-500/70 bg-teal-500/20'
-                    : mon
-                      ? 'border-slate-800 bg-slate-950/60 hover:border-slate-600'
-                      : 'border-dashed border-slate-700 bg-slate-950/30 hover:border-teal-500/50'
+                className={`flex h-full min-h-28 w-full flex-col items-center justify-center rounded-xl border-2 px-1 py-1.5 text-center transition-colors cursor-pointer ${
+                  look
+                    ? `bg-gradient-to-b ${look.band} ${selected ? 'border-white ring-2 ring-white/40' : look.frame}`
+                    : `border-dashed bg-slate-950/30 ${selected ? 'border-teal-300' : 'border-slate-700 hover:border-teal-500/50'}`
                 }`}
               >
                 {mon ? (
                   <>
                     <BigSprite src={mon.sprite} className="h-16 w-16 sm:h-20 sm:w-20" />
-                    <span className="mt-1 text-xs font-semibold leading-tight text-slate-100 [overflow-wrap:anywhere]">{mon.name}</span>
+                    <span className="mt-1 text-xs font-extrabold leading-tight text-white [overflow-wrap:anywhere]">{mon.name}</span>
                   </>
                 ) : (
                   <span className="flex flex-col items-center gap-1 text-xs text-slate-400">

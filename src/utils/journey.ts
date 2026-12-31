@@ -10,6 +10,15 @@ export interface JourneySelection {
   beaten: Partial<Record<Region, number>>;
 }
 
+/** Item id, or bare name, behind a reward such as "Boulder Badge (Brock)". */
+export function getRewardItem(name: string, region: Region): string {
+  if (/ Badges$/.test(name)) return `cobbleversebadges:${region}_badge_box`;
+  const plain = name.replace(/ \(.*\)$/, '').toLowerCase().replace(/ /g, '_');
+  if (plain.endsWith('_badge')) return `cobbleversebadges:${region}_${plain}`;
+  if (plain.endsWith('_trophy')) return `cobbleversebadges:${plain}`;
+  return plain;
+}
+
 const KEY = 'bimuverse-journey';
 
 /** The link decides what is shown; progress is always the visitor's own. */

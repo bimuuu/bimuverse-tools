@@ -1,55 +1,47 @@
 import React from 'react';
-import { ShieldAlert } from 'lucide-react';
 import type { PokemonType, TeamWeaknessSummaryItem } from '../../types';
 import type { Translations } from '../../i18n/translations';
-import { TypeBadge } from '../TypeBadge';
+import { TYPE_LOOKS } from '../cardLooks';
 
 interface TeamWeaknessSummaryProps {
   summary: TeamWeaknessSummaryItem[];
+  teamSize: number;
   onTypeClick: (type: PokemonType) => void;
   t: Translations;
 }
 
-export const TeamWeaknessSummary: React.FC<TeamWeaknessSummaryProps> = ({
-  summary,
-  onTypeClick,
-  t,
-}) => {
+/** The types to bring against a team, best first. Each opens the Pokémon of that type. */
+export const TeamWeaknessSummary: React.FC<TeamWeaknessSummaryProps> = ({ summary, teamSize, onTypeClick, t }) => {
   if (!summary.length) return null;
-
   return (
-    <div className="rounded-2xl border border-rose-500/25 bg-rose-950/20 p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div className="flex items-center gap-2">
-          <ShieldAlert className="h-4 w-4 text-rose-400" />
-          <h3 className="text-sm font-bold text-rose-200">{t.teamWeaknessTitle}</h3>
-        </div>
-        <span className="text-[12px] text-rose-300/80">{t.teamWeaknessHint}</span>
-      </div>
-      <div className="flex flex-wrap gap-2">
-        {summary.map((item) => (
-          <div
-            key={item.type}
-            className="flex items-center gap-1.5 rounded-xl border border-slate-800/80 bg-slate-900/80 px-2 py-1"
-          >
-            <TypeBadge
-              type={item.type}
-              label={t.typeNames[item.type]}
-              size="md"
-              onClick={onTypeClick}
+    <section>
+      <h3 className="text-base font-extrabold text-white">{t.teamWeaknessTitle}</h3>
+      <p className="mb-2.5 text-xs text-slate-300">{t.teamWeaknessHint}</p>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+        {summary.map(({ type, weakCount, quadCount }) => {
+          const { icon: Icon, frame, band, tile } = TYPE_LOOKS[type];
+          return (
+            <button
+              key={type}
+              type="button"
+              onClick={() => onTypeClick(type)}
               title={t.clickTypeHint}
-            />
-            <span className="text-xs font-bold text-slate-200 pr-1">
-              {item.weakCount}×
-              {item.quadCount > 0 && (
-                <span className="ml-1 rounded bg-rose-500/25 px-1 py-0.5 text-[12px] text-rose-300">
-                  {item.quadCount} {t.quadWeakBadge}
+              className={`flex min-h-14 items-center gap-2 rounded-xl border-2 bg-slate-900 bg-gradient-to-r p-1.5 text-left cursor-pointer ${frame} ${band}`}
+            >
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-950 ${tile}`}>
+                <Icon className="h-5 w-5" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-sm font-extrabold leading-tight text-white">
+                  {t.typeNames[type]}
+                  {quadCount > 0 && <span className="ml-1.5 rounded bg-rose-500 px-1 text-xs text-white">×4</span>}
                 </span>
-              )}
-            </span>
-          </div>
-        ))}
+                <span className="mt-0.5 block text-xs font-medium leading-tight text-slate-100">{t.weakOf(weakCount, teamSize)}</span>
+              </span>
+            </button>
+          );
+        })}
       </div>
-    </div>
+    </section>
   );
 };
