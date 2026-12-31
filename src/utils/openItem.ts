@@ -5,8 +5,10 @@ import type { HuntWish } from './hunt';
 /** Opens anything the site search knows on the page it belongs to, from anywhere. */
 export const OpenEntryContext = createContext<(entry: SearchEntry, tab: PageTab) => void>(() => undefined);
 
+/** `slot` is the position in the trainer's team; left out: its star. `form` is an index into its battle forms or NORMAL_FORM; left out: the first. */
+export type CounterFoe = { dexId: number; form?: string } | { trainerId: string; slot?: number; form?: number };
 /** Who to send against a Pokémon, or against one of a trainer's team. */
-export const OpenCountersContext = createContext<(foe: { dexId: number; form?: string } | { trainerId: string; slot: number }) => void>(() => undefined);
+export const OpenCountersContext = createContext<(foe: CounterFoe) => void>(() => undefined);
 
 /** Opens an item on the Item finder page, from anywhere. */
 export const OpenItemContext = createContext<(id: string) => void>(() => undefined);

@@ -65,7 +65,7 @@ import { ScrollTopButton } from "./components/ScrollTopButton";
 import { readMoney, writeMoney } from "./utils/money";
 import { toUpgradeFilters, type UpgradeSource } from "./utils/upgrade";
 import { getFaq } from "./utils/faq";
-import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenBiomeContext, OpenBiomeGroupContext, OpenCatchingContext, OpenCountersContext, OpenHeldContext, OpenItemContext, OpenMoveContext, OpenPlaceContext, HuntContext } from "./utils/openItem";
+import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenBiomeContext, OpenBiomeGroupContext, OpenCatchingContext, OpenCountersContext, OpenHeldContext, OpenItemContext, OpenMoveContext, OpenPlaceContext, HuntContext, type CounterFoe } from "./utils/openItem";
 import {
   readJourney,
   saveJourney,
@@ -87,6 +87,7 @@ import {
   readSelection,
   saveTeam,
   writeSelection,
+  TEAM_SIZE,
   type BuildsSelection,
 } from "./utils/team";
 
@@ -571,20 +572,24 @@ const App: React.FC = () => {
       guest: undefined,
     }));
 
-  const handleOpenCounters = (foe: { dexId: number; form?: string } | { trainerId: string; slot: number }) => {
+  const handleOpenCounters = (foe: CounterFoe) => {
     closeDetails();
     const choice: Record<string, string> =
-      "dexId" in foe ? { pokemon: String(foe.dexId), form: foe.form ?? "" } : { trainer: foe.trainerId, slot: String(foe.slot) };
+      "dexId" in foe ? { pokemon: String(foe.dexId), form: foe.form ?? "" } : { trainer: foe.trainerId, slot: String(foe.slot ?? ""), form: String(foe.form ?? "") };
     setFilters((all) => ({ ...all, counters: choice }));
     setActiveTab("counters");
     window.scrollTo({ top: 0 });
   };
   /** With the trainer it is meant for, so that the set is made for that fight. */
-  const handleBuildCounter = (dexId: number, form?: string, id?: string) =>
-    openBuilds((current) => ({
-      ...placeMember(current, { dexId, form }),
-      ...(id ? { trainerId: id, foeForms: undefined, level: undefined } : {}),
-    }));
+  const handleBuildCounter = (dexId: number, form?: string, foe?: { trainerId: string; slot: number; form: number }) =>
+    openBuilds((current) => {
+      const next = placeMember(current, { dexId, form });
+      if (!foe) return next;
+      // Coming back to the same trainer keeps the level and the other forms picked there.
+      const same = foe.trainerId === current.trainerId;
+      const foeForms = Array.from({ length: TEAM_SIZE }, (_, i) => (i === foe.slot ? foe.form : same ? current.foeForms?.[i] : undefined));
+      return { ...next, trainerId: foe.trainerId, foeForms, level: same ? current.level : undefined };
+    });
 
   const handleOpenPage = (tab: PageTab) => {
     setActiveTab(tab);

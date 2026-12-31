@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import React, { useContext, useState } from 'react';
+import { ChevronDown, ShieldCheck } from 'lucide-react';
 import type { BattleData } from '../../types';
 import { BigSprite } from '../BigSprite';
 import type { Translations } from '../../i18n/translations';
 import type { Attack, Matchup, Verdict } from '../../utils/buildAdvisor';
 import { applyForm, formatBoosts, getStatDelta, NORMAL_FORM, type Foe } from '../../utils/battleForms';
 import { formatBattleTermName } from '../../utils/battleTerms';
+import { OpenCountersContext } from '../../utils/openItem';
 import { FormSwitcher } from '../trainer/FormSwitcher';
 import { TypeBadge } from '../TypeBadge';
 import { Panel } from '../Panel';
@@ -29,6 +30,7 @@ interface MatchupListProps {
   matchups: Matchup[];
   /** One per matchup when the list is about a whole team. */
   senders?: Sender[];
+  trainerId: string;
   trainerName: string;
   /** The whole opposing team in the chosen forms. */
   foes: Foe[];
@@ -54,12 +56,14 @@ function describeForm({ mon, form }: Foe, t: Translations): string {
 export const MatchupList: React.FC<MatchupListProps> = ({
   matchups,
   senders,
+  trainerId,
   trainerName,
   foes,
   onFoeForms,
   battle,
   t,
 }) => {
+  const openCounters = useContext(OpenCountersContext);
   const [open, setOpen] = useState<number | null>(null);
   const unhandled = senders ? matchups.filter((m) => m.verdict === 'avoid').map((m) => m.foe.mon.species) : [];
 
@@ -183,6 +187,15 @@ export const MatchupList: React.FC<MatchupListProps> = ({
                 ) : (
                   <span className="flex min-h-10 sm:min-h-8 items-center text-[12px] text-slate-500">{t.noBattleForm}</span>
                 )}
+                <button
+                  type="button"
+                  onClick={() => openCounters({ trainerId, slot: foe.slot, form: foe.mon.forms && formIndex(foe) })}
+                  aria-label={`${t.counters.open}: ${mon.species}`}
+                  className="inline-flex min-h-10 w-full shrink-0 items-center justify-center gap-1.5 rounded-lg border border-pink-300/60 bg-pink-300/10 px-3 text-xs font-bold text-pink-100 hover:bg-pink-300/25 cursor-pointer sm:ml-auto sm:min-h-8 sm:w-auto"
+                >
+                  <ShieldCheck aria-hidden className="h-4 w-4 shrink-0" />
+                  {t.counters.open}
+                </button>
               </div>
               {expanded && (
                 <div className="flex flex-col gap-1 border-t border-slate-800 px-3 py-2 text-xs leading-relaxed text-slate-300">

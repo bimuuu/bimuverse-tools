@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Users } from 'lucide-react';
 import type { Language, SpawnEntry, TrainersDataset } from '../types';
 import type { Translations } from '../i18n/translations';
-import { applyForm } from '../utils/battleForms';
+import { applyForm, NORMAL_FORM } from '../utils/battleForms';
 import { countWins, findCounters, getAceSlot, getSetFoes, getTrainerFoe, rankCounters, sortCounters, summarizeFoe, type Counter } from '../utils/counters';
 import { DEFAULT_LEVEL, evaluateMember } from '../utils/evaluateMember';
 import type { JourneySelection } from '../utils/journey';
@@ -25,6 +25,7 @@ import { PageHeader } from '../components/PageHeader';
 import { PageNotes } from '../components/PageNotes';
 import { Panel } from '../components/Panel';
 import { ExampleCards } from '../components/pokemon/ExampleCards';
+import { FormSwitcher } from '../components/trainer/FormSwitcher';
 import { RegionModeBar } from '../components/trainer/RegionModeBar';
 
 interface CountersPageProps {
@@ -33,7 +34,7 @@ interface CountersPageProps {
   /** The visitor's own team. */
   team: TeamMember[];
   journey: Pick<JourneySelection, 'region' | 'mode'>;
-  onOpenBuilds: (dexId: number, form?: string, trainerId?: string) => void;
+  onOpenBuilds: (dexId: number, form?: string, foe?: { trainerId: string; slot: number; form: number }) => void;
   onOpenTeam: () => void;
   lang: Language;
   t: Translations;
@@ -85,9 +86,9 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, trainersData
     [wild, wildDetails, form, wildLevel, battle.data, builds.data],
   );
   const foes = useMemo(() => {
-    if (trainer) return getTrainerFoe(trainer, slot && trainer.team[Number(slot)] ? Number(slot) : getAceSlot(trainer));
+    if (trainer) return getTrainerFoe(trainer, slot && trainer.team[Number(slot)] ? Number(slot) : getAceSlot(trainer), form ? Number(form) : undefined);
     return evaluatedFoe && battle.data && builds.data ? getSetFoes(evaluatedFoe, wildLevel, battle.data, builds.data) : null;
-  }, [trainer, slot, evaluatedFoe, wildLevel, battle.data, builds.data]);
+  }, [trainer, slot, form, evaluatedFoe, wildLevel, battle.data, builds.data]);
   const mon = foes?.[0] && applyForm(foes[0].mon, foes[0].form);
   const level = mon?.level ?? wildLevel;
   const foeName = trainer ? (mon?.species ?? '') : wild ? nameForm(wild.name, evaluatedFoe?.form.label ?? evaluatedFoe?.transform?.label) : '';
@@ -114,7 +115,7 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, trainersData
   }, [foes, team, details.found, byDex, level, battle.data, builds.data]);
 
   // Everything the answers depend on.
-  const key = foes?.length ? (trainer ? `${trainer.id}/${foes[0].slot}` : `${pokemon}.${form}/${wildLevel}`) : '';
+  const key = foes?.length ? (trainer ? `${trainer.id}/${foes[0].slot}/${foes[0].form?.kind ?? ''}` : `${pokemon}.${form}/${wildLevel}`) : '';
   const [answers, setAnswers] = useState<{ key: string; list: Candidate[] } | null>(null);
   useEffect(() => {
     if (!key || !foes || !candidates.data || !battle.data || !builds.data) return;
@@ -194,6 +195,7 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, trainersData
                     aria-pressed={active}
                     onClick={() => {
                       setSlot(String(i));
+                      setForm('');
                       setShow('');
                       setCount(SHOWN);
                     }}
@@ -207,6 +209,20 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, trainersData
                 );
               })}
             </div>
+            {foes?.[0]?.mon.forms && (
+              <div className="mt-3">
+                <FormSwitcher
+                  forms={foes[0].mon.forms}
+                  selected={foes[0].form ? foes[0].mon.forms.indexOf(foes[0].form) : NORMAL_FORM}
+                  onSelect={(next) => {
+                    setForm(String(next));
+                    setShow('');
+                  }}
+                  owner={foes[0].mon.species}
+                  t={t}
+                />
+              </div>
+            )}
           </div>
         )}
         {evaluatedFoe && (
@@ -350,7 +366,7 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, trainersData
                 foeName={trainer ? x.ofTrainer(trainer.name, foeName) : foeName}
                 level={level}
                 owned={Boolean(ownOpened)}
-                onOpenBuilds={() => onOpenBuilds(opened.dexId, opened.form, trainer?.id)}
+                onOpenBuilds={() => onOpenBuilds(opened.dexId, opened.form, trainer && { trainerId: trainer.id, slot: foes[0].slot, form: foes[0].form ? foes[0].mon.forms!.indexOf(foes[0].form) : NORMAL_FORM })}
                 battle={battle.data}
                 builds={builds.data}
                 lang={lang}

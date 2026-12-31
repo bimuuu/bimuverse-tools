@@ -465,6 +465,7 @@ export interface Translations {
   counters: {
     /** Button that leads to the page. */
     open: string;
+    openTeam: string;
     title: string;
     subtitle: string;
     pick: string;
@@ -2284,6 +2285,7 @@ const th: Translations = {
   },
   counters: {
     open: "แก้ทางตัวนี้",
+    openTeam: "ดูวิธีแก้ทางทีละตัว",
     title: "แก้ทาง",
     subtitle: "เลือกตัวที่สู้ไม่ผ่าน แล้วดูว่าใช้ตัวไหนกับท่าอะไรถึงจะชนะ",
     pick: "อยากชนะตัวไหน",
@@ -4408,6 +4410,7 @@ const en: Translations = {
   },
   counters: {
     open: "How to beat it",
+    openTeam: "How to beat each one",
     title: "Counters",
     subtitle: "Pick the Pokémon you can't beat and see who to send and which move to use",
     pick: "Who do you want to beat?",

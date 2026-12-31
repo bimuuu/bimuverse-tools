@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { Egg } from 'lucide-react';
+import React, { useContext, useMemo, useState } from 'react';
+import { Egg, ShieldCheck } from 'lucide-react';
 import type { BaseStats, BattleData, BreedingSelection, BuildsData, Language, SpawnEntry, TrainerEntry, TrainersDataset } from '../types';
 import { BigSprite } from '../components/BigSprite';
 import { ExampleCards } from '../components/pokemon/ExampleCards';
@@ -27,6 +27,7 @@ import type { UpgradeChoice, UpgradeSource } from '../utils/upgrade';
 import { STATS } from '../utils/breeding';
 import { getBaseStatTotal } from '../utils/statSummary';
 import type { HuntWish } from '../utils/hunt';
+import { OpenCountersContext } from '../utils/openItem';
 import { loadTeam, placeMember, TEAM_SIZE, type BuildsSelection, type TeamMember } from '../utils/team';
 import { assignFoes, getTeamTypes, type RarityLimit } from '../utils/teamAdvisor';
 import { LoadError } from '../components/LoadError';
@@ -50,6 +51,7 @@ const EXAMPLES = [445, 448, 94, 6, 658, 149];
 const PICKER_ID = 'builds-pokemon';
 
 export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, selection, onChange, onOpenBreeding, onOpenTraining, onOpenUpgrade, onOpenHunt, lang, t }) => {
+  const openCounters = useContext(OpenCountersContext);
   const trainer: TrainerEntry | undefined = useMemo(
     () => Object.values(trainersData).flat().find((tr) => tr.id === selection.trainerId),
     [trainersData, selection.trainerId],
@@ -230,6 +232,16 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
             </label>
           </div>
         </div>
+        {trainer && trainer.team.length > 0 && (
+          <button
+            type="button"
+            onClick={() => openCounters({ trainerId: trainer.id })}
+            className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border-2 border-pink-300/70 bg-pink-300/10 px-4 text-sm font-bold text-pink-100 hover:bg-pink-300/25 cursor-pointer sm:w-auto"
+          >
+            <ShieldCheck aria-hidden className="h-4.5 w-4.5 shrink-0" />
+            {t.counters.openTeam}
+          </button>
+        )}
       </Panel>
 
       {failed ? (
@@ -276,6 +288,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
                   <MatchupList
                     key={trainer.id}
                     {...sendList(fielded.map((f) => ({ name: nameOf(f.member), sprite: spriteOf(f.member), matchups: f.matchups })))}
+                    trainerId={trainer.id}
                     trainerName={trainer.name}
                     foes={foes!}
                     onFoeForms={changeFoeForms}
@@ -494,6 +507,7 @@ const BuildResult: React.FC<BuildResultProps> = ({
         <MatchupList
           key={trainer.id}
           matchups={current.matchups}
+          trainerId={trainer.id}
           trainerName={trainer.name}
           foes={foes}
           onFoeForms={onFoeForms}
