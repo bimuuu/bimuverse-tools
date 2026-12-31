@@ -895,6 +895,10 @@ const App: React.FC = () => {
               setMoney({ goal, item });
               handleOpenPage("money");
             }}
+            onOpenBasket={() => {
+              setMoney({ calc: "buy" });
+              handleOpenPage("money");
+            }}
             onOpenLegendary={handleOpenLegendary}
             lang={lang}
             t={t}

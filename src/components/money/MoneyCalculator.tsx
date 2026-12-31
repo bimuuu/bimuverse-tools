@@ -7,10 +7,11 @@ import { normalizeName } from '../../utils/searchName';
 import { ItemIcon } from '../items/ItemIcon';
 import { OpenItemButton } from '../items/OpenItemButton';
 import { Panel } from '../Panel';
+import { BasketCalculator } from './BasketCalculator';
 import { SearchBox } from '../SearchBox';
 
 const REGIONS: Region[] = ['kanto', 'johto', 'hoenn', 'sinnoh'];
-const CALCS: MoneyCalc[] = ['battle', 'sell', 'pasture'];
+const CALCS: MoneyCalc[] = ['battle', 'sell', 'buy', 'pasture'];
 const MODES: TrainerMode[] = ['default', 'tough-gyms', 'hell-mode', 'tough-triples', 'hell-mode-triples'];
 const MAX_COUNT = 99999;
 const WILD_LEVELS = [10, 25, 50, 75, 100];
@@ -68,11 +69,13 @@ interface MoneyCalculatorProps {
   /** Item to sell; kept in the address, so it is still there after a look at the Item finder. */
   sell?: string;
   onSellChange: (id: string) => void;
+  /** Makes the total of the basket the amount to earn. */
+  onEarn: (total: number) => void;
   lang: Language;
   t: Translations;
 }
 
-export const MoneyCalculator: React.FC<MoneyCalculatorProps> = ({ data, trainersData, calc, onCalcChange, sell, onSellChange, lang, t }) => {
+export const MoneyCalculator: React.FC<MoneyCalculatorProps> = ({ data, trainersData, calc, onCalcChange, sell, onSellChange, onEarn, lang, t }) => {
   const m = t.money;
   const [mode, setMode] = useState<TrainerMode>('default');
   const [modesOpen, setModesOpen] = useState(false);
@@ -117,7 +120,7 @@ export const MoneyCalculator: React.FC<MoneyCalculatorProps> = ({ data, trainers
       <h2 id="money-calc" className="sr-only">
         {m.calcTitle}
       </h2>
-      <div role="group" aria-label={m.calcTitle} className="grid grid-cols-3 gap-1 rounded-xl border border-slate-800 bg-slate-950/60 p-1">
+      <div role="group" aria-label={m.calcTitle} className="grid grid-cols-2 gap-1 rounded-xl border border-slate-800 bg-slate-950/60 p-1 sm:grid-cols-4">
         {CALCS.map((id) => (
           <button
             key={id}
@@ -288,6 +291,8 @@ export const MoneyCalculator: React.FC<MoneyCalculatorProps> = ({ data, trainers
           <p className="text-xs text-slate-400">{m.sellNote}</p>
         </div>
       )}
+
+      {calc === 'buy' && <BasketCalculator onEarn={onEarn} lang={lang} t={t} />}
 
       {calc === 'pasture' && (
         <div className="mt-4 flex flex-col gap-3">

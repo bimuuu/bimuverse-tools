@@ -1083,6 +1083,29 @@ export interface Translations {
     earn: string;
     sells: (price: string) => string;
   };
+  /** Shopping list on the Money page. */
+  basket: {
+    title: string;
+    search: string;
+    kinds: string;
+    popular: string;
+    pick: string;
+    add: (name: string) => string;
+    see: (kinds: number) => string;
+    empty: string;
+    clear: string;
+    total: string;
+    each: (price: string) => string;
+    dearer: (shops: string) => string;
+    less: (name: string) => string;
+    more: (name: string) => string;
+    moreTen: (name: string) => string;
+    howMany: (name: string) => string;
+    remove: (name: string) => string;
+    /** In the window of an item. */
+    put: string;
+    open: (count: number) => string;
+  };
   legendary: {
     title: string;
     subtitle: string;
@@ -3051,8 +3074,8 @@ const th: Translations = {
     duration: (min) => (min < 60 ? `${min} นาที` : `${Number((min / 60).toFixed(1))} ชั่วโมง`),
     calcTitle: "คำนวณเงิน",
     views: { calc: "คำนวณเงิน", ways: "วิธีหาเงิน" },
-    viewHints: { calc: "สู้หรือขายแล้วได้เท่าไร", ways: "ทำอะไรดีในแต่ละช่วงของเกม" },
-    calcs: { battle: "สู้ชนะ", sell: "ขายของ", pasture: "เลี้ยง Gimmighoul" },
+    viewHints: { calc: "สู้หรือขายได้เท่าไร ซื้อของรวมเท่าไร", ways: "ทำอะไรดีในแต่ละช่วงของเกม" },
+    calcs: { battle: "สู้ชนะ", sell: "ขายของ", buy: "ซื้อของ", pasture: "เลี้ยง Gimmighoul" },
     opponent: "คู่ต่อสู้",
     wild: "โปเกม่อนป่า",
     count: "จำนวนตัว",
@@ -3085,6 +3108,27 @@ const th: Translations = {
     ],
     earn: "หาเงินให้พอ",
     sells: (price) => `ขายได้ชิ้นละ ${price} ที่ Cobble Merchant`,
+  },
+  basket: {
+    title: "ตะกร้า",
+    search: "ค้นหาของที่จะซื้อ",
+    kinds: "หมวดของที่มีขาย",
+    popular: "ซื้อบ่อย",
+    pick: "กดเพื่อใส่ตะกร้า",
+    add: (name) => `ใส่ ${name} ลงตะกร้า`,
+    see: (kinds) => `ดูตะกร้า · ${kinds} อย่าง`,
+    empty: "กดของที่อยากซื้อ แล้วดูยอดรวมตรงนี้",
+    clear: "ล้างตะกร้า",
+    total: "รวม CobbleDollars",
+    each: (price) => `ชิ้นละ ${price}`,
+    dearer: (shops) => `ที่อื่นแพงกว่า: ${shops}`,
+    less: (name) => `ลด ${name}`,
+    more: (name) => `เพิ่ม ${name}`,
+    moreTen: (name) => `เพิ่ม ${name} 10 ชิ้น`,
+    howMany: (name) => `จำนวน ${name}`,
+    remove: (name) => `เอา ${name} ออก`,
+    put: "ใส่ตะกร้า",
+    open: (count) => `ดูตะกร้า (${count.toLocaleString("en-US")} ชิ้น)`,
   },
   legendary: {
     title: "ตัวในตำนานได้มาอย่างไร",
@@ -5209,8 +5253,8 @@ const en: Translations = {
     duration: (min) => (min < 60 ? `${min} min` : `${Number((min / 60).toFixed(1))} h`),
     calcTitle: "Calculator",
     views: { calc: "Calculator", ways: "Ways to earn" },
-    viewHints: { calc: "What a battle or a sale pays", ways: "What to do at each point of the game" },
-    calcs: { battle: "Battle", sell: "Sell items", pasture: "Gimmighoul" },
+    viewHints: { calc: "What battles and sales pay, and what shopping costs", ways: "What to do at each point of the game" },
+    calcs: { battle: "Battle", sell: "Sell items", buy: "Buy items", pasture: "Gimmighoul" },
     opponent: "Opponent",
     wild: "Wild Pokémon",
     count: "How many",
@@ -5243,6 +5287,27 @@ const en: Translations = {
     ],
     earn: "How to earn it",
     sells: (price) => `Cobble Merchants buy it for ${price} each`,
+  },
+  basket: {
+    title: "Basket",
+    search: "Search items to buy",
+    kinds: "Kinds of items for sale",
+    popular: "Often bought",
+    pick: "Press to add to the basket",
+    add: (name) => `Add ${name} to the basket`,
+    see: (kinds) => `See basket · ${kinds} ${kinds === 1 ? "item" : "items"}`,
+    empty: "Press what you want to buy and see the total here",
+    clear: "Empty basket",
+    total: "Total CobbleDollars",
+    each: (price) => `${price} each`,
+    dearer: (shops) => `Costs more at: ${shops}`,
+    less: (name) => `One less ${name}`,
+    more: (name) => `One more ${name}`,
+    moreTen: (name) => `Ten more ${name}`,
+    howMany: (name) => `How many ${name}`,
+    remove: (name) => `Remove ${name}`,
+    put: "Add to basket",
+    open: (count) => `See basket (${count.toLocaleString("en-US")} of these)`,
   },
   legendary: {
     title: "How to get legendaries",

@@ -101,7 +101,7 @@ export function readMoney(params: URLSearchParams): MoneySelection {
     item: params.get('item') ?? undefined,
     sell: params.get('sell') ?? undefined,
     view: view === 'calc' || view === 'ways' ? view : undefined,
-    calc: calc === 'sell' || calc === 'pasture' ? calc : undefined,
+    calc: calc === 'sell' || calc === 'buy' || calc === 'pasture' ? calc : undefined,
   };
 }
 export function writeMoney(params: URLSearchParams, { goal, item, calc, sell, view }: MoneySelection): void {

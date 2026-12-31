@@ -850,7 +850,7 @@ export interface MoneyData {
   /** Multiplies the money of an expedition that went very well. */
   great: number;
 }
-export type MoneyCalc = 'battle' | 'sell' | 'pasture';
+export type MoneyCalc = 'battle' | 'sell' | 'buy' | 'pasture';
 export type MoneyView = 'calc' | 'ways';
 /** What is chosen on the Money page. */
 export interface MoneySelection {

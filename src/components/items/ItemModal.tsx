@@ -1,5 +1,6 @@
 import React, { useContext, useMemo } from 'react';
-import { Backpack, Cherry, Coins, Egg, GitBranch } from 'lucide-react';
+import { Backpack, Cherry, Coins, Egg, GitBranch, Plus, ShoppingBasket } from 'lucide-react';
+import { addToBasket, countInBasket, useBasket } from '../../utils/basket';
 import { getUsedIn } from '../../utils/itemFinder';
 import { useMoney } from '../../utils/pokemonDetails';
 import { OpenBerryContext, OpenHeldContext } from '../../utils/openItem';
@@ -21,17 +22,19 @@ interface ItemModalProps {
   onOpenEvolution: (id: string) => void;
   onOpenBreeding: () => void;
   onOpenMoney: (goal: number, item: string) => void;
+  onOpenBasket: () => void;
   onOpenLegendary: (dexId: number) => void;
 }
 
 /** One way to get an item in full, the others folded, and what the item is for. */
-export const ItemModal: React.FC<ItemModalProps> = ({ id, texts, onClose, onOpenItem, onOpenDrops, onOpenEvolution, onOpenBreeding, onOpenMoney, onOpenLegendary }) => {
+export const ItemModal: React.FC<ItemModalProps> = ({ id, texts, onClose, onOpenItem, onOpenDrops, onOpenEvolution, onOpenBreeding, onOpenMoney, onOpenBasket, onOpenLegendary }) => {
   const { data, lang, t, pokemonOf } = texts;
   const i = t.items;
   const item = data.items[id];
   const openBerry = useContext(OpenBerryContext);
   const openHeld = useContext(OpenHeldContext);
   const sellPrice = useMoney().data?.items[id]?.price;
+  const inBasket = countInBasket(useBasket(), id);
   const usedIn = useMemo(() => getUsedIn(data, id), [data, id]);
   const desc = id.startsWith('tm:') ? i.tmOf(item.name.slice(3)) : (lang === 'th' && item.descTh) || item.desc;
   const legendaries = item.uses?.legendary?.flatMap((dex) => pokemonOf(dex) ?? []) ?? [];
@@ -70,6 +73,20 @@ export const ItemModal: React.FC<ItemModalProps> = ({ id, texts, onClose, onOpen
               </button>
             )}
           </div>
+          {item.shops && (
+            <div className="mt-2 flex flex-wrap gap-2">
+              <button type="button" onClick={() => addToBasket(id)} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-300 px-4 text-sm font-extrabold text-slate-950 transition-colors hover:bg-emerald-200 cursor-pointer">
+                <Plus aria-hidden className="h-4 w-4" />
+                {t.basket.put}
+              </button>
+              {inBasket > 0 && (
+                <button type="button" onClick={onOpenBasket} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-slate-800 px-4 text-sm font-bold text-white transition-colors hover:bg-slate-700 cursor-pointer">
+                  <ShoppingBasket aria-hidden className="h-4 w-4 text-emerald-300" />
+                  <span aria-live="polite">{t.basket.open(inBasket)}</span>
+                </button>
+              )}
+            </div>
+          )}
         </div>
 
         <ItemWays id={id} texts={texts} onOpenItem={onOpenItem} onOpenDrops={onOpenDrops} />

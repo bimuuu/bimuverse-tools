@@ -35,7 +35,7 @@ const KEYWORDS: Record<PageTab, string[]> = {
   biomes: ['biome', 'biomes', 'habitat', 'habitats', 'terralith', 'ไบโอม', 'พื้นที่', 'แถวนี้มีอะไร', 'ถิ่นที่อยู่'],
   places: ['place', 'places', 'structure', 'structures', 'chest', 'chests', 'dungeon', 'dungeons', 'village', 'ruins', 'explore', 'exploring', 'สถานที่', 'สิ่งก่อสร้าง', 'หีบ', 'ซากโบราณ', 'สำรวจ', 'ดันเจี้ยน'],
   berries: ['berry', 'berries', 'mulch', 'เบอร์รี่', 'เบอรรี่', 'เบอรี่', 'ปลูก', 'ผลไม้'],
-  money: ['money', 'cash', 'coins', 'cobbledollar', 'cobbledollars', 'sell', 'earn', 'เงิน', 'หาเงิน', 'ขาย', 'ขายของ'],
+  money: ['money', 'cash', 'coins', 'cobbledollar', 'cobbledollars', 'sell', 'earn', 'basket', 'shopping', 'shopping list', 'ตะกร้า', 'ซื้อของ', 'เงิน', 'หาเงิน', 'ขาย', 'ขายของ'],
   abilities: ['ability', 'abilities', 'hidden ability', 'hidden abilities', 'ability patch', 'ability capsule', 'อบิลิตี้', 'อบิลิตี', 'อะบิลิตี้', 'ความสามารถ', 'อบิลิตี้ซ่อน'],
   held: ['held item', 'held items', 'hold item', 'holding', 'gem', 'gems', 'choice', 'ของถือ', 'ไอเทมถือ', 'ใส่ของ', 'ของสวมใส่', 'ให้โปเกม่อนถือ'],
   help: ['help', 'faq', 'q&a', 'question', 'questions', 'how to use', 'ถามตอบ', 'ถาม-ตอบ', 'คำถาม', 'ช่วยเหลือ', 'วิธีใช้', 'ใช้ยังไง'],

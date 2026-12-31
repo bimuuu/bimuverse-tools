@@ -58,6 +58,13 @@ const Content: React.FC<MoneyPageProps & { data: MoneyData }> = ({ data, trainer
   const trainers = trainersData.default;
   const ways = useMemo(() => getMoneyWays(data, trainers), [data, trainers]);
   const { goal } = selection;
+  /** Counts up so that the goal box starts anew with the amount sent there. */
+  const [sent, setSent] = useState(0);
+  const earn = (total: number) => {
+    onChange({ ...selection, goal: total, item: undefined, view: 'ways' });
+    setSent(sent + 1);
+    window.scrollTo({ top: 0 });
+  };
   const view = getMoneyView(selection);
 
   const card = ({ id, unit, min, max }: MoneyWay) => (
@@ -99,11 +106,11 @@ const Content: React.FC<MoneyPageProps & { data: MoneyData }> = ({ data, trainer
 
       {/* Both stay mounted, so nothing picked is lost on a look at the other one. */}
       <div hidden={view !== 'calc'}>
-        <MoneyCalculator data={data} trainersData={trainersData} calc={selection.calc ?? 'battle'} onCalcChange={(calc) => onChange({ ...selection, calc })} sell={selection.sell} onSellChange={(sell) => onChange({ ...selection, sell })} lang={lang} t={t} />
+        <MoneyCalculator data={data} trainersData={trainersData} calc={selection.calc ?? 'battle'} onCalcChange={(calc) => onChange({ ...selection, calc })} sell={selection.sell} onSellChange={(sell) => onChange({ ...selection, sell })} onEarn={earn} lang={lang} t={t} />
       </div>
 
       <div className={view === 'ways' ? 'flex flex-col gap-6' : 'hidden'}>
-        <MoneyGoal selection={selection} onChange={(change) => onChange({ ...selection, ...change, view: 'ways' })} t={t} />
+        <MoneyGoal key={sent} selection={selection} onChange={(change) => onChange({ ...selection, ...change, view: 'ways' })} t={t} />
 
         {STAGES.map((stage) => (
           <section key={stage} aria-labelledby={`money-${stage}`}>
