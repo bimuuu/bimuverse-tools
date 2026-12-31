@@ -1,13 +1,13 @@
-import React, { useContext } from 'react';
-import { Check, Map as MapIcon, Wand2 } from 'lucide-react';
+import React from 'react';
+import { Wand2 } from 'lucide-react';
 import type { BattleData, BuildsData, Language } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import type { Attack } from '../../utils/buildAdvisor';
 import type { Counter } from '../../utils/counters';
-import { HuntContext } from '../../utils/openItem';
 import { BigSprite } from '../BigSprite';
 import { BuildCard } from '../builds/BuildCard';
 import { TYPE_LOOKS } from '../cardLooks';
+import { HuntButton } from '../hunt/HuntButton';
 import { TypeBadge } from '../TypeBadge';
 import { VERDICT_BADGES } from './counterText';
 
@@ -29,9 +29,7 @@ interface CounterDetailProps {
 /** The fight against each set of the foe, and the set to use for it. */
 export const CounterDetail: React.FC<CounterDetailProps> = ({ counter, name, sprite, foeName, level, owned, onOpenBuilds, battle, builds, lang, t }) => {
   const x = t.counters;
-  const hunt = useContext(HuntContext);
   const wish = { dexId: counter.dexId, form: counter.form };
-  const inPlan = hunt.has(wish);
   const look = TYPE_LOOKS[counter.types[0] ?? 'normal'];
   const Mark = look.icon;
   const attack = (label: string, move: Attack | null, none: string) =>
@@ -70,16 +68,7 @@ export const CounterDetail: React.FC<CounterDetailProps> = ({ counter, name, spr
           {t.navBuilds}
         </button>
         {!owned && (
-          <button
-            type="button"
-            aria-pressed={inPlan}
-            disabled={hunt.full && !inPlan}
-            onClick={() => hunt.toggle(wish)}
-            className={`${action} disabled:cursor-default disabled:opacity-50 ${inPlan ? 'border-lime-400 bg-lime-400 text-slate-950 hover:bg-lime-300' : 'border-lime-400/60 bg-lime-400/10 text-lime-100 hover:bg-lime-400/25'}`}
-          >
-            {inPlan ? <Check aria-hidden className="h-4 w-4 shrink-0" /> : <MapIcon aria-hidden className="h-4 w-4 shrink-0" />}
-            {inPlan ? t.hunt.inPlan : hunt.full ? t.hunt.fullShort : t.navHunt}
-          </button>
+          <HuntButton wish={wish} name={name} className="flex-1 px-3 sm:flex-none sm:px-5" t={t} />
         )}
       </div>
 

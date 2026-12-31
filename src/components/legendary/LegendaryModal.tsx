@@ -21,8 +21,8 @@ interface LegendaryModalProps {
   onClose: () => void;
   onOpenStats: () => void;
   onOpenBuilds: (dexId: number) => void;
-  /** Puts it in the hunt plan or takes it out. */
-  onHunt: (dexId: number) => void;
+  /** Called after it was put in the hunt plan or taken out. */
+  onHunted: () => void;
   onOpenFood: (dexId: number) => void;
   onOpenShiny: (dexId: number) => void;
   onOpenRaid: (dexId: number) => void;
@@ -84,7 +84,7 @@ const WildSpawn: React.FC<{ spawn: LegendarySpawn; dexId: number; data: Legendar
 };
 
 /** The steps to get one legendary, in the order a player does them. */
-export const LegendaryModal: React.FC<LegendaryModalProps> = ({ pokemon, entry, data, onClose, onOpenStats, onOpenBuilds, onHunt, onOpenFood, onOpenShiny, onOpenRaid, lang, t }) => {
+export const LegendaryModal: React.FC<LegendaryModalProps> = ({ pokemon, entry, data, onClose, onOpenStats, onOpenBuilds, onHunted, onOpenFood, onOpenShiny, onOpenRaid, lang, t }) => {
   const l = t.legendary;
   const levels = getLevels(entry);
   const openCatching = useContext(OpenCatchingContext);
@@ -277,7 +277,7 @@ export const LegendaryModal: React.FC<LegendaryModalProps> = ({ pokemon, entry, 
           </section>
         )}
 
-        <PlanButtons dexId={entry.dexId} name={pokemon.name} onOpenBuilds={onOpenBuilds} onHunt={onHunt} t={t} />
+        <PlanButtons dexId={entry.dexId} name={pokemon.name} onOpenBuilds={onOpenBuilds} onHunted={onHunted} t={t} />
         <div className={`-mt-2 grid gap-2 ${entry.way === 'other' ? 'grid-cols-2' : 'grid-cols-1 min-[400px]:grid-cols-3'}`}>
           {entry.way !== 'other' && (
             <button type="button" onClick={() => openCatching(entry.dexId)} className={`${ACTION} border-red-300/60 bg-red-300/10 text-red-100 hover:bg-red-300/25`}>

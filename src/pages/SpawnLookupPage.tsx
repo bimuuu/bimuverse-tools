@@ -505,10 +505,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
                 onOpenForms={(dexId) => openDetail(dexId, true)}
                 onOpenDetail={(dexId) => openDetail(dexId, false)}
                 onOpenBuilds={onOpenBuilds}
-                onHunt={(dexId) => {
-                  hunt.toggle({ dexId });
-                  setHunting(true);
-                }}
+                onHunted={() => setHunting(true)}
                 t={t}
               />
             ))}

@@ -1,14 +1,14 @@
-import React, { useContext, useState } from 'react';
-import { BarChart3, Check, ChevronDown, Coins, Crown, Gem, Map as MapIcon, Wand2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { BarChart3, ChevronDown, Coins, Crown, Gem, Wand2 } from 'lucide-react';
 import type { Language, PokemonType, RaidBoss, RaidData, RaidSelection, SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { hasLegendaryGuide } from '../../utils/legendary';
-import { HuntContext } from '../../utils/openItem';
 import { useBattleData } from '../../utils/pokemonDetails';
 import { canBeTera, fits, formatPercent, getOneIn, getSafeTypes } from '../../utils/raid';
 import { ALL_TYPES } from '../../utils/typeEffectiveness';
 import { BigSprite } from '../BigSprite';
 import { TYPE_LOOKS } from '../cardLooks';
+import { HuntButton } from '../hunt/HuntButton';
 import { LoadError } from '../LoadError';
 import { Modal } from '../Modal';
 import { TypeBadge } from '../TypeBadge';
@@ -47,7 +47,6 @@ const Section: React.FC<{ title: string; color: string; children: React.ReactNod
 export const RaidBossModal: React.FC<RaidBossModalProps> = ({ data, pokemon, bosses, selection, onClose, onOpenStats, onOpenBuilds, onOpenLegendary, lang, t }) => {
   const r = t.raid;
   const battle = useBattleData();
-  const hunt = useContext(HuntContext);
   const [index, setIndex] = useState(() => Math.max(0, bosses.findIndex((b) => fits(b, selection))));
   const boss = bosses[index];
   const [crystal, setCrystal] = useState<PokemonType | ''>(selection.type ?? '');
@@ -59,7 +58,6 @@ export const RaidBossModal: React.FC<RaidBossModalProps> = ({ data, pokemon, bos
   const TeraIcon = tera ? TYPE_LOOKS[tera].icon : Gem;
   // Mega, Gigantamax and forms only the boss has cannot be looked for in the wild.
   const wish = { dexId: boss.dexId, form: boss.build };
-  const inPlan = hunt.has(wish);
 
   const moves = battle.data ? boss.moves.map((id) => ({ id, ...battle.data!.moves[id] })) : [];
   const safe = getSafeTypes(moves.filter((m) => m.category !== 'status').map((m) => m.type));
@@ -225,16 +223,7 @@ export const RaidBossModal: React.FC<RaidBossModalProps> = ({ data, pokemon, bos
               {r.otherWay}
             </button>
           ) : (
-            <button
-              type="button"
-              aria-pressed={inPlan}
-              disabled={hunt.full && !inPlan}
-              onClick={() => hunt.toggle(wish)}
-              className={`${ACTION} disabled:cursor-default disabled:opacity-50 ${inPlan ? 'border-lime-400 bg-lime-400 text-slate-950 hover:bg-lime-300' : 'border-lime-400/60 bg-lime-400/10 text-lime-100 hover:bg-lime-400/25'}`}
-            >
-              {inPlan ? <Check aria-hidden className="h-4 w-4 shrink-0" /> : <MapIcon aria-hidden className="h-4 w-4 shrink-0" />}
-              {inPlan ? t.hunt.inPlan : hunt.full ? t.hunt.fullShort : r.huntIt}
-            </button>
+            <HuntButton wish={wish} name={pokemon.name} label={r.huntIt} t={t} />
           )}
         </div>
       </article>

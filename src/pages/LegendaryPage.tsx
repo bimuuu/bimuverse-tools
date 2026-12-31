@@ -49,10 +49,6 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
   const hunt = useContext(HuntContext);
   /** Something was put in the plan here, so the way to it is shown. */
   const [hunting, setHunting] = useState(false);
-  const handleHunt = (dexId: number) => {
-    hunt.toggle({ dexId });
-    setHunting(true);
-  };
 
   const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId, s])), [spawns]);
   const found = useMemo(() => {
@@ -208,7 +204,7 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
                         {t.detailOpen}
                       </button>
                     }
-                    shortcuts={<PlanButtons dexId={entry.dexId} name={byDex.get(entry.dexId)!.name} onOpenBuilds={onOpenBuilds} onHunt={handleHunt} t={t} />}
+                    shortcuts={<PlanButtons dexId={entry.dexId} name={byDex.get(entry.dexId)!.name} onOpenBuilds={onOpenBuilds} onHunted={() => setHunting(true)} t={t} />}
                     t={t}
                   />
                 );
@@ -241,7 +237,7 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
           onClose={() => onSelect(null)}
           onOpenStats={() => setStatsId(selected.dexId)}
           onOpenBuilds={onOpenBuilds}
-          onHunt={handleHunt}
+          onHunted={() => setHunting(true)}
           onOpenFood={onOpenFood}
           onOpenShiny={onOpenShiny}
           onOpenRaid={onOpenRaid}

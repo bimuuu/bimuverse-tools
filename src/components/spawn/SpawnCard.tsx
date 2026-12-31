@@ -25,8 +25,8 @@ interface SpawnCardProps {
   onOpenForms: (dexId: number) => void;
   onOpenDetail: (dexId: number) => void;
   onOpenBuilds: (dexId: number) => void;
-  /** Puts it in the hunt plan or takes it out. */
-  onHunt: (dexId: number) => void;
+  /** Called after it was put in the hunt plan or taken out. */
+  onHunted: () => void;
   t: Translations;
 }
 
@@ -38,7 +38,7 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
   onOpenForms,
   onOpenDetail,
   onOpenBuilds,
-  onHunt,
+  onHunted,
   t,
 }) => {
   const rarityClass = RARITY_STYLES[entry.rarity] || RARITY_STYLES.Unknown;
@@ -136,7 +136,7 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
       }
       shortcuts={
         dexId && (
-          <PlanButtons dexId={dexId} name={entry.name} onOpenBuilds={onOpenBuilds} onHunt={onHunt} t={t} />
+          <PlanButtons dexId={dexId} name={entry.name} onOpenBuilds={onOpenBuilds} onHunted={onHunted} t={t} />
         )
       }
     >

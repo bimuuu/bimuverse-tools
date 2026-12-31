@@ -1,14 +1,14 @@
-import React, { useContext } from 'react';
-import { Check, Map as MapIcon, Minus, Plus, ShieldCheck, Swords, X, type LucideIcon } from 'lucide-react';
+import React from 'react';
+import { Check, Minus, Plus, ShieldCheck, Swords, X, type LucideIcon } from 'lucide-react';
 import type { BattleData } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { applyForm } from '../../utils/battleForms';
 import type { Verdict } from '../../utils/buildAdvisor';
-import { HuntContext } from '../../utils/openItem';
 import type { Suggestion } from '../../utils/teamAdvisor';
 import { BigSprite } from '../BigSprite';
 import { TYPE_LOOKS } from '../cardLooks';
 import { VERDICT_BADGES } from '../counters/counterText';
+import { HuntButton } from '../hunt/HuntButton';
 import { TypeBadge } from '../TypeBadge';
 import { TypeRow } from '../TypeRow';
 
@@ -36,12 +36,10 @@ const MAX_GAPS = 2;
 /** A Pokémon to add: which gap of the team it fills, then how it does against every foe. */
 export const SuggestionCard: React.FC<SuggestionCardProps> = ({ suggestion, name, sprite, note, hasTeam, onAdd, battle, t }) => {
   const b = t.builds;
-  const hunt = useContext(HuntContext);
   const { entry, types, matchups, beats, resists, covers, special } = suggestion;
   const look = TYPE_LOOKS[types[0] ?? 'normal'];
   const Mark = look.icon;
   const wish = { dexId: entry.dex, form: entry.form.label };
-  const inPlan = hunt.has(wish);
   const gaps = hasTeam ? beats : [];
   return (
     <article className={`flex h-full flex-col overflow-hidden rounded-2xl border-2 bg-slate-900 shadow-lg ${look.frame}`}>
@@ -122,19 +120,7 @@ export const SuggestionCard: React.FC<SuggestionCardProps> = ({ suggestion, name
             {b.addToTeam}
           </button>
           {!special && (
-            <button
-              type="button"
-              aria-pressed={inPlan}
-              aria-label={`${t.navHunt}: ${name}`}
-              disabled={hunt.full && !inPlan}
-              onClick={() => hunt.toggle(wish)}
-              className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border-2 px-3 text-sm font-bold cursor-pointer disabled:cursor-default disabled:opacity-50 ${
-                inPlan ? 'border-lime-400 bg-lime-400 text-slate-950 hover:bg-lime-300' : 'border-lime-400/60 bg-lime-400/10 text-lime-100 hover:bg-lime-400/25'
-              }`}
-            >
-              {inPlan ? <Check aria-hidden className="h-4 w-4 shrink-0" /> : <MapIcon aria-hidden className="h-4 w-4 shrink-0" />}
-              {inPlan ? t.hunt.inPlan : hunt.full ? t.hunt.fullShort : t.navHunt}
-            </button>
+            <HuntButton wish={wish} name={name} className="px-3" t={t} />
           )}
         </div>
       </div>
