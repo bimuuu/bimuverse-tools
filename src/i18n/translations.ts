@@ -87,7 +87,6 @@ export interface Translations {
   filterBiome: string;
   filterType: string;
   filterCategory: string;
-  allOption: string;
   rarityLabel: (rarity: string) => string;
   genOption: (gen: number) => string;
   allBiomes: string;
@@ -1819,7 +1818,6 @@ const th: Translations = {
   filterBiome: "สถานที่ / ไบโอม",
   filterType: "ธาตุ",
   filterCategory: "กลุ่ม",
-  allOption: "ทั้งหมด",
   rarityLabel: getThaiRarityLabel,
   genOption: (gen) => `Gen ${gen}`,
   allBiomes: "ทุกสถานที่ / ไบโอม",
@@ -3994,7 +3992,6 @@ const en: Translations = {
   filterBiome: "Location / Biome",
   filterType: "Type",
   filterCategory: "Category",
-  allOption: "All",
   rarityLabel: (rarity) => rarity,
   genOption: (gen) => `Gen ${gen}`,
   allBiomes: "All Locations / Biomes",

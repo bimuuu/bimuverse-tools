@@ -1,5 +1,5 @@
 import React, { useContext, useMemo, useState } from "react";
-import { Search, X, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import type {
   EvolutionDataset,
   EvolutionNode,
@@ -9,7 +9,8 @@ import type {
 import type { Translations } from "../i18n/translations";
 import { ALL_TYPES } from "../utils/typeEffectiveness";
 import { ALL_CATEGORIES } from "../utils/pokemonCategories";
-import { GENERATIONS, SPAWN_RARITIES, filterSpawns, type SpawnFilterValues } from "../utils/spawnFilters";
+import { GENERATIONS } from "../utils/filterCounts";
+import { SPAWN_RARITIES, filterSpawns, type SpawnFilterValues } from "../utils/spawnFilters";
 import { getEvolutionChain } from "../utils/evolution";
 import { matchPokemon } from "../utils/searchName";
 import { HuntContext } from "../utils/openItem";
@@ -21,7 +22,7 @@ import { EvolutionModal } from "../components/EvolutionModal";
 import { useFilter } from "../utils/pageFilters";
 import { useShownCount } from "../utils/shownCount";
 import { BackToClose } from "../utils/pageHistory";
-import { FilterToggle } from "../components/FilterToggle";
+import { FilterBar } from "../components/FilterParts";
 import { NoResults, SearchHints } from "../components/search/SearchHints";
 import { ClearButton } from "../components/ClearButton";
 import { PageHeader } from "../components/PageHeader";
@@ -68,7 +69,6 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   const [selectedGen, setSelectedGen] = useFilter("spawns", "gen", GENERATIONS);
   const [selectedType, onTypeChange] = useFilter("spawns", "type", ALL_TYPES);
   const [selectedCategory, setSelectedCategory] = useFilter("spawns", "category", ALL_CATEGORIES);
-  const [filtersOpen, setFiltersOpen] = useState(false);
   const [detailOnSpecial, setDetailOnSpecial] = useState(false);
   const [visibleCount, setVisibleCount] = useShownCount("spawns", PAGE_SIZE, [search, selectedRarity, selectedGen, selectedType, selectedCategory]);
   const [evoModal, setEvoModal] = useState<{
@@ -125,50 +125,9 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
 
       {/* Filter Bar */}
       <Panel raised>
-        <div className="flex items-center gap-2">
-          <div className="relative min-w-0 flex-1">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-emerald-300" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => onSearchChange(e.target.value)}
-              placeholder={t.searchPlaceholder}
-              aria-label={t.searchPlaceholder}
-              className={`h-12 w-full rounded-xl border border-slate-700/80 bg-slate-950/90 pl-11 ${search ? "pr-11" : "pr-2"} text-base text-white placeholder-slate-400 outline-none transition-colors focus:border-emerald-400`}
-            />
-            {search && (
-              <button
-                type="button"
-                onClick={() => onSearchChange("")}
-                aria-label={t.clearSearch}
-                className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 hover:text-white cursor-pointer"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            )}
-          </div>
-          <FilterToggle open={filtersOpen} onToggle={() => setFiltersOpen(!filtersOpen)} count={active.length} controls="spawn-filters" t={t} />
-        </div>
-
-        {!filtersOpen && active.length > 0 && (
-          <div role="group" aria-label={t.activeFilters} className="mt-3 flex flex-wrap gap-2 sm:hidden">
-            {active.map(({ label, clear }) => (
-              <button
-                key={label}
-                type="button"
-                onClick={clear}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-emerald-300 px-3 text-sm font-bold text-slate-950 cursor-pointer"
-              >
-                {label}
-                <X aria-hidden className="h-4 w-4 shrink-0" />
-              </button>
-            ))}
-          </div>
-        )}
-
-        <div id="spawn-filters" className={`mt-4 flex-col gap-3 sm:flex ${filtersOpen ? "flex" : "hidden"}`}>
+        <FilterBar id="spawn-filters" search={search} onSearch={onSearchChange} active={active} accent="emerald" t={t}>
           <SpawnFilters chosen={chosen} onChoose={(name, value) => (setters[name] as (v: typeof value) => void)(value)} counts={counts} t={t} />
-        </div>
+        </FilterBar>
         <SearchHints
           tab="spawns"
           query={search}

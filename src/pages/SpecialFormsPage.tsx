@@ -1,21 +1,20 @@
-import React, { useMemo, useState } from 'react';
-import { Search, X } from 'lucide-react';
+import React, { useMemo } from 'react';
 import type { Language, PokemonType, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import {
   countSpecialForms,
   getSpecialForms,
   SPECIAL_FORM_FILTERS,
-  type SpecialFormFilter,
 } from '../utils/specialForms';
+import { GENERATIONS, applyFilters } from '../utils/filterCounts';
 import { matchPokemon } from '../utils/searchName';
 import { ALL_TYPES } from '../utils/typeEffectiveness';
-import { FilterSelect } from '../components/FilterSelect';
+import { FormFilters } from '../components/forms/FormFilters';
 import { SpecialFormCard } from '../components/forms/SpecialFormCard';
 import { PokemonDetailModal } from '../components/pokemon/PokemonDetailModal';
 import { useShownCount } from '../utils/shownCount';
 import { useFilter } from '../utils/pageFilters';
-import { FilterToggle } from '../components/FilterToggle';
+import { FilterBar } from '../components/FilterParts';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
 import { ClearButton } from '../components/ClearButton';
 import { PageHeader } from '../components/PageHeader';
@@ -37,7 +36,6 @@ interface SpecialFormsPageProps {
 }
 
 const PAGE_SIZE = 48;
-const GENERATIONS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
 
 export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
   spawns,
@@ -56,33 +54,42 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
   const [kind, setKind] = useFilter('forms', 'kind', SPECIAL_FORM_FILTERS);
   const [gen, setGen] = useFilter('forms', 'gen', GENERATIONS);
   const [type, setType] = useFilter('forms', 'type', ALL_TYPES);
-  const [filtersOpen, setFiltersOpen] = useState(false);
   const [visibleCount, setVisibleCount] = useShownCount('forms', PAGE_SIZE, [search, kind, gen, type]);
-
 
   const all = useMemo(() => spawns.map((pokemon) => ({ pokemon, special: getSpecialForms(pokemon.dexId) })), [spawns]);
 
   // No query: only Pokémon with something special. With a query: everyone, so "has none" is also an answer.
-  const results = useMemo(() => {
+  const found = useMemo(() => {
     const query = search.trim();
-    const matches = all.filter(({ pokemon, special }) => {
-      if (kind && !countSpecialForms(special, kind)) return false;
-      if (gen && pokemon.gen !== Number(gen)) return false;
-      if (type && !pokemon.types.includes(type)) return false;
-      if (!query) return special !== null;
-      return matchPokemon(pokemon, query) >= 0;
-    });
-    return query ? matches.sort((a, b) => Number(b.special !== null) - Number(a.special !== null)) : matches;
-  }, [all, search, kind, gen, type]);
+    if (!query) return all.filter(({ special }) => special);
+    return all.filter(({ pokemon }) => matchPokemon(pokemon, query) >= 0).sort((a, b) => Number(b.special !== null) - Number(a.special !== null));
+  }, [all, search]);
+  const { list: results, counts } = useMemo(
+    () =>
+      applyFilters(found, { kind, gen, type }, ({ pokemon, special }) => ({
+        kind: SPECIAL_FORM_FILTERS.filter((id) => countSpecialForms(special, id)),
+        gen: [String(pokemon.gen)],
+        type: pokemon.types,
+      })),
+    [found, kind, gen, type],
+  );
 
   const shown = results.slice(0, visibleCount);
   const selected = selectedDexId ? spawns.find((s) => s.dexId === selectedDexId) : undefined;
-  const hasFilters = Boolean(search || kind || gen || type);
-  const resetAll = () => {
-    setSearch('');
+  /** In words, to take them off while the buttons are folded away. */
+  const active = [
+    kind && { label: t.formsFilters[kind], clear: () => setKind('') },
+    gen && { label: t.genOption(Number(gen)), clear: () => setGen('') },
+    type && { label: t.typeNames[type], clear: () => setType('') },
+  ].filter((x) => x !== '');
+  const clearFilters = () => {
     setKind('');
     setGen('');
     setType('');
+  };
+  const resetAll = () => {
+    setSearch('');
+    clearFilters();
   };
 
   return (
@@ -90,82 +97,25 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
       <PageHeader title={t.formsTitle} subtitle={t.formsSubtitle} />
 
       <Panel raised>
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-end">
-          <div className="flex items-center gap-2 lg:w-64 lg:shrink-0">
-          <div className="relative min-w-0 flex-1">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={t.searchPlaceholder}
-              aria-label={t.searchPlaceholder}
-              className="w-full rounded-xl border border-slate-700/80 bg-slate-950/90 py-2 pl-9 pr-9 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-violet-500"
-            />
-            {search && (
-              <button
-                type="button"
-                onClick={() => setSearch('')}
-                aria-label={t.clearSearch}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-0.5 text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            )}
-          </div>
-
-          <FilterToggle open={filtersOpen} onToggle={() => setFiltersOpen(!filtersOpen)} count={[kind, gen, type].filter(Boolean).length} controls="forms-filters" t={t} />
-          </div>
-
-          <div className="hidden h-9 w-px shrink-0 bg-slate-800 lg:block" aria-hidden="true" />
-
-          <div id="forms-filters" className={`${filtersOpen ? 'grid' : 'hidden'} flex-1 grid-cols-2 gap-2.5 sm:grid sm:grid-cols-3`}>
-            <FilterSelect
-              id="forms-kind"
-              label={t.formsFilterLabel}
-              value={kind}
-              onChange={(v) => setKind(v as SpecialFormFilter | '')}
-              options={SPECIAL_FORM_FILTERS.map((f) => ({ value: f, label: t.formsFilters[f] }))}
-              allLabel={t.allOption}
-            />
-            <FilterSelect
-              id="forms-gen"
-              label={t.filterGen}
-              value={gen}
-              onChange={setGen}
-              options={GENERATIONS.map((g) => ({ value: g, label: t.genOption(Number(g)) }))}
-              allLabel={t.allOption}
-            />
-            <FilterSelect
-              id="forms-type"
-              label={t.filterType}
-              value={type}
-              onChange={(v) => setType(v as PokemonType | '')}
-              options={ALL_TYPES.map((x) => ({ value: x, label: t.typeNames[x] }))}
-              allLabel={t.allOption}
-            />
-          </div>
-        </div>
+        <FilterBar id="forms-filters" search={search} onSearch={setSearch} active={active} accent="violet" t={t}>
+          <FormFilters kind={kind} onKind={setKind} gen={gen} onGen={setGen} type={type} onType={setType} counts={counts} t={t} />
+        </FilterBar>
         <SearchHints
           tab="forms"
           query={search}
           onQuery={setSearch}
           found={results.length}
-          filtered={Boolean(kind || gen || type)}
-          onClearFilters={() => {
-            setKind('');
-            setGen('');
-            setType('');
-          }}
+          filtered={active.length > 0}
+          onClearFilters={clearFilters}
           countAll={() => all.filter(({ pokemon }) => matchPokemon(pokemon, search) >= 0).length}
           lang={lang}
           t={t}
         />
       </Panel>
 
-      <div className="my-4 flex min-h-7 items-center justify-between gap-2 text-xs font-medium text-slate-400">
+      <div className="my-4 flex min-h-8 items-center justify-between gap-3 text-sm font-medium text-slate-300">
         <span>{t.resultsCount(shown.length, results.length)}</span>
-        {hasFilters && (
+        {(search || active.length > 0) && (
           <ClearButton onClick={resetAll} compact>{t.resetFilters}</ClearButton>
         )}
       </div>
