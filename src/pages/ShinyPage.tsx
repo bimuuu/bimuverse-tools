@@ -7,6 +7,7 @@ import { useLegendary, useShiny } from '../utils/pokemonDetails';
 import { getShinyMethods } from '../utils/shiny';
 import { PageNotes } from '../components/PageNotes';
 import { PokemonPicker } from '../components/builds/PokemonPicker';
+import { ExampleCards } from '../components/pokemon/ExampleCards';
 import { ShinyMethodCard } from '../components/shiny/ShinyMethodCard';
 import { PokemonSprite, TypeBadge } from '../components/TypeBadge';
 
@@ -120,11 +121,7 @@ export const ShinyPage: React.FC<ShinyPageProps> = ({ spawns, evolutionData, sel
         </div>
       ) : !pokemon ? (
         <>
-          <div className="mt-4 rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 px-6 py-8 text-center">
-            <p className="text-base font-bold text-slate-200">{s.examples}</p>
-            <p className="mt-1 text-sm text-slate-400">{s.examplesHint}</p>
-            <div className="mt-4 flex flex-wrap justify-center gap-2">{EXAMPLES.flatMap((id) => byDex.get(id) ?? []).map(chip)}</div>
-          </div>
+          <ExampleCards title={s.examples} hint={s.examplesHint} ids={EXAMPLES} byDex={byDex} shiny onSelect={select} t={t} />
           <h2 className="mt-8 text-lg font-bold text-white">{s.againTitle}</h2>
           <p className="mt-1 text-sm text-slate-400">{s.againHint}</p>
           <div className="mt-4 flex flex-col gap-4">

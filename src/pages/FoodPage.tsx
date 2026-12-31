@@ -7,8 +7,8 @@ import { hasLegendaryGuide } from '../utils/legendary';
 import { formatShare, getFoodAdvice, getSpots, getTargets, type FoodOption } from '../utils/spawnFood';
 import { PageNotes } from '../components/PageNotes';
 import { FilterSelect } from '../components/FilterSelect';
-import { PokemonSprite } from '../components/TypeBadge';
 import { PokemonPicker } from '../components/builds/PokemonPicker';
+import { ExampleCards } from '../components/pokemon/ExampleCards';
 import { FoodCard } from '../components/food/FoodCard';
 import { SpotCard } from '../components/food/SpotCard';
 
@@ -39,6 +39,10 @@ export const FoodPage: React.FC<FoodPageProps> = ({ spawns, selection, onChange,
   const [allFor, setAllFor] = useState('');
   const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId, s])), [spawns]);
   const pokemon = selection.dexId ? byDex.get(selection.dexId) : undefined;
+  const select = (dexId: number) => {
+    onChange({ dexId });
+    window.scrollTo({ top: 0 });
+  };
 
   const targets = useMemo(() => (data && selection.dexId ? getTargets(data, selection.dexId) : []), [data, selection.dexId]);
   const target = targets.find((x) => x.key === (selection.form ?? '')) ?? targets[0];
@@ -85,7 +89,7 @@ export const FoodPage: React.FC<FoodPageProps> = ({ spawns, selection, onChange,
 
       <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <PokemonPicker spawns={spawns} label={f.pick} selected={pokemon} onSelect={(dexId) => onChange({ dexId })} t={t} />
+          <PokemonPicker spawns={spawns} label={f.pick} selected={pokemon} onSelect={select} t={t} />
           {data && target && (
             <>
               {targets.length > 1 && (
@@ -137,26 +141,7 @@ export const FoodPage: React.FC<FoodPageProps> = ({ spawns, selection, onChange,
       </div>
 
       {!pokemon ? (
-        <div className="mt-4 rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 px-6 py-12 text-center">
-          <p className="text-base font-bold text-slate-200">{f.empty}</p>
-          <p className="mt-1 text-sm text-slate-400">{f.emptyHint}</p>
-          <div className="mt-4 flex flex-wrap justify-center gap-2">
-            {EXAMPLES.map((id) => byDex.get(id)).map(
-              (s) =>
-                s && (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => onChange({ dexId: s.dexId! })}
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 py-1 pl-1.5 pr-3 text-sm font-semibold text-slate-200 hover:border-pink-400/60 hover:bg-slate-800 cursor-pointer"
-                  >
-                    <PokemonSprite src={s.sprite} alt="" className="h-9 w-9" />
-                    {s.name}
-                  </button>
-                ),
-            )}
-          </div>
-        </div>
+        <ExampleCards title={f.empty} hint={f.emptyHint} ids={EXAMPLES} byDex={byDex} onSelect={select} t={t} />
       ) : failed ? (
         <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-3 py-2.5 text-sm text-rose-200">
           {t.detailsFailed}

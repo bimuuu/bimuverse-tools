@@ -4,6 +4,7 @@ import type { BreedingSelection, Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { PageNotes } from '../components/PageNotes';
 import { PokemonPicker } from '../components/builds/PokemonPicker';
+import { ExampleCards } from '../components/pokemon/ExampleCards';
 import { GoalPicker } from '../components/breeding/GoalPicker';
 import { PartnerList } from '../components/breeding/PartnerList';
 import { PlanSteps } from '../components/breeding/PlanSteps';
@@ -106,23 +107,7 @@ export const BreedingPage: React.FC<BreedingPageProps> = ({ spawns, selection, o
           </button>
         </div>
       ) : !pokemon ? (
-        <div className="mt-4 rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 px-6 py-8 text-center">
-          <p className="text-base font-bold text-slate-200">{b.examples}</p>
-          <p className="mt-1 text-sm text-slate-400">{b.examplesHint}</p>
-          <div className="mt-4 flex flex-wrap justify-center gap-2">
-            {EXAMPLES.flatMap((id) => byDex.get(id) ?? []).map((s) => (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => select(s.dexId!)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 py-1 pl-1.5 pr-3 text-sm font-semibold text-slate-200 hover:border-orange-400/60 hover:bg-slate-800 cursor-pointer"
-              >
-                <PokemonSprite src={s.sprite} alt="" className="h-9 w-9" />
-                {s.name}
-              </button>
-            ))}
-          </div>
-        </div>
+        <ExampleCards title={b.examples} hint={b.examplesHint} ids={EXAMPLES} byDex={byDex} onSelect={select} t={t} />
       ) : !data || !candidates.data || !battle.data || !plan || !chances ? (
         <div role="status" aria-label={t.detailsLoading} className="mt-4 animate-pulse">
           <div className="h-28 rounded-2xl bg-slate-800/60" />

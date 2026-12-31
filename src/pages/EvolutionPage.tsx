@@ -6,8 +6,8 @@ import { ItemIcon } from '../components/items/ItemIcon';
 import { PageNotes } from '../components/PageNotes';
 import { BreedingItem } from '../components/breeding/BreedingItem';
 import { PokemonPicker } from '../components/builds/PokemonPicker';
+import { ExampleCards } from '../components/pokemon/ExampleCards';
 import { EvolutionStepCard, type StepTexts } from '../components/evolution/EvolutionStepCard';
-import { PokemonSprite } from '../components/TypeBadge';
 import { getEvolutionItems, getFamilySteps, getItemSteps } from '../utils/evolutionWays';
 import { useEvolution } from '../utils/pokemonDetails';
 
@@ -106,23 +106,7 @@ export const EvolutionPage: React.FC<EvolutionPageProps> = ({ spawns, selection,
           </button>
         </div>
       ) : !byItem && !pokemon ? (
-        <div className="mt-4 rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 px-6 py-8 text-center">
-          <p className="text-base font-bold text-slate-200">{t.breeding.examples}</p>
-          <p className="mt-1 text-sm text-slate-400">{t.breeding.examplesHint}</p>
-          <div className="mt-4 flex flex-wrap justify-center gap-2">
-            {EXAMPLES.flatMap((id) => byDex.get(id) ?? []).map((s) => (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => select(s.dexId!)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 py-1 pl-1.5 pr-3 text-sm font-semibold text-slate-200 hover:border-cyan-400/60 hover:bg-slate-800 cursor-pointer"
-              >
-                <PokemonSprite src={s.sprite} alt="" className="h-9 w-9" />
-                {s.name}
-              </button>
-            ))}
-          </div>
-        </div>
+        <ExampleCards title={t.breeding.examples} hint={t.breeding.examplesHint} ids={EXAMPLES} byDex={byDex} onSelect={select} t={t} />
       ) : !data || !texts ? (
         <div role="status" aria-label={t.detailsLoading} className={`mt-4 animate-pulse ${GRID}`}>
           <div className="h-64 rounded-2xl bg-slate-800/60" />

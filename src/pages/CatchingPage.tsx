@@ -4,6 +4,7 @@ import type { CatchSelection, Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { PageNotes } from '../components/PageNotes';
 import { PokemonPicker } from '../components/builds/PokemonPicker';
+import { ExampleCards } from '../components/pokemon/ExampleCards';
 import { BallCard } from '../components/catching/BallCard';
 import { BallTable } from '../components/catching/BallTable';
 import { SituationPicker } from '../components/catching/SituationPicker';
@@ -61,23 +62,7 @@ export const CatchingPage: React.FC<CatchingPageProps> = (props) => {
       {pokemon ? (
         <Content key={pokemon.dexId} {...props} pokemon={pokemon} dexId={pokemon.dexId!} />
       ) : (
-        <div className="mt-4 rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 px-6 py-8 text-center">
-          <p className="text-base font-bold text-slate-200">{c.examples}</p>
-          <p className="mt-1 text-sm text-slate-400">{c.examplesHint}</p>
-          <div className="mt-4 flex flex-wrap justify-center gap-2">
-            {EXAMPLES.flatMap((id) => byDex.get(id) ?? []).map((s) => (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => select(s.dexId!)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 py-1 pl-1.5 pr-3 text-sm font-semibold text-slate-200 hover:border-red-400/60 hover:bg-slate-800 cursor-pointer"
-              >
-                <PokemonSprite src={s.sprite} alt="" className="h-9 w-9" />
-                {s.name}
-              </button>
-            ))}
-          </div>
-        </div>
+        <ExampleCards title={c.examples} hint={c.examplesHint} ids={EXAMPLES} byDex={byDex} onSelect={select} t={t} />
       )}
     </section>
   );
