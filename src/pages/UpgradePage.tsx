@@ -22,6 +22,7 @@ import { Panel } from '../components/Panel';
 import { TypeButtons } from '../components/TypeButtons';
 import { GOAL_LOOKS, getWantedValue } from '../components/upgrade/goalLooks';
 import { SetPicker } from '../components/upgrade/SetPicker';
+import { TeraGuide } from '../components/upgrade/TeraGuide';
 
 interface UpgradePageProps {
   spawns: SpawnEntry[];
@@ -351,6 +352,7 @@ export const UpgradePage: React.FC<UpgradePageProps> = ({ spawns, source, arrivi
             </Panel>
           )}
           {!(prefilled && answer) && result()}
+          {goal === 'tera' && <TeraGuide type={type} own={evaluated?.form.types} t={t} />}
         </div>
       )}
 

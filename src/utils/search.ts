@@ -227,7 +227,7 @@ function matchPages(text: string, tokens: string[]): Hit[] {
 function matchFaq(text: string, tokens: string[]): Hit[] {
   const query = plain(text).trim().replace(/\s+/g, ' ');
   const thai = query.replace(/\s/g, '');
-  return FAQ.flatMap(({ id, words }) => {
+  return FAQ.flatMap(({ id, words, first }) => {
     const ranks = words.map((word) => {
       if (word === query || word === thai) return 0;
       // While it is being typed.
@@ -235,8 +235,9 @@ function matchFaq(text: string, tokens: string[]): Hit[] {
       if (hasThai(word) ? thai.includes(word) : word.includes(' ') ? query.includes(word) : tokens.includes(word)) return 2;
       return Infinity;
     });
+    const best = Math.min(...ranks);
     // After names that start with the text.
-    const rank = Math.min(...ranks) + 1.5;
+    const rank = first && best === 0 ? 0.5 : best + 1.5;
     return rank < Infinity ? [{ entry: { kind: 'faq', id } as const, rank, length: 0 }] : [];
   });
 }

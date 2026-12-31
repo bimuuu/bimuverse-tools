@@ -7,6 +7,8 @@ export interface FaqEntry {
   pages: PageTab[];
   /** Ends with the button for reports. */
   feedback?: boolean;
+  /** Comes before names when one of its words is all that was typed: many names start with "Tera". */
+  first?: boolean;
   /** Other words for the question. They work in both languages, whichever is shown. */
   words: string[];
 }
@@ -23,6 +25,7 @@ export const FAQ: FaqEntry[] = [
   { id: 'next', group: 'find', pages: ['start', 'journey'], words: ['what next', 'what to do', 'where to go', 'stuck', 'ทำอะไรต่อ', 'ไปไหนต่อ', 'ไปต่อไม่ถูก', 'เริ่มยังไง'] },
   { id: 'percent', group: 'read', pages: ['spawns'], words: ['%', 'percent', 'percentage', 'spawn chance', 'spawn rate', 'chance', 'เปอร์เซ็นต์', 'เปอเซ็น', 'โอกาสเกิด', '%การเกิด', 'อัตราเกิด'] },
   { id: 'pokenav', group: 'read', pages: ['spawns'], words: ['pokenav', 'poke nav', 'cobblenav', 'apply bucket chance', 'bucket', 'โปเกแนฟ', 'โปเกแนป', 'ไม่ตรงกับเกม', '%ไม่ตรง'] },
+  { id: 'tera', group: 'read', pages: ['upgrade', 'type-chart'], first: true, words: ['tera', 'terastal', 'terastallize', 'tera type', 'stellar tera', 'tera stellar', 'เทรา', 'เทร่า', 'เทอรา', 'ธาตุ tera', 'แปลงธาตุ'] },
   { id: 'forms', group: 'read', pages: ['spawns', 'forms'], words: ['regional form', 'regional forms', 'alolan', 'alola', 'galarian', 'galar', 'hisuian', 'hisui', 'paldean', 'paldea', 'อโลลา', 'กาลาร์', 'ฮิซุย', 'พัลเดีย', 'ร่างภูมิภาค'] },
   { id: 'legend', group: 'read', pages: ['legendary'], words: ['legendary spawn', 'legendary chance', 'ตำนานเกิดที่ไหน', 'ตัวในตำนานไม่เกิด'] },
   { id: 'groups', group: 'read', pages: ['biomes'], words: ['all forest biomes', 'all biomes', 'biome group', 'กลุ่มไบโอม'] },

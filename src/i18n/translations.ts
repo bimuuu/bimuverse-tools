@@ -499,6 +499,28 @@ export interface Translations {
     noneFound: string;
     notes: string[];
   };
+  /** What Terastallizing does. */
+  tera: {
+    title: string;
+    lead: string;
+    power: string;
+    moves: (types: string) => string;
+    /** The type is empty until one is chosen. */
+    hasType: (type: string) => string;
+    lacksType: (type: string) => string;
+    ownMoves: string;
+    otherMoves: string;
+    same: string;
+    stellarOnce: string;
+    weakTitle: string;
+    weakTo: (type: string) => string;
+    weakSame: string;
+    weakOnly: string;
+    pickTitle: string;
+    pick: string;
+    notesTitle: string;
+    notes: string[];
+  };
   faq: {
     title: string;
     subtitle: string;
@@ -2010,7 +2032,7 @@ const th: Translations = {
   noStatData: "ไม่มีข้อมูลค่าพลัง",
   actualHpLabel: "HP จริง",
   dynamaxNote: "เพิ่มเฉพาะ HP ค่าอื่นเท่าเดิม",
-  teraNote: "พลังพื้นฐานเท่าเดิม แต่ธาตุและจุดอ่อนเปลี่ยน",
+  teraNote: "ค่าพลังเท่าเดิม แต่ท่าธาตุนี้แรงขึ้น และจุดอ่อนเปลี่ยน",
   zMoveNote: "พลังพื้นฐานเท่าเดิม ใช้ได้ 1 ครั้งต่อการต่อสู้ของทั้งทีม",
   zPowerLabel: "พลังท่า",
   zNoBonus: "ไม่มีผลเพิ่ม",
@@ -2030,7 +2052,7 @@ const th: Translations = {
   formsGeneralTitle: "สิ่งที่โปเกม่อนแทบทุกตัวใช้ได้",
   formsGeneralItems: [
     "Dynamax: HP ×1.5 ถึง ×2 ตามเลเวล Dynamax ค่าอื่นเท่าเดิม ต้องอยู่ใกล้ Power Spot",
-    "Tera: เปลี่ยนธาตุและจุดอ่อน พลังพื้นฐานเท่าเดิม",
+    "Tera: ท่าธาตุ Tera แรงขึ้น และจุดอ่อนเปลี่ยน ค่าพลังเท่าเดิม",
     "Z-Move ตามธาตุ: ถือ Z-Crystal ที่ธาตุตรงกับท่าที่มี",
   ],
   requiresLabel: "ต้องใช้",
@@ -2337,6 +2359,33 @@ const th: Translations = {
       "ตัวป่า: ใช้เซ็ตที่ตัวนั้นมักใช้ ตัวจริงที่เจออาจมีท่าไม่เหมือนกัน",
     ],
   },
+  tera: {
+    title: "Tera แล้วเปลี่ยนอะไร",
+    lead: "ค่าพลังเท่าเดิม แต่ท่าบางธาตุแรงขึ้น และจุดอ่อนเปลี่ยน",
+    power: "ความแรงของท่า",
+    moves: (types) => `ท่าธาตุ${types}`,
+    hasType: (type) => (type ? `ท่าธาตุ${type} ถ้าตัวนั้นมีธาตุ${type}อยู่แล้ว` : "ท่าธาตุ Tera ถ้าเป็นธาตุเดิมของตัวเอง"),
+    lacksType: (type) => (type ? `ท่าธาตุ${type} ถ้าตัวนั้นไม่มีธาตุ${type}` : "ท่าธาตุ Tera ถ้าเป็นธาตุใหม่"),
+    ownMoves: "ท่าธาตุเดิมของตัวเอง",
+    otherMoves: "ท่าธาตุอื่น",
+    same: "เท่าเดิม",
+    stellarOnce: "แรงขึ้นธาตุละ 1 ครั้งต่อการต่อสู้ ยกเว้น Terapagos ที่แรงขึ้นทุกครั้ง",
+    weakTitle: "จุดอ่อน",
+    weakTo: (type) => `เหลือธาตุ${type}ธาตุเดียว จึงแพ้ท่าธาตุ`,
+    weakSame: "แพ้ธาตุตามเดิม ไม่เปลี่ยน",
+    weakOnly: "เหลือธาตุ Tera ธาตุเดียว จุดอ่อนจึงเปลี่ยนตาม",
+    pickTitle: "เลือกธาตุไหนดี",
+    pick: "อยากตีแรงสุดให้เลือกธาตุเดิมของตัวเอง อยากแก้จุดอ่อนให้เลือกธาตุอื่น",
+    notesTitle: "กติกาการใช้ Tera",
+    notes: [
+      "ใช้ได้กี่ครั้ง: ทีมละ 1 ตัวต่อการต่อสู้ และเป็นธาตุนั้นไปจนจบ",
+      "ใช้คู่กับร่างอื่น: Mega, Z-Move และ Dynamax ใช้ในการต่อสู้เดียวกันได้ แต่ต้องเป็นคนละตัว",
+      "ตัวที่ใช้ไม่ได้: ตัวที่ถือ Z-Crystal หรือ Mega Stone ของตัวเอง ตัวที่กำลัง Dynamax และร่าง Primal",
+      "ท่าที่พลังน้อย: ท่าธาตุ Tera ที่พลังต่ำกว่า 60 ส่วนใหญ่จะนับเป็น 60",
+      "ท่าธาตุเดิม: ยังแรง ×1.5 เหมือนเดิม แม้ Tera เป็นธาตุอื่น",
+      "Ogerpon และ Terapagos: สองตัวนี้ค่าพลังเพิ่มขึ้นด้วย",
+    ],
+  },
   faq: {
     title: "ถาม-ตอบ",
     subtitle: "หาของไม่เจอ หรือไม่แน่ใจว่าอ่านข้อมูลอย่างไร ดูที่นี่",
@@ -2368,6 +2417,14 @@ const th: Translations = {
       next: ["ไม่รู้ว่าต้องทำอะไรต่อในเกม", "ถ้าเพิ่งเริ่ม ทำตามหน้าวันแรกทีละขั้น ถ้าเล่นมาแล้ว หน้าเส้นทางบอกยิมถัดไปและวิธีไป"],
       percent: ["% การเกิดบนการ์ดหมายถึงอะไร", "เป็นโอกาสที่จะเป็นตัวนั้น ทุกครั้งที่มีโปเกม่อนเกิดใกล้คุณ คิดจากจุดและเวลาที่ดีที่สุด เช่น 5% คือเฉลี่ย 1 ใน 20 ตัว ยังไม่รวมผลของอาหาร"],
       pokenav: ["ทำไม % ไม่ตรงกับ PokéNav", "ติ๊ก Apply Bucket Chance ใน PokéNav ก่อน แล้วค่อยเทียบ เลขใน PokéNav คิดจากจุดที่ยืนอยู่ จึงมักต่ำกว่าบนการ์ด"],
+      tera: [
+        "Tera แล้วเก่งขึ้นอย่างไร",
+        "ค่าพลังไม่เพิ่ม แต่ท่าที่ตรงกับธาตุ Tera แรงขึ้น และจุดอ่อนเปลี่ยน",
+        "Tera เป็นธาตุเดิม: ท่าธาตุนั้นแรงจาก ×1.5 เป็น ×2",
+        "Tera เป็นธาตุใหม่: ท่าธาตุนั้นแรงจาก ×1 เป็น ×1.5 ส่วนท่าธาตุเดิมยังได้ ×1.5",
+        "จุดอ่อน: เหลือธาตุ Tera ธาตุเดียว ยกเว้น Stellar ที่จุดอ่อนเหมือนเดิม",
+        "ใช้ได้: ทีมละ 1 ตัวต่อการต่อสู้ และห้ามถือ Z-Crystal หรือ Mega Stone ของตัวเอง",
+      ],
       forms: ["ร่าง Alolan, Galarian, Hisuian ดูตรงไหน", "อยู่ในกล่อง “ฟอร์มพิเศษ” บนการ์ดของตัวนั้นในหน้าคลัง ส่วน Mega และ Gigantamax อยู่ในหน้าร่างพิเศษ"],
       legend: ["ทำไมตัวในตำนานหลายตัวไม่มี % การเกิด", "เพราะไม่ได้เกิดเองแบบสุ่ม ต้องไปที่เฉพาะหรือใช้ของอัญเชิญ หน้าตัวในตำนานบอกวิธีทีละขั้น"],
       groups: ["“All Forest biomes” หมายถึงอะไร", "ไปไบโอมไหนก็ได้ในกลุ่มนั้น กดที่ชื่อบนการ์ดเพื่อดูว่ามีไบโอมอะไรบ้าง"],
@@ -4148,7 +4205,7 @@ const en: Translations = {
   noStatData: "No stat data",
   actualHpLabel: "Actual HP",
   dynamaxNote: "Only HP increases; other stats stay the same",
-  teraNote: "Base stats stay the same; type and weaknesses change",
+  teraNote: "Stats stay the same, but moves of this type hit harder and the weaknesses change",
   zMoveNote: "Base stats stay the same; one Z-Move per battle for the whole team",
   zPowerLabel: "Power",
   zNoBonus: "No extra effect",
@@ -4168,7 +4225,7 @@ const en: Translations = {
   formsGeneralTitle: "What almost every Pokémon can use",
   formsGeneralItems: [
     "Dynamax: HP ×1.5 to ×2 depending on Dynamax Level; other stats stay the same. Needs a nearby Power Spot",
-    "Tera: changes type and weaknesses; base stats stay the same",
+    "Tera: moves of the Tera type hit harder and the weaknesses change; stats stay the same",
     "Type Z-Move: hold a Z-Crystal matching the type of a known move",
   ],
   requiresLabel: "Requires",
@@ -4475,6 +4532,33 @@ const en: Translations = {
       "Wild Pokémon: uses the sets it commonly runs. The one you meet may have other moves",
     ],
   },
+  tera: {
+    title: "What Tera changes",
+    lead: "Stats stay the same, but some moves hit harder and the weaknesses change",
+    power: "Move power",
+    moves: (types) => `${types} moves`,
+    hasType: (type) => (type ? `${type} moves, if it is already ${type}` : "Moves of the Tera type, if it already has that type"),
+    lacksType: (type) => (type ? `${type} moves, if it is not ${type}` : "Moves of the Tera type, if that type is new to it"),
+    ownMoves: "Moves of its usual types",
+    otherMoves: "Moves of other types",
+    same: "as before",
+    stellarOnce: "Once per type in each battle. Terapagos gets it every time",
+    weakTitle: "Weaknesses",
+    weakTo: (type) => `It becomes pure ${type}, so it is weak to`,
+    weakSame: "Same as before",
+    weakOnly: "It has only its Tera type, so its weaknesses change with it",
+    pickTitle: "Which type to pick:",
+    pick: "one of its usual types to hit hardest, or another type to get rid of a weakness",
+    notesTitle: "Rules for using Tera",
+    notes: [
+      "How often: one Pokémon per team in each battle, and it stays that type until the end",
+      "With other forms: Mega, Z-Moves and Dynamax work in the same battle, but on different Pokémon",
+      "Who cannot: a Pokémon holding a Z-Crystal or its own Mega Stone, one that is Dynamaxed, and Primal forms",
+      "Weak moves: most moves of the Tera type with less than 60 power count as 60",
+      "Usual types: their moves keep ×1.5, even with another Tera type",
+      "Ogerpon and Terapagos: these two also gain stats",
+    ],
+  },
   faq: {
     title: "Help",
     subtitle: "Can't find something, or not sure how to read it? Look here",
@@ -4506,6 +4590,14 @@ const en: Translations = {
       next: ["What should I do next in the game?", "Just started? Follow the First day page step by step. Already playing? The Journey page shows the next gym and how to get there"],
       percent: ["What does the spawn % on a card mean?", "Each time a Pokémon spawns near you, this is the chance that it is that one, at the best spot and time. 5% is about 1 in 20. Food is not counted"],
       pokenav: ["Why is the % different from the PokéNav?", "Tick Apply Bucket Chance in the PokéNav before you compare. The PokéNav counts the spot you stand on, so it is often lower than the card"],
+      tera: [
+        "What does Tera do?",
+        "Stats stay the same, but moves of the Tera type hit harder and the weaknesses change",
+        "A type it already has: those moves go from ×1.5 to ×2",
+        "A new type: those moves go from ×1 to ×1.5, and its usual types keep ×1.5",
+        "Weaknesses: only the Tera type counts. With Stellar they stay the same",
+        "Limits: one Pokémon per team in each battle, and it cannot hold a Z-Crystal or its own Mega Stone",
+      ],
       forms: ["Where are Alolan, Galarian and Hisuian forms?", "In the “Special Forms” box on the Pokémon's card on the Spawns page. Mega and Gigantamax are on the Forms page"],
       legend: ["Why do many legendaries have no spawn %?", "They don't spawn at random. You go to a certain place or use an item to summon them. The Legendary page shows each step"],
       groups: ["What does “All Forest biomes” mean?", "Any biome in that group works. Press the name on the card to see which ones they are"],
