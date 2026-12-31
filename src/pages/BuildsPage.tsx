@@ -1,12 +1,13 @@
 import React, { useMemo, useState } from 'react';
 import { Egg } from 'lucide-react';
-import type { BaseStats, BattleData, BreedingSelection, BuildsData, Language, PokemonDetailForm, PokemonDetails, SpawnEntry, SpecialForm, TrainerEntry, TrainersDataset } from '../types';
+import type { BaseStats, BattleData, BreedingSelection, BuildsData, Language, SpawnEntry, TrainerEntry, TrainersDataset } from '../types';
 import { BigSprite } from '../components/BigSprite';
 import { ExampleCards } from '../components/pokemon/ExampleCards';
 import type { Translations } from '../i18n/translations';
 import { BuildCard } from '../components/builds/BuildCard';
 import { OpponentPicker } from '../components/builds/OpponentPicker';
 import { MatchSet } from '../components/builds/MatchSet';
+import { FormButtons, FormSelect, getFinalName, SetButtons } from '../components/builds/SetChoices';
 import { MatchupList } from '../components/builds/MatchupList';
 import { PokemonPicker } from '../components/builds/PokemonPicker';
 import { SignaturePowers } from '../components/builds/SignaturePowers';
@@ -14,19 +15,19 @@ import { Suggestions } from '../components/builds/Suggestions';
 import { StepNumber, TeamBar } from '../components/builds/TeamBar';
 import { TeamTypesCard } from '../components/builds/TeamTypesCard';
 import { TYPE_LOOKS } from '../components/cardLooks';
-import { FilterSelect } from '../components/FilterSelect';
 import { TypeBadge } from '../components/TypeBadge';
-import { toSetId, type Build, type Matchup } from '../utils/buildAdvisor';
+import type { Build, Matchup } from '../utils/buildAdvisor';
 import { useBattleData, useBuilds, useTeamDetails } from '../utils/pokemonDetails';
+import { DEFAULT_LEVEL, evaluateMember, type Evaluated } from '../utils/evaluateMember';
 import { formatDelta, getFoes, type Foe } from '../utils/battleForms';
 import { getSpecialForms, getTransforms } from '../utils/specialForms';
 import { hasLegendaryGuide } from '../utils/legendary';
 import { NATURES } from '../utils/damage';
-import type { UpgradeChoice } from '../utils/upgrade';
+import type { UpgradeChoice, UpgradeSource } from '../utils/upgrade';
 import { STATS } from '../utils/breeding';
 import { getBaseStatTotal } from '../utils/statSummary';
 import { loadTeam, placeMember, TEAM_SIZE, type BuildsSelection, type TeamMember } from '../utils/team';
-import { assignFoes, getOptions, getTeamTypes, type BuildOption, type RarityLimit } from '../utils/teamAdvisor';
+import { assignFoes, getTeamTypes, type RarityLimit } from '../utils/teamAdvisor';
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
@@ -38,32 +39,13 @@ interface BuildsPageProps {
   onChange: (selection: BuildsSelection) => void;
   onOpenBreeding: (selection: BreedingSelection) => void;
   onOpenTraining: (evs: Partial<BaseStats>, dexId: number) => void;
-  onOpenUpgrade: (choice: Partial<UpgradeChoice>) => void;
+  onOpenUpgrade: (choice: Partial<UpgradeChoice>, source: UpgradeSource) => void;
   lang: Language;
   t: Translations;
 }
 
-const DEFAULT_LEVEL = 50;
 const EXAMPLES = [445, 448, 94, 6, 658, 149];
 const PICKER_ID = 'builds-pokemon';
-/** More forms than this (Arceus, Silvally) go in a dropdown instead of buttons. */
-const MAX_FORM_BUTTONS = 8;
-
-/** A member with everything worked out for the current level and opponent. */
-interface Evaluated {
-  member: TeamMember;
-  pokemon: SpawnEntry;
-  details: PokemonDetails;
-  /** The form outside battle. */
-  variant: PokemonDetailForm;
-  /** Mega or Primal form it fights in, if chosen. */
-  transform?: SpecialForm;
-  /** What it fights as: the variant, or the variant with the transformation applied. */
-  form: PokemonDetailForm;
-  options: BuildOption[];
-  /** The set the user picked, or the best one. */
-  chosen: BuildOption | undefined;
-}
 
 export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, selection, onChange, onOpenBreeding, onOpenTraining, onOpenUpgrade, lang, t }) => {
   const trainer: TrainerEntry | undefined = useMemo(
@@ -99,35 +81,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
         const data = details.found.get(member.dexId);
         const pokemon = byDex.get(member.dexId);
         if (!data || !pokemon || !battle.data || !builds.data) return null;
-        const special = getSpecialForms(member.dexId);
-        const transform = getTransforms(special).find((f) => f.label === member.form);
-        const variant = data.forms.find((f) => f.label === (transform ? transform.base?.label : member.form)) ?? data.forms[0];
-        const form: PokemonDetailForm = transform
-          ? {
-              ...variant,
-              types: transform.types ?? variant.types,
-              baseStats: transform.baseStats ?? variant.baseStats,
-              abilities: transform.ability ? [transform.ability] : variant.abilities,
-              hidden: transform.ability ? [] : variant.hidden,
-              sprite: transform.sprite ?? variant.sprite,
-            }
-          : variant;
-        const options = getOptions(
-          {
-            id: toSetId(pokemon.name, form.label),
-            form,
-            details: data,
-            special,
-            transform,
-            level,
-            levelMovesOnly,
-            battle: battle.data,
-            builds: builds.data,
-          },
-          foes,
-        );
-        const chosen = options.find((o) => o.index === member.set) ?? options[0];
-        return { member, pokemon, details: data, variant, transform, form, options, chosen };
+        return evaluateMember(member, pokemon, data, { level, levelMovesOnly, foes, battle: battle.data, builds: builds.data });
       }),
     [members, details.found, battle.data, builds.data, byDex, level, levelMovesOnly, foes],
   );
@@ -379,7 +333,7 @@ interface BuildResultProps {
   evaluated: Evaluated;
   onOpenBreeding: (selection: BreedingSelection) => void;
   onOpenTraining: (evs: Partial<BaseStats>, dexId: number) => void;
-  onOpenUpgrade: (choice: Partial<UpgradeChoice>) => void;
+  onOpenUpgrade: (choice: Partial<UpgradeChoice>, source: UpgradeSource) => void;
   onFormChange: (form: string | undefined) => void;
   onSetChange: (index: number) => void;
   level: number;
@@ -394,7 +348,7 @@ interface BuildResultProps {
 }
 
 const BuildResult: React.FC<BuildResultProps> = ({
-  evaluated: { pokemon, details, variant, transform, form, options, chosen: current },
+  evaluated,
   onOpenBreeding,
   onOpenTraining,
   onOpenUpgrade,
@@ -410,33 +364,12 @@ const BuildResult: React.FC<BuildResultProps> = ({
   lang,
   t,
 }) => {
+  const { pokemon, details, variant, transform, form, options, chosen: current } = evaluated;
   const special = getSpecialForms(pokemon.dexId);
-  const choices = [
-    ...details.forms.map((f) => ({
-      label: f.label,
-      text: f.label ? f.label.replace(/-/g, ' ') : t.normalForm,
-      sprite: f.sprite,
-      selected: !transform && f === variant,
-      needs: undefined as string | undefined,
-    })),
-    ...getTransforms(special).map((f) => ({
-      label: f.label as string | undefined,
-      text: f.label,
-      sprite: f.sprite,
-      selected: f === transform,
-      needs: f.item ?? (f.move && t.requiresMove(f.move)),
-    })),
-  ];
   const transformFrom = transform?.base?.baseStats ?? variant.baseStats;
   const look = TYPE_LOOKS[form.types[0] ?? 'normal'];
   const Mark = look.icon;
-  const roleName = (role: string | null) => (role ? t.builds.roles[role] ?? role : t.builds.customRole);
-  // Eevee can become several Pokémon, so its buttons name the evolution too.
-  const finalName = (id: string) =>
-    spawns
-      .filter((s) => id.startsWith(toSetId(s.name))) // ids of regional forms end with the region
-      .sort((x, y) => y.name.length - x.name.length)[0]?.name ?? id;
-  const severalFinals = new Set(options.map((o) => o.build.borrowedFrom)).size > 1;
+  const finalName = (id: string) => getFinalName(spawns, id);
 
   /** The set as goals: every IV but that of an attack no move uses. */
   const breed = ({ nature, ability, moves }: Build) => {
@@ -492,49 +425,10 @@ const BuildResult: React.FC<BuildResultProps> = ({
               {t.breeding.openSet}
             </button>
           )}
-          {choices.length > MAX_FORM_BUTTONS && (
-            <div className="relative w-full sm:w-52">
-              <FilterSelect
-                id="builds-form"
-                label={t.builds.form}
-                value={choices.find((c) => c.selected)?.label ?? ''}
-                onChange={(v) => onFormChange(v || undefined)}
-                options={choices.filter((c) => c.label).map((c) => ({ value: c.label!, label: c.text }))}
-                allLabel={choices.some((c) => !c.label) ? t.normalForm : undefined}
-                accent="teal"
-              />
-            </div>
-          )}
+          <FormSelect evaluated={evaluated} onChange={onFormChange} t={t} />
         </div>
 
-        {choices.length > 1 && choices.length <= MAX_FORM_BUTTONS && (
-          <div className="mb-4">
-            <p id="builds-forms-label" className="mb-2 text-sm font-semibold text-slate-200">
-              {t.builds.form}
-            </p>
-            <div role="group" aria-labelledby="builds-forms-label" className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-              {choices.map((c) => (
-                <button
-                  key={c.label ?? ''}
-                  type="button"
-                  aria-pressed={c.selected}
-                  onClick={() => onFormChange(c.label)}
-                  className={`flex min-h-12 items-center gap-2 rounded-xl border py-1 pl-1.5 pr-2 text-left text-xs font-semibold transition-colors sm:pr-3 sm:text-sm cursor-pointer ${
-                    c.selected
-                      ? 'border-teal-500/70 bg-teal-500/20 text-teal-100'
-                      : 'border-slate-800 bg-slate-950/60 text-slate-300 hover:border-slate-600 hover:text-white'
-                  }`}
-                >
-                  <BigSprite src={c.sprite ?? pokemon.sprite} className="h-11 w-11 shrink-0 sm:h-12 sm:w-12" />
-                  <span className="min-w-0 leading-tight [overflow-wrap:anywhere]">
-                    {c.text}
-                    {c.needs && <span className="mt-0.5 block text-[12px] font-normal text-violet-200">{c.needs}</span>}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
+        <FormButtons evaluated={evaluated} onChange={onFormChange} t={t} />
         {transform?.baseStats && transformFrom && (
           <p className="mb-3 text-xs leading-relaxed text-violet-200">
             {t.builds.transformNote(
@@ -552,27 +446,7 @@ const BuildResult: React.FC<BuildResultProps> = ({
           </div>
         ) : (
           <>
-            <div role="group" aria-label={t.builds.setLabel} className="mb-3 flex flex-wrap gap-2">
-              {options.map((o) => (
-                <button
-                  key={o.index}
-                  type="button"
-                  aria-pressed={o === current}
-                  onClick={() => onSetChange(o.index)}
-                  className={`min-h-9 rounded-lg border px-3 py-1 text-left text-sm font-semibold cursor-pointer ${
-                    o === current
-                      ? 'border-teal-500/70 bg-teal-500/20 text-teal-100'
-                      : 'border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-600 hover:text-white'
-                  }`}
-                >
-                  {roleName(o.build.role)}
-                  {severalFinals && o.build.borrowedFrom && <span className="font-normal"> · {finalName(o.build.borrowedFrom)}</span>}
-                  {trainer && (
-                    <span className="ml-1.5 text-xs font-normal">({t.builds.winsShort(o.wins, o.matchups.length)})</span>
-                  )}
-                </button>
-              ))}
-            </div>
+            <SetButtons options={options} current={current} onChange={(o) => onSetChange(o.index)} spawns={spawns} wins={Boolean(trainer)} t={t} />
             {[
               current.build.borrowedFrom && t.builds.borrowed(finalName(current.build.borrowedFrom)),
               !current.build.borrowedFrom && current.build.adapted && t.builds.adapted,
@@ -592,7 +466,7 @@ const BuildResult: React.FC<BuildResultProps> = ({
                   dexId={pokemon.dexId!}
                   form={transform ? null : variant}
                   battle={battle}
-                  onUpgrade={onOpenUpgrade}
+                  onUpgrade={(choice) => onOpenUpgrade(choice, { dexId: pokemon.dexId!, form: evaluated.member.form, set: current.index, build: current.build })}
                   onTrain={() => onOpenTraining(current.build.evs, pokemon.dexId!)}
                   t={t}
                 />

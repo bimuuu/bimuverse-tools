@@ -2,14 +2,13 @@ import React from 'react';
 import { Dumbbell } from 'lucide-react';
 import type { BattleData, PokemonDetailForm } from '../../types';
 import type { Translations } from '../../i18n/translations';
-import { formatBattleTermName } from '../../utils/battleTerms';
 import { STATS } from '../../utils/breeding';
 import type { Build } from '../../utils/buildAdvisor';
-import { NATURES } from '../../utils/damage';
-import { getAbilityWish, getUpgrade, NO_CHOICE, NO_TERA_CHANGE, type UpgradeChoice, type UpgradeGoal } from '../../utils/upgrade';
+import { getSetChoices } from '../../utils/setChoices';
+import { getUpgrade, NO_CHOICE, type UpgradeChoice, type UpgradeGoal } from '../../utils/upgrade';
 import { TYPE_LOOKS, type CardLook } from '../cardLooks';
 import { ItemIcon } from '../items/ItemIcon';
-import { GOAL_LOOKS } from '../upgrade/goalLooks';
+import { GOAL_LOOKS, getWantedValue } from '../upgrade/goalLooks';
 
 interface MatchSetProps {
   build: Build;
@@ -26,8 +25,7 @@ const COLUMNS: Record<number, string> = { 3: 'sm:grid-cols-3', 4: 'sm:grid-cols-
 
 /** For a Pokémon the player already has: what differs from the set, and how to change it. */
 export const MatchSet: React.FC<MatchSetProps> = ({ build, dexId, form, battle, onUpgrade, onTrain, t }) => {
-  const nature = NATURES[build.nature.toLowerCase()];
-  const wish = form && build.ability && getAbilityWish(form, build.ability.id);
+  const choices = getSetChoices(build, dexId, form);
 
   const tile = (id: string, look: CardLook, picture: React.ReactNode, label: string, value: string, onClick: () => void) => (
     <button
@@ -43,16 +41,15 @@ export const MatchSet: React.FC<MatchSetProps> = ({ build, dexId, form, battle, 
       </span>
     </button>
   );
-  const goal = (id: UpgradeGoal, value: string, choice: Partial<UpgradeChoice>) => {
-    const item = getUpgrade({ ...NO_CHOICE, goal: id, ...choice })?.item ?? GOAL_LOOKS[id].picture;
-    return tile(id, GOAL_LOOKS[id], <ItemIcon id={item} className="card-picture h-11 w-11" />, t.upgrade.goals[id][0], value, () => onUpgrade({ goal: id, ...choice }));
+  const goal = (id: UpgradeGoal) => {
+    const choice = choices[id] && { goal: id, ...choices[id] };
+    if (!choice) return null;
+    const item = getUpgrade({ ...NO_CHOICE, ...choice })?.item ?? GOAL_LOOKS[id].picture;
+    return tile(id, GOAL_LOOKS[id], <ItemIcon id={item} className="card-picture h-11 w-11" />, t.upgrade.goals[id][0], getWantedValue(id, build, battle, t)!, () => onUpgrade(choice));
   };
 
   const tiles = [
-    goal('nature', build.nature, nature.up ? { up: nature.up, down: nature.down } : { up: 'none' }),
-    goal('iv', t.builds.fixIv, {}),
-    wish != null && goal('ability', battle.abilities[build.ability!.id]?.name ?? formatBattleTermName('ability', build.ability!.id), { wish }),
-    build.tera && !NO_TERA_CHANGE.includes(dexId) && goal('tera', t.typeNames[build.tera], { type: build.tera }),
+    ...(['nature', 'iv', 'ability', 'tera'] as const).map(goal),
     tile(
       'ev',
       TYPE_LOOKS.ghost,

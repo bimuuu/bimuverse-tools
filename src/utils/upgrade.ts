@@ -1,5 +1,6 @@
 import type { BaseStats, PokemonDetailForm, PokemonType } from '../types';
 import { STATS } from './breeding';
+import type { Build } from './buildAdvisor';
 import { NATURES, type Nature } from './damage';
 import { DYNAMAX_LEVELS, SHARDS_NEEDED } from './upgradeRules';
 
@@ -30,10 +31,19 @@ export const NO_CHOICE: UpgradeChoice = { goal: '', up: '', down: '', stat: '', 
 /** Ogerpon and Terapagos keep their Tera type. */
 export const NO_TERA_CHANGE = [1017, 1024];
 
+/** The set of the Builds page that led to the Upgrade page. It may be tailored to an opponent. */
+export interface UpgradeSource {
+  dexId: number;
+  form?: string;
+  set: number;
+  build: Build;
+}
+
 /** The choices as filters of the Upgrade page. */
-export function toUpgradeFilters(choice: Partial<UpgradeChoice>): Record<string, string> {
+export function toUpgradeFilters(choice: Partial<UpgradeChoice>, source?: Pick<UpgradeSource, 'dexId' | 'form' | 'set'>): Record<string, string> {
   const c = { ...NO_CHOICE, ...choice };
-  return { goal: c.goal, up: c.up, down: c.down, stat: c.stat, iv: c.zero ? '0' : '', ability: c.wish, type: c.type, who: c.urshifu ? 'urshifu' : '' };
+  const pokemon = source && { pokemon: String(source.dexId), form: source.form ?? '', set: String(source.set) };
+  return { ...pokemon, goal: c.goal, up: c.up, down: c.down, stat: c.stat, iv: c.zero ? '0' : '', ability: c.wish, type: c.type, who: c.urshifu ? 'urshifu' : '' };
 }
 
 /** How a Pokémon without this ability gets it: "" where that depends on the one it has, null where it always has it. */

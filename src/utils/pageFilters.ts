@@ -20,7 +20,7 @@ const FILTERS: Partial<Record<PageTab, string[]>> = {
   start: ['group'],
   ride: ['q', 'way', 'easy', 'group', 'sort'],
   fossils: ['view', 'have'],
-  upgrade: ['goal', 'up', 'down', 'stat', 'iv', 'ability', 'type', 'who'],
+  upgrade: ['pokemon', 'form', 'set', 'goal', 'up', 'down', 'stat', 'iv', 'ability', 'type', 'who'],
   'type-chart': ['types', 'mode', 'from'],
 };
 

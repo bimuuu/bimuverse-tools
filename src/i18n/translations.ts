@@ -573,6 +573,15 @@ export interface Translations {
     notes: string[];
   };
   upgrade: {
+    editTeam: string;
+    startTeam: string;
+    editSet: string;
+    /** The Pokémon is not in the team yet. */
+    addAndEdit: string;
+    pickTitle: string;
+    pickHint: string;
+    /** Above the goals once a set is known. */
+    setTitle: string;
     title: string;
     subtitle: string;
     goalsTitle: string;
@@ -2300,6 +2309,13 @@ const th: Translations = {
     ],
   },
   upgrade: {
+    editTeam: "แก้ทีมในหน้าจัดเซ็ต",
+    startTeam: "ไปจัดทีม",
+    editSet: "แก้เซ็ตนี้",
+    addAndEdit: "เพิ่มเข้าทีมแล้วแก้เซ็ต",
+    pickTitle: "โปเกม่อนของคุณ",
+    pickHint: "เลือกแล้วจะบอกว่าควรเปลี่ยนเป็นอะไร หรือข้ามไปเลือกเองด้านล่างก็ได้",
+    setTitle: "เซ็ตนี้แนะนำ กดเรื่องที่ยังไม่ตรง",
     title: "อัปเกรดโปเกม่อน",
     subtitle: "ปรับตัวที่มีอยู่ให้เก่งขึ้น ดูว่าต้องใช้อะไร กี่ชิ้น และหาจากไหน",
     goalsTitle: "อยากแก้อะไร?",
@@ -4271,6 +4287,13 @@ const en: Translations = {
     ],
   },
   upgrade: {
+    editTeam: "Edit team in Builds",
+    startTeam: "Build a team",
+    editSet: "Edit this set",
+    addAndEdit: "Add to team and edit set",
+    pickTitle: "Your Pokémon",
+    pickHint: "Pick it to see what it should have, or choose for yourself below",
+    setTitle: "What this set needs. Pick what is different",
     title: "Upgrade a Pokémon",
     subtitle: "Improve one you already have: what to use, how many, and where to get it",
     goalsTitle: "What do you want to change?",

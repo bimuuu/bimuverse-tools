@@ -1,0 +1,50 @@
+import type { BattleData, BuildsData, PokemonDetailForm, PokemonDetails, SpawnEntry, SpecialForm } from '../types';
+import type { Foe } from './battleForms';
+import { toSetId } from './buildAdvisor';
+import { getSpecialForms, getTransforms } from './specialForms';
+import type { TeamMember } from './team';
+import { getOptions, type BuildOption } from './teamAdvisor';
+
+/** A member with everything worked out for a level and an opponent. */
+export interface Evaluated {
+  member: TeamMember;
+  pokemon: SpawnEntry;
+  details: PokemonDetails;
+  /** The form outside battle. */
+  variant: PokemonDetailForm;
+  /** Mega or Primal form it fights in, if chosen. */
+  transform?: SpecialForm;
+  /** What it fights as: the variant, or the variant with the transformation applied. */
+  form: PokemonDetailForm;
+  options: BuildOption[];
+  chosen: BuildOption | undefined;
+}
+
+interface Situation {
+  level: number;
+  levelMovesOnly?: boolean;
+  foes?: Foe[];
+  battle: BattleData;
+  builds: BuildsData;
+}
+
+export const DEFAULT_LEVEL = 50;
+
+export function evaluateMember(member: TeamMember, pokemon: SpawnEntry, details: PokemonDetails, { level, levelMovesOnly = false, foes, battle, builds }: Situation): Evaluated {
+  const special = getSpecialForms(member.dexId);
+  const transform = getTransforms(special).find((f) => f.label === member.form);
+  const variant = details.forms.find((f) => f.label === (transform ? transform.base?.label : member.form)) ?? details.forms[0];
+  const form: PokemonDetailForm = transform
+    ? {
+        ...variant,
+        types: transform.types ?? variant.types,
+        baseStats: transform.baseStats ?? variant.baseStats,
+        abilities: transform.ability ? [transform.ability] : variant.abilities,
+        hidden: transform.ability ? [] : variant.hidden,
+        sprite: transform.sprite ?? variant.sprite,
+      }
+    : variant;
+  const options = getOptions({ id: toSetId(pokemon.name, form.label), form, details, special, transform, level, levelMovesOnly, battle, builds }, foes);
+  const chosen = options.find((o) => o.index === member.set) ?? options[0];
+  return { member, pokemon, details, variant, transform, form, options, chosen };
+}

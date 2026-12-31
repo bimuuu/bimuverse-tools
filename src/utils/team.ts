@@ -52,10 +52,28 @@ export interface BuildsSelection {
   shared?: boolean;
 }
 
+const findMember = (team: TeamMember[], { dexId, form }: TeamMember) => team.findIndex((m) => m.dexId === dexId && m.form === form);
+
+/** A shared team stays open only for its own Pokémon. */
+const teamFor = ({ team, shared }: BuildsSelection, member: TeamMember) => (shared && findMember(team, member) < 0 ? loadTeam() : team);
+
+/** Whether editing the set of this Pokémon puts it in the team first. */
+export function joinsTeam(selection: BuildsSelection, member: TeamMember): boolean {
+  const team = teamFor(selection, member);
+  return findMember(team, member) < 0 && team.length < TEAM_SIZE;
+}
+
+/** Shows a Pokémon with the set seen on another page. */
+export function editMember(selection: BuildsSelection, member: TeamMember): BuildsSelection {
+  const team = teamFor(selection, member);
+  const next = { ...selection, team: team.map((m, i) => (i === findMember(team, member) ? member : m)), shared: selection.shared && team === selection.team };
+  return placeMember(next, member);
+}
+
 /** Shows a Pokémon, adding it to the team when there is room. */
 export function placeMember(selection: BuildsSelection, member: TeamMember): BuildsSelection {
   const { team } = selection;
-  const known = team.findIndex((m) => m.dexId === member.dexId && m.form === member.form);
+  const known = findMember(team, member);
   if (known >= 0) return { ...selection, slot: known, guest: undefined };
   if (team.length >= TEAM_SIZE) return { ...selection, guest: member };
   return { ...selection, team: [...team, member], slot: team.length, guest: undefined };

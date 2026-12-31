@@ -60,7 +60,7 @@ import { getPageLabels } from "./utils/pages";
 import { BackToOrigin } from "./components/BackToOrigin";
 import { ScrollTopButton } from "./components/ScrollTopButton";
 import { readMoney, writeMoney } from "./utils/money";
-import { toUpgradeFilters } from "./utils/upgrade";
+import { toUpgradeFilters, type UpgradeSource } from "./utils/upgrade";
 import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenBiomeContext, OpenBiomeGroupContext, OpenCatchingContext, OpenHeldContext, OpenItemContext, OpenMoveContext, OpenPlaceContext } from "./utils/openItem";
 import {
   readJourney,
@@ -75,6 +75,9 @@ import { readEvolution, writeEvolution } from "./utils/evolutionWays";
 import { readTraining, writeTraining } from "./utils/training";
 import { readRaid, writeRaid } from "./utils/raid";
 import {
+  editMember,
+  joinsTeam,
+  loadTeam,
   placeMember,
   readSelection,
   saveTeam,
@@ -193,8 +196,10 @@ const App: React.FC = () => {
     if (!builds.shared) saveTeam(builds.team);
   }, [builds.team, builds.shared]);
 
-  // The choices on the Upgrade page come from a set.
-  const [upgradeFromSet, setUpgradeFromSet] = useState(false);
+  // The set on the Builds page that led to the Upgrade page.
+  const [upgradeSource, setUpgradeSource] = useState<UpgradeSource | null>(null);
+  const [upgradeArriving, setUpgradeArriving] = useState(false);
+  const handleUpgradeArrive = useCallback(() => setUpgradeArriving(false), []);
 
   const [drops, setDrops] = useState(() => readDrops(initial));
 
@@ -559,7 +564,7 @@ const App: React.FC = () => {
   /** From the menu, not from a link on a page. */
   const handleChoosePage = (tab: PageTab) => {
     chooseFreely();
-    setUpgradeFromSet(false);
+    setUpgradeSource(null);
     handleOpenPage(tab);
   };
 
@@ -641,7 +646,7 @@ const App: React.FC = () => {
 
   const handleSearchChoice = (entry: SearchEntry, tab: PageTab) => {
     chooseFreely();
-    setUpgradeFromSet(false);
+    setUpgradeSource(null);
     handleSearchOpen(entry, tab);
   };
 
@@ -758,9 +763,10 @@ const App: React.FC = () => {
               setTraining({ plan, dexId });
               handleOpenPage("training");
             }}
-            onOpenUpgrade={(choice) => {
-              setUpgradeFromSet(true);
-              setFilters((all) => ({ ...all, upgrade: toUpgradeFilters(choice) }));
+            onOpenUpgrade={(choice, source) => {
+              setUpgradeSource(source);
+              setUpgradeArriving(true);
+              setFilters((all) => ({ ...all, upgrade: toUpgradeFilters(choice, source) }));
               handleOpenPage("upgrade");
             }}
             lang={lang}
@@ -884,13 +890,21 @@ const App: React.FC = () => {
           <RidePage selectedDexId={rideId} onSelect={setRideId} onOpenSpawn={handleJumpToPokemon} lang={lang} t={t} />
         ) : activeTab === "upgrade" ? (
           <UpgradePage
-            fromSet={upgradeFromSet}
+            source={upgradeSource}
+            arriving={upgradeArriving}
+            onArrive={handleUpgradeArrive}
+            team={builds.shared ? loadTeam() : builds.team}
+            joinsTeam={(member) => joinsTeam(builds, member)}
+            onEditSet={(member) => openBuilds((current) => editMember(current, member))}
+            onEditTeam={() =>
+              openBuilds((current) => ({ ...current, team: current.shared ? loadTeam() : current.team, shared: false, slot: null, guest: undefined }))
+            }
             onOpenDrops={(item) => {
               setDrops({ view: "items", item });
               handleOpenPage("drops");
             }}
-            onOpenTraining={(view) => {
-              setTraining(view ? { view } : {});
+            onOpenTraining={(selection) => {
+              setTraining(selection);
               handleOpenPage("training");
             }}
             onOpenGmax={() => {

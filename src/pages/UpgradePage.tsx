@@ -1,14 +1,17 @@
 import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, ChevronsUp, Dumbbell, Sparkles, type LucideIcon } from 'lucide-react';
-import type { Language, PokemonType, SpawnEntry } from '../types';
+import type { Language, PokemonType, SpawnEntry, TrainingSelection } from '../types';
 import type { Translations } from '../i18n/translations';
 import { STATS } from '../utils/breeding';
 import { getItemWays } from '../utils/itemFinder';
 import { OpenItemContext } from '../utils/openItem';
-import { useFilter } from '../utils/pageFilters';
-import { useItems } from '../utils/pokemonDetails';
+import { DEFAULT_LEVEL, evaluateMember } from '../utils/evaluateMember';
+import { FiltersContext, useFilter } from '../utils/pageFilters';
+import { useBattleData, useBuilds, useItems, useTeamDetails } from '../utils/pokemonDetails';
+import { getSetChoices } from '../utils/setChoices';
+import type { TeamMember } from '../utils/team';
 import { ALL_TYPES } from '../utils/typeEffectiveness';
-import { ABILITY_WISHES, getUpgrade, NATURE_STATS, UPGRADE_GOALS, type AbilityWish, type UpgradeGoal } from '../utils/upgrade';
+import { ABILITY_WISHES, getUpgrade, NATURE_STATS, NO_CHOICE, toUpgradeFilters, UPGRADE_GOALS, type AbilityWish, type UpgradeChoice, type UpgradeGoal, type UpgradeSource } from '../utils/upgrade';
 import { ClearButton } from '../components/ClearButton';
 import { ItemIcon } from '../components/items/ItemIcon';
 import { OpenItemButton } from '../components/items/OpenItemButton';
@@ -17,19 +20,29 @@ import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
 import { TypeButtons } from '../components/TypeButtons';
-import { GOAL_LOOKS } from '../components/upgrade/goalLooks';
+import { GOAL_LOOKS, getWantedValue } from '../components/upgrade/goalLooks';
+import { SetPicker } from '../components/upgrade/SetPicker';
 
 interface UpgradePageProps {
   spawns: SpawnEntry[];
-  /** The choices come from a set: show the answer first. */
-  fromSet: boolean;
+  /** The set that led here, if any. */
+  source: UpgradeSource | null;
+  /** Just came from that set: scroll to the answer. */
+  arriving: boolean;
+  onArrive: () => void;
+  team: TeamMember[];
+  joinsTeam: (member: TeamMember) => boolean;
+  onEditSet: (member: TeamMember) => void;
+  onEditTeam: () => void;
   onOpenDrops: (id: string) => void;
-  onOpenTraining: (view?: 'level') => void;
+  onOpenTraining: (selection: TrainingSelection) => void;
   /** Shows the Pokémon with a Gigantamax form. */
   onOpenGmax: () => void;
   lang: Language;
   t: Translations;
 }
+
+const COLUMNS: Record<number, string> = { 2: 'lg:grid-cols-2', 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4', 5: 'lg:grid-cols-5', 6: 'lg:grid-cols-6' };
 
 interface OptionsProps {
   title: string;
@@ -61,19 +74,45 @@ const Options: React.FC<OptionsProps> = ({ title, options, value, onChange, clas
   </div>
 );
 
-export const UpgradePage: React.FC<UpgradePageProps> = ({ spawns, fromSet, onOpenDrops, onOpenTraining, onOpenGmax, lang, t }) => {
+export const UpgradePage: React.FC<UpgradePageProps> = ({ spawns, source, arriving, onArrive, team, joinsTeam, onEditSet, onEditTeam, onOpenDrops, onOpenTraining, onOpenGmax, lang, t }) => {
   const x = t.upgrade;
   const items = useItems();
   const openItem = useContext(OpenItemContext);
   const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId!, s])), [spawns]);
   const planRef = useRef<HTMLDivElement>(null);
-  // The choices are made already: go straight to the answer, and show it above them.
-  const [prefilled, setPrefilled] = useState(fromSet);
-  useEffect(() => {
-    if (prefilled) planRef.current?.scrollIntoView({ block: 'start' });
-  }, []);
+  const { setFilter } = useContext(FiltersContext);
 
-  const [goal, setGoal] = useFilter<UpgradeGoal>('upgrade', 'goal', UPGRADE_GOALS);
+  const [picked, setPicked] = useFilter('upgrade', 'pokemon');
+  const [form, setForm] = useFilter('upgrade', 'form');
+  const [set, setSet] = useFilter('upgrade', 'set');
+  const pokemon = byDex.get(Number(picked));
+  const dexId = pokemon?.dexId ?? undefined;
+  const details = useTeamDetails(dexId ? [dexId] : []);
+  const battle = useBattleData(Boolean(dexId));
+  const builds = useBuilds(Boolean(dexId));
+  const evaluated = useMemo(() => {
+    const data = dexId && details.found.get(dexId);
+    if (!pokemon || !data || !battle.data || !builds.data) return null;
+    const member = { dexId: pokemon.dexId!, form: form || undefined, set: set ? Number(set) : undefined };
+    return evaluateMember(member, pokemon, data, { level: DEFAULT_LEVEL, battle: battle.data, builds: builds.data });
+  }, [pokemon, dexId, form, set, details.found, battle.data, builds.data]);
+  // The set seen on the Builds page may be tailored to an opponent: keep to it until another one is chosen.
+  const sameSet = source && source.dexId === dexId && (source.form ?? '') === form && source.set === evaluated?.chosen?.index;
+  const build = sameSet ? source.build : evaluated?.chosen?.build;
+  const battleForm = evaluated && !evaluated.transform ? evaluated.variant : null;
+  const member = dexId && evaluated?.chosen ? { dexId, form: form || undefined, set: evaluated.chosen.index } : null;
+  const wanted = build && dexId ? getSetChoices(build, dexId, battleForm) : null;
+
+  // The choices are made already: go straight to the answer, and show it above them.
+  const [prefilled, setPrefilled] = useState(Boolean(source || pokemon));
+  const ready = Boolean(evaluated);
+  useEffect(() => {
+    if (!arriving || !source || !ready) return;
+    planRef.current?.scrollIntoView({ block: 'start' });
+    onArrive();
+  }, [arriving, source, ready, onArrive]);
+
+  const [goal] = useFilter<UpgradeGoal>('upgrade', 'goal', UPGRADE_GOALS);
   const [up, setUp] = useFilter('upgrade', 'up', ['none', ...NATURE_STATS]);
   const [down, setDown] = useFilter('upgrade', 'down', NATURE_STATS);
   const [stat, setStat] = useFilter('upgrade', 'stat', STATS);
@@ -82,12 +121,21 @@ export const UpgradePage: React.FC<UpgradePageProps> = ({ spawns, fromSet, onOpe
   const [type, setType] = useFilter<PokemonType | 'stellar'>('upgrade', 'type', [...ALL_TYPES, 'stellar']);
   const [who, setWho] = useFilter('upgrade', 'who', ['urshifu']);
 
+  const apply = (choice: Partial<UpgradeChoice>) => {
+    for (const [name, value] of Object.entries(toUpgradeFilters(choice))) setFilter('upgrade', name, value);
+  };
+  const pick = (member: Partial<TeamMember>) => {
+    setPicked(member.dexId ? String(member.dexId) : '');
+    setForm(member.form ?? '');
+    setSet(member.set === undefined ? '' : String(member.set));
+    apply({});
+  };
   const choose = (next: UpgradeGoal | '') => {
-    for (const reset of [setUp, setDown, setStat, setZero, setWish, setType, setWho]) reset('');
-    setGoal(next);
-    setPrefilled(false);
+    apply({ goal: next, ...(next && wanted?.[next]) });
+    setPrefilled(Boolean(wanted));
     if (next) requestAnimationFrame(() => planRef.current && planRef.current.getBoundingClientRect().top > window.innerHeight / 2 && planRef.current.scrollIntoView({ block: 'start' }));
   };
+  const goals = wanted ? UPGRADE_GOALS.filter((id) => wanted[id]) : UPGRADE_GOALS;
   const answer = getUpgrade({ goal, up, down, stat, zero: zero === '0', wish, type, urshifu: who === 'urshifu' });
   const texts: WayTexts | null = items.data && { data: items.data, pokemonOf: (dex) => byDex.get(dex), lang, t };
   const statName = (s: string) => t.training.stats[s as keyof typeof t.training.stats];
@@ -230,14 +278,40 @@ export const UpgradePage: React.FC<UpgradePageProps> = ({ spawns, fromSet, onOpe
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       <PageHeader title={x.title} subtitle={x.subtitle} className="mb-4 sm:mb-6" />
 
+      <SetPicker
+        spawns={spawns}
+        team={team}
+        pokemon={pokemon}
+        form={form || undefined}
+        evaluated={evaluated}
+        failed={battle.failed || builds.failed || details.failed.size > 0}
+        onRetry={() => [battle, builds, details].forEach((data) => data.retry())}
+        onPick={pick}
+        onForm={(next) => pick({ dexId, form: next })}
+        onSet={(option) => {
+          setSet(String(option.index));
+          // An open answer follows the set.
+          const next = goal && dexId && getSetChoices(option.build, dexId, battleForm)[goal];
+          apply(next ? { goal, ...next } : {});
+          setPrefilled(true);
+        }}
+        onClear={() => pick({})}
+        joins={Boolean(member && joinsTeam(member))}
+        onEditSet={() => member && onEditSet(member)}
+        onEditTeam={onEditTeam}
+        t={t}
+      />
+
       <div className="mb-3 flex min-h-10 items-center justify-between gap-2">
-        <h2 className="text-lg font-bold text-white">{x.goalsTitle}</h2>
-        {goal && <ClearButton onClick={() => choose('')}>{x.clear}</ClearButton>}
+        <h2 className="text-lg font-bold text-white">{wanted ? x.setTitle : x.goalsTitle}</h2>
+        {goal && !pokemon && <ClearButton onClick={() => choose('')}>{x.clear}</ClearButton>}
       </div>
-      <div role="group" aria-label={x.goalsTitle} className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        {UPGRADE_GOALS.map((id) => {
+      <div role="group" aria-label={x.goalsTitle} className={`grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3 ${COLUMNS[goals.length]}`}>
+        {goals.map((id) => {
           const { picture, frame, band, mark, icon: Icon } = GOAL_LOOKS[id];
           const active = goal === id;
+          const value = build && battle.data && getWantedValue(id, build, battle.data, t);
+          const item = (wanted && getUpgrade({ ...NO_CHOICE, goal: id, ...wanted[id] })?.item) || picture;
           return (
             <button
               key={id}
@@ -248,11 +322,20 @@ export const UpgradePage: React.FC<UpgradePageProps> = ({ spawns, fromSet, onOpe
             >
               <span className={`relative flex w-full justify-center overflow-hidden bg-gradient-to-b px-2 py-4 ${band}`}>
                 <Icon aria-hidden className={`absolute -bottom-4 -right-3 h-20 w-20 opacity-15 ${mark}`} />
-                <ItemIcon id={picture} className="card-picture relative h-16 w-16" />
+                <ItemIcon id={item} className="card-picture relative h-16 w-16" />
               </span>
               <span className="flex w-full flex-1 flex-col items-center px-2 py-3">
-                <span className="text-base font-extrabold leading-tight text-white">{x.goals[id][0]}</span>
-                <span className="mt-1 text-xs leading-snug text-slate-300">{x.goals[id][1]}</span>
+                {value ? (
+                  <>
+                    <span className="text-xs text-slate-300">{x.goals[id][0]}</span>
+                    <span className="mt-0.5 text-base font-extrabold leading-tight text-white">{value}</span>
+                  </>
+                ) : (
+                  <>
+                    <span className="text-base font-extrabold leading-tight text-white">{x.goals[id][0]}</span>
+                    <span className="mt-1 text-xs leading-snug text-slate-300">{x.goals[id][1]}</span>
+                  </>
+                )}
               </span>
             </button>
           );
@@ -273,8 +356,8 @@ export const UpgradePage: React.FC<UpgradePageProps> = ({ spawns, fromSet, onOpe
 
       <h2 className="mb-3 mt-8 text-lg font-bold text-white">{x.moreTitle}</h2>
       <div className="grid gap-3 sm:grid-cols-2">
-        {link(Dumbbell, x.toEv, () => onOpenTraining())}
-        {link(ChevronsUp, x.toLevel, () => onOpenTraining('level'))}
+        {link(Dumbbell, x.toEv, () => onOpenTraining(build ? { plan: build.evs, dexId } : {}))}
+        {link(ChevronsUp, x.toLevel, () => onOpenTraining({ view: 'level', dexId }))}
       </div>
     </section>
   );
