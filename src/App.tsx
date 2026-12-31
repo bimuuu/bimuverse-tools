@@ -48,7 +48,7 @@ import { listenToHistory, syncAddress } from "./utils/pageHistory";
 import { getPageLabels } from "./utils/pages";
 import { ScrollTopButton } from "./components/ScrollTopButton";
 import { readMoney, writeMoney } from "./utils/money";
-import { OpenAbilityContext, OpenBerryContext, OpenCatchingContext, OpenItemContext, OpenMoveContext, OpenPlaceContext } from "./utils/openItem";
+import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenCatchingContext, OpenItemContext, OpenMoveContext, OpenPlaceContext } from "./utils/openItem";
 import {
   readJourney,
   saveJourney,
@@ -516,6 +516,7 @@ const App: React.FC = () => {
       <OpenMoveContext.Provider value={handleOpenMove}>
       <OpenAbilityContext.Provider value={handleOpenAbility}>
       <OpenPlaceContext.Provider value={handleOpenPlace}>
+      <OpenEntryContext.Provider value={handleSearchOpen}>
       <main className="flex-1 pb-12">
         <PageBoundary key={activeTab} t={t}>
         {activeTab === "spawns" ? (
@@ -764,6 +765,7 @@ const App: React.FC = () => {
         )}
         </PageBoundary>
       </main>
+      </OpenEntryContext.Provider>
       </OpenPlaceContext.Provider>
       </OpenAbilityContext.Provider>
       </OpenMoveContext.Provider>

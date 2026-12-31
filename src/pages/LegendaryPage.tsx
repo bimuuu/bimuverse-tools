@@ -10,6 +10,7 @@ import { LegendaryModal } from '../components/legendary/LegendaryModal';
 import { PokemonCard } from '../components/pokemon/PokemonCard';
 import { PokemonDetailModal } from '../components/pokemon/PokemonDetailModal';
 import { useFilter } from '../utils/pageFilters';
+import { NoResults, SearchHints } from '../components/search/SearchHints';
 import { BackToClose } from '../utils/pageHistory';
 
 interface LegendaryPageProps {
@@ -57,7 +58,8 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
         <p className="mt-1 text-sm text-slate-400">{l.subtitle}</p>
       </div>
 
-      <div className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg lg:flex-row lg:items-end">
+      <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-end">
         <div className="relative w-full lg:w-80 lg:shrink-0">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
@@ -99,6 +101,21 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
             accent="fuchsia"
           />
         </div>
+        </div>
+        <SearchHints
+          tab="legendary"
+          query={search}
+          onQuery={setSearch}
+          found={data ? results.length : undefined}
+          filtered={Boolean(way || region)}
+          onClearFilters={() => {
+            setWay('');
+            setRegion('');
+          }}
+          countAll={() => data!.list.filter((e) => matchPokemon(byDex.get(e.dexId)!, search) >= 0).length}
+          lang={lang}
+          t={t}
+        />
       </div>
 
       {failed ? (
@@ -135,10 +152,7 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
           </div>
 
           {results.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 px-6 py-16 text-center">
-              <p className="text-base font-bold text-slate-200">{l.noResults}</p>
-              <p className="mt-1 text-sm text-slate-400">{l.noResultsHint}</p>
-            </div>
+            <NoResults query={search} title={l.noResults} hint={l.noResultsHint} t={t} />
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {results.slice(0, visibleCount).map((entry) => {

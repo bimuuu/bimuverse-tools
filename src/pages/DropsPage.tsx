@@ -24,6 +24,7 @@ import { PastureJobCard } from '../components/drops/PastureJobCard';
 import { PokemonDetailModal } from '../components/pokemon/PokemonDetailModal';
 import { ItemIcon } from '../components/items/ItemIcon';
 import { useFilter } from '../utils/pageFilters';
+import { NoResults, SearchHints } from '../components/search/SearchHints';
 import { BackToClose } from '../utils/pageHistory';
 
 export interface DropsSelection {
@@ -72,23 +73,24 @@ export const DropsPage: React.FC<DropsPageProps> = ({
   useEffect(() => setVisibleCount(PAGE_SIZE), [search, group, way]);
 
   const items = useMemo(() => (data ? getDropItems(data, spawns) : []), [data, spawns]);
-  const results = useMemo(() => {
+  const [results, everywhere] = useMemo(() => {
     const query = search.trim().toLowerCase();
+    // Also what a Pokémon drops, when its name is typed. Another spelling only counts if none starts that way.
+    const ranked = query ? spawns.map((s) => ({ s, rank: matchPokemon(s, query) })) : [];
+    const starting = ranked.filter(({ rank }) => rank === 0 || rank === 1);
+    const dropping = new Set((starting.length ? starting : ranked.filter(({ rank }) => rank === 3)).map(({ s }) => s));
+    const find = (list: typeof items) => {
+      if (!query) return list;
+      const byItem = list.filter((i) => i.name.toLowerCase().includes(query) || i.th?.includes(query));
+      const byPokemon = list.filter((i) => !byItem.includes(i) && query.length > 2 && i.sources.some((s) => dropping.has(s.pokemon)));
+      return [...byItem, ...byPokemon];
+    };
     const filtered = items.filter(
       (item) =>
         (!group || item.group === group) &&
         (!way || (way === 'job' ? item.jobs.length > 0 : item.sources.length > 0 && (way === 'defeat' || !item.noPasture))),
     );
-    if (!query) return filtered;
-    const byItem = filtered.filter((i) => i.name.toLowerCase().includes(query) || i.th?.includes(query));
-    // Also what a Pokémon drops, when its name is typed. Another spelling only counts if none starts that way.
-    const ranked = spawns.map((s) => ({ s, rank: matchPokemon(s, query) }));
-    const starting = ranked.filter(({ rank }) => rank === 0 || rank === 1);
-    const dropping = new Set((starting.length ? starting : ranked.filter(({ rank }) => rank === 3)).map(({ s }) => s));
-    const byPokemon = filtered.filter(
-      (i) => !byItem.includes(i) && query.length > 2 && i.sources.some((s) => dropping.has(s.pokemon)),
-    );
-    return [...byItem, ...byPokemon];
+    return [find(filtered), () => find(items).length];
   }, [items, spawns, search, group, way]);
 
   const shown = results.slice(0, visibleCount);
@@ -164,6 +166,22 @@ export const DropsPage: React.FC<DropsPageProps> = ({
             </div>
           </div>
         )}
+        {selection.view === 'items' && (
+          <SearchHints
+            tab="drops"
+            query={search}
+            onQuery={setSearch}
+            found={data ? results.length : undefined}
+            filtered={Boolean(group || way)}
+            onClearFilters={() => {
+              setGroup('');
+              setWay('');
+            }}
+            countAll={everywhere}
+            lang={lang}
+            t={t}
+          />
+        )}
       </div>
 
       {failed ? (
@@ -216,10 +234,7 @@ export const DropsPage: React.FC<DropsPageProps> = ({
           </div>
 
           {results.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 px-6 py-16 text-center">
-              <p className="text-base font-bold text-slate-200">{t.drops.noItems}</p>
-              <p className="mt-1 text-sm text-slate-400">{t.drops.noItemsHint}</p>
-            </div>
+            <NoResults query={search} title={t.drops.noItems} hint={t.drops.noItemsHint} t={t} />
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {shown.map((item) => {

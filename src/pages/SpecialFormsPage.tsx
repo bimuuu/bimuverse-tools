@@ -15,6 +15,7 @@ import { SpecialFormCard } from '../components/forms/SpecialFormCard';
 import { PokemonDetailModal } from '../components/pokemon/PokemonDetailModal';
 import { useFilter } from '../utils/pageFilters';
 import { FilterToggle } from '../components/FilterToggle';
+import { NoResults, SearchHints } from '../components/search/SearchHints';
 
 interface SpecialFormsPageProps {
   spawns: SpawnEntry[];
@@ -145,6 +146,21 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
             />
           </div>
         </div>
+        <SearchHints
+          tab="forms"
+          query={search}
+          onQuery={setSearch}
+          found={results.length}
+          filtered={Boolean(kind || gen || type)}
+          onClearFilters={() => {
+            setKind('');
+            setGen('');
+            setType('');
+          }}
+          countAll={() => all.filter(({ pokemon }) => matchPokemon(pokemon, search) >= 0).length}
+          lang={lang}
+          t={t}
+        />
       </div>
 
       <div className="my-4 flex min-h-7 items-center justify-between gap-2 text-xs font-medium text-slate-400">
@@ -162,10 +178,7 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
       </div>
 
       {results.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 px-6 py-16 text-center">
-          <p className="text-base font-bold text-slate-200">{t.noResults}</p>
-          <p className="mt-1 text-sm text-slate-500">{t.noResultsHint}</p>
-        </div>
+        <NoResults query={search} title={t.noResults} hint={t.noResultsHint} t={t} />
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map(({ pokemon, special }) => (

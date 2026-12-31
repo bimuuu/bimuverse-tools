@@ -5,6 +5,7 @@ import type { Translations } from '../i18n/translations';
 import { ABILITY_GOALS, ABILITY_SLOTS, countOwners, countSlots, getWorldEffect, type AbilitySlot } from '../utils/abilities';
 import { getThaiEffect } from '../utils/battleTerms';
 import { useFilter } from '../utils/pageFilters';
+import { NoResults, SearchHints } from '../components/search/SearchHints';
 import { useAbilities, useBattleData } from '../utils/pokemonDetails';
 import { hasThai, matchPokemon } from '../utils/searchName';
 import { AbilityDetail } from '../components/abilities/AbilityDetail';
@@ -99,6 +100,17 @@ export const AbilitiesPage: React.FC<AbilitiesPageProps> = ({ spawns, selectedId
             </button>
           )}
         </div>
+        <SearchHints
+          tab="abilities"
+          query={query}
+          onQuery={(name) => change(() => setQuery(name))}
+          found={abilities.data && battle.data ? list.length : undefined}
+          filtered={Boolean(goal)}
+          onClearFilters={() => change(() => setGoal(''))}
+          countAll={() => Object.entries(abilities.data!.abilities).filter(([id, ability]) => matchPokemon({ name: battle.data!.abilities[id].name, th: ability.th }, text) >= 0).length}
+          lang={lang}
+          t={t}
+        />
 
         <h2 className="mb-2 mt-4 text-sm font-bold text-white">{x.goalsTitle}</h2>
         <div role="group" aria-label={x.goalsTitle} className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
@@ -145,7 +157,7 @@ export const AbilitiesPage: React.FC<AbilitiesPageProps> = ({ spawns, selectedId
               </button>
             )}
           </div>
-          {list.length === 0 && <p className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 px-6 py-8 text-center text-sm text-slate-200">{x.none}</p>}
+          {list.length === 0 && <NoResults query={text} title={x.none} t={t} />}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {list.slice(0, visible).map(({ id, ability, info }) => {
               const counts = countSlots(ability.who);

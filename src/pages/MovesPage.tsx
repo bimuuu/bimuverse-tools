@@ -5,6 +5,7 @@ import type { Translations } from '../i18n/translations';
 import { getThaiEffect } from '../utils/battleTerms';
 import { getMoveOrder, MOVE_GOALS, MOVE_ORDERS, type MoveOrder } from '../utils/moves';
 import { useFilter } from '../utils/pageFilters';
+import { NoResults, SearchHints } from '../components/search/SearchHints';
 import { useBattleData, useMoves } from '../utils/pokemonDetails';
 import { hasThai, matchPokemon } from '../utils/searchName';
 import { ALL_TYPES } from '../utils/typeEffectiveness';
@@ -141,6 +142,23 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
             </button>
           )}
         </div>
+        <SearchHints
+          tab="moves"
+          query={query}
+          onQuery={(name) => change(() => setQuery(name))}
+          found={moves.data && battle.data ? list.length : undefined}
+          filtered={Boolean(goal || type || category || order)}
+          onClearFilters={() =>
+            change(() => {
+              setGoal('');
+              setType('');
+              setCategory('');
+              setOrder('');
+            })}
+          countAll={() => Object.entries(moves.data!.moves).filter(([id, move]) => matchPokemon({ name: battle.data!.moves[id].name, th: move.th }, text) >= 0).length}
+          lang={lang}
+          t={t}
+        />
 
         <h2 className="mb-2 mt-4 text-sm font-bold text-white">{x.goalsTitle}</h2>
         <div role="group" aria-label={x.goalsTitle} className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
@@ -195,7 +213,7 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
               </button>
             )}
           </div>
-          {list.length === 0 && <p className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 px-6 py-8 text-center text-sm text-slate-200">{x.noMoves}</p>}
+          {list.length === 0 && <NoResults query={text} title={x.noMoves} t={t} />}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {list.slice(0, visible).map(({ id, move, info, chance }) => (
               <button

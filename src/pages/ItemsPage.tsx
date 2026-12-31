@@ -10,6 +10,7 @@ import { ItemModal } from '../components/items/ItemModal';
 import { getWayLine, type WayTexts } from '../components/items/WayDetails';
 import { formatMoney } from '../utils/money';
 import { useFilter } from '../utils/pageFilters';
+import { NoResults, SearchHints } from '../components/search/SearchHints';
 
 interface ItemsPageProps {
   spawns: SpawnEntry[];
@@ -74,6 +75,20 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
             </button>
           )}
         </div>
+        <SearchHints
+          tab="items"
+          query={search}
+          onQuery={setSearch}
+          found={data ? results.length : undefined}
+          filtered={Boolean(group || buy)}
+          onClearFilters={() => {
+            setGroup('');
+            setBuy('');
+          }}
+          countAll={() => searchItems(data!, '', search).length}
+          lang={lang}
+          t={t}
+        />
         <div role="group" aria-label={i.groupLabel} className="mt-3 flex flex-wrap gap-1.5">
           {(['', ...ITEM_GROUPS] as const).map((g) => (
             <button
@@ -136,10 +151,7 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
           </div>
 
           {results.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 px-6 py-16 text-center">
-              <p className="text-base font-bold text-slate-200">{i.noResults}</p>
-              <p className="mt-1 text-sm text-slate-400">{i.noResultsHint}</p>
-            </div>
+            <NoResults query={search} title={i.noResults} hint={i.noResultsHint} t={t} />
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {shown.map(({ id, item }) => {

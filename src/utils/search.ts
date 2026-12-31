@@ -103,6 +103,14 @@ export function createIndex({ pokemon, items, moves, abilities, places, trainers
   ];
 }
 
+const indexes = new WeakMap<SearchData, SearchIndex>();
+/** The index is made once and shared by the site search and the hints on the pages. */
+export function getIndex(data: SearchData): SearchIndex {
+  let index = indexes.get(data);
+  if (!index) indexes.set(data, (index = createIndex(data)));
+  return index;
+}
+
 /** Pages about a Pokémon that have something to show for it. */
 export function getPokemonPages(has: number): PageTab[] {
   const pages: [PageTab, boolean][] = [
@@ -285,6 +293,73 @@ export function search(index: SearchIndex | null, text: string): SearchResult {
     .filter((group) => group.entries.length)
     .sort((a, b) => best(a.kind) - best(b.kind));
   return { groups, close };
+}
+
+/** What the search box of each page looks through. */
+const OWN: Partial<Record<PageTab, SearchKind[]>> = {
+  spawns: ['pokemon'],
+  forms: ['pokemon'],
+  legendary: ['pokemon'],
+  raid: ['pokemon'],
+  drops: ['item', 'pokemon'],
+  items: ['item'],
+  berries: ['item'],
+  moves: ['move'],
+  abilities: ['ability'],
+  places: ['place'],
+};
+
+/** The page something is best opened on, coming from another one. */
+export function getEntryPage(entry: SearchEntry, from?: PageTab): PageTab {
+  switch (entry.kind) {
+    case 'pokemon':
+      return getPokemonPages(entry.has).find((tab) => tab !== from) ?? 'spawns';
+    case 'item':
+      return entry.berry ? 'berries' : 'items';
+    case 'move':
+      return 'moves';
+    case 'ability':
+      return 'abilities';
+    case 'place':
+      return 'places';
+    case 'trainer':
+      return 'trainers';
+    case 'fishing':
+      return 'fishing';
+    case 'page':
+      return entry.tab;
+  }
+}
+
+export interface ElsewhereHit {
+  entry: SearchEntry;
+  /** The page itself when the name was only misspelled. */
+  target: PageTab;
+}
+
+/** For the search box of one page: what the typed text is on the other pages. When the page has results of its own, only whole names count. */
+export function findElsewhere(index: SearchIndex, text: string, tab: PageTab, hasOwn: boolean): { close: boolean; hits: ElsewhereHit[] } {
+  const own = OWN[tab] ?? [];
+  const unique = (hits: ElsewhereHit[], most: number) => hits.filter((h, i) => hits.findIndex((o) => getKey(o.entry) === getKey(h.entry)) === i).slice(0, most);
+  if (hasOwn) {
+    const hits = matchNames(index, text)
+      .filter(({ entry, rank }) => rank < 1 && (entry.kind === 'item' || !own.includes(entry.kind)))
+      .map(({ entry }) => ({ entry, target: getEntryPage(entry, tab) }));
+    return { close: false, hits: unique(hits.filter((h) => h.target !== tab), 3) };
+  }
+  const { groups, close } = search(index, text);
+  const hits = groups.flatMap(({ kind, entries }) => {
+    const mine = own.includes(kind);
+    // "Fire Stone" is not its ore or its block.
+    const exact = entries.filter((e) => 'name' in e && (slug(e.name) || null) === slug(text));
+    return (exact.length ? exact : entries)
+      .map((entry) => ({ entry, target: close && mine && !(entry.kind === 'item' && tab === 'berries' && !entry.berry) ? tab : getEntryPage(entry, tab) }))
+      .filter((h) => (close && mine) || h.target !== tab)
+      .slice(0, kind === 'page' || kind === 'fishing' ? 1 : 3);
+  });
+  // A misspelled name of this page is the likeliest.
+  if (close) hits.sort((a, b) => Number(b.target === tab) - Number(a.target === tab));
+  return { close, hits: unique(hits, 6) };
 }
 
 const RECENT_KEY = 'bimuverse-recent';

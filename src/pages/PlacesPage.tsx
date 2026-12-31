@@ -4,6 +4,7 @@ import type { Language, Place, PlaceArea, PlaceWant, Region, SpawnEntry } from '
 import type { Translations } from '../i18n/translations';
 import { formatChance } from '../utils/drops';
 import { useFilter } from '../utils/pageFilters';
+import { NoResults, SearchHints } from '../components/search/SearchHints';
 import { PLACE_AREAS, PLACE_WANTS, findPlaces, getPlaceBiomes } from '../utils/places';
 import { usePlaces } from '../utils/pokemonDetails';
 import { ItemIcon } from '../components/items/ItemIcon';
@@ -131,6 +132,21 @@ export const PlacesPage: React.FC<PlacesPageProps> = ({ spawns, selectedId, onSe
             </button>
           )}
         </div>
+        <SearchHints
+          tab="places"
+          query={query}
+          onQuery={(name) => change(() => setQuery(name))}
+          found={data ? list.length : undefined}
+          filtered={Boolean(area || want)}
+          onClearFilters={() =>
+            change(() => {
+              setArea('');
+              setWant('');
+            })}
+          countAll={() => findPlaces(data!, { text, area: '', want: '' }).length}
+          lang={lang}
+          t={t}
+        />
         {choices(PLACE_AREAS, AREA_ICONS, x.areas, area, setArea, x.areaTitle)}
         {choices(PLACE_WANTS, WANT_ICONS, x.wants, want, setWant, x.wantTitle)}
       </div>
@@ -158,7 +174,7 @@ export const PlacesPage: React.FC<PlacesPageProps> = ({ spawns, selectedId, onSe
               </button>
             )}
           </div>
-          {list.length === 0 && <p className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 px-6 py-8 text-center text-sm text-slate-200">{x.none}</p>}
+          {list.length === 0 && <NoResults query={text} title={x.none} t={t} />}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {list.slice(0, visible).map(({ id, place, index, rows }) => {
               const kind = place.kinds[index];

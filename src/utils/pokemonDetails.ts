@@ -110,7 +110,7 @@ export const useFishing = () => useData<FishingData>('fishing.json');
 export const useBerries = () => useData<BerriesData>('berries.json');
 export const useMoney = () => useData<MoneyData>('money.json');
 export const useTraining = () => useData<TrainingData>('training.json');
-export const useSearchData = () => useData<SearchData>('search.json');
+export const useSearchData = (wanted = true) => useData<SearchData>(wanted ? 'search.json' : null);
 export const useShiny = () => useData<ShinyData>('shiny.json');
 export const useCandidates = (wanted: boolean) => useData<CandidatesData>(wanted ? 'candidates.json' : null);
 

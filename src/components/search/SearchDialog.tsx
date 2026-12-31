@@ -1,17 +1,14 @@
 import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, ChevronRight, Search, Swords, X } from 'lucide-react';
+import { ChevronDown, ChevronRight, Search, X } from 'lucide-react';
 import type { Language, PageTab, SearchEntry, SearchKind } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { Modal } from '../Modal';
 import { PokemonSprite } from '../TypeBadge';
-import { ItemIcon } from '../items/ItemIcon';
-import { getMenuGroup, getMenuPage } from '../../utils/menu';
 import { BackToClose } from '../../utils/pageHistory';
-import { getPageLabels } from '../../utils/pages';
 import { useSearchData } from '../../utils/pokemonDetails';
-import type { BaitGroup, Water } from '../../utils/fishing';
 import { hasThai } from '../../utils/searchName';
-import { clearRecent, createIndex, getKey, getPokemonPages, readRecent, saveRecent, search } from '../../utils/search';
+import { PageIcon, describeEntry } from './SearchEntryLabel';
+import { clearRecent, getEntryPage, getIndex, getKey, getPokemonPages, readRecent, saveRecent, search } from '../../utils/search';
 
 interface SearchDialogProps {
   onClose: () => void;
@@ -27,21 +24,11 @@ const MORE = 20;
 const SPRITES = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon';
 const ROW = 'flex min-h-13 w-full items-center gap-3 rounded-xl border border-slate-700/70 bg-slate-950/50 px-3 py-1.5 text-left outline-none hover:border-slate-500 hover:bg-slate-800 focus-visible:border-emerald-400 focus-visible:bg-slate-800 cursor-pointer';
 
-const PageIcon: React.FC<{ tab: PageTab }> = ({ tab }) => {
-  const { icon: Icon, activeClass } = getMenuPage(tab);
-  return (
-    <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-950 ${activeClass}`}>
-      <Icon className="h-4 w-4" />
-    </span>
-  );
-};
-
 /** One box for Pokémon, items, trainers and pages. Before typing it offers what people come for. */
 export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, lang, t }) => {
   const s = t.search;
   const { data, failed, retry } = useSearchData();
-  const index = useMemo(() => (data ? createIndex(data) : null), [data]);
-  const labels = getPageLabels(t);
+  const index = data && getIndex(data);
 
   const [query, setQuery] = useState('');
   const text = useDeferredValue(query).trim();
@@ -69,7 +56,7 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, lan
   };
   const choose = (entry: SearchEntry) => {
     if (entry.kind === 'pokemon') setToggled({ text, key: openKey === getKey(entry) ? null : getKey(entry) });
-    else open(entry, entry.kind === 'page' ? entry.tab : entry.kind === 'trainer' ? 'trainers' : entry.kind === 'fishing' ? 'fishing' : entry.kind === 'move' ? 'moves' : entry.kind === 'ability' ? 'abilities' : entry.kind === 'place' ? 'places' : entry.berry ? 'berries' : 'items');
+    else open(entry, getEntryPage(entry));
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -126,30 +113,7 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, lan
           )}
         </li>
       );
-    const [icon, name, note] =
-      entry.kind === 'item'
-        ? [<ItemIcon id={entry.id} />, entry.name, lang === 'th' ? entry.th : '']
-        : entry.kind === 'move'
-          ? [<PageIcon tab="moves" />, entry.name, lang === 'th' || hasThai(text) ? entry.th : s.moveNote]
-        : entry.kind === 'ability'
-          ? [<PageIcon tab="abilities" />, entry.name, lang === 'th' || hasThai(text) ? entry.th : s.abilityNote]
-        : entry.kind === 'place'
-          ? [<PageIcon tab="places" />, entry.name, ((lang === 'th' || hasThai(text)) && entry.th) || s.placeNote]
-        : entry.kind === 'trainer'
-          ? [
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-500 text-slate-950">
-                <Swords className="h-4 w-4" />
-              </span>,
-              entry.name,
-              `${t.journey.regions[entry.region]} · ${t.journey.roles[entry.role]}`,
-            ]
-          : entry.kind === 'fishing'
-            ? [
-                <PageIcon tab="fishing" />,
-                entry.water ? t.fishing.waters[entry.water as Water] : t.fishing.wishes[entry.bait as BaitGroup],
-                entry.water ? s.fishWater : s.fishBait,
-              ]
-            : [<PageIcon tab={entry.tab} />, labels[entry.tab], getMenuGroup(entry.tab) ? t.navGroups[getMenuGroup(entry.tab)!] : ''];
+    const { icon, name, note } = describeEntry(entry, text, lang, t);
     return (
       <li key={key}>
         <button type="button" onClick={() => choose(entry)} className={ROW}>

@@ -5,6 +5,7 @@ import type { Translations } from '../i18n/translations';
 import { useBerries } from '../utils/pokemonDetails';
 import { BERRY_USES, biomesOfBerry, findBerry, planRoutes, searchBerries } from '../utils/berries';
 import { useFilter } from '../utils/pageFilters';
+import { NoResults, SearchHints } from '../components/search/SearchHints';
 import { PageNotes } from '../components/PageNotes';
 import { BerryPicture } from '../components/berries/BerryPicture';
 import { BerryModal } from '../components/berries/BerryModal';
@@ -66,6 +67,17 @@ export const BerriesPage: React.FC<BerriesPageProps> = ({ selectedId, onSelect, 
             </button>
           )}
         </div>
+        <SearchHints
+          tab="berries"
+          query={search}
+          onQuery={setSearch}
+          found={data ? results.length : undefined}
+          filtered={Boolean(use)}
+          onClearFilters={() => setUse('')}
+          countAll={() => searchBerries(data!, '', search).length}
+          lang={lang}
+          t={t}
+        />
         <p id="berry-uses" className="mt-3 text-xs font-semibold text-slate-300">
           {b.useLabel}
         </p>
@@ -119,10 +131,7 @@ export const BerriesPage: React.FC<BerriesPageProps> = ({ selectedId, onSelect, 
           </div>
 
           {results.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 px-6 py-16 text-center">
-              <p className="text-base font-bold text-slate-200">{b.noResults}</p>
-              <p className="mt-1 text-sm text-slate-400">{b.noResultsHint}</p>
-            </div>
+            <NoResults query={search} title={b.noResults} hint={use ? b.noResultsHint : undefined} t={t} />
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {results.map((berry) => {

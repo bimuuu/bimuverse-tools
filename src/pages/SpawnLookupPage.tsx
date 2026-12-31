@@ -22,6 +22,7 @@ import { EvolutionModal } from "../components/EvolutionModal";
 import { useFilter } from "../utils/pageFilters";
 import { BackToClose } from "../utils/pageHistory";
 import { FilterToggle } from "../components/FilterToggle";
+import { NoResults, SearchHints } from "../components/search/SearchHints";
 
 interface SpawnLookupPageProps {
   spawns: SpawnEntry[];
@@ -155,6 +156,10 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
     setSelectedCondition("");
     onTypeChange("");
     setSelectedCategory("");
+  };
+  const clearFilters = () => {
+    resetAll();
+    onSearchChange(search);
   };
 
   const openDetail = (dexId: number, onSpecial: boolean) => {
@@ -460,6 +465,17 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
             </button>
           </div>
         )}
+        <SearchHints
+          tab="spawns"
+          query={search}
+          onQuery={onSearchChange}
+          found={filtered.length}
+          filtered={Boolean(selectedRarity || selectedGen || selectedCondition || selectedType || selectedCategory)}
+          onClearFilters={clearFilters}
+          countAll={() => spawns.filter((s) => matchPokemon(s, search) >= 0).length}
+          lang={lang}
+          t={t}
+        />
       </div>
 
       {/* Count */}
@@ -469,9 +485,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
 
       {/* Cards Grid */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 px-6 py-16 text-center">
-          <p className="text-base font-bold text-slate-200">{t.noResults}</p>
-          <p className="mt-1 text-sm text-slate-500">{t.noResultsHint}</p>
+        <NoResults query={search} title={t.noResults} hint={hasFilters && !search ? t.noResultsHint : undefined} t={t}>
           {hasFilters && (
             <button
               type="button"
@@ -482,7 +496,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
               {t.resetFilters}
             </button>
           )}
-        </div>
+        </NoResults>
       ) : (
         <>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

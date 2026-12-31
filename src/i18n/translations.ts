@@ -404,6 +404,19 @@ export interface Translations {
     rules: string[];
   };
   /** The search box over all pages. */
+  /** Under the search box of a page, when the text belongs somewhere else. */
+  hints: {
+    elsewhere: (text: string, page: string) => string;
+    also: string;
+    close: (text: string) => string;
+    nowhere: (text: string) => string;
+    hidden: (text: string, count: number) => string;
+    clearFilters: string;
+    inPage: (page: string) => string;
+    openPage: string;
+    searchThis: string;
+    notHere: (text: string) => string;
+  };
   search: {
     /** On the button in the header. */
     button: string;
@@ -1377,7 +1390,7 @@ const th: Translations = {
 
   spawnTitle: "คลังโปเกม่อน & จุดเกิด",
   spawnSubtitle: "ค้นหาตำแหน่งเกิด ความหายาก ไบโอม และเงื่อนไขพิเศษใน Cobbleverse",
-  searchPlaceholder: "ชื่อโปเกม่อน ไทยหรืออังกฤษ",
+  searchPlaceholder: "เฉพาะโปเกม่อน",
   filterRarity: "ความหายาก",
   filterGen: "Gen",
   filterBiome: "สถานที่ / ไบโอม",
@@ -1593,7 +1606,7 @@ const th: Translations = {
   offenseCalcTitle: "ตัวช่วยคำนวณธาตุ (ฝ่ายบุก)",
   offenseCalcSubtitle:
     "เลือก 1 ธาตุ (ธาตุท่าโจมตี) เพื่อดูว่าโจมตีธาตุไหน ×2 / ×1 / ×0.5 / ×0 แล้วคลิกป้ายธาตุเพื่อไปค้นหาในหน้าคลังโปเกม่อน",
-  quickPokemonSearchPlaceholder: "ค้นหาชื่อโปเกม่อน (เช่น Garchomp)...",
+  quickPokemonSearchPlaceholder: "ค้นหาเฉพาะโปเกม่อน (เช่น Garchomp)",
   quickPokemonNoMatch: "ไม่พบโปเกม่อนที่ค้นหา",
   quickPokemonSelectedLabel: "เลือกจาก",
   openMatrixBtn: "ดูตารางรวม",
@@ -1633,7 +1646,7 @@ const th: Translations = {
     title: "ของดรอปและ Pasture",
     subtitle: "อยากได้ไอเทมไหน ดูได้ว่าต้องสู้หรือเลี้ยงโปเกม่อนตัวไหน",
     views: { items: "หาจากไอเทม", jobs: "งานใน Pasture" },
-    search: "ชื่อไอเทม หรือชื่อโปเกม่อน...",
+    search: "ค้นหาของดรอปหรือโปเกม่อน",
     groupLabel: "หมวด",
     groups: { evolution: "ใช้วิวัฒนาการ", berry: "เบอร์รี", cobblemon: "ไอเทมโปเกม่อนอื่น ๆ", minecraft: "ของ Minecraft" },
     wayLabel: "วิธีได้",
@@ -1686,7 +1699,7 @@ const th: Translations = {
     title: "หาไอเทม",
     subtitle: "พิมพ์ชื่อไอเทม แล้วดูวิธีที่ได้ง่ายที่สุดก่อน",
     open: "ดูทุกวิธีหา",
-    search: "ชื่อไอเทม หรือชื่อท่าของ TM...",
+    search: "ค้นหาเฉพาะไอเทมและ TM",
     groupLabel: "หมวดไอเทม",
     all: "ทั้งหมด",
     groups: { battle: "ของถือสู้", evolution: "วิวัฒนาการ", ball: "บอล", care: "ยาและลูกอม", berry: "เบอร์รี่", legendary: "ของตัวในตำนาน", forms: "ร่างพิเศษ", tm: "TM", food: "อาหาร", other: "อื่น ๆ", minecraft: "Minecraft" },
@@ -1734,7 +1747,7 @@ const th: Translations = {
     title: "เบอร์รี่",
     subtitle: "เลือกเบอร์รี่ แล้วดูว่าหาได้ที่ไหน ต้องผสมอะไร และปลูกอย่างไรให้คุ้ม",
     open: "วิธีผสมและปลูก",
-    search: "ค้นหาชื่อหรือผลของเบอร์รี่...",
+    search: "ค้นหาเฉพาะเบอร์รี่",
     useLabel: "ใช้ทำอะไร",
     uses: { heal: "ฟื้น HP", status: "แก้สถานะ", pp: "ฟื้น PP", resist: "ลดดาเมจตามธาตุ", battle: "ช่วยตอนสู้", ev: "ลด EV", cook: "ทำอาหาร" },
     count: (n) => `${n} ชนิด`,
@@ -1783,8 +1796,20 @@ const th: Translations = {
       "เก็บอัตโนมัติ: โปเกม่อนธาตุพืชใน Pasture Block ช่วยเก็บได้ (ส่วนเสริม Cobbleworkers)",
     ],
   },
+  hints: {
+    elsewhere: (text, page) => `ไม่มี “${text}” ในหน้า${/^[a-z]/i.test(page) ? ` ${page}` : page} แต่พบในหมวดอื่น กดเพื่อไปดู`,
+    also: "ชื่อนี้มีในหมวดอื่นด้วย",
+    close: (text) => `ไม่พบ “${text}” หมายถึงชื่อเหล่านี้ไหม`,
+    nowhere: (text) => `ไม่พบ “${text}” ทั้งเว็บ ลองตรวจตัวสะกด หรือพิมพ์ให้สั้นลง`,
+    hidden: (text, count) => `มี ${count} รายการที่ตรงกับ “${text}” แต่ถูกตัวกรองซ่อนไว้`,
+    clearFilters: "ล้างตัวกรอง แล้วดูผลที่ค้นหา",
+    inPage: (page) => `ดูในหน้า${/^[a-z]/i.test(page) ? ` ${page}` : page}`,
+    openPage: "เปิดหน้านี้",
+    searchThis: "ค้นหาชื่อนี้",
+    notHere: (text) => `ไม่พบ “${text}” ในหน้านี้`,
+  },
   search: {
-    button: "ค้นหา",
+    button: "ค้นหาทั้งเว็บ",
     title: "ค้นหาทั้งเว็บ",
     placeholder: "โปเกม่อน ท่า อบิลิตี้ ไอเทม",
     recent: "เพิ่งเปิดดู",
@@ -1825,7 +1850,7 @@ const th: Translations = {
   placesPage: {
     title: "สถานที่",
     subtitle: "เลือกพื้นที่หรือของที่อยากได้ แล้วดูว่าควรไปที่ไหน ข้างในมีอะไร และไปอย่างไร",
-    searchPlaceholder: "ชื่อสถานที่ ไทยหรืออังกฤษ",
+    searchPlaceholder: "ค้นหาเฉพาะสถานที่ (ไทย/EN)",
     areaTitle: "พื้นที่",
     areas: { plains: "ทุ่งหญ้า", forest: "ป่า", desert: "ทะเลทราย", snow: "หิมะ", mountain: "ภูเขา", ocean: "ทะเล", cave: "ใต้ดิน", nether: "Nether", end: "End" },
     wantTitle: "อยากได้อะไร",
@@ -1870,7 +1895,7 @@ const th: Translations = {
   abilitiesPage: {
     title: "ค้นหาอบิลิตี้",
     subtitle: "เลือกอบิลิตี้ที่อยากได้ แล้วดูว่าตัวไหนมี และทำอย่างไรถึงจะได้",
-    searchPlaceholder: "ชื่ออบิลิตี้ ไทยหรืออังกฤษ",
+    searchPlaceholder: "ค้นหาเฉพาะอบิลิตี้ (ไทย/EN)",
     goalsTitle: "อยากได้อบิลิตี้แบบไหน",
     goals: { field: "เรียกอากาศหรือสนาม", immune: "กันธาตุ", power: "เพิ่มความแรงของท่า", raise: "เพิ่มค่าพลัง", lower: "ลดพลังศัตรู", speed: "เพิ่มความเร็ว", first: "ออกท่าก่อน", bulk: "ลดความเสียหาย", heal: "ฟื้นเลือด", cure: "กันสถานะ", inflict: "ทำให้ติดสถานะ", trap: "กันศัตรูหนี" },
     count: (count) => `${count} อบิลิตี้`,
@@ -1913,7 +1938,7 @@ const th: Translations = {
   movesPage: {
     title: "ค้นหาท่า",
     subtitle: "เลือกท่าที่อยากได้ แล้วดูว่าตัวไหนเรียนได้ และสอนอย่างไรง่ายที่สุด",
-    searchPlaceholder: "ชื่อท่า ไทยหรืออังกฤษ",
+    searchPlaceholder: "ค้นหาเฉพาะท่า (ไทย/EN)",
     goalsTitle: "อยากได้ท่าแบบไหน",
     goals: { first: "โจมตีก่อน", heal: "ฟื้นเลือด", up: "เพิ่มพลังตัวเอง", down: "ลดพลังศัตรู", sleep: "ทำให้หลับ", par: "ทำให้ชา", brn: "ทำให้ไหม้", psn: "ใส่พิษ", protect: "ป้องกัน", hazard: "วางกับดัก", swap: "สลับตัว", field: "เปลี่ยนอากาศหรือสนาม" },
     moveType: "ธาตุของท่า",
@@ -2170,7 +2195,7 @@ const th: Translations = {
     title: "ตัวในตำนานได้มาอย่างไร",
     subtitle: "กดที่การ์ดเพื่อดูขั้นตอนทีละข้อ ตั้งแต่หาสถานที่จนถึงเรียกออกมา",
     open: "วิธีได้มา",
-    search: "ค้นหาชื่อโปเกม่อน",
+    search: "ค้นหาเฉพาะตัวในตำนาน",
     wayLabel: "วิธีได้มา",
     ways: { summon: "เรียกที่แท่น", wild: "เกิดตามธรรมชาติ", place: "เกิดในสถานที่เฉพาะ", other: "ชุบชีวิต / ฟักไข่ / วิวัฒนาการ" },
     regionLabel: "ต้องเปิดภาค",
@@ -2826,7 +2851,7 @@ const th: Translations = {
     },
     bosses: "บอสที่เจอได้",
     bossesHint: "ตามดาวและธาตุที่เลือกไว้ด้านบน",
-    search: "ค้นหาตัวที่อยากได้",
+    search: "ค้นหาเฉพาะบอส Raid",
     count: (shown, total) => `พบ ${shown} จาก ${total} ตัว`,
     more: (n) => `ดูเพิ่มอีก ${n} ตัว`,
     noResults: "ไม่พบบอสที่ตรงกับที่เลือก",
@@ -2966,7 +2991,7 @@ const en: Translations = {
   spawnTitle: "Pokémon Spawn Lookup",
   spawnSubtitle:
     "Search spawn locations, rarity, biomes, and special conditions in Cobbleverse",
-  searchPlaceholder: "Search Pokémon name...",
+  searchPlaceholder: "Pokémon only",
   filterRarity: "Rarity",
   filterGen: "Gen",
   filterBiome: "Location / Biome",
@@ -3184,7 +3209,7 @@ const en: Translations = {
   offenseCalcTitle: "Type Calculator (Offensive)",
   offenseCalcSubtitle:
     "Pick 1 attacking type to see ×2 / ×1 / ×0.5 / ×0 matchups, then click any badge to find Pokémon in Spawn Lookup",
-  quickPokemonSearchPlaceholder: "Quick search Pokémon (e.g. Garchomp)...",
+  quickPokemonSearchPlaceholder: "Search Pokémon only (e.g. Garchomp)",
   quickPokemonNoMatch: "No matching Pokémon",
   quickPokemonSelectedLabel: "Selected from",
   openMatrixBtn: "Full Chart",
@@ -3224,7 +3249,7 @@ const en: Translations = {
     title: "Drops & pasture",
     subtitle: "Pick an item to see which Pokémon to defeat or keep for it",
     views: { items: "Find an item", jobs: "Pasture jobs" },
-    search: "Item or Pokémon name...",
+    search: "Search drops or Pokémon",
     groupLabel: "Category",
     groups: { evolution: "For evolution", berry: "Berries", cobblemon: "Other Pokémon items", minecraft: "Minecraft items" },
     wayLabel: "How to get it",
@@ -3277,7 +3302,7 @@ const en: Translations = {
     title: "Item finder",
     subtitle: "Type an item and see the easiest way to get it first",
     open: "See every way to get it",
-    search: "Item name, or the move of a TM...",
+    search: "Search items and TMs only",
     groupLabel: "Item category",
     all: "All",
     groups: { battle: "Held in battle", evolution: "Evolution", ball: "Balls", care: "Medicine & candy", berry: "Berries", legendary: "For legendaries", forms: "Special forms", tm: "TMs", food: "Food", other: "Other", minecraft: "Minecraft" },
@@ -3325,7 +3350,7 @@ const en: Translations = {
     title: "Berries",
     subtitle: "Pick a berry to see where to find it, what to cross, and how to grow it well",
     open: "How to cross and grow it",
-    search: "Search by name or effect...",
+    search: "Search berries only",
     useLabel: "What is it for?",
     uses: { heal: "Heal HP", status: "Cure status", pp: "Restore PP", resist: "Halve type damage", battle: "Boost in battle", ev: "Lower EVs", cook: "Cooking" },
     count: (n) => (n === 1 ? "1 berry" : `${n} berries`),
@@ -3374,8 +3399,20 @@ const en: Translations = {
       "Automatic picking: Grass-type Pokémon in a Pasture Block pick berries (Cobbleworkers, an add-on)",
     ],
   },
+  hints: {
+    elsewhere: (text, page) => `No “${text}” on the ${page} page, but the site has it here:`,
+    also: "This name is also in",
+    close: (text) => `No “${text}”. Did you mean one of these?`,
+    nowhere: (text) => `Nothing on the site matches “${text}”. Check the spelling, or type less of it.`,
+    hidden: (text, count) => `${count} ${count === 1 ? "result matches" : "results match"} “${text}”, but your filters hide ${count === 1 ? "it" : "them"}`,
+    clearFilters: "Clear filters and show results",
+    inPage: (page) => `See it in ${page}`,
+    openPage: "Open this page",
+    searchThis: "Search this name",
+    notHere: (text) => `No “${text}” on this page`,
+  },
   search: {
-    button: "Search",
+    button: "Search all",
     title: "Search the whole site",
     placeholder: "Pokémon, move, ability, item",
     recent: "Recently opened",
@@ -3416,7 +3453,7 @@ const en: Translations = {
   placesPage: {
     title: "Places",
     subtitle: "Pick an area or what you want, and see where to go, what is inside and how to get there",
-    searchPlaceholder: "Name of a place",
+    searchPlaceholder: "Search places only",
     areaTitle: "Area",
     areas: { plains: "Plains", forest: "Forest", desert: "Desert", snow: "Snow", mountain: "Mountain", ocean: "Ocean", cave: "Underground", nether: "Nether", end: "End" },
     wantTitle: "What do you want?",
@@ -3461,7 +3498,7 @@ const en: Translations = {
   abilitiesPage: {
     title: "Ability Finder",
     subtitle: "Pick an ability, then see which Pokémon have it and how to get it",
-    searchPlaceholder: "Name of an ability",
+    searchPlaceholder: "Search abilities only",
     goalsTitle: "What should the ability do?",
     goals: { field: "Set weather or terrain", immune: "Block a type", power: "Stronger moves", raise: "Raise own stats", lower: "Lower foe's stats", speed: "More Speed", first: "Move first", bulk: "Take less damage", heal: "Restore HP", cure: "Resist status", inflict: "Inflict status", trap: "Trap the foe" },
     count: (count) => `${count} ${count === 1 ? "ability" : "abilities"}`,
@@ -3504,7 +3541,7 @@ const en: Translations = {
   movesPage: {
     title: "Move Finder",
     subtitle: "Pick a move, then see which Pokémon can learn it and the easiest way to teach it",
-    searchPlaceholder: "Name of a move",
+    searchPlaceholder: "Search moves only",
     goalsTitle: "What should the move do?",
     goals: { first: "Strike first", heal: "Restore HP", up: "Raise own stats", down: "Lower foe's stats", sleep: "Put to sleep", par: "Paralyze", brn: "Burn", psn: "Poison", protect: "Protect", hazard: "Set hazards", swap: "Switch out", field: "Weather or terrain" },
     moveType: "Type of the move",
@@ -3761,7 +3798,7 @@ const en: Translations = {
     title: "How to get legendaries",
     subtitle: "Open a card for the steps, from finding the place to calling it out",
     open: "How to get",
-    search: "Search a Pokémon",
+    search: "Search legendaries only",
     wayLabel: "How to get it",
     ways: { summon: "Summoned at an altar", wild: "Spawns in the wild", place: "Spawns at one place", other: "Revived, hatched or evolved" },
     regionLabel: "Region needed",
@@ -4403,7 +4440,7 @@ const en: Translations = {
     },
     bosses: "Possible bosses",
     bossesHint: "For the stars and type chosen above",
-    search: "Search the Pokémon you want",
+    search: "Search raid bosses only",
     count: (shown, total) => `${shown} of ${total} Pokémon`,
     more: (n) => `Show ${n} more`,
     noResults: "No boss matches your choice",

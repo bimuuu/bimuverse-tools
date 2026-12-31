@@ -1,4 +1,8 @@
 import { createContext } from 'react';
+import type { PageTab, SearchEntry } from '../types';
+
+/** Opens anything the site search knows on the page it belongs to, from anywhere. */
+export const OpenEntryContext = createContext<(entry: SearchEntry, tab: PageTab) => void>(() => undefined);
 
 /** Opens an item on the Item finder page, from anywhere. */
 export const OpenItemContext = createContext<(id: string) => void>(() => undefined);

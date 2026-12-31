@@ -13,6 +13,7 @@ import { PokemonDetailModal } from '../components/pokemon/PokemonDetailModal';
 import { RaidBossModal } from '../components/raid/RaidBossModal';
 import { TierPanel } from '../components/raid/TierPanel';
 import { useFilter } from '../utils/pageFilters';
+import { NoResults, SearchHints } from '../components/search/SearchHints';
 import { BackToClose } from '../utils/pageHistory';
 
 interface RaidPageProps {
@@ -145,6 +146,18 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange,
             </div>
           </div>
 
+          <SearchHints
+            tab="raid"
+            query={search}
+            onQuery={setSearch}
+            found={results.length}
+            filtered={Boolean(tier || type)}
+            onClearFilters={() => onChange({})}
+            countAll={() => [...groups.keys()].filter((id) => matchPokemon(byDex.get(id)!, search) >= 0).length}
+            lang={lang}
+            t={t}
+          />
+
           <div className="my-4 flex min-h-7 items-center justify-between gap-2 text-xs font-medium text-slate-400">
             <span>{r.count(results.length, groups.size)}</span>
             {hasFilters && (
@@ -163,10 +176,7 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange,
           </div>
 
           {results.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 px-6 py-16 text-center">
-              <p className="text-base font-bold text-slate-200">{r.noResults}</p>
-              <p className="mt-1 text-sm text-slate-400">{r.noResultsHint}</p>
-            </div>
+            <NoResults query={search} title={r.noResults} hint={r.noResultsHint} t={t} />
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {results.slice(0, visible).map(({ id, list }) => {
