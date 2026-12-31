@@ -630,6 +630,20 @@ export interface MoneySelection {
   sell?: string;
 }
 
+/** public/data/search.json: the names the search box looks through. `has` is read by getPokemonPages. */
+export interface SearchData {
+  pokemon: [dexId: number, name: string, has: number][];
+  items: [id: string, name: string, th: string, berry?: 1][];
+  trainers: [id: string, name: string, region: Region, role: TrainerRole][];
+}
+
+export type SearchEntry =
+  | { kind: 'pokemon'; dexId: number; name: string; has: number }
+  | { kind: 'item'; id: string; name: string; th: string; berry: boolean }
+  | { kind: 'trainer'; id: string; name: string; region: Region; role: TrainerRole }
+  | { kind: 'page'; tab: PageTab };
+export type SearchKind = SearchEntry['kind'];
+
 /** public/data/training.json */
 export interface TrainingData {
   /** Most EVs in one stat, and in all together. */

@@ -1,0 +1,224 @@
+import type { PageTab, SearchData, SearchEntry, SearchKind } from '../types';
+
+/** Same bits as in scripts/lib/search.mjs. */
+const HAS = { builds: 1, evolution: 2, drops: 4, legendary: 8 } as const;
+
+/** Other words for what a page is about. They work in both languages, whichever is shown. */
+const KEYWORDS: Record<PageTab, string[]> = {
+  spawns: ['spawn', 'spawns', 'pokedex', 'dex', 'pokemon', 'biome', 'biomes', 'location', 'where', 'stats', 'moves', 'คลัง', 'โปเกม่อน', 'โปเกมอน', 'เกิดที่ไหน', 'ที่เกิด', 'ไบโอม', 'ค่าพลัง', 'หาโปเกม่อน'],
+  forms: ['forms', 'mega', 'mega evolution', 'gigantamax', 'gmax', 'dynamax', 'primal', 'z-move', 'z move', 'ร่างพิเศษ', 'เมก้า', 'ไดแมกซ์'],
+  catching: ['catch', 'catching', 'capture', 'poke ball', 'pokeball', 'balls', 'catch rate', 'จับ', 'จับโปเกม่อน', 'บอล', 'โปเกบอล', 'โอกาสจับ'],
+  legendary: ['legendary', 'legendaries', 'mythical', 'summon', 'altar', 'ultra beast', 'ในตำนาน', 'ตัวในตำนาน', 'ตำนาน', 'อัญเชิญ', 'แท่น'],
+  shiny: ['shiny', 'shinies', 'shiny hunting', 'ชายนี่', 'ไชนี่', 'สีพิเศษ', 'หาshiny'],
+  breeding: ['breed', 'breeding', 'egg', 'eggs', 'iv', 'ivs', 'nature', 'hatch', 'ditto', 'ผสมพันธุ์', 'ไข่', 'นิสัย', 'ฟักไข่'],
+  evolution: ['evolve', 'evolution', 'evolves', 'evolution stone', 'วิวัฒนาการ', 'พัฒนาร่าง', 'หินวิวัฒนาการ'],
+  journey: ['journey', 'progress', 'gym', 'gyms', 'badge', 'level cap', 'start', 'guide', 'เส้นทาง', 'ยิม', 'เริ่มเล่น', 'เริ่มต้น', 'เข็มกลัด', 'เพดานเลเวล'],
+  builds: ['build', 'builds', 'team', 'moveset', 'set', 'sets', 'held item', 'จัดเซ็ต', 'จัดทีม', 'เซ็ต', 'ทีม', 'ท่า'],
+  training: ['training', 'train', 'ev', 'evs', 'level', 'levels', 'level up', 'leveling', 'exp', 'xp', 'candy', 'ฝึก', 'เลเวล', 'เก็บเลเวล', 'ฝึกev', 'ลูกอม', 'อัพเลเวล'],
+  trainers: ['trainer', 'trainers', 'gym leader', 'gym leaders', 'elite four', 'champion', 'เทรนเนอร์', 'หัวหน้ายิม', 'จตุรเทพ', 'แชมเปี้ยน'],
+  raid: ['raid', 'raids', 'raid den', 'boss', 'bosses', 'เรด', 'บอส'],
+  'type-chart': ['type', 'types', 'type chart', 'weakness', 'weak', 'resist', 'ธาตุ', 'ตารางธาตุ', 'จุดอ่อน', 'แพ้ทาง'],
+  drops: ['drop', 'drops', 'loot', 'pasture', 'pasture block', 'farm', 'ดรอป', 'ของดรอป', 'ฟาร์ม', 'ทุ่งเลี้ยง'],
+  food: ['food', 'meal', 'snack', 'poke snack', 'bait', 'cooking', 'spawn rate', 'อาหาร', 'ทำอาหาร', 'เหยื่อ', 'ขนม'],
+  items: ['item', 'items', 'item finder', 'shop', 'buy', 'craft', 'recipe', 'tm', 'tms', 'ไอเทม', 'หาของ', 'ร้านค้า', 'ซื้อ', 'คราฟต์'],
+  berries: ['berry', 'berries', 'mulch', 'เบอร์รี่', 'เบอรรี่', 'เบอรี่', 'ปลูก', 'ผลไม้'],
+  money: ['money', 'cash', 'coins', 'cobbledollar', 'cobbledollars', 'sell', 'earn', 'เงิน', 'หาเงิน', 'ขาย', 'ขายของ'],
+  about: ['about', 'source', 'sources', 'credits', 'mods', 'ที่มา', 'ที่มาข้อมูล', 'ม็อด', 'เกี่ยวกับ'],
+};
+
+/** Words of a question that name nothing. */
+const FILLER = new Set(['how', 'to', 'do', 'i', 'a', 'an', 'the', 'is', 'can', 'get', 'find', 'for', 'of', 'in', 'my', 'best', 'หา', 'ที่ไหน', 'ยังไง', 'อย่างไร', 'อยาก', 'วิธี', 'ไหน', 'ได้', 'คับ', 'ครับ', 'คะ', 'ค่ะ']);
+
+const KIND_ORDER: SearchKind[] = ['pokemon', 'page', 'item', 'trainer'];
+/** TMs come after everything else, there are so many, unless the whole name of the move is typed. */
+const TM_RANK = 10;
+
+const plain = (text: string) => text.toLowerCase().replace(/é/g, 'e');
+const slug = (text: string) => plain(text).replace(/♀/g, 'f').replace(/♂/g, 'm').replace(/[^a-z0-9]/g, '');
+const squashThai = (text: string) => text.toLowerCase().replace(/\s/g, '');
+
+interface Indexed {
+  entry: SearchEntry;
+  name: string;
+  words: string[];
+  th: string;
+}
+export type SearchIndex = Indexed[];
+
+export const getKey = (entry: SearchEntry): string => `${entry.kind}:${entry.kind === 'pokemon' ? entry.dexId : entry.kind === 'page' ? entry.tab : entry.id}`;
+
+export function createIndex({ pokemon, items, trainers }: SearchData): SearchIndex {
+  const add = (entry: SearchEntry, name: string, th = ''): Indexed => ({
+    entry,
+    name: slug(name),
+    words: name.split(/[\s-]+/).slice(1).map(slug).filter(Boolean),
+    th: squashThai(th),
+  });
+  return [
+    ...pokemon.map(([dexId, name, has]) => add({ kind: 'pokemon', dexId, name, has }, name)),
+    ...items.map(([id, name, th, berry]) => add({ kind: 'item', id, name, th, berry: Boolean(berry) }, id.startsWith('tm:') ? name.replace(/^TM /, '') : name, th)),
+    ...trainers.map(([id, name, region, role]) => add({ kind: 'trainer', id, name, region, role }, name)),
+  ];
+}
+
+/** Pages about a Pokémon that have something to show for it. */
+export function getPokemonPages(has: number): PageTab[] {
+  const pages: [PageTab, boolean][] = [
+    ['legendary', Boolean(has & HAS.legendary)],
+    ['spawns', !(has & HAS.legendary)],
+    ['catching', true],
+    ['builds', Boolean(has & HAS.builds)],
+    ['evolution', Boolean(has & HAS.evolution)],
+    ['drops', Boolean(has & HAS.drops)],
+    ['shiny', true],
+  ];
+  return pages.filter(([, known]) => known).map(([tab]) => tab);
+}
+
+/** Fewest typing mistakes (a wrong, missing, extra or swapped letter) between the query and the start of a name. */
+function countMistakes(query: string, name: string, max: number): number {
+  let before: number[] | null = null;
+  let last = Array.from({ length: name.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= query.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= name.length; j++) {
+      row[j] = Math.min(last[j] + 1, row[j - 1] + 1, last[j - 1] + Number(query[i - 1] !== name[j - 1]));
+      if (before && j > 1 && query[i - 1] === name[j - 2] && query[i - 2] === name[j - 1]) row[j] = Math.min(row[j], before[j - 2] + 1);
+    }
+    if (Math.min(...row) > max) return Infinity;
+    before = last;
+    last = row;
+  }
+  return Math.min(...last);
+}
+
+interface Hit {
+  entry: SearchEntry;
+  rank: number;
+  length: number;
+}
+
+function matchNames(index: SearchIndex, text: string): Hit[] {
+  const query = slug(text);
+  const move = /^tms?\s/i.test(text.trim()) ? slug(text.trim().replace(/^tms?\s+/i, '')) : '';
+  const thai = /[\u0E00-\u0E7F]/.test(text) ? squashThai(text) : '';
+  const dexId = /^#?\d+$/.test(text.trim()) ? Number(text.trim().replace('#', '')) : 0;
+  const hits: Hit[] = [];
+  for (const { entry, name, words, th } of index) {
+    const isMove = entry.kind === 'item' && entry.id.startsWith('tm:');
+    let rank = -1;
+    if (isMove && name === (move || query)) rank = 0.5;
+    else if (isMove && move) rank = name.startsWith(move) ? 1 : name.includes(move) ? 3 : -1;
+    else if (dexId && entry.kind === 'pokemon' && entry.dexId === dexId) rank = 0;
+    else if (thai) rank = !th.includes(thai) ? -1 : th === thai ? 0 : th.startsWith(thai) ? 1 : 2;
+    else if (!query) rank = -1;
+    else if (name === query) rank = 0;
+    else if (name.startsWith(query)) rank = 1;
+    else if (words.some((word) => word.startsWith(query))) rank = 2;
+    else if (query.length > 2 && name.includes(query)) rank = 3;
+    if (isMove && !move && rank >= 1) rank += TM_RANK;
+    if (rank >= 0) hits.push({ entry, rank, length: name.length });
+  }
+  return hits;
+}
+
+function matchClose(index: SearchIndex, text: string): Hit[] {
+  const query = slug(text);
+  if (query.length < 4) return [];
+  const max = query.length > 6 ? 2 : 1;
+  const hits: Hit[] = [];
+  for (const { entry, name } of index) {
+    const mistakes = countMistakes(query, name, max);
+    if (mistakes <= max) hits.push({ entry, rank: mistakes + Math.abs(name.length - query.length) / 100, length: name.length });
+  }
+  return hits;
+}
+
+function matchPages(text: string, tokens: string[]): Hit[] {
+  const query = plain(text).trim();
+  const thai = /[\u0E00-\u0E7F]/.test(query) ? squashThai(query) : '';
+  return (Object.keys(KEYWORDS) as PageTab[]).flatMap((tab) => {
+    const ranks = KEYWORDS[tab].map((word) => {
+      if (word === query || word === thai) return 0;
+      if (query.length > 1 && word.startsWith(thai || query)) return 1;
+      if (tokens.includes(word) || (word.length > 2 && thai.includes(word) && /[\u0E00-\u0E7F]/.test(word))) return 2;
+      return Infinity;
+    });
+    const rank = Math.min(...ranks);
+    return rank < Infinity ? [{ entry: { kind: 'page', tab } as const, rank, length: 0 }] : [];
+  });
+}
+
+/** What is left of "garchomp shiny" or "Garchomp เกิดที่ไหน" without the words about pages. */
+function getName(tokens: string[]): string {
+  const known = Object.values(KEYWORDS).flat();
+  return tokens
+    .filter((token) => !FILLER.has(token) && !known.some((word) => word === token || (/[\u0E00-\u0E7F]/.test(token) && word.length > 2 && token.includes(word))))
+    .join(' ');
+}
+
+export interface SearchGroup {
+  kind: SearchKind;
+  entries: SearchEntry[];
+}
+export interface SearchResult {
+  groups: SearchGroup[];
+  /** Nothing has this name; these are written almost like it. */
+  close: boolean;
+}
+
+/** Without an index, while it loads, only pages are found. */
+export function search(index: SearchIndex | null, text: string): SearchResult {
+  // "garchompเกิดที่ไหน" is two words as well.
+  const tokens = plain(text).replace(/([a-z0-9])([\u0E00-\u0E7F])|([\u0E00-\u0E7F])([a-z0-9])/g, '$1$3 $2$4').split(/\s+/).filter(Boolean);
+  const pages = matchPages(text, tokens);
+  let names = index ? matchNames(index, text) : [];
+  let close = false;
+  if (index && !names.length) {
+    const name = getName(tokens);
+    if (name) {
+      names = matchNames(index, name);
+      if (!names.length) {
+        names = matchClose(index, name);
+        close = names.length > 0;
+      }
+    }
+  }
+  const hits = [...names, ...pages].sort(
+    (a, b) => a.rank - b.rank || (a.entry.kind === 'pokemon' && b.entry.kind === 'pokemon' ? a.entry.dexId - b.entry.dexId : a.length - b.length),
+  );
+  // The kind with the best match comes first. After a name, pages are only a hint.
+  const best = (kind: SearchKind) => hits.find((h) => h.entry.kind === kind)?.rank ?? Infinity;
+  const groups = KIND_ORDER.map((kind) => ({ kind, entries: hits.filter((h) => h.entry.kind === kind).map((h) => h.entry) }))
+    .filter((group) => group.entries.length)
+    .sort((a, b) => best(a.kind) - best(b.kind));
+  return { groups, close };
+}
+
+const RECENT_KEY = 'bimuverse-recent';
+const RECENT_COUNT = 6;
+
+export function readRecent(): string[] {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(RECENT_KEY) ?? '[]');
+    return Array.isArray(saved) ? saved.filter((key) => typeof key === 'string').slice(0, RECENT_COUNT) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveRecent(key: string): void {
+  try {
+    localStorage.setItem(RECENT_KEY, JSON.stringify([key, ...readRecent().filter((k) => k !== key)].slice(0, RECENT_COUNT)));
+  } catch {
+    // Storage can be blocked; the list is a convenience.
+  }
+}
+
+export function clearRecent(): void {
+  try {
+    localStorage.removeItem(RECENT_KEY);
+  } catch {
+    // See above.
+  }
+}

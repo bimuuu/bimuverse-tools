@@ -1,0 +1,74 @@
+import {
+  Cherry,
+  Coins,
+  Compass,
+  Crown,
+  Dumbbell,
+  Egg,
+  Flag,
+  Gem,
+  GitBranch,
+  Grid3X3,
+  Info,
+  Package,
+  PackageSearch,
+  Sparkles,
+  Star,
+  Swords,
+  Target,
+  Utensils,
+  Wand2,
+  type LucideIcon,
+} from "lucide-react";
+import type { NavGroup, PageTab } from "../types";
+
+export interface MenuPage {
+  id: PageTab;
+  icon: LucideIcon;
+  /** Colour of the page, for a light background with dark text. */
+  activeClass: string;
+}
+
+export const MENU: { id: NavGroup; pages: MenuPage[] }[] = [
+  {
+    id: "pokemon",
+    pages: [
+      { id: "spawns", icon: Compass, activeClass: "bg-emerald-500" },
+      { id: "forms", icon: Sparkles, activeClass: "bg-violet-400" },
+      { id: "catching", icon: Target, activeClass: "bg-red-400" },
+      { id: "legendary", icon: Crown, activeClass: "bg-fuchsia-400" },
+      { id: "shiny", icon: Star, activeClass: "bg-yellow-300" },
+      { id: "breeding", icon: Egg, activeClass: "bg-orange-400" },
+      { id: "evolution", icon: GitBranch, activeClass: "bg-cyan-400" },
+    ],
+  },
+  {
+    id: "battle",
+    pages: [
+      { id: "journey", icon: Flag, activeClass: "bg-indigo-400" },
+      { id: "builds", icon: Wand2, activeClass: "bg-teal-400" },
+      { id: "training", icon: Dumbbell, activeClass: "bg-purple-400" },
+      { id: "trainers", icon: Swords, activeClass: "bg-amber-500" },
+      { id: "raid", icon: Gem, activeClass: "bg-rose-400" },
+      { id: "type-chart", icon: Grid3X3, activeClass: "bg-sky-500" },
+    ],
+  },
+  {
+    id: "items",
+    pages: [
+      { id: "drops", icon: Package, activeClass: "bg-lime-400" },
+      { id: "food", icon: Utensils, activeClass: "bg-pink-400" },
+      { id: "items", icon: PackageSearch, activeClass: "bg-amber-300" },
+      { id: "berries", icon: Cherry, activeClass: "bg-blue-400" },
+      { id: "money", icon: Coins, activeClass: "bg-emerald-400" },
+    ],
+  },
+];
+
+const ABOUT: MenuPage = { id: "about", icon: Info, activeClass: "bg-slate-200" };
+
+export const getMenuPage = (tab: PageTab): MenuPage =>
+  MENU.flatMap((group) => group.pages).find((page) => page.id === tab) ?? ABOUT;
+
+export const getMenuGroup = (tab: PageTab): NavGroup | undefined =>
+  MENU.find((group) => group.pages.some((page) => page.id === tab))?.id;

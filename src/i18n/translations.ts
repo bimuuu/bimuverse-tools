@@ -1,7 +1,7 @@
 import type { ItemWayKind } from '../utils/itemFinder';
 import type { ShinyMethodId } from "../utils/shiny";
 import type { CatchTipId } from "../utils/catching";
-import type { BaseStats, BallNeed, BerryUse, CatchCondition, CatchHp, CatchStatus, DropsData, DropTableEntry, MoneyCalc, MoneyView } from "../types";
+import type { SearchKind, BaseStats, BallNeed, BerryUse, CatchCondition, CatchHp, CatchStatus, DropsData, DropTableEntry, MoneyCalc, MoneyView } from "../types";
 import type { SellGroup } from "../utils/money";
 import type { MoneyStage, MoneyUnit } from "../utils/money";
 import type { DropGroup, DropWay } from "../utils/drops";
@@ -389,6 +389,23 @@ export interface Translations {
     bait: { type: (type: string) => string; egg: (group: string) => string; ev: (stat: string) => string };
     crossesInto: (n: number) => string;
     rules: string[];
+  };
+  /** The search box over all pages. */
+  search: {
+    /** On the button in the header. */
+    button: string;
+    title: string;
+    placeholder: string;
+    recent: string;
+    clearRecent: string;
+    goalsTitle: string;
+    goals: Record<"spawns" | "catching" | "items" | "money" | "builds" | "training" | "journey" | "shiny", string>;
+    kinds: Record<SearchKind, string>;
+    actions: Record<"legendary" | "spawns" | "catching" | "builds" | "evolution" | "drops" | "shiny", string>;
+    more: (count: number) => string;
+    found: (count: number) => string;
+    close: (text: string) => string;
+    none: (text: string) => string;
   };
   training: {
     title: string;
@@ -1547,6 +1564,38 @@ const th: Translations = {
       "Bone Meal: ช่วยให้โตขึ้นทีละขั้น แต่ไม่ติดทุกครั้ง",
       "เก็บอัตโนมัติ: โปเกม่อนธาตุพืชใน Pasture Block ช่วยเก็บได้ (ส่วนเสริม Cobbleworkers)",
     ],
+  },
+  search: {
+    button: "ค้นหา",
+    title: "ค้นหาทั้งเว็บ",
+    placeholder: "โปเกม่อน ไอเทม เทรนเนอร์",
+    recent: "เพิ่งเปิดดู",
+    clearRecent: "ล้างรายการ",
+    goalsTitle: "อยากทำอะไร",
+    goals: {
+      spawns: "หาโปเกม่อน",
+      catching: "จับให้ติด",
+      items: "หาไอเทม",
+      money: "หาเงิน",
+      builds: "จัดทีมไปสู้",
+      training: "ฝึกให้เก่งขึ้น",
+      journey: "ดูว่าต้องไปไหนต่อ",
+      shiny: "หาตัว Shiny",
+    },
+    kinds: { pokemon: "โปเกม่อน", item: "ไอเทม", trainer: "เทรนเนอร์", page: "หน้าในเว็บ" },
+    actions: {
+      legendary: "วิธีเจอ",
+      spawns: "เกิดที่ไหน",
+      catching: "ใช้บอลอะไร",
+      builds: "จัดเซ็ต",
+      evolution: "วิวัฒนาการ",
+      drops: "ของดรอป",
+      shiny: "หา Shiny",
+    },
+    more: (count) => `ดูอีก ${count} รายการ`,
+    found: (count) => `พบ ${count} รายการ`,
+    close: (text) => `ไม่มีชื่อ "${text}" ที่ใกล้เคียงคือ`,
+    none: (text) => `ไม่พบ "${text}" ลองเลือกดูจากหน้าเหล่านี้`,
   },
   training: {
     title: "ฝึก EV และเลเวล",
@@ -2872,6 +2921,38 @@ const en: Translations = {
       "Bone Meal: Moves the plant on by one stage, but not every time",
       "Automatic picking: Grass-type Pokémon in a Pasture Block pick berries (Cobbleworkers, an add-on)",
     ],
+  },
+  search: {
+    button: "Search",
+    title: "Search the whole site",
+    placeholder: "Pokémon, item or trainer",
+    recent: "Recently opened",
+    clearRecent: "Clear list",
+    goalsTitle: "What do you want to do?",
+    goals: {
+      spawns: "Find a Pokémon",
+      catching: "Catch it",
+      items: "Find an item",
+      money: "Earn money",
+      builds: "Build a team",
+      training: "Get stronger",
+      journey: "See where to go next",
+      shiny: "Hunt a shiny",
+    },
+    kinds: { pokemon: "Pokémon", item: "Items", trainer: "Trainers", page: "Pages" },
+    actions: {
+      legendary: "How to find it",
+      spawns: "Where it spawns",
+      catching: "Best balls",
+      builds: "Build a set",
+      evolution: "Evolution",
+      drops: "Drops",
+      shiny: "Get it shiny",
+    },
+    more: (count) => `Show ${count} more`,
+    found: (count) => `${count} found`,
+    close: (text) => `Nothing is called "${text}". Closest names:`,
+    none: (text) => `Nothing found for "${text}". Try browsing these pages`,
   },
   training: {
     title: "EV & Level Training",

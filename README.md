@@ -8,6 +8,8 @@ A fan-made companion site for the [COBBLEVERSE](https://modrinth.com/modpack/cob
 
 ## What you can do
 
+Press `Ctrl K` or the search button to find any Pokémon, item, trainer or page from anywhere on the site.
+
 ### Pokémon
 
 | Page | What it helps with |

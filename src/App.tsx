@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import type {
   BreedingSelection,
   CatchSelection,
@@ -8,6 +8,7 @@ import type {
   PageTab,
   PokemonType,
   RaidSelection,
+  SearchEntry,
   TrainingSelection,
 } from "./types";
 import { translations } from "./i18n/translations";
@@ -60,6 +61,8 @@ import {
   type BuildsSelection,
 } from "./utils/team";
 
+const loadSearch = () => import("./components/search/SearchDialog");
+const SearchDialog = lazy(() => loadSearch().then((m) => ({ default: m.SearchDialog })));
 
 const TABS: PageTab[] = ["spawns", "forms", "legendary", "shiny", "breeding", "evolution", "catching", "journey", "builds", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "berries", "money", "about"];
 
@@ -371,6 +374,41 @@ const App: React.FC = () => {
     window.scrollTo({ top: 0 });
   };
 
+  const [searching, setSearching] = useState(false);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() !== "k" || !(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      // Not over an open window.
+      if (!document.querySelector("dialog[open]")) setSearching(true);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const handleSearchOpen = (entry: SearchEntry, tab: PageTab) => {
+    if (entry.kind === "page") return handleOpenPage(tab);
+    if (entry.kind === "item") return entry.berry ? handleOpenBerry(entry.id) : handleOpenItem(entry.id);
+    if (entry.kind === "trainer") {
+      setTrainerId(entry.id);
+      return handleOpenPage(tab);
+    }
+    const { dexId, name } = entry;
+    if (tab === "legendary") return handleOpenLegendary(dexId);
+    if (tab === "catching") return handleOpenCatching(dexId);
+    if (tab === "builds") return handleBuildPokemon(dexId);
+    if (tab === "evolution") return handleOpenEvolution(dexId);
+    if (tab === "shiny") return handleFindShiny(dexId);
+    closeDetails();
+    if (tab === "drops") {
+      setFilters((all) => ({ ...all, drops: { q: name } }));
+      setDrops({ view: "items" });
+      return handleOpenPage(tab);
+    }
+    // The card tells the biomes; the details window would hide it.
+    handleJumpToPokemon(name);
+  };
+
   const t = translations[lang];
   useEffect(() => {
     document.title = `${getPageLabels(t)[activeTab]} · ${t.appTitle}`;
@@ -383,6 +421,8 @@ const App: React.FC = () => {
         onTabChange={handleOpenPage}
         lang={lang}
         onLangChange={setLang}
+        onSearch={() => setSearching(true)}
+        onSearchSoon={() => void loadSearch().catch(() => undefined)}
         t={t}
       />
 
@@ -602,6 +642,13 @@ const App: React.FC = () => {
       </OpenBerryContext.Provider>
       </OpenItemContext.Provider>
       </FiltersContext.Provider>
+      {searching && (
+        <PageBoundary t={t}>
+          <Suspense fallback={null}>
+            <SearchDialog onClose={() => setSearching(false)} onOpen={handleSearchOpen} lang={lang} t={t} />
+          </Suspense>
+        </PageBoundary>
+      )}
       <ScrollTopButton label={t.backToTop} />
 
       <footer className="border-t border-slate-800/80 bg-slate-950/90">

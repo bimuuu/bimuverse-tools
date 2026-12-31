@@ -1,31 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
-import {
-  Cherry,
-  ChevronDown,
-  Coins,
-  Compass,
-  Crown,
-  Dumbbell,
-  Egg,
-  Flag,
-  Gem,
-  GitBranch,
-  Grid3X3,
-  Info,
-  MessageSquare,
-  Package,
-  PackageSearch,
-  Sparkles,
-  Star,
-  Swords,
-  Target,
-  Utensils,
-  Wand2,
-  type LucideIcon,
-} from "lucide-react";
+import { ChevronDown, Info, MessageSquare, Search } from "lucide-react";
 import type { Language, NavGroup, PageTab } from "../types";
 import type { Translations } from "../i18n/translations";
 import { preloadPage } from "../pages/lazyPages";
+import { MENU } from "../utils/menu";
 import { getPageLabels } from "../utils/pages";
 import { FEEDBACK_URL } from "../utils/sources";
 
@@ -34,61 +12,26 @@ interface HeaderProps {
   onTabChange: (tab: PageTab) => void;
   lang: Language;
   onLangChange: (lang: Language) => void;
+  onSearch: () => void;
+  /** Starts loading the search before the click. */
+  onSearchSoon: () => void;
   t: Translations;
 }
 
-interface Page {
-  id: PageTab;
-  icon: LucideIcon;
-  activeClass: string;
-}
+const SHORTCUT = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K";
 
 /** Columns of a menu and how many each page takes, so that every row is full. */
 const menuGrid = (count: number) => (count === 4 ? "grid-cols-2" : count === 7 ? "grid-cols-12" : "grid-cols-6");
 const menuCell = (count: number, i: number) =>
   count === 4 ? "" : count === 7 ? (i < 4 ? "col-span-3" : "col-span-4") : count === 5 && i > 2 ? "col-span-3" : "col-span-2";
 
-const GROUPS: { id: NavGroup; pages: Page[] }[] = [
-  {
-    id: "pokemon",
-    pages: [
-      { id: "spawns", icon: Compass, activeClass: "bg-emerald-500" },
-      { id: "forms", icon: Sparkles, activeClass: "bg-violet-400" },
-      { id: "catching", icon: Target, activeClass: "bg-red-400" },
-      { id: "legendary", icon: Crown, activeClass: "bg-fuchsia-400" },
-      { id: "shiny", icon: Star, activeClass: "bg-yellow-300" },
-      { id: "breeding", icon: Egg, activeClass: "bg-orange-400" },
-      { id: "evolution", icon: GitBranch, activeClass: "bg-cyan-400" },
-    ],
-  },
-  {
-    id: "battle",
-    pages: [
-      { id: "journey", icon: Flag, activeClass: "bg-indigo-400" },
-      { id: "builds", icon: Wand2, activeClass: "bg-teal-400" },
-      { id: "training", icon: Dumbbell, activeClass: "bg-purple-400" },
-      { id: "trainers", icon: Swords, activeClass: "bg-amber-500" },
-      { id: "raid", icon: Gem, activeClass: "bg-rose-400" },
-      { id: "type-chart", icon: Grid3X3, activeClass: "bg-sky-500" },
-    ],
-  },
-  {
-    id: "items",
-    pages: [
-      { id: "drops", icon: Package, activeClass: "bg-lime-400" },
-      { id: "food", icon: Utensils, activeClass: "bg-pink-400" },
-      { id: "items", icon: PackageSearch, activeClass: "bg-amber-300" },
-      { id: "berries", icon: Cherry, activeClass: "bg-blue-400" },
-      { id: "money", icon: Coins, activeClass: "bg-emerald-400" },
-    ],
-  },
-];
-
 export const Header: React.FC<HeaderProps> = ({
   activeTab,
   onTabChange,
   lang,
   onLangChange,
+  onSearch,
+  onSearchSoon,
   t,
 }) => {
   const labels = getPageLabels(t);
@@ -107,14 +50,16 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-2 gap-y-3 px-4 py-3 sm:px-6 lg:grid lg:grid-cols-3 lg:gap-4">
-        {/* Brand */}
+        {/* Brand and search */}
+        <div className="flex min-w-0 flex-1 items-center gap-2 sm:flex-none lg:gap-3">
         <button
           type="button"
+          aria-label={t.appTitle}
           onClick={() => {
             setOpen(null);
             onTabChange("spawns");
           }}
-          className="flex items-center gap-2 text-left cursor-pointer group lg:justify-self-start"
+          className="flex items-center gap-2 text-left cursor-pointer group shrink-0"
         >
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 shadow-lg shadow-emerald-950/60 transition-transform group-hover:scale-105">
             <svg
@@ -129,12 +74,32 @@ export const Header: React.FC<HeaderProps> = ({
               <circle cx="12" cy="12" r="2.5" fill="currentColor" />
             </svg>
           </div>
-          <div className="leading-tight">
-            <span className="block w-min text-sm font-extrabold leading-tight tracking-tight text-white sm:w-auto sm:text-base">
+          <div className="hidden leading-tight sm:block">
+            <span className="block text-base font-extrabold leading-tight tracking-tight text-white">
               {t.appTitle}
             </span>
           </div>
         </button>
+        <button
+          type="button"
+          onClick={() => {
+            setOpen(null);
+            onSearch();
+          }}
+          onPointerEnter={onSearchSoon}
+          onFocus={onSearchSoon}
+          title={t.search.title}
+          aria-label={t.search.title}
+          aria-keyshortcuts="Control+K Meta+K"
+          className="flex h-9 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-500 bg-slate-800 px-2.5 text-[13px] font-semibold text-white transition-colors sm:justify-start hover:border-emerald-400 hover:bg-slate-700 cursor-pointer sm:w-32 sm:flex-none lg:w-auto lg:max-w-56 lg:flex-1"
+        >
+          <Search className="h-4 w-4 shrink-0 text-emerald-300" />
+          <span className="truncate max-[389px]:hidden">{t.search.button}</span>
+          <kbd className="ml-auto hidden shrink-0 rounded-md border border-slate-600 bg-slate-900 px-1.5 py-0.5 font-sans text-[10px] font-medium text-slate-300 xl:block">
+            {SHORTCUT}
+          </kbd>
+        </button>
+        </div>
 
         {/* Three menus: a full-width row on small screens; from lg they span the
             middle column of the card grid. The open menu is as wide as the row. */}
@@ -154,7 +119,7 @@ export const Header: React.FC<HeaderProps> = ({
           }}
           className="relative order-last grid w-full grid-cols-3 gap-1 rounded-xl border border-slate-800 bg-slate-900/90 p-1 lg:order-none"
         >
-          {GROUPS.map(({ id, pages }) => {
+          {MENU.map(({ id, pages }) => {
             const current = pages.find((p) => p.id === activeTab);
             const isOpen = open === id;
             const Icon = current?.icon;
