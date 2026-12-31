@@ -3,7 +3,7 @@ export type Language = 'th' | 'en';
 /** Menus of the header. */
 export type NavGroup = 'pokemon' | 'battle' | 'items';
 
-export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'biomes' | 'places' | 'berries' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'catching' | 'fishing' | 'moves' | 'abilities' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'about';
+export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'biomes' | 'places' | 'berries' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'catching' | 'fishing' | 'ride' | 'moves' | 'abilities' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'about';
 
 export type PokemonType =
   | 'normal'
@@ -524,6 +524,26 @@ export interface AbilitiesData {
   chances: { sauce: number; bait: number; raid: number; log: number };
   slots: number;
   distance: number;
+}
+
+export type RideWay = 'air' | 'land' | 'water';
+export type RideStat = 'speed' | 'accel' | 'skill' | 'jump';
+/** What a stat starts at, and the most it can be raised to. */
+export type RideRange = [start: number, most: number];
+export interface Riding {
+  seats: number;
+  ways: Partial<Record<RideWay, [style: string, speed: RideRange, accel: RideRange, skill: RideRange, jump: RideRange]>>;
+}
+/** A form that differs from its species. It cannot be ridden without `ways`. */
+export type RideForm = { label: string; types?: PokemonType[]; sprite?: string } & Partial<Riding>;
+/** public/data/ride.json */
+export interface RideData {
+  /** By dex id. Without `ways`, only a form can be ridden. */
+  pokemon: Record<string, Partial<Riding> & { forms?: RideForm[] }>;
+  /** The Aprijuice that raises each stat, with `points` for one made with the same berry in every seasoning slot. */
+  juices: Record<RideStat, { juice: string; flavour: 'sweet' | 'spicy' | 'dry' | 'bitter'; parts: string[]; berries: { id: string; name: string; th?: string; price?: number; wild?: 1; points: Partial<Record<RideStat, number>> }[] }>;
+  items: Record<string, { name: string; th?: string }>;
+  seasonings: number;
 }
 
 /** What an evolution asks for besides items and levels. Numbers after 'biomes' are indexes of `biomeSets`. */

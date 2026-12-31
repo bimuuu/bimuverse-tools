@@ -1,4 +1,5 @@
 import {
+  Bike,
   BookOpen,
   Cherry,
   Coins,
@@ -42,6 +43,7 @@ export const MENU: { id: NavGroup; pages: MenuPage[] }[] = [
       { id: "forms", icon: Sparkles, activeClass: "bg-violet-400" },
       { id: "catching", icon: Target, activeClass: "bg-red-400" },
       { id: "fishing", icon: Fish, activeClass: "bg-sky-400" },
+      { id: "ride", icon: Bike, activeClass: "bg-cyan-300" },
       { id: "legendary", icon: Crown, activeClass: "bg-fuchsia-400" },
       { id: "shiny", icon: Star, activeClass: "bg-yellow-300" },
       { id: "breeding", icon: Egg, activeClass: "bg-orange-400" },

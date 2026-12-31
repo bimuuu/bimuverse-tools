@@ -9,17 +9,8 @@ import { hasEvolution } from "../../utils/evolution";
 import { getSpecialForms } from "../../utils/specialForms";
 import { getBiomeLook, getGroupLook } from "../biomes/biomeLooks";
 import { SpecialFormBadges } from "../forms/SpecialFormBadges";
+import { RARITY_STYLES } from "../cardLooks";
 import { PokemonCard } from "../pokemon/PokemonCard";
-
-const RARITY_STYLES: Record<string, string> = {
-  Common: "border-slate-600/60 bg-slate-700/40 text-slate-200",
-  Uncommon: "border-emerald-500/40 bg-emerald-500/15 text-emerald-300",
-  Rare: "border-sky-500/40 bg-sky-500/15 text-sky-300",
-  "Ultra-Rare": "border-amber-500/50 bg-amber-500/15 text-amber-300",
-  Legendary: "border-fuchsia-500/50 bg-fuchsia-500/15 text-fuchsia-300",
-  Mythical: "border-rose-500/50 bg-rose-500/15 text-rose-300",
-  Unknown: "border-slate-700 bg-slate-800/60 text-slate-400",
-};
 
 interface SpawnCardProps {
   entry: SpawnEntry;

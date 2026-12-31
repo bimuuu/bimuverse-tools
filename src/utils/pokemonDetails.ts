@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import versionData from '../data/pokemon-details-version.json';
 import type { AbilitiesData, PlacesData, BattleData, BreedingData, BuildsData, CandidatesData, CatchingData, DropsData, EvolutionData,
   BerriesData,
-  BiomesData, FishingData, ItemFinderData, JourneyData, LegendaryData, MoneyData, MoveLearner, MovesData, PokemonDetails, RaidData, SearchData, ShinyData, SpawnFoodData, TrainingData } from '../types';
+  BiomesData, FishingData, ItemFinderData, JourneyData, LegendaryData, MoneyData, MoveLearner, MovesData, PokemonDetails, RaidData, RideData, SearchData, ShinyData, SpawnFoodData, TrainingData } from '../types';
 
 // Files under public/data, written by scripts/extract-pokemon-details.mjs. They are loaded on
 // demand, kept in memory for the visit and in Cache Storage between visits.
@@ -107,6 +107,7 @@ export const usePlaces = () => useData<PlacesData>('places.json');
 export const useMoves = () => useData<MovesData>('moves.json');
 export const useMoveLearners = (id: string) => useData<MoveLearner[]>(`moves/${id}.json`);
 export const useAbilities = () => useData<AbilitiesData>('abilities.json');
+export const useRide = () => useData<RideData>('ride.json');
 export const useCatching = () => useData<CatchingData>('catching.json');
 export const useFishing = () => useData<FishingData>('fishing.json');
 export const useBerries = () => useData<BerriesData>('berries.json');

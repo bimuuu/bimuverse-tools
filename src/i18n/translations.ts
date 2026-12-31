@@ -1,7 +1,7 @@
 import type { ItemWayKind } from '../utils/itemFinder';
 import type { ShinyMethodId } from "../utils/shiny";
 import type { CatchTipId } from "../utils/catching";
-import type { SearchKind, BaseStats, BallNeed, BerryUse, CatchCondition, CatchHp, CatchStatus, DropsData, DropTableEntry, MoneyCalc, MoneyView, PlaceArea, PlaceWant } from "../types";
+import type { RideStat, RideWay, SearchKind, BaseStats, BallNeed, BerryUse, CatchCondition, CatchHp, CatchStatus, DropsData, DropTableEntry, MoneyCalc, MoneyView, PlaceArea, PlaceWant } from "../types";
 import type { BaitGroup, Water } from "../utils/fishing";
 import type { LearnBy, MoveOrder } from "../utils/moves";
 import type { AbilitySlot, AbilityWayId, WorldEffect } from "../utils/abilities";
@@ -60,6 +60,7 @@ export interface Translations {
   navBreeding: string;
   navEvolution: string;
   navCatching: string;
+  navRide: string;
   navFishing: string;
   navTrainers: string;
   navJourney: string;
@@ -435,7 +436,7 @@ export interface Translations {
     abilityNote: string;
     fishWater: string;
     fishBait: string;
-    actions: Record<"legendary" | "spawns" | "catching" | "fishing" | "builds" | "evolution" | "drops" | "shiny", string>;
+    actions: Record<"legendary" | "spawns" | "catching" | "fishing" | "ride" | "builds" | "evolution" | "drops" | "shiny", string>;
     more: (count: number) => string;
     found: (count: number) => string;
     close: (text: string) => string;
@@ -508,6 +509,39 @@ export interface Translations {
     monsTitle: (count: number) => string;
     only: string;
     moreMons: (count: number) => string;
+    notes: string[];
+  };
+  ridePage: {
+    title: string;
+    subtitle: string;
+    waysTitle: string;
+    ways: Record<RideWay, string>;
+    /** Names of the game. Riding on land has only one style. */
+    styles: Partial<Record<string, string>>;
+    stats: Record<RideStat, string>;
+    easy: string;
+    group: string;
+    searchPlaceholder: string;
+    count: (count: number) => string;
+    none: string;
+    fastest: string;
+    seats: string;
+    seatCount: (count: number) => string;
+    forms: string;
+    normal: string;
+    upTo: (most: number) => string;
+    cannot: string;
+    juiceTitle: string;
+    juiceHint: string;
+    cook: string;
+    flavours: Record<"sweet" | "spicy" | "dry" | "bitter", string>;
+    season: (count: number, flavour: string) => string;
+    buy: (price: number) => string;
+    wild: string;
+    cups: (count: number) => string;
+    full: string;
+    toSpawns: string;
+    toCatching: string;
     notes: string[];
   };
   abilitiesPage: {
@@ -1413,6 +1447,7 @@ const th: Translations = {
   navBreeding: "ผสมพันธุ์",
   navEvolution: "วิวัฒนาการ",
   navCatching: "จับโปเกม่อน",
+  navRide: "ขี่โปเกม่อน",
   navFishing: "ตกปลา",
   navTrainers: "เทรนเนอร์",
   navJourney: "เส้นทาง",
@@ -1869,6 +1904,7 @@ const th: Translations = {
       spawns: "เกิดที่ไหน",
       catching: "ใช้บอลอะไร",
       fishing: "ไปตกที่ไหน",
+      ride: "ขี่ตัวนี้",
       builds: "จัดเซ็ต",
       evolution: "วิวัฒนาการ",
       drops: "ของดรอป",
@@ -1954,6 +1990,44 @@ const th: Translations = {
       "วางอยู่: เป็นของที่อยู่ในตัวอาคาร เช่น ในหีบที่จัดไว้แล้วหรือบนชั้น เมืองแต่ละแห่งมีอาคารไม่เหมือนกัน",
       "ภาคที่ยังไม่เปิด: สถานที่ของ Johto, Hoenn และ Sinnoh จะเกิดหลังเปิดภาคนั้น และเกิดเฉพาะพื้นที่ที่ยังไม่เคยไป",
       "ไบโอมของ Terralith: มาพร้อมภาค Hoenn เช่น Mirage Isles และ Sakura Grove",
+    ],
+  },
+  ridePage: {
+    title: "ขี่โปเกม่อน",
+    subtitle: "เลือกว่าอยากบิน วิ่ง หรือว่ายน้ำ แล้วดูว่าตัวไหนเร็วและหาง่าย",
+    waysTitle: "อยากขี่แบบไหน (เลือกได้หลายแบบ)",
+    ways: { air: "บิน", land: "บนบก", water: "ในน้ำ" },
+    styles: { bird: "Bird", hover: "Hover", jet: "Jet", rocket: "Rocket", boat: "Boat", dolphin: "Dolphin", submarine: "Submarine" },
+    stats: { speed: "ความเร็ว", accel: "อัตราเร่ง", skill: "การควบคุม", jump: "กระโดด" },
+    easy: "หาง่าย",
+    group: "นั่งได้หลายคน",
+    searchPlaceholder: "ค้นหาโปเกม่อนที่ขี่ได้ (ไทย/EN)",
+    count: (count) => `ขี่ได้ ${count} ตัว`,
+    none: "ไม่มีตัวที่ตรงกับที่เลือก ลองเลือกให้น้อยลง",
+    fastest: "เรียงเร็วสุดก่อน",
+    seats: "จำนวนที่นั่ง",
+    seatCount: (count) => (count === 1 ? "นั่งได้คนเดียว" : `นั่งได้ ${count} คน`),
+    forms: "ร่าง",
+    normal: "ร่างปกติ",
+    upTo: (most) => `สูงสุด ${most}`,
+    cannot: "ร่างนี้ขี่ไม่ได้",
+    juiceTitle: "เพิ่มความเร็วและค่าอื่น",
+    juiceHint: "ให้โปเกม่อนดื่ม Aprijuice เลือกค่าที่อยากเพิ่มเพื่อดูสูตร",
+    cook: "ใส่ใน Campfire Pot",
+    flavours: { sweet: "หวาน (Sweet)", spicy: "เผ็ด (Spicy)", dry: "ฝาด (Dry)", bitter: "ขม (Bitter)" },
+    season: (count, flavour) => `เพิ่มเบอร์รี่รส${flavour} ชนิดเดียวกัน ${count} ลูกในช่องเครื่องปรุง`,
+    buy: (price) => `ซื้อได้ ลูกละ ${price.toLocaleString("en-US")}`,
+    wild: "พบในธรรมชาติ",
+    cups: (count) => `เต็มใน ${count} แก้ว`,
+    full: "ค่านี้เต็มอยู่แล้ว เพิ่มไม่ได้",
+    toSpawns: "ดูที่เกิด",
+    toCatching: "ดูโอกาสจับ",
+    notes: [
+      "การขี่: ไม่ต้องใช้อานและไม่จำกัดเลเวล แต่ต้องเป็นตัวของเราเอง และขี่ระหว่างต่อสู้ไม่ได้",
+      "นั่งหลายคน: เจ้าของขึ้นก่อน แล้วเพื่อนจึงขึ้นตามได้",
+      "ความอึด: ไม่มีวันหมดใน modpack นี้ แต่บางเซิร์ฟเวอร์อาจตั้งไว้ต่างกัน",
+      "ระหว่างบิน: ลงกลางอากาศไม่ได้ ต้องร่อนลงพื้นก่อน",
+      "ค่าสูงสุด: แต่ละตัวเพิ่มได้ไม่เท่ากัน และ Aprijuice ไม่ทำให้ค่าต่ำกว่าตอนเริ่มต้น",
     ],
   },
   abilitiesPage: {
@@ -3047,6 +3121,7 @@ const en: Translations = {
   navBreeding: "Breeding",
   navEvolution: "Evolution",
   navCatching: "Catching",
+  navRide: "Ride",
   navFishing: "Fishing",
   navTrainers: "Trainers",
   navJourney: "Journey",
@@ -3506,6 +3581,7 @@ const en: Translations = {
       spawns: "Where it spawns",
       catching: "Best balls",
       fishing: "Fish for it",
+      ride: "Ride it",
       builds: "Build a set",
       evolution: "Evolution",
       drops: "Drops",
@@ -3591,6 +3667,44 @@ const en: Translations = {
       "Placed there: Part of the building, such as in a filled chest or on a shelf. Towns do not all have the same buildings",
       "Regions not open yet: Places of Johto, Hoenn and Sinnoh appear once that region is open, and only in areas nobody has visited yet",
       "Terralith biomes: They come with Hoenn, such as the Mirage Isles and Sakura Grove",
+    ],
+  },
+  ridePage: {
+    title: "Ride Pokémon",
+    subtitle: "Choose to fly, run or swim, then find a mount that is fast and easy to get",
+    waysTitle: "How do you want to ride? Pick one or more",
+    ways: { air: "Fly", land: "Land", water: "Water" },
+    styles: { bird: "Bird", hover: "Hover", jet: "Jet", rocket: "Rocket", boat: "Boat", dolphin: "Dolphin", submarine: "Submarine" },
+    stats: { speed: "Speed", accel: "Acceleration", skill: "Skill", jump: "Jump" },
+    easy: "Easy to find",
+    group: "Several seats",
+    searchPlaceholder: "Search Pokémon to ride",
+    count: (count) => `${count} Pokémon to ride`,
+    none: "No Pokémon matches. Try choosing less",
+    fastest: "Fastest first",
+    seats: "Seats",
+    seatCount: (count) => (count === 1 ? "Seats 1 player" : `Seats ${count} players`),
+    forms: "Forms",
+    normal: "Normal",
+    upTo: (most) => `up to ${most}`,
+    cannot: "This form cannot be ridden",
+    juiceTitle: "Raise its speed and more",
+    juiceHint: "Give your Pokémon an Aprijuice. Pick what to raise to see the recipe",
+    cook: "Cook in a Campfire Pot",
+    flavours: { sweet: "sweet", spicy: "spicy", dry: "dry", bitter: "bitter" },
+    season: (count, flavour) => `Add ${count} of the same ${flavour} berry in the seasoning slots`,
+    buy: (price) => `${price.toLocaleString("en-US")} each in a shop`,
+    wild: "Found in the wild",
+    cups: (count) => `${count} ${count === 1 ? "cup" : "cups"} to max`,
+    full: "This is as high as it can go",
+    toSpawns: "Where it spawns",
+    toCatching: "Chance to catch it",
+    notes: [
+      "Riding: No saddle and no level needed. It has to be your own Pokémon, and not in a battle",
+      "Several seats: The owner gets on first, then friends can join",
+      "Stamina: It never runs out in this modpack, though a server may set it differently",
+      "In the air: You cannot get off while flying. Land first",
+      "Highest value: It differs for each Pokémon. An Aprijuice never takes a stat below where it started",
     ],
   },
   abilitiesPage: {

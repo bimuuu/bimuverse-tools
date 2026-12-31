@@ -43,6 +43,17 @@ export const TYPE_LOOKS: Record<PokemonType, CardLook & { icon: LucideIcon }> = 
   fairy: { icon: Sparkles, frame: 'border-rose-300/50 hover:border-rose-200', band: 'from-rose-400/60 to-rose-400/15', tile: 'bg-rose-300', mark: 'text-rose-100' },
 };
 
+/** Badge of how rare a Pokémon is. */
+export const RARITY_STYLES: Record<string, string> = {
+  Common: 'border-slate-600/60 bg-slate-700/40 text-slate-200',
+  Uncommon: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300',
+  Rare: 'border-sky-500/40 bg-sky-500/15 text-sky-300',
+  'Ultra-Rare': 'border-amber-500/50 bg-amber-500/15 text-amber-300',
+  Legendary: 'border-fuchsia-500/50 bg-fuchsia-500/15 text-fuchsia-300',
+  Mythical: 'border-rose-500/50 bg-rose-500/15 text-rose-300',
+  Unknown: 'border-slate-700 bg-slate-800/60 text-slate-400',
+};
+
 export const BERRY_LOOKS: Record<BerryUse, CardLook & { icon: LucideIcon }> = {
   heal: { icon: Heart, frame: 'border-rose-400/50 hover:border-rose-300', band: 'from-rose-500/65 to-rose-500/15', tile: 'bg-rose-300', mark: 'text-rose-200' },
   status: { icon: Pill, frame: 'border-emerald-500/50 hover:border-emerald-300', band: 'from-emerald-600/70 to-emerald-600/20', tile: 'bg-emerald-400', mark: 'text-emerald-200' },

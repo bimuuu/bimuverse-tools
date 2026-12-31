@@ -18,6 +18,7 @@ Use the search button to find any Pokémon, move, ability, item, place, trainer 
 | Forms | See which Pokémon have a Mega, Primal, Gigantamax or Z-Move form, and how their stats change |
 | Catching | Compare every Poké Ball for a Pokémon: the chance per throw, how many to bring and what they cost |
 | Fishing | See what bites in each kind of water, and which enchantments and bait bring the Pokémon you want |
+| Ride | Find a Pokémon to fly, run or swim on, compare speed and seats, and see which Aprijuice makes it faster |
 | Legendary | Follow the steps to get each legendary: structures, items and summoning |
 | Shiny | Compare the ways to get a shiny and the chance of each |
 | Evolution | How each Pokémon evolves, where to get the items, and what an item can evolve |
