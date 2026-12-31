@@ -1271,6 +1271,17 @@ export interface Translations {
     backToMine: string;
     keepShared: string;
     teamFull: (name: string) => string;
+    swapHint: string;
+    swapBest: string;
+    takeOut: string;
+    /** What the team is like after the swap. */
+    swapWins: (wins: number, total: number) => string;
+    swapWeak: (types: number) => string;
+    /** The same whoever is taken out. */
+    swapAny: (result: string) => string;
+    lookFirst: string;
+    notInTeam: (name: string) => string;
+    chooseSwap: string;
     cancel: string;
     teamTypesTitle: string;
     teamTypesNeedTwo: string;
@@ -3266,6 +3277,15 @@ const th: Translations = {
     backToMine: "กลับไปทีมของฉัน",
     keepShared: "ใช้ทีมนี้แทนทีมเดิม",
     teamFull: (name) => `ทีมเต็มแล้ว ให้ ${name} มาแทนตัวไหน`,
+    swapHint: "กดตัวที่จะเอาออกจากทีม",
+    swapBest: "แนะนำ",
+    takeOut: "เอาตัวนี้ออก",
+    swapWins: (wins, total) => `ทีมจะได้เปรียบศัตรู ${wins}/${total} ตัว`,
+    swapWeak: (types) => (types ? `ทีมจะแพ้ทาง ${types} ธาตุ` : "ทีมจะไม่มีจุดอ่อนร่วม"),
+    swapAny: (result) => `ไม่ว่าเอาตัวไหนออก ${result}`,
+    lookFirst: "ดูเซ็ตก่อน",
+    notInTeam: (name) => `${name} ยังไม่อยู่ในทีม เพราะทีมเต็มแล้ว`,
+    chooseSwap: "เลือกตัวที่จะเอาออก",
     cancel: "ไม่เพิ่ม",
     teamTypesTitle: "จุดอ่อนของทีม",
     teamTypesNeedTwo: "เพิ่มอย่างน้อย 2 ตัวเพื่อดูธาตุที่แพ้ร่วมกัน",
@@ -5395,6 +5415,15 @@ const en: Translations = {
     backToMine: "Back to my team",
     keepShared: "Replace my team with it",
     teamFull: (name) => `The team is full. Who should ${name} replace?`,
+    swapHint: "Press the one to take out of the team",
+    swapBest: "Best swap",
+    takeOut: "Take out",
+    swapWins: (wins, total) => `team favoured against ${wins} of ${total} foes`,
+    swapWeak: (types) => (types ? `team weak to ${types} ${types === 1 ? "type" : "types"}` : "no shared weakness"),
+    swapAny: (result) => `Whoever leaves: ${result}`,
+    lookFirst: "See its set first",
+    notInTeam: (name) => `${name} is not in the team yet, because the team is full`,
+    chooseSwap: "Choose who to take out",
     cancel: "Don't add",
     teamTypesTitle: "Team weak spots",
     teamTypesNeedTwo: "Add at least 2 Pokémon to see shared weaknesses",

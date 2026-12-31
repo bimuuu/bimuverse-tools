@@ -12,6 +12,7 @@ import { MatchupList } from '../components/builds/MatchupList';
 import { PokemonPicker } from '../components/builds/PokemonPicker';
 import { SignaturePowers } from '../components/builds/SignaturePowers';
 import { Suggestions } from '../components/builds/Suggestions';
+import { SwapWindow } from '../components/builds/SwapWindow';
 import { StepNumber, TeamBar } from '../components/builds/TeamBar';
 import { TeamTypesCard } from '../components/builds/TeamTypesCard';
 import { TYPE_LOOKS } from '../components/cardLooks';
@@ -29,7 +30,7 @@ import { getBaseStatTotal } from '../utils/statSummary';
 import type { HuntWish } from '../utils/hunt';
 import { OpenCountersContext } from '../utils/openItem';
 import { loadTeam, placeMember, TEAM_SIZE, type BuildsSelection, type TeamMember } from '../utils/team';
-import { assignFoes, getTeamTypes, type RarityLimit } from '../utils/teamAdvisor';
+import { assignFoes, getSwaps, getTeamTypes, type RarityLimit } from '../utils/teamAdvisor';
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
@@ -72,7 +73,13 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
   const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId, s])), [spawns]);
   const [suggesting, setSuggesting] = useState(false);
   const [rarityLimit, setRarityLimit] = useState<RarityLimit>('Ultra-Rare');
-  const members = useMemo(() => (guest ? [...team, guest] : team), [team, guest]);
+  /** Suggested for a full team; the page stays as it is until someone makes room. */
+  const [pending, setPending] = useState<TeamMember | null>(null);
+  /** The guest's set is being looked at, so the question who to replace waits. */
+  const [looking, setLooking] = useState(false);
+  const newcomer = pending ?? guest;
+  const asking = pending ?? (looking ? undefined : guest);
+  const members = useMemo(() => (newcomer ? [...team, newcomer] : team), [team, newcomer]);
   const needsData = members.length > 0 || suggesting;
   const details = useTeamDetails(members.map((m) => m.dexId));
   const battle = useBattleData(needsData);
@@ -98,6 +105,13 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
     );
   }, [evaluated, team.length]);
 
+  const swaps = useMemo(() => {
+    if (!newcomer || !builds.data || evaluated.some((e) => !e)) return null;
+    const all = evaluated.map((e) => (e?.chosen ? { types: e.form.types, build: e.chosen.build, matchups: e.chosen.matchups } : null));
+    const added = all[team.length];
+    return added && getSwaps(all.slice(0, team.length), added, builds.data);
+  }, [newcomer, evaluated, team.length, builds.data]);
+
   const slot = guest ? undefined : selection.slot !== null && selection.slot > team.length ? null : selection.slot;
   const memberIndex = guest ? team.length : slot !== null && slot !== undefined && slot < team.length ? slot : null;
   const shown = memberIndex === null ? undefined : members[memberIndex];
@@ -109,10 +123,20 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
     getTransforms(getSpecialForms(m.dexId)).find((f) => f.label === m.form)?.sprite ??
     details.found.get(m.dexId)?.forms.find((f) => f.label === m.form)?.sprite ?? byDex.get(m.dexId)?.sprite ?? '';
 
+  const slotOf = (m: TeamMember) => ({ name: nameOf(m), sprite: spriteOf(m), type: byDex.get(m.dexId)?.types[0] });
+  const dropNewcomer = () => {
+    setPending(null);
+    if (guest) onChange({ ...selection, slot: null, guest: undefined });
+  };
+
   const replaceAt = (index: number, member: TeamMember) =>
     onChange({ ...selection, team: team.map((m, i) => (i === index ? member : m)), slot: index, guest: undefined });
   /** Changes the open slot's Pokémon, or adds one when none is open. */
-  const pick = (dexId: number) => (shown && !guest && memberIndex !== null ? replaceAt(memberIndex, { dexId }) : onChange(placeMember(selection, { dexId })));
+  const pick = (dexId: number) => {
+    setLooking(false);
+    if (shown && !guest && memberIndex !== null) replaceAt(memberIndex, { dexId });
+    else onChange(placeMember(selection, { dexId }));
+  };
   const updateShown = (change: Partial<TeamMember>) => {
     if (!shown || memberIndex === null) return;
     const next = { ...shown, ...change };
@@ -144,7 +168,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
       <PageHeader title={t.builds.title} subtitle={t.builds.subtitle} />
 
       <TeamBar
-        team={team.map((m) => ({ name: nameOf(m), sprite: spriteOf(m), type: byDex.get(m.dexId)?.types[0] }))}
+        team={team.map(slotOf)}
         slot={slot}
         onSlot={openSlot}
         onRemove={removeAt}
@@ -168,30 +192,41 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
         />
       </TeamBar>
 
-      {guest && (
-        <div className="mb-4 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4">
-          <p className="mb-2 text-sm font-semibold text-amber-100">{t.builds.teamFull(nameOf(guest))}</p>
-          <div className="flex flex-wrap gap-2">
-            {team.map((m, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => replaceAt(i, guest)}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 py-0.5 pl-1 pr-3 text-xs font-semibold text-slate-200 hover:border-teal-500/60 cursor-pointer"
-              >
-                <BigSprite src={spriteOf(m)} className="m-1 h-10 w-10" />
-                {nameOf(m)}
-              </button>
-            ))}
-            <button
-              type="button"
-              onClick={() => onChange({ ...selection, slot: null, guest: undefined })}
-              className="min-h-9 rounded-lg px-3 text-xs font-semibold text-slate-300 hover:text-white cursor-pointer"
-            >
+      {guest && !asking && (
+        <div className="mb-4 flex flex-col gap-3 rounded-2xl border-2 border-amber-300/70 bg-amber-300/10 p-4 sm:flex-row sm:items-center">
+          <p className="min-w-0 flex-1 text-base font-bold text-amber-50">{t.builds.notInTeam(nameOf(guest))}</p>
+          <div className="flex gap-2">
+            <button type="button" onClick={() => setLooking(false)} className="min-h-11 flex-1 rounded-xl bg-amber-300 px-4 text-sm font-bold text-slate-950 hover:bg-amber-200 cursor-pointer">
+              {t.builds.chooseSwap}
+            </button>
+            <button type="button" onClick={dropNewcomer} className="min-h-11 rounded-xl border-2 border-slate-600 bg-slate-800 px-4 text-sm font-bold text-white hover:border-slate-400 cursor-pointer">
               {t.builds.cancel}
             </button>
           </div>
         </div>
+      )}
+      {asking && (
+        <SwapWindow
+          newcomer={slotOf(asking)}
+          team={team.map(slotOf)}
+          swaps={swaps}
+          foes={foes?.length ?? 0}
+          onSwap={(index) => {
+            // From the suggestions the overview stays open, so more can be added.
+            if (pending) onChange({ ...selection, team: team.map((m, i) => (i === index ? pending : m)), slot: null, guest: undefined });
+            else replaceAt(index, asking);
+            setPending(null);
+          }}
+          onLook={() => {
+            setLooking(true);
+            setPending(null);
+            if (pending) onChange({ ...selection, guest: pending });
+            window.scrollTo({ top: 0 });
+          }}
+          onCancel={dropNewcomer}
+          onClose={() => (pending ? setPending(null) : setLooking(true))}
+          t={t}
+        />
       )}
 
       <Panel as="section" aria-labelledby="builds-opponent" raised className="mb-4">
@@ -319,8 +354,8 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
               onLimit={setRarityLimit}
               onAdd={(dexId, form) => {
                 const next = placeMember(selection, { dexId, form });
-                onChange({ ...next, slot: null });
-                if (next.guest) window.scrollTo({ top: 0 }); // the "who to replace" question is up there
+                if (next.guest) setPending(next.guest);
+                else onChange({ ...next, slot: null });
               }}
               t={t}
             />

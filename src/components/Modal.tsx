@@ -6,6 +6,8 @@ interface ModalProps {
   label: string;
   closeLabel: string;
   onClose: () => void;
+  /** As tall as its content, for a short question. */
+  fit?: boolean;
   children: React.ReactNode;
 }
 
@@ -13,7 +15,7 @@ interface ModalProps {
 let openCount = 0;
 
 /** The dialog every details window uses: full screen on phones, centred card above. */
-export const Modal: React.FC<ModalProps> = ({ label, closeLabel, onClose, children }) => {
+export const Modal: React.FC<ModalProps> = ({ label, closeLabel, onClose, fit, children }) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -39,7 +41,7 @@ export const Modal: React.FC<ModalProps> = ({ label, closeLabel, onClose, childr
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="window-in m-auto h-dvh max-h-dvh w-full max-w-3xl overflow-y-auto overscroll-contain bg-slate-900 text-slate-100 shadow-2xl backdrop:bg-slate-950/80 sm:h-[90dvh] sm:rounded-2xl sm:border sm:border-slate-700"
+      className={`window-in m-auto h-dvh max-h-dvh w-full max-w-3xl overflow-y-auto overscroll-contain bg-slate-900 text-slate-100 shadow-2xl backdrop:bg-slate-950/80 sm:rounded-2xl sm:border sm:border-slate-700 ${fit ? 'sm:h-fit sm:max-h-[90dvh]' : 'sm:h-[90dvh]'}`}
     >
       <div className="p-4 sm:p-5">
         <div className="sticky top-3 z-20 flex h-0 items-start justify-end">

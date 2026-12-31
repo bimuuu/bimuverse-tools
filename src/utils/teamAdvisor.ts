@@ -69,6 +69,26 @@ export function assignFoes(teamMatchups: Matchup[][]): { member: number; matchup
   });
 }
 
+export interface Swap {
+  /** Foes the team is favoured against after the swap, or without a trainer the types it is weak to. */
+  count: number;
+  score: number;
+}
+
+/** What the team would be like with the newcomer in each member's place. A higher score is better. */
+export function getSwaps(team: (Fielded & { matchups: Matchup[] } | null)[], newcomer: Fielded & { matchups: Matchup[] }, builds: BuildsData): Swap[] {
+  return team.map((_, out) => {
+    const next = team.flatMap((mon, i) => (i === out ? [newcomer] : mon ? [mon] : []));
+    if (newcomer.matchups.length) {
+      const best = assignFoes(next.map((m) => m.matchups)).map((a) => a.matchup);
+      const count = best.filter((m) => m.verdict === 'good').length;
+      return { count, score: count * 1000 + total(best) };
+    }
+    const { weaknesses, uncovered } = getTeamTypes(next, builds);
+    return { count: weaknesses.length, score: -weaknesses.reduce((sum, w) => sum + w.weak - w.resist, 0) - uncovered.length * 0.4 };
+  });
+}
+
 // ---- Suggestions ----
 
 export const RARITY_LIMITS = ['Common', 'Uncommon', 'Rare', 'Ultra-Rare', 'special'] as const;
