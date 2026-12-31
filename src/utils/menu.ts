@@ -20,6 +20,7 @@ import {
   Package,
   PackageSearch,
   Sparkles,
+  Rocket,
   Star,
   Swords,
   Target,
@@ -56,6 +57,7 @@ export const MENU: { id: NavGroup; pages: MenuPage[] }[] = [
   {
     id: "battle",
     pages: [
+      { id: "start", icon: Rocket, activeClass: "bg-lime-300" },
       { id: "journey", icon: Flag, activeClass: "bg-indigo-400" },
       { id: "builds", icon: Wand2, activeClass: "bg-teal-400" },
       { id: "moves", icon: BookOpen, activeClass: "bg-green-400" },

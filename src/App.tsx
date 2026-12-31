@@ -28,6 +28,7 @@ import {
   CatchingPage,
   FishingPage,
   JourneyPage,
+  StartPage,
   BuildsPage,
   TrainingPage,
   TrainerScoutingPage,
@@ -75,7 +76,7 @@ import {
 const loadSearch = () => import("./components/search/SearchDialog");
 const SearchDialog = lazy(() => loadSearch().then((m) => ({ default: m.SearchDialog })));
 
-const TABS: PageTab[] = ["spawns", "forms", "legendary", "shiny", "breeding", "evolution", "catching", "fishing", "ride", "fossils", "journey", "builds", "moves", "abilities", "held", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "biomes", "places", "berries", "money", "about"];
+const TABS: PageTab[] = ["spawns", "forms", "legendary", "shiny", "breeding", "evolution", "catching", "fishing", "ride", "fossils", "start", "journey", "builds", "moves", "abilities", "held", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "biomes", "places", "berries", "money", "about"];
 
 const readTab = (params: URLSearchParams): PageTab =>
   TABS.find((tab) => tab === params.get("tab")) ?? "spawns";
@@ -188,6 +189,9 @@ const App: React.FC = () => {
   // Pokémon whose window is open on the fossils page
   const [fossilId, setFossilId] = useState(() => readDex(initial, "fossils"));
 
+  // Starter whose window is open on the first day page
+  const [starterId, setStarterId] = useState(() => readDex(initial, "start"));
+
   // Move whose window is open on the moves page
   const [moveId, setMoveId] = useState(() => initial.get("move"));
 
@@ -230,6 +234,7 @@ const App: React.FC = () => {
         if (tab === "fishing") setFishing(readFishing(params));
         if (tab === "ride") setRideId(readDex(params, tab));
         if (tab === "fossils") setFossilId(readDex(params, tab));
+        if (tab === "start") setStarterId(readDex(params, tab));
         if (tab === "journey") setJourney(readJourney(params));
         if (tab === "raid") setRaid(readRaid(params));
         if (tab === "drops") setDrops(readDrops(params));
@@ -276,6 +281,9 @@ const App: React.FC = () => {
     }
     if (activeTab === "fishing") {
       writeFishing(params, fishing);
+    }
+    if (activeTab === "start" && starterId) {
+      params.set("pokemon", String(starterId));
     }
     if (activeTab === "ride" && rideId) {
       params.set("pokemon", String(rideId));
@@ -334,7 +342,7 @@ const App: React.FC = () => {
       params.set("trainer", trainerId);
     }
     syncAddress(`${window.location.pathname}?${params.toString()}`);
-  }, [activeTab, filters, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, fishing, rideId, fossilId, journey, raid, builds, drops, food, itemId, placeId, biomeId, berryId, moveId, abilityId, heldId, money, training, trainerId]);
+  }, [activeTab, filters, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, fishing, rideId, fossilId, starterId, journey, raid, builds, drops, food, itemId, placeId, biomeId, berryId, moveId, abilityId, heldId, money, training, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setFilters((all) => ({ ...all, spawns: { type } }));
@@ -798,6 +806,16 @@ const App: React.FC = () => {
             onOpenRaid={handleOpenRaid}
             onOpenForms={handleOpenForms}
             lang={lang}
+            t={t}
+          />
+        ) : activeTab === "start" ? (
+          <StartPage
+            selectedDexId={starterId}
+            onSelect={setStarterId}
+            onOpenPage={handleOpenPage}
+            onOpenSpawn={handleJumpToPokemon}
+            onOpenBuilds={handleBuildPokemon}
+            onOpenEvolution={handleOpenEvolution}
             t={t}
           />
         ) : activeTab === "held" ? (

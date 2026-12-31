@@ -67,6 +67,7 @@ export interface Translations {
   navFossils: string;
   navFishing: string;
   navTrainers: string;
+  navStart: string;
   navJourney: string;
   navRaid: string;
   navTypeChart: string;
@@ -449,7 +450,7 @@ export interface Translations {
     recent: string;
     clearRecent: string;
     goalsTitle: string;
-    goals: Record<"spawns" | "catching" | "fishing" | "items" | "money" | "builds" | "training" | "journey" | "shiny", string>;
+    goals: Record<"start" | "spawns" | "catching" | "fishing" | "items" | "money" | "builds" | "training" | "journey" | "shiny", string>;
     kinds: Record<SearchKind, string>;
     /** Under the name of a move. */
     moveNote: string;
@@ -597,6 +598,50 @@ export interface Translations {
     steps: Record<"build" | "fossil" | "fill" | "take", [title: string, hint: string]>;
     ownerNote: (minutes: number) => [title: string, text: string];
     breakNotes: [title: string, text: string][];
+    notes: string[];
+  };
+  start: {
+    title: string;
+    subtitle: string;
+    kitTitle: string;
+    kitHint: string;
+    kit: Record<string, [name: string, use: string]>;
+    pickTitle: string;
+    pickHint: string;
+    easiest: string;
+    ease: Record<"easy" | "medium" | "hard", string>;
+    gymsLabel: string;
+    beats: (gym: string, n: number, team: number) => string;
+    region: (name: string) => string;
+    line: string;
+    atLevel: (level: number) => string;
+    byFriendship: string;
+    noLine: string;
+    gymsTitle: string;
+    gymsHint: string;
+    by: (name: string, cap: number) => string;
+    move: string;
+    stop: string;
+    helpers: string;
+    watch: (gyms: string) => string;
+    watchNone: string;
+    more: string;
+    openSpawn: string;
+    openBuilds: string;
+    openEvolution: string;
+    stepsTitle: string;
+    stepsDone: (done: number, total: number) => string;
+    reset: string;
+    saved: string;
+    steps: Record<"pick" | "carry" | "balls" | "catch" | "village" | "train", [title: string, text: string, button: string]>;
+    earlyTitle: string;
+    earlyHint: string;
+    levels: (low: number, high: number) => string;
+    times: Record<"day" | "night", string>;
+    helps: string;
+    moreBiomes: (n: number) => string;
+    journeyTitle: string;
+    journeyText: string;
     notes: string[];
   };
   held: {
@@ -1547,6 +1592,7 @@ const th: Translations = {
   navFossils: "ชุบฟอสซิล",
   navFishing: "ตกปลา",
   navTrainers: "เทรนเนอร์",
+  navStart: "วันแรก",
   navJourney: "เส้นทาง",
   navRaid: "Raid Den",
   navTypeChart: "ตารางธาตุ",
@@ -2027,6 +2073,7 @@ const th: Translations = {
     clearRecent: "ล้างรายการ",
     goalsTitle: "อยากทำอะไร",
     goals: {
+      start: "เพิ่งเริ่มเล่น",
       spawns: "หาโปเกม่อน",
       catching: "จับให้ติด",
       fishing: "ตกปลา",
@@ -2222,6 +2269,72 @@ const th: Translations = {
       "วิธีขุด: ใช้ Brush ปัดที่ Suspicious Sand หรือ Suspicious Gravel ถ้าทุบบล็อก ของข้างในจะหาย",
       "วัสดุอื่นที่ใส่ได้: อาหาร พืช เนื้อ และปลาเกือบทุกชนิด ของที่ได้แต้มน้อย เช่น เมล็ดพืช ต้องใส่หลายชิ้น",
       "ใช้ Hopper: ใส่ฟอสซิลและวัสดุแทนมือได้ แต่ Genesect ต้องใส่ชิ้นที่ 3 ด้วยมือ",
+    ],
+  },
+  start: {
+    title: "เริ่มเล่นวันแรก",
+    subtitle: "ตั้งแต่เข้าเกมครั้งแรกจนพร้อมสู้ยิมแรก",
+    kitTitle: "ของฟรีที่ได้",
+    kitHint: "ได้ทันทีที่เลือกตัวเริ่มต้น",
+    kit: {
+      iron_backpack: ["Iron Backpack", "กระเป๋าสะพายไว้เก็บของเพิ่ม"],
+      pokedex_red: ["Pokédex", "ส่องดูข้อมูลโปเกม่อน"],
+      poke_ball: ["Poké Ball", "ไว้จับโปเกม่อน"],
+      oran_berry: ["Oran Berry", "ฟื้น HP เล็กน้อย"],
+      trainer_card: ["Trainer Card", "ดูเพดานเลเวล และทำให้เทรนเนอร์เกิด"],
+      written_book: ["Guidebook", "คู่มือของ COBBLEVERSE"],
+      map: ["แผนที่ยิมแรก", "พาไปหา Brock"],
+    },
+    pickTitle: "เลือกตัวเริ่มต้น",
+    pickHint: "แถบบอกว่าผ่าน 4 ยิมแรกได้ง่ายแค่ไหน กดการ์ดเพื่อดูว่าต้องระวังอะไร",
+    easiest: "ผ่านง่ายสุด",
+    ease: { easy: "ผ่านง่าย", medium: "ปานกลาง", hard: "ต้องมีตัวช่วย" },
+    gymsLabel: "ชนะได้กี่ตัวในแต่ละยิม",
+    beats: (gym, n, team) => `${gym}: ชนะ ${n} จาก ${team} ตัว`,
+    region: (name) => `กลุ่ม ${name}`,
+    line: "ร่างต่อไป",
+    atLevel: (level) => `Lv. ${level}`,
+    byFriendship: "สนิทกัน",
+    noLine: "พัฒนาร่างได้หลายแบบ ส่วนใหญ่ใช้หิน ดูวิธีได้ที่หน้าวิวัฒนาการ",
+    gymsTitle: "สู้ 4 ยิมแรก",
+    gymsHint: "ถ้าใช้ตัวนี้ตัวเดียว ไม่ฟื้น HP",
+    by: (name, cap) => `${name} Lv. ${cap}`,
+    move: "ท่าที่ดีที่สุด",
+    stop: "แพ้ให้กับ",
+    helpers: "ตัวช่วยที่จับได้ง่าย",
+    watch: (gyms) => `เตรียมตัวช่วยไว้สู้ ${gyms}`,
+    watchNone: "ผ่านได้ดีทั้ง 4 ยิม",
+    more: "ดูต่อ",
+    openSpawn: "ค่าพลังและท่า",
+    openBuilds: "จัดเซ็ต",
+    openEvolution: "วิวัฒนาการ",
+    stepsTitle: "ทำอะไรต่อ",
+    stepsDone: (done, total) => `ทำแล้ว ${done} จาก ${total}`,
+    reset: "เริ่มนับใหม่",
+    saved: "จำไว้ในเครื่องนี้",
+    steps: {
+      pick: ["เลือกตัวเริ่มต้น", "กด C เพื่อเปิดหน้าเลือก แล้วของฟรีจะมาเอง", "ดูตัวเริ่มต้น"],
+      carry: ["พก Trainer Card ไว้ตลอด", "ถ้าไม่มีในช่องเก็บของ เทรนเนอร์จะไม่เกิดรอบตัวคุณ", "ดูเทรนเนอร์"],
+      balls: ["ทำ Poké Ball เพิ่ม", "Red Apricorn 4 + Copper Ingot 1 ได้ 4 ลูก", "ดู Poké Ball"],
+      catch: ["จับเพื่อน 2–3 ตัว", "เลือกตัวที่ช่วยในยิมที่ตัวเริ่มต้นแพ้", "ดูตัวที่ควรจับ"],
+      village: ["หาหมู่บ้าน", "ใช้ Healing Machine ใน Poké Center ฟื้นทั้งทีม", "ดูหมู่บ้าน"],
+      train: ["เก็บเลเวลให้ถึง 20", "Brock มีตัวแรงสุด Lv. 20 ส่วนเพดานของคุณคือ Lv. 25", "ดูวิธีเก็บเลเวล"],
+    },
+    earlyTitle: "ตัวที่ควรจับก่อน",
+    earlyHint: "เจอบ่อย เลเวลต่ำ และช่วยใน 4 ยิมแรกได้",
+    levels: (low, high) => `Lv. ${low}–${high}`,
+    times: { day: "กลางวัน", night: "กลางคืน" },
+    helps: "ช่วยสู้",
+    moreBiomes: (n) => `และอีก ${n} แห่ง`,
+    journeyTitle: "พร้อมแล้ว ไปสู้ Brock",
+    journeyText: "ดูทาง ของรางวัล และยิมถัดไปทั้งหมดที่หน้าเส้นทาง",
+    notes: [
+      "คะแนนตัวเริ่มต้น: เป็นค่าประมาณ คิดที่เพดานเลเวลของแต่ละยิม ใช้ท่าจากการอัปเลเวล ไม่ใส่ของ และสู้กับทีมโหมด Default",
+      "เพดานเลเวล: เริ่มที่ 25 แล้วเพิ่มเมื่อชนะหัวหน้ายิม ตัวที่เลเวลเกินเพดานใช้สู้เทรนเนอร์ไม่ได้",
+      "มอนสเตอร์และความหิว: COBBLEVERSE ปิดไว้ทั้งคู่ตั้งแต่แรก จึงสำรวจตอนกลางคืนได้สบาย",
+      "Healing Machine: ทำเองต้องใช้ Max Revive ช่วงแรกจึงใช้ในหมู่บ้านคุ้มกว่า",
+      "หาเงินซื้อของ: วาง Display Case ข้างชาวบ้านที่ไม่มีอาชีพ จะได้พ่อค้าที่ขายของด้วย CobbleDollars",
+      "Exp ในทีม: ตัวที่ไม่ได้ลงสู้ได้ Exp ครึ่งหนึ่ง แต่ถ้าแพ้จะไม่ได้เลย",
     ],
   },
   held: {
@@ -3358,6 +3471,7 @@ const en: Translations = {
   navFossils: "Fossils",
   navFishing: "Fishing",
   navTrainers: "Trainers",
+  navStart: "First day",
   navJourney: "Journey",
   navRaid: "Raids",
   navTypeChart: "Types",
@@ -3833,6 +3947,7 @@ const en: Translations = {
     clearRecent: "Clear list",
     goalsTitle: "What do you want to do?",
     goals: {
+      start: "I just started",
       spawns: "Find a Pokémon",
       catching: "Catch it",
       fishing: "Go fishing",
@@ -4028,6 +4143,72 @@ const en: Translations = {
       "How to dig: Use a Brush on Suspicious Sand or Suspicious Gravel. If you break the block, you lose what is inside",
       "Other things that fill it: Almost any food, plant, meat or fish. Small things such as seeds take many more",
       "Hoppers: They can put in fossils and filling for you, but the third item for Genesect has to go in by hand",
+    ],
+  },
+  start: {
+    title: "Your first day",
+    subtitle: "From joining the game to being ready for the first gym",
+    kitTitle: "What you get for free",
+    kitHint: "You get it as soon as you pick a starter",
+    kit: {
+      iron_backpack: ["Iron Backpack", "Wear it for more storage"],
+      pokedex_red: ["Pokédex", "Scan Pokémon for their info"],
+      poke_ball: ["Poké Ball", "For catching Pokémon"],
+      oran_berry: ["Oran Berry", "Restores a little HP"],
+      trainer_card: ["Trainer Card", "Shows your level cap and makes trainers appear"],
+      written_book: ["Guidebook", "COBBLEVERSE's own guide"],
+      map: ["First gym map", "Leads you to Brock"],
+    },
+    pickTitle: "Pick a starter",
+    pickHint: "The bar shows how easily it gets through the first 4 gyms. Open a card to see what to watch out for.",
+    easiest: "Easiest",
+    ease: { easy: "Easy", medium: "Medium", hard: "Needs help" },
+    gymsLabel: "Foes beaten in each gym",
+    beats: (gym, n, team) => `${gym}: beats ${n} of ${team}`,
+    region: (name) => `${name} group`,
+    line: "Evolves into",
+    atLevel: (level) => `Lv. ${level}`,
+    byFriendship: "Friendship",
+    noLine: "It can evolve in several ways, mostly with stones. The Evolution page shows how.",
+    gymsTitle: "In the first 4 gyms",
+    gymsHint: "Using only this Pokémon, without healing",
+    by: (name, cap) => `${name} Lv. ${cap}`,
+    move: "Best move",
+    stop: "Loses to",
+    helpers: "Easy catches that help",
+    watch: (gyms) => `Bring help for ${gyms}`,
+    watchNone: "Does well in all 4 gyms",
+    more: "See more",
+    openSpawn: "Stats and moves",
+    openBuilds: "Builds",
+    openEvolution: "Evolution",
+    stepsTitle: "What to do next",
+    stepsDone: (done, total) => `${done} of ${total} done`,
+    reset: "Start over",
+    saved: "Saved on this device",
+    steps: {
+      pick: ["Pick a starter", "Press C to open the choice. The free items come by themselves", "See starters"],
+      carry: ["Keep the Trainer Card with you", "Without it in your inventory, no trainers appear around you", "See trainers"],
+      balls: ["Make more Poké Balls", "4 Red Apricorns + 1 Copper Ingot make 4", "See Poké Ball"],
+      catch: ["Catch 2–3 teammates", "Choose ones that help where your starter loses", "Easy catches"],
+      village: ["Find a village", "The Healing Machine in its Poké Center heals your team", "See villages"],
+      train: ["Train to level 20", "Brock's strongest is Lv. 20, and your own cap is Lv. 25", "How to level"],
+    },
+    earlyTitle: "Good early catches",
+    earlyHint: "Common, low level and useful in the first 4 gyms",
+    levels: (low, high) => `Lv. ${low}–${high}`,
+    times: { day: "Day", night: "Night" },
+    helps: "Helps against",
+    moreBiomes: (n) => `and ${n} more`,
+    journeyTitle: "Ready? Go and beat Brock",
+    journeyText: "The Journey page has the way, the rewards and every gym after him",
+    notes: [
+      "Starter ratings: An estimate at each gym's level cap, with level-up moves, no held item, and against the Default mode teams",
+      "Level cap: It starts at 25 and rises with each gym leader you beat. Pokémon above it can't fight trainers",
+      "Monsters and hunger: Both are off by default in COBBLEVERSE, so exploring at night is safe",
+      "Healing Machine: Making one takes a Max Revive, so use the ones in villages at first",
+      "Buying things: Put a Display Case next to a jobless villager to get a merchant who takes CobbleDollars",
+      "Exp for the team: Pokémon that did not fight get half the Exp. Losing gives none",
     ],
   },
   held: {

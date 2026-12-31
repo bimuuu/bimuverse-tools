@@ -33,6 +33,7 @@ Use the search button to find any Pokémon, move, ability, item, place, trainer 
 | Builds | Get moves, items and EVs for a team of six, adjusted to the trainer you face |
 | Moves | Find a move by name or by what it does, see which Pokémon can learn it, and the easiest way to teach it |
 | Abilities | Find an ability by name or by what it does, see which Pokémon have it, and how to get it, hidden abilities included |
+| First day | See what you start with, pick a starter by how it does in the first four gyms, and follow the first steps |
 | Held items | Find an item to hold by what it does, see how to get it, and which Pokémon suit it |
 | Training | See how many Pokémon to beat for an EV spread, where to find them, and what items or candies cost instead |
 | Trainers | Scout the teams of gym leaders, the Elite Four and champions in five modes |

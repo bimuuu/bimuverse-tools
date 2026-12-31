@@ -3,7 +3,7 @@ export type Language = 'th' | 'en';
 /** Menus of the header. */
 export type NavGroup = 'pokemon' | 'battle' | 'items';
 
-export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'biomes' | 'places' | 'berries' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'catching' | 'fishing' | 'ride' | 'fossils' | 'moves' | 'abilities' | 'held' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'about';
+export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'biomes' | 'places' | 'berries' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'catching' | 'fishing' | 'ride' | 'fossils' | 'moves' | 'abilities' | 'held' | 'start' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'about';
 
 export type PokemonType =
   | 'normal'
@@ -512,6 +512,31 @@ export type MoveLearner = [dex: number, level: number, ways: number, form?: stri
 export type AbilityGoal = 'field' | 'immune' | 'power' | 'raise' | 'lower' | 'speed' | 'first' | 'bulk' | 'heal' | 'cure' | 'inflict' | 'trap';
 /** `slot`: 0 for a normal ability, 1 for a hidden one, 2 for a form such as Mega. */
 export type AbilityOwner = [dex: number, slot: 0 | 1 | 2, form?: string];
+/** Alone against one gym: what it is by then, how many of the team it beats, its best move and who stops it. */
+export type StartFight = [dex: number, beaten: number, move: string, stop?: string];
+export interface Starter {
+  dex: number;
+  /** What it becomes; level 0 is by friendship. */
+  line: [dex: number, level: number, form?: string][];
+  gyms: StartFight[];
+}
+export interface EarlyCatch {
+  dex: number;
+  level: [low: number, high: number];
+  time?: 'day' | 'night';
+  gyms: StartFight[];
+}
+/** public/data/start.json. `forms` has the looks of forms, by "dex/form". */
+export interface StartData {
+  /** Level cap before each of the first gyms. */
+  caps: number[];
+  gyms: { name: string; team: number; level: number }[];
+  kit: [item: string, count: number][];
+  forms: Record<string, { types: PokemonType[]; sprite: string }>;
+  groups: { id: string; name: string; starters: Starter[] }[];
+  early: EarlyCatch[];
+}
+
 export type HeldGoal = 'power' | 'speed' | 'bulk' | 'heal' | 'guard' | 'disrupt' | 'field' | 'raise';
 /** One card of the Held items page: an item, or items that do the same for another type or stat. */
 export interface HeldCard {

@@ -17,6 +17,7 @@ const FILTERS: Partial<Record<PageTab, string[]>> = {
   moves: ['q', 'goal', 'type', 'category', 'priority', 'sort'],
   abilities: ['q', 'goal'],
   held: ['q', 'goal'],
+  start: ['group'],
   ride: ['q', 'way', 'easy', 'group', 'sort'],
   fossils: ['view', 'have'],
   'type-chart': ['types', 'mode', 'from'],

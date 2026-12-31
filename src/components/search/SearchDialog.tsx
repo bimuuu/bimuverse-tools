@@ -19,7 +19,7 @@ interface SearchDialogProps {
   t: Translations;
 }
 
-const GOALS = ['spawns', 'catching', 'fishing', 'items', 'money', 'builds', 'training', 'journey', 'shiny'] as const;
+const GOALS = ['start', 'spawns', 'catching', 'fishing', 'items', 'money', 'builds', 'training', 'journey', 'shiny'] as const;
 const SHOWN: Record<SearchKind, number> = { pokemon: 4, move: 4, ability: 4, item: 5, biome: 4, biomeGroup: 4, place: 4, trainer: 4, fishing: 6, page: 3 };
 const MORE = 20;
 const SPRITES = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon';
