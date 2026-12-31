@@ -1,4 +1,5 @@
 import type { PokemonType, RaidBoss, RaidData, RaidSelection } from '../types';
+import notInRaids from '../data/not-in-raids.json';
 import { ALL_TYPES, getDefensiveWeaknesses, getMatchupMultiplier } from './typeEffectiveness';
 
 /** An item that stands for each group of loot. */
@@ -7,6 +8,10 @@ export const LOOT_ICONS: Record<string, string> = {
   mintLeaves: 'cobblemon:red_mint_leaf', mintSeeds: 'cobblemon:red_mint_seeds', feathers: 'cobblemon:health_feather', vitamins: 'cobblemon:protein', berries: 'cobblemon:oran_berry',
   candiesUp: 'cobblemon:mighty_candy', candiesDown: 'cobblemon:weak_candy', gem: 'cobblemon:normal_gem', materials: 'minecraft:raw_iron',
 };
+
+const absent = new Set<number>(notInRaids);
+/** Can this Pokémon be met in a Raid Den? */
+export const isRaidBoss = (dexId: number): boolean => !absent.has(dexId);
 
 export const RAID_STARS = [1, 2, 3, 4, 5, 6, 7];
 

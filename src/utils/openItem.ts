@@ -1,5 +1,5 @@
 import { createContext } from 'react';
-import type { PageTab, SearchEntry } from '../types';
+import type { PageTab, RaidSelection, SearchEntry } from '../types';
 import type { HuntWish } from './hunt';
 
 /** Opens anything the site search knows on the page it belongs to, from anywhere. */
@@ -42,6 +42,9 @@ export const HuntContext = createContext<{
   /** Opens the plan, with these added. */
   open: (wishes?: HuntWish[]) => void;
 }>({ count: 0, full: false, has: () => false, toggle: () => undefined, open: () => undefined });
+
+/** Opens the Raid page on a boss or on crystals of some stars, from anywhere. */
+export const OpenRaidContext = createContext<(selection: RaidSelection) => void>(() => undefined);
 
 /** Opens a Pokémon on the Catching page, from anywhere. */
 export const OpenCatchingContext = createContext<(dexId: number, form?: string) => void>(() => undefined);

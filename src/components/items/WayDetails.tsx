@@ -1,10 +1,10 @@
 import React, { useContext } from 'react';
-import { MapPin } from 'lucide-react';
+import { Gem, MapPin } from 'lucide-react';
 import type { ItemFinderData, ItemRecipe, Language, SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { formatChance } from '../../utils/drops';
 import type { FoundRow, ItemWay } from '../../utils/itemFinder';
-import { OpenPlaceContext } from '../../utils/openItem';
+import { OpenPlaceContext, OpenRaidContext } from '../../utils/openItem';
 import { ItemIcon } from './ItemIcon';
 import { PokemonSprite } from '../TypeBadge';
 
@@ -59,10 +59,19 @@ export function getWayLine(way: ItemWay, texts: WayTexts): string {
 
 const ROW = 'flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 rounded-lg bg-slate-950/50 px-3 py-2';
 
-/** The name of a place, which opens its card on the Places page where it has one. */
+/** The name of a place, which opens its card on the Places page where it has one; a Raid Den opens the Raid page. */
 const PlaceLink: React.FC<{ index: number; item: string; texts: WayTexts }> = ({ index, item, texts }) => {
   const openPlace = useContext(OpenPlaceContext);
-  const { id } = texts.data.places[index];
+  const openRaid = useContext(OpenRaidContext);
+  const { id, kind, en } = texts.data.places[index];
+  const stars = kind === 'raid' ? Number(en.match(/(\d) ★/)?.[1]) : 0;
+  if (stars)
+    return (
+      <button type="button" onClick={() => openRaid({ tier: stars })} className="inline-flex min-h-10 items-center gap-1.5 text-left font-semibold text-rose-200 underline-offset-2 hover:text-rose-100 hover:underline cursor-pointer">
+        <Gem aria-hidden className="h-4 w-4 shrink-0 text-rose-300" />
+        {placeName(texts, index)}
+      </button>
+    );
   if (!id) return <span className="text-slate-100">{placeName(texts, index)}</span>;
   return (
     <button type="button" onClick={() => openPlace(id, item)} className="inline-flex min-h-10 items-center gap-1.5 text-left font-semibold text-teal-200 underline-offset-2 hover:text-teal-100 hover:underline cursor-pointer sm:min-h-6">

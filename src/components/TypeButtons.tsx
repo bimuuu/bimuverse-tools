@@ -5,6 +5,8 @@ import { ALL_TYPES } from '../utils/typeEffectiveness';
 import { TYPE_LOOKS } from './cardLooks';
 
 interface TypeButtonsProps {
+  /** Leaves out the others. */
+  types?: readonly PokemonType[];
   selected: readonly PokemonType[];
   onToggle: (type: PokemonType) => void;
   label: string;
@@ -16,9 +18,9 @@ interface TypeButtonsProps {
 }
 
 /** The 18 types as buttons in their own colours. */
-export const TypeButtons: React.FC<TypeButtonsProps> = ({ selected, onToggle, label, stacked, className, t }) => (
+export const TypeButtons: React.FC<TypeButtonsProps> = ({ types = ALL_TYPES, selected, onToggle, label, stacked, className, t }) => (
   <div role="group" aria-label={label} className={`grid gap-1.5 ${className}`}>
-    {ALL_TYPES.map((type) => {
+    {types.map((type) => {
       const { icon: Icon, tile, mark } = TYPE_LOOKS[type];
       const active = selected.includes(type);
       return (

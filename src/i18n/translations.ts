@@ -529,7 +529,7 @@ export interface Translations {
     abilityNote: string;
     fishWater: string;
     fishBait: string;
-    actions: Record<"counters" | "legendary" | "spawns" | "catching" | "fishing" | "ride" | "fossils" | "builds" | "evolution" | "drops" | "shiny", string>;
+    actions: Record<"counters" | "raid" | "legendary" | "spawns" | "catching" | "fishing" | "ride" | "fossils" | "builds" | "evolution" | "drops" | "shiny", string>;
     more: (count: number) => string;
     found: (count: number) => string;
     close: (text: string) => string;
@@ -1606,14 +1606,15 @@ export interface Translations {
     avoidTypes: string;
     gives: (stars: number) => string;
     level: string;
-    perfectIvs: string;
-    ivCount: (n: number) => string;
     maxPlayers: string;
     playerCount: (n: number) => string;
     minDamage: string;
-    money: string;
-    found: string;
-    highlights: string;
+    found: (percent: string) => string;
+    crystalOf: (type: string) => string;
+    changeType: string;
+    seeBosses: (count: number) => string;
+    catchLine: (level: number, ivs: number) => string;
+    lootChance: (percent: string) => string;
     allLoot: string;
     lootHint: string;
     teraShards: string;
@@ -1639,9 +1640,11 @@ export interface Translations {
     meet: string;
     chance: (stars: number, percent: string) => string;
     oneIn: (n: string) => string;
-    crystalLabel: (percent: string) => string;
-    notTera: string;
-    chooseTera: string;
+    pickCrystal: string;
+    chooseTera: (percent: string) => string;
+    /** Makes a set for the boss's own Pokémon, not a team against it. */
+    buildIt: string;
+    huntIt: string;
     moves: string;
     extraMoves: (n: number) => string;
     safeTypes: string;
@@ -2388,6 +2391,7 @@ const th: Translations = {
     fishBait: "เหยื่อที่ช่วยเรื่องนี้",
     actions: {
       counters: "วิธีเอาชนะ",
+      raid: "ดูใน Raid",
       legendary: "วิธีเจอ",
       spawns: "เกิดที่ไหน",
       catching: "ใช้บอลอะไร",
@@ -3739,28 +3743,29 @@ const th: Translations = {
     crystal: "ธาตุของคริสตัล",
     startHint: "เลือกดาวและธาตุของคริสตัลที่เจอ เพื่อดูวิธีสู้และของรางวัล หรือค้นหาตัวที่อยากได้ด้านล่าง",
     fight: "วิธีสู้",
-    chooseType: "เลือกธาตุของคริสตัล เพื่อดูว่าควรใช้ท่าธาตุอะไร",
+    chooseType: "เลือกธาตุของคริสตัลด้านบน แล้วจะบอกว่าควรใช้ท่าธาตุอะไร",
     sevenHint: "7★ ส่วนใหญ่เป็น Mega, Gigantamax และตัวในตำนาน ซึ่งใช้ธาตุของตัวเอง กดที่บอสด้านล่างเพื่อดูว่าแพ้ธาตุอะไร",
-    teraHint: "บอสราว 9 ใน 10 ตัวเป็น Tera ให้ดูธาตุของคริสตัล ไม่ใช่ธาตุเดิมของโปเกม่อน",
-    oneOnly: "ใช้โปเกม่อนได้คนละ 1 ตัว เลือกตัวที่จะใช้ในทีมก่อนเริ่มสู้กับบอส",
-    holdBall: "ชนะแล้วถือ Poké Ball ไว้ในมือ แล้วกด Catch ในหน้าต่างที่ขึ้นมา จับได้แน่นอนและใช้บอล 1 ลูก",
+    teraHint: "ดูธาตุจากคริสตัล ไม่ใช่ธาตุเดิมของโปเกม่อน เพราะบอสราว 9 ใน 10 ตัวเป็น Tera",
+    oneOnly: "ใช้โปเกม่อนได้คนละ 1 ตัว เลือกในทีมก่อนเริ่มสู้",
+    holdBall: "ชนะแล้วถือ Poké Ball แล้วกด Catch จับได้แน่นอนและใช้บอล 1 ลูก",
     useTypes: "ใช้ท่าธาตุเหล่านี้",
     avoidTypes: "ท่าที่ทำดาเมจได้น้อย",
     gives: (stars) => `Raid ${stars}★`,
-    level: "เลเวลบอสและตัวที่ได้",
-    perfectIvs: "IV เต็มแน่นอน",
-    ivCount: (n) => (n ? `${n} ค่า` : "ไม่มี"),
-    maxPlayers: "ผู้เล่นสูงสุด",
+    level: "เลเวลบอส",
+    maxPlayers: "เล่นได้สูงสุด",
     playerCount: (n) => `${n} คน`,
-    minDamage: "ต้องทำดาเมจอย่างน้อย",
-    money: "CobbleDollars",
-    found: "โอกาสเจอหลังรีเซ็ต",
-    highlights: "ของเด่นที่มีโอกาสได้",
+    minDamage: "ทำดาเมจขั้นต่ำ",
+    found: (percent) => `มี ${percent}% ของคริสตัลหลังรีเซ็ต`,
+    crystalOf: (type) => `คริสตัลธาตุ${type}`,
+    changeType: "เปลี่ยนธาตุ",
+    seeBosses: (count) => `ดูบอสที่เจอได้ ${count} ตัว`,
+    catchLine: (level, ivs) => `โปเกม่อน Lv. ${level}${ivs === 6 ? " IV เต็มทุกค่า" : ivs ? ` IV เต็ม ${ivs} ค่า` : ""}`,
+    lootChance: (percent) => `โอกาส ${percent}%`,
     allLoot: "ของในถุงรางวัลทั้งหมด",
     lootHint: "% คือโอกาสได้อย่างน้อย 1 ครั้งต่อถุง",
     teraShards: "Tera Shard ตามธาตุคริสตัล",
     maxMushrooms: "Max Mushroom",
-    fromTera: "ทุกครั้งที่เป็น Tera",
+    fromTera: "ได้ทุกครั้งที่บอสเป็น Tera",
     fromDynamax: "เมื่อเป็น Dynamax",
     lootGroups: {
       apricorns: "Apricorn",
@@ -3792,9 +3797,10 @@ const th: Translations = {
     meet: "โอกาสเจอ",
     chance: (stars, percent) => `${percent}% ของคริสตัล ${stars}★`,
     oneIn: (n) => `นับทุกระดับดาว เฉลี่ยรีเซ็ตคริสตัลราว ${n} ครั้งจะเจอ 1 ครั้ง`,
-    crystalLabel: (percent) => `ธาตุของคริสตัล (เป็น Tera ${percent}%)`,
-    notTera: "ไม่ใช่ Tera",
-    chooseTera: "ด้านล่างเป็นแบบไม่ใช่ Tera ถ้าเจอคริสตัลแล้ว เลือกธาตุก่อนเพื่อดูธาตุที่แพ้จริง",
+    pickCrystal: "คริสตัลที่เจอเป็นธาตุอะไร",
+    chooseTera: (percent) => `บอสตัวนี้เป็น Tera ${percent}% เลือกธาตุเพื่อดูว่าแพ้ท่าอะไรจริง ด้านล่างคิดแบบไม่ใช่ Tera`,
+    buildIt: "จัดเซ็ตให้ตัวนี้",
+    huntIt: "เพิ่มในแผนล่า",
     moves: "ท่าของบอส",
     extraMoves: (n) => `และอีก ${n} ท่าที่เกมเลือกจากท่าโจมตีที่ตัวนี้เรียนได้`,
     safeTypes: "ธาตุที่ทนท่าของบอสได้ดี",
@@ -4512,6 +4518,7 @@ const en: Translations = {
     fishBait: "Baits that help with this",
     actions: {
       counters: "How to beat it",
+      raid: "Raid Dens",
       legendary: "How to find it",
       spawns: "Where it spawns",
       catching: "Best balls",
@@ -5849,23 +5856,24 @@ const en: Translations = {
     crystal: "Type of the crystal",
     startHint: "Choose the stars and type of the crystal you found to see how to fight it and what it gives, or search below for the Pokémon you want",
     fight: "How to fight",
-    chooseType: "Choose the type of the crystal to see which attacks to use",
+    chooseType: "Choose the type of the crystal above to see which attacks to use",
     sevenHint: "Most 7★ bosses are Mega, Gigantamax or legendary and keep their own types. Open a boss below to see its weaknesses",
-    teraHint: "About 9 in 10 bosses are Tera, so go by the type of the crystal, not the Pokémon’s usual types",
-    oneOnly: "Each player uses 1 Pokémon. Select it in your party before you challenge the boss",
-    holdBall: "After winning, hold a Poké Ball and choose Catch in the window that appears. The catch is certain and uses 1 ball",
+    teraHint: "Go by the type of the crystal, not the Pokémon’s usual types: about 9 in 10 bosses are Tera",
+    oneOnly: "Each player uses 1 Pokémon. Select it in your party before the fight",
+    holdBall: "After winning, hold a Poké Ball and choose Catch. It never fails and uses 1 ball",
     useTypes: "Use attacks of these types",
     avoidTypes: "Attacks that do little damage",
     gives: (stars) => `${stars}★ raid`,
-    level: "Level, boss and yours",
-    perfectIvs: "Certain perfect IVs",
-    ivCount: (n) => (n ? String(n) : "None"),
+    level: "Boss level",
     maxPlayers: "Most players",
     playerCount: (n) => String(n),
-    minDamage: "Damage you must do",
-    money: "CobbleDollars",
-    found: "Chance after a reset",
-    highlights: "Best things you may get",
+    minDamage: "Least damage",
+    found: (percent) => `${percent}% of crystals after a reset`,
+    crystalOf: (type) => `${type} crystal`,
+    changeType: "Change type",
+    seeBosses: (count) => `See the ${count} possible bosses`,
+    catchLine: (level, ivs) => `Pokémon Lv. ${level}${ivs === 6 ? " with all IVs perfect" : ivs ? ` with ${ivs} perfect ${ivs === 1 ? "IV" : "IVs"}` : ""}`,
+    lootChance: (percent) => `${percent}% chance`,
     allLoot: "Everything the pouch can hold",
     lootHint: "% is the chance to get it at least once per pouch",
     teraShards: "Tera Shards of the crystal’s type",
@@ -5902,9 +5910,10 @@ const en: Translations = {
     meet: "Chance to find it",
     chance: (stars, percent) => `${percent}% of ${stars}★ crystals`,
     oneIn: (n) => `Counting all star levels, about 1 in ${n} crystal resets`,
-    crystalLabel: (percent) => `Type of the crystal (${percent}% are Tera)`,
-    notTera: "Not Tera",
-    chooseTera: "Shown below without Tera. If you found the crystal, choose its type to see the real weaknesses",
+    pickCrystal: "What type is the crystal you found?",
+    chooseTera: (percent) => `This boss is Tera ${percent}% of the time. Choose the type to see its real weaknesses; below is without Tera`,
+    buildIt: "Build a set for it",
+    huntIt: "Add to hunt plan",
     moves: "The boss’s moves",
     extraMoves: (n) => `And ${n} more that the game picks from the attacks it can learn`,
     safeTypes: "Types that take its moves well",

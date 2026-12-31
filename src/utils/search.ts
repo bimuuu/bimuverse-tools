@@ -4,7 +4,7 @@ import type { BaitGroup, Water } from './fishing';
 import { getThaiSound, hasThai, matchThai } from './searchName';
 
 /** Same bits as in scripts/lib/search.mjs. */
-const HAS = { builds: 1, evolution: 2, drops: 4, legendary: 8, fishing: 16, ride: 32, fossils: 64 } as const;
+const HAS = { builds: 1, evolution: 2, drops: 4, legendary: 8, fishing: 16, ride: 32, fossils: 64, raid: 128 } as const;
 
 /** Other words for what a page is about. They work in both languages, whichever is shown. */
 const KEYWORDS: Record<PageTab, string[]> = {
@@ -135,6 +135,7 @@ export function getPokemonPages(has: number): PageTab[] {
     ['ride', Boolean(has & HAS.ride)],
     ['builds', Boolean(has & HAS.builds)],
     ['counters', true],
+    ['raid', Boolean(has & HAS.raid)],
     ['evolution', Boolean(has & HAS.evolution)],
     ['drops', Boolean(has & HAS.drops)],
     ['shiny', true],

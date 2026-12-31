@@ -65,7 +65,7 @@ import { ScrollTopButton } from "./components/ScrollTopButton";
 import { readMoney, writeMoney } from "./utils/money";
 import { toUpgradeFilters, type UpgradeSource } from "./utils/upgrade";
 import { getFaq } from "./utils/faq";
-import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenBiomeContext, OpenBiomeGroupContext, OpenCatchingContext, OpenCountersContext, OpenHeldContext, OpenItemContext, OpenMoveContext, OpenPlaceContext, HuntContext, type CounterFoe } from "./utils/openItem";
+import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenBiomeContext, OpenBiomeGroupContext, OpenCatchingContext, OpenCountersContext, OpenHeldContext, OpenItemContext, OpenMoveContext, OpenPlaceContext, OpenRaidContext, HuntContext, type CounterFoe } from "./utils/openItem";
 import {
   readJourney,
   saveJourney,
@@ -429,9 +429,9 @@ const App: React.FC = () => {
     window.scrollTo({ top: 0 });
   };
 
-  const handleOpenRaid = (dexId: number) => {
+  const handleOpenRaid = (selection: RaidSelection) => {
     closeDetails();
-    setRaid({ dexId });
+    setRaid(selection);
     setActiveTab("raid");
     window.scrollTo({ top: 0 });
   };
@@ -689,6 +689,7 @@ const App: React.FC = () => {
     if (tab === "counters") return handleOpenCounters({ dexId });
     if (tab === "evolution") return handleOpenEvolution(dexId);
     if (tab === "shiny") return handleFindShiny(dexId);
+    if (tab === "raid") return handleOpenRaid({ dexId });
     closeDetails();
     if (tab === "drops") {
       setFilters((all) => ({ ...all, drops: { q: name } }));
@@ -739,6 +740,7 @@ const App: React.FC = () => {
       <OpenBiomeContext.Provider value={handleOpenBiome}>
       <OpenBiomeGroupContext.Provider value={handleOpenBiomeGroup}>
       <OpenEntryContext.Provider value={handleSearchOpen}>
+      <OpenRaidContext.Provider value={handleOpenRaid}>
       <HuntContext.Provider value={huntContext}>
       <OriginContext.Provider value={origin}>
       <main className="flex-1 pb-12">
@@ -820,7 +822,7 @@ const App: React.FC = () => {
             onOpenBuilds={handleBuildPokemon}
             onOpenFood={handleFindFood}
             onOpenShiny={handleFindShiny}
-            onOpenRaid={handleOpenRaid}
+            onOpenRaid={(dexId) => handleOpenRaid({ dexId })}
             lang={lang}
             t={t}
           />
@@ -928,7 +930,7 @@ const App: React.FC = () => {
             selection={breeding}
             onChange={setBreeding}
             onOpenSpawn={handleJumpToPokemon}
-            onOpenRaid={handleOpenRaid}
+            onOpenRaid={(dexId) => handleOpenRaid({ dexId })}
             onOpenShiny={handleFindShiny}
             onOpenLegendary={handleOpenLegendary}
             lang={lang}
@@ -1017,7 +1019,7 @@ const App: React.FC = () => {
             onOpenSpawn={handleJumpToPokemon}
             onOpenBuilds={handleBuildPokemon}
             onOpenBreeding={handleOpenBreeding}
-            onOpenRaid={handleOpenRaid}
+            onOpenRaid={(dexId) => handleOpenRaid({ dexId })}
             onOpenForms={handleOpenForms}
             lang={lang}
             t={t}
@@ -1111,6 +1113,7 @@ const App: React.FC = () => {
       </main>
       </OriginContext.Provider>
       </HuntContext.Provider>
+      </OpenRaidContext.Provider>
       </OpenEntryContext.Provider>
       </OpenBiomeGroupContext.Provider>
       </OpenBiomeContext.Provider>

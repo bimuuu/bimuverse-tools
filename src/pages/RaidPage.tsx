@@ -1,13 +1,13 @@
-import React, { useMemo, useState } from 'react';
-import { BarChart3, Gift, Search, Swords, X } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { BarChart3, Gem, Gift, Search, Star, Swords, X } from 'lucide-react';
 import type { Language, PokemonType, RaidBoss, RaidSelection, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { useRaid } from '../utils/pokemonDetails';
 import { KIND_STYLES, RAID_STARS, fits, formatPercent } from '../utils/raid';
 import { matchPokemon } from '../utils/searchName';
-import { ALL_TYPES } from '../utils/typeEffectiveness';
 import { PageNotes } from '../components/PageNotes';
-import { FilterSelect } from '../components/FilterSelect';
+import { TypeButtons } from '../components/TypeButtons';
+import { TYPE_LOOKS } from '../components/cardLooks';
 import { PokemonCard } from '../components/pokemon/PokemonCard';
 import { PokemonDetailModal } from '../components/pokemon/PokemonDetailModal';
 import { RaidBossModal } from '../components/raid/RaidBossModal';
@@ -44,6 +44,11 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange,
   const [visible, setVisible] = useShownCount('raid', PAGE_SIZE, [search, tier, type]);
   const [statsId, setStatsId] = useState<number | null>(null);
 
+  const listRef = useRef<HTMLDivElement>(null);
+  const TypeIcon = type ? TYPE_LOOKS[type].icon : Gem;
+  // A link in the stats window can lead back to this page.
+  useEffect(() => setStatsId(null), [selection]);
+
   const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId, s])), [spawns]);
   const groups = useMemo(() => {
     const map = new Map<number, RaidBoss[]>();
@@ -79,9 +84,9 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange,
         </div>
       ) : (
         <>
-          <Panel raised className="grid gap-3 lg:grid-cols-[1fr_16rem] lg:items-end">
+          <Panel raised className="flex flex-col gap-4">
             <div>
-              <p id="raid-stars" className="mb-1 text-[12px] font-medium text-slate-400">
+              <p id="raid-stars" className="mb-1.5 text-sm font-semibold text-slate-200">
                 {r.stars}
               </p>
               <div role="group" aria-labelledby="raid-stars" className="grid grid-cols-4 gap-1.5 sm:grid-cols-7">
@@ -90,31 +95,53 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange,
                     key={n}
                     type="button"
                     aria-pressed={tier === n}
-                    onClick={() => onChange({ ...selection, tier: tier === n ? undefined : n })}
-                    className={`flex min-h-12 flex-col items-center justify-center rounded-xl border leading-tight transition-colors cursor-pointer ${
-                      tier === n ? 'border-rose-400 bg-rose-400 text-slate-950' : 'border-slate-700/80 bg-slate-950/90 text-white hover:border-rose-400/60'
+                    // The crystals of 7 stars are not chosen by type: their bosses keep their own.
+                    onClick={() => onChange({ type: n === 7 ? undefined : type, tier: tier === n ? undefined : n })}
+                    className={`flex min-h-13 flex-col items-center justify-center rounded-xl border-2 leading-tight cursor-pointer ${
+                      tier === n ? 'border-rose-300 bg-rose-300 text-slate-950' : 'border-slate-700 bg-slate-800/80 text-white hover:border-rose-300/70'
                     }`}
                   >
-                    <span className="text-sm font-bold">{n}★</span>
-                    <span className={`text-[12px] font-medium ${tier === n ? '' : 'text-slate-400'}`}>Lv. {data.tiers[n - 1].level}</span>
+                    <span className="inline-flex items-center gap-1 text-lg font-extrabold">
+                      {n}
+                      <Star aria-label="★" className={`h-4 w-4 ${tier === n ? 'fill-slate-950 text-slate-950' : 'fill-amber-300 text-amber-300'}`} />
+                    </span>
+                    <span className={`text-xs font-semibold ${tier === n ? '' : 'text-slate-300'}`}>Lv. {data.tiers[n - 1].level}</span>
                   </button>
                 ))}
               </div>
             </div>
-            <FilterSelect
-              id="raid-type"
-              label={r.crystal}
-              value={type ?? ''}
-              onChange={(v) => onChange({ ...selection, type: (v as PokemonType) || undefined })}
-              options={ALL_TYPES.map((x) => ({ value: x, label: t.typeNames[x] }))}
-              allLabel={t.allOption}
-              accent="rose"
-            />
+            {(tier !== 7 || type) && (
+              <div>
+                <p className="mb-1.5 text-sm font-semibold text-slate-200">{r.crystal}</p>
+                {/* On phones the buttons make way for the answer once a type is chosen. */}
+                {type && (
+                  <button
+                    type="button"
+                    onClick={() => onChange({ ...selection, type: undefined })}
+                    className={`flex min-h-12 w-full items-center gap-2.5 rounded-xl px-3.5 text-left text-base font-extrabold text-slate-950 cursor-pointer sm:hidden ${TYPE_LOOKS[type].tile}`}
+                  >
+                    <TypeIcon aria-hidden className="h-6 w-6 shrink-0" />
+                    <span className="flex-1">{t.typeNames[type]}</span>
+                    <span className="inline-flex items-center gap-1 text-sm font-bold">
+                      {r.changeType}
+                      <X aria-hidden className="h-4 w-4" />
+                    </span>
+                  </button>
+                )}
+                <TypeButtons
+                  selected={type ? [type] : []}
+                  onToggle={(x) => onChange({ ...selection, type: type === x ? undefined : x })}
+                  label={r.crystal}
+                  className={`grid-cols-3 sm:grid-cols-6 lg:grid-cols-9 ${type ? 'max-sm:hidden' : ''}`}
+                  t={t}
+                />
+              </div>
+            )}
           </Panel>
 
-          {tier || type ? <TierPanel data={data} tier={tier} type={type} lang={lang} t={t} /> : <p className="mt-3 text-sm text-slate-400">{r.startHint}</p>}
+          {tier || type ? <TierPanel data={data} tier={tier} type={type} bossCount={results.length} onSeeBosses={() => listRef.current?.scrollIntoView()} lang={lang} t={t} /> : <p className="mt-3 text-sm text-slate-400">{r.startHint}</p>}
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div ref={listRef} className="mt-8 flex scroll-mt-36 flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="text-lg font-bold text-white">{r.bosses}</h2>
               <p className="mt-0.5 text-sm text-slate-400">{r.bossesHint}</p>

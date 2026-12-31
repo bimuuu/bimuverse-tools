@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useContext } from 'react';
+import { ChevronRight, Gem } from 'lucide-react';
 import type { Language, MoneyData, PageTab, Region, TrainerEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { MONEY_GUIDES } from '../../i18n/moneyGuides';
+import { OpenRaidContext } from '../../utils/openItem';
 import { getPageLabels } from '../../utils/pages';
 import { RAID_STARS_OF, WILD_LEVELS, formatMoney, getBattlePayout, getTrainerPayout, type MoneyWayId } from '../../utils/money';
 import { Modal } from '../Modal';
@@ -10,7 +12,7 @@ import { OpenItemButton } from '../items/OpenItemButton';
 
 const REGIONS: Region[] = ['kanto', 'johto', 'hoenn', 'sinnoh'];
 const PAGE_OF: Partial<Record<MoneyWayId, PageTab>> = {
-  wild: 'spawns', raidsLow: 'raid', raidsMid: 'raid', raidsHigh: 'raid', gyms: 'trainers', champions: 'trainers', gimmighoul: 'drops', dive: 'drops',
+  wild: 'spawns', gyms: 'trainers', champions: 'trainers', gimmighoul: 'drops', dive: 'drops',
 };
 const ITEMS_OF: Partial<Record<MoneyWayId, string[]>> = {
   ppUp: ['cobblemon:vivichoke_seeds', 'cobblemon:medicinal_leek', 'cobblemon:pp_up'],
@@ -32,12 +34,14 @@ interface MoneyWayModalProps {
 /** What each version of a way pays, how to do it, and where to read on. */
 export const MoneyWayModal: React.FC<MoneyWayModalProps> = ({ id, data, trainers, onClose, onOpenPage, lang, t }) => {
   const m = t.money;
+  const openRaid = useContext(OpenRaidContext);
+  const raidStars = RAID_STARS_OF[id];
   const guide = MONEY_GUIDES[lang][id];
   const page = PAGE_OF[id];
   const trainerRow = (tr: TrainerEntry): [string, number] => [`${tr.name} (Lv.${Math.max(...tr.team.map((p) => p.level))})`, getTrainerPayout(tr, data.multiplier).average];
   const groups: { title?: string; rows: [string, number][] }[] =
     id === 'wild' ? [{ rows: WILD_LEVELS.map((level) => [`Lv. ${level}`, getBattlePayout([level], data.multiplier).average]) }]
-    : RAID_STARS_OF[id] ? [{ rows: RAID_STARS_OF[id]!.map((stars) => [`${stars} ★ · Lv. ${data.raids[stars - 1][1]}`, data.raids[stars - 1][0]]) }]
+    : raidStars ? [{ rows: raidStars.map((stars) => [`${stars} ★ · Lv. ${data.raids[stars - 1][1]}`, data.raids[stars - 1][0]]) }]
     : id === 'champions' ? [{ rows: trainers.filter((tr) => tr.role === 'champion').map(trainerRow) }]
     : id === 'gyms'
       ? REGIONS.map((region) => ({
@@ -94,7 +98,26 @@ export const MoneyWayModal: React.FC<MoneyWayModalProps> = ({ id, data, trainers
           <section>
             <h3 className="mb-1.5 font-semibold text-white">{id === 'expeditions' ? m.perTrip : m.perWin}</h3>
             {groups.length === 1 ? (
-              list(groups[0].rows)
+              raidStars ? (
+                <ul className="flex flex-col gap-1.5">
+                  {groups[0].rows.map(([name, amount], i) => (
+                    <li key={name}>
+                      <button
+                        type="button"
+                        onClick={() => openRaid({ tier: raidStars[i] })}
+                        className="flex min-h-12 w-full items-center gap-2.5 rounded-xl border border-slate-700 bg-slate-950/50 px-3 text-left hover:border-rose-300/70 hover:bg-slate-800 cursor-pointer"
+                      >
+                        <Gem aria-hidden className="h-5 w-5 shrink-0 text-rose-300" />
+                        <span className="min-w-0 flex-1 font-semibold text-white">{name}</span>
+                        <span className="shrink-0 font-semibold tabular-nums text-emerald-300">{formatMoney(amount)}</span>
+                        <ChevronRight aria-hidden className="h-4 w-4 shrink-0 text-slate-400" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                list(groups[0].rows)
+              )
             ) : (
               <div className="grid gap-4 sm:grid-cols-2">
                 {groups.map(({ title, rows }) => (

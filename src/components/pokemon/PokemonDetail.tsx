@@ -1,6 +1,6 @@
 import React, { useContext, useState } from 'react';
-import { Map as MapIcon, ChevronDown, ChevronRight, Gauge, Heart, Route, Shield, ShieldAlert, ShieldCheck, ShieldPlus, Sparkles, Star, Sword, Target, Utensils, Wand2, type LucideIcon } from 'lucide-react';
-import { OpenAbilityContext, OpenCatchingContext, OpenCountersContext, HuntContext } from '../../utils/openItem';
+import { Map as MapIcon, ChevronDown, ChevronRight, Gauge, Gem, Heart, Route, Shield, ShieldAlert, ShieldCheck, ShieldPlus, Sparkles, Star, Sword, Target, Utensils, Wand2, type LucideIcon } from 'lucide-react';
+import { OpenAbilityContext, OpenCatchingContext, OpenCountersContext, OpenRaidContext, HuntContext } from '../../utils/openItem';
 import type {
   BaseStats,
   BattleData,
@@ -19,6 +19,7 @@ import { getTransforms } from '../../utils/specialForms';
 import { getBaseStatTotal, getStatRange } from '../../utils/statSummary';
 import { getDefensiveMatchupTiers } from '../../utils/typeEffectiveness';
 import { hasLegendaryGuide } from '../../utils/legendary';
+import { isRaidBoss } from '../../utils/raid';
 import { getPokemonCategories } from '../../utils/pokemonCategories';
 import { BigSprite } from '../BigSprite';
 import { TYPE_LOOKS } from '../cardLooks';
@@ -138,6 +139,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
   const { data: details, failed, retry } = usePokemonDetails(pokemon.dexId ?? 0);
   const openCatching = useContext(OpenCatchingContext);
   const openCounters = useContext(OpenCountersContext);
+  const openRaid = useContext(OpenRaidContext);
   const hunt = useContext(HuntContext);
   const battle = useBattleData();
   const specialForms = special?.forms ?? [];
@@ -219,6 +221,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
     { label: t.builds.open, icon: Wand2, color: 'text-teal-300', open: () => onOpenBuilds(dexId, form && getTransforms(special).includes(form) ? form.label : variant.label) },
     { label: t.hunt.addAndOpen, icon: MapIcon, color: 'text-lime-300', open: () => hunt.open([{ dexId, form: variant.label }]) },
     { label: t.counters.open, icon: ShieldCheck, color: 'text-pink-300', open: () => openCounters({ dexId, form: form && getTransforms(special).includes(form) ? form.label : variant.label }) },
+    ...(isRaidBoss(dexId) ? [{ label: t.raid.open, icon: Gem, color: 'text-rose-300', open: () => openRaid({ dexId }) }] : []),
     { label: t.catching.open, icon: Target, color: 'text-red-300', open: () => openCatching(dexId, variant.label) },
     { label: t.food.open, icon: Utensils, color: 'text-pink-300', open: () => onOpenFood(dexId, variant.label) },
     { label: t.shiny.open, icon: Star, color: 'text-yellow-300', open: () => onOpenShiny(dexId) },
