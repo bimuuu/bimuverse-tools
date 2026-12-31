@@ -8,6 +8,7 @@ const HAS = { builds: 1, evolution: 2, drops: 4, legendary: 8, fishing: 16, ride
 /** Other words for what a page is about. They work in both languages, whichever is shown. */
 const KEYWORDS: Record<PageTab, string[]> = {
   spawns: ['spawn', 'spawns', 'pokedex', 'dex', 'pokemon', 'location', 'where', 'stats', 'คลัง', 'โปเกม่อน', 'โปเกมอน', 'เกิดที่ไหน', 'ที่เกิด', 'ค่าพลัง', 'หาโปเกม่อน'],
+  hunt: ['hunt', 'hunt plan', 'plan', 'planner', 'route', 'trip', 'team location', 'catch team', 'แผนล่า', 'แผน', 'วางแผน', 'ล่า', 'ไปจับที่ไหน', 'จับหลายตัว'],
   forms: ['forms', 'mega', 'mega evolution', 'gigantamax', 'gmax', 'dynamax', 'primal', 'z-move', 'z move', 'ร่างพิเศษ', 'เมก้า', 'ไดแมกซ์'],
   catching: ['catch', 'catching', 'capture', 'poke ball', 'pokeball', 'balls', 'catch rate', 'จับ', 'จับโปเกม่อน', 'บอล', 'โปเกบอล', 'โอกาสจับ'],
   fishing: ['fishing', 'fish', 'rod', 'rods', 'poke rod', 'bait', 'baits', 'lure', 'luck of the sea', 'water', 'ตกปลา', 'เบ็ด', 'เหยื่อ', 'เบ็ดตกปลา'],

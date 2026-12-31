@@ -15,6 +15,7 @@ Use the search button to find any Pokémon, move, ability, item, place, trainer 
 | Page | What it helps with |
 | --- | --- |
 | Spawns | Find where 1,025 Pokémon spawn, with their stats, moves and evolutions |
+| Hunt plan | Pick up to 12 Pokémon, or your whole team, and see the fewest biomes that have them all, with the time, food and ball for each |
 | Forms | See which Pokémon have a Mega, Primal, Gigantamax or Z-Move form, and how their stats change |
 | Catching | Compare every Poké Ball for a Pokémon: the chance per throw, how many to bring and what they cost |
 | Fishing | See what bites in each kind of water, and which enchantments and bait bring the Pokémon you want |

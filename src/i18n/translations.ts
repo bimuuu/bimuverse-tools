@@ -65,6 +65,7 @@ export interface Translations {
   navBreeding: string;
   navEvolution: string;
   navUpgrade: string;
+  navHunt: string;
   navCatching: string;
   navRide: string;
   navFossils: string;
@@ -1071,6 +1072,47 @@ export interface Translations {
     placeOf: (name: string, biomes: string) => string;
     notes: string;
   };
+  hunt: {
+    /** From the team on the Builds page. */
+    open: string;
+    title: string;
+    subtitle: string;
+    pick: (n: number, most: number) => string;
+    useTeam: string;
+    clear: string;
+    cleared: string;
+    full: (most: number) => string;
+    sharedList: string;
+    backToMine: string;
+    keepShared: string;
+    empty: string;
+    addMore: string;
+    emptyHint: string;
+    caught: string;
+    remove: string;
+    done: string;
+    summary: (stops: number, pokemon: number) => string;
+    catches: (n: number) => string;
+    /** Other biomes; `more` can be 0 or less. */
+    orAt: (names: string, more: number) => string;
+    noneNear: string;
+    instead: string;
+    skip: string;
+    openBiome: string;
+    skipped: string;
+    onlyThere: (names: string) => string;
+    putBack: (biome: string) => string;
+    thenEvolve: (name: string) => string;
+    howToEvolve: string;
+    perSpawn: string;
+    food: string;
+    moreFood: string;
+    balls: string;
+    elsewhere: string;
+    fossil: string;
+    otherWay: string;
+    notes: string[];
+  };
   food: {
     title: string;
     subtitle: string;
@@ -1680,6 +1722,7 @@ const th: Translations = {
   navBreeding: "ผสมพันธุ์",
   navEvolution: "วิวัฒนาการ",
   navUpgrade: "อัปเกรด",
+  navHunt: "แผนล่า",
   navCatching: "จับโปเกม่อน",
   navRide: "ขี่โปเกม่อน",
   navFossils: "ชุบฟอสซิล",
@@ -2921,6 +2964,49 @@ const th: Translations = {
     placeOf: (name, biomes) => `${name} อยู่ที่ ${biomes}`,
     notes: "ควรรู้",
   },
+  hunt: {
+    open: "ไปจับทีมนี้ที่ไหนดี",
+    title: "แผนล่า",
+    subtitle: "เลือกตัวที่อยากได้หลายตัว แล้วดูว่าไปที่ไหนถึงจะครบโดยเดินทางน้อยที่สุด",
+    pick: (n, most) => `เพิ่มตัวที่อยากได้ (${n}/${most})`,
+    useTeam: "ใช้ทีมของฉัน",
+    clear: "ล้างแผน",
+    cleared: "ล้างแผนแล้ว",
+    full: (most) => `ใส่ได้ครั้งละ ${most} ตัว เอาตัวที่จับแล้วออกก่อนเพื่อเพิ่มตัวใหม่`,
+    sharedList: "แผนนี้มาจากลิงก์ แผนเดิมของคุณยังอยู่",
+    backToMine: "กลับไปแผนของฉัน",
+    keepShared: "ใช้แผนนี้แทน",
+    empty: "อยากได้ตัวไหนบ้าง",
+    addMore: "เพิ่มอีกไหม",
+    emptyHint: "กดเลือกได้หลายตัว หรือค้นหาด้านบน",
+    caught: "จับแล้ว",
+    remove: "เอาออกจากแผน",
+    done: "จับครบแล้ว!",
+    summary: (stops, pokemon) => `ไป ${stops} ที่ ได้ครบ ${pokemon} ตัว`,
+    catches: (n) => `หาได้ ${n} ตัว`,
+    orAt: (names, more) => `หรือไปที่ ${names}${more > 0 ? ` และอีก ${more} ที่` : ""}`,
+    noneNear: "หาไบโอมนี้ไม่เจอ?",
+    instead: "ไปที่เหล่านี้แทนได้ โอกาสใกล้เคียงกัน",
+    skip: "ตัดไบโอมนี้ออกจากแผน",
+    openBiome: "ดูไบโอมนี้",
+    skipped: "ไบโอมที่ตัดออก",
+    onlyThere: (names) => `${names} อยู่เฉพาะในไบโอมที่ตัดออก`,
+    putBack: (biome) => `เอา ${biome} กลับเข้าแผน`,
+    thenEvolve: (name) => `แล้ววิวัฒนาการเป็น ${name}`,
+    howToEvolve: "วิธีวิวัฒนาการ",
+    perSpawn: "ต่อการเกิด 1 ครั้ง",
+    food: "อาหารที่คุ้มสุด",
+    moreFood: "อาหารอื่น",
+    balls: "ใช้บอลไหนดี",
+    elsewhere: "ตัวที่ไม่เกิดเองตามธรรมชาติ",
+    fossil: "ดูวิธีชุบฟอสซิล",
+    otherWay: "ดูวิธีได้มา",
+    notes: [
+      "เลือกที่อย่างไร: ใช้จำนวนไบโอมให้น้อยที่สุด โดยโอกาสต้องไม่ต่ำกว่าครึ่งของที่ที่ดีที่สุดของตัวนั้น",
+      "จับร่างก่อนหน้า: ถ้าร่างก่อนวิวัฒนาการหาง่ายกว่าชัดเจน แผนจะให้จับร่างนั้นแทน",
+      "ระยะทาง: แผนไม่รู้ว่าไบโอมอยู่ไกลแค่ไหนในโลกของคุณ ถ้าไกลไปให้ตัดออก แล้วแผนจะหาที่อื่นให้",
+    ],
+  },
   food: {
     title: "อาหารช่วยหาโปเกม่อน",
     subtitle: "เลือกตัวที่อยากเจอ แล้วดูว่าอาหารไหนเพิ่มโอกาสเกิดได้คุ้มสุด",
@@ -3672,6 +3758,7 @@ const en: Translations = {
   navBreeding: "Breeding",
   navEvolution: "Evolution",
   navUpgrade: "Upgrade",
+  navHunt: "Hunt plan",
   navCatching: "Catching",
   navRide: "Ride",
   navFossils: "Fossils",
@@ -4907,6 +4994,49 @@ const en: Translations = {
     gacha: "Also in the gacha machine of the Doctors add-on",
     placeOf: (name, biomes) => `${name} is in ${biomes}`,
     notes: "Good to know",
+  },
+  hunt: {
+    open: "Where to catch this team",
+    title: "Hunt plan",
+    subtitle: "Pick several Pokémon and see where to go to find them all in the fewest trips",
+    pick: (n, most) => `Add a Pokémon you want (${n}/${most})`,
+    useTeam: "Use my team",
+    clear: "Clear plan",
+    cleared: "Plan cleared",
+    full: (most) => `A plan holds ${most}. Remove the ones you caught to add more.`,
+    sharedList: "This plan came from a link. Your own plan is still saved.",
+    backToMine: "Back to my plan",
+    keepShared: "Replace my plan with it",
+    empty: "Which ones do you want?",
+    addMore: "Add more?",
+    emptyHint: "Pick as many as you like, or search above",
+    caught: "Caught",
+    remove: "Remove from the plan",
+    done: "You caught them all!",
+    summary: (stops, pokemon) => `${stops} ${stops === 1 ? "place" : "places"} to find ${pokemon === 1 ? "it" : `all ${pokemon}`}`,
+    catches: (n) => `${n} Pokémon here`,
+    orAt: (names, more) => `Or go to ${names}${more > 0 ? ` and ${more} more` : ""}`,
+    noneNear: "Can't find this biome?",
+    instead: "These work too, with a similar chance",
+    skip: "Leave this biome out",
+    openBiome: "See this biome",
+    skipped: "Biomes left out",
+    onlyThere: (names) => `Only in biomes you left out: ${names}`,
+    putBack: (biome) => `Put ${biome} back in the plan`,
+    thenEvolve: (name) => `Then evolve it into ${name}`,
+    howToEvolve: "How to evolve it",
+    perSpawn: "per spawn",
+    food: "Best value food",
+    moreFood: "Other food",
+    balls: "Which ball to use",
+    elsewhere: "Do not spawn naturally",
+    fossil: "How to revive it",
+    otherWay: "How to get it",
+    notes: [
+      "How places are chosen: the fewest biomes, where each Pokémon has at least half the chance of its best place",
+      "Earlier stages: when an earlier stage is clearly easier to find, the plan has you catch that one",
+      "Distance: the plan does not know how far a biome is in your world. Leave out one that is too far and it finds another",
+    ],
   },
   food: {
     title: "Food for finding Pokémon",

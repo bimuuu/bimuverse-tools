@@ -40,8 +40,11 @@ export const AreaCard: React.FC<AreaCardProps> = ({ look, icon: Icon, picture, t
   );
 };
 
-/** Up to three pictures in a row, each with its name. */
-export const CardPictures: React.FC<{ children: React.ReactNode }> = ({ children }) => <span className="grid w-full flex-1 grid-cols-3 gap-2">{children}</span>;
+const COLUMNS = ['', 'grid-cols-1', 'grid-cols-2', 'grid-cols-3'];
+/** Up to three pictures in a row, each with its name. With `count`, fewer than three fill the row. */
+export const CardPictures: React.FC<{ count?: number; children: React.ReactNode }> = ({ count = 3, children }) => (
+  <span className={`grid w-full flex-1 gap-2 ${COLUMNS[Math.min(count, 3)]}`}>{children}</span>
+);
 
 export const CardPicture: React.FC<{ picture: React.ReactNode; name: string; note?: string }> = ({ picture, name, note }) => (
   <span className="flex min-w-0 flex-col items-center gap-1.5 rounded-xl bg-slate-800/80 px-1 pb-2 pt-2.5 text-center">

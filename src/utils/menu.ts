@@ -17,6 +17,7 @@ import {
   GitBranch,
   Grid3X3,
   Info,
+  Map as MapIcon,
   MapPin,
   Package,
   PackageSearch,
@@ -44,6 +45,7 @@ export const MENU: { id: NavGroup; pages: MenuPage[] }[] = [
     id: "pokemon",
     pages: [
       { id: "spawns", icon: Compass, activeClass: "bg-emerald-500" },
+      { id: "hunt", icon: MapIcon, activeClass: "bg-lime-400" },
       { id: "forms", icon: Sparkles, activeClass: "bg-violet-400" },
       { id: "catching", icon: Target, activeClass: "bg-red-400" },
       { id: "fishing", icon: Fish, activeClass: "bg-sky-400" },

@@ -20,6 +20,7 @@ import type { DropsSelection } from "./pages/DropsPage";
 import { PageBoundary } from "./components/PageBoundary";
 import {
   SpawnLookupPage,
+  HuntPage,
   SpecialFormsPage,
   LegendaryPage,
   ShinyPage,
@@ -74,6 +75,7 @@ import { readBreeding, writeBreeding } from "./utils/breeding";
 import { readEvolution, writeEvolution } from "./utils/evolutionWays";
 import { readTraining, writeTraining } from "./utils/training";
 import { readRaid, writeRaid } from "./utils/raid";
+import { addWishes, readHunt, saveHunt, writeHunt, type HuntSelection } from "./utils/hunt";
 import {
   editMember,
   joinsTeam,
@@ -88,7 +90,7 @@ import {
 const loadSearch = () => import("./components/search/SearchDialog");
 const SearchDialog = lazy(() => loadSearch().then((m) => ({ default: m.SearchDialog })));
 
-const TABS: PageTab[] = ["spawns", "forms", "legendary", "shiny", "breeding", "evolution", "upgrade", "catching", "fishing", "ride", "fossils", "start", "journey", "builds", "moves", "abilities", "held", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "biomes", "places", "berries", "money", "about"];
+const TABS: PageTab[] = ["spawns", "hunt", "forms", "legendary", "shiny", "breeding", "evolution", "upgrade", "catching", "fishing", "ride", "fossils", "start", "journey", "builds", "moves", "abilities", "held", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "biomes", "places", "berries", "money", "about"];
 
 const readTab = (params: URLSearchParams): PageTab =>
   TABS.find((tab) => tab === params.get("tab")) ?? "spawns";
@@ -196,6 +198,11 @@ const App: React.FC = () => {
     if (!builds.shared) saveTeam(builds.team);
   }, [builds.team, builds.shared]);
 
+  const [hunt, setHunt] = useState<HuntSelection>(() => readHunt(initial));
+  useEffect(() => {
+    if (!hunt.shared) saveHunt(hunt);
+  }, [hunt]);
+
   // The set on the Builds page that led to the Upgrade page.
   const [upgradeSource, setUpgradeSource] = useState<UpgradeSource | null>(null);
   const [upgradeArriving, setUpgradeArriving] = useState(false);
@@ -247,7 +254,7 @@ const App: React.FC = () => {
     document.documentElement.lang = lang;
   }, [lang]);
 
-  // Back and Forward show what the address describes. The team is not taken back: it is saved as it is now.
+  // Back and Forward show what the address describes. The team and the hunt list are not taken back: they are saved as they are now.
   useEffect(
     () =>
       listenToHistory((params) => {
@@ -331,6 +338,9 @@ const App: React.FC = () => {
     if (activeTab === "builds") {
       writeSelection(params, builds);
     }
+    if (activeTab === "hunt") {
+      writeHunt(params, hunt);
+    }
     if (activeTab === "drops") {
       if (drops.view === "jobs") params.set("view", "jobs");
       if (drops.item) params.set("item", drops.item);
@@ -372,7 +382,7 @@ const App: React.FC = () => {
       params.set("trainer", trainerId);
     }
     syncAddress(`${window.location.pathname}?${params.toString()}`);
-  }, [activeTab, filters, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, fishing, rideId, fossilId, starterId, journey, raid, builds, drops, food, itemId, placeId, biomeId, berryId, moveId, abilityId, heldId, money, training, trainerId]);
+  }, [activeTab, filters, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, fishing, rideId, fossilId, starterId, journey, raid, builds, hunt, drops, food, itemId, placeId, biomeId, berryId, moveId, abilityId, heldId, money, training, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setFilters((all) => ({ ...all, spawns: { type } }));
@@ -541,9 +551,9 @@ const App: React.FC = () => {
     window.scrollTo({ top: 0 });
   };
 
-  const handleFindFood = (dexId: number, form?: string) => {
+  const handleFindFood = (dexId: number, form?: string, spot?: string, fishing?: boolean) => {
     closeDetails();
-    setFood({ dexId, form });
+    setFood({ dexId, form, spot, fishing });
     setActiveTab("food");
     window.scrollTo({ top: 0 });
   };
@@ -731,6 +741,19 @@ const App: React.FC = () => {
             lang={lang}
             t={t}
           />
+        ) : activeTab === "hunt" ? (
+          <HuntPage
+            selection={hunt}
+            onChange={setHunt}
+            team={builds.team}
+            onOpenLegendary={handleOpenLegendary}
+            onOpenFossil={handleOpenFossil}
+            onOpenSpawn={handleJumpToPokemon}
+            onOpenFood={(prey, spot) => handleFindFood(prey.dexId, prey.target.key, spot.key, spot.fishing)}
+            onOpenEvolution={handleOpenEvolution}
+            lang={lang}
+            t={t}
+          />
         ) : activeTab === "forms" ? (
           <SpecialFormsPage
             selectedDexId={formsDexId}
@@ -760,6 +783,10 @@ const App: React.FC = () => {
           <BuildsPage
             selection={builds}
             onChange={setBuilds}
+            onOpenHunt={(team) => {
+              setHunt((current) => addWishes(current, team));
+              handleOpenPage("hunt");
+            }}
             onOpenBreeding={handleOpenBreeding}
             onOpenTraining={(plan, dexId) => {
               setTraining({ plan, dexId });

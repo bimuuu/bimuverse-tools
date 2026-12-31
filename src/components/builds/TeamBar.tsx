@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Check, LayoutGrid, Link2, Plus, Trash2, X } from 'lucide-react';
+import { Check, LayoutGrid, Link2, Map as MapIcon, Plus, Trash2, X } from 'lucide-react';
 import { BigSprite } from '../BigSprite';
 import type { PokemonType } from '../../types';
 import type { Translations } from '../../i18n/translations';
@@ -25,6 +25,8 @@ interface TeamBarProps {
   shared: boolean;
   onBackToMine: () => void;
   onKeepShared: () => void;
+  /** Where to catch the whole team. */
+  onHunt: () => void;
   /** The search box that fills the team. */
   children: React.ReactNode;
   t: Translations;
@@ -40,7 +42,7 @@ const button =
 const plain = 'border-slate-700 bg-slate-950/60 text-slate-300 hover:border-slate-500 hover:text-white';
 const active = 'border-teal-500/70 bg-teal-500/20 text-teal-100';
 
-export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, onRemove, onClear, onUndoClear, shared, onBackToMine, onKeepShared, children, t }) => {
+export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, onRemove, onClear, onUndoClear, shared, onBackToMine, onKeepShared, onHunt, children, t }) => {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -148,6 +150,16 @@ export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, onRemove, 
           );
         })}
       </ul>
+      {team.length > 0 && (
+        <button
+          type="button"
+          onClick={onHunt}
+          className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-lime-400 px-4 text-sm font-extrabold text-slate-950 hover:bg-lime-300 cursor-pointer sm:w-auto"
+        >
+          <MapIcon className="h-4.5 w-4.5" />
+          {t.hunt.open}
+        </button>
+      )}
     </Panel>
   );
 };

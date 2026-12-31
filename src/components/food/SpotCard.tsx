@@ -15,15 +15,21 @@ export const placeName = (data: SpawnPool, ref: number, lang: Language) => {
   return (lang === 'th' && th) || name || id.replace(/^.*[:/]/, '').replace(/_/g, ' ');
 };
 
+interface SpotFact {
+  text: string;
+  special?: boolean;
+  time?: boolean;
+}
+
 /** Where to stand, in the order a player checks it. */
-export function describeSpot(data: SpawnFoodData, spot: Spot, lang: Language, t: Translations): { text: string; special?: boolean }[] {
+export function describeSpot(data: SpawnFoodData, spot: Spot, lang: Language, t: Translations): SpotFact[] {
   const { place } = spot;
   const f = t.food;
   const { dim } = data.biomes[place.biome];
   const base = data.refs[place.base].id;
-  const list: { text: string; special?: boolean }[] = [
+  const list: SpotFact[] = [
     { text: place.fluid === 'lava' && place.position !== 'grounded' ? f.positionsInLava : f.positions[place.position] },
-    { text: spot.anyTime ? f.anyTime : f.dayTimes[place.time] },
+    { text: spot.anyTime ? f.anyTime : f.dayTimes[place.time], time: true },
   ];
   if (dim === 'overworld') list.push({ text: place.sky === 15 ? f.openSky : place.sky ? f.shade : f.underground });
   if (![70, 40, 30].includes(place.y)) list.push({ text: place.y === -30 ? f.deep : f.height(place.y) });
@@ -37,6 +43,35 @@ export function describeSpot(data: SpawnFoodData, spot: Spot, lang: Language, t:
   if (place.x !== 100) list.push({ text: `X < ${place.x + 1}` });
   return list;
 }
+
+interface SpotFactsProps {
+  data: SpawnFoodData;
+  spot: Spot;
+  /** The time is told elsewhere. */
+  withoutTime?: boolean;
+  className?: string;
+  lang: Language;
+  t: Translations;
+}
+
+/** Rarity and conditions of a spot; those that take effort stand out. */
+export const SpotFacts: React.FC<SpotFactsProps> = ({ data, spot, withoutTime, className = '', lang, t }) => (
+  <ul className={`flex flex-wrap gap-1.5 ${className}`}>
+    <li className="rounded-lg border border-slate-700 bg-slate-800/70 px-2 py-0.5 text-xs font-medium capitalize text-slate-300">{t.rarityLabel(spot.bucket)}</li>
+    {describeSpot(data, spot, lang, t)
+      .filter(({ time }) => !(time && withoutTime))
+      .map(({ text, special: needed }) => (
+        <li
+          key={text}
+          className={`rounded-lg border px-2 py-0.5 text-xs font-medium ${
+            needed ? 'border-amber-500/40 bg-amber-500/10 text-amber-200' : 'border-slate-700 bg-slate-800/70 text-slate-300'
+          }`}
+        >
+          {text}
+        </li>
+      ))}
+  </ul>
+);
 
 const SHOWN = 4;
 
@@ -107,19 +142,7 @@ export const SpotCard: React.FC<SpotCardProps> = ({ data, spots, spot, onSelect,
           <span className="text-sm text-slate-300">{f.without}</span>
           <span className="text-xl font-extrabold tabular-nums text-white">{formatShare(spot.chance)}</span>
         </p>
-        <ul className="flex flex-wrap gap-1.5">
-          <li className="rounded-lg border border-slate-700 bg-slate-800/70 px-2 py-0.5 text-xs font-medium capitalize text-slate-300">{t.rarityLabel(spot.bucket)}</li>
-          {describeSpot(data, spot, lang, t).map(({ text, special: needed }) => (
-            <li
-              key={text}
-              className={`rounded-lg border px-2 py-0.5 text-xs font-medium ${
-                needed ? 'border-amber-500/40 bg-amber-500/10 text-amber-200' : 'border-slate-700 bg-slate-800/70 text-slate-300'
-              }`}
-            >
-              {text}
-            </li>
-          ))}
-        </ul>
+        <SpotFacts data={data} spot={spot} lang={lang} t={t} />
       </div>
     </Panel>
   );

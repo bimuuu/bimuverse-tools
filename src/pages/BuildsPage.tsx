@@ -26,6 +26,7 @@ import { NATURES } from '../utils/damage';
 import type { UpgradeChoice, UpgradeSource } from '../utils/upgrade';
 import { STATS } from '../utils/breeding';
 import { getBaseStatTotal } from '../utils/statSummary';
+import type { HuntWish } from '../utils/hunt';
 import { loadTeam, placeMember, TEAM_SIZE, type BuildsSelection, type TeamMember } from '../utils/team';
 import { assignFoes, getTeamTypes, type RarityLimit } from '../utils/teamAdvisor';
 import { LoadError } from '../components/LoadError';
@@ -40,6 +41,7 @@ interface BuildsPageProps {
   onOpenBreeding: (selection: BreedingSelection) => void;
   onOpenTraining: (evs: Partial<BaseStats>, dexId: number) => void;
   onOpenUpgrade: (choice: Partial<UpgradeChoice>, source: UpgradeSource) => void;
+  onOpenHunt: (team: HuntWish[]) => void;
   lang: Language;
   t: Translations;
 }
@@ -47,7 +49,7 @@ interface BuildsPageProps {
 const EXAMPLES = [445, 448, 94, 6, 658, 149];
 const PICKER_ID = 'builds-pokemon';
 
-export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, selection, onChange, onOpenBreeding, onOpenTraining, onOpenUpgrade, lang, t }) => {
+export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, selection, onChange, onOpenBreeding, onOpenTraining, onOpenUpgrade, onOpenHunt, lang, t }) => {
   const trainer: TrainerEntry | undefined = useMemo(
     () => Object.values(trainersData).flat().find((tr) => tr.id === selection.trainerId),
     [trainersData, selection.trainerId],
@@ -152,6 +154,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
         shared={Boolean(selection.shared)}
         onBackToMine={() => onChange({ ...selection, team: loadTeam(), slot: null, guest: undefined, shared: false })}
         onKeepShared={() => onChange({ ...selection, shared: false })}
+        onHunt={() => onOpenHunt(team.map(({ dexId, form }) => ({ dexId, form })))}
         t={t}
       >
         <PokemonPicker
