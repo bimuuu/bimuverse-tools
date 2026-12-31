@@ -85,18 +85,12 @@ export interface Translations {
   filterRarity: string;
   filterGen: string;
   filterBiome: string;
-  filterCondition: string;
   filterType: string;
   filterCategory: string;
-  filterCategoryShort: string;
   allOption: string;
-  allRarities: string;
   rarityLabel: (rarity: string) => string;
-  allGens: string;
   genOption: (gen: number) => string;
   allBiomes: string;
-  allConditions: string;
-  conditionLabel: (condition: string) => string;
   allTypes: string;
   allCategories: string;
   categoryNames: Record<PokemonCategory, string>;
@@ -1782,29 +1776,6 @@ function getThaiRarityLabel(rarity: string): string {
   return RARITY_TH_MAP[normalized] || rarity;
 }
 
-const CONDITION_TH_MAP: Record<string, string> = {
-  dawn: "รุ่งสาง",
-  day: "กลางวัน",
-  dusk: "พลบค่ำ",
-  fishing: "ตกปลา",
-  "fossil / resurrection": "ฟอสซิล / ชุบชีวิต",
-  "height / cave": "ความสูง / ในถ้ำ",
-  night: "กลางคืน",
-  rain: "ฝนตก",
-  storm: "พายุ",
-  structure: "สิ่งก่อสร้าง",
-  underwater: "ใต้น้ำ",
-  "weather clear": "อากาศแจ่มใส",
-};
-
-function getThaiConditionLabel(condition: string): string {
-  const key = String(condition || "")
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/g, " ");
-  return CONDITION_TH_MAP[key] || condition;
-}
-
 const th: Translations = {
   appTitle: "Bimuverse Tools",
   navSpawns: "คลัง",
@@ -1846,18 +1817,12 @@ const th: Translations = {
   filterRarity: "ความหายาก",
   filterGen: "Gen",
   filterBiome: "สถานที่ / ไบโอม",
-  filterCondition: "เงื่อนไข",
   filterType: "ธาตุ",
-  filterCategory: "กลุ่ม / ประเภท",
-  filterCategoryShort: "กลุ่ม",
+  filterCategory: "กลุ่ม",
   allOption: "ทั้งหมด",
-  allRarities: "ทุกความหายาก",
   rarityLabel: getThaiRarityLabel,
-  allGens: "ทุก Gen",
   genOption: (gen) => `Gen ${gen}`,
   allBiomes: "ทุกสถานที่ / ไบโอม",
-  allConditions: "ทุกเงื่อนไข",
-  conditionLabel: getThaiConditionLabel,
   allTypes: "ทุกธาตุ",
   allCategories: "ทุกกลุ่ม",
   categoryNames: {
@@ -4027,18 +3992,12 @@ const en: Translations = {
   filterRarity: "Rarity",
   filterGen: "Gen",
   filterBiome: "Location / Biome",
-  filterCondition: "Condition",
   filterType: "Type",
   filterCategory: "Category",
-  filterCategoryShort: "Category",
   allOption: "All",
-  allRarities: "All Rarities",
   rarityLabel: (rarity) => rarity,
-  allGens: "All Gens",
   genOption: (gen) => `Gen ${gen}`,
   allBiomes: "All Locations / Biomes",
-  allConditions: "All Conditions",
-  conditionLabel: (condition) => condition,
   allTypes: "All Types",
   allCategories: "All Categories",
   categoryNames: {
