@@ -54,14 +54,16 @@ const SHORT_LABEL: Record<PokemonType, string> = {
   fairy: "FAI",
 };
 
-/** A type in its colour with how hard it hits. */
+/** A type with how hard it hits. Only the icon is in colour, so that many side by side stay easy to read. */
 const HitTile: React.FC<{ hit: Hit; big?: boolean; t: Translations }> = ({ hit: [type, times], big, t }) => {
-  const { icon: Icon, solid } = TYPE_LOOKS[type];
+  const { icon: Icon, tile } = TYPE_LOOKS[type];
   return (
-    <li className={`inline-flex items-center gap-1.5 rounded-xl font-extrabold ring-2 ring-inset ${solid} ${big ? "min-h-11 px-3 text-base" : "min-h-9 px-2.5 text-sm"}`}>
-      <Icon aria-hidden className={big ? "h-5 w-5" : "h-4 w-4"} />
+    <li className={`inline-flex items-center gap-2 rounded-xl bg-slate-950/70 p-1 pr-3 font-bold text-white ${big ? "text-base" : "text-sm"}`}>
+      <span aria-hidden className={`flex shrink-0 items-center justify-center rounded-lg text-black ${tile} ${big ? "h-10 w-10" : "h-8 w-8"}`}>
+        <Icon className={big ? "h-6 w-6" : "h-5 w-5"} />
+      </span>
       {t.typeNames[type]}
-      {times && <span className={`rounded-md px-1.5 py-0.5 text-xs text-white ${times === "×4" ? "bg-white !text-red-700" : "bg-slate-950/60"}`}>{times}</span>}
+      {times && <span className={`tabular-nums ${times === "×4" ? "rounded-md bg-red-600 px-1.5 font-extrabold" : "text-slate-300"}`}>{times}</span>}
     </li>
   );
 };
@@ -199,12 +201,18 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({ spawns, onJumpToSp
             >
               <span className="shrink-0 text-sm font-bold text-white">{texts.strong}</span>
               <span className="flex min-w-0 flex-1 flex-wrap gap-1">
-                {strong.length ? strong.map(([type, times]) => (
-                  <span key={type} className={`rounded-md px-1.5 py-0.5 text-xs font-bold ${TYPE_LOOKS[type].solid}`}>
-                    {t.typeNames[type]}
-                    {times === "×4" && " ×4"}
-                  </span>
-                )) : <span className="text-sm text-slate-300">{x.none}</span>}
+                {strong.length ? strong.map(([type, times]) => {
+                  const { icon: Icon, tile } = TYPE_LOOKS[type];
+                  return (
+                    <span key={type} className="inline-flex items-center gap-1 rounded-md bg-slate-800 p-0.5 pr-1.5 text-xs font-bold text-white">
+                      <span aria-hidden className={`flex h-5 w-5 items-center justify-center rounded text-black ${tile}`}>
+                        <Icon className="h-3.5 w-3.5" />
+                      </span>
+                      {t.typeNames[type]}
+                      {times === "×4" && <span className="rounded bg-red-600 px-1">×4</span>}
+                    </span>
+                  );
+                }) : <span className="text-sm text-slate-300">{x.none}</span>}
               </span>
               <ChevronDown aria-hidden className="h-5 w-5 shrink-0 text-sky-300" />
             </button>
@@ -244,7 +252,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({ spawns, onJumpToSp
                       key={type}
                       type="button"
                       onClick={() => onJumpToSpawnType(type)}
-                      className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-white/30 bg-slate-950/50 px-3 text-xs font-semibold text-white hover:border-white/70 hover:bg-slate-950/80 cursor-pointer sm:min-h-9"
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-white/10 px-3 text-xs font-semibold text-white hover:bg-white/20 cursor-pointer sm:min-h-9"
                     >
                       <Compass aria-hidden className="h-4 w-4" />
                       {x.typeOf(t.typeNames[type])}
