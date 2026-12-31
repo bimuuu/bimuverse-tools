@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { createContext, useEffect, useRef, useSyncExternalStore } from 'react';
+import type { PageTab } from '../types';
 
 /**
  * Keeps the address and the Back button in step with the page.
@@ -11,6 +12,10 @@ interface EntryState {
   overlay?: number;
   /** Scroll position when the entry was left. */
   y?: number;
+  /** Cards its list showed. */
+  shown?: { tab: string; count: number };
+  /** Page whose link led here; left out for the menu, the search and shared links. */
+  from?: string;
 }
 
 const WRITE_DELAY_MS = 250;
@@ -20,16 +25,30 @@ let lastY = 0;
 let timer: number | undefined;
 /** Set while a step back that we asked for is on its way. */
 let steppingBack = false;
+/** Set while a page is chosen from the menu or the search. */
+let chosen = false;
+const shownCounts = new Map<string, number>();
+const listeners = new Set<() => void>();
+const notify = () => listeners.forEach((listener) => listener());
 const overlays: { close: () => void }[] = [];
 
 const entry = (): EntryState => ({ depth: 0, ...(window.history.state as Partial<EntryState> | null) });
 const address = () => window.location.pathname + window.location.search;
 
+/** What to keep about a page that is left. */
+function leaving(tab: string, y: number): EntryState {
+  const count = shownCounts.get(tab);
+  return { ...entry(), y, shown: count === undefined ? undefined : { tab, count } };
+}
+
+/** Pages where these are filters, not a window. */
+const NO_DETAIL = ['builds', 'money', 'upgrade'];
+
 /** The page, and what is open on it. Everything else in the address is a filter. */
 function placeOf(url: string) {
   const params = new URL(url, window.location.origin).searchParams;
   const tab = params.get('tab') ?? 'spawns';
-  const detail = tab === 'builds' || tab === 'money' ? '' : (params.get('pokemon') ?? params.get('item') ?? params.get('move') ?? params.get('ability') ?? params.get('site') ?? '');
+  const detail = NO_DETAIL.includes(tab) ? '' : (['pokemon', 'item', 'move', 'ability', 'site', 'biome'].map((name) => params.get(name)).find(Boolean) ?? '');
   return { tab, detail };
 }
 
@@ -42,6 +61,7 @@ function write(kind: 'push' | 'replace', state: EntryState, url: string) {
   } catch {
     // Browsers refuse too many changes in a short time; the next one catches up.
   }
+  notify();
 }
 
 const flush = () => {
@@ -62,19 +82,20 @@ export function syncAddress(url: string): void {
   latest = url;
   const from = placeOf(address());
   const to = placeOf(url);
-  const { depth, overlay } = entry();
+  const { depth, overlay, from: origin } = entry();
   const sameTab = from.tab === to.tab;
+  const cameFrom = sameTab ? origin : chosen ? undefined : from.tab;
   if (sameTab && from.detail === to.detail) {
     // Typing changes the address often, so wait for a pause.
     if (url !== address()) timer = window.setTimeout(flush, WRITE_DELAY_MS);
   } else if (overlay) {
-    write('replace', { depth: sameTab && to.detail ? depth + 1 : 0 }, url);
+    write('replace', { depth: sameTab && to.detail ? depth + 1 : 0, from: cameFrom }, url);
   } else if (sameTab && !to.detail) {
     if (depth) stepBack(depth);
-    else write('replace', { depth: 0 }, url);
+    else write('replace', { depth: 0, from: cameFrom }, url);
   } else {
-    write('replace', { ...entry(), y: lastY }, address());
-    write('push', { depth: sameTab ? depth + 1 : 0 }, url);
+    write('replace', leaving(from.tab, lastY), address());
+    write('push', { depth: sameTab ? depth + 1 : 0, from: cameFrom }, url);
   }
 }
 
@@ -107,13 +128,14 @@ export function listenToHistory(restore: (params: URLSearchParams) => void): () 
     scrollTimer = window.setTimeout(() => {
       if (steppingBack) return;
       flush();
-      write('replace', { ...entry(), y: window.scrollY }, address());
+      write('replace', leaving(placeOf(address()).tab, window.scrollY), address());
     }, WRITE_DELAY_MS);
   };
   const onPop = () => {
     if (steppingBack) {
       steppingBack = false;
       syncAddress(latest);
+      notify();
       return;
     }
     window.clearTimeout(timer);
@@ -130,6 +152,7 @@ export function listenToHistory(restore: (params: URLSearchParams) => void): () 
     }
     latest = address();
     restore(new URLSearchParams(window.location.search));
+    notify();
     if (before.tab !== now.tab || savedY !== undefined) restoreScroll(savedY ?? 0);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -142,6 +165,47 @@ export function listenToHistory(restore: (params: URLSearchParams) => void): () 
     window.removeEventListener('click', onScroll, true);
     window.removeEventListener('popstate', onPop);
   };
+}
+
+/** Call before opening a page from the menu or the search: it gets no way back of its own. */
+export function chooseFreely(): void {
+  chosen = true;
+  window.setTimeout(() => (chosen = false));
+}
+
+/** Cards the list of this page showed when it was left, on the way back to it. */
+export function getShown(tab: PageTab): number | undefined {
+  const { shown } = entry();
+  return shown?.tab === tab ? shown.count : undefined;
+}
+
+export function noteShown(tab: PageTab, count: number): void {
+  shownCounts.set(tab, count);
+}
+
+/** The page a link was followed from, and its name in the words of the button. */
+export const OriginContext = createContext<{ label: string; page: string } | null>(null);
+
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+};
+export const useOrigin = () => useSyncExternalStore(subscribe, () => entry().from) as PageTab | undefined;
+
+/** Pages whose address names the window that is open. */
+const WINDOW_PAGES = ['spawns', 'forms', 'legendary', 'raid', 'drops', 'items', 'places', 'biomes', 'berries', 'moves', 'abilities', 'held', 'ride', 'fossils', 'start'];
+
+/** Whether the window on top is the one in the address of a page that a link opened. */
+export const useWindowFromLink = () =>
+  useSyncExternalStore(subscribe, () => {
+    const { tab, detail } = placeOf(address());
+    return Boolean(entry().from && detail && WINDOW_PAGES.includes(tab) && !entry().overlay);
+  });
+
+/** Back to where the link was, over everything opened since. */
+export function goToOrigin(): void {
+  const { depth, overlay = 0 } = entry();
+  window.history.go(-(depth + 1 + overlay));
 }
 
 /** Render this inside a window that is not in the address, so Back closes it. */

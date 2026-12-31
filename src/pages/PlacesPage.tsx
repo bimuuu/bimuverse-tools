@@ -1,4 +1,4 @@
-import React, { useDeferredValue, useMemo, useState } from 'react';
+import React, { useDeferredValue, useMemo } from 'react';
 import { CircleDot, Crown, Disc3, Gem, HeartPulse, MapPin, Pickaxe, Search, Sparkles, Swords, X, Cherry, Box, type LucideIcon } from 'lucide-react';
 import type { Language, Place, PlaceArea, PlaceWant, Region, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
@@ -6,6 +6,7 @@ import { formatChance } from '../utils/drops';
 import { useFilter } from '../utils/pageFilters';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
 import { PLACE_AREAS, PLACE_WANTS, findPlaces, getPlaceBiomes } from '../utils/places';
+import { useShownCount } from '../utils/shownCount';
 import { usePlaces } from '../utils/pokemonDetails';
 import { ItemIcon } from '../components/items/ItemIcon';
 import { PlaceDetail } from '../components/places/PlaceDetail';
@@ -58,7 +59,7 @@ export const PlacesPage: React.FC<PlacesPageProps> = ({ spawns, selectedId, onSe
   const [query, setQuery] = useFilter('places', 'q');
   const [area, setArea] = useFilter<PlaceArea>('places', 'area', PLACE_AREAS);
   const [want, setWant] = useFilter<PlaceWant>('places', 'want', PLACE_WANTS);
-  const [visible, setVisible] = useState(SHOWN);
+  const [visible, setVisible] = useShownCount('places', SHOWN);
   const text = useDeferredValue(query).trim();
   const list = useMemo(() => (data ? findPlaces(data, { text, area, want }) : []), [data, text, area, want]);
 

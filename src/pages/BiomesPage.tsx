@@ -1,4 +1,4 @@
-import React, { useDeferredValue, useMemo, useState } from 'react';
+import React, { useDeferredValue, useMemo } from 'react';
 import { Search, X } from 'lucide-react';
 import type { Language, PlaceArea, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
@@ -6,6 +6,7 @@ import { findBiomes, findCard, getCardStars } from '../utils/biomes';
 import { findGroup } from '../utils/biomeGroups';
 import { useFilter } from '../utils/pageFilters';
 import { PLACE_AREAS } from '../utils/places';
+import { useShownCount } from '../utils/shownCount';
 import { useBiomes } from '../utils/pokemonDetails';
 import { AreaCard, CardPicture, CardPictures } from '../components/AreaCard';
 import { BigSprite } from '../components/BigSprite';
@@ -45,7 +46,7 @@ export const BiomesPage: React.FC<BiomesPageProps> = ({ spawns, selectedId, onSe
   }, [spawns]);
   const [query, setQuery] = useFilter('biomes', 'q');
   const [area, setArea] = useFilter<PlaceArea>('biomes', 'area', PLACE_AREAS);
-  const [visible, setVisible] = useState(SHOWN);
+  const [visible, setVisible] = useShownCount('biomes', SHOWN);
   const text = useDeferredValue(query).trim();
   const list = useMemo(() => (data ? findBiomes(data, { text, area }) : []), [data, text, area]);
   const group = useMemo(() => (data && text ? findGroup(data, text) : null), [data, text]);

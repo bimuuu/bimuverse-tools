@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useEffect } from "react";
+import React, { useMemo, useState } from "react";
 import { Search, X, RotateCcw, SlidersHorizontal } from "lucide-react";
 import type {
   EvolutionDataset,
@@ -20,6 +20,7 @@ import { SpawnCard } from "../components/spawn/SpawnCard";
 import { PokemonDetailModal } from "../components/pokemon/PokemonDetailModal";
 import { EvolutionModal } from "../components/EvolutionModal";
 import { useFilter } from "../utils/pageFilters";
+import { useShownCount } from "../utils/shownCount";
 import { BackToClose } from "../utils/pageHistory";
 import { FilterToggle } from "../components/FilterToggle";
 import { NoResults, SearchHints } from "../components/search/SearchHints";
@@ -76,23 +77,12 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   const [selectedCategory, setSelectedCategory] = useFilter("spawns", "category", ALL_CATEGORIES);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [detailOnSpecial, setDetailOnSpecial] = useState(false);
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [visibleCount, setVisibleCount] = useShownCount("spawns", PAGE_SIZE, [search, selectedRarity, selectedGen, selectedCondition, selectedType, selectedCategory]);
   const [evoModal, setEvoModal] = useState<{
     root: EvolutionNode;
     currentName: string;
   } | null>(null);
 
-  // Reset pagination when filters change
-  useEffect(() => {
-    setVisibleCount(PAGE_SIZE);
-  }, [
-    search,
-    selectedRarity,
-    selectedGen,
-    selectedCondition,
-    selectedType,
-    selectedCategory,
-  ]);
 
   const rarities = useMemo(() => {
     const set = new Set<string>();

@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ChevronsUp, Dumbbell, Sparkles, type LucideIcon } from 'lucide-react';
+import { ArrowRight, ChevronsUp, Dumbbell, Sparkles, type LucideIcon } from 'lucide-react';
 import type { Language, PokemonType, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { STATS } from '../utils/breeding';
@@ -21,9 +21,8 @@ import { GOAL_LOOKS } from '../components/upgrade/goalLooks';
 
 interface UpgradePageProps {
   spawns: SpawnEntry[];
-  /** Pokémon whose set led here. */
-  setOf: string | null;
-  onBackToSet: () => void;
+  /** The choices come from a set: show the answer first. */
+  fromSet: boolean;
   onOpenDrops: (id: string) => void;
   onOpenTraining: (view?: 'level') => void;
   /** Shows the Pokémon with a Gigantamax form. */
@@ -62,14 +61,14 @@ const Options: React.FC<OptionsProps> = ({ title, options, value, onChange, clas
   </div>
 );
 
-export const UpgradePage: React.FC<UpgradePageProps> = ({ spawns, setOf, onBackToSet, onOpenDrops, onOpenTraining, onOpenGmax, lang, t }) => {
+export const UpgradePage: React.FC<UpgradePageProps> = ({ spawns, fromSet, onOpenDrops, onOpenTraining, onOpenGmax, lang, t }) => {
   const x = t.upgrade;
   const items = useItems();
   const openItem = useContext(OpenItemContext);
   const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId!, s])), [spawns]);
   const planRef = useRef<HTMLDivElement>(null);
   // The choices are made already: go straight to the answer, and show it above them.
-  const [prefilled, setPrefilled] = useState(Boolean(setOf));
+  const [prefilled, setPrefilled] = useState(fromSet);
   useEffect(() => {
     if (prefilled) planRef.current?.scrollIntoView({ block: 'start' });
   }, []);
@@ -260,21 +259,15 @@ export const UpgradePage: React.FC<UpgradePageProps> = ({ spawns, setOf, onBackT
         })}
       </div>
 
-      {(goal || setOf) && (
+      {goal && (
         <div ref={planRef} className="mt-5 flex scroll-mt-36 flex-col gap-4 lg:scroll-mt-24">
-          {setOf && (
-            <button type="button" onClick={onBackToSet} className="inline-flex min-h-12 items-center gap-2 self-start rounded-xl bg-teal-300 px-4 text-left text-sm font-bold text-slate-950 hover:bg-teal-200 cursor-pointer">
-              <ArrowLeft aria-hidden className="h-5 w-5 shrink-0" />
-              {x.backToSet(setOf)}
-            </button>
-          )}
           {prefilled && answer && result()}
-          {goal && goal !== 'dynamax' && (
+          {goal !== 'dynamax' && (
             <Panel raised className="flex flex-col gap-4">
               {choices()}
             </Panel>
           )}
-          {goal && !(prefilled && answer) && result()}
+          {!(prefilled && answer) && result()}
         </div>
       )}
 

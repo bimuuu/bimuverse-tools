@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { Dumbbell } from 'lucide-react';
 import type { BattleData, PokemonDetailForm } from '../../types';
 import type { Translations } from '../../i18n/translations';
@@ -19,23 +19,13 @@ interface MatchSetProps {
   battle: BattleData;
   onUpgrade: (choice: Partial<UpgradeChoice>) => void;
   onTrain: () => void;
-  /** Coming back from the Upgrade page: show this box again. */
-  returning: boolean;
-  onReturned: () => void;
   t: Translations;
 }
 
 const COLUMNS: Record<number, string> = { 3: 'sm:grid-cols-3', 4: 'sm:grid-cols-4', 5: 'sm:grid-cols-5' };
 
 /** For a Pokémon the player already has: what differs from the set, and how to change it. */
-export const MatchSet: React.FC<MatchSetProps> = ({ build, dexId, form, battle, onUpgrade, onTrain, returning, onReturned, t }) => {
-  const boxRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    if (!returning) return;
-    boxRef.current?.scrollIntoView({ block: 'center' });
-    onReturned();
-  }, [returning, onReturned]);
-
+export const MatchSet: React.FC<MatchSetProps> = ({ build, dexId, form, battle, onUpgrade, onTrain, t }) => {
   const nature = NATURES[build.nature.toLowerCase()];
   const wish = form && build.ability && getAbilityWish(form, build.ability.id);
 
@@ -74,7 +64,7 @@ export const MatchSet: React.FC<MatchSetProps> = ({ build, dexId, form, battle, 
   ].filter(Boolean);
 
   return (
-    <section ref={boxRef} className="rounded-2xl border-2 border-emerald-400/50 bg-emerald-500/10 p-3 sm:p-4 lg:col-span-2">
+    <section className="rounded-2xl border-2 border-emerald-400/50 bg-emerald-500/10 p-3 sm:p-4 lg:col-span-2">
       <h3 className="text-base font-extrabold text-white">{t.builds.fixTitle}</h3>
       <p className="mb-3 mt-0.5 text-sm text-slate-200">{t.builds.fixNote}</p>
       <div className={`grid auto-rows-fr grid-cols-2 gap-2 ${COLUMNS[tiles.length]}`}>{tiles}</div>

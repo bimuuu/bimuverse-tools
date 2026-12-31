@@ -1,4 +1,4 @@
-import React, { useDeferredValue, useMemo, useState } from 'react';
+import React, { useDeferredValue, useMemo } from 'react';
 import { CloudSun, Fingerprint, Flame, Gauge, Globe, Heart, HeartPulse, Lock, Search, Shield, ShieldOff, Skull, Swords, TrendingDown, TrendingUp, X, Zap, type LucideIcon } from 'lucide-react';
 import type { AbilityGoal, BreedingSelection, Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
@@ -7,6 +7,7 @@ import { getThaiEffect } from '../utils/battleTerms';
 import { useFilter } from '../utils/pageFilters';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
 import { useAbilities, useBattleData } from '../utils/pokemonDetails';
+import { useShownCount } from '../utils/shownCount';
 import { hasThai, matchPokemon } from '../utils/searchName';
 import { AbilityDetail } from '../components/abilities/AbilityDetail';
 import { Modal } from '../components/Modal';
@@ -54,7 +55,7 @@ export const AbilitiesPage: React.FC<AbilitiesPageProps> = ({ spawns, selectedId
   const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId!, s])), [spawns]);
   const [query, setQuery] = useFilter('abilities', 'q');
   const [goal, setGoal] = useFilter<AbilityGoal>('abilities', 'goal', ABILITY_GOALS);
-  const [visible, setVisible] = useState(SHOWN);
+  const [visible, setVisible] = useShownCount('abilities', SHOWN);
   const text = useDeferredValue(query).trim();
   const filtered = Boolean(query || goal);
 

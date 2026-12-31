@@ -66,6 +66,8 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, onG
     if (e.nativeEvent.isComposing) return;
     const inInput = e.target === inputRef.current;
     if (inInput && e.key === 'Enter') {
+      // The key press would otherwise go on to the close button of the window it opens.
+      e.preventDefault();
       // What was typed last may not be on the screen yet.
       const best = search(index, query.trim()).groups[0]?.entries[0];
       if (!query.trim() || !best) return;

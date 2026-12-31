@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { BarChart3, Gift, Search, Swords, X } from 'lucide-react';
 import type { Language, PokemonType, RaidBoss, RaidSelection, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
@@ -14,6 +14,7 @@ import { RaidBossModal } from '../components/raid/RaidBossModal';
 import { TierPanel } from '../components/raid/TierPanel';
 import { useFilter } from '../utils/pageFilters';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
+import { useShownCount } from '../utils/shownCount';
 import { BackToClose } from '../utils/pageHistory';
 import { ClearButton } from '../components/ClearButton';
 import { LoadError } from '../components/LoadError';
@@ -40,9 +41,8 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange,
   const { tier, type, dexId } = selection;
   const { data, failed, retry } = useRaid();
   const [search, setSearch] = useFilter('raid', 'q');
-  const [visible, setVisible] = useState(PAGE_SIZE);
+  const [visible, setVisible] = useShownCount('raid', PAGE_SIZE, [search, tier, type]);
   const [statsId, setStatsId] = useState<number | null>(null);
-  useEffect(() => setVisible(PAGE_SIZE), [search, tier, type]);
 
   const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId, s])), [spawns]);
   const groups = useMemo(() => {

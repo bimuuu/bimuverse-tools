@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import type { Language, PokemonType, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
@@ -13,6 +13,7 @@ import { ALL_TYPES } from '../utils/typeEffectiveness';
 import { FilterSelect } from '../components/FilterSelect';
 import { SpecialFormCard } from '../components/forms/SpecialFormCard';
 import { PokemonDetailModal } from '../components/pokemon/PokemonDetailModal';
+import { useShownCount } from '../utils/shownCount';
 import { useFilter } from '../utils/pageFilters';
 import { FilterToggle } from '../components/FilterToggle';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
@@ -56,9 +57,8 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
   const [gen, setGen] = useFilter('forms', 'gen', GENERATIONS);
   const [type, setType] = useFilter('forms', 'type', ALL_TYPES);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [visibleCount, setVisibleCount] = useShownCount('forms', PAGE_SIZE, [search, kind, gen, type]);
 
-  useEffect(() => setVisibleCount(PAGE_SIZE), [search, kind, gen, type]);
 
   const all = useMemo(() => spawns.map((pokemon) => ({ pokemon, special: getSpecialForms(pokemon.dexId) })), [spawns]);
 

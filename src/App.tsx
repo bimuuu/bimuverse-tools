@@ -50,13 +50,14 @@ import {
   AboutPage,
 } from "./pages/lazyPages";
 import { FiltersContext, readFilters, writeFilters, type PageFilters } from "./utils/pageFilters";
-import { listenToHistory, syncAddress } from "./utils/pageHistory";
+import { chooseFreely, listenToHistory, OriginContext, syncAddress, useOrigin } from "./utils/pageHistory";
 import { finishWelcome, isWelcomePending, tickStarter, type WelcomeAnswer } from "./utils/welcome";
 import type { StartPart, StartStep } from "./utils/start";
 import { REGION_TRAINERS } from "./utils/resume";
 import { ResumeCard } from "./components/welcome/ResumeCard";
 import { WelcomeCard } from "./components/welcome/WelcomeCard";
 import { getPageLabels } from "./utils/pages";
+import { BackToOrigin } from "./components/BackToOrigin";
 import { ScrollTopButton } from "./components/ScrollTopButton";
 import { readMoney, writeMoney } from "./utils/money";
 import { toUpgradeFilters } from "./utils/upgrade";
@@ -192,13 +193,8 @@ const App: React.FC = () => {
     if (!builds.shared) saveTeam(builds.team);
   }, [builds.team, builds.shared]);
 
-  // The set that led to the Upgrade page, for the way back.
-  const [upgradeOf, setUpgradeOf] = useState<string | null>(null);
-  const [backToSet, setBackToSet] = useState(false);
-  const handleBackAtSet = useCallback(() => setBackToSet(false), []);
-  useEffect(() => {
-    if (activeTab === "builds") setUpgradeOf(null);
-  }, [activeTab]);
+  // The choices on the Upgrade page come from a set.
+  const [upgradeFromSet, setUpgradeFromSet] = useState(false);
 
   const [drops, setDrops] = useState(() => readDrops(initial));
 
@@ -560,6 +556,13 @@ const App: React.FC = () => {
     window.scrollTo({ top: 0 });
   };
 
+  /** From the menu, not from a link on a page. */
+  const handleChoosePage = (tab: PageTab) => {
+    chooseFreely();
+    setUpgradeFromSet(false);
+    handleOpenPage(tab);
+  };
+
   const [searching, setSearching] = useState(false);
 
   const handleOpenStart = (part: StartPart) => {
@@ -580,6 +583,7 @@ const App: React.FC = () => {
     setWelcome(false);
   };
   const handleWelcomeAnswer = (answer: WelcomeAnswer) => {
+    chooseFreely();
     closeWelcome();
     if (answer === "choose" || answer === "chosen") {
       if (answer === "chosen") tickStarter();
@@ -635,7 +639,18 @@ const App: React.FC = () => {
     handleJumpToPokemon(name);
   };
 
+  const handleSearchChoice = (entry: SearchEntry, tab: PageTab) => {
+    chooseFreely();
+    setUpgradeFromSet(false);
+    handleSearchOpen(entry, tab);
+  };
+
   const t = translations[lang];
+  const originTab = useOrigin();
+  const origin = useMemo(() => {
+    const page = originTab && getPageLabels(t)[originTab];
+    return page ? { page, label: t.backToPage(page) } : null;
+  }, [originTab, t]);
   useEffect(() => {
     document.title = `${getPageLabels(t)[activeTab]} · ${t.appTitle}`;
   }, [t, activeTab]);
@@ -644,7 +659,7 @@ const App: React.FC = () => {
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
       <Header
         activeTab={activeTab}
-        onTabChange={handleOpenPage}
+        onTabChange={handleChoosePage}
         lang={lang}
         onLangChange={setLang}
         onSearch={() => setSearching(true)}
@@ -663,7 +678,9 @@ const App: React.FC = () => {
       <OpenBiomeContext.Provider value={handleOpenBiome}>
       <OpenBiomeGroupContext.Provider value={handleOpenBiomeGroup}>
       <OpenEntryContext.Provider value={handleSearchOpen}>
+      <OriginContext.Provider value={origin}>
       <main className="flex-1 pb-12">
+        <BackToOrigin tab={activeTab} />
         {welcome && activeTab === "spawns" && (
           <WelcomeCard
             onAnswer={handleWelcomeAnswer}
@@ -741,13 +758,11 @@ const App: React.FC = () => {
               setTraining({ plan, dexId });
               handleOpenPage("training");
             }}
-            onOpenUpgrade={(choice, pokemon) => {
-              setUpgradeOf(pokemon);
+            onOpenUpgrade={(choice) => {
+              setUpgradeFromSet(true);
               setFilters((all) => ({ ...all, upgrade: toUpgradeFilters(choice) }));
               handleOpenPage("upgrade");
             }}
-            returning={backToSet}
-            onReturned={handleBackAtSet}
             lang={lang}
             t={t}
           />
@@ -869,11 +884,7 @@ const App: React.FC = () => {
           <RidePage selectedDexId={rideId} onSelect={setRideId} onOpenSpawn={handleJumpToPokemon} lang={lang} t={t} />
         ) : activeTab === "upgrade" ? (
           <UpgradePage
-            setOf={upgradeOf}
-            onBackToSet={() => {
-              setBackToSet(true);
-              handleOpenPage("builds");
-            }}
+            fromSet={upgradeFromSet}
             onOpenDrops={(item) => {
               setDrops({ view: "items", item });
               handleOpenPage("drops");
@@ -1002,6 +1013,7 @@ const App: React.FC = () => {
         )}
         </PageBoundary>
       </main>
+      </OriginContext.Provider>
       </OpenEntryContext.Provider>
       </OpenBiomeGroupContext.Provider>
       </OpenBiomeContext.Provider>
@@ -1016,7 +1028,7 @@ const App: React.FC = () => {
       {searching && (
         <PageBoundary t={t}>
           <Suspense fallback={null}>
-            <SearchDialog onClose={() => setSearching(false)} onOpen={handleSearchOpen} onGuide={handleOpenGuide} lang={lang} t={t} />
+            <SearchDialog onClose={() => setSearching(false)} onOpen={handleSearchChoice} onGuide={handleOpenGuide} lang={lang} t={t} />
           </Suspense>
         </PageBoundary>
       )}

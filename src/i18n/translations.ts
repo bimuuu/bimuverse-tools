@@ -102,6 +102,8 @@ export interface Translations {
   /** Button that shows the filters on phones. */
   filtersButton: string;
   backToTop: string;
+  /** Way back after a link. */
+  backToPage: (page: string) => string;
   resultsCount: (shown: number, total: number) => string;
   noResults: string;
   noResultsHint: string;
@@ -571,8 +573,6 @@ export interface Translations {
     notes: string[];
   };
   upgrade: {
-    /** Back to the Builds page. */
-    backToSet: (pokemon: string) => string;
     title: string;
     subtitle: string;
     goalsTitle: string;
@@ -1706,6 +1706,7 @@ const th: Translations = {
   activeFilters: "ตัวกรองที่ใช้อยู่",
   filtersButton: "ตัวกรอง",
   backToTop: "กลับขึ้นบน",
+  backToPage: (page) => `กลับไปหน้า${/^[A-Z]/.test(page) ? " " : ""}${page}`,
   resultsCount: (shown, total) => `แสดง ${shown} จาก ${total} รายการ`,
   noResults: "ไม่พบโปเกม่อนที่ตรงกับตัวกรอง",
   noResultsHint: "ลองปรับคำค้นหาหรือล้างตัวกรองบางรายการ",
@@ -2299,7 +2300,6 @@ const th: Translations = {
     ],
   },
   upgrade: {
-    backToSet: (pokemon) => `กลับไปที่เซ็ตของ ${pokemon}`,
     title: "อัปเกรดโปเกม่อน",
     subtitle: "ปรับตัวที่มีอยู่ให้เก่งขึ้น ดูว่าต้องใช้อะไร กี่ชิ้น และหาจากไหน",
     goalsTitle: "อยากแก้อะไร?",
@@ -3683,6 +3683,7 @@ const en: Translations = {
   activeFilters: "Active Filters",
   filtersButton: "Filters",
   backToTop: "Back to top",
+  backToPage: (page) => `Back to ${page}`,
   resultsCount: (shown, total) => `Showing ${shown} of ${total} Pokémon`,
   noResults: "No Pokémon match your filters",
   noResultsHint: "Try adjusting your search or clearing some filters",
@@ -4270,7 +4271,6 @@ const en: Translations = {
     ],
   },
   upgrade: {
-    backToSet: (pokemon) => `Back to the set of ${pokemon}`,
     title: "Upgrade a Pokémon",
     subtitle: "Improve one you already have: what to use, how many, and where to get it",
     goalsTitle: "What do you want to change?",

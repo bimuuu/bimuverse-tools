@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
+import { BackFromWindow } from './BackToOrigin';
 
 interface ModalProps {
   label: string;
@@ -51,6 +52,7 @@ export const Modal: React.FC<ModalProps> = ({ label, closeLabel, onClose, childr
             <X className="h-4 w-4" />
           </button>
         </div>
+        <BackFromWindow />
         {children}
       </div>
     </dialog>

@@ -8,6 +8,7 @@ import { useFilter } from '../utils/pageFilters';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
 import { useBattleData, useMoves } from '../utils/pokemonDetails';
 import { hasThai, matchPokemon } from '../utils/searchName';
+import { useShownCount } from '../utils/shownCount';
 import { ALL_TYPES } from '../utils/typeEffectiveness';
 import { TYPE_LOOKS } from '../components/cardLooks';
 import { FilterToggle } from '../components/FilterToggle';
@@ -87,7 +88,7 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
   const [order, setOrder] = useFilter<MoveOrder>('moves', 'priority', MOVE_ORDERS);
   const [sort, setSort] = useFilter<MoveSort>('moves', 'sort', MOVE_SORTS);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [visible, setVisible] = useState(SHOWN);
+  const [visible, setVisible] = useShownCount('moves', SHOWN);
   const text = useDeferredValue(query).trim();
   const filtered = Boolean(query || goal || type || category || order);
 

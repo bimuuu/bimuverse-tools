@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Box, Cherry, Package, Search, Sparkles, Tractor, X, type LucideIcon } from 'lucide-react';
 import type { Language, PokemonType, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
@@ -25,6 +25,7 @@ import { PokemonDetailModal } from '../components/pokemon/PokemonDetailModal';
 import { ItemIcon } from '../components/items/ItemIcon';
 import { useFilter } from '../utils/pageFilters';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
+import { useShownCount } from '../utils/shownCount';
 import { BackToClose } from '../utils/pageHistory';
 import { ClearButton } from '../components/ClearButton';
 import { LoadError } from '../components/LoadError';
@@ -81,9 +82,8 @@ export const DropsPage: React.FC<DropsPageProps> = ({
   const [search, setSearch] = useFilter('drops', 'q');
   const [group, setGroup] = useFilter('drops', 'group', DROP_GROUPS);
   const [way, setWay] = useFilter('drops', 'way', DROP_WAYS);
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [visibleCount, setVisibleCount] = useShownCount('drops', PAGE_SIZE, [search, group, way]);
   const [opened, setOpened] = useState<DropSource | null>(null);
-  useEffect(() => setVisibleCount(PAGE_SIZE), [search, group, way]);
 
   const items = useMemo(() => (data ? getDropItems(data, spawns) : []), [data, spawns]);
   const [results, everywhere] = useMemo(() => {

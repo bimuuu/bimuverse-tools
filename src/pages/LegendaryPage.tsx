@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { BarChart3, MapPin, Package, Repeat, Route, Search, X } from 'lucide-react';
 import type { Language, LegendaryRegion, LegendaryWay, PokemonType, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
@@ -11,6 +11,7 @@ import { PokemonCard } from '../components/pokemon/PokemonCard';
 import { PokemonDetailModal } from '../components/pokemon/PokemonDetailModal';
 import { useFilter } from '../utils/pageFilters';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
+import { useShownCount } from '../utils/shownCount';
 import { BackToClose } from '../utils/pageHistory';
 import { ClearButton } from '../components/ClearButton';
 import { LoadError } from '../components/LoadError';
@@ -39,8 +40,7 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
   const [search, setSearch] = useFilter('legendary', 'q');
   const [way, setWay] = useFilter('legendary', 'way', LEGENDARY_WAYS);
   const [region, setRegion] = useFilter('legendary', 'region', LEGENDARY_REGIONS);
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-  useEffect(() => setVisibleCount(PAGE_SIZE), [search, way, region]);
+  const [visibleCount, setVisibleCount] = useShownCount('legendary', PAGE_SIZE, [search, way, region]);
   const [statsId, setStatsId] = useState<number | null>(null);
 
   const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId, s])), [spawns]);

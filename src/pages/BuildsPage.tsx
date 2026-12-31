@@ -38,10 +38,7 @@ interface BuildsPageProps {
   onChange: (selection: BuildsSelection) => void;
   onOpenBreeding: (selection: BreedingSelection) => void;
   onOpenTraining: (evs: Partial<BaseStats>, dexId: number) => void;
-  onOpenUpgrade: (choice: Partial<UpgradeChoice>, pokemon: string) => void;
-  /** Back from the Upgrade page. */
-  returning: boolean;
-  onReturned: () => void;
+  onOpenUpgrade: (choice: Partial<UpgradeChoice>) => void;
   lang: Language;
   t: Translations;
 }
@@ -68,7 +65,7 @@ interface Evaluated {
   chosen: BuildOption | undefined;
 }
 
-export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, selection, onChange, onOpenBreeding, onOpenTraining, onOpenUpgrade, returning, onReturned, lang, t }) => {
+export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, selection, onChange, onOpenBreeding, onOpenTraining, onOpenUpgrade, lang, t }) => {
   const trainer: TrainerEntry | undefined = useMemo(
     () => Object.values(trainersData).flat().find((tr) => tr.id === selection.trainerId),
     [trainersData, selection.trainerId],
@@ -288,8 +285,6 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
             onOpenBreeding={onOpenBreeding}
             onOpenTraining={onOpenTraining}
             onOpenUpgrade={onOpenUpgrade}
-            returning={returning}
-            onReturned={onReturned}
             onFormChange={(form) => updateShown({ form, set: undefined })}
             onSetChange={(set) => updateShown({ set })}
             level={level}
@@ -384,10 +379,7 @@ interface BuildResultProps {
   evaluated: Evaluated;
   onOpenBreeding: (selection: BreedingSelection) => void;
   onOpenTraining: (evs: Partial<BaseStats>, dexId: number) => void;
-  onOpenUpgrade: (choice: Partial<UpgradeChoice>, pokemon: string) => void;
-  /** Back from the Upgrade page. */
-  returning: boolean;
-  onReturned: () => void;
+  onOpenUpgrade: (choice: Partial<UpgradeChoice>) => void;
   onFormChange: (form: string | undefined) => void;
   onSetChange: (index: number) => void;
   level: number;
@@ -406,8 +398,6 @@ const BuildResult: React.FC<BuildResultProps> = ({
   onOpenBreeding,
   onOpenTraining,
   onOpenUpgrade,
-  returning,
-  onReturned,
   onFormChange,
   onSetChange,
   level,
@@ -602,10 +592,8 @@ const BuildResult: React.FC<BuildResultProps> = ({
                   dexId={pokemon.dexId!}
                   form={transform ? null : variant}
                   battle={battle}
-                  onUpgrade={(choice) => onOpenUpgrade(choice, pokemon.name)}
+                  onUpgrade={onOpenUpgrade}
                   onTrain={() => onOpenTraining(current.build.evs, pokemon.dexId!)}
-                  returning={returning}
-                  onReturned={onReturned}
                   t={t}
                 />
               </BuildCard>

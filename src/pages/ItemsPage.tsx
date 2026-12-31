@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { Coins, Search, X } from 'lucide-react';
 import type { ItemGroup, Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
@@ -9,6 +9,7 @@ import { ItemIcon } from '../components/items/ItemIcon';
 import { ItemModal } from '../components/items/ItemModal';
 import { getWayLine, placeName, type WayTexts } from '../components/items/WayDetails';
 import { formatMoney } from '../utils/money';
+import { useShownCount } from '../utils/shownCount';
 import { useFilter } from '../utils/pageFilters';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
 import { AreaCard } from '../components/AreaCard';
@@ -39,8 +40,7 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
   const [search, setSearch] = useFilter('items', 'q');
   const [group, setGroup] = useFilter('items', 'group', ITEM_GROUPS);
   const [buy, setBuy] = useFilter('items', 'buy', ['1']);
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-  useEffect(() => setVisibleCount(PAGE_SIZE), [search, group, buy]);
+  const [visibleCount, setVisibleCount] = useShownCount('items', PAGE_SIZE, [search, group, buy]);
 
   const results = useMemo(() => (data ? searchItems(data, group, search).filter(({ item }) => !buy || item.shops) : []), [data, group, search, buy]);
   const byDex = useMemo(() => {

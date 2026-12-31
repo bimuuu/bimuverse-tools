@@ -1,10 +1,11 @@
-import React, { useDeferredValue, useMemo, useState } from 'react';
+import React, { useDeferredValue, useMemo } from 'react';
 import { Gauge, Leaf, Search, Users, X, type LucideIcon } from 'lucide-react';
 import type { Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { useFilter } from '../utils/pageFilters';
 import { useRide } from '../utils/pokemonDetails';
 import { getRarityRank, getRideRows, getSortSpeed, isEasy, readWays, RIDE_WAYS, toggleWay, WAY_CHOICES } from '../utils/ride';
+import { useShownCount } from '../utils/shownCount';
 import { hasThai, matchPokemon } from '../utils/searchName';
 import { ClearButton } from '../components/ClearButton';
 import { LoadError } from '../components/LoadError';
@@ -39,7 +40,7 @@ export const RidePage: React.FC<RidePageProps> = ({ spawns, selectedDexId, onSel
   const [easy, setEasy] = useFilter('ride', 'easy', ['1']);
   const [group, setGroup] = useFilter('ride', 'group', ['1']);
   const [sort, setSort] = useFilter('ride', 'sort', ['fast']);
-  const [visible, setVisible] = useState(SHOWN);
+  const [visible, setVisible] = useShownCount('ride', SHOWN);
   const text = useDeferredValue(query).trim();
   const wanted = useMemo(() => readWays(way), [way]);
   const chosen = Boolean(way || easy || group);

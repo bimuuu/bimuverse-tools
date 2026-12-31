@@ -1,4 +1,4 @@
-import React, { useDeferredValue, useMemo, useState } from 'react';
+import React, { useDeferredValue, useMemo } from 'react';
 import { ArrowRight, Ban, Cherry, CloudSun, Coins, Gauge, Heart, Search, Shield, ShieldCheck, Swords, TrendingUp, X, Zap, type LucideIcon } from 'lucide-react';
 import type { HeldCard, HeldGoal, Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
@@ -6,6 +6,7 @@ import { countUsers, findHeld, HELD_GOALS, matchHeld, shortId } from '../utils/h
 import { getItemWays } from '../utils/itemFinder';
 import { formatMoney } from '../utils/money';
 import { useFilter } from '../utils/pageFilters';
+import { useShownCount } from '../utils/shownCount';
 import { useHeld, useItems } from '../utils/pokemonDetails';
 import { AreaCard } from '../components/AreaCard';
 import { TYPE_LOOKS, type CardLook } from '../components/cardLooks';
@@ -54,7 +55,7 @@ export const HeldItemsPage: React.FC<HeldItemsPageProps> = ({ spawns, selectedId
   const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId!, s])), [spawns]);
   const [query, setQuery] = useFilter('held', 'q');
   const [goal, setGoal] = useFilter<HeldGoal>('held', 'goal', HELD_GOALS);
-  const [visible, setVisible] = useState(SHOWN);
+  const [visible, setVisible] = useShownCount('held', SHOWN);
   const text = useDeferredValue(query).trim();
 
   const found = useMemo(() => {
