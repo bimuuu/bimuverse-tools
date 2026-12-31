@@ -1,6 +1,6 @@
 import React, { useContext, useState } from 'react';
-import { Utensils, Wand2, Route, Star, Target } from 'lucide-react';
-import { OpenCatchingContext } from '../../utils/openItem';
+import { ChevronRight, Utensils, Wand2, Route, Star, Target } from 'lucide-react';
+import { OpenAbilityContext, OpenCatchingContext } from '../../utils/openItem';
 import type {
   BaseStats,
   BattleData,
@@ -81,8 +81,9 @@ const AbilityRow: React.FC<{
   t: Translations;
 }> = ({ id, hidden, battleData, lang, t }) => {
   const info = battleData?.abilities[id];
+  const openAbility = useContext(OpenAbilityContext);
   return (
-    <div className="rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-2">
+    <button type="button" onClick={() => openAbility(id)} className="rounded-xl border border-slate-700/70 bg-slate-950/50 px-3 py-2 text-left hover:border-orange-300/70 hover:bg-slate-800/60 cursor-pointer">
       <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-sky-200">
         {info?.name ?? formatBattleTermName('ability', id)}
         {hidden && (
@@ -90,11 +91,12 @@ const AbilityRow: React.FC<{
             {t.hiddenAbility}
           </span>
         )}
+        <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-slate-400" />
       </div>
       <p className="mt-0.5 text-xs leading-relaxed text-slate-400">
         {(lang === 'th' && getThaiEffect('ability', id)) || info?.desc}
       </p>
-    </div>
+    </button>
   );
 };
 

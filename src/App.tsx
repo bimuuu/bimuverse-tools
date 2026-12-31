@@ -38,6 +38,7 @@ import {
   BerriesPage,
   MoneyPage,
   MovesPage,
+  AbilitiesPage,
   AboutPage,
 } from "./pages/lazyPages";
 import { FiltersContext, readFilters, writeFilters, type PageFilters } from "./utils/pageFilters";
@@ -45,7 +46,7 @@ import { listenToHistory, syncAddress } from "./utils/pageHistory";
 import { getPageLabels } from "./utils/pages";
 import { ScrollTopButton } from "./components/ScrollTopButton";
 import { readMoney, writeMoney } from "./utils/money";
-import { OpenBerryContext, OpenCatchingContext, OpenItemContext, OpenMoveContext } from "./utils/openItem";
+import { OpenAbilityContext, OpenBerryContext, OpenCatchingContext, OpenItemContext, OpenMoveContext } from "./utils/openItem";
 import {
   readJourney,
   saveJourney,
@@ -68,7 +69,7 @@ import {
 const loadSearch = () => import("./components/search/SearchDialog");
 const SearchDialog = lazy(() => loadSearch().then((m) => ({ default: m.SearchDialog })));
 
-const TABS: PageTab[] = ["spawns", "forms", "legendary", "shiny", "breeding", "evolution", "catching", "fishing", "journey", "builds", "moves", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "berries", "money", "about"];
+const TABS: PageTab[] = ["spawns", "forms", "legendary", "shiny", "breeding", "evolution", "catching", "fishing", "journey", "builds", "moves", "abilities", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "berries", "money", "about"];
 
 const readTab = (params: URLSearchParams): PageTab =>
   TABS.find((tab) => tab === params.get("tab")) ?? "spawns";
@@ -171,6 +172,9 @@ const App: React.FC = () => {
   // Move whose window is open on the moves page
   const [moveId, setMoveId] = useState(() => initial.get("move"));
 
+  // Ability whose window is open on the abilities page
+  const [abilityId, setAbilityId] = useState(() => initial.get("ability"));
+
   const [money, setMoney] = useState<MoneySelection>(() =>
     readMoney(initial),
   );
@@ -209,6 +213,7 @@ const App: React.FC = () => {
         if (tab === "items") setItemId(readItem(params));
         if (tab === "berries") setBerryId(readBerry(params));
         if (tab === "moves") setMoveId(params.get("move"));
+        if (tab === "abilities") setAbilityId(params.get("ability"));
         if (tab === "training") setTraining(readTraining(params));
         if (tab === "money") setMoney(readMoney(params));
         if (tab === "food") setFood(readFood(params));
@@ -269,6 +274,9 @@ const App: React.FC = () => {
     if (activeTab === "moves" && moveId) {
       params.set("move", moveId);
     }
+    if (activeTab === "abilities" && abilityId) {
+      params.set("ability", abilityId);
+    }
     if (activeTab === "training") {
       writeTraining(params, training);
     }
@@ -285,7 +293,7 @@ const App: React.FC = () => {
       params.set("trainer", trainerId);
     }
     syncAddress(`${window.location.pathname}?${params.toString()}`);
-  }, [activeTab, filters, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, fishing, journey, raid, builds, drops, food, itemId, berryId, moveId, money, training, trainerId]);
+  }, [activeTab, filters, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, fishing, journey, raid, builds, drops, food, itemId, berryId, moveId, abilityId, money, training, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setFilters((all) => ({ ...all, spawns: { type } }));
@@ -385,6 +393,20 @@ const App: React.FC = () => {
     window.scrollTo({ top: 0 });
   };
 
+  const handleOpenAbility = (id: string) => {
+    closeDetails();
+    setAbilityId(id);
+    setActiveTab("abilities");
+    window.scrollTo({ top: 0 });
+  };
+
+  const handleOpenForms = (dexId: number) => {
+    closeDetails();
+    setFormsDexId(dexId);
+    setActiveTab("forms");
+    window.scrollTo({ top: 0 });
+  };
+
   const handleFindFood = (dexId: number, form?: string) => {
     closeDetails();
     setFood({ dexId, form });
@@ -413,6 +435,7 @@ const App: React.FC = () => {
     if (entry.kind === "page") return handleOpenPage(tab);
     if (entry.kind === "item") return entry.berry ? handleOpenBerry(entry.id) : handleOpenItem(entry.id);
     if (entry.kind === "move") return handleOpenMove(entry.id);
+    if (entry.kind === "ability") return handleOpenAbility(entry.id);
     if (entry.kind === "trainer") {
       setTrainerId(entry.id);
       return handleOpenPage(tab);
@@ -467,6 +490,7 @@ const App: React.FC = () => {
       <OpenBerryContext.Provider value={handleOpenBerry}>
       <OpenCatchingContext.Provider value={handleOpenCatching}>
       <OpenMoveContext.Provider value={handleOpenMove}>
+      <OpenAbilityContext.Provider value={handleOpenAbility}>
       <main className="flex-1 pb-12">
         <PageBoundary key={activeTab} t={t}>
         {activeTab === "spawns" ? (
@@ -643,6 +667,18 @@ const App: React.FC = () => {
             lang={lang}
             t={t}
           />
+        ) : activeTab === "abilities" ? (
+          <AbilitiesPage
+            selectedId={abilityId}
+            onSelect={setAbilityId}
+            onOpenSpawn={handleJumpToPokemon}
+            onOpenBuilds={handleBuildPokemon}
+            onOpenBreeding={handleOpenBreeding}
+            onOpenRaid={handleOpenRaid}
+            onOpenForms={handleOpenForms}
+            lang={lang}
+            t={t}
+          />
         ) : activeTab === "journey" ? (
           <JourneyPage
             selection={journey}
@@ -693,6 +729,7 @@ const App: React.FC = () => {
         )}
         </PageBoundary>
       </main>
+      </OpenAbilityContext.Provider>
       </OpenMoveContext.Provider>
       </OpenCatchingContext.Provider>
       </OpenBerryContext.Provider>

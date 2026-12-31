@@ -4,6 +4,7 @@ import type { CatchTipId } from "../utils/catching";
 import type { SearchKind, BaseStats, BallNeed, BerryUse, CatchCondition, CatchHp, CatchStatus, DropsData, DropTableEntry, MoneyCalc, MoneyView } from "../types";
 import type { BaitGroup, Water } from "../utils/fishing";
 import type { LearnBy, MoveOrder } from "../utils/moves";
+import type { AbilitySlot, AbilityWayId, WorldEffect } from "../utils/abilities";
 import type { FishingView } from "../types";
 import type { SellGroup } from "../utils/money";
 import type { MoneyStage, MoneyUnit } from "../utils/money";
@@ -18,7 +19,7 @@ import type {
   EvolutionNeed,
   EvolutionSelection,
   Language,
-  MoveCategory, MoveGoal,
+  AbilityGoal, MoveCategory, MoveGoal,
   MoveLearned,
   ItemSource,
   LegendaryRegion,
@@ -46,6 +47,7 @@ export interface Translations {
   navGroups: Record<NavGroup, string>;
   navBuilds: string;
   navMoves: string;
+  navAbilities: string;
   navTraining: string;
   navDrops: string;
   navBerries: string;
@@ -412,6 +414,7 @@ export interface Translations {
     kinds: Record<SearchKind, string>;
     /** Under the name of a move. */
     moveNote: string;
+    abilityNote: string;
     fishWater: string;
     fishBait: string;
     actions: Record<"legendary" | "spawns" | "catching" | "fishing" | "builds" | "evolution" | "drops" | "shiny", string>;
@@ -419,6 +422,39 @@ export interface Translations {
     found: (count: number) => string;
     close: (text: string) => string;
     none: (text: string) => string;
+  };
+  abilitiesPage: {
+    title: string;
+    subtitle: string;
+    searchPlaceholder: string;
+    goalsTitle: string;
+    goals: Record<AbilityGoal, string>;
+    count: (count: number) => string;
+    none: string;
+    slots: Record<AbilitySlot, string>;
+    slotLabel: string;
+    worldBadge: string;
+    worldTitle: string;
+    world: Record<WorldEffect, string>;
+    whoTitle: (count: number) => string;
+    whoHint: string;
+    ways: Record<AbilityWayId, string>;
+    how: {
+      always: (name: string) => string;
+      share: (name: string, other: string) => string;
+      capsule: string;
+      meal: (name: string, sauces: number, each: number, blocks: number) => string;
+      evolve: (name: string) => string;
+      patch: string;
+      raid: string;
+      breed: (without: number) => string;
+      fish: string;
+      formItem: (item: string) => string;
+      formMove: (move: string) => string;
+      form: string;
+    };
+    links: Record<"capsule" | "meal" | "patch" | "raid" | "breed" | "fish" | "form", string>;
+    notes: string[];
   };
   movesPage: {
     title: string;
@@ -1277,6 +1313,7 @@ const th: Translations = {
   navGroups: { pokemon: "โปเกม่อน", battle: "ต่อสู้", items: "หาของ" },
   navBuilds: "จัดเซ็ต",
   navMoves: "ท่า",
+  navAbilities: "อบิลิตี้",
   navTraining: "ฝึก EV",
   navDrops: "ของดรอป",
   navBerries: "เบอร์รี่",
@@ -1703,7 +1740,7 @@ const th: Translations = {
   search: {
     button: "ค้นหา",
     title: "ค้นหาทั้งเว็บ",
-    placeholder: "โปเกม่อน ท่า ไอเทม เทรนเนอร์",
+    placeholder: "โปเกม่อน ท่า อบิลิตี้ ไอเทม",
     recent: "เพิ่งเปิดดู",
     clearRecent: "ล้างรายการ",
     goalsTitle: "อยากทำอะไร",
@@ -1718,8 +1755,9 @@ const th: Translations = {
       journey: "ดูว่าต้องไปไหนต่อ",
       shiny: "หาตัว Shiny",
     },
-    kinds: { pokemon: "โปเกม่อน", move: "ท่า", item: "ไอเทม", trainer: "เทรนเนอร์", fishing: "ตกปลา", page: "หน้าในเว็บ" },
+    kinds: { pokemon: "โปเกม่อน", move: "ท่า", ability: "อบิลิตี้", item: "ไอเทม", trainer: "เทรนเนอร์", fishing: "ตกปลา", page: "หน้าในเว็บ" },
     moveNote: "ตัวที่เรียนได้และวิธีสอน",
+    abilityNote: "ตัวที่มีและวิธีได้",
     fishWater: "ดูว่าตกอะไรได้",
     fishBait: "เหยื่อที่ช่วยเรื่องนี้",
     actions: {
@@ -1736,6 +1774,49 @@ const th: Translations = {
     found: (count) => `พบ ${count} รายการ`,
     close: (text) => `ไม่มีชื่อ "${text}" ที่ใกล้เคียงคือ`,
     none: (text) => `ไม่พบ "${text}" ลองเลือกดูจากหน้าเหล่านี้`,
+  },
+  abilitiesPage: {
+    title: "ค้นหาอบิลิตี้",
+    subtitle: "เลือกอบิลิตี้ที่อยากได้ แล้วดูว่าตัวไหนมี และทำอย่างไรถึงจะได้",
+    searchPlaceholder: "ชื่ออบิลิตี้ ไทยหรืออังกฤษ",
+    goalsTitle: "อยากได้อบิลิตี้แบบไหน",
+    goals: { field: "เรียกอากาศหรือสนาม", immune: "กันธาตุ", power: "เพิ่มความแรงของท่า", raise: "เพิ่มค่าพลัง", lower: "ลดพลังศัตรู", speed: "เพิ่มความเร็ว", first: "ออกท่าก่อน", bulk: "ลดความเสียหาย", heal: "ฟื้นเลือด", cure: "กันสถานะ", inflict: "ทำให้ติดสถานะ", trap: "กันศัตรูหนี" },
+    count: (count) => `${count} อบิลิตี้`,
+    none: "ไม่พบอบิลิตี้ที่ตรงกับที่เลือก ลองล้างตัวกรอง",
+    slots: { normal: "ปกติ", hidden: "ซ่อน", special: "ร่างพิเศษ" },
+    slotLabel: "ชนิดของอบิลิตี้",
+    worldBadge: "มีผลนอกการต่อสู้",
+    worldTitle: "ผลนอกการต่อสู้",
+    world: {
+      levitate: "ตกจากที่สูงช้าลง แรงโน้มถ่วงเหลือครึ่งเดียว",
+      lightningrod: "ล่อฟ้าผ่ามาหาตัวเอง และได้บัฟ Strength II นาน 1 นาทีเมื่อโดนฟ้าผ่า",
+      voltabsorb: "ฟื้นเลือดทันทีเมื่อโดนฟ้าผ่า",
+      motordrive: "ได้บัฟ Speed II นาน 1 นาทีเมื่อโดนฟ้าผ่า",
+    },
+    whoTitle: (count) => `ตัวที่มี ${count} ตัว`,
+    whoHint: "กดที่ตัวเพื่อดูวิธีได้",
+    ways: { always: "มีอยู่แล้ว", share: "จับตัวที่มี", capsule: "ใช้ Ability Capsule", meal: "กินอาหารก่อนออกหา", patch: "ใช้ Ability Patch", raid: "จับจาก Raid Den", breed: "ผสมพันธุ์", fish: "ตกปลาด้วย Enigma Berry", form: "เปลี่ยนร่าง" },
+    how: {
+      always: (name) => `${name} ทุกตัวมีอบิลิตี้นี้ ยกเว้นตัวที่ได้อบิลิตี้ซ่อน`,
+      share: (name, other) => `${name} แต่ละตัวสุ่มได้อันนี้หรือ ${other}`,
+      capsule: "ใช้กับตัวที่มีอยู่ เพื่อสลับไปเป็นอบิลิตี้ปกติอีกแบบ ใช้ไม่ได้ถ้าตัวนั้นมีอบิลิตี้ซ่อนอยู่",
+      meal: (name, sauces, each, blocks) => `ปรุงอาหารของ CobbleCuisine ใส่ Sour Bean Sauce ${sauces} ขวดในช่องเครื่องปรุง (ขวดละ ${each}%) กินแล้วไปหา ${name} ตัวที่เกิดใหม่ในระยะ ${blocks} บล็อก`,
+      evolve: (name) => `แล้วพัฒนาเป็น ${name} อบิลิตี้ซ่อนจะอยู่ต่อ`,
+      patch: "ใช้กับตัวที่มีอยู่ได้เลย ถ้าใช้ซ้ำจะสลับกลับเป็นอบิลิตี้ปกติ",
+      raid: "บอสตัวนี้มีโอกาสได้อบิลิตี้ซ่อน เท่ากันทุกระดับดาว",
+      breed: (without) => `ถ้าแม่ (หรือตัวที่คู่กับ Ditto) มีอบิลิตี้ซ่อน ไข่ได้ 60% ถ้าไม่มี ได้ ${without}%`,
+      fish: "ใช้ Enigma Berry เป็นเหยื่อ ตัวที่ตกได้มีโอกาสได้อบิลิตี้ซ่อน",
+      formItem: (item) => `ได้อบิลิตี้นี้เมื่อเปลี่ยนร่างด้วย ${item}`,
+      formMove: (move) => `ได้อบิลิตี้นี้เมื่อเปลี่ยนร่าง ต้องรู้ท่า ${move}`,
+      form: "ได้อบิลิตี้นี้เมื่อเปลี่ยนร่าง",
+    },
+    links: { capsule: "วิธีหา Ability Capsule", meal: "วิธีทำ Sour Bean Sauce", patch: "วิธีหา Ability Patch", raid: "ดูบอสตัวนี้", breed: "วางแผนผสมพันธุ์", fish: "วิธีหา Enigma Berry", form: "ดูร่างพิเศษ" },
+    notes: [
+      "โปเกม่อนป่า: ปกติไม่มีอบิลิตี้ซ่อน ต้องใช้อาหารหรือเหยื่อช่วย",
+      "วิวัฒนาการ: ตัวที่มีอบิลิตี้ซ่อนจะยังมีอยู่หลังพัฒนาร่าง แต่ชื่ออาจเปลี่ยนตามร่างใหม่",
+      "ต้นน้ำผึ้ง: ทา Honey Bottle ที่ Saccharine Log ตัวที่มาหามีโอกาส 5% ที่จะมีอบิลิตี้ซ่อน",
+      "Ability Capsule กับ Ability Patch: Capsule สลับอบิลิตี้ปกติ ส่วน Patch สลับระหว่างปกติกับซ่อน",
+    ],
   },
   movesPage: {
     title: "ค้นหาท่า",
@@ -2772,6 +2853,7 @@ const en: Translations = {
   navGroups: { pokemon: "Pokémon", battle: "Battle", items: "Items" },
   navBuilds: "Builds",
   navMoves: "Moves",
+  navAbilities: "Abilities",
   navTraining: "Training",
   navDrops: "Drops",
   navBerries: "Berries",
@@ -3201,7 +3283,7 @@ const en: Translations = {
   search: {
     button: "Search",
     title: "Search the whole site",
-    placeholder: "Pokémon, move, item, trainer",
+    placeholder: "Pokémon, move, ability, item",
     recent: "Recently opened",
     clearRecent: "Clear list",
     goalsTitle: "What do you want to do?",
@@ -3216,8 +3298,9 @@ const en: Translations = {
       journey: "See where to go next",
       shiny: "Hunt a shiny",
     },
-    kinds: { pokemon: "Pokémon", move: "Moves", item: "Items", trainer: "Trainers", fishing: "Fishing", page: "Pages" },
+    kinds: { pokemon: "Pokémon", move: "Moves", ability: "Abilities", item: "Items", trainer: "Trainers", fishing: "Fishing", page: "Pages" },
     moveNote: "Who learns it",
+    abilityNote: "Who has it",
     fishWater: "See what bites there",
     fishBait: "Baits that help with this",
     actions: {
@@ -3234,6 +3317,49 @@ const en: Translations = {
     found: (count) => `${count} found`,
     close: (text) => `Nothing is called "${text}". Closest names:`,
     none: (text) => `Nothing found for "${text}". Try browsing these pages`,
+  },
+  abilitiesPage: {
+    title: "Ability Finder",
+    subtitle: "Pick an ability, then see which Pokémon have it and how to get it",
+    searchPlaceholder: "Name of an ability",
+    goalsTitle: "What should the ability do?",
+    goals: { field: "Set weather or terrain", immune: "Block a type", power: "Stronger moves", raise: "Raise own stats", lower: "Lower foe's stats", speed: "More Speed", first: "Move first", bulk: "Take less damage", heal: "Restore HP", cure: "Resist status", inflict: "Inflict status", trap: "Trap the foe" },
+    count: (count) => `${count} ${count === 1 ? "ability" : "abilities"}`,
+    none: "No abilities match. Try clearing the filters",
+    slots: { normal: "Normal", hidden: "Hidden", special: "Special form" },
+    slotLabel: "Kind of ability",
+    worldBadge: "Works outside battle",
+    worldTitle: "Outside battle",
+    world: {
+      levitate: "Falls slowly: gravity is only half as strong",
+      lightningrod: "Draws lightning to itself, and gets Strength II for 1 minute when struck",
+      voltabsorb: "Heals at once when struck by lightning",
+      motordrive: "Gets Speed II for 1 minute when struck by lightning",
+    },
+    whoTitle: (count) => `${count} Pokémon ${count === 1 ? "has" : "have"} it`,
+    whoHint: "Select one to see how to get it",
+    ways: { always: "It already has it", share: "Catch one that has it", capsule: "Use an Ability Capsule", meal: "Eat a meal, then search", patch: "Use an Ability Patch", raid: "Catch it in a Raid Den", breed: "Breed for it", fish: "Fish with an Enigma Berry", form: "Change form" },
+    how: {
+      always: (name) => `Every ${name} has this ability, except those with their hidden one`,
+      share: (name, other) => `Each ${name} gets this one or ${other} at random`,
+      capsule: "Use it on one you own to switch to its other normal ability. It does not work while the Pokémon has its hidden ability",
+      meal: (name, sauces, each, blocks) => `Cook a CobbleCuisine meal with ${sauces} Sour Bean Sauces in the seasoning slots (${each}% each) and eat it. Then look for a ${name} that newly spawns within ${blocks} blocks`,
+      evolve: (name) => `Evolve it into ${name} afterwards: it keeps its hidden ability`,
+      patch: "Works on one you already own. Using another one switches it back to a normal ability",
+      raid: "This boss can come with its hidden ability, with the same chance at every star level",
+      breed: (without) => `60% of the eggs if the mother (or the partner of a Ditto) has its hidden ability, ${without}% if not`,
+      fish: "Put an Enigma Berry on the rod. What you reel in may have its hidden ability",
+      formItem: (item) => `It has this ability after changing form with ${item}`,
+      formMove: (move) => `It has this ability after changing form, for which it has to know ${move}`,
+      form: "It has this ability after changing form",
+    },
+    links: { capsule: "How to get Ability Capsules", meal: "How to make Sour Bean Sauce", patch: "How to get Ability Patches", raid: "See this boss", breed: "Plan the breeding", fish: "How to get Enigma Berries", form: "See its special form" },
+    notes: [
+      "Wild Pokémon: They never have their hidden ability on their own. A meal or bait has to help",
+      "Evolution: A Pokémon keeps its hidden ability when it evolves, though the new form may have a different one in that place",
+      "Honey tree: Use a Honey Bottle on a Saccharine Log. Pokémon that come to it have a 5% chance of their hidden ability",
+      "Capsule or Patch: The Ability Capsule switches between normal abilities, the Ability Patch between normal and hidden",
+    ],
   },
   movesPage: {
     title: "Move Finder",

@@ -8,7 +8,7 @@ A fan-made companion site for the [COBBLEVERSE](https://modrinth.com/modpack/cob
 
 ## What you can do
 
-Use the search button to find any Pokémon, move, item, trainer or page from anywhere on the site.
+Use the search button to find any Pokémon, move, ability, item, trainer or page from anywhere on the site.
 
 ### Pokémon
 
@@ -30,6 +30,7 @@ Use the search button to find any Pokémon, move, item, trainer or page from any
 | Journey | See which gym comes next, its level cap and its rewards |
 | Builds | Get moves, items and EVs for a team of six, adjusted to the trainer you face |
 | Moves | Find a move by name or by what it does, see which Pokémon can learn it, and the easiest way to teach it |
+| Abilities | Find an ability by name or by what it does, see which Pokémon have it, and how to get it, hidden abilities included |
 | Training | See how many Pokémon to beat for an EV spread, where to find them, and what items or candies cost instead |
 | Trainers | Scout the teams of gym leaders, the Elite Four and champions in five modes |
 | Raids | Check Raid Den bosses, their weaknesses and the loot by star level |

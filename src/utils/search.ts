@@ -27,6 +27,7 @@ const KEYWORDS: Record<PageTab, string[]> = {
   items: ['item', 'items', 'item finder', 'shop', 'buy', 'craft', 'recipe', 'tm', 'tms', 'ไอเทม', 'หาของ', 'ร้านค้า', 'ซื้อ', 'คราฟต์'],
   berries: ['berry', 'berries', 'mulch', 'เบอร์รี่', 'เบอรรี่', 'เบอรี่', 'ปลูก', 'ผลไม้'],
   money: ['money', 'cash', 'coins', 'cobbledollar', 'cobbledollars', 'sell', 'earn', 'เงิน', 'หาเงิน', 'ขาย', 'ขายของ'],
+  abilities: ['ability', 'abilities', 'hidden ability', 'hidden abilities', 'ability patch', 'ability capsule', 'อบิลิตี้', 'อบิลิตี', 'อะบิลิตี้', 'ความสามารถ', 'อบิลิตี้ซ่อน'],
   about: ['about', 'source', 'sources', 'credits', 'mods', 'ที่มา', 'ที่มาข้อมูล', 'ม็อด', 'เกี่ยวกับ'],
 };
 
@@ -62,7 +63,9 @@ const BAIT_NAMES = ['bait', 'baits', 'เหยื่อ'];
 /** Words of a question that name nothing. */
 const FILLER = new Set(['how', 'to', 'do', 'i', 'a', 'an', 'the', 'is', 'can', 'get', 'find', 'for', 'of', 'in', 'my', 'best', 'หา', 'ที่ไหน', 'ยังไง', 'อย่างไร', 'อยาก', 'วิธี', 'ไหน', 'ได้', 'คับ', 'ครับ', 'คะ', 'ค่ะ']);
 
-const KIND_ORDER: SearchKind[] = ['pokemon', 'page', 'fishing', 'move', 'item', 'trainer'];
+const KIND_ORDER: SearchKind[] = ['pokemon', 'page', 'fishing', 'move', 'ability', 'item', 'trainer'];
+/** Kinds whose Thai names are English words, spelled in many ways. */
+const SPOKEN: SearchKind[] = ['pokemon', 'move', 'ability'];
 /** TMs come after everything else, there are so many, unless the whole name of the move is typed. */
 const TM_RANK = 10;
 
@@ -81,18 +84,19 @@ export type SearchIndex = Indexed[];
 
 export const getKey = (entry: SearchEntry): string => `${entry.kind}:${entry.kind === 'pokemon' ? entry.dexId : entry.kind === 'page' ? entry.tab : entry.kind === 'fishing' ? (entry.water ?? `bait:${entry.bait}`) : entry.id}`;
 
-export function createIndex({ pokemon, items, moves, trainers }: SearchData): SearchIndex {
+export function createIndex({ pokemon, items, moves, abilities, trainers }: SearchData): SearchIndex {
   const add = (entry: SearchEntry, name: string, th = ''): Indexed => ({
     entry,
     name: slug(name),
     words: name.split(/[\s-]+/).slice(1).map(slug).filter(Boolean),
     th,
-    sound: entry.kind === 'pokemon' || entry.kind === 'move' ? getThaiSound(th) : '',
+    sound: SPOKEN.includes(entry.kind) ? getThaiSound(th) : '',
   });
   return [
     ...pokemon.map(([dexId, name, has, th]) => add({ kind: 'pokemon', dexId, name, has, th }, name, th)),
     ...items.map(([id, name, th, berry]) => add({ kind: 'item', id, name, th, berry: Boolean(berry) }, id.startsWith('tm:') ? name.replace(/^TM /, '') : name, th)),
     ...moves.map(([id, name, th]) => add({ kind: 'move', id, name, th }, name, th)),
+    ...abilities.map(([id, name, th]) => add({ kind: 'ability', id, name, th }, name, th)),
     ...trainers.map(([id, name, region, role]) => add({ kind: 'trainer', id, name, region, role }, name)),
   ];
 }
@@ -149,7 +153,7 @@ function matchNames(index: SearchIndex, text: string): Hit[] {
     else if (dexId && entry.kind === 'pokemon' && entry.dexId === dexId) rank = 0;
     else if (thai) {
       rank = matchThai(th, text);
-      if (rank === 3 && entry.kind !== 'pokemon' && entry.kind !== 'move') rank = -1;
+      if (rank === 3 && !SPOKEN.includes(entry.kind)) rank = -1;
     }
     else if (!query) rank = -1;
     else if (name === query) rank = 0;

@@ -3,7 +3,7 @@ export type Language = 'th' | 'en';
 /** Menus of the header. */
 export type NavGroup = 'pokemon' | 'battle' | 'items';
 
-export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'berries' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'catching' | 'fishing' | 'moves' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'about';
+export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'berries' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'catching' | 'fishing' | 'moves' | 'abilities' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'about';
 
 export type PokemonType =
   | 'normal'
@@ -484,6 +484,23 @@ export interface MovesData {
 /** public/data/moves/<id>.json. `level` is -1 when it is not learned by level; `ways` are the bits of utils/moves.ts. */
 export type MoveLearner = [dex: number, level: number, ways: number, form?: string];
 
+export type AbilityGoal = 'field' | 'immune' | 'power' | 'raise' | 'lower' | 'speed' | 'first' | 'bulk' | 'heal' | 'cure' | 'inflict' | 'trap';
+/** `slot`: 0 for a normal ability, 1 for a hidden one, 2 for a form such as Mega. */
+export type AbilityOwner = [dex: number, slot: 0 | 1 | 2, form?: string];
+/** public/data/abilities.json. Pokémon with a form are named "dex/form". */
+export interface AbilitiesData {
+  abilities: Record<string, { /** Thai name, where it differs. */ th?: string; goals?: AbilityGoal[]; who: AbilityOwner[] }>;
+  forms: Record<string, { types: PokemonType[]; sprite?: string; item?: string; move?: string }>;
+  /** Pokémon with more than one normal ability. */
+  normals: Record<string, string[]>;
+  /** How each Pokémon can come to have its hidden ability: the one to look for in the wild, the percent of eggs without a parent that has it, as a raid boss, by fishing. */
+  hidden: Record<string, { wild?: number; breed?: number; raid?: 1; fish?: 1 }>;
+  /** In percent. */
+  chances: { sauce: number; bait: number; raid: number; log: number };
+  slots: number;
+  distance: number;
+}
+
 /** What an evolution asks for besides items and levels. Numbers after 'biomes' are indexes of `biomeSets`. */
 export type EvolutionNeed =
   | ['friendship' | 'crits' | 'recoil' | 'damage' | 'walk' | 'coins' | 'netherite' | 'biomes' | 'notBiomes', number]
@@ -665,6 +682,7 @@ export interface SearchData {
   pokemon: [dexId: number, name: string, has: number, th: string][];
   items: [id: string, name: string, th: string, berry?: 1][];
   moves: [id: string, name: string, th: string][];
+  abilities: [id: string, name: string, th: string][];
   trainers: [id: string, name: string, region: Region, role: TrainerRole][];
 }
 
@@ -673,6 +691,7 @@ export type SearchEntry =
   | { kind: 'item'; id: string; name: string; th: string; berry: boolean }
   | { kind: 'trainer'; id: string; name: string; region: Region; role: TrainerRole }
   | { kind: 'move'; id: string; name: string; th: string }
+  | { kind: 'ability'; id: string; name: string; th: string }
   | { kind: 'fishing'; water?: string; bait?: string }
   | { kind: 'page'; tab: PageTab };
 export type SearchKind = SearchEntry['kind'];

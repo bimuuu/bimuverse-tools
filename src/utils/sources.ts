@@ -89,7 +89,7 @@ export const PACK_SOURCES: SourceText[] = [
     name: 'Cobblemon',
     files: ['cobblemon'],
     text: { en: 'Stats, moves, abilities, evolutions, drops, spawns, items, berries with their pictures, and the battle system.', th: 'ค่าพลัง ท่า อบิลิตี้ การวิวัฒนาการ ของดรอป การเกิด ไอเทม เบอร์รี่และรูปเบอร์รี่ และระบบต่อสู้' },
-    pages: ['spawns', 'catching', 'fishing', 'builds', 'moves', 'training', 'drops', 'food', 'shiny', 'breeding', 'evolution', 'items', 'berries'],
+    pages: ['spawns', 'catching', 'fishing', 'builds', 'moves', 'abilities', 'training', 'drops', 'food', 'shiny', 'breeding', 'evolution', 'items', 'berries'],
   },
   {
     name: 'COBBLEVERSE datapacks',
@@ -109,7 +109,7 @@ export const PACK_SOURCES: SourceText[] = [
     name: 'Mega Showdown + ZA Megas',
     files: ['megaShowdown', 'zaMega'],
     text: { en: 'Mega Evolution, Gigantamax, Z-Moves, Tera and their items.', th: 'ร่าง Mega, Gigantamax, Z-Move, Tera และไอเทมที่ใช้' },
-    pages: ['forms', 'builds', 'items'],
+    pages: ['forms', 'abilities', 'builds', 'items'],
   },
   {
     name: 'LumyMon',
@@ -127,7 +127,7 @@ export const PACK_SOURCES: SourceText[] = [
     name: 'Cobblemon Raid Dens',
     files: ['raidDens'],
     text: { en: 'Raid bosses, their moves, and the rules of the dens.', th: 'บอสใน Raid Den ท่าของบอส และกติกา' },
-    pages: ['raid', 'legendary', 'items', 'money'],
+    pages: ['raid', 'abilities', 'legendary', 'items', 'money'],
   },
   {
     name: 'CobbleDollars',
@@ -139,13 +139,13 @@ export const PACK_SOURCES: SourceText[] = [
     name: 'Cobbreeding',
     files: ['breeding'],
     text: { en: 'The rules of breeding, the shiny chance of eggs, and the Manaphy egg.', th: 'กติกาผสมพันธุ์ โอกาส Shiny จากไข่ และไข่ Manaphy' },
-    pages: ['breeding', 'shiny', 'legendary'],
+    pages: ['breeding', 'abilities', 'shiny', 'legendary'],
   },
   {
     name: 'CobbleCuisine',
     files: ['cuisine'],
     text: { en: 'Extra ingredients and dishes that change spawns and catching.', th: 'วัตถุดิบและอาหารเพิ่มเติมที่มีผลต่อการเกิดและการจับ' },
-    pages: ['food', 'catching', 'shiny', 'training', 'items', 'berries'],
+    pages: ['food', 'abilities', 'catching', 'shiny', 'training', 'items', 'berries'],
   },
   {
     name: 'Tim Core',
