@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import type { Berry, Language } from '../types';
 import type { Translations } from '../i18n/translations';
 import { useBerries } from '../utils/pokemonDetails';
-import { BERRY_USES, biomesOfBerry, findBerry, planRoutes, searchBerries } from '../utils/berries';
+import { BERRY_USES, BERRY_WAYS, biomesOfBerry, filterBerries, findBerry, planRoutes, searchBerries } from '../utils/berries';
 import { useFilter } from '../utils/pageFilters';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
 import { PageNotes } from '../components/PageNotes';
@@ -14,7 +14,8 @@ import { ClearButton } from '../components/ClearButton';
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
-import { SearchBox } from '../components/SearchBox';
+import { FilterBar } from '../components/FilterParts';
+import { BerryFilters } from '../components/berries/BerryFilters';
 
 interface BerriesPageProps {
   selectedId: string | null;
@@ -29,12 +30,21 @@ export const BerriesPage: React.FC<BerriesPageProps> = ({ selectedId, onSelect, 
   const { data, failed, retry } = useBerries();
   const [search, setSearch] = useFilter('berries', 'q');
   const [use, setUse] = useFilter('berries', 'use', BERRY_USES);
-  const results = useMemo(() => (data ? searchBerries(data, use, search) : []), [data, use, search]);
+  const [way, setWay] = useFilter('berries', 'way', BERRY_WAYS);
+  const { list: results, counts } = useMemo(() => (data ? filterBerries(data, { use, way }, search) : { list: [], counts: { use: {}, way: {} } }), [data, use, way, search]);
   const routes = useMemo(() => data && planRoutes(data), [data]);
   const selected = data && findBerry(data, selectedId);
 
-  /** The easiest way in two short lines. */
+  /** In words, to take them off while the buttons are folded away. */
+  const active = [use && { label: b.uses[use], clear: () => setUse('') }, way && { label: b.getWays[way], clear: () => setWay('') }].filter((x) => x !== '');
+  const clearFilters = () => {
+    setUse('');
+    setWay('');
+  };
+
+  /** The easiest way in two short lines, or the one that was asked for. */
   const howToGet = (berry: Berry): [string, string] => {
+    if (way === 'shop' && berry.shop) return [b.buy(t.items.price(berry.shop.price)), berry.shop[lang]];
     if (berry.wild === 'any') return [b.pickWild, b.anyBiome];
     if (berry.wild === 'mirage') return [b.pickWild, b.mirage];
     if (berry.wild) return [b.pickWild, biomesOfBerry(data!, berry).map((x) => (lang === 'th' && x.th) || x.name).join(', ')];
@@ -49,40 +59,20 @@ export const BerriesPage: React.FC<BerriesPageProps> = ({ selectedId, onSelect, 
       <PageHeader title={b.title} subtitle={b.subtitle} />
 
       <Panel raised>
-        <SearchBox value={search} onChange={setSearch} placeholder={b.search} accent="blue" t={t} />
+        <FilterBar id="berries-filters" search={search} onSearch={setSearch} placeholder={b.search} active={active} accent="blue" t={t}>
+          <BerryFilters use={use} onUse={setUse} way={way} onWay={setWay} counts={counts} t={t} />
+        </FilterBar>
         <SearchHints
           tab="berries"
           query={search}
           onQuery={setSearch}
           found={data ? results.length : undefined}
-          filtered={Boolean(use)}
-          onClearFilters={() => setUse('')}
-          countAll={() => searchBerries(data!, '', search).length}
+          filtered={active.length > 0}
+          onClearFilters={clearFilters}
+          countAll={() => searchBerries(data!, search).length}
           lang={lang}
           t={t}
         />
-        <p id="berry-uses" className="mt-3 text-xs font-semibold text-slate-300">
-          {b.useLabel}
-        </p>
-        <div role="group" aria-labelledby="berry-uses" className="mt-1.5 flex flex-wrap gap-1.5">
-          {(['', ...BERRY_USES] as const).map((u) => {
-            const look = u && BERRY_LOOKS[u];
-            return (
-              <button
-                key={u}
-                type="button"
-                aria-pressed={use === u}
-                onClick={() => setUse(u)}
-                className={`inline-flex min-h-10 sm:min-h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold cursor-pointer ${
-                  use === u ? 'border-blue-400 bg-blue-400 text-slate-950' : 'border-slate-700 bg-slate-950/60 text-slate-300 hover:border-slate-500 hover:text-white'
-                }`}
-              >
-                {look && <look.icon className={`h-4 w-4 ${use === u ? '' : look.mark}`} />}
-                {u ? b.uses[u] : t.items.all}
-              </button>
-            );
-          })}
-        </div>
       </Panel>
 
       {failed ? (
@@ -97,11 +87,11 @@ export const BerriesPage: React.FC<BerriesPageProps> = ({ selectedId, onSelect, 
         <>
           <div className="my-4 flex min-h-7 items-center justify-between gap-2 text-xs font-medium text-slate-400">
             <span aria-live="polite">{b.count(results.length)}</span>
-            {(search || use) && (
+            {(search || active.length > 0) && (
               <ClearButton
                 onClick={() => {
                   setSearch('');
-                  setUse('');
+                  clearFilters();
                 }}
                 compact
               >
@@ -111,7 +101,7 @@ export const BerriesPage: React.FC<BerriesPageProps> = ({ selectedId, onSelect, 
           </div>
 
           {results.length === 0 ? (
-            <NoResults query={search} title={b.noResults} hint={use ? b.noResultsHint : undefined} t={t} />
+            <NoResults query={search} title={b.noResults} hint={active.length ? b.noResultsHint : undefined} t={t} />
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {results.map((berry) => {

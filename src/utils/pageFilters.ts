@@ -10,11 +10,11 @@ const FILTERS: Partial<Record<PageTab, string[]>> = {
   legendary: ['q', 'way', 'region'],
   raid: ['q'],
   drops: ['q', 'group', 'way'],
-  items: ['q', 'group', 'buy'],
+  items: ['q', 'group', 'way'],
   // "for" is the Pokémon or item whose link led there.
   biomes: ['q', 'area', 'for'],
   places: ['q', 'area', 'want', 'for'],
-  berries: ['q', 'use'],
+  berries: ['q', 'use', 'way'],
   moves: ['q', 'goal', 'type', 'category', 'priority', 'sort'],
   abilities: ['q', 'goal'],
   held: ['q', 'goal'],

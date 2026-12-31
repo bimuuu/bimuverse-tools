@@ -1,6 +1,11 @@
 import type { FinderItem, ItemFinderData, ItemGroup, ItemPlaceKind, ItemRecipe } from '../types';
+import { applyFilters } from './filterCounts';
 
 export const ITEM_GROUPS: ItemGroup[] = ['battle', 'evolution', 'ball', 'care', 'berry', 'legendary', 'forms', 'tm', 'food', 'other', 'minecraft'];
+
+/** Ways worth looking for on their own; the page can be narrowed down to one of them. */
+export const ITEM_WAYS = ['shop', 'craft', 'drop', 'chest'] as const;
+export type ItemWayFilter = (typeof ITEM_WAYS)[number];
 
 export type ItemWayKind = 'craft' | 'grow' | 'mine' | 'notes' | 'drop' | 'gacha' | ItemPlaceKind;
 export type FoundRow = NonNullable<FinderItem['found']>[number];
@@ -85,6 +90,25 @@ export function searchItems({ items }: ItemFinderData, group: ItemGroup | '', se
     .filter(([, at]) => at >= 0)
     .sort((a, b) => a[1] - b[1] || byName(a[0], b[0]))
     .map(([entry]) => entry);
+}
+
+/** The items that fit, and how many each choice would leave. */
+export function filterItems(data: ItemFinderData, chosen: { group: ItemGroup | ''; way: ItemWayFilter | '' }, search: string) {
+  const has: Record<ItemWayFilter, (item: FinderItem) => boolean> = {
+    shop: (item) => Boolean(item.shops),
+    craft: (item) => Boolean(item.recipes),
+    drop: (item) => Boolean(item.drops),
+    chest: (item) => Boolean(item.found?.some(([place]) => data.places[place].kind === 'chest')),
+  };
+  const waysOf = ({ item }: ItemEntry) => ITEM_WAYS.filter((way) => has[way](item));
+  const entries = searchItems(data, '', search);
+  // Without a search TMs are left out of the list, but their button still has to say how many there are.
+  const tms = search.trim() ? [] : searchItems(data, 'tm', '');
+  const { list, counts } = applyFilters(chosen.group === 'tm' ? [...entries, ...tms] : entries, chosen, (entry) => ({ group: entry.item.groups!, way: waysOf(entry) }));
+  if (tms.length && chosen.group !== 'tm') counts.group.tm = tms.filter((entry) => !chosen.way || waysOf(entry).includes(chosen.way)).length;
+  // One category goes by name; all of them go by category first.
+  if (chosen.group && !search.trim()) list.sort((a, b) => a.item.name.localeCompare(b.item.name, 'en'));
+  return { list, counts };
 }
 
 /** Items made with it. */

@@ -107,7 +107,7 @@ export const PokemonCard: React.FC<PokemonCardProps> = ({
             {categories.map((cat) => (
               <CategoryPill key={cat} category={cat} t={t} />
             ))}
-            {corner && <span className="ml-auto inline-flex rounded-full bg-slate-950/70">{corner}</span>}
+            {corner && <span className="ml-auto inline-flex">{corner}</span>}
           </div>
           <h3 className="mt-1 break-words text-lg font-extrabold leading-tight text-white">{entry.name}</h3>
           {entry.types.length > 0 && (

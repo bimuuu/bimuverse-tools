@@ -3,7 +3,7 @@ import { Coins } from 'lucide-react';
 import type { Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { useItems } from '../utils/pokemonDetails';
-import { ITEM_GROUPS, findItemId, getItemWays, searchItems } from '../utils/itemFinder';
+import { filterItems, findItemId, getItemWays, ITEM_GROUPS, ITEM_WAYS, searchItems } from '../utils/itemFinder';
 import { PageNotes } from '../components/PageNotes';
 import { ItemIcon } from '../components/items/ItemIcon';
 import { ItemModal } from '../components/items/ItemModal';
@@ -18,7 +18,8 @@ import { ClearButton } from '../components/ClearButton';
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
-import { SearchBox } from '../components/SearchBox';
+import { FilterBar } from '../components/FilterParts';
+import { ItemFilters } from '../components/items/ItemFilters';
 import { MoreButton } from '../components/MoreButton';
 import { useByDex } from '../utils/byDex';
 
@@ -42,65 +43,40 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
   const { data, failed, retry } = useItems();
   const [search, setSearch] = useFilter('items', 'q');
   const [group, setGroup] = useFilter('items', 'group', ITEM_GROUPS);
-  const [buy, setBuy] = useFilter('items', 'buy', ['1']);
-  const [visibleCount, setVisibleCount] = useShownCount('items', PAGE_SIZE, [search, group, buy]);
+  const [way, setWay] = useFilter('items', 'way', ITEM_WAYS);
+  const [visibleCount, setVisibleCount] = useShownCount('items', PAGE_SIZE, [search, group, way]);
 
-  const results = useMemo(() => (data ? searchItems(data, group, search).filter(({ item }) => !buy || item.shops) : []), [data, group, search, buy]);
+  const { list: results, counts } = useMemo(() => (data ? filterItems(data, { group, way }, search) : { list: [], counts: { group: {}, way: {} } }), [data, group, way, search]);
   const byDex = useByDex(spawns);
   const texts: WayTexts | null = data && { data, pokemonOf: (dex) => byDex.get(dex), lang, t };
   const selected = data && selectedId ? findItemId(data, selectedId) : undefined;
   const shown = results.slice(0, visibleCount);
+  /** In words, to take them off while the buttons are folded away. */
+  const active = [group && { label: i.groups[group], clear: () => setGroup('') }, way && { label: i.ways[way], clear: () => setWay('') }].filter((x) => x !== '');
+  const clearFilters = () => {
+    setGroup('');
+    setWay('');
+  };
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       <PageHeader title={i.title} subtitle={i.subtitle} />
 
       <Panel raised>
-        <SearchBox value={search} onChange={setSearch} placeholder={i.search} accent="amber" t={t} />
+        <FilterBar id="items-filters" search={search} onSearch={setSearch} placeholder={i.search} active={active} accent="amber" t={t}>
+          <ItemFilters group={group} onGroup={setGroup} way={way} onWay={setWay} counts={counts} t={t} />
+        </FilterBar>
         <SearchHints
           tab="items"
           query={search}
           onQuery={setSearch}
           found={data ? results.length : undefined}
-          filtered={Boolean(group || buy)}
-          onClearFilters={() => {
-            setGroup('');
-            setBuy('');
-          }}
+          filtered={active.length > 0}
+          onClearFilters={clearFilters}
           countAll={() => searchItems(data!, '', search).length}
           lang={lang}
           t={t}
         />
-        <div role="group" aria-label={i.groupLabel} className="mt-3 flex flex-wrap gap-1.5">
-          {(['', ...ITEM_GROUPS] as const).map((g) => {
-            const look = g && ITEM_LOOKS[g];
-            return (
-              <button
-                key={g}
-                type="button"
-                aria-pressed={group === g}
-                onClick={() => setGroup(g)}
-                className={`inline-flex min-h-10 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold cursor-pointer sm:min-h-9 ${
-                  group === g ? 'border-amber-300 bg-amber-300 text-slate-950' : 'border-slate-700 bg-slate-950/60 text-slate-300 hover:border-slate-500 hover:text-white'
-                }`}
-              >
-                {look && <look.icon className={`h-4 w-4 ${group === g ? '' : look.mark}`} />}
-                {g ? i.groups[g] : i.all}
-              </button>
-            );
-          })}
-        </div>
-        <button
-          type="button"
-          aria-pressed={Boolean(buy)}
-          onClick={() => setBuy(buy ? '' : '1')}
-          className={`mt-3 inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold cursor-pointer ${
-            buy ? 'border-emerald-400 bg-emerald-400 text-slate-950' : 'border-emerald-400/50 bg-emerald-400/10 text-emerald-200 hover:bg-emerald-400/20'
-          }`}
-        >
-          <Coins className="h-3.5 w-3.5" />
-          {i.canBuy}
-        </button>
       </Panel>
 
       {failed ? (
@@ -115,12 +91,11 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
         <>
           <div className="my-4 flex min-h-7 items-center justify-between gap-2 text-xs font-medium text-slate-400">
             <span aria-live="polite">{i.count(shown.length, results.length)}</span>
-            {(search || group || buy) && (
+            {(search || active.length > 0) && (
               <ClearButton
                 onClick={() => {
                   setSearch('');
-                  setGroup('');
-                  setBuy('');
+                  clearFilters();
                 }}
                 compact
               >
@@ -134,7 +109,10 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {shown.map(({ id, item }) => {
-                const [best, ...others] = getItemWays(texts.data, item);
+                const ways = getItemWays(texts.data, item);
+                // The way that was asked for, or else the easiest.
+                const best = ways.find((w) => w.kind === way) ?? ways[0];
+                const others = ways.filter((w) => w !== best);
                 const kind = group || item.groups![0];
                 const look = ITEM_LOOKS[kind];
                 return (

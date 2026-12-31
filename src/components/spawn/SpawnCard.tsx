@@ -9,7 +9,7 @@ import { hasEvolution } from "../../utils/evolution";
 import { getSpecialForms } from "../../utils/specialForms";
 import { getBiomeLook, getGroupLook } from "../biomes/biomeLooks";
 import { SpecialFormBadges } from "../forms/SpecialFormBadges";
-import { RARITY_STYLES } from "../cardLooks";
+import { RarityBadge } from "../RarityBadge";
 import { PlanButtons } from "../pokemon/PlanButtons";
 import { PokemonCard } from "../pokemon/PokemonCard";
 import { SpawnConditions } from "./SpawnConditions";
@@ -41,7 +41,6 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
   onHunted,
   t,
 }) => {
-  const rarityClass = RARITY_STYLES[entry.rarity] || RARITY_STYLES.Unknown;
   const openBiome = useContext(OpenBiomeContext);
   const openGroup = useContext(OpenBiomeGroupContext);
   const [allBiomes, setAllBiomes] = useState(false);
@@ -56,13 +55,7 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
       onTypeClick={onTypeClick}
       onOpenDetail={onOpenDetail}
       t={t}
-      corner={
-        <span
-          className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[12px] font-semibold ${rarityClass}`}
-        >
-          {t.rarityLabel(entry.rarity)}
-        </span>
-      }
+      corner={<RarityBadge rarity={entry.rarity} t={t} />}
       body={
         <>
           {/* Biomes */}

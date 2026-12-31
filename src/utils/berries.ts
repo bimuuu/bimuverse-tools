@@ -1,6 +1,12 @@
 import type { BerriesData, Berry, BerryUse } from '../types';
+import { applyFilters } from './filterCounts';
 
 export const BERRY_USES: BerryUse[] = ['heal', 'status', 'pp', 'resist', 'battle', 'ev', 'cook'];
+
+/** Ways to get the first one. */
+export const BERRY_WAYS = ['wild', 'shop', 'cross'] as const;
+export type BerryWay = (typeof BERRY_WAYS)[number];
+const waysOf = (berry: Berry): BerryWay[] => (isBase(berry) ? BERRY_WAYS.filter((way) => way !== 'cross' && berry[way]) : ['cross']);
 
 export const berryPicture = (berry: Berry): string => `data:image/png;base64,${berry.img}`;
 export const biomesOfBerry = (data: BerriesData, berry: Berry) => data.biomeSets[berry.biomes].map((i) => data.biomes[i]);
@@ -11,7 +17,7 @@ export function findBerry({ berries }: BerriesData, id: string | null): Berry | 
 }
 
 /** By name first, then by what the berry does. */
-export function searchBerries({ berries }: BerriesData, use: BerryUse | '', search: string): Berry[] {
+export function searchBerries({ berries }: BerriesData, search: string): Berry[] {
   const query = search.trim().toLowerCase();
   const rank = (b: Berry): number => {
     const names = [b.name.toLowerCase(), b.th ?? ''];
@@ -19,10 +25,12 @@ export function searchBerries({ berries }: BerriesData, use: BerryUse | '', sear
     if (names.some((n) => n.includes(query))) return 1;
     return [b.desc.toLowerCase(), b.descTh ?? ''].some((d) => d.includes(query)) ? 2 : 3;
   };
-  const list = berries.filter((b) => !use || b.use === use);
-  if (query) return list.filter((b) => rank(b) < 3).sort((a, b) => rank(a) - rank(b));
-  return list.sort((a, b) => BERRY_USES.indexOf(a.use) - BERRY_USES.indexOf(b.use));
+  if (query) return berries.filter((b) => rank(b) < 3).sort((a, b) => rank(a) - rank(b));
+  return [...berries].sort((a, b) => BERRY_USES.indexOf(a.use) - BERRY_USES.indexOf(b.use));
 }
+
+export const filterBerries = (data: BerriesData, chosen: { use: BerryUse | ''; way: BerryWay | '' }, search: string) =>
+  applyFilters(searchBerries(data, search), chosen, (berry) => ({ use: [berry.use], way: waysOf(berry) }));
 
 /** Two berries to plant side by side, and the one they may give. */
 export interface Cross {

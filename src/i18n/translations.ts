@@ -1,4 +1,5 @@
 import type { ItemWayKind } from '../utils/itemFinder';
+import type { BerryWay } from "../utils/berries";
 import type { ShinyMethodId } from "../utils/shiny";
 import type { CatchTipId } from "../utils/catching";
 import type { RideStat, RideWay, FaqGroup, FaqId, SearchKind, BaseStats, BallNeed, BerryUse, CatchCondition, CatchHp, CatchStatus, DropsData, DropTableEntry, MoneyCalc, MoneyView, PlaceArea, PlaceWant } from "../types";
@@ -348,9 +349,7 @@ export interface Translations {
     open: string;
     search: string;
     groupLabel: string;
-    all: string;
     groups: Record<ItemGroup, string>;
-    canBuy: string;
     count: (shown: number, total: number) => string;
     noResults: string;
     noResultsHint: string;
@@ -394,6 +393,8 @@ export interface Translations {
     search: string;
     useLabel: string;
     uses: Record<BerryUse, string>;
+    /** Short, for the filter. */
+    getWays: Record<BerryWay, string>;
     count: (n: number) => string;
     noResults: string;
     noResultsHint: string;
@@ -2159,11 +2160,9 @@ const th: Translations = {
     title: "หาไอเทม",
     subtitle: "พิมพ์ชื่อไอเทม แล้วดูวิธีที่ได้ง่ายที่สุดก่อน",
     open: "ดูทุกวิธีหา",
-    search: "ค้นหาเฉพาะไอเทมและ TM",
+    search: "เฉพาะไอเทม, TM",
     groupLabel: "หมวดไอเทม",
-    all: "ทั้งหมด",
     groups: { battle: "ของถือสู้", evolution: "วิวัฒนาการ", ball: "บอล", care: "ยาและลูกอม", berry: "เบอร์รี่", legendary: "ของตัวในตำนาน", forms: "ร่างพิเศษ", tm: "TM", food: "อาหาร", other: "อื่น ๆ", minecraft: "Minecraft" },
-    canBuy: "เฉพาะที่ซื้อได้",
     count: (shown, total) => `แสดง ${shown} จาก ${total} ไอเทม`,
     noResults: "ไม่พบไอเทมที่ค้นหา",
     noResultsHint: "ลองใช้ชื่อภาษาอังกฤษ หรือเปลี่ยนหมวด ของ Minecraft มีเฉพาะชิ้นที่เกี่ยวกับ modpack",
@@ -2217,6 +2216,7 @@ const th: Translations = {
     anyBiome: "ได้ทุกไบโอม",
     buy: (price) => `ซื้อ ${price}`,
     getTitle: "วิธีได้มา",
+    getWays: { wild: "เก็บจากป่า", shop: "ซื้อจากร้าน", cross: "ผสมเท่านั้น" },
     crossTitle: (n) => `ผสม ${n} ขั้น`,
     sideBySide: "ปลูก 2 ต้นนี้ติดกัน",
     fromWild: "เก็บในป่า",
@@ -4318,11 +4318,9 @@ const en: Translations = {
     title: "Item finder",
     subtitle: "Type an item and see the easiest way to get it first",
     open: "See every way to get it",
-    search: "Search items and TMs only",
+    search: "Items & TMs only",
     groupLabel: "Item category",
-    all: "All",
     groups: { battle: "Held in battle", evolution: "Evolution", ball: "Balls", care: "Medicine & candy", berry: "Berries", legendary: "For legendaries", forms: "Special forms", tm: "TMs", food: "Food", other: "Other", minecraft: "Minecraft" },
-    canBuy: "Can be bought",
     count: (shown, total) => `Showing ${shown} of ${total} items`,
     noResults: "No items found",
     noResultsHint: "Try another name or category. Of Minecraft, only items that matter for the modpack are listed",
@@ -4366,7 +4364,7 @@ const en: Translations = {
     title: "Berries",
     subtitle: "Pick a berry to see where to find it, what to cross, and how to grow it well",
     open: "How to cross and grow it",
-    search: "Search berries only",
+    search: "Berries only",
     useLabel: "What is it for?",
     uses: { heal: "Heal HP", status: "Cure status", pp: "Restore PP", resist: "Halve type damage", battle: "Boost in battle", ev: "Lower EVs", cook: "Cooking" },
     count: (n) => (n === 1 ? "1 berry" : `${n} berries`),
@@ -4376,6 +4374,7 @@ const en: Translations = {
     anyBiome: "Any biome",
     buy: (price) => `Buy for ${price}`,
     getTitle: "How to get it",
+    getWays: { wild: "Grows wild", shop: "In shops", cross: "Only by crossing" },
     crossTitle: (n) => (n === 1 ? "Cross 2 berries" : `Cross in ${n} steps`),
     sideBySide: "Plant these two side by side",
     fromWild: "Wild",

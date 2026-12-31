@@ -4,9 +4,8 @@ import type { RideData, RideStat, Riding } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { OpenCatchingContext } from '../../utils/openItem';
 import { getRange, getRoom, getWays, RIDE_STATS, type RideRow } from '../../utils/ride';
-import { BigSprite } from '../BigSprite';
-import { RARITY_STYLES, TYPE_LOOKS } from '../cardLooks';
-import { TypeBadge } from '../TypeBadge';
+import { PokemonWindowHeader } from '../pokemon/PokemonWindowHeader';
+import { RarityBadge } from '../RarityBadge';
 import { JuiceMaker } from './JuiceMaker';
 import { STAT_LOOKS, WAY_LOOKS } from './rideLooks';
 
@@ -30,26 +29,12 @@ export const RideDetail: React.FC<RideDetailProps> = ({ row, data, onOpenSpawn, 
   const form = forms.find((f) => f.label === label);
   const riding: Riding | null = form ? (form.ways ? { seats: form.seats!, ways: form.ways } : null) : own.ways ? { seats: own.seats!, ways: own.ways } : null;
   const types = form?.types ?? entry.types;
-  const { icon: Icon, frame, band, mark } = TYPE_LOOKS[types[0] ?? 'normal'];
 
   return (
     <article className="flex flex-col gap-4">
-      <header className={`relative flex items-center gap-4 overflow-hidden rounded-2xl border-2 bg-gradient-to-r p-3 pr-14 ${band} ${frame}`}>
-        <Icon aria-hidden className={`absolute -bottom-8 -right-4 h-36 w-36 opacity-15 ${mark}`} />
-        <BigSprite src={form?.sprite ?? entry.sprite} className="relative h-24 w-24 shrink-0 sm:h-32 sm:w-32" />
-        <div className="relative min-w-0">
-          <h2 className="break-words text-2xl font-extrabold leading-tight text-white">{entry.name}</h2>
-          {form && <p className="text-sm font-semibold text-slate-100">{form.label}</p>}
-          <div className="mt-2 flex flex-wrap items-center gap-1.5">
-            {types.map((type) => (
-              <span key={type} className="inline-flex rounded-md bg-slate-950/70">
-                <TypeBadge type={type} label={t.typeNames[type]} />
-              </span>
-            ))}
-            <span className="inline-flex rounded-md bg-slate-950/70"><span className={`rounded-md border px-2 py-0.5 text-xs font-bold ${RARITY_STYLES[entry.rarity] ?? RARITY_STYLES.Unknown}`}>{t.rarityLabel(entry.rarity)}</span></span>
-          </div>
-        </div>
-      </header>
+      <PokemonWindowHeader name={entry.name} sprite={form?.sprite ?? entry.sprite} types={types} note={form?.label} t={t}>
+        <RarityBadge rarity={entry.rarity} className="mt-2" t={t} />
+      </PokemonWindowHeader>
 
       {forms.length > 0 && (
         <div role="group" aria-label={x.forms} className="flex flex-wrap gap-2">
@@ -75,13 +60,15 @@ export const RideDetail: React.FC<RideDetailProps> = ({ row, data, onOpenSpawn, 
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             {getWays(riding).map((way) => {
-              const { icon: WayIcon, text, box } = WAY_LOOKS[way];
+              const { icon: WayIcon, text, tile, fill } = WAY_LOOKS[way];
               const style = x.styles[riding.ways[way]![0]];
               const [start, most] = getRange(riding, way, 'speed');
               return (
-                <section key={way} className={`rounded-2xl border-2 p-3 sm:last:odd:col-span-2 ${box}`}>
+                <section key={way} className={`rounded-2xl p-3 sm:last:odd:col-span-2 ${fill}`}>
                   <h3 className="flex items-center gap-2 text-base font-extrabold text-white">
-                    <WayIcon className={`h-6 w-6 ${text}`} />
+                    <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-950 ${tile}`}>
+                      <WayIcon aria-hidden className="h-5 w-5" />
+                    </span>
                     {x.ways[way]}
                     {style && <span className={`text-sm font-semibold ${text}`}>{style}</span>}
                   </h3>
