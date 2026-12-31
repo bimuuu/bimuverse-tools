@@ -1868,7 +1868,7 @@
     ],
     "spawnRaw": "All Overworld biomes except Desert",
     "condition": "",
-    "forms": "Hisuian form spawns in Frozen Peaks, Jagged Peaks, Snowy Slopes, Stony Peaks, (ATM x MSD)",
+    "forms": "Hisuian form spawns in Jagged Peaks, Snowy Slopes, Stony Peaks, Basalt Deltas",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/59.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/59.png",
     "conditions": [],

@@ -2,7 +2,8 @@ import React from 'react';
 import { ArrowUpDown, Bone, ChevronDown, CircleHelp, CloudLightning, CloudRain, Fish, FlaskConical, Info, Landmark, LocateFixed, MapPin, Moon, MoonStar, PackageOpen, Shovel, Star, Sun, SunDim, Sunrise, Sunset, TrendingUp, Waves, type LucideIcon } from 'lucide-react';
 import type { SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
-import { getConditions, getFormConditions, type ConditionGroup, type NamedCondition, type PlainCondition, type SpawnCondition } from '../../utils/spawnConditions';
+import { formatShare } from '../../utils/spawnFood';
+import { getConditions, getFormChance, getFormConditions, getPlaceChance, type ConditionGroup, type NamedCondition, type PlainCondition, type SpawnCondition } from '../../utils/spawnConditions';
 
 const PLAIN: Record<PlainCondition, [LucideIcon, string]> = {
   day: [Sun, 'bg-amber-300 text-slate-950'],
@@ -48,7 +49,14 @@ const Row: React.FC<{ icon: LucideIcon; color: string; label?: string; children:
   </p>
 );
 
-const Items: React.FC<{ items: SpawnCondition[]; t: Translations }> = ({ items, t }) => {
+/** Places with the chance there; undefined when none of them has one. */
+function placeRows(kind: NamedCondition, list: string[], dexId: number | null, form?: string) {
+  if (!['at', 'also', 'more', 'morenight'].includes(kind)) return undefined;
+  const rows = list.map((place) => ({ place, chance: getPlaceChance(dexId, place, form) }));
+  return rows.some((r) => r.chance) ? rows : undefined;
+}
+
+const Items: React.FC<{ items: SpawnCondition[]; dexId?: number | null; form?: string; t: Translations }> = ({ items, dexId = null, form, t }) => {
   const x = t.spawnConditions;
   /** "Red Flowers + Blue Flowers" needs both. */
   const name = (text: string) => text.split(' + ').map((one) => x.names[one] ?? one).join(' + ');
@@ -77,6 +85,26 @@ const Items: React.FC<{ items: SpawnCondition[]; t: Translations }> = ({ items, 
         if (item[0] === 'moon') return <Row key={key} icon={MoonStar} color="text-indigo-300" label={x.moon}>{item.slice(1).map((phase) => x.phases[phase as keyof typeof x.phases]).join(x.or)}</Row>;
         const [kind, ...list] = item as [NamedCondition, ...string[]];
         const [Icon, color] = NAMED[kind];
+        const rows = placeRows(kind, list, dexId, form);
+        if (rows)
+          return (
+            <div key={key} className="flex flex-col gap-1.5">
+              <Row icon={Icon} color={color}><span className="font-medium text-slate-300">{x.named[kind]}{!form && <span className="text-slate-400"> ({t.hunt.perSpawn})</span>}</span></Row>
+              <ul className="flex flex-col gap-1.5">
+                {rows.map(({ place, chance }) => (
+                  <li key={place} className="flex items-center justify-between gap-2 rounded-lg bg-slate-800/80 px-2.5 py-1.5">
+                    <span className="min-w-0 break-words text-[13px] font-bold leading-snug text-white">{name(place)}</span>
+                    {chance && (
+                      <span className="shrink-0 text-right leading-tight">
+                        <span className="block text-sm font-extrabold tabular-nums text-lime-300">{x.upTo(formatShare(chance.here))}</span>
+                        {chance.usual !== undefined && <span className="block text-xs tabular-nums text-slate-300">{x.usually(formatShare(chance.usual))}</span>}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
         return (
           <Row key={key} icon={Icon} color={color} label={list.length ? x.named[kind] : undefined}>
             {list.length ? list.map(name).join(', ') : x.fishAny}
@@ -87,14 +115,22 @@ const Items: React.FC<{ items: SpawnCondition[]; t: Translations }> = ({ items, 
   );
 };
 
-const Groups: React.FC<{ groups: ConditionGroup[]; label: (name: string) => string; t: Translations }> = ({ groups, label, t }) => (
+const Groups: React.FC<{ groups: ConditionGroup[]; label: (name: string) => string; /** Shows the chance at places. */ dexId: number | null; /** The groups are forms, with a chance of their own. */ forms?: boolean; t: Translations }> = ({ groups, label, dexId, forms, t }) => (
   <>
-    {groups.map(({ name, items }, i) => (
-      <div key={name ?? i} className={`flex flex-col gap-1.5 ${name ? 'border-l-2 border-slate-600 pl-2.5' : ''}`}>
-        {name && <p className="text-[13px] font-bold leading-snug text-amber-200">{label(name)}</p>}
-        <Items items={items} t={t} />
-      </div>
-    ))}
+    {groups.map(({ name, items }, i) => {
+      const chance = forms && name ? getFormChance(dexId, name) : undefined;
+      return (
+        <div key={name ?? i} className={`flex flex-col gap-1.5 ${name ? 'border-l-2 border-slate-600 pl-2.5' : ''}`}>
+          {name && (
+            <p className="flex items-baseline justify-between gap-2 text-[13px] font-bold leading-snug text-amber-200">
+              <span className="min-w-0 break-words">{label(name)}</span>
+              {chance !== undefined && <span className="shrink-0 text-sm font-extrabold leading-tight tabular-nums text-lime-300">{t.spawnConditions.upTo(formatShare(chance))}</span>}
+            </p>
+          )}
+          <Items items={items} dexId={dexId} form={forms ? name : undefined} t={t} />
+        </div>
+      );
+    })}
   </>
 );
 
@@ -113,30 +149,31 @@ export const SpawnConditions: React.FC<{ entry: SpawnEntry; t: Translations }> =
   const formLabel = (name: string) => (name === 'wild' ? x.wild : name.endsWith('*') ? x.becomes(name.slice(0, -1)) : x.form(name));
   const formGroups = forms ?? [];
   const formTitle = formGroups.some((g) => g.name) ? t.labelForm : x.moreTitle;
+  const perSpawn = formGroups.some((g) => g.name && getFormChance(entry.dexId, g.name) !== undefined) && <span className="font-medium text-slate-400"> ({t.hunt.perSpawn})</span>;
   return (
     <>
       {(known.length > 0 || raw) && (
         <section className={`${BOX} flex flex-col gap-2`}>
           <h4 className={TITLE}>{t.labelCondition}</h4>
-          <Groups groups={known} label={(name) => name} t={t} />
+          <Groups groups={known} label={(name) => name} dexId={entry.dexId} t={t} />
           {raw && <Row icon={CircleHelp} color="text-slate-300">{raw}</Row>}
         </section>
       )}
       {formGroups.length > OPEN_GROUPS ? (
         <details className={`${BOX} group relative z-10`}>
           <summary className={`${TITLE} flex min-h-7 cursor-pointer list-none items-center justify-between gap-2 [&::-webkit-details-marker]:hidden`}>
-            {formTitle} ({formGroups.length})
+            <span>{formTitle} ({formGroups.length}){perSpawn}</span>
             <ChevronDown aria-hidden className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
           </summary>
           <div className="mt-2 flex flex-col gap-3">
-            <Groups groups={formGroups} label={formLabel} t={t} />
+            <Groups groups={formGroups} label={formLabel} dexId={entry.dexId} forms t={t} />
           </div>
         </details>
       ) : (
         (formGroups.length > 0 || rawForms) && (
           <section className={`${BOX} flex flex-col gap-2`}>
-            <h4 className={TITLE}>{formTitle}</h4>
-            <Groups groups={formGroups} label={formLabel} t={t} />
+            <h4 className={TITLE}>{formTitle}{perSpawn}</h4>
+            <Groups groups={formGroups} label={formLabel} dexId={entry.dexId} forms t={t} />
             {rawForms && <Row icon={CircleHelp} color="text-slate-300">{rawForms}</Row>}
           </section>
         )

@@ -162,6 +162,10 @@ function chance(list: Candidate[], buckets: Record<string, number>, factor?: (c:
   return Object.keys(hits).reduce((sum, b) => sum + (all[b] ? ((buckets[b] ?? 0) / total) * (hits[b] / all[b]) : 0), 0);
 }
 
+/** How often one spawn at a spot is the wanted Pokémon, without food. */
+export const chanceAt = (data: SpawnFoodData, place: Place, target: ReadonlySet<number>): number =>
+  chance(candidatesAt(data, place, target, false), place.position === 'fishing' ? data.buckets.fishing : data.buckets.world);
+
 // ---- Places ------------------------------------------------------------------------------------
 
 const clamp = (value: number, [min, max]: [number | null, number | null]) => Math.min(max ?? Infinity, Math.max(min ?? -Infinity, value));
