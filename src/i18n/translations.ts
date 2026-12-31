@@ -110,6 +110,8 @@ export interface Translations {
   noResults: string;
   noResultsHint: string;
   labelBiome: string;
+  moreBiomes: (count: number) => string;
+  fewerBiomes: string;
   noNaturalSpawn: string;
   labelCondition: string;
   labelForm: string;
@@ -1728,6 +1730,8 @@ const th: Translations = {
   noResults: "ไม่พบโปเกม่อนที่ตรงกับตัวกรอง",
   noResultsHint: "ลองปรับคำค้นหาหรือล้างตัวกรองบางรายการ",
   labelBiome: "ไบโอมจุดเกิด",
+  moreBiomes: (count) => `ดูอีก ${count}`,
+  fewerBiomes: "ย่อ",
   noNaturalSpawn: "ไม่เกิดตามธรรมชาติ / พิเศษ",
   labelCondition: "เงื่อนไขการเกิด",
   labelForm: "ฟอร์มพิเศษ",
@@ -1772,6 +1776,8 @@ const th: Translations = {
       stakes: "ต้องเก็บ Stake ชนิดเดียวกันให้ครบ 8 อันก่อน จึงใช้ศาลได้",
       poltchageist: "มีร่าง Counterfeit และ Artisan",
       sinistcha: "มีร่าง Unremarkable และ Masterpiece",
+      porygon: "ใช้ Upgrade กับ Data Monitor ที่วางเดี่ยวๆ ได้ Porygon (มีโอกาส 20% ได้ Porygon2 แทน)",
+      porygonz: "ใช้ Dubious Disc กับ Data Monitor ที่วางเดี่ยวๆ มีโอกาสได้ 50% ถ้าพลาดจะเสียแผ่นไป",
     },
     names: {
       same: "ไบโอมเดียวกัน",
@@ -3717,6 +3723,8 @@ const en: Translations = {
   noResults: "No Pokémon match your filters",
   noResultsHint: "Try adjusting your search or clearing some filters",
   labelBiome: "Biomes",
+  moreBiomes: (count) => `${count} more`,
+  fewerBiomes: "Show less",
   noNaturalSpawn: "No natural spawn / Special",
   labelCondition: "Spawn conditions",
   labelForm: "Special Forms",
@@ -3761,6 +3769,8 @@ const en: Translations = {
       stakes: "Collect 8 stakes of the same type first to use the shrine",
       poltchageist: "Counterfeit and Artisan forms",
       sinistcha: "Unremarkable and Masterpiece forms",
+      porygon: "Use an Upgrade on a Data Monitor that stands alone (20% chance of Porygon2 instead)",
+      porygonz: "Use a Dubious Disc on a Data Monitor that stands alone. 50% chance, and the disc is lost if it fails",
     },
     names: { same: "the same biomes", Berries: "Cobblemon Berries" },
   },

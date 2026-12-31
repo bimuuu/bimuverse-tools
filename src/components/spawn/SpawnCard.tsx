@@ -1,8 +1,8 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import biomeIds from "../../data/biome-ids.json";
 import { getGroupId, getGroupQuery } from "../../utils/biomeGroups";
 import { OpenBiomeContext, OpenBiomeGroupContext } from "../../utils/openItem";
-import { ChevronRight, GitBranch, MapPin } from "lucide-react";
+import { ChevronDown, ChevronRight, GitBranch, MapPin } from "lucide-react";
 import type { EvolutionNode, SpawnEntry, PokemonType } from "../../types";
 import type { Translations } from "../../i18n/translations";
 import { hasEvolution } from "../../utils/evolution";
@@ -12,6 +12,9 @@ import { SpecialFormBadges } from "../forms/SpecialFormBadges";
 import { RARITY_STYLES } from "../cardLooks";
 import { PokemonCard } from "../pokemon/PokemonCard";
 import { SpawnConditions } from "./SpawnConditions";
+
+/** Longer lists start with the biomes it comes in most. */
+const FIRST_BIOMES = 6;
 
 interface SpawnCardProps {
   entry: SpawnEntry;
@@ -35,6 +38,8 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
   const rarityClass = RARITY_STYLES[entry.rarity] || RARITY_STYLES.Unknown;
   const openBiome = useContext(OpenBiomeContext);
   const openGroup = useContext(OpenBiomeGroupContext);
+  const [allBiomes, setAllBiomes] = useState(false);
+  const long = entry.biomes.length > FIRST_BIOMES + 1;
   const canEvolve = hasEvolution(evolutionChain);
   const specialForms = getSpecialForms(entry.dexId);
 
@@ -61,7 +66,7 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
             </div>
             {entry.biomes.length > 0 ? (
               <div className="flex flex-wrap gap-1">
-                {entry.biomes.map((biome) => {
+                {(long && !allBiomes ? entry.biomes.slice(0, FIRST_BIOMES) : entry.biomes).map((biome) => {
                   const id = (biomeIds as Record<string, string>)[biome];
                   const group = id ? undefined : getGroupQuery(biome);
                   const box = "inline-flex min-h-8 items-center rounded-md border px-2 py-1 text-xs";
@@ -86,6 +91,17 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
                     </span>
                   );
                 })}
+                {long && (
+                  <button
+                    type="button"
+                    aria-expanded={allBiomes}
+                    onClick={() => setAllBiomes(!allBiomes)}
+                    className="relative z-10 inline-flex min-h-10 items-center gap-1 rounded-md bg-emerald-400 px-2.5 py-1 text-xs font-bold text-slate-950 hover:bg-emerald-300 sm:min-h-8 cursor-pointer"
+                  >
+                    {allBiomes ? t.fewerBiomes : t.moreBiomes(entry.biomes.length - FIRST_BIOMES)}
+                    <ChevronDown aria-hidden className={`h-3.5 w-3.5 transition-transform ${allBiomes ? "rotate-180" : ""}`} />
+                  </button>
+                )}
               </div>
             ) : (
               <span className="text-xs italic text-slate-400">
