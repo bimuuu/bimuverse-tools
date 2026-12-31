@@ -1,6 +1,7 @@
 import React from 'react';
 import { Package, Sparkles, GitBranch } from 'lucide-react';
 import type { EvolutionNode, Language, PokemonType, TrainerPokemon, ZMoveOption } from '../../types';
+import { BigSprite } from '../BigSprite';
 import type { Translations } from '../../i18n/translations';
 import { getDefensiveWeaknesses } from '../../utils/typeEffectiveness';
 import { getBaseStatTotal } from '../../utils/statSummary';
@@ -40,7 +41,7 @@ const TYPE_DOT_COLORS: Record<PokemonType, string> = {
   fairy: 'bg-rose-300',
 };
 import { getCompactEvolutionPath, hasEvolution, toSpeciesSlug } from '../../utils/evolution';
-import { PokemonSprite, TypeBadge } from '../TypeBadge';
+import { TypeBadge } from '../TypeBadge';
 import { BattleTermTooltip } from './BattleTermTooltip';
 import { FormSwitcher } from './FormSwitcher';
 
@@ -108,7 +109,7 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
       {/* Header: Sprite, Name, Level, Types */}
       <div className="flex items-start gap-3">
         <div className="shrink-0 rounded-xl border border-slate-800 bg-slate-950/75 p-1.5">
-          <PokemonSprite src={mon.sprite} alt={mon.species} className="h-20 w-20" />
+          <BigSprite src={mon.sprite} className="h-20 w-20 sm:h-24 sm:w-24" />
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-2">

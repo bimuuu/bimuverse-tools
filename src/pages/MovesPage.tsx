@@ -9,6 +9,7 @@ import { NoResults, SearchHints } from '../components/search/SearchHints';
 import { useBattleData, useMoves } from '../utils/pokemonDetails';
 import { hasThai, matchPokemon } from '../utils/searchName';
 import { ALL_TYPES } from '../utils/typeEffectiveness';
+import { TYPE_LOOKS } from '../components/cardLooks';
 import { FilterSelect } from '../components/FilterSelect';
 import { Modal } from '../components/Modal';
 import { MoveDetail } from '../components/moves/MoveDetail';
@@ -166,18 +167,18 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
             const [Icon, color] = GOAL_ICONS[id];
             const active = goal === id;
             return (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => change(() => setGoal(active ? '' : id))}
-                className={`flex min-h-12 items-center gap-2 rounded-xl border-2 px-2.5 py-1.5 text-left text-[13px] font-semibold leading-tight cursor-pointer ${
-                  active ? 'border-green-400 bg-green-400 text-slate-950' : 'border-slate-700 bg-slate-800/80 text-white hover:border-green-400/70'
-                }`}
-              >
-                <Icon className={`h-5 w-5 shrink-0 ${active ? '' : color}`} />
-                {x.goals[id]}
-              </button>
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => change(() => setGoal(active ? '' : id))}
+                  className={`flex min-h-12 items-center gap-2 rounded-xl border-2 px-2.5 py-1.5 text-left text-[13px] font-semibold leading-tight cursor-pointer ${
+                    active ? 'border-green-400 bg-green-400 text-slate-950' : 'border-slate-700 bg-slate-800/80 text-white hover:border-green-400/70'
+                  }`}
+                >
+                  <Icon className={`h-5 w-5 shrink-0 ${active ? '' : color}`} />
+                  {x.goals[id]}
+                </button>
             );
           })}
         </div>
@@ -215,28 +216,35 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
           </div>
           {list.length === 0 && <NoResults query={text} title={x.noMoves} t={t} />}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {list.slice(0, visible).map(({ id, move, info, chance }) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => onSelect(id)}
-                className="flex flex-col rounded-2xl border border-slate-800 bg-slate-900/75 p-4 text-left transition-colors hover:border-green-400/60 hover:bg-slate-900 cursor-pointer"
-              >
-                <span className="flex w-full items-start justify-between gap-2">
-                  <span className="min-w-0">
-                    <span className="block text-base font-bold text-white">{info.name}</span>
-                    {hasThai(text) && move.th && <span className="block text-xs text-slate-400">{move.th}</span>}
+            {list.slice(0, visible).map(({ id, move, info, chance }) => {
+              const { icon: TypeIcon, tile } = TYPE_LOOKS[info.type];
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => onSelect(id)}
+                  className="relative flex flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/75 py-4 pl-5.5 pr-4 text-left transition-colors hover:border-green-400/60 hover:bg-slate-900 cursor-pointer"
+                >
+                  <span aria-hidden className={`absolute inset-y-0 left-0 w-1.5 ${tile}`} />
+                  <span className="flex w-full items-center gap-2.5">
+                    <span aria-hidden className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-950 ${tile}`}>
+                      <TypeIcon className="h-5 w-5" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-base font-bold leading-tight text-white">{info.name}</span>
+                      {hasThai(text) && move.th && <span className="block text-xs text-slate-400">{move.th}</span>}
+                    </span>
+                    <span className="flex shrink-0 flex-col items-end gap-1">
+                      <PriorityBadge priority={info.priority} t={t} />
+                      {chance < 100 && <span className="rounded-lg bg-green-400/15 px-2 py-0.5 text-xs font-bold text-green-200">{x.chance(Math.round(chance))}</span>}
+                    </span>
                   </span>
-                  <span className="flex shrink-0 flex-col items-end gap-1">
-                    <PriorityBadge priority={info.priority} t={t} />
-                    {chance < 100 && <span className="rounded-lg bg-green-400/15 px-2 py-0.5 text-xs font-bold text-green-200">{x.chance(Math.round(chance))}</span>}
-                  </span>
-                </span>
-                <MoveNumbers info={info} className="mt-2" t={t} />
-                <span className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-300">{(lang === 'th' && getThaiEffect('move', id)) || info.desc}</span>
-                <span className="mt-auto pt-3 text-xs font-semibold text-green-200">{x.learners(move.count)}</span>
-              </button>
-            ))}
+                  <MoveNumbers info={info} className="mt-2" t={t} />
+                  <span className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-300">{(lang === 'th' && getThaiEffect('move', id)) || info.desc}</span>
+                  <span className="mt-auto pt-3 text-xs font-semibold text-green-200">{x.learners(move.count)}</span>
+                </button>
+              );
+            })}
           </div>
           {list.length > visible && (
             <button type="button" onClick={() => setVisible(visible + SHOWN * 2)} className="mt-4 min-h-11 w-full rounded-xl border border-slate-700 bg-slate-900 text-sm font-semibold text-slate-200 hover:border-green-400/60 hover:text-white cursor-pointer">

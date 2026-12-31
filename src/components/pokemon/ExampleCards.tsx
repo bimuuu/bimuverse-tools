@@ -7,11 +7,12 @@ import { TypeBadge } from '../TypeBadge';
 
 interface ExampleCardsProps {
   title: string;
-  hint: string;
+  hint?: string;
   ids: readonly number[];
   byDex: ReadonlyMap<number | null, SpawnEntry>;
   /** In the colours of its shiny. */
   shiny?: boolean;
+  className?: string;
   onSelect: (dexId: number) => void;
   t: Translations;
 }
@@ -19,10 +20,10 @@ interface ExampleCardsProps {
 const SHINY = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny';
 
 /** What a page shows before a Pokémon is chosen: a few big ones to start with, for visitors without a name in mind. */
-export const ExampleCards: React.FC<ExampleCardsProps> = ({ title, hint, ids, byDex, shiny, onSelect, t }) => (
-  <section className="mt-6">
+export const ExampleCards: React.FC<ExampleCardsProps> = ({ title, hint, ids, byDex, shiny, className = 'mt-6', onSelect, t }) => (
+  <section className={className}>
     <h2 className="text-lg font-bold text-white">{title}</h2>
-    <p className="mt-0.5 text-sm text-slate-300">{hint}</p>
+    {hint && <p className="mt-0.5 text-sm text-slate-300">{hint}</p>}
     <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
       {ids.flatMap((id) => byDex.get(id) ?? []).map((s) => {
         const { icon: Icon, frame, band, mark } = TYPE_LOOKS[s.types[0] ?? 'normal'];

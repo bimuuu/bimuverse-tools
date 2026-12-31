@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Check, LayoutGrid, Link2, Plus, Trash2, X } from 'lucide-react';
+import { BigSprite } from '../BigSprite';
 import type { Translations } from '../../i18n/translations';
 import { TEAM_SIZE } from '../../utils/team';
-import { PokemonSprite } from '../TypeBadge';
 
 export interface TeamSlot {
   name: string;
@@ -99,7 +99,7 @@ export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, onRemove, 
                 aria-pressed={selected}
                 aria-label={mon ? mon.name : `${t.builds.emptySlot} ${i + 1}`}
                 onClick={() => onSlot(Math.min(i, team.length))}
-                className={`flex h-full min-h-24 w-full flex-col items-center justify-center rounded-xl border px-1 py-1.5 text-center transition-colors cursor-pointer ${
+                className={`flex h-full min-h-28 w-full flex-col items-center justify-center rounded-xl border px-1 py-1.5 text-center transition-colors cursor-pointer ${
                   selected
                     ? 'border-teal-500/70 bg-teal-500/20'
                     : mon
@@ -109,7 +109,7 @@ export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, onRemove, 
               >
                 {mon ? (
                   <>
-                    <PokemonSprite key={mon.sprite} src={mon.sprite} alt="" className="h-12 w-12" />
+                    <BigSprite src={mon.sprite} className="h-16 w-16 sm:h-20 sm:w-20" />
                     <span className="mt-1 text-xs font-semibold leading-tight text-slate-100 [overflow-wrap:anywhere]">{mon.name}</span>
                   </>
                 ) : (

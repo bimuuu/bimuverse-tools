@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Egg } from 'lucide-react';
 import type { BaseStats, BattleData, BreedingSelection, BuildsData, Language, PokemonDetailForm, PokemonDetails, SpawnEntry, SpecialForm, TrainerEntry, TrainerMode, TrainersDataset } from '../types';
+import { BigSprite } from '../components/BigSprite';
+import { ExampleCards } from '../components/pokemon/ExampleCards';
 import type { Translations } from '../i18n/translations';
 import { BuildCard } from '../components/builds/BuildCard';
 import { MatchupList } from '../components/builds/MatchupList';
@@ -10,7 +12,7 @@ import { Suggestions } from '../components/builds/Suggestions';
 import { TeamBar } from '../components/builds/TeamBar';
 import { TeamTypesCard } from '../components/builds/TeamTypesCard';
 import { FilterSelect } from '../components/FilterSelect';
-import { PokemonSprite, TypeBadge } from '../components/TypeBadge';
+import { TypeBadge } from '../components/TypeBadge';
 import { toSetId, type Build, type Matchup } from '../utils/buildAdvisor';
 import { useBattleData, useBuilds, useTeamDetails } from '../utils/pokemonDetails';
 import { formatDelta, getFoes, type Foe } from '../utils/battleForms';
@@ -294,7 +296,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
                 onClick={() => replaceAt(i, guest)}
                 className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 py-0.5 pl-1 pr-3 text-xs font-semibold text-slate-200 hover:border-teal-500/60 cursor-pointer"
               >
-                <PokemonSprite key={spriteOf(m)} src={spriteOf(m)} alt="" className="h-8 w-8" />
+                <BigSprite src={spriteOf(m)} className="m-1 h-10 w-10" />
                 {nameOf(m)}
               </button>
             ))}
@@ -345,27 +347,14 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
       ) : (
         <div className="flex flex-col gap-4">
           {team.length < TEAM_SIZE && (slot !== null || team.length === 0) && (
-            <div className="rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 px-6 py-8 text-center">
-              <p className="text-base font-bold text-slate-200">
-                {team.length ? t.builds.pickForSlot(team.length + 1) : t.builds.pickHint}
-              </p>
-              <div className="mt-4 flex flex-wrap justify-center gap-2">
-                {EXAMPLES.filter((id) => !team.some((m) => m.dexId === id)).map((id) => byDex.get(id)).map(
-                  (s) =>
-                    s && (
-                      <button
-                        key={s.id}
-                        type="button"
-                        onClick={() => pick(s.dexId!)}
-                        className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 py-1 pl-1.5 pr-3 text-sm font-semibold text-slate-200 hover:border-teal-500/60 hover:bg-slate-800 cursor-pointer"
-                      >
-                        <PokemonSprite src={s.sprite} alt="" className="h-9 w-9" />
-                        {s.name}
-                      </button>
-                    ),
-                )}
-              </div>
-            </div>
+            <ExampleCards
+              title={team.length ? t.builds.pickForSlot(team.length + 1) : t.builds.pickHint}
+              ids={EXAMPLES.filter((id) => !team.some((m) => m.dexId === id))}
+              byDex={byDex}
+              className="mt-2"
+              onSelect={pick}
+              t={t}
+            />
           )}
           {slot === null && team.length > 0 && (
             fielded && battle.data && builds.data ? (
@@ -518,7 +507,7 @@ const BuildResult: React.FC<BuildResultProps> = ({
       <article className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 shadow-lg sm:p-5">
         <div className="mb-4 flex flex-wrap items-center gap-4">
           <div className="shrink-0 rounded-xl border border-slate-800 bg-slate-950/70 p-1">
-            <PokemonSprite key={form.sprite ?? pokemon.sprite} src={form.sprite ?? pokemon.sprite} alt={pokemon.name} className="h-20 w-20" />
+            <BigSprite src={form.sprite ?? pokemon.sprite} className="h-24 w-24 sm:h-28 sm:w-28" />
           </div>
           <div className="min-w-0 flex-1">
             <h2 className="text-xl font-extrabold text-white">
@@ -573,7 +562,7 @@ const BuildResult: React.FC<BuildResultProps> = ({
                       : 'border-slate-800 bg-slate-950/60 text-slate-300 hover:border-slate-600 hover:text-white'
                   }`}
                 >
-                  <PokemonSprite src={c.sprite ?? pokemon.sprite} alt="" className="h-9 w-9 shrink-0 sm:h-10 sm:w-10" />
+                  <BigSprite src={c.sprite ?? pokemon.sprite} className="h-11 w-11 shrink-0 sm:h-12 sm:w-12" />
                   <span className="min-w-0 leading-tight [overflow-wrap:anywhere]">
                     {c.text}
                     {c.needs && <span className="mt-0.5 block text-[12px] font-normal text-violet-200">{c.needs}</span>}

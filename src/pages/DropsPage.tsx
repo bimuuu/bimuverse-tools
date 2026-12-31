@@ -17,7 +17,7 @@ import {
 } from '../utils/drops';
 import { matchPokemon } from '../utils/searchName';
 import { FilterSelect } from '../components/FilterSelect';
-import { PokemonSprite } from '../components/TypeBadge';
+import { BigSprite } from '../components/BigSprite';
 import { PastureNotes } from '../components/drops/DropTables';
 import { ItemSourcesModal } from '../components/drops/ItemSourcesModal';
 import { PastureJobCard } from '../components/drops/PastureJobCard';
@@ -249,24 +249,26 @@ export const DropsPage: React.FC<DropsPageProps> = ({
                     className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 text-left transition-colors hover:border-slate-700 hover:bg-slate-900 cursor-pointer"
                   >
                     <span className="flex w-full items-center gap-3">
-                      <ItemIcon id={item.id} />
+                      <span className="flex shrink-0 items-center justify-center rounded-xl border border-slate-700/70 bg-slate-950/70 p-1.5">
+                        <ItemIcon id={item.id} className="h-16 w-16" />
+                      </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-base font-bold text-white">{item.name}</span>
-                        <span className="block min-h-4 truncate text-xs text-slate-400">{lang === 'th' ? item.th : t.drops.groups[item.group]}</span>
+                        <span className="line-clamp-2 text-base font-extrabold leading-tight text-white">{item.name}</span>
+                        <span className="mt-0.5 block min-h-4 truncate text-xs text-slate-300">{lang === 'th' ? item.th : t.drops.groups[item.group]}</span>
                       </span>
                     </span>
                     <span className="flex w-full items-center gap-2 rounded-xl border border-slate-800/80 bg-slate-950/50 p-2">
                       {best ? (
-                        <PokemonSprite src={best.pokemon.sprite} alt="" className="h-10 w-10 shrink-0" />
+                        <BigSprite src={best.pokemon.sprite} className="h-14 w-14 shrink-0" />
                       ) : (
-                        <span className="h-10" />
+                        <span className="h-14" />
                       )}
                       <span className="min-w-0 flex-1 text-sm">
                         <span className="block text-[12px] text-slate-400">{best ? `${t.drops.best} · ${t.rarityLabel(best.pokemon.rarity)}` : t.drops.ways.job}</span>
                         <span className="block truncate font-semibold text-slate-100">{best ? best.pokemon.name : job.group.text.text[lang].name}</span>
                       </span>
-                      <span className="shrink-0 text-right text-xs text-slate-400">
-                        <span className={`block font-mono text-sm font-bold ${rate == null ? 'text-slate-100' : 'text-lime-300'}`}>
+                      <span className="shrink-0 text-right text-xs font-medium text-slate-300">
+                        <span className={`block text-xl font-extrabold leading-tight tabular-nums ${rate == null ? 'text-white' : 'text-lime-300'}`}>
                           {rate != null ? formatAmount(rate) : formatChance((best?.row ?? job.row)[1])}
                         </span>
                         {rate != null ? t.drops.perHour : best ? t.drops.ways.defeat : t.drops.perRoundShort}

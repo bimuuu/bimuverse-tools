@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import type { BattleData } from '../../types';
+import { BigSprite } from '../BigSprite';
 import type { Translations } from '../../i18n/translations';
 import type { Attack, Matchup, Verdict } from '../../utils/buildAdvisor';
 import { applyForm, formatBoosts, getStatDelta, NORMAL_FORM, type Foe } from '../../utils/battleForms';
 import { formatBattleTermName } from '../../utils/battleTerms';
 import { FormSwitcher } from '../trainer/FormSwitcher';
-import { PokemonSprite, TypeBadge } from '../TypeBadge';
+import { TypeBadge } from '../TypeBadge';
 
 const VERDICT_STYLES: Record<Verdict, string> = {
   good: 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200',
@@ -137,7 +138,7 @@ export const MatchupList: React.FC<MatchupListProps> = ({
                 onClick={() => setOpen(expanded ? null : idx)}
                 className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left hover:bg-slate-800/50 cursor-pointer"
               >
-                <PokemonSprite key={mon.sprite} src={mon.sprite} alt="" className="h-11 w-11 shrink-0" />
+                <BigSprite src={mon.sprite} className="h-14 w-14 shrink-0 sm:h-16 sm:w-16" />
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-semibold text-white">
                     {mon.species}{' '}

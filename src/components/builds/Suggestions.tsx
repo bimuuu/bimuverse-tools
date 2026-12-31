@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Plus, Sparkles } from 'lucide-react';
 import type { BattleData, BuildsData, SpawnEntry, TrainerEntry } from '../../types';
+import { BigSprite } from '../BigSprite';
 import type { Translations } from '../../i18n/translations';
 import type { Foe } from '../../utils/battleForms';
 import type { Matchup } from '../../utils/buildAdvisor';
@@ -15,7 +16,7 @@ import {
   type Suggestion,
 } from '../../utils/teamAdvisor';
 import { FilterSelect } from '../FilterSelect';
-import { PokemonSprite, TypeBadge } from '../TypeBadge';
+import { TypeBadge } from '../TypeBadge';
 
 interface SuggestionsProps {
   team: (Fielded & { dexId: number; matchups: Matchup[] })[];
@@ -151,7 +152,7 @@ export const Suggestions: React.FC<SuggestionsProps> = ({
               const from = source !== dex && spawns.find((x) => x.dexId === source);
               return (
                 <li key={`${dex}${form.label ?? ''}`} className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-950/50 p-3">
-                  <PokemonSprite src={form.sprite ?? spawn.sprite} alt="" className="h-14 w-14 shrink-0" />
+                  <BigSprite src={form.sprite ?? spawn.sprite} className="h-16 w-16 shrink-0 sm:h-20 sm:w-20" />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="text-sm font-bold text-white">

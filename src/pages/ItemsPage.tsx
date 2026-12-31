@@ -164,26 +164,26 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
                     className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 text-left transition-colors hover:border-slate-700 hover:bg-slate-900 cursor-pointer"
                   >
                     <span className="flex w-full items-center gap-3">
-                      <ItemIcon id={id} />
+                      <span className="flex shrink-0 items-center justify-center rounded-xl border border-slate-700/70 bg-slate-950/70 p-1.5">
+                        <ItemIcon id={id} className="h-16 w-16" />
+                      </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-base font-bold text-white">{item.name}</span>
-                        <span className="block min-h-4 truncate text-xs text-slate-400">{(lang === 'th' && item.th) || i.groups[item.groups![0]]}</span>
+                        <span className="line-clamp-2 text-base font-extrabold leading-tight text-white">{item.name}</span>
+                        <span className="mt-0.5 block min-h-4 truncate text-xs text-slate-300">{(lang === 'th' && item.th) || i.groups[item.groups![0]]}</span>
+                        {item.shops && (
+                          <span className="mt-1.5 inline-flex items-center gap-1.5 rounded-lg bg-emerald-300 px-2 py-0.5 text-base font-extrabold tabular-nums text-slate-950">
+                            <Coins className="h-4 w-4" />
+                            <span className="sr-only">{i.ways.shop}</span>
+                            {formatMoney(item.shops[0][1])}
+                          </span>
+                        )}
                       </span>
                     </span>
                     <span className="w-full rounded-xl border border-slate-800/80 bg-slate-950/50 px-3 py-2">
                       <span className={`block text-[12px] font-semibold ${best && best.kind !== 'gacha' ? 'text-amber-200' : 'text-slate-400'}`}>{best ? i.ways[best.kind] : ' '}</span>
                       <span className="line-clamp-2 min-h-10 text-sm leading-5 text-slate-200">{best ? getWayLine(best, texts) : i.none}</span>
                     </span>
-                    <span className="mt-auto flex min-h-8 w-full items-center justify-between gap-2 border-t border-slate-800/70 pt-2.5 text-xs text-slate-400">
-                      <span>{others.length ? i.moreWays(others.length) : ' '}</span>
-                      {item.shops && (
-                        <span className="inline-flex items-center gap-1 text-sm font-bold tabular-nums text-emerald-300">
-                          <Coins className="h-3.5 w-3.5" />
-                          <span className="sr-only">{i.ways.shop}</span>
-                          {formatMoney(item.shops[0][1])}
-                        </span>
-                      )}
-                    </span>
+                    {others.length > 0 && <span className="mt-auto w-full border-t border-slate-800/70 pt-2.5 text-xs text-slate-300">{i.moreWays(others.length)}</span>}
                   </button>
                 );
               })}
