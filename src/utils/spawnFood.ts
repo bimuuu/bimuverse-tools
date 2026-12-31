@@ -91,7 +91,7 @@ function fits(data: SpawnFoodData, c: SpawnCondition, place: Place, snack: boole
   return !c.fluid || c.fluid === place.fluid;
 }
 
-interface Candidate {
+export interface Candidate {
   detail: SpawnDetail;
   bucket: SpawnBucket;
   weight: number;
@@ -122,7 +122,7 @@ function shareOf(who: number | HerdMember[], target: ReadonlySet<number>, first:
   return first ? sum : 1 - miss;
 }
 
-function candidatesAt(data: SpawnFoodData, place: Place, target: ReadonlySet<number>, snack: boolean): Candidate[] {
+export function candidatesAt(data: SpawnFoodData, place: Place, target: ReadonlySet<number>, snack: boolean): Candidate[] {
   const one = snack || place.position === 'fishing';
   const found: Candidate[] = [];
   for (const detail of detailsAt(data, place.biome, place.position)) {
@@ -135,10 +135,10 @@ function candidatesAt(data: SpawnFoodData, place: Place, target: ReadonlySet<num
   return found;
 }
 
-/** Baits flatten the rarities: every weight is raised to a power below 1. */
-function flatten(buckets: Record<string, number>, tier: number): Record<string, number> {
+/** Baits, and Luck of the Sea on a rod, flatten the rarities: every weight is raised to a power below 1. The first tier counts for more when fishing. */
+function flatten(buckets: Record<string, number>, tier: number, fishing: boolean): Record<string, number> {
   if (tier <= 0) return buckets;
-  const power = 1 / (1.2 + 0.2 * (tier - 1));
+  const power = 1 / ((fishing ? 1.29 : 1.2) + 0.2 * (tier - 1));
   return Object.fromEntries(Object.entries(buckets).map(([k, v]) => [k, v ** power]));
 }
 
@@ -160,13 +160,13 @@ function chance(list: Candidate[], buckets: Record<string, number>, factor?: (c:
 const clamp = (value: number, [min, max]: [number | null, number | null]) => Math.min(max ?? Infinity, Math.max(min ?? -Infinity, value));
 
 /** Biomes that only exist underground. */
-const CAVES = new Set(['minecraft:lush_caves', 'minecraft:dripstone_caves', 'minecraft:deep_dark', 'minecraft:sulfur_caves']);
+export const CAVES = new Set(['minecraft:lush_caves', 'minecraft:dripstone_caves', 'minecraft:deep_dark', 'minecraft:sulfur_caves']);
 const isOpenCave = (data: SpawnFoodData, place: Place) => place.sky > 0 && CAVES.has(data.biomes[place.biome].id);
 /** Blocks that are around anyway where the biome has them. */
 const EVERYDAY = new Set(['#minecraft:leaves', '#cobblemon:trees', 'minecraft:water']);
 
 /** Spots where a spawn is possible, with everything it does not ask for left ordinary. */
-function placesFor(data: SpawnFoodData, detail: SpawnDetail): Place[] {
+export function placesFor(data: SpawnFoodData, detail: SpawnDetail): Place[] {
   const [, , position, set, conditionId, exceptions, multipliers] = detail;
   const c = data.conditions[conditionId];
   const asked = [c, ...multipliers.map(([i]) => data.conditions[i])];
@@ -271,6 +271,14 @@ export function getTargets(data: SpawnFoodData, dexId: number): SpawnTarget[] {
     .map(({ info, forms }) => ({ key: info.label ?? '', label: info.label, forms, info }));
 }
 
+/** Enchantments of a rod: Lure and Luck of the Sea. */
+export interface Rod {
+  lure: number;
+  luck: number;
+}
+/** How often each rarity comes up on a rod. */
+export const getRodBuckets = (data: SpawnFoodData, luck: number, tier = 0): Record<string, number> => flatten(data.buckets.fishing, luck + tier, true);
+
 /** The best spot of a biome for one Pokémon. */
 export interface Spot {
   key: string;
@@ -288,24 +296,27 @@ export interface Spot {
 const isSpecial = (data: SpawnFoodData, { place, moon }: { place: Place; moon: boolean }) =>
   moon || place.lure > 0 || isOpenCave(data, place) || place.weather !== 'clear' || place.slime || place.structure !== undefined || (place.near !== undefined && !EVERYDAY.has(data.refs[place.near].id));
 
+const ordinaryRod = (place: Place): Place => ({ ...place, lure: 0 });
+
 /**
  * The best spot of every biome where the Pokémon can appear, best first. A biome comes twice when
- * special conditions make it clearly better.
+ * special conditions make it clearly better. With `rod`, only what that rod can catch counts.
  */
-export function getSpots(data: SpawnFoodData, target: SpawnTarget, fishing: boolean): Spot[] {
+export function getSpots(data: SpawnFoodData, target: SpawnTarget, fishing: boolean, rod?: Rod): Spot[] {
   const best = new Map<string, Spot>();
   const tried = new Set<string>();
-  const buckets = fishing ? data.buckets.fishing : data.buckets.world;
+  const buckets = fishing ? getRodBuckets(data, rod?.luck ?? 0) : data.buckets.world;
   for (const detail of data.details) {
     if ((detail[2] === 'fishing') !== fishing || !shareOf(detail[7], target.forms, false)) continue;
     const moon = data.conditions[detail[4]].moon !== undefined;
-    for (const place of placesFor(data, detail)) {
+    for (const ordinary of placesFor(data, detail)) {
+      const place = rod ? { ...ordinary, lure: rod.lure } : ordinary;
       const id = JSON.stringify(place);
       if (tried.has(id)) continue;
       tried.add(id);
       const list = candidatesAt(data, place, target.forms, false);
       const value = chance(list, buckets);
-      const special = isSpecial(data, { place, moon });
+      const special = isSpecial(data, { place: rod ? ordinaryRod(place) : place, moon });
       const key = `${data.biomes[place.biome].id}${special ? '+' : ''}`;
       const known = best.get(key);
       if (value <= (known?.chance ?? 0) * 1.02) continue; // a simpler spot wins when it hardly matters
@@ -484,13 +495,52 @@ export interface FoodAdvice {
   mealCap: number;
 }
 
+interface BaitMix {
+  mix: [string, number][];
+  value: number;
+}
+/** What to add to a Poké Snack or, when fishing, put on a rod or in a Poké Bait. */
+export function getBaitMixes(data: SpawnFoodData, target: SpawnTarget, place: Place, luck = 0): { plain: number; single: BaitMix; easy: BaitMix; best: BaitMix } {
+  const { types, eggs, evs } = target.info;
+  const fishing = place.position === 'fishing';
+  const list = candidatesAt(data, place, target.forms, !fishing);
+  const details = list.map((c) => c.detail);
+  const useful = data.baits
+    .filter(([, b]) => b.type?.some(([x]) => (types as string[]).includes(x)) || b.egg?.some(([x]) => eggs.includes(x)) || b.ev?.some(([x]) => evs.includes(x)) || b.rarity)
+    .map(([id]) => id);
+  // Of the weaker rarity items only the cheapest is worth showing.
+  const weak = useful.filter((id) => data.baits.find(([b]) => b === id)![1].rarity && !isRareBait(data, id));
+  const pool = useful.filter((id) => !weak.includes(id) || id === (weak.includes('minecraft:golden_carrot') ? 'minecraft:golden_carrot' : weak[0]));
+  const evaluate = (mix: [string, number][]) => {
+    const { factors, tier } = baitFactors(data, details, mix);
+    return chance(list, fishing ? getRodBuckets(data, luck, tier) : flatten(data.buckets.snack, tier, false), (_, i) => factors[i]);
+  };
+  const all = mixes(pool, SLOTS);
+  const common = all.filter((mix) => !mix.some(([id]) => isRareBait(data, id)));
+  return {
+    plain: evaluate([]),
+    single: bestMix(common.filter((mix) => sizeOf(mix) < 2), evaluate),
+    easy: bestMix(common, evaluate),
+    best: bestMix(all, evaluate),
+  };
+}
+const isRareBait = (data: SpawnFoodData, id: string) => (data.baits.find(([b]) => b === id)?.[1].rarity ?? 0) >= RARE_BAIT;
+/** Best mix; a simpler one wins unless more really helps. */
+function bestMix(list: [string, number][][], value: (mix: [string, number][]) => number): BaitMix {
+  let best: BaitMix | undefined;
+  for (const mix of [...list].sort((a, b) => sizeOf(a) - sizeOf(b))) {
+    const v = value(mix);
+    if (!best || v > best.value * 1.002) best = { mix, value: v };
+  }
+  return best!;
+}
+
 /** What helps at a spot, best first. */
 export function getFoodAdvice(data: SpawnFoodData, target: SpawnTarget, spot: Spot): FoodAdvice {
   const { place } = spot;
   const { types, eggs, evs } = target.info;
   const fishing = place.position === 'fishing';
   const options: FoodOption[] = [];
-  const isRare = (id: string) => (data.baits.find(([b]) => b === id)?.[1].rarity ?? 0) >= RARE_BAIT;
   const add = (way: FoodOption['way'], dishes: Dish[], value: number, plain?: number) =>
     options.push({
       key: `${way}|${dishes.map((d) => `${d.item}+${d.seasonings.map(([id, n]) => `${id}*${n}`).join()}`).join('|')}`,
@@ -499,17 +549,8 @@ export function getFoodAdvice(data: SpawnFoodData, target: SpawnTarget, spot: Sp
       chance: value,
       plain,
       cost: dishes.reduce((sum, d) => sum + dishCost(data, d), 0),
-      rare: dishes.some((d) => d.seasonings.some(([id]) => isRare(id))),
+      rare: dishes.some((d) => d.seasonings.some(([id]) => isRareBait(data, id))),
     });
-  /** Best mix; a simpler one wins unless more really helps. */
-  const bestMix = (list: [string, number][][], value: (mix: [string, number][]) => number) => {
-    let best: { mix: [string, number][]; value: number } | undefined;
-    for (const mix of [...list].sort((a, b) => sizeOf(a) - sizeOf(b))) {
-      const v = value(mix);
-      if (!best || v > best.value * 1.002) best = { mix, value: v };
-    }
-    return best!;
-  };
 
   let mealCap = 0;
   if (!fishing) {
@@ -580,27 +621,11 @@ export function getFoodAdvice(data: SpawnFoodData, target: SpawnTarget, spot: Sp
 
   // Poké Snack on the ground, Poké Bait on the rod.
   const way = fishing ? 'bait' : 'snack';
-  const buckets = fishing ? data.buckets.fishing : data.buckets.snack;
-  const list = candidatesAt(data, place, target.forms, !fishing);
-  const details = list.map((c) => c.detail);
-  const useful = data.baits
-    .filter(([, b]) => b.type?.some(([x]) => (types as string[]).includes(x)) || b.egg?.some(([x]) => eggs.includes(x)) || b.ev?.some(([x]) => evs.includes(x)) || b.rarity)
-    .map(([id]) => id);
-  // Of the weaker rarity items only the cheapest is worth showing.
-  const weak = useful.filter((id) => data.baits.find(([b]) => b === id)![1].rarity && !isRare(id));
-  const pool = useful.filter((id) => !weak.includes(id) || id === (weak.includes('minecraft:golden_carrot') ? 'minecraft:golden_carrot' : weak[0]));
-  const evaluate = (mix: [string, number][]) => {
-    const { factors, tier } = baitFactors(data, details, mix);
-    return chance(list, flatten(buckets, tier), (_, i) => factors[i]);
-  };
+  const { plain, easy, best } = getBaitMixes(data, target, place);
   const dish = (seasonings: [string, number][]): Dish => ({ item: fishing ? data.bait : data.snack, seasonings });
-  const plain = evaluate([]);
   if (plain > spot.chance * WORTH_ADDING) add(way, [dish([])], plain);
-  const all = mixes(pool, SLOTS);
-  const easy = bestMix(all.filter((mix) => !mix.some(([id]) => isRare(id))), evaluate);
   if (easy.mix.length && easy.value > Math.max(plain, spot.chance) * WORTH_ADDING) add(way, [dish(easy.mix)], easy.value, plain);
-  const best = bestMix(all, evaluate);
-  if (best.mix.some(([id]) => isRare(id)) && best.value > Math.max(easy.value, spot.chance) * WORTH_ADDING) add(way, [dish(best.mix)], best.value, plain);
+  if (best.mix.some(([id]) => isRareBait(data, id)) && best.value > Math.max(easy.value, spot.chance) * WORTH_ADDING) add(way, [dish(best.mix)], best.value, plain);
 
   options.sort((a, b) => b.chance - a.chance || a.cost - b.cost);
   const gain = (o: FoodOption) => (o.chance - spot.chance) / o.cost;

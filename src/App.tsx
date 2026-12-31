@@ -3,6 +3,7 @@ import type {
   BreedingSelection,
   CatchSelection,
   EvolutionSelection,
+  FishingSelection,
   Language,
   MoneySelection,
   PageTab,
@@ -24,6 +25,7 @@ import {
   BreedingPage,
   EvolutionPage,
   CatchingPage,
+  FishingPage,
   JourneyPage,
   BuildsPage,
   TrainingPage,
@@ -49,6 +51,7 @@ import {
   type JourneySelection,
 } from "./utils/journey";
 import { readCatching, writeCatching } from "./utils/catching";
+import { readFishing, writeFishing } from "./utils/fishing";
 import { readBreeding, writeBreeding } from "./utils/breeding";
 import { readEvolution, writeEvolution } from "./utils/evolutionWays";
 import { readTraining, writeTraining } from "./utils/training";
@@ -64,7 +67,7 @@ import {
 const loadSearch = () => import("./components/search/SearchDialog");
 const SearchDialog = lazy(() => loadSearch().then((m) => ({ default: m.SearchDialog })));
 
-const TABS: PageTab[] = ["spawns", "forms", "legendary", "shiny", "breeding", "evolution", "catching", "journey", "builds", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "berries", "money", "about"];
+const TABS: PageTab[] = ["spawns", "forms", "legendary", "shiny", "breeding", "evolution", "catching", "fishing", "journey", "builds", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "berries", "money", "about"];
 
 const readTab = (params: URLSearchParams): PageTab =>
   TABS.find((tab) => tab === params.get("tab")) ?? "spawns";
@@ -142,6 +145,10 @@ const App: React.FC = () => {
     readCatching(initial),
   );
 
+  const [fishing, setFishing] = useState<FishingSelection>(() =>
+    readFishing(initial),
+  );
+
   // Pokémon whose details are open on the spawn page
   const [spawnDetailId, setSpawnDetailId] = useState(() => readDex(initial, "spawns"));
 
@@ -191,6 +198,7 @@ const App: React.FC = () => {
         if (tab === "breeding") setBreeding(readBreeding(params));
         if (tab === "evolution") setEvolution(readEvolution(params));
         if (tab === "catching") setCatching(readCatching(params));
+        if (tab === "fishing") setFishing(readFishing(params));
         if (tab === "journey") setJourney(readJourney(params));
         if (tab === "raid") setRaid(readRaid(params));
         if (tab === "drops") setDrops(readDrops(params));
@@ -230,6 +238,9 @@ const App: React.FC = () => {
     if (activeTab === "catching") {
       writeCatching(params, catching);
     }
+    if (activeTab === "fishing") {
+      writeFishing(params, fishing);
+    }
     if (activeTab === "journey") {
       params.set("region", journey.region);
       if (journey.mode !== "default") params.set("mode", journey.mode);
@@ -266,7 +277,7 @@ const App: React.FC = () => {
       params.set("trainer", trainerId);
     }
     syncAddress(`${window.location.pathname}?${params.toString()}`);
-  }, [activeTab, filters, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, journey, raid, builds, drops, food, itemId, berryId, money, training, trainerId]);
+  }, [activeTab, filters, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, fishing, journey, raid, builds, drops, food, itemId, berryId, money, training, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setFilters((all) => ({ ...all, spawns: { type } }));
@@ -340,6 +351,13 @@ const App: React.FC = () => {
     window.scrollTo({ top: 0 });
   };
 
+  const handleOpenFishing = (dexId: number) => {
+    closeDetails();
+    setFishing((current) => ({ view: "pokemon", dexId, lure: current.lure, luck: current.luck }));
+    setActiveTab("fishing");
+    window.scrollTo({ top: 0 });
+  };
+
   const handleOpenItem = (id: string) => {
     setItemId(id);
     setActiveTab("items");
@@ -375,16 +393,6 @@ const App: React.FC = () => {
   };
 
   const [searching, setSearching] = useState(false);
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key.toLowerCase() !== "k" || !(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      // Not over an open window.
-      if (!document.querySelector("dialog[open]")) setSearching(true);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
 
   const handleSearchOpen = (entry: SearchEntry, tab: PageTab) => {
     if (entry.kind === "page") return handleOpenPage(tab);
@@ -396,6 +404,7 @@ const App: React.FC = () => {
     const { dexId, name } = entry;
     if (tab === "legendary") return handleOpenLegendary(dexId);
     if (tab === "catching") return handleOpenCatching(dexId);
+    if (tab === "fishing") return handleOpenFishing(dexId);
     if (tab === "builds") return handleBuildPokemon(dexId);
     if (tab === "evolution") return handleOpenEvolution(dexId);
     if (tab === "shiny") return handleFindShiny(dexId);
@@ -585,6 +594,14 @@ const App: React.FC = () => {
           <CatchingPage
             selection={catching}
             onChange={setCatching}
+            lang={lang}
+            t={t}
+          />
+        ) : activeTab === "fishing" ? (
+          <FishingPage
+            selection={fishing}
+            onChange={setFishing}
+            onOpenSpawn={handleJumpToPokemon}
             lang={lang}
             t={t}
           />

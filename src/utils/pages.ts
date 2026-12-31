@@ -16,6 +16,7 @@ export const getPageLabels = (t: Translations): Record<PageTab, string> => ({
   breeding: t.navBreeding,
   evolution: t.navEvolution,
   catching: t.navCatching,
+  fishing: t.navFishing,
   journey: t.navJourney,
   raid: t.navRaid,
   trainers: t.navTrainers,

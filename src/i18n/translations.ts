@@ -2,6 +2,8 @@ import type { ItemWayKind } from '../utils/itemFinder';
 import type { ShinyMethodId } from "../utils/shiny";
 import type { CatchTipId } from "../utils/catching";
 import type { SearchKind, BaseStats, BallNeed, BerryUse, CatchCondition, CatchHp, CatchStatus, DropsData, DropTableEntry, MoneyCalc, MoneyView } from "../types";
+import type { BaitGroup, Water } from "../utils/fishing";
+import type { FishingView } from "../types";
 import type { SellGroup } from "../utils/money";
 import type { MoneyStage, MoneyUnit } from "../utils/money";
 import type { DropGroup, DropWay } from "../utils/drops";
@@ -52,6 +54,7 @@ export interface Translations {
   navBreeding: string;
   navEvolution: string;
   navCatching: string;
+  navFishing: string;
   navTrainers: string;
   navJourney: string;
   navRaid: string;
@@ -401,11 +404,81 @@ export interface Translations {
     goalsTitle: string;
     goals: Record<"spawns" | "catching" | "items" | "money" | "builds" | "training" | "journey" | "shiny", string>;
     kinds: Record<SearchKind, string>;
-    actions: Record<"legendary" | "spawns" | "catching" | "builds" | "evolution" | "drops" | "shiny", string>;
+    actions: Record<"legendary" | "spawns" | "catching" | "fishing" | "builds" | "evolution" | "drops" | "shiny", string>;
     more: (count: number) => string;
     found: (count: number) => string;
     close: (text: string) => string;
     none: (text: string) => string;
+  };
+  fishing: {
+    title: string;
+    subtitle: string;
+    views: Record<FishingView, string>;
+    viewHints: Record<FishingView, string>;
+    whereAreYou: string;
+    waters: Record<Water, string>;
+    which: string;
+    mostBiomes: string;
+    manyBiomes: (n: number) => string;
+    anyCave: string;
+    alsoIn: (names: string) => string;
+    sameIn: (n: number) => string;
+    time: string;
+    found: (n: number, wait: string) => string;
+    empty: (share: string) => string;
+    showAll: (n: number) => string;
+    showLess: string;
+    myRod: string;
+    enchants: Record<"lure" | "luck", string>;
+    enchantHints: Record<"lure" | "luck", string>;
+    none: string;
+    fastest: string;
+    never: string;
+    /** Exact, for short waits. */
+    seconds: (n: number) => string;
+    duration: (seconds: number) => string;
+    pick: string;
+    clear: string;
+    allFish: (n: number) => string;
+    notFished: (name: string) => string;
+    seeSpawns: string;
+    needsLure: (name: string, level: number) => string;
+    useLure: (level: number) => string;
+    fishAt: string;
+    chance: string;
+    waiting: string;
+    otherPlaces: string;
+    baitTitle: string;
+    picks: Record<"easy" | "best" | "rare", string>;
+    direct: string;
+    cook: (item: string) => string;
+    wish: string;
+    wishes: Record<BaitGroup, string>;
+    howToUse: string;
+    chanceOf: (share: string) => string;
+    effects: {
+      rarity: (from: string, to: string) => string;
+      bite: (percent: number) => string;
+      shiny: (times: number) => string;
+      type: (type: string, times: number) => string;
+      egg: (group: string, times: number) => string;
+      ev: (stat: string) => string;
+      iv: (stat: string, n: number) => string;
+      nature: (stat: string) => string;
+      gender: Record<"male" | "female", string>;
+      level: (n: number) => string;
+      size: Record<"up" | "down", (percent: number) => string>;
+      mark: (times: number) => string;
+      friendship: (n: number) => string;
+      ability: string;
+      alpha: string;
+      drops: string;
+    };
+    startTitle: string;
+    getRod: string;
+    steps: (price: string) => [title: string, text: string][];
+    /** `items`: percent of bites that are items. */
+    notes: (items: number) => string[];
   };
   training: {
     title: string;
@@ -1156,6 +1229,7 @@ const th: Translations = {
   navBreeding: "ผสมพันธุ์",
   navEvolution: "วิวัฒนาการ",
   navCatching: "จับโปเกม่อน",
+  navFishing: "ตกปลา",
   navTrainers: "เทรนเนอร์",
   navJourney: "เส้นทาง",
   navRaid: "Raid Den",
@@ -1587,6 +1661,7 @@ const th: Translations = {
       legendary: "วิธีเจอ",
       spawns: "เกิดที่ไหน",
       catching: "ใช้บอลอะไร",
+      fishing: "ไปตกที่ไหน",
       builds: "จัดเซ็ต",
       evolution: "วิวัฒนาการ",
       drops: "ของดรอป",
@@ -1596,6 +1671,86 @@ const th: Translations = {
     found: (count) => `พบ ${count} รายการ`,
     close: (text) => `ไม่มีชื่อ "${text}" ที่ใกล้เคียงคือ`,
     none: (text) => `ไม่พบ "${text}" ลองเลือกดูจากหน้าเหล่านี้`,
+  },
+  fishing: {
+    title: "ตกปลา",
+    subtitle: "ดูว่าแหล่งน้ำไหนตกอะไรได้ และใช้เบ็ดกับเหยื่อแบบไหนถึงเจอเร็วสุด",
+    views: { place: "อยู่ตรงนี้", pokemon: "อยากได้ตัวนี้", bait: "เลือกเหยื่อ" },
+    viewHints: { place: "ดูว่าตกอะไรได้บ้าง", pokemon: "ดูที่ตก เบ็ด และเหยื่อ", bait: "ดูว่าแต่ละอย่างช่วยอะไร" },
+    whereAreYou: "ตกปลาที่ไหน",
+    waters: { river: "แม่น้ำ", ocean: "ทะเล", coast: "ชายหาด", swamp: "หนองน้ำ", jungle: "ป่าดงดิบ", forest: "ป่า", plains: "ทุ่งราบ", dry: "ที่แห้งแล้ง", cold: "ที่หนาวและภูเขา", mushroom: "เกาะเห็ด", cave: "ใต้ดิน", structure: "สิ่งก่อสร้าง" },
+    which: "แบบไหน",
+    mostBiomes: "ไบโอมส่วนใหญ่",
+    manyBiomes: (n) => `ได้หลายที่ (${n} ไบโอม)`,
+    anyCave: "แหล่งน้ำใต้ดิน เกือบทุกไบโอม",
+    alsoIn: (names) => `เหมือนกันที่ ${names}`,
+    sameIn: (n) => `ดูไบโอมที่ได้เท่ากัน ${n} แห่ง`,
+    time: "ช่วงเวลา",
+    found: (n, wait) => `ตกได้ ${n} แบบ · ปลากินเบ็ดทุก ~${wait}`,
+    empty: (share) => `อีก ${share} จะดึงขึ้นมาแล้วไม่ได้อะไร`,
+    showAll: (n) => `ดูทั้งหมด ${n} รายการ`,
+    showLess: "แสดงน้อยลง",
+    myRod: "เบ็ดของฉัน",
+    enchants: { lure: "Lure", luck: "Luck of the Sea" },
+    enchantHints: { lure: "กินเบ็ดเร็วขึ้น", luck: "เจอตัวหายากขึ้น" },
+    none: "ไม่มี",
+    fastest: "เร็วสุด",
+    never: "ตกไม่ได้",
+    seconds: (n) => `~${Math.round(n)} วิ`,
+    duration: (s) => (s < 95 ? `${Math.round(s)} วินาที` : s < 5700 ? `${Math.round(s / 60)} นาที` : `${Number((s / 3600).toFixed(s < 36000 ? 1 : 0)).toLocaleString("en-US")} ชม.`),
+    pick: "โปเกม่อนที่อยากตก",
+    clear: "ล้างที่เลือก",
+    allFish: (n) => `โปเกม่อนที่ตกได้ ${n} ชนิด`,
+    notFished: (name) => `${name} ตกปลาไม่ได้`,
+    seeSpawns: "ดูที่เกิดแบบอื่น",
+    needsLure: (name, level) => `จะตก ${name} ได้ เบ็ดต้องมี Lure ระดับ ${level}`,
+    useLure: (level) => `ใช้ Lure ระดับ ${level}`,
+    fishAt: "ไปตกที่",
+    chance: "โอกาส",
+    waiting: "เวลารอเฉลี่ย",
+    otherPlaces: "เลือกที่ตก",
+    baitTitle: "ใส่เหยื่ออะไรดี",
+    picks: { easy: "ง่ายสุด", best: "โอกาสสูงสุด", rare: "ถ้ามีของหายาก" },
+    direct: "ใส่เบ็ดได้เลย ไม่ต้องปรุง",
+    cook: (item) => `ใส่เป็นเครื่องปรุงตอนทำ ${item} ใน Campfire Pot แล้วใส่เบ็ด`,
+    wish: "อยากได้อะไร",
+    wishes: { rarity: "ตัวหายาก", bite: "รอสั้นลง", shiny: "Shiny", type: "ธาตุ", egg: "กลุ่มไข่", ev: "EV", iv: "IV", nature: "นิสัย", other: "อื่น ๆ" },
+    howToUse: "ใส่เบ็ดได้ทีละอย่าง ถ้าอยากรวมผล ให้ใส่เป็นเครื่องปรุงใน Poké Bait ได้ 3 ชิ้น",
+    chanceOf: (share) => `โอกาส ${share}`,
+    effects: {
+      rarity: (from, to) => `กลุ่มหายาก ${from} → ${to}`,
+      bite: (percent) => (percent >= 100 ? "กินเบ็ดแทบทันที" : `ช่วงรอสั้นลง ${percent}%`),
+      shiny: (times) => `โอกาส Shiny ×${times}`,
+      type: (type, times) => `ธาตุ${type} ×${times}`,
+      egg: (group, times) => `กลุ่มไข่ ${group} ×${times}`,
+      ev: (stat) => `เจอเฉพาะตัวที่ให้ EV ${stat}`,
+      iv: (stat, n) => `IV ${stat} +${n}`,
+      nature: (stat) => `นิสัยที่เพิ่ม${/^[A-Z]/.test(stat) ? " " : ""}${stat}`,
+      gender: { male: "ได้เพศผู้", female: "ได้เพศเมีย" },
+      level: (n) => `เลเวล +${n}`,
+      size: { up: (percent) => `ตัวใหญ่ขึ้น ${percent}%`, down: (percent) => `ตัวเล็กลง ${percent}%` },
+      mark: (times) => `โอกาสได้ Mark ×${times}`,
+      friendship: (n) => `ความสนิท +${n}`,
+      ability: "ได้ Hidden Ability",
+      alpha: "ได้ตัว Alpha",
+      drops: "สุ่มของดรอปเพิ่ม 1 ครั้ง",
+    },
+    startTitle: "เริ่มตกปลาอย่างไร",
+    getRod: "ดูวิธีหาเบ็ด",
+    steps: (price) => [
+      ["หาเบ็ด", `ซื้อ Poké Rod ราคา ${price} CobbleDollars เบ็ดธรรมดาของ Minecraft ตกโปเกม่อนไม่ได้`],
+      ["เสกเบ็ด", "Lure ให้กินเบ็ดเร็วขึ้น ส่วน Luck of the Sea ให้เจอตัวหายากขึ้น"],
+      ["ใส่เหยื่อ", "ในช่องเก็บของ ถือเหยื่อแล้วคลิกขวาที่เบ็ด"],
+      ["ดึงให้ทัน", "พอทุ่นจม ให้ดึงภายใน 1–2 วินาที ตัวหายากให้เวลาน้อยกว่า"],
+    ],
+    notes: (items) => [
+      "%: โอกาสที่โปเกม่อนที่กินเบ็ด 1 ตัวจะเป็นตัวนั้น",
+      `ไอเทม: ${items}% ของที่กินเบ็ดเป็นไอเทม ไม่ใช่โปเกม่อน`,
+      "เวลา: นับเฉพาะตอนรอให้กินเบ็ด ไม่รวมตอนสู้หรือเหวี่ยงเบ็ดใหม่",
+      "เหยื่อ: ใช้ 1 ชิ้นต่อโปเกม่อน 1 ตัว ถ้าได้ไอเทมหรือดึงไม่ทันจะไม่เสีย",
+      "เบ็ด: ทุกสีตกได้เหมือนกัน ยกเว้น Love Rod ตก Wooper ลายหัวใจได้ และ Master Rod ตก Whiscash ลาย Nero ได้",
+      "ตอนจับ: Lure Ball จับตัวที่ตกได้ดีขึ้น 4 เท่า",
+    ],
   },
   training: {
     title: "ฝึก EV และเลเวล",
@@ -2510,6 +2665,7 @@ const en: Translations = {
   navBreeding: "Breeding",
   navEvolution: "Evolution",
   navCatching: "Catching",
+  navFishing: "Fishing",
   navTrainers: "Trainers",
   navJourney: "Journey",
   navRaid: "Raids",
@@ -2944,6 +3100,7 @@ const en: Translations = {
       legendary: "How to find it",
       spawns: "Where it spawns",
       catching: "Best balls",
+      fishing: "Fish for it",
       builds: "Build a set",
       evolution: "Evolution",
       drops: "Drops",
@@ -2953,6 +3110,86 @@ const en: Translations = {
     found: (count) => `${count} found`,
     close: (text) => `Nothing is called "${text}". Closest names:`,
     none: (text) => `Nothing found for "${text}". Try browsing these pages`,
+  },
+  fishing: {
+    title: "Fishing",
+    subtitle: "See what bites in each kind of water, and which rod and bait find it soonest",
+    views: { place: "I am here", pokemon: "I want this one", bait: "Choose bait" },
+    viewHints: { place: "See what you can catch", pokemon: "Where, with which rod and bait", bait: "See what each one does" },
+    whereAreYou: "Where are you fishing?",
+    waters: { river: "River", ocean: "Ocean", coast: "Beach", swamp: "Swamp", jungle: "Jungle", forest: "Forest", plains: "Plains", dry: "Dry land", cold: "Cold and mountains", mushroom: "Mushroom Fields", cave: "Underground", structure: "Structures" },
+    which: "Which one",
+    mostBiomes: "Most biomes",
+    manyBiomes: (n) => `Many places (${n} biomes)`,
+    anyCave: "Underground water, almost any biome",
+    alsoIn: (names) => `Same in ${names}`,
+    sameIn: (n) => `Show the ${n} biomes with the same chance`,
+    time: "Time of day",
+    found: (n, wait) => `${n} kinds bite · one bite every ~${wait}`,
+    empty: (share) => `The other ${share} of the time you reel in nothing`,
+    showAll: (n) => `Show all ${n}`,
+    showLess: "Show less",
+    myRod: "My rod",
+    enchants: { lure: "Lure", luck: "Luck of the Sea" },
+    enchantHints: { lure: "faster bites", luck: "more rare Pokémon" },
+    none: "None",
+    fastest: "Fastest",
+    never: "Never",
+    seconds: (n) => `~${Math.round(n)} s`,
+    duration: (s) => (s < 95 ? `${Math.round(s)} s` : s < 5700 ? `${Math.round(s / 60)} min` : `${Number((s / 3600).toFixed(s < 36000 ? 1 : 0)).toLocaleString("en-US")} h`),
+    pick: "Pokémon to fish for",
+    clear: "Clear",
+    allFish: (n) => `All ${n} Pokémon you can fish up`,
+    notFished: (name) => `${name} cannot be fished up`,
+    seeSpawns: "See other places it spawns",
+    needsLure: (name, level) => `${name} only bites on a rod with Lure ${level}`,
+    useLure: (level) => `Use Lure ${level}`,
+    fishAt: "Go fishing in",
+    chance: "Chance",
+    waiting: "Average wait",
+    otherPlaces: "Choose a place",
+    baitTitle: "Which bait to use",
+    picks: { easy: "Easiest", best: "Highest chance", rare: "With a rare item" },
+    direct: "Goes straight on the rod, no cooking",
+    cook: (item) => `Add as seasoning when cooking ${item} in a Campfire Pot, then put it on the rod`,
+    wish: "What do you want?",
+    wishes: { rarity: "Rare ones", bite: "Shorter wait", shiny: "Shiny", type: "Type", egg: "Egg group", ev: "EVs", iv: "IVs", nature: "Nature", other: "Other" },
+    howToUse: "A rod holds one kind at a time. To combine effects, add up to 3 as seasoning to a Poké Bait.",
+    chanceOf: (share) => `${share} chance`,
+    effects: {
+      rarity: (from, to) => `Rare groups ${from} → ${to}`,
+      bite: (percent) => (percent >= 100 ? "Bites almost at once" : `Wait ${percent}% shorter`),
+      shiny: (times) => `Shiny chance ×${times}`,
+      type: (type, times) => `${type} type ×${times}`,
+      egg: (group, times) => `${group} egg group ×${times}`,
+      ev: (stat) => `Only Pokémon that give ${stat} EVs`,
+      iv: (stat, n) => `${stat} IV +${n}`,
+      nature: (stat) => `Nature that raises ${stat}`,
+      gender: { male: "Male", female: "Female" },
+      level: (n) => `Level +${n}`,
+      size: { up: (percent) => `${percent}% bigger`, down: (percent) => `${percent}% smaller` },
+      mark: (times) => `Mark chance ×${times}`,
+      friendship: (n) => `Friendship +${n}`,
+      ability: "Hidden Ability",
+      alpha: "Alpha Pokémon",
+      drops: "One more roll for drops",
+    },
+    startTitle: "How to start",
+    getRod: "How to get a rod",
+    steps: (price) => [
+      ["Get a rod", `Buy a Poké Rod for ${price} CobbleDollars. Minecraft’s own rod does not catch Pokémon.`],
+      ["Enchant it", "Lure brings faster bites. Luck of the Sea brings more rare Pokémon."],
+      ["Add bait", "In your inventory, pick up the bait and right-click the rod with it."],
+      ["Reel in on time", "When the bobber dips, reel in within 1–2 seconds. Rare ones give you less time."],
+    ],
+    notes: (items) => [
+      "%: the chance that one Pokémon that bites is that one",
+      `Items: ${items}% of bites are items instead of Pokémon`,
+      "Time: only the wait for a bite, without battles or casting again",
+      "Bait: one is used per Pokémon. Items and missed bites cost none",
+      "Rods: every colour fishes the same, but only a Love Rod gets the heart-patterned Wooper and only a Master Rod the Nero Whiscash",
+      "Catching: a Lure Ball works 4 times better on fished Pokémon",
+    ],
   },
   training: {
     title: "EV & Level Training",

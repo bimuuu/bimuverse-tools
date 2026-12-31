@@ -89,14 +89,14 @@ export const PACK_SOURCES: SourceText[] = [
     name: 'Cobblemon',
     files: ['cobblemon'],
     text: { en: 'Stats, moves, abilities, evolutions, drops, spawns, items, berries with their pictures, and the battle system.', th: 'ค่าพลัง ท่า อบิลิตี้ การวิวัฒนาการ ของดรอป การเกิด ไอเทม เบอร์รี่และรูปเบอร์รี่ และระบบต่อสู้' },
-    pages: ['spawns', 'catching', 'builds', 'training', 'drops', 'food', 'shiny', 'breeding', 'evolution', 'items', 'berries'],
+    pages: ['spawns', 'catching', 'fishing', 'builds', 'training', 'drops', 'food', 'shiny', 'breeding', 'evolution', 'items', 'berries'],
   },
   {
     name: 'COBBLEVERSE datapacks',
     files: ['datapack', 'loot', 'johto', 'hoenn', 'sinnoh'],
     url: MODPACK_URL,
     text: { en: 'The modpack’s own changes to Pokémon and rewards, and the places of the four regions.', th: 'ส่วนที่ modpack ปรับโปเกม่อนและของรางวัลเอง และสถานที่ของทั้ง 4 ภาค' },
-    pages: ['spawns', 'legendary', 'journey', 'raid', 'drops', 'food', 'items'],
+    pages: ['spawns', 'fishing', 'legendary', 'journey', 'raid', 'drops', 'food', 'items'],
   },
   {
     name: 'COBBLEVERSE RCT datapack',

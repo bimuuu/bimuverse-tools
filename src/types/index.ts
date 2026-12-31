@@ -3,7 +3,7 @@ export type Language = 'th' | 'en';
 /** Menus of the header. */
 export type NavGroup = 'pokemon' | 'battle' | 'items';
 
-export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'berries' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'catching' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'about';
+export type PageTab = 'spawns' | 'forms' | 'legendary' | 'builds' | 'drops' | 'food' | 'items' | 'berries' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'catching' | 'fishing' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'about';
 
 export type PokemonType =
   | 'normal'
@@ -680,6 +680,48 @@ export interface TrainingSelection {
   dexId?: number;
   from?: number;
   to?: number;
+}
+
+export type BaitKind = 'rarity' | 'bite' | 'shiny' | 'type' | 'egg' | 'ev' | 'iv' | 'nature' | 'ability' | 'alpha' | 'gender' | 'level' | 'size' | 'mark' | 'drops' | 'friendship';
+export interface FishingItem {
+  id: string;
+  name: string;
+  th?: string;
+  /** Cheapest shop. */
+  price?: number;
+}
+export interface FishingBait extends FishingItem {
+  effects: [kind: BaitKind, chance: number, value: number, target?: string][];
+}
+/** public/data/fishing.json */
+export interface FishingData {
+  /** Share of bites that bring a Pokémon; the rest are items. */
+  pokemon: number;
+  /** Ticks until something comes, and until it has reached the bobber. */
+  wait: [number, number];
+  approach: [number, number];
+  baits: FishingBait[];
+  rod: FishingItem;
+  bait: FishingItem;
+  template: FishingItem;
+  /** Species that bite. */
+  fished: number[];
+}
+export type FishingView = 'place' | 'pokemon' | 'bait';
+export interface FishingSelection {
+  view?: FishingView;
+  /** Kind of water. */
+  water?: string;
+  /** Biome or structure in it. */
+  place?: string;
+  night?: boolean;
+  dexId?: number;
+  form?: string;
+  spot?: string;
+  lure?: number;
+  luck?: number;
+  /** What a bait should do. */
+  bait?: string;
 }
 
 export type CatchHp = 'full' | 'half' | 'low' | 'one';

@@ -1,13 +1,14 @@
 import type { PageTab, SearchData, SearchEntry, SearchKind } from '../types';
 
 /** Same bits as in scripts/lib/search.mjs. */
-const HAS = { builds: 1, evolution: 2, drops: 4, legendary: 8 } as const;
+const HAS = { builds: 1, evolution: 2, drops: 4, legendary: 8, fishing: 16 } as const;
 
 /** Other words for what a page is about. They work in both languages, whichever is shown. */
 const KEYWORDS: Record<PageTab, string[]> = {
   spawns: ['spawn', 'spawns', 'pokedex', 'dex', 'pokemon', 'biome', 'biomes', 'location', 'where', 'stats', 'moves', 'คลัง', 'โปเกม่อน', 'โปเกมอน', 'เกิดที่ไหน', 'ที่เกิด', 'ไบโอม', 'ค่าพลัง', 'หาโปเกม่อน'],
   forms: ['forms', 'mega', 'mega evolution', 'gigantamax', 'gmax', 'dynamax', 'primal', 'z-move', 'z move', 'ร่างพิเศษ', 'เมก้า', 'ไดแมกซ์'],
   catching: ['catch', 'catching', 'capture', 'poke ball', 'pokeball', 'balls', 'catch rate', 'จับ', 'จับโปเกม่อน', 'บอล', 'โปเกบอล', 'โอกาสจับ'],
+  fishing: ['fishing', 'fish', 'rod', 'rods', 'poke rod', 'bait', 'baits', 'lure', 'luck of the sea', 'water', 'ตกปลา', 'เบ็ด', 'เหยื่อ', 'เบ็ดตกปลา'],
   legendary: ['legendary', 'legendaries', 'mythical', 'summon', 'altar', 'ultra beast', 'ในตำนาน', 'ตัวในตำนาน', 'ตำนาน', 'อัญเชิญ', 'แท่น'],
   shiny: ['shiny', 'shinies', 'shiny hunting', 'ชายนี่', 'ไชนี่', 'สีพิเศษ', 'หาshiny'],
   breeding: ['breed', 'breeding', 'egg', 'eggs', 'iv', 'ivs', 'nature', 'hatch', 'ditto', 'ผสมพันธุ์', 'ไข่', 'นิสัย', 'ฟักไข่'],
@@ -67,6 +68,7 @@ export function getPokemonPages(has: number): PageTab[] {
     ['legendary', Boolean(has & HAS.legendary)],
     ['spawns', !(has & HAS.legendary)],
     ['catching', true],
+    ['fishing', Boolean(has & HAS.fishing)],
     ['builds', Boolean(has & HAS.builds)],
     ['evolution', Boolean(has & HAS.evolution)],
     ['drops', Boolean(has & HAS.drops)],

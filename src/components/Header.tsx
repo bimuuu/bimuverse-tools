@@ -18,12 +18,10 @@ interface HeaderProps {
   t: Translations;
 }
 
-const SHORTCUT = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K";
-
 /** Columns of a menu and how many each page takes, so that every row is full. */
-const menuGrid = (count: number) => (count === 4 ? "grid-cols-2" : count === 7 ? "grid-cols-12" : "grid-cols-6");
+const menuGrid = (count: number) => (count === 4 ? "grid-cols-2" : count === 8 ? "grid-cols-4" : count === 7 ? "grid-cols-12" : "grid-cols-6");
 const menuCell = (count: number, i: number) =>
-  count === 4 ? "" : count === 7 ? (i < 4 ? "col-span-3" : "col-span-4") : count === 5 && i > 2 ? "col-span-3" : "col-span-2";
+  count === 4 || count === 8 ? "" : count === 7 ? (i < 4 ? "col-span-3" : "col-span-4") : count === 5 && i > 2 ? "col-span-3" : "col-span-2";
 
 export const Header: React.FC<HeaderProps> = ({
   activeTab,
@@ -90,14 +88,10 @@ export const Header: React.FC<HeaderProps> = ({
           onFocus={onSearchSoon}
           title={t.search.title}
           aria-label={t.search.title}
-          aria-keyshortcuts="Control+K Meta+K"
           className="flex h-9 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-500 bg-slate-800 px-2.5 text-[13px] font-semibold text-white transition-colors sm:justify-start hover:border-emerald-400 hover:bg-slate-700 cursor-pointer sm:w-32 sm:flex-none lg:w-auto lg:max-w-56 lg:flex-1"
         >
           <Search className="h-4 w-4 shrink-0 text-emerald-300" />
           <span className="truncate max-[389px]:hidden">{t.search.button}</span>
-          <kbd className="ml-auto hidden shrink-0 rounded-md border border-slate-600 bg-slate-900 px-1.5 py-0.5 font-sans text-[10px] font-medium text-slate-300 xl:block">
-            {SHORTCUT}
-          </kbd>
         </button>
         </div>
 
