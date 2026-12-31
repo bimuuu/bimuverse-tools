@@ -255,23 +255,22 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
                   </span>
                 )}
               </div>
-          <div
-            className="grid grid-cols-2 gap-x-3 gap-y-1"
-          >
+          {/* One column on phones when changes are shown too, so that the bars keep some length. */}
+          <div className={`grid gap-x-3 gap-y-1.5 ${bstDelta !== 0 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-2'}`}>
             {STAT_BARS.map(({ key, color }) => {
               const val = mon.baseStats![key];
               const delta = getStatDelta(baseMon.baseStats, mon.baseStats, key);
               const pct = Math.min(100, Math.round((val / MAX_STAT) * 100));
               return (
-                <div key={key} className="flex items-center gap-1.5 text-[12px]">
+                <div key={key} className="flex min-w-0 items-center gap-1 text-[12px] leading-5">
                   <span
-                    className={`shrink-0 font-semibold text-slate-400 ${
-                      lang === 'th' ? 'w-16' : 'w-11'
+                    className={`shrink-0 whitespace-nowrap font-semibold text-slate-400 ${
+                      lang === 'th' ? 'w-[4.75rem]' : 'w-11'
                     }`}
                   >
                     {t.statLabels[key]}
                   </span>
-                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-800">
+                  <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-slate-800">
                     <div className={`h-full rounded-full ${color}`} style={{ width: `${pct}%` }} />
                   </div>
                   <span className="w-6 text-right font-mono text-slate-300">{val}</span>
