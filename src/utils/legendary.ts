@@ -1,16 +1,9 @@
-import type { Language, LegendaryData, LegendaryEntry, LegendaryRegion, LegendaryWay, SpawnEntry, SummonAgain } from '../types';
+import type { Language, LegendaryData, LegendaryEntry, LegendaryRegion, LegendarySpawn, LegendaryWay, SpawnEntry, SummonAgain } from '../types';
 import type { Translations } from '../i18n/translations';
 import { getPokemonCategories } from './pokemonCategories';
 
 export const LEGENDARY_WAYS: LegendaryWay[] = ['summon', 'place', 'wild', 'other'];
 export const LEGENDARY_REGIONS: LegendaryRegion[] = ['kanto', 'johto', 'hoenn', 'sinnoh'];
-
-export const WAY_STYLES: Record<LegendaryWay, string> = {
-  summon: 'border-fuchsia-500/50 bg-fuchsia-500/15 text-fuchsia-200',
-  place: 'border-amber-500/50 bg-amber-500/15 text-amber-200',
-  wild: 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200',
-  other: 'border-sky-500/50 bg-sky-500/15 text-sky-200',
-};
 
 export const AGAIN_STYLES: Record<SummonAgain, string> = {
   same: 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200',
@@ -55,3 +48,22 @@ export const getStructureBiomes = (data: Pick<LegendaryData, 'structures'>, id: 
   const names = biomes.length ? biomes.map((b) => b[lang]).join(', ') : t.legendary.anyBiome;
   return `${names} (${t.legendary.dims[dim]})`;
 };
+
+/** Id of a structure on the Places page: "cobbleverse:legendary/articuno" is "articuno". */
+export const getPlaceId = (structure: string): string => structure.replace(/^.*[:/]/, '').replace(/_/g, '-');
+
+/** When and where exactly it spawns, besides the biome. */
+export function getWildConditions(spawn: LegendarySpawn, data: Pick<LegendaryData, 'items'>, lang: Language, t: Translations): string[] {
+  const l = t.legendary;
+  const item = (id: string) => (lang === 'th' && data.items[id].th) || data.items[id].en;
+  return [
+    spawn.time && l.time[spawn.time],
+    spawn.weather && l.weather[spawn.weather],
+    spawn.sky !== undefined && (spawn.sky ? l.sky : l.noSky),
+    spawn.water && l.water,
+    spawn.below !== undefined && l.below(spawn.below),
+    spawn.near && l.near(item(spawn.near)),
+    spawn.on && l.on(item(spawn.on)),
+    spawn.boost && l.boost[spawn.boost[0]](spawn.boost[1]),
+  ].filter(Boolean) as string[];
+}

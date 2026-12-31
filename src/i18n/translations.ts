@@ -1108,6 +1108,7 @@ export interface Translations {
     regionLabel: string;
     regions: Record<LegendaryRegion, string>;
     anyRegion: string;
+    needRegion: (region: string) => string;
     count: (shown: number, total: number) => string;
     noResults: string;
     noResultsHint: string;
@@ -1126,6 +1127,7 @@ export interface Translations {
     terralithNote: string;
     find: string;
     findEither: string;
+    seePlace: string;
     anyBiome: string;
     apart: (blocks: string) => string;
     useTable: (finder: string, table: string) => string;
@@ -3148,6 +3150,7 @@ const th: Translations = {
     regionLabel: "ต้องเปิดภาค",
     regions: { kanto: "Kanto (ตั้งแต่เริ่ม)", johto: "Johto", hoenn: "Hoenn", sinnoh: "Sinnoh" },
     anyRegion: "ตั้งแต่เริ่ม",
+    needRegion: (region) => `ต้องเปิด ${region} ก่อน`,
     count: (shown, total) => `แสดง ${shown} จาก ${total} ตัว`,
     noResults: "ไม่พบโปเกม่อนที่ตรงกับตัวกรอง",
     noResultsHint: "ลองเปลี่ยนคำค้น หรือล้างตัวกรอง",
@@ -3165,6 +3168,7 @@ const th: Translations = {
     terralithNote: "ไบโอมเหล่านี้มาพร้อมภาค Hoenn",
     find: "หาสถานที่",
     findEither: "ไปที่ใดที่หนึ่งก็ได้",
+    seePlace: "ดูในหน้าสถานที่",
     anyBiome: "ไบโอมใดก็ได้",
     apart: (blocks) => `ห่างกันเฉลี่ย ${blocks} บล็อก`,
     useTable: (finder, table) => `ใส่ ${finder} กับแผนที่เปล่า (Map) ใน ${table} จะได้แผนที่ไปยังสถานที่`,
@@ -5321,6 +5325,7 @@ const en: Translations = {
     regionLabel: "Region needed",
     regions: { kanto: "Kanto (from the start)", johto: "Johto", hoenn: "Hoenn", sinnoh: "Sinnoh" },
     anyRegion: "From the start",
+    needRegion: (region) => `Unlock ${region} first`,
     count: (shown, total) => `Showing ${shown} of ${total}`,
     noResults: "No Pokémon match these filters",
     noResultsHint: "Try another name or reset the filters",
@@ -5338,6 +5343,7 @@ const en: Translations = {
     terralithNote: "These biomes come with Hoenn",
     find: "Find the place",
     findEither: "Either place will do",
+    seePlace: "See it on the Places page",
     anyBiome: "Any biome",
     apart: (blocks) => `about ${blocks} blocks apart`,
     useTable: (finder, table) => `Put ${finder} and an empty Map in a ${table} to get a map to the place`,

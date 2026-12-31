@@ -1,17 +1,21 @@
-import React, { useMemo, useState } from 'react';
-import { BarChart3, MapPin, Package, Repeat, Route, Search, X } from 'lucide-react';
+import React, { useContext, useMemo, useState } from 'react';
+import { BarChart3, Route, Search, X } from 'lucide-react';
 import type { Language, LegendaryRegion, LegendaryWay, PokemonType, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
-import { LEGENDARY_REGIONS, LEGENDARY_WAYS, WAY_STYLES, getLevels, getPlaceLabel } from '../utils/legendary';
+import { LEGENDARY_REGIONS, LEGENDARY_WAYS } from '../utils/legendary';
 import { useLegendary } from '../utils/pokemonDetails';
 import { matchPokemon } from '../utils/searchName';
-import { FilterSelect } from '../components/FilterSelect';
+import { HuntBar } from '../components/hunt/HuntBar';
+import { LegendaryCardBody } from '../components/legendary/LegendaryCardBody';
 import { LegendaryModal } from '../components/legendary/LegendaryModal';
+import { WAY_LOOKS } from '../components/legendary/wayLooks';
+import { PlanButtons } from '../components/pokemon/PlanButtons';
 import { PokemonCard } from '../components/pokemon/PokemonCard';
 import { PokemonDetailModal } from '../components/pokemon/PokemonDetailModal';
 import { useFilter } from '../utils/pageFilters';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
 import { useShownCount } from '../utils/shownCount';
+import { HuntContext } from '../utils/openItem';
 import { BackToClose } from '../utils/pageHistory';
 import { ClearButton } from '../components/ClearButton';
 import { LoadError } from '../components/LoadError';
@@ -42,14 +46,23 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
   const [region, setRegion] = useFilter('legendary', 'region', LEGENDARY_REGIONS);
   const [visibleCount, setVisibleCount] = useShownCount('legendary', PAGE_SIZE, [search, way, region]);
   const [statsId, setStatsId] = useState<number | null>(null);
+  const hunt = useContext(HuntContext);
+  /** Something was put in the plan here, so the way to it is shown. */
+  const [hunting, setHunting] = useState(false);
+  const handleHunt = (dexId: number) => {
+    hunt.toggle({ dexId });
+    setHunting(true);
+  };
 
   const byDex = useMemo(() => new Map(spawns.map((s) => [s.dexId, s])), [spawns]);
-  const results = useMemo(() => {
+  const found = useMemo(() => {
     const query = search.trim();
-    return (data?.list ?? []).filter(
-      (e) => (!way || e.way === way) && (!region || e.region === region) && (!query || matchPokemon(byDex.get(e.dexId)!, query) >= 0),
-    );
-  }, [data, byDex, search, way, region]);
+    return (data?.list ?? []).filter((e) => !query || matchPokemon(byDex.get(e.dexId)!, query) >= 0);
+  }, [data, byDex, search]);
+  const pick = (w: LegendaryWay | '', r: LegendaryRegion | '') => found.filter((e) => (!w || e.way === w) && (!r || e.region === r));
+  const results = pick(way, region);
+  /** How many a button would show, once loaded. */
+  const countOf = (w: LegendaryWay | '', r: LegendaryRegion | '') => (data ? pick(w, r).length : undefined);
 
   const selected = data?.list.find((e) => e.dexId === selectedDexId);
   const stats = statsId === null ? undefined : byDex.get(statsId);
@@ -60,48 +73,73 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
       <PageHeader title={l.title} subtitle={l.subtitle} />
 
       <Panel raised>
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-end">
-        <div className="relative w-full lg:w-80 lg:shrink-0">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-fuchsia-300" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={l.search}
             aria-label={l.search}
-            className="w-full rounded-xl border border-slate-700/80 bg-slate-950/90 py-2 pl-9 pr-9 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-fuchsia-400"
+            className="h-12 w-full rounded-xl border border-slate-700/80 bg-slate-950/90 pl-11 pr-11 text-base text-white placeholder-slate-400 outline-none transition-colors focus:border-fuchsia-400"
           />
           {search && (
             <button
               type="button"
               onClick={() => setSearch('')}
               aria-label={t.clearSearch}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-0.5 text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer"
+              className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 hover:text-white cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
           )}
         </div>
-        <div className="grid flex-1 grid-cols-2 gap-2.5">
-          <FilterSelect
-            id="legendary-way"
-            label={l.wayLabel}
-            value={way}
-            onChange={(v) => setWay(v as LegendaryWay | '')}
-            options={LEGENDARY_WAYS.map((w) => ({ value: w, label: l.ways[w] }))}
-            allLabel={t.allOption}
-            accent="fuchsia"
-          />
-          <FilterSelect
-            id="legendary-region"
-            label={l.regionLabel}
-            value={region}
-            onChange={(v) => setRegion(v as LegendaryRegion | '')}
-            options={LEGENDARY_REGIONS.map((r) => ({ value: r, label: l.regions[r] }))}
-            allLabel={t.allOption}
-            accent="fuchsia"
-          />
+        <div role="group" aria-label={l.wayLabel} className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
+          {LEGENDARY_WAYS.map((id) => {
+            const { icon: Icon, tile, active } = WAY_LOOKS[id];
+            const on = way === id;
+            const count = countOf(id, region);
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={on}
+                disabled={!on && count === 0}
+                onClick={() => setWay(on ? '' : id)}
+                className={`flex min-h-14 min-w-0 items-center gap-2.5 rounded-xl border-2 p-2 text-left cursor-pointer disabled:cursor-default disabled:opacity-40 ${
+                  on ? `${active} text-slate-950` : 'border-slate-700 bg-slate-800/80 text-white enabled:hover:border-slate-400'
+                }`}
+              >
+                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-950 max-[399px]:hidden ${on ? 'bg-slate-950/15' : tile}`}>
+                  <Icon aria-hidden className="h-5 w-5" />
+                </span>
+                <span className="min-w-0 flex-1 text-sm font-bold leading-tight">{l.ways[id]}</span>
+                {count !== undefined && <span className={`shrink-0 text-sm font-extrabold tabular-nums ${on ? '' : 'text-slate-300'}`}>{count}</span>}
+              </button>
+            );
+          })}
         </div>
+        <p id="legendary-region" className="mb-1.5 mt-3 text-sm font-semibold text-slate-200">
+          {l.regionLabel}
+        </p>
+        <div role="group" aria-labelledby="legendary-region" className="grid grid-cols-4 gap-2">
+          {LEGENDARY_REGIONS.map((id) => {
+            const on = region === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={on}
+                disabled={!on && countOf(way, id) === 0}
+                onClick={() => setRegion(on ? '' : id)}
+                className={`min-h-11 min-w-0 rounded-xl border-2 px-1 text-sm font-semibold leading-tight cursor-pointer disabled:cursor-default disabled:opacity-40 ${
+                  on ? 'border-fuchsia-300 bg-fuchsia-300 text-slate-950' : 'border-slate-700 bg-slate-800/80 text-white enabled:hover:border-fuchsia-300/70'
+                }`}
+              >
+                {id === 'kanto' ? l.anyRegion : l.regions[id]}
+              </button>
+            );
+          })}
         </div>
         <SearchHints
           tab="legendary"
@@ -150,8 +188,6 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {results.slice(0, visibleCount).map((entry) => {
-                const levels = getLevels(entry);
-                const needs = entry.need?.map(([id, n]) => `${data.items[id].en}${n > 1 ? ` ×${n}` : ''}`).join(', ');
                 return (
                   <PokemonCard
                     key={entry.dexId}
@@ -160,33 +196,8 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
                     onOpenDetail={onSelect}
                     openLabel={l.open}
                     openIcon={Route}
-                    body={
-                      <div className="flex flex-col gap-1.5 text-xs text-slate-300">
-                        <div className="flex flex-wrap gap-1.5">
-                          <span className={`rounded-md border px-1.5 py-0.5 text-[12px] font-semibold ${WAY_STYLES[entry.way]}`}>{l.ways[entry.way]}</span>
-                          {levels && <span className="rounded-md border border-slate-700/80 bg-slate-950/80 px-1.5 py-0.5 text-[12px] font-semibold">{l.levels(...levels)}</span>}
-                          {entry.region !== 'kanto' && (
-                            <span className="rounded-md border border-slate-700/80 bg-slate-950/80 px-1.5 py-0.5 text-[12px] font-semibold">{l.regions[entry.region]}</span>
-                          )}
-                        </div>
-                        <p className="flex items-start gap-2">
-                          <MapPin className="mt-px h-3.5 w-3.5 shrink-0 text-emerald-400" />
-                          <span className="line-clamp-1">{getPlaceLabel(data, entry, lang, t)}</span>
-                        </p>
-                        {needs && (
-                          <p className="flex items-start gap-2">
-                            <Package className="mt-px h-3.5 w-3.5 shrink-0 text-fuchsia-300" />
-                            <span className="line-clamp-1">{needs}</span>
-                          </p>
-                        )}
-                        {entry.again && (
-                          <p className="flex items-start gap-2">
-                            <Repeat className="mt-px h-3.5 w-3.5 shrink-0 text-yellow-300" />
-                            <span className="line-clamp-1">{t.shiny.again[entry.again.kind].label}</span>
-                          </p>
-                        )}
-                      </div>
-                    }
+                    withoutStats
+                    body={<LegendaryCardBody entry={entry} data={data} lang={lang} t={t} />}
                     action={
                       <button
                         type="button"
@@ -197,6 +208,7 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
                         {t.detailOpen}
                       </button>
                     }
+                    shortcuts={<PlanButtons dexId={entry.dexId} name={byDex.get(entry.dexId)!.name} onOpenBuilds={onOpenBuilds} onHunt={handleHunt} t={t} />}
                     t={t}
                   />
                 );
@@ -218,6 +230,8 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
         </>
       )}
 
+      {hunting && hunt.count > 0 && <HuntBar t={t} />}
+
       {selected && data && (
         <LegendaryModal
           key={selected.dexId}
@@ -226,6 +240,8 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
           data={data}
           onClose={() => onSelect(null)}
           onOpenStats={() => setStatsId(selected.dexId)}
+          onOpenBuilds={onOpenBuilds}
+          onHunt={handleHunt}
           onOpenFood={onOpenFood}
           onOpenShiny={onOpenShiny}
           onOpenRaid={onOpenRaid}

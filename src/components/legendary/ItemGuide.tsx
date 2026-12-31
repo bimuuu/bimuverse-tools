@@ -11,12 +11,16 @@ interface ItemGuideProps {
   data: Pick<LegendaryData, 'items' | 'structures'>;
   /** Structures already explained above, so they are not repeated. */
   known: string[];
+  /** For what matters most in a window. */
+  big?: boolean;
   lang: Language;
   t: Translations;
 }
 
 /** Items with where they come from and what they are made of. One is open at a time; the parts of a recipe open in the same way. */
-export const ItemGuide: React.FC<ItemGuideProps> = ({ items, data, known, lang, t }) => {
+export const ItemGuide: React.FC<ItemGuideProps> = ({ items, data, known, big, lang, t }) => {
+  const icon = big ? 'h-11 w-11' : 'h-8 w-8';
+  const row = `flex items-center gap-2.5 rounded-xl px-3 py-1.5 ${big ? 'min-h-14' : 'min-h-10'}`;
   const [open, setOpen] = useState<string | null>(null);
   const l = t.legendary;
   return (
@@ -25,7 +29,7 @@ export const ItemGuide: React.FC<ItemGuideProps> = ({ items, data, known, lang, 
         const item = data.items[id];
         const names = (
           <span className="min-w-0 flex-1">
-            <span className="block text-sm font-semibold text-slate-100">
+            <span className={`block leading-tight ${big ? 'text-base font-bold text-white' : 'text-sm font-semibold text-slate-100'}`}>
               {lang === 'th' && id.startsWith('#') ? item.th : item.en}
               {count > 1 && <span className="text-slate-400"> ×{count}</span>}
             </span>
@@ -34,8 +38,8 @@ export const ItemGuide: React.FC<ItemGuideProps> = ({ items, data, known, lang, 
         );
         if (!item.from && !item.recipe && !item.gacha) {
           return (
-            <li key={id} className="flex min-h-10 items-center gap-2 rounded-xl border border-slate-800/80 px-3 py-1.5">
-              <ItemIcon id={id} />
+            <li key={id} className={`border border-slate-700/80 ${row}`}>
+              <ItemIcon id={id} className={icon} />
               {names}
             </li>
           );
@@ -44,14 +48,14 @@ export const ItemGuide: React.FC<ItemGuideProps> = ({ items, data, known, lang, 
         const places = [...new Set(item.from?.flatMap((f) => f.at ?? []))].filter((s) => !known.includes(s));
         const finders = [...new Set(places.flatMap((s) => data.structures[s].finder ?? []))].filter((f) => f !== id);
         return (
-          <li key={id} className={`rounded-xl border ${isOpen ? 'border-fuchsia-400/40 bg-slate-950/50' : 'border-slate-800 bg-slate-950/50'}`}>
+          <li key={id} className={`rounded-xl border ${isOpen ? 'border-fuchsia-400/40 bg-slate-950/50' : 'border-slate-700/80 bg-slate-950/50'}`}>
             <button
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpen(isOpen ? null : id)}
-              className="flex min-h-10 w-full items-center gap-2 rounded-xl px-3 py-1.5 text-left hover:bg-slate-800/50 cursor-pointer"
+              className={`w-full text-left hover:bg-slate-800/50 cursor-pointer ${row}`}
             >
-              <ItemIcon id={id} />
+              <ItemIcon id={id} className={icon} />
               {names}
               <ChevronDown className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
             </button>

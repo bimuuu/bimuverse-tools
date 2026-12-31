@@ -35,6 +35,8 @@ interface PokemonCardProps {
   onOpenDetail: (dexId: number) => void;
   /** Top-right corner, e.g. rarity. */
   corner?: React.ReactNode;
+  /** Leaves out the stat summary, where stats are not what the page is about. */
+  withoutStats?: boolean;
   /** Next to the stat summary. */
   children?: React.ReactNode;
   /** What the page is about: spawns, special forms… */
@@ -55,6 +57,7 @@ export const PokemonCard: React.FC<PokemonCardProps> = ({
   onTypeClick,
   onOpenDetail,
   corner,
+  withoutStats,
   children,
   t,
   body,
@@ -120,7 +123,7 @@ export const PokemonCard: React.FC<PokemonCardProps> = ({
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-3">
-        <div className="flex flex-wrap items-center gap-1.5">
+        {!withoutStats && <div className="flex flex-wrap items-center gap-1.5">
           {bst !== null && statRole && (
             <>
               <span className="inline-flex items-center rounded-md border border-slate-700/80 bg-slate-950/80 px-1.5 py-0.5 text-[12px] font-bold tabular-nums text-slate-200">
@@ -132,7 +135,7 @@ export const PokemonCard: React.FC<PokemonCardProps> = ({
             </>
           )}
           {children}
-        </div>
+        </div>}
 
         {body}
 
