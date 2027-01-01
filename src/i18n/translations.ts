@@ -770,8 +770,12 @@ export interface Translations {
     findPokemon: string;
     findItems: string;
   };
-  /** Taking plans, stars and progress to another device as text. */
+  /** Taking plans, stars and progress to another device as a link. */
   backup: {
+    long: (size: number) => string;
+    /** Opened from a link. */
+    incoming: string;
+    incomingHint: string;
     open: string;
     title: string;
     hint: string;
@@ -2869,29 +2873,32 @@ const th: Translations = {
   backup: {
     open: "สำรองหรือย้ายเครื่อง",
     title: "สำรองหรือย้ายเครื่อง",
-    hint: "คัดลอกทุกอย่างเป็นข้อความ แล้วนำไปวางในอีกเครื่อง",
+    hint: "คัดลอกทุกอย่างเป็นลิงก์ แล้วเปิดในอีกเครื่อง",
     copyTab: "คัดลอกจากเครื่องนี้",
     pasteTab: "วางในเครื่องนี้",
     team: "ตัวในทีมที่จัดอยู่",
     beaten: "เทรนเนอร์ที่ชนะแล้ว",
-    copy: "คัดลอกข้อความ",
+    copy: "คัดลอกลิงก์",
     copied: "คัดลอกแล้ว",
-    copyHint: "ส่งข้อความนี้ให้ตัวเอง ในอีกเครื่องกด “สำรองหรือย้ายเครื่อง” ในหน้าของฉัน แล้วเลือก “วางในเครื่องนี้”",
-    copyFailed: "คัดลอกให้ไม่ได้ กดค้างที่ข้อความด้านล่างแล้วเลือกคัดลอกเอง",
-    text: "ข้อความสำรอง",
-    once: "สองเครื่องไม่ได้เชื่อมกัน ถ้าแก้อะไรเพิ่ม ให้คัดลอกใหม่อีกครั้ง",
+    copyHint: "ส่งลิงก์ให้ตัวเอง แล้วเปิดในอีกเครื่อง เว็บจะถามก่อนนำเข้า",
+    copyFailed: "คัดลอกให้ไม่ได้ กดค้างที่ลิงก์ด้านล่างแล้วเลือกคัดลอกเอง",
+    text: "ลิงก์สำรอง",
+    once: "สองเครื่องไม่ได้เชื่อมกัน ถ้าแก้อะไรเพิ่ม ให้คัดลอกใหม่อีกครั้ง คนที่มีลิงก์นี้จะเห็นข้อมูลของคุณ",
     nothing: "เครื่องนี้ยังไม่มีอะไรให้คัดลอก",
-    placeholder: "วางข้อความจากอีกเครื่องที่นี่",
-    found: "ในข้อความนี้มี",
+    placeholder: "วางลิงก์จากอีกเครื่องที่นี่",
+    found: "ในลิงก์นี้มี",
     bad: {
-      none: "ไม่ใช่ข้อความสำรองของเว็บนี้ ต้องขึ้นต้นด้วย BIMUVERSE1",
-      cut: "ข้อความไม่ครบหรือถูกแก้ ลองคัดลอกใหม่ทั้งหมด",
+      none: "ไม่ใช่ลิงก์สำรองของเว็บนี้",
+      cut: "ลิงก์ไม่ครบหรือถูกแก้ ลองคัดลอกใหม่ทั้งหมดแล้ววางที่นี่",
     },
     restore: "นำเข้าเครื่องนี้",
     join: "รวมกับของเดิม",
     joinHint: "ของในเครื่องนี้อยู่ครบ ส่วนยิมใช้ความคืบหน้าของเครื่องที่ชนะมากกว่า",
     replace: "แทนที่ของเดิมทั้งหมด",
-    replaceHint: "เครื่องนี้จะมีแค่สิ่งที่อยู่ในข้อความ",
+    replaceHint: "เครื่องนี้จะมีแค่สิ่งที่อยู่ในลิงก์",
+    long: (size) => `ลิงก์ยาว ${size.toLocaleString("en-US")} ตัวอักษร ส่งใน Discord ข้อความเดียวไม่ได้ ใช้อีเมลหรือโน้ตแทน`,
+    incoming: "นำเข้าจากอีกเครื่อง",
+    incomingHint: "ถ้าเปิดจากในแอปแชต ให้เปิดลิงก์ในเบราว์เซอร์ที่ใช้เข้าเว็บนี้ประจำ เพราะข้อมูลเก็บแยกกัน",
     done: "นำเข้าเรียบร้อยแล้ว",
     doneLeft: (n) => `นำเข้าแล้ว แต่มี ${n} อย่างที่ใส่ไม่พอ`,
   },
@@ -5195,29 +5202,32 @@ const en: Translations = {
   backup: {
     open: "Back up or move",
     title: "Back up or move to another device",
-    hint: "Copy everything as text and paste it on your other device",
+    hint: "Copy everything as a link and open it on your other device",
     copyTab: "Copy from this device",
     pasteTab: "Paste on this device",
     team: "In your current team",
     beaten: "Trainers beaten",
-    copy: "Copy the text",
+    copy: "Copy the link",
     copied: "Copied",
-    copyHint: "Send the text to yourself. On the other device press “Back up or move” on My page and choose “Paste on this device”",
-    copyFailed: "Could not copy. Hold the text below and choose Copy",
-    text: "Backup text",
-    once: "The devices are not linked. After more changes, copy the text again",
+    copyHint: "Send the link to yourself and open it on the other device. You are asked before anything is added",
+    copyFailed: "Could not copy. Hold the link below and choose Copy",
+    text: "Backup link",
+    once: "The devices are not linked. After more changes, copy the link again. Anyone with the link can see your data",
     nothing: "Nothing to copy on this device yet",
-    placeholder: "Paste the text from your other device here",
-    found: "This text holds",
+    placeholder: "Paste the link from your other device here",
+    found: "This link holds",
     bad: {
-      none: "This is not a backup from this site. It has to start with BIMUVERSE1",
-      cut: "Part of the text is missing or changed. Copy all of it again",
+      none: "This is not a backup link from this site",
+      cut: "Part of the link is missing or changed. Copy all of it again and paste it here",
     },
     restore: "Bring it to this device",
     join: "Add to what is here",
     joinHint: "Everything on this device stays. Gym progress comes from the device with more wins",
     replace: "Replace everything here",
-    replaceHint: "This device will have only what is in the text",
+    replaceHint: "This device will have only what is in the link",
+    long: (size) => `The link has ${size.toLocaleString("en-US")} characters, too many for one Discord message. Use email or a note`,
+    incoming: "Bring in from your other device",
+    incomingHint: "Opened inside a chat app? Open the link in the browser you use for this site, as each keeps its own data",
     done: "Everything is in",
     doneLeft: (n) => `Brought in, but there was no room for ${n} more`,
   },

@@ -79,24 +79,30 @@ export function joinBackups(here: Backup, there: Backup): { joined: Backup; left
   };
 }
 
-// ---- As text -----------------------------------------------------------------------------------
+// ---- As a link ---------------------------------------------------------------------------------
 
-/** Around the text, so that it is found in a chat message and a missing end is noticed. */
+/** Around the data, so that it is found in a chat message and a missing end is noticed. The last letters keep chats from leaving the dot out of the link. */
 const START = 'BIMUVERSE1.';
 const END = '.';
+const LAST = 'end';
 const LONGEST = 100_000;
 
 const pipe = (bytes: BlobPart, stream: CompressionStream | DecompressionStream) => new Response(new Blob([bytes]).stream().pipeThrough(stream));
 
-export async function writeBackup({ team, hunt, ...rest }: Backup): Promise<string> {
+/** The data is behind a "#", which browsers do not send to the server. */
+export async function getBackupLink({ team, hunt, ...rest }: Backup): Promise<string> {
   const params = new URLSearchParams();
   writeHunt(params, hunt);
   const json = JSON.stringify({ ...rest, team: encodeTeam(team), hunt: params.toString() });
   const bytes = new Uint8Array(await pipe(json, new CompressionStream('deflate')).arrayBuffer());
-  return START + btoa(Array.from(bytes, (b) => String.fromCharCode(b)).join('')) + END;
+  const text = btoa(Array.from(bytes, (b) => String.fromCharCode(b)).join(''))
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/, '');
+  return `${window.location.origin}${window.location.pathname}#${START}${text}${END}${LAST}`;
 }
 
-/** 'none': not a backup. 'cut': a part is missing or was changed. */
+/** Reads a link, and the bare text that was copied before there were links. 'none': not a backup. 'cut': a part is missing or was changed. */
 export async function parseBackup(text: string): Promise<Backup | 'none' | 'cut'> {
   // Chats and mails break long lines.
   const plain = text.replace(/\s+/g, '');
@@ -105,7 +111,7 @@ export async function parseBackup(text: string): Promise<Backup | 'none' | 'cut'
   const [body, ...after] = plain.slice(from + START.length).split(END);
   if (!after.length) return 'cut';
   try {
-    const bytes = Uint8Array.from(atob(body), (c) => c.charCodeAt(0));
+    const bytes = Uint8Array.from(atob(body.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
     const saved = JSON.parse(await pipe(bytes, new DecompressionStream('deflate')).text()) as Record<string, unknown>;
     return {
       plans: parsePlans(saved.plans),
@@ -119,4 +125,21 @@ export async function parseBackup(text: string): Promise<Backup | 'none' | 'cut'
   } catch {
     return 'cut';
   }
+}
+
+// ---- Opened from a link ------------------------------------------------------------------------
+
+const readHash = () => (window.location.hash.startsWith(`#${START}`) ? window.location.hash : null);
+
+/** Shows the My page for a backup link. Stays in the address until it is answered, for a reload or another browser. */
+export function openBackupLink(): void {
+  if (readHash()) window.history.replaceState(window.history.state, '', `${window.location.pathname}?tab=plans${window.location.hash}`);
+  // Put in the address of a page that is open already.
+  window.addEventListener('hashchange', () => readHash() && window.location.reload());
+}
+
+export const readBackupLink = readHash;
+
+export function closeBackupLink(): void {
+  if (readHash()) window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
 }

@@ -2,7 +2,7 @@ import React, { useContext, useMemo, useState } from 'react';
 import { ArrowRight, ArrowRightLeft, ClipboardList, Compass, PackageSearch, Settings, Star as StarIcon, Wand2 } from 'lucide-react';
 import type { Language, PageTab, Region, SpawnEntry, TrainerMode, TrainersDataset } from '../types';
 import type { Translations } from '../i18n/translations';
-import { emptyBackup, isEmptyBackup, joinBackups, readBackup, saveBackup, type AppProgress, type Backup } from '../utils/backup';
+import { closeBackupLink, emptyBackup, isEmptyBackup, joinBackups, readBackup, readBackupLink, saveBackup, type AppProgress, type Backup } from '../utils/backup';
 import { useByDex } from '../utils/byDex';
 import type { HuntSelection } from '../utils/hunt';
 import type { JourneySelection } from '../utils/journey';
@@ -77,11 +77,17 @@ export const PlansPage: React.FC<PlansPageProps> = ({ spawns, trainersData, buil
   /** Waits for an answer, because the team on the Builds page is in no plan. */
   const [opening, setOpening] = useState<BattlePlan | null>(null);
 
-  /** The window for taking everything to another device. Holds what is on this one. */
-  const [moving, setMoving] = useState<Backup | null>(null);
   const [restored, setRestored] = useState<{ before: Backup; pages: readonly PageTab[]; text: (b: Translations) => string } | null>(null);
   const [setting, setSetting] = useState(false);
   const own = () => readBackup({ team: builds.team, journey, hunt });
+  const [incoming, setIncoming] = useState(readBackupLink);
+  /** The window for taking everything to another device. Holds what is on this one. */
+  const [moving, setMoving] = useState<Backup | null>(() => (incoming ? own() : null));
+  const stopMoving = () => {
+    closeBackupLink();
+    setIncoming(null);
+    setMoving(null);
+  };
   /** With a way back at the top of the page. */
   const change = (before: Backup, next: Backup, text: (b: Translations) => string) => {
     setRestored({ before, pages: readRecentPages(), text });
@@ -288,15 +294,17 @@ export const PlansPage: React.FC<PlansPageProps> = ({ spawns, trainersData, buil
         />
       )}
 
-      {moving && <BackToClose onClose={() => setMoving(null)} />}
+      {/* From a link, Back leads to where the link was. */}
+      {moving && !incoming && <BackToClose onClose={stopMoving} />}
       {moving && (
         <BackupModal
           own={moving}
-          onClose={() => setMoving(null)}
+          incoming={incoming}
+          onClose={stopMoving}
           onRestore={(backup, way) => {
             const { joined, left } = way === 'join' ? joinBackups(moving, backup) : { joined: backup, left: 0 };
             change(moving, joined, (b) => (left ? b.backup.doneLeft(left) : b.backup.done));
-            setMoving(null);
+            stopMoving();
           }}
           t={t}
         />
