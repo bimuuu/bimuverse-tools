@@ -1,7 +1,9 @@
+import { getAddress, readAddressLanguage } from './address';
 import { parseBasket, readBasket, saveBasket, type Basket } from './basket';
 import { decodeCaught, encodeCaught, joinCaught, readCaught, readShinies, saveCaught, saveShinies } from './caught';
 import { joinHunts, parseHunt, writeHunt, type HuntSelection } from './hunt';
 import { parseJourney, type JourneySelection } from './journey';
+import { readLanguage } from './language';
 import { newPlanId, parsePlans, PLANS_SIZE, readPlans, savePlans, type BattlePlan } from './plans';
 import { parseStars, readStars, saveStars, STARS_SIZE, type Star } from './stars';
 import { parseSteps, readSteps, saveSteps, START_STEPS, type StartStep } from './start';
@@ -110,7 +112,7 @@ export async function getBackupLink({ team, hunt, caught, shinies, ...rest }: Ba
     .replace(/\+/g, '-')
     .replace(/\//g, '_')
     .replace(/=+$/, '');
-  return `${window.location.origin}${window.location.pathname}#${START}${text}${END}${LAST}`;
+  return `${window.location.origin}${getAddress('plans', readAddressLanguage())}#${START}${text}${END}${LAST}`;
 }
 
 /** Reads a link, and the bare text that was copied before there were links. 'none': not a backup. 'cut': a part is missing or was changed. */
@@ -146,7 +148,7 @@ const readHash = () => (window.location.hash.startsWith(`#${START}`) ? window.lo
 
 /** Shows the My page for a backup link. Stays in the address until it is answered, for a reload or another browser. */
 export function openBackupLink(): void {
-  if (readHash()) window.history.replaceState(window.history.state, '', `${window.location.pathname}?tab=plans${window.location.hash}`);
+  if (readHash()) window.history.replaceState(window.history.state, '', getAddress('plans', readLanguage()) + window.location.hash);
   // Put in the address of a page that is open already.
   window.addEventListener('hashchange', () => readHash() && window.location.reload());
 }

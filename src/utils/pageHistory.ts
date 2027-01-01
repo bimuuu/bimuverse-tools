@@ -1,5 +1,6 @@
 import { createContext, useEffect, useRef, useSyncExternalStore } from 'react';
 import type { PageTab } from '../types';
+import { readAddress } from './address';
 
 /**
  * Keeps the address and the Back button in step with the page.
@@ -46,8 +47,8 @@ const NO_DETAIL = ['builds', 'money', 'upgrade'];
 
 /** The page, and what is open on it. Everything else in the address is a filter. */
 function placeOf(url: string) {
-  const params = new URL(url, window.location.origin).searchParams;
-  const tab = params.get('tab') ?? 'spawns';
+  const params = readAddress(new URL(url, window.location.origin));
+  const tab = params.get('tab')!;
   const detail = NO_DETAIL.includes(tab) ? '' : (['pokemon', 'item', 'move', 'ability', 'site', 'biome'].map((name) => params.get(name)).find(Boolean) ?? '');
   return { tab, detail };
 }
@@ -151,7 +152,7 @@ export function listenToHistory(restore: (params: URLSearchParams) => void): () 
       return;
     }
     latest = address();
-    restore(new URLSearchParams(window.location.search));
+    restore(readAddress());
     notify();
     if (before.tab !== now.tab || savedY !== undefined) restoreScroll(savedY ?? 0);
   };

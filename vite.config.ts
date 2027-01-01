@@ -3,7 +3,10 @@ import path from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-import { getSitemap } from "./src/utils/seo";
+import { en } from "./src/i18n/en";
+import { th } from "./src/i18n/th";
+import { getPagePath, TABS } from "./src/utils/pages";
+import { getPageHtml, getSitemap } from "./src/utils/seo";
 
 const TERM_NAMES = "virtual:battle-term-names";
 
@@ -44,20 +47,33 @@ function preloadLanguage(): Plugin {
             }),
           ]),
         );
-        const script = `(function(u,l){try{l=localStorage.getItem("bimuverse-lang")}catch(e){}(u[l]||u.en).forEach(function(h){var k=document.createElement("link");k.rel="modulepreload";k.crossOrigin="";k.href=h;document.head.appendChild(k)})})(${JSON.stringify(urls)})`;
+        const script = `(function(u,l){try{l=localStorage.getItem("bimuverse-lang")}catch(e){}(u[l]||u[location.pathname.indexOf(${JSON.stringify(`${base}th/`)})?"en":"th"]).forEach(function(h){var k=document.createElement("link");k.rel="modulepreload";k.crossOrigin="";k.href=h;document.head.appendChild(k)})})(${JSON.stringify(urls)})`;
         return [{ tag: "script", children: script, injectTo: "head-prepend" }];
       },
     },
   };
 }
 
-/** Lists the pages for search engines: the menus are buttons, which they do not follow. */
-function sitemap(): Plugin {
+/**
+ * Gives every page a file of its own in each language, e.g. "th/fishing/index.html": the same site, with the title and
+ * description that chats show for a link. The sitemap lists them for search engines: the menus are buttons, which they do not follow.
+ */
+function pageFiles(): Plugin {
   return {
-    name: "sitemap",
+    name: "page-files",
     apply: "build",
-    generateBundle() {
-      this.emitFile({ type: "asset", fileName: "sitemap.xml", source: getSitemap() });
+    generateBundle: {
+      order: "post",
+      handler(_, bundle) {
+        const home = bundle["index.html"];
+        if (home?.type !== "asset") throw new Error("No index.html to make the pages from");
+        for (const [lang, t] of [["en", en], ["th", th]] as const)
+          for (const tab of TABS) {
+            const path = getPagePath(tab, lang);
+            if (path) this.emitFile({ type: "asset", fileName: `${path}index.html`, source: getPageHtml(String(home.source), tab, lang, t) });
+          }
+        this.emitFile({ type: "asset", fileName: "sitemap.xml", source: getSitemap() });
+      },
     },
   };
 }
@@ -82,7 +98,7 @@ function trainerModes(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), trainerModes(), battleTermNames(), preloadLanguage(), sitemap()],
+  plugins: [react(), tailwindcss(), trainerModes(), battleTermNames(), preloadLanguage(), pageFiles()],
   base: "/bimuverse-tools/",
   build: {
     // The largest file left is the spawn list (585 kB, 62 kB compressed).

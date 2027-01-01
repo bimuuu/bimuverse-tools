@@ -1,12 +1,14 @@
-import type { Region, TrainerMode } from '../types';
+import type { PageTab, Region, TrainerMode } from '../types';
+import { getAddress, readAddress, readAddressLanguage } from './address';
 import { writeHunt, type HuntWish } from './hunt';
 import { writeSelection, type BuildsSelection } from './team';
 
 /**
- * Short links for the copy buttons, e.g. "?b=445_6_9&v=hk-brock" for "?tab=builds&team=445_6_9&trainer=hell-mode-kanto-brock".
+ * Short links for the copy buttons, e.g. "builds/?b=445_6_9&v=hk-brock" for "builds/?team=445_6_9&trainer=hell-mode-kanto-brock".
+ * The first ones had no page in front of the "?".
  * They are in chats for good: names and codes may be added here, but never changed.
  */
-const PAGES: { tab: string; names: Record<string, string> }[] = [
+const PAGES: { tab: PageTab; names: Record<string, string> }[] = [
   // The first one marks the page.
   { tab: 'builds', names: { b: 'team', v: 'trainer', l: 'level', f: 'foes' } },
   { tab: 'hunt', names: { h: 'list' } },
@@ -23,13 +25,13 @@ function swapStart(id: string, from: 0 | 1, to: 0 | 1): string {
   return pair ? pair[to] + id.slice(pair[from].length) : id;
 }
 
-function shorten(tab: string, full: URLSearchParams): string {
+function shorten(tab: PageTab, full: URLSearchParams): string {
   const params = new URLSearchParams();
   for (const [short, name] of Object.entries(PAGES.find((page) => page.tab === tab)!.names)) {
     const value = full.get(name);
     if (value) params.set(short, name === 'trainer' ? swapStart(value, 1, 0) : value);
   }
-  return `${window.location.origin}${window.location.pathname}?${params}`;
+  return window.location.origin + getAddress(tab, readAddressLanguage(), params);
 }
 
 /** The team and its opponent, without the open Pokémon and the plan, which only mean something to the sender. */
@@ -47,10 +49,11 @@ export function getHuntLink(list: HuntWish[]): string {
 }
 
 /** The full address behind a short one, or null for any other. */
-export function expandLink(search: string): string | null {
-  const short = new URLSearchParams(search);
+export function expandLink(place: { pathname: string; search: string }): string | null {
+  const short = new URLSearchParams(place.search);
   if (short.has('tab')) return null;
-  const page = PAGES.find(({ names }) => short.has(Object.keys(names)[0]));
+  const here = readAddress(place).get('tab');
+  const page = PAGES.find(({ tab, names }) => (here === tab || here === 'spawns') && short.has(Object.keys(names)[0]));
   if (!page) return null;
   const params = new URLSearchParams({ tab: page.tab });
   for (const [name, full] of Object.entries(page.names)) {

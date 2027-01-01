@@ -1,13 +1,17 @@
 import type { Language } from '../types';
+import { readAddressLanguage } from './address';
 
 const KEY = 'bimuverse-lang';
 
+/** The language used here before, or else that of the link. A friend's link does not change it. */
 export function readLanguage(): Language {
   try {
-    return localStorage.getItem(KEY) === 'th' ? 'th' : 'en';
+    const saved = localStorage.getItem(KEY);
+    if (saved === 'th' || saved === 'en') return saved;
   } catch {
-    return 'en'; // storage is blocked
+    // storage is blocked
   }
+  return readAddressLanguage();
 }
 
 export function saveLanguage(lang: Language): void {

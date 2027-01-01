@@ -2,11 +2,12 @@ import { expect, test } from 'vitest';
 import trainers from '../src/data/trainers.json';
 import { NORMAL_FORM } from '../src/utils/battleForms';
 import { parseHunt } from '../src/utils/hunt';
-import { expandLink, getHuntLink, getTeamLink } from '../src/utils/shareLink';
+import { expandLink as expand, getHuntLink, getTeamLink } from '../src/utils/shareLink';
 import { readSelection, type BuildsSelection } from '../src/utils/team';
-import { Browser } from './browser';
+import { BASE, Browser } from './browser';
 
 const tab = new Browser().open();
+const expandLink = (search: string, page = '') => expand({ pathname: BASE + page, search });
 const searchOf = (link: string) => new URL(link).search;
 const teamLink = (selection: BuildsSelection) => searchOf(tab.run(() => getTeamLink(selection)));
 const openTeam = (search: string) => tab.run(() => readSelection(new URLSearchParams(expandLink(search) ?? search)));
@@ -53,6 +54,14 @@ test('a hunt list comes back without what the sender caught or skipped', () => {
 
 test.each(['', '?tab=builds&team=445', '?tab=items&b=445', '?x=1'])('any other address stays as it is: "%s"', (search) => {
   expect(expandLink(search)).toBeNull();
+});
+
+test.each(['builds/', 'th/builds/'])('a link opens in front of its page: %s', (page) => {
+  expect(new URLSearchParams(expandLink('?b=445', page)!).get('team')).toBe('445');
+});
+
+test('the letters of a link mean nothing on another page', () => {
+  expect(expandLink('?b=445', 'fishing/')).toBeNull();
 });
 
 test('nonsense in a link does no harm', () => {

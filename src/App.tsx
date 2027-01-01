@@ -67,6 +67,7 @@ import { ResumeCard } from "./components/welcome/ResumeCard";
 import { WelcomeCard } from "./components/welcome/WelcomeCard";
 import { getPageLabels, TABS } from "./utils/pages";
 import { describePage } from "./utils/seo";
+import { getAddress, readAddress } from "./utils/address";
 import { BackToOrigin } from "./components/BackToOrigin";
 import { LoadError } from "./components/LoadError";
 import { ScrollTopButton } from "./components/ScrollTopButton";
@@ -143,7 +144,7 @@ const readFood = (params: URLSearchParams): FoodSelection =>
       };
 
 const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
-  const [initial] = useState(() => new URLSearchParams(window.location.search));
+  const [initial] = useState(() => readAddress());
   const [activeTab, setActiveTab] = useState<PageTab>(() => readTab(initial));
 
   const [filters, setFilters] = useState<PageFilters>(() => {
@@ -340,7 +341,6 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
   // The address holds the page and its filters, so it can be shared.
   useEffect(() => {
     const params = new URLSearchParams();
-    params.set("tab", activeTab);
     writeFilters(activeTab, params, filters);
     if (activeTab === "spawns" && spawnDetailId) {
       params.set("pokemon", String(spawnDetailId));
@@ -431,8 +431,8 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
     if (activeTab === "trainers" && trainerId) {
       params.set("trainer", trainerId);
     }
-    syncAddress(`${window.location.pathname}?${params.toString()}`);
-  }, [activeTab, filters, spawnDetailId, dexDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, fishing, rideId, fossilId, starterId, journey, raid, builds, hunt, drops, food, itemId, placeId, biomeId, berryId, moveId, abilityId, heldId, money, training, trainerId]);
+    syncAddress(getAddress(activeTab, lang, params));
+  }, [activeTab, lang, filters, spawnDetailId, dexDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, fishing, rideId, fossilId, starterId, journey, raid, builds, hunt, drops, food, itemId, placeId, biomeId, berryId, moveId, abilityId, heldId, money, training, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setFilters((all) => ({ ...all, spawns: { type } }));
@@ -777,8 +777,8 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
     return page ? { page, label: t.backToPage(page) } : null;
   }, [originTab, t]);
   useEffect(() => {
-    describePage(activeTab, t);
-  }, [t, activeTab]);
+    describePage(activeTab, lang, t);
+  }, [lang, t, activeTab]);
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">

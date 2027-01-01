@@ -30,7 +30,8 @@ export class Browser {
   }
 }
 
-const SITE = 'https://example.test/bimuverse-tools/';
+export const BASE = import.meta.env.BASE_URL;
+const SITE = `https://example.test${BASE}`;
 
 export class Tab {
   private listeners = new Map<string, Set<(e: unknown) => void>>();

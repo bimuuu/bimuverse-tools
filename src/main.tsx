@@ -8,7 +8,7 @@ import { expandLink } from './utils/shareLink';
 import { loadTexts } from './utils/texts';
 
 // Before anything reads the address, so that the rest of the site only knows full ones.
-const full = expandLink(window.location.search);
+const full = expandLink(window.location);
 if (full) window.history.replaceState(window.history.state, '', window.location.pathname + full);
 openBackupLink();
 

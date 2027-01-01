@@ -131,9 +131,9 @@ test('a link opens My page and stays in the address until it is answered', async
   const link = await linkOf(full);
   const opened = new Browser().open(link);
   await opened.run(async () => openBackupLink());
-  expect(opened.address).toContain('?tab=plans#BIMUVERSE1.');
+  expect(opened.address).toMatch(/plans\/#BIMUVERSE1\./);
   expect(await parseBackup(opened.run(readBackupLink)!)).toEqual(full);
   opened.run(closeBackupLink);
-  expect(opened.address).toBe('/bimuverse-tools/?tab=plans');
+  expect(opened.address).toMatch(/plans\/$/);
   expect(opened.run(readBackupLink)).toBeNull();
 });

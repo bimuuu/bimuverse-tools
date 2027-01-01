@@ -1,5 +1,6 @@
 import React, { lazy, type ComponentType } from 'react';
 import type { EvolutionDataset, PageTab, SpawnEntry } from '../types';
+import { readAddress } from '../utils/address';
 import { readJourney } from '../utils/journey';
 import { loadTrainers, readTrainerId } from '../utils/trainerTeams';
 
@@ -10,7 +11,7 @@ const loadEvolutions = async () => ({ evolutionData: (await import('../data/evol
 
 /** Pages ask for the trainers of a mode themselves. This starts the one they will ask for first together with the page, where that is known. */
 function startTrainers(tab: PageTab): void {
-  const params = new URLSearchParams(window.location.search);
+  const params = readAddress();
   const here = params.get('tab') === tab;
   const linked = here ? readTrainerId(params.get('trainer') ?? undefined)?.mode : undefined;
   const mode =
