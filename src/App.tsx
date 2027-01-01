@@ -933,6 +933,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
             selection={builds}
             onChange={setBuilds}
             journey={journey}
+            onJourney={changeJourney}
             onOpenHunt={handleOpenHunt}
             onOpenPlans={() => handleOpenPage("plans")}
             onOpenBreeding={handleOpenBreeding}
@@ -1198,6 +1199,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
             onSelectTrainer={setTrainerId}
             onShown={setShownTrainerId}
             journey={journey}
+            onJourney={changeJourney}
             onJumpToSpawnType={handleJumpToSpawnType}
             onJumpToPokemon={handleJumpToPokemon}
             onOpenBuilds={handleBuildForTrainer}

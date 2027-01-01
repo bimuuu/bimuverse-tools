@@ -2223,6 +2223,8 @@ export const en: Translations = {
     pickNext: "Pick",
     pickOther: "Pick someone else",
     goNext: (name) => `On to your next: ${name}`,
+    win: (name) => `I beat ${name}`,
+    won: (name, next) => `You beat ${name}${next ? `. Next: ${next}` : ""}`,
     teamLevel: "My team's level",
     sameLevel: "Same as theirs",
     capLevel: "Highest allowed",

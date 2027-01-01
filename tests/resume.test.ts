@@ -4,7 +4,7 @@ import { expect, test } from 'vitest';
 import trainers from '../src/data/trainers.json';
 import type { JourneyData } from '../src/types';
 import { MODES, REGIONS, type JourneySelection } from '../src/utils/journey';
-import { findNextTrainer, getResume, REGION_TRAINERS } from '../src/utils/resume';
+import { beatNext, findNextTrainer, getResume, REGION_TRAINERS } from '../src/utils/resume';
 
 const data: JourneyData = JSON.parse(readFileSync('public/data/journey.json', 'utf8'));
 const nextOf = (journey: Partial<JourneySelection>) => {
@@ -36,4 +36,15 @@ test('every trainer that can be offered has a team, at the level that is shown',
 test('a trainer has the same id in every mode, apart from the mode', () => {
   const names = (mode: (typeof MODES)[number]) => trainers[mode].map(({ id }) => id.slice(mode.length)).sort();
   for (const mode of MODES) expect(names(mode), mode).toEqual(names('default'));
+});
+
+test('winning goes on through every region, one trainer at a time', () => {
+  let journey: JourneySelection = { region: 'kanto', mode: 'default', beaten: { kanto: 1 } };
+  const met: string[] = [];
+  for (let resume = getResume(journey, []); resume?.kind === 'trainer'; resume = getResume(journey, [])) {
+    met.push(findNextTrainer(data, journey.mode, resume)!.id);
+    journey = beatNext(journey, resume);
+  }
+  expect(new Set(met).size).toBe(REGIONS.length * REGION_TRAINERS - 1);
+  expect(journey.beaten).toEqual(Object.fromEntries(REGIONS.map((r) => [r, REGION_TRAINERS])));
 });

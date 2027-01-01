@@ -2247,6 +2247,8 @@ export const th: Translations = {
     pickNext: "เลือก",
     pickOther: "เลือกคนอื่น",
     goNext: (name) => `ไปคนต่อไป: ${name}`,
+    win: (name) => `ชนะ ${name} แล้ว`,
+    won: (name, next) => `ชนะ ${name} แล้ว${next ? ` คนต่อไป: ${next}` : ""}`,
     teamLevel: "เลเวลทีมฉัน",
     sameLevel: "เท่าคู่ต่อสู้",
     capLevel: "สูงสุดที่ใช้ได้",

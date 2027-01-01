@@ -1,4 +1,4 @@
-import React, { useContext, useMemo, useState, useEffect } from "react";
+import React, { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink, Wand2 } from "lucide-react";
 import type {
   EvolutionDataset,
@@ -22,6 +22,7 @@ import { TrainerBanner } from "../components/trainer/TrainerBanner";
 import { TrainerTiles } from "../components/trainer/TrainerTiles";
 import { RegionModeBar } from "../components/trainer/RegionModeBar";
 import { TrainersLoading } from "../components/trainer/TrainersLoading";
+import { useWin, WinButton, WonBar } from "../components/trainer/WinButton";
 import { getTrainerLook } from "../components/trainer/trainerLooks";
 import { TrainerEmblem } from "../components/trainer/TrainerEmblem";
 import type { JourneySelection } from "../utils/journey";
@@ -45,6 +46,7 @@ interface TrainerScoutingPageProps {
   /** The trainer shown without being chosen, so that the address can name them. */
   onShown: (id: string) => void;
   journey: JourneySelection;
+  onJourney: (journey: JourneySelection) => void;
   onJumpToSpawnType: (type: PokemonType) => void;
   onJumpToPokemon: (name: string) => void;
   onOpenBuilds: (trainerId: string) => void;
@@ -70,6 +72,7 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
   onSelectTrainer,
   onShown,
   journey,
+  onJourney,
   onJumpToSpawnType,
   onJumpToPokemon,
   onOpenBuilds,
@@ -102,6 +105,8 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
     () => getTrainers(trainersData, mode, region),
     [trainersData, mode, region],
   );
+  const win = useWin(journey, onJourney);
+  const articleRef = useRef<HTMLElement>(null);
   /** Stats and evolution lines stay hidden until asked for. */
   const [showDetails, setShowDetails] = useState(false);
 
@@ -196,6 +201,7 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
           </button>
         )}
       </Panel>
+      <WonBar win={win} next={nextTrainer?.name} t={t} />
       {!waiting && <TrainerTiles trainers={regionalTrainers} selectedId={activeTrainerId} nextId={nextId} onSelect={onSelectTrainer} strip t={t} />}
 
       {waiting ? (
@@ -204,13 +210,24 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
         <EmptyBox title={t.noTeamData} className="mt-4" />
       ) : (
         <>
-          <article className={`mt-4 overflow-hidden rounded-2xl border-2 bg-slate-900 shadow-lg ${getTrainerLook(activeTrainer).frame}`}>
+          <article ref={articleRef} className={`mt-4 scroll-mt-36 lg:scroll-mt-24 overflow-hidden rounded-2xl border-2 bg-slate-900 shadow-lg ${getTrainerLook(activeTrainer).frame}`}>
             <TrainerBanner
               trainer={activeTrainer}
               facts={`${roles[activeTrainer.role]} · ${t.teamMembers(team.length)} · ${t.upToLevel(getTopLevel(activeTrainer))}`}
               t={t}
             />
             <div className="flex flex-col gap-4 p-3 sm:p-4">
+              {activeTrainer.id === nextId && (
+                <WinButton
+                  name={activeTrainer.name}
+                  onClick={() => {
+                    // Nobody chosen: the page goes on to whoever is next now. After the last one it stays.
+                    onSelectTrainer(win.win(activeTrainer.name) ? "" : activeTrainer.id);
+                    articleRef.current?.scrollIntoView();
+                  }}
+                  t={t}
+                />
+              )}
               <TeamWeaknessSummary summary={weaknessSummary} teamSize={team.length} onTypeClick={onJumpToSpawnType} t={t} />
               {ownTeam.length > 0 && <TeamReady trainer={activeTrainer} team={ownTeam} spawns={spawns} t={t} />}
               <div className="flex flex-wrap items-center gap-2">

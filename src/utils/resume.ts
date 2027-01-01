@@ -44,6 +44,13 @@ export function findNextTrainer({ regions }: Pick<JourneyData, 'regions'>, mode:
   return { id: getTrainerId(mode, region, name), name, region, order: done + 1, mode, level: levels[mode][done] };
 }
 
+/** The progress once the trainer a resume leads to is beaten. */
+export const beatNext = (journey: JourneySelection, { region, done }: Extract<Resume, { kind: 'trainer' }>): JourneySelection => ({
+  ...journey,
+  region,
+  beaten: { ...journey.beaten, [region]: done + 1 },
+});
+
 const KEY = 'bimuverse-resume-hidden';
 
 /** Hidden until there is something new to go on with. */

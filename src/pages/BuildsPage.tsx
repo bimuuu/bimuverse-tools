@@ -28,6 +28,7 @@ import type { UpgradeChoice, UpgradeSource } from '../utils/upgrade';
 import { getSetGoals } from '../utils/breeding';
 import { getBaseStatTotal } from '../utils/statSummary';
 import type { HuntWish } from '../utils/hunt';
+import { useNextTrainer } from '../utils/nextTrainer';
 import { useOrigin } from '../utils/pageHistory';
 import type { JourneySelection } from '../utils/journey';
 import { useLevelMovesOnly } from '../utils/moveChoice';
@@ -43,6 +44,7 @@ import { getTeamLink } from '../utils/shareLink';
 import { findTrainer, readTrainerId, useTrainers } from '../utils/trainerTeams';
 import { useByDex } from '../utils/byDex';
 import { SetTabs } from '../components/builds/SetTabs';
+import { useWin, WonBar } from '../components/trainer/WinButton';
 import { TickedBar } from '../components/dex/TickedBar';
 import { EmptyBox } from '../components/EmptyBox';
 
@@ -51,6 +53,7 @@ interface BuildsPageProps {
   selection: BuildsSelection;
   onChange: (selection: BuildsSelection) => void;
   journey: JourneySelection;
+  onJourney: (journey: JourneySelection) => void;
   onOpenBreeding: (selection: BreedingSelection) => void;
   onOpenTraining: (evs: Partial<BaseStats>, dexId: number) => void;
   onOpenUpgrade: (choice: Partial<UpgradeChoice>, source: UpgradeSource) => void;
@@ -63,7 +66,7 @@ interface BuildsPageProps {
 const EXAMPLES = [445, 448, 94, 6, 658, 149];
 const PICKER_ID = 'builds-pokemon';
 
-export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onChange, journey, onOpenBreeding, onOpenTraining, onOpenUpgrade, onOpenHunt, onOpenPlans, lang, t }) => {
+export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onChange, journey, onJourney, onOpenBreeding, onOpenTraining, onOpenUpgrade, onOpenHunt, onOpenPlans, lang, t }) => {
   const { data: trainersData, waiting, failed: noTrainer } = useTrainers([readTrainerId(selection.trainerId)?.mode]);
   const trainer = findTrainer(trainersData, selection.trainerId);
   const foes = useMemo(() => trainer && getFoes(trainer.team, selection.foeForms), [trainer, selection.foeForms]);
@@ -75,12 +78,15 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
 
   // Which set is best depends on the opponent, its forms and the level, so picked sets are dropped when those change.
   const withBestSets = team.map(({ dexId, form }) => ({ dexId, form }));
+  const win = useWin(journey, onJourney);
+  const { next: nextTrainer } = useNextTrainer(journey);
   /** The sets that were dropped last, to take them back while the team is still as it was left then. */
   const [dropped, setDropped] = useState<{ before: BuildsSelection; team: TeamMember[] } | null>(null);
   const undoable = dropped?.team === team ? dropped.before : null;
   const changeFight = (change: Pick<BuildsSelection, 'trainerId' | 'level' | 'foeForms'>) => {
     // Typing a level changes it digit by digit, so the first one counts.
     const before = undoable ?? (team.some(({ set }) => set !== undefined) ? selection : null);
+    win.forget();
     setDropped(before && { before, team: withBestSets });
     onChange({ ...selection, ...change, team: withBestSets });
   };
@@ -190,6 +196,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
   /** Who just joined, until the team changes again: says where the moves are. */
   const [joined, setJoined] = useState<{ team: TeamMember[]; member: TeamMember } | null>(null);
   const join = (next: BuildsSelection, member: TeamMember) => {
+    win.forget();
     setJoined(next.team === team ? null : { team: next.team, member });
     onChange(next);
   };
@@ -284,6 +291,11 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
         waiting={waiting}
         onTrainer={(trainerId) => changeFight({ trainerId, foeForms: undefined, level: undefined })}
         journey={journey}
+        onWin={(name) => {
+          setDropped(null);
+          setJoined(null);
+          win.win(name);
+        }}
         level={level}
         autoLevel={autoLevel}
         onLevel={(next) => changeFight({ level: next })}
@@ -300,6 +312,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
         />
       )}
 
+      <WonBar win={win} next={nextTrainer?.name} t={t} />
       {undoable && !waiting && (
         <TickedBar text={t.builds.setsReplaced(trainer?.name)} line={[]} onLine={() => undefined} onUndo={() => undoFight(undoable)} onClose={() => setDropped(null)} t={t} />
       )}

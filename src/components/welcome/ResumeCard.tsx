@@ -4,7 +4,7 @@ import type { Region } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import type { JourneySelection } from '../../utils/journey';
 import { useJourney } from '../../utils/pokemonDetails';
-import { getResume, getResumeKey, getTrainerId, hideResume, readHiddenResume, REGION_TRAINERS, type Resume } from '../../utils/resume';
+import { beatNext, getResume, getResumeKey, getTrainerId, hideResume, readHiddenResume, REGION_TRAINERS, type Resume } from '../../utils/resume';
 import { saveSteps, START_STEPS, useSteps, type StartStep } from '../../utils/start';
 import { TrainerEmblem } from '../trainer/TrainerEmblem';
 
@@ -37,8 +37,7 @@ export const ResumeCard: React.FC<ResumeCardProps> = ({ journey, onJourney, ...p
       saveSteps([...steps, resume.step]);
       setUndo(() => () => saveSteps(steps));
     } else {
-      const { region, done } = resume;
-      onJourney({ ...journey, region, beaten: { ...journey.beaten, [region]: done + 1 } });
+      onJourney(beatNext(journey, resume));
       setUndo(() => () => onJourney(journey));
     }
   };

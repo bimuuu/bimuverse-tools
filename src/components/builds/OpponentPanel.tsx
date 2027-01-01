@@ -9,6 +9,7 @@ import { Choice } from '../Choices';
 import { MoveChoice } from '../MoveChoice';
 import { Panel } from '../Panel';
 import { TrainerEmblem } from '../trainer/TrainerEmblem';
+import { WinButton } from '../trainer/WinButton';
 import { OpponentPicker } from './OpponentPicker';
 import { StepNumber } from './TeamBar';
 
@@ -18,6 +19,8 @@ interface OpponentPanelProps {
   waiting: boolean;
   onTrainer: (trainerId: string | undefined) => void;
   journey: JourneySelection;
+  /** The chosen one is beaten, while they are the next. */
+  onWin: (name: string) => void;
   level: number;
   /** The level that goes with the opponent. */
   autoLevel: number;
@@ -29,7 +32,7 @@ interface OpponentPanelProps {
 const LABEL = 'mb-1.5 text-sm font-bold text-white';
 
 /** Who the team is for, and what it can use by then. The next trainer is offered, never picked by itself: a new opponent drops the sets that were chosen. */
-export const OpponentPanel: React.FC<OpponentPanelProps> = ({ trainer, waiting, onTrainer, journey, level, autoLevel, onLevel, t }) => {
+export const OpponentPanel: React.FC<OpponentPanelProps> = ({ trainer, waiting, onTrainer, journey, onWin, level, autoLevel, onLevel, t }) => {
   const b = t.builds;
   const openCounters = useContext(OpenCountersContext);
   const { next, loading, data } = useNextTrainer(journey);
@@ -63,6 +66,7 @@ export const OpponentPanel: React.FC<OpponentPanelProps> = ({ trainer, waiting, 
               {t.counters.openTeam}
             </button>
           )}
+          {next?.id === trainer.id && <WinButton name={trainer.name} onClick={() => onWin(trainer.name)} t={t} />}
           {next && next.id !== trainer.id && (
             <button
               type="button"

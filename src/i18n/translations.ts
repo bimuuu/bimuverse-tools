@@ -1642,6 +1642,10 @@ export interface Translations {
     pickNext: string;
     pickOther: string;
     goNext: (name: string) => string;
+    /** Ticks off the next trainer. */
+    win: (name: string) => string;
+    /** `next`: who comes after, if anyone. */
+    won: (name: string, next?: string) => string;
     teamLevel: string;
     /** Followed by a level. */
     sameLevel: string;
