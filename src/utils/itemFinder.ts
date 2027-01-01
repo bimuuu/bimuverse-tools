@@ -114,3 +114,17 @@ export function filterItems(data: ItemFinderData, chosen: { group: ItemGroup | '
 /** Items made with it. */
 export const getUsedIn = ({ items }: ItemFinderData, id: string): string[] =>
   Object.keys(items).filter((key) => items[key].groups && items[key].recipes?.some((r) => r.parts.some(([part]) => part === id)));
+
+/** The part in each of the nine slots of a crafting table, row by row. */
+export function getSlots({ parts, grid }: ItemRecipe): (number | undefined)[] {
+  const all = parts.flatMap(([, count], part) => Array<number>(count).fill(part));
+  return Array.from({ length: 9 }, (_, slot) => {
+    if (!grid) return all[slot];
+    const sign = grid[Math.floor(slot / 3)]?.[slot % 3] ?? ' ';
+    return sign === ' ' ? undefined : Number(sign);
+  });
+}
+
+/** Whether the 2×2 slots of the inventory are enough. */
+export const fitsInventory = ({ parts, grid }: ItemRecipe): boolean =>
+  grid ? grid.length <= 2 && grid.every((row) => row.length <= 2) : parts.reduce((sum, [, count]) => sum + count, 0) <= 4;

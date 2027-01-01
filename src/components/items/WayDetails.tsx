@@ -5,6 +5,7 @@ import type { Translations } from '../../i18n/translations';
 import { formatChance } from '../../utils/drops';
 import type { FoundRow, ItemWay } from '../../utils/itemFinder';
 import { OpenPlaceContext, OpenRaidContext } from '../../utils/openItem';
+import { CraftTable } from './CraftTable';
 import { ItemIcon } from './ItemIcon';
 import { PokemonSprite } from '../TypeBadge';
 
@@ -122,9 +123,13 @@ export const WayDetails: React.FC<{ way: ItemWay; item: string; texts: WayTexts;
     case 'craft':
       return (
         <div className="flex flex-col gap-1.5">
-          {way.recipes.map((recipe) => (
-            <Recipe key={JSON.stringify(recipe)} recipe={recipe} texts={texts} onOpenItem={onOpenItem} />
-          ))}
+          {way.recipes.map((recipe) =>
+            recipe.grid || recipe.free ? (
+              <CraftTable key={JSON.stringify(recipe)} recipe={recipe} item={item} texts={texts} onOpenItem={onOpenItem} />
+            ) : (
+              <Recipe key={JSON.stringify(recipe)} recipe={recipe} texts={texts} onOpenItem={onOpenItem} />
+            ),
+          )}
         </div>
       );
     case 'shop':

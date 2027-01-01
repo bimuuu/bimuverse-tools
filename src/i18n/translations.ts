@@ -368,6 +368,8 @@ export interface Translations {
     none: string;
     stations: Record<RecipeStation, string>;
     stationTable: string;
+    craftAnywhere: string;
+    craftFree: string;
     makes: (n: number) => string;
     price: (n: number) => string;
     chance: Record<"chest" | "dig" | "trainer" | "drop", (chance: string) => string>;
@@ -2235,6 +2237,8 @@ const th: Translations = {
     none: "ไม่พบวิธีหาใน modpack",
     stations: { pot: "ทำในหม้อ Campfire Pot", mixer: "ทำใน Mixer", furnace: "เผาในเตา", smithing: "ทำที่ Smithing Table", brewing: "ปรุงที่ Brewing Stand", forge: "หลอมด้วย Stark Forging" },
     stationTable: "คราฟต์ที่โต๊ะคราฟต์",
+    craftAnywhere: "คราฟต์ในช่องเก็บของได้ ไม่ต้องใช้โต๊ะ",
+    craftFree: "วางช่องไหนก็ได้",
     makes: (n) => `ได้ ${n} ชิ้น`,
     price: (n) => `${n.toLocaleString("en-US")} CobbleDollars`,
     chance: { chest: (c) => `${c} ต่อหีบ`, dig: (c) => `${c} ต่อบล็อก`, trainer: (c) => `${c} ต่อครั้งที่ชนะ`, drop: (c) => `${c} เมื่อสู้ชนะ` },
@@ -4446,6 +4450,8 @@ const en: Translations = {
     none: "No way to get it was found in the modpack",
     stations: { pot: "Cook in a Campfire Pot", mixer: "Make in a Mixer", furnace: "Smelt in a furnace", smithing: "Make at a Smithing Table", brewing: "Brew in a Brewing Stand", forge: "Make by Stark Forging" },
     stationTable: "Make at a crafting table",
+    craftAnywhere: "Make in your inventory, no table needed",
+    craftFree: "Put them in any slots",
     makes: (n) => `Makes ${n}`,
     price: (n) => `${n.toLocaleString("en-US")} CobbleDollars`,
     chance: { chest: (c) => `${c} per chest`, dig: (c) => `${c} per block`, trainer: (c) => `${c} per win`, drop: (c) => `${c} on defeat` },

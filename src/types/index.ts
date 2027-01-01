@@ -703,6 +703,10 @@ export interface ItemRecipe {
   makes?: number;
   /** Crafting table when left out. */
   at?: RecipeStation;
+  /** One text per row of the table: the number of the part in each slot, a space where it stays empty. */
+  grid?: string[];
+  /** The parts go in any slots. */
+  free?: 1;
 }
 
 export type PlaceArea = 'plains' | 'forest' | 'desert' | 'snow' | 'mountain' | 'ocean' | 'cave' | 'nether' | 'end';
