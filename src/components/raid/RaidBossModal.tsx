@@ -3,8 +3,10 @@ import { BarChart3, ChevronDown, Coins, Crown, Gem, Wand2 } from 'lucide-react';
 import type { Language, PokemonType, RaidBoss, RaidData, RaidSelection, SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { hasLegendaryGuide } from '../../utils/legendary';
-import { useBattleData } from '../../utils/pokemonDetails';
+import { useBattleData, useTeamDetails } from '../../utils/pokemonDetails';
+import { getBossAbility } from '../../utils/raidTeam';
 import { canBeTera, fits, formatPercent, getOneIn, getSafeTypes } from '../../utils/raid';
+import type { TeamMember } from '../../utils/team';
 import { ALL_TYPES } from '../../utils/typeEffectiveness';
 import { TYPE_LOOKS } from '../cardLooks';
 import { HuntButton } from '../hunt/HuntButton';
@@ -16,6 +18,7 @@ import { Fold } from '../WindowParts';
 import { AttackAdvice } from './AttackAdvice';
 import { LootList } from './LootList';
 import { LootTile } from './LootTile';
+import { RaidTeam } from './RaidTeam';
 import { PokemonWindowHeader } from '../pokemon/PokemonWindowHeader';
 
 interface RaidBossModalProps {
@@ -25,6 +28,10 @@ interface RaidBossModalProps {
   bosses: RaidBoss[];
   /** What was chosen on the page: decides what is shown first. */
   selection: RaidSelection;
+  /** The visitor's own team, and the level it can be at. */
+  team: TeamMember[];
+  level: number;
+  byDex: ReadonlyMap<number, SpawnEntry>;
   onClose: () => void;
   onOpenStats: () => void;
   onOpenBuilds: (dexId: number, form?: string) => void;
@@ -43,7 +50,7 @@ const Section: React.FC<{ title: string; color: string; children: React.ReactNod
 );
 
 /** One boss: how to beat it, what it gives, then how likely it is to turn up. */
-export const RaidBossModal: React.FC<RaidBossModalProps> = ({ data, pokemon, bosses, selection, onClose, onOpenStats, onOpenBuilds, onOpenLegendary, lang, t }) => {
+export const RaidBossModal: React.FC<RaidBossModalProps> = ({ data, pokemon, bosses, selection, team, level, byDex, onClose, onOpenStats, onOpenBuilds, onOpenLegendary, lang, t }) => {
   const r = t.raid;
   const battle = useBattleData();
   const [index, setIndex] = useState(() => Math.max(0, bosses.findIndex((b) => fits(b, selection))));
@@ -58,6 +65,9 @@ export const RaidBossModal: React.FC<RaidBossModalProps> = ({ data, pokemon, bos
 
   const moves = battle.data ? boss.moves.map((id) => ({ id, ...battle.data!.moves[id] })) : [];
   const safe = getSafeTypes(moves.filter((m) => m.category !== 'status').map((m) => m.type));
+  const details = useTeamDetails([boss.dexId]).found.get(boss.dexId);
+  const abilityId = details && getBossAbility(boss, details);
+  const ability = abilityId ? { id: abilityId, name: battle.data?.abilities[abilityId]?.name ?? abilityId } : undefined;
   const title = (b: RaidBoss) => [`${b.tier}★`, b.kind === 'gmax' && r.kinds.gmax, b.form].filter(Boolean).join(' ');
   const item = (id: string) => (lang === 'th' && data.items[id].th) || data.items[id].en;
   const receives =
@@ -128,7 +138,13 @@ export const RaidBossModal: React.FC<RaidBossModalProps> = ({ data, pokemon, bos
               )}
             </div>
           )}
-          <AttackAdvice types={tera ? [tera] : boss.types} t={t} />
+          <AttackAdvice types={tera ? [tera] : boss.types} ability={ability} t={t} />
+          {team.length > 0 &&
+            (boss.tera && !tera ? (
+              <p className="mt-4 rounded-xl bg-slate-800/80 px-3 py-2.5 text-sm font-semibold leading-snug text-slate-100">{r.teamPick}</p>
+            ) : (
+              <RaidTeam team={team} types={tera ? [tera] : boss.types} boss={boss} level={level} byDex={byDex} onOpenBuilds={onOpenBuilds} t={t} />
+            ))}
           <div className="mt-4 border-t border-slate-800 pt-3.5">
             <p className="mb-2 text-base font-bold text-rose-300">{r.moves}</p>
             {battle.failed ? (
@@ -161,7 +177,7 @@ export const RaidBossModal: React.FC<RaidBossModalProps> = ({ data, pokemon, bos
               <TypeRow title={boss.extra ? r.safeTypesKnown : r.safeTypes} types={safe} t={t} />
             </div>
           )}
-          <p className="mt-3 text-xs text-slate-400">{r.source}</p>
+          {details && !ability && <p className="mt-3 text-xs text-slate-400">{r.source}</p>}
         </Section>
 
         <Section title={r.reward} color="text-amber-200">

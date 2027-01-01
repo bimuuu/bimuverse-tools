@@ -1660,6 +1660,11 @@ export interface Translations {
     forYouNote: string;
     teamHint: (level: number) => string;
     teamNone: string;
+    teamHintBoss: (level: number) => string;
+    teamPick: string;
+    danger: (move: string, multiplier: number) => string;
+    takesWell: string;
+    takesNormally: string;
     noProgress: string;
     setProgress: string;
     fight: string;
@@ -1712,6 +1717,9 @@ export interface Translations {
     huntIt: string;
     moves: string;
     extraMoves: (n: number) => string;
+    noStrongTypes: string;
+    abilityStops: (ability: string, types: string) => string;
+    abilityOnly: (ability: string) => string;
     safeTypes: string;
     safeTypesKnown: string;
     reward: string;
@@ -3853,6 +3861,11 @@ const th: Translations = {
     forYouNote: "เทียบจากเลเวลเท่านั้น ดาวสูงบอสเลือดเยอะ ควรมีเพื่อนช่วย",
     teamHint: (level) => `เรียงจากท่าที่ตีแรงสุด คิดจากเซ็ตของคุณที่ Lv. ${level} ยังไม่ดูท่าของบอส`,
     teamNone: "ในทีมยังไม่มีท่าที่ตีธาตุนี้แรง ลองหาตัวที่ใช้ท่าธาตุด้านบนได้",
+    teamHintBoss: (level) => `ตัวที่ตีแรงและทนท่าบอสขึ้นก่อน คิดจากเซ็ตของคุณที่ Lv. ${level} และท่าบอสที่รู้แน่นอน`,
+    teamPick: "เลือกธาตุของคริสตัลด้านบน แล้วจะบอกว่าใช้ตัวไหนในทีมดี",
+    danger: (move, multiplier) => `ระวัง ${move} ×${multiplier}`,
+    takesWell: "ทนท่าบอสได้ดี",
+    takesNormally: "รับท่าบอสได้ปกติ",
     noProgress: "อยากรู้ว่าควรลงกี่ดาว บอกก่อนว่าชนะยิมไหนมาแล้ว",
     setProgress: "เลือกยิมที่ชนะ",
     fight: "วิธีสู้",
@@ -3863,6 +3876,9 @@ const th: Translations = {
     holdBall: "ชนะแล้วถือ Poké Ball แล้วกด Catch จับได้แน่นอนและใช้บอล 1 ลูก",
     useTypes: "ใช้ท่าธาตุเหล่านี้",
     avoidTypes: "ท่าที่ทำดาเมจได้น้อย",
+    noStrongTypes: "ไม่มีธาตุไหนตีแรงเป็นพิเศษ",
+    abilityStops: (ability, types) => `บอสมี ${ability} ท่าธาตุ${types}จึงไม่ได้ผล`,
+    abilityOnly: (ability) => `บอสมี ${ability} ใช้ได้ผลเฉพาะท่าธาตุด้านบน`,
     gives: (stars) => `Raid ${stars}★`,
     level: "เลเวลบอส",
     maxPlayers: "เล่นได้สูงสุด",
@@ -3923,7 +3939,7 @@ const th: Translations = {
     getsGmax: "ตัวที่ได้เป็นร่างปกติ และใช้ร่าง Gigantamax ได้",
     getsTera: "ถ้าบอสเป็น Tera ตัวที่ได้จะมีธาตุ Tera เดียวกัน",
     ownLoot: "ของเฉพาะบอสตัวนี้",
-    source: "คิดจากธาตุ ไม่รวมอบิลิตี้ เช่น Levitate",
+    source: "อบิลิตี้ของบอสตัวนี้ไม่แน่นอน จึงไม่ได้นำมาคิด",
     rules: (d) => [
       `รีเซ็ต: บอสและดาวเปลี่ยนทุก ${d.resetHours} ชั่วโมงที่เล่น`,
       "หา 6★ และ 7★: คริสตัลที่เพิ่งเกิดแทบไม่มี จดจุดไว้แล้วกลับมาหลังรีเซ็ต",
@@ -6036,6 +6052,11 @@ const en: Translations = {
     forYouNote: "Based on levels only. Bosses with many stars have a lot of HP, so bring friends",
     teamHint: (level) => `Hardest hitting first, with your sets at Lv. ${level}. The boss’s own moves are not counted`,
     teamNone: "No one in your team has an attack that hits this type hard. Look for Pokémon with attacks of the types above",
+    teamHintBoss: (level) => `Those who hit hard and take its moves well come first, with your sets at Lv. ${level} and the boss moves known for certain`,
+    teamPick: "Choose the type of the crystal above to see who to send from your team",
+    danger: (move, multiplier) => `Watch out for ${move} ×${multiplier}`,
+    takesWell: "Takes its moves well",
+    takesNormally: "Takes normal damage",
     noProgress: "Not sure how many stars to try? Tell us which gyms you have beaten",
     setProgress: "Choose beaten gyms",
     fight: "How to fight",
@@ -6046,6 +6067,9 @@ const en: Translations = {
     holdBall: "After winning, hold a Poké Ball and choose Catch. It never fails and uses 1 ball",
     useTypes: "Use attacks of these types",
     avoidTypes: "Attacks that do little damage",
+    noStrongTypes: "No type hits it extra hard",
+    abilityStops: (ability, types) => `It has ${ability}, so these types do nothing: ${types}`,
+    abilityOnly: (ability) => `It has ${ability}: only attacks of the types above work`,
     gives: (stars) => `${stars}★ raid`,
     level: "Boss level",
     maxPlayers: "Most players",
@@ -6106,7 +6130,7 @@ const en: Translations = {
     getsGmax: "You get its normal form, able to Gigantamax",
     getsTera: "From a Tera boss, yours has the same Tera type",
     ownLoot: "Only from this boss",
-    source: "Based on types, not abilities such as Levitate",
+    source: "This boss’s ability is not certain, so it is not counted",
     rules: (d) => [
       `Reset: boss and stars change every ${d.resetHours} hours of play`,
       "Finding 6★ and 7★: new crystals almost never have them. Note the place and return after a reset",

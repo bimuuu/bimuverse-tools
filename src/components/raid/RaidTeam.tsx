@@ -1,9 +1,10 @@
 import React, { useMemo } from 'react';
-import type { PokemonType, SpawnEntry } from '../../types';
+import { Shield, ShieldAlert } from 'lucide-react';
+import type { PokemonType, RaidBoss, SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { evaluateMember } from '../../utils/evaluateMember';
 import { useBattleData, useBuilds, useTeamDetails } from '../../utils/pokemonDetails';
-import { rankRaidTeam } from '../../utils/raidTeam';
+import { getBossAbility, rankRaidTeam, type RaidAnswer } from '../../utils/raidTeam';
 import type { TeamMember } from '../../utils/team';
 import { BigSprite } from '../BigSprite';
 import { TYPE_LOOKS } from '../cardLooks';
@@ -12,8 +13,10 @@ import { TypeBadge } from '../TypeBadge';
 
 interface RaidTeamProps {
   team: TeamMember[];
-  /** Type of the crystal. */
-  type: PokemonType;
+  /** Types to beat: that of the crystal, or the boss's own. */
+  types: PokemonType[];
+  /** Once it is known, its attacks count as well. */
+  boss?: RaidBoss;
   /** Level the team can be at. */
   level: number;
   byDex: ReadonlyMap<number, SpawnEntry>;
@@ -21,12 +24,25 @@ interface RaidTeamProps {
   t: Translations;
 }
 
+/** How it stands up to the known attacks of the boss. */
+const Danger: React.FC<{ danger: NonNullable<RaidAnswer['danger']>; t: Translations }> = ({ danger: { move, multiplier }, t }) => {
+  const weak = multiplier > 1;
+  const Icon = weak ? ShieldAlert : Shield;
+  return (
+    <span className={`mt-1.5 flex items-start gap-1.5 text-[13px] font-semibold leading-tight ${weak ? 'text-rose-200' : multiplier < 1 ? 'text-emerald-200' : 'text-slate-300'}`}>
+      <Icon aria-hidden className="h-4 w-4 shrink-0" />
+      <span className="min-w-0 break-words">{weak ? t.raid.danger(move.name, multiplier) : multiplier < 1 ? t.raid.takesWell : t.raid.takesNormally}</span>
+    </span>
+  );
+};
+
 /** Who of the visitor's own team to send against the crystal, and the attack to use. */
-export const RaidTeam: React.FC<RaidTeamProps> = ({ team, type, level, byDex, onOpenBuilds, t }) => {
+export const RaidTeam: React.FC<RaidTeamProps> = ({ team, types, boss, level, byDex, onOpenBuilds, t }) => {
   const r = t.raid;
-  const details = useTeamDetails(team.map((m) => m.dexId));
+  const details = useTeamDetails([...team.map((m) => m.dexId), ...(boss ? [boss.dexId] : [])]);
   const battle = useBattleData();
   const builds = useBuilds();
+  const key = types.join();
   const answers = useMemo(() => {
     if (!battle.data || !builds.data) return null;
     const data = { level, battle: battle.data, builds: builds.data };
@@ -38,8 +54,10 @@ export const RaidTeam: React.FC<RaidTeamProps> = ({ team, type, level, byDex, on
       if (!own) return null;
       members.push(evaluateMember(member, entry, own, data));
     }
-    return rankRaidTeam(members, type, level, battle.data, builds.data);
-  }, [team, type, level, byDex, details.found, battle.data, builds.data]);
+    const bossDetails = boss && details.found.get(boss.dexId);
+    if (boss && !bossDetails) return null;
+    return rankRaidTeam(members, { types: key.split(',') as PokemonType[], ability: bossDetails && getBossAbility(boss, bossDetails), moves: boss?.moves }, level, battle.data, builds.data);
+  }, [team, key, boss, level, byDex, details.found, battle.data, builds.data]);
   const retry = () => {
     details.retry();
     [battle, builds].forEach((s) => s.failed && s.retry());
@@ -56,9 +74,9 @@ export const RaidTeam: React.FC<RaidTeamProps> = ({ team, type, level, byDex, on
         <p className="mt-2 rounded-xl bg-slate-800/80 px-3 py-2.5 text-sm font-semibold leading-snug text-slate-100">{r.teamNone}</p>
       ) : (
         <>
-          <p className="mt-0.5 text-sm text-slate-300">{r.teamHint(level)}</p>
-          <ol className="mt-2.5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {answers.map(({ member: { member, pokemon, form }, move, moveType, effectiveness }, i) => (
+          <p className="mt-0.5 text-sm text-slate-300">{boss ? r.teamHintBoss(level) : r.teamHint(level)}</p>
+          <ol className={`mt-2.5 grid gap-2 sm:grid-cols-2 ${boss ? '' : 'lg:grid-cols-3'}`}>
+            {answers.map(({ member: { member, pokemon, form }, move, moveType, effectiveness, danger }, i) => (
               <li key={`${member.dexId}/${member.form ?? ''}`} className="min-w-0">
                 <button
                   type="button"
@@ -80,6 +98,7 @@ export const RaidTeam: React.FC<RaidTeamProps> = ({ team, type, level, byDex, on
                       <TypeBadge type={moveType} label={t.typeNames[moveType]} />
                       <span className="text-sm font-extrabold tabular-nums text-emerald-300">×{effectiveness}</span>
                     </span>
+                    {danger && <Danger danger={danger} t={t} />}
                   </span>
                 </button>
               </li>

@@ -1,6 +1,7 @@
 import type { PokemonType, RaidBoss, RaidData, RaidSelection } from '../types';
 import notInRaids from '../data/not-in-raids.json';
-import { ALL_TYPES, getDefensiveWeaknesses, getMatchupMultiplier } from './typeEffectiveness';
+import { getDefenceMultiplier } from './damage';
+import { ALL_TYPES, getMatchupMultiplier } from './typeEffectiveness';
 
 /** An item that stands for each group of loot. */
 export const LOOT_ICONS: Record<string, string> = {
@@ -25,11 +26,15 @@ export const KIND_STYLES: Record<'mega' | 'gmax', string> = {
 
 const against = (attack: PokemonType, types: PokemonType[]) => types.reduce((m, type) => m * getMatchupMultiplier(attack, type), 1);
 
-/** Attack types that hit these types hard, and those that do little. */
-export const getAttackAdvice = (types: PokemonType[]) => ({
-  strong: getDefensiveWeaknesses(types),
-  weak: ALL_TYPES.filter((attack) => against(attack, types) < 1),
-});
+/** Attack types that hit these types hard, those that do little, and those only the ability stops. */
+export function getAttackAdvice(types: PokemonType[], ability = '') {
+  const hits = ALL_TYPES.map((type) => ({ type, multiplier: getDefenceMultiplier(type, types, ability) }));
+  return {
+    strong: hits.filter((h) => h.multiplier > 1).sort((a, b) => b.multiplier - a.multiplier),
+    weak: hits.filter((h) => h.multiplier < 1).map((h) => h.type),
+    stopped: hits.filter((h) => h.multiplier === 0 && against(h.type, types) > 0).map((h) => h.type),
+  };
+}
 
 /** Types that take less from some of these attacks and never more, best first. */
 export function getSafeTypes(attacks: PokemonType[]): PokemonType[] {

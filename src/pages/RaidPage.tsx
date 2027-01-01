@@ -172,7 +172,7 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, journey, 
             )}
           </Panel>
 
-          {tier || type ? <TierPanel data={data} tier={tier} type={type} bossCount={results.length} onSeeBosses={() => listRef.current?.scrollIntoView()} team={type && team.length > 0 && <RaidTeam team={team} type={type} level={cap ?? DEFAULT_LEVEL} byDex={byDex} onOpenBuilds={onOpenBuilds} t={t} />} lang={lang} t={t} /> : <p className="mt-3 text-sm text-slate-400">{r.startHint}</p>}
+          {tier || type ? <TierPanel data={data} tier={tier} type={type} bossCount={results.length} onSeeBosses={() => listRef.current?.scrollIntoView()} team={type && team.length > 0 && <RaidTeam team={team} types={[type]} level={cap ?? DEFAULT_LEVEL} byDex={byDex} onOpenBuilds={onOpenBuilds} t={t} />} lang={lang} t={t} /> : <p className="mt-3 text-sm text-slate-400">{r.startHint}</p>}
 
           <div ref={listRef} className="mt-8 flex scroll-mt-36 flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -278,6 +278,9 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, journey, 
           pokemon={byDex.get(dexId!)!}
           bosses={open}
           selection={selection}
+          team={team}
+          level={cap ?? DEFAULT_LEVEL}
+          byDex={byDex}
           onClose={() => onChange({ ...selection, dexId: undefined })}
           onOpenStats={() => setStatsId(dexId!)}
           onOpenBuilds={onOpenBuilds}

@@ -1,13 +1,14 @@
 import React from 'react';
 import type { PokemonType } from '../../types';
 import type { Translations } from '../../i18n/translations';
+import { ShieldAlert } from 'lucide-react';
 import { getAttackAdvice } from '../../utils/raid';
 import { TYPE_LOOKS } from '../cardLooks';
 import { TypeRow } from '../TypeRow';
 
 /** Which attack types to bring against a boss with these types: the good ones big, the poor ones small. */
-export const AttackAdvice: React.FC<{ types: PokemonType[]; /** Side by side on wide screens. */ wide?: boolean; t: Translations }> = ({ types, wide, t }) => {
-  const { strong, weak } = getAttackAdvice(types);
+export const AttackAdvice: React.FC<{ types: PokemonType[]; /** The boss's only ability. */ ability?: { id: string; name: string }; /** Side by side on wide screens. */ wide?: boolean; t: Translations }> = ({ types, ability, wide, t }) => {
+  const { strong, weak, stopped } = getAttackAdvice(types, ability?.id);
   return (
     <div className={`flex flex-col gap-3 ${wide ? 'md:flex-row md:gap-12' : ''}`}>
       <div>
@@ -24,6 +25,14 @@ export const AttackAdvice: React.FC<{ types: PokemonType[]; /** Side by side on 
             );
           })}
         </div>
+        {strong.length === 0 && <p className="text-sm font-semibold text-slate-200">{t.raid.noStrongTypes}</p>}
+        {ability && stopped.length > 0 && (
+          <p className="mt-2.5 flex items-start gap-2 text-sm font-semibold leading-snug text-amber-100">
+            <ShieldAlert aria-hidden className="h-5 w-5 shrink-0 text-amber-300" />
+            {/* Wonder Guard stops nearly everything. */}
+            {stopped.length > 3 ? t.raid.abilityOnly(ability.name) : t.raid.abilityStops(ability.name, stopped.map((type) => t.typeNames[type]).join(', '))}
+          </p>
+        )}
       </div>
       {weak.length > 0 && <TypeRow title={t.raid.avoidTypes} types={weak} t={t} />}
     </div>
