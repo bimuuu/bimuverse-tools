@@ -8,13 +8,13 @@ import { useCandidates } from '../../utils/pokemonDetails';
 import {
   evaluateCandidates,
   rankCandidates,
-  RARITY_LIMITS,
   type Candidate,
   type Fielded,
-  type RarityLimit,
 } from '../../utils/teamAdvisor';
+import { useRarityLimit } from '../../utils/rarityChoice';
 import { LoadError } from '../LoadError';
 import { Panel } from '../Panel';
+import { RarityChoice } from '../RarityChoice';
 import { SuggestionCard } from './SuggestionCard';
 
 interface SuggestionsProps {
@@ -30,8 +30,6 @@ interface SuggestionsProps {
   /** Nothing is loaded or worked out until the user asks. */
   wanted: boolean;
   onWanted: () => void;
-  limit: RarityLimit;
-  onLimit: (limit: RarityLimit) => void;
   onAdd: (dexId: number, form?: string) => void;
   t: Translations;
 }
@@ -40,9 +38,10 @@ interface SuggestionsProps {
 let lastEvaluation: { key: string; list: Candidate[] } | null = null;
 
 export const Suggestions: React.FC<SuggestionsProps> = ({
-  team, trainer, foes, level, levelMovesOnly, spawns, battle, builds, wanted, onWanted, limit, onLimit, onAdd, t,
+  team, trainer, foes, level, levelMovesOnly, spawns, battle, builds, wanted, onWanted, onAdd, t,
 }) => {
   const candidates = useCandidates(wanted);
+  const limit = useRarityLimit();
   const key = `${trainer?.id ?? ''}|${foes?.map((f) => f.form?.kind ?? '').join('.') ?? ''}|${level}|${levelMovesOnly}`;
   const [evaluation, setEvaluation] = useState(lastEvaluation);
 
@@ -90,28 +89,7 @@ export const Suggestions: React.FC<SuggestionsProps> = ({
           </button>
         )}
       </div>
-      {wanted && (
-        <div className="mt-4">
-          <p id="builds-rarity" className="mb-1.5 text-sm font-semibold text-slate-200">
-            {t.filterRarity}
-          </p>
-          <div role="group" aria-labelledby="builds-rarity" className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-            {RARITY_LIMITS.map((value) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={limit === value}
-                onClick={() => onLimit(value)}
-                className={`min-h-12 rounded-xl border-2 px-2 text-sm font-semibold leading-tight cursor-pointer max-sm:last:col-span-2 ${
-                  limit === value ? 'border-teal-300 bg-teal-300 text-slate-950' : 'border-slate-700 bg-slate-800/80 text-white hover:border-teal-300/70'
-                }`}
-              >
-                {t.builds.rarityLimits[value]}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
+      {wanted && <RarityChoice accent="teal" limit={limit} className="mt-4" t={t} />}
 
       {wanted && candidates.failed && <LoadError onRetry={candidates.retry} className="mt-4" t={t} />}
       {wanted && !candidates.failed && !suggestions && (

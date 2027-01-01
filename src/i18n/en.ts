@@ -683,7 +683,6 @@ export const en: Translations = {
     noTeam: "No team yet. Build one to see who does best",
     noneWins: "No one in your team is favoured. See the picks below",
     bestTitle: "Best picks",
-    limits: { Uncommon: "Easy to find", "Ultra-Rare": "All but legendaries", special: "With legendaries" },
     beatsIn: (hits) => (hits === 1 ? "Beats it in one hit" : `Beats it in ${hits} hits`),
     cannotBeat: "Takes very long to beat it",
     lasts: (hits) => (hits === 1 ? "Faints in one hit" : `Faints after ${hits} hits`),

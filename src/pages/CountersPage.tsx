@@ -13,7 +13,8 @@ import { getResume } from '../utils/resume';
 import { useSteps } from '../utils/start';
 import { useBattleData, useBuilds, useCandidates, useTeamDetails } from '../utils/pokemonDetails';
 import type { TeamMember } from '../utils/team';
-import type { Candidate, RarityLimit } from '../utils/teamAdvisor';
+import { useRarityLimit } from '../utils/rarityChoice';
+import { RARITY_LIMITS, type Candidate } from '../utils/teamAdvisor';
 import { getTrainers } from '../utils/trainers';
 import { findTrainer, readTrainerId, useTrainers } from '../utils/trainerTeams';
 import { BigSprite } from '../components/BigSprite';
@@ -29,6 +30,7 @@ import { LoadError } from '../components/LoadError';
 import { Modal } from '../components/Modal';
 import { MoveChoice } from '../components/MoveChoice';
 import { PageHeader } from '../components/PageHeader';
+import { RarityChoice } from '../components/RarityChoice';
 import { PageNotes } from '../components/PageNotes';
 import { Panel } from '../components/Panel';
 import { ExampleCards } from '../components/pokemon/ExampleCards';
@@ -51,7 +53,6 @@ interface CountersPageProps {
 }
 
 const EXAMPLES = [445, 149, 248, 130, 94, 143];
-const LIMITS = ['Uncommon', 'Ultra-Rare', 'special'] as const satisfies readonly RarityLimit[];
 const SHOWN = 6;
 const MOST = 18;
 
@@ -65,7 +66,9 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, team, journe
   const [levelText, setLevelText] = useFilter('counters', 'level');
   const [trainerId, setTrainerId] = useFilter('counters', 'trainer');
   const [slot, setSlot] = useFilter('counters', 'slot');
-  const [limitChoice, setLimit] = useFilter('counters', 'limit', LIMITS);
+  /** Older links name one. */
+  const [linkedLimit, setLinkedLimit] = useFilter('counters', 'limit', RARITY_LIMITS);
+  const ownLimit = useRarityLimit();
   const [show, setShow] = useFilter('counters', 'show');
   const [typed, setTyped] = useState<string | null>(null);
   const resume = getResume(journey, useSteps());
@@ -75,7 +78,7 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, team, journe
   const [region, setRegion] = useState(nextSpot?.region ?? journey.region);
   const [mode, setMode] = useState(journey.mode);
   const [count, setCount] = useState(SHOWN);
-  const limit = limitChoice || 'Ultra-Rare';
+  const limit = linkedLimit || ownLimit;
 
   const byDex = useByDex(spawns);
   const linkedMode = readTrainerId(trainerId)?.mode;
@@ -327,24 +330,16 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, team, journe
 
           <section className="mt-8">
             <h2 className="text-lg font-bold text-white">{x.bestTitle}</h2>
-            <div role="group" aria-label={x.bestTitle} className="mt-3 grid grid-cols-3 gap-2 sm:max-w-xl">
-              {LIMITS.map((id) => (
-                <button
-                  key={id}
-                  type="button"
-                  aria-pressed={limit === id}
-                  onClick={() => {
-                    setLimit(id === 'Ultra-Rare' ? '' : id);
-                    setCount(SHOWN);
-                  }}
-                  className={`min-h-12 rounded-xl border-2 px-1 text-[13px] font-semibold leading-tight sm:px-2 sm:text-sm cursor-pointer ${
-                    limit === id ? 'border-pink-300 bg-pink-300 text-slate-950' : 'border-slate-700 bg-slate-800/80 text-white hover:border-pink-300/70'
-                  }`}
-                >
-                  {x.limits[id]}
-                </button>
-              ))}
-            </div>
+            <RarityChoice
+              accent="pink"
+              limit={limit}
+              onPick={() => {
+                setLinkedLimit('');
+                setCount(SHOWN);
+              }}
+              className="mt-3"
+              t={t}
+            />
             {!counters ? (
               <div role="status" className="mt-4">
                 <p className="mb-2 text-sm text-slate-300">{t.builds.suggestLoading}</p>

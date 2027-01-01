@@ -493,7 +493,6 @@ export interface Translations {
     noTeam: string;
     noneWins: string;
     bestTitle: string;
-    limits: Record<"Uncommon" | "Ultra-Rare" | "special", string>;
     beatsIn: (hits: number) => string;
     cannotBeat: string;
     lasts: (hits: number) => string;

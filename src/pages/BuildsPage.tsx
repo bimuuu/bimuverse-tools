@@ -34,7 +34,7 @@ import type { JourneySelection } from '../utils/journey';
 import { useLevelMovesOnly } from '../utils/moveChoice';
 import { loadTeam, placeMember, readPlanLink, TEAM_SIZE, type BuildsSelection, type TeamMember } from '../utils/team';
 import { getPlanName } from '../utils/plans';
-import { assignFoes, getSwaps, getTeamTypes, type RarityLimit } from '../utils/teamAdvisor';
+import { assignFoes, getSwaps, getTeamTypes } from '../utils/teamAdvisor';
 import { LoadError } from '../components/LoadError';
 import { getFormPower } from '../utils/powers';
 import { HowToButton } from '../components/powers/HowToButton';
@@ -97,7 +97,6 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
 
   const byDex = useByDex(spawns);
   const [suggesting, setSuggesting] = useState(false);
-  const [rarityLimit, setRarityLimit] = useState<RarityLimit>('Ultra-Rare');
   /** Suggested for a full team; the page stays as it is until someone makes room. */
   const [pending, setPending] = useState<TeamMember | null>(null);
   /** The guest's set is being looked at, so the question who to replace waits. */
@@ -412,8 +411,6 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
               builds={fielded ? builds.data : null}
               wanted={suggesting}
               onWanted={() => setSuggesting(true)}
-              limit={rarityLimit}
-              onLimit={setRarityLimit}
               onAdd={(dexId, form) => {
                 const member = { dexId, form };
                 const next = placeMember(selection, member);
