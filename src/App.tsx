@@ -438,6 +438,7 @@ const App: React.FC = () => {
 
   const handleFindShiny = (dexId: number) => {
     closeDetails();
+    setFilters((all) => ({ ...all, shiny: { ...all.shiny, way: "" } }));
     setShinyId(dexId);
     setActiveTab("shiny");
     window.scrollTo({ top: 0 });

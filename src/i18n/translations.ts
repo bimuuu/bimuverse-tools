@@ -1420,10 +1420,15 @@ export interface Translations {
     again: Record<SummonAgain, { label: string; text: string }>;
     methods: Record<ShinyMethodId, { name: string; per: string }>;
     best: string;
-    others: string;
+    ways: string;
+    waysHint: string;
     oneIn: (n: string) => string;
     certain: string;
-    tries: (half: string, most: string) => string;
+    times: (n: string) => string;
+    triesTitle: string;
+    tries: (n: string) => string;
+    triesFor: (share: string) => string;
+    shownAbove: string;
     evolve: (name: string) => string;
     how: string;
     compare: string;
@@ -3488,10 +3493,15 @@ const th: Translations = {
       breed: { name: "ฟักไข่", per: "ต่อไข่ 1 ฟอง" },
     },
     best: "โอกาสสูงสุด",
-    others: "วิธีอื่น",
+    ways: "เลือกวิธีที่จะใช้",
+    waysHint: "เรียงจากโอกาสสูงสุด กดเพื่อดูวิธีทำ",
     oneIn: (n) => `1 ใน ${n}`,
     certain: "100%",
-    tries: (half, most) => `ลอง ${half} ครั้งมีโอกาสได้ 50% · ${most} ครั้งมีโอกาสได้ 90%`,
+    times: (n) => `×${n} ของโอกาสปกติ`,
+    triesTitle: "ต้องลองประมาณกี่ครั้ง",
+    tries: (n) => `${n} ครั้ง`,
+    triesFor: (share) => `มีโอกาสได้ ${share}`,
+    shownAbove: "ตัวเลขที่แสดงด้านบน",
     evolve: (name) => `หา ${name} แบบ Shiny แล้ววิวัฒนาการ`,
     how: "วิธีทำ",
     compare: "เทียบโอกาส",
@@ -5655,10 +5665,15 @@ const en: Translations = {
       breed: { name: "Hatch eggs", per: "per egg" },
     },
     best: "Best chance",
-    others: "Other ways",
+    ways: "Choose a way",
+    waysHint: "Best chance first. Press one to see how to do it",
     oneIn: (n) => `1 in ${n}`,
     certain: "100%",
-    tries: (half, most) => `${half} tries for a 50% chance · ${most} tries for 90%`,
+    times: (n) => `×${n} the normal chance`,
+    triesTitle: "About how many tries",
+    tries: (n) => `${n} tries`,
+    triesFor: (share) => `for a ${share} chance`,
+    shownAbove: "The number shown above",
     evolve: (name) => `Get a shiny ${name}, then evolve it`,
     how: "How to do it",
     compare: "Chances compared",

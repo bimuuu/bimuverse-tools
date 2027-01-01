@@ -100,5 +100,11 @@ export function getShinyMethods(data: ShinyData, evolutions: EvolutionDataset, l
   return methods.sort((a, b) => b.chance - a.chance);
 }
 
+/** What to cook for it, for the ways with food. */
+export const getDish = ({ meal, snack }: ShinyData, id: ShinyMethodId): string | undefined => ({ meal: meal.item, snack: snack.item, bait: snack.bait } as Partial<Record<ShinyMethodId, string>>)[id];
+
+/** The 65 of "1 in 65". */
+export const oneIn = (chance: number) => Math.round(1 / chance).toLocaleString('en');
+
 /** Tries needed for that much of a chance to get at least one. */
 export const triesFor = (chance: number, wanted: number) => Math.ceil(Math.log(1 - wanted) / Math.log(1 - chance));

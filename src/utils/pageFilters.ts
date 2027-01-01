@@ -8,6 +8,7 @@ const FILTERS: Partial<Record<PageTab, string[]>> = {
   spawns: ['q', 'rarity', 'gen', 'condition', 'type', 'category'],
   forms: ['q', 'kind', 'gen', 'type'],
   legendary: ['q', 'way', 'region'],
+  shiny: ['way', 'again'],
   raid: ['q'],
   drops: ['q', 'group', 'way'],
   items: ['q', 'group', 'way'],

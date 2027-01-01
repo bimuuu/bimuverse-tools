@@ -11,6 +11,8 @@ export const AGAIN_STYLES: Record<SummonAgain, string> = {
   new: 'border-rose-500/50 bg-rose-500/15 text-rose-200',
 };
 
+export const AGAIN_ACCENTS = { same: 'emerald', item: 'amber', new: 'rose' } as const satisfies Record<SummonAgain, string>;
+
 /** Those with a guide: the same Pokémon as in these four categories. */
 export const hasLegendaryGuide = ({ name, dexId }: SpawnEntry): boolean =>
   getPokemonCategories(name, dexId).some((c) => c === 'legendary' || c === 'mythical' || c === 'ultra-beast' || c === 'paradox');

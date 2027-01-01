@@ -1,6 +1,7 @@
-import { BatteryCharging, Box, Bug, Cherry, Circle, CircleDot, Cog, Coins, Compass, CookingPot, Crown, Disc3, Droplet, Dumbbell, Eye, Feather, Fish, Flame, FlaskConical, Gem, Ghost, GitBranch, Heart, Leaf, Moon, Mountain, Origami, Package, PawPrint, Pill, Shield, Shovel, Snowflake, Sparkles, Store, Swords, TrendingDown, Utensils, Waves, Zap, type LucideIcon } from 'lucide-react';
+import { BatteryCharging, Bone, Box, Bug, Cherry, Circle, CircleDot, Cog, Coins, Compass, CookingPot, Cpu, Crown, Disc3, Droplet, Dumbbell, Egg, Eye, Feather, Fish, Flame, FlaskConical, Gem, Ghost, GitBranch, Heart, Leaf, Moon, Mountain, Origami, Package, PawPrint, Pill, Shield, Shovel, Snowflake, Sparkles, Star, Store, Swords, TrendingDown, Utensils, Waves, Zap, type LucideIcon } from 'lucide-react';
 import type { BerryUse, ItemGroup, PlaceArea, PokemonType } from '../types';
 import type { MoneyWayId } from '../utils/money';
+import type { ShinyMethodId } from '../utils/shiny';
 import type { FoodOption } from '../utils/spawnFood';
 
 /** Colours of a card: its frame, top band, icon tile and big symbol. */
@@ -86,6 +87,15 @@ export const FOOD_LOOKS: Record<FoodOption['way'], CardLook & { icon: LucideIcon
   meal: { ...TYPE_LOOKS.fire, icon: Utensils },
   snack: { ...TYPE_LOOKS.psychic, icon: CookingPot },
   bait: { ...TYPE_LOOKS.water, icon: Fish },
+};
+
+export const SHINY_LOOKS: Record<ShinyMethodId, CardLook & { icon: LucideIcon }> = {
+  ...FOOD_LOOKS,
+  sure: { ...TYPE_LOOKS.electric, icon: Star },
+  altar: { ...TYPE_LOOKS.poison, icon: Crown },
+  fossil: { ...TYPE_LOOKS.ground, icon: Bone },
+  porygon: { ...TYPE_LOOKS.ice, icon: Cpu },
+  breed: { ...TYPE_LOOKS.grass, icon: Egg },
 };
 
 export const MONEY_LOOKS: Record<MoneyWayId, CardLook & { icon: LucideIcon }> = {
