@@ -3,6 +3,7 @@ import { Pencil } from 'lucide-react';
 import type { SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import type { Evaluated } from '../../utils/evaluateMember';
+import { useTeamDetails } from '../../utils/pokemonDetails';
 import { getSpecialForms, getTransforms } from '../../utils/specialForms';
 import type { TeamMember } from '../../utils/team';
 import type { BuildOption } from '../../utils/teamAdvisor';
@@ -38,10 +39,11 @@ interface SetPickerProps {
 /** The player's Pokémon and the set it should match. */
 export const SetPicker: React.FC<SetPickerProps> = ({ spawns, team, pokemon, form, evaluated, failed, onRetry, onPick, onForm, onSet, onClear, joins, onEditSet, onEditTeam, t }) => {
   const x = t.upgrade;
+  const details = useTeamDetails(team.filter((m) => m.form).map((m) => m.dexId));
   const members = team.flatMap((m) => {
     const entry = spawns.find((s) => s.dexId === m.dexId);
-    const transform = getTransforms(getSpecialForms(m.dexId)).find((f) => f.label === m.form);
-    return entry ? [{ ...m, name: m.form ? `${entry.name} (${m.form.replace(/-/g, ' ')})` : entry.name, sprite: transform?.sprite ?? entry.sprite }] : [];
+    const own = m.form && (getTransforms(getSpecialForms(m.dexId)).find((f) => f.label === m.form) ?? details.found.get(m.dexId)?.forms.find((f) => f.label === m.form));
+    return entry ? [{ ...m, name: m.form ? `${entry.name} (${m.form.replace(/-/g, ' ')})` : entry.name, sprite: (own && own.sprite) || entry.sprite }] : [];
   });
   const types = evaluated?.form.types ?? pokemon?.types ?? [];
   const look = TYPE_LOOKS[types[0] ?? 'normal'];

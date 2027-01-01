@@ -8,6 +8,8 @@ export interface JourneySelection {
   mode: TrainerMode;
   /** Trainers beaten in each region. They come in a fixed order, so a count is enough. */
   beaten: Partial<Record<Region, number>>;
+  /** The visitor's own choices, while a link shows something else. */
+  own?: Partial<Pick<JourneySelection, 'region' | 'mode'>>;
 }
 
 /** Item id, or bare name, behind a reward such as "Boulder Badge (Brock)". */
@@ -45,21 +47,47 @@ export function parseJourney(x: unknown): JourneySelection {
   return { region: REGIONS.includes(region!) ? region! : 'kanto', mode: MODES.includes(mode!) ? mode! : 'default', beaten };
 }
 
+function loadJourney(): JourneySelection {
+  try {
+    return parseJourney(JSON.parse(localStorage.getItem(KEY) ?? '{}'));
+  } catch {
+    return parseJourney({}); // unreadable: start over
+  }
+}
+
 /** The link decides what is shown; progress is always the visitor's own. */
 export function readJourney(params: URLSearchParams): JourneySelection {
-  let saved: Partial<JourneySelection> = {};
-  try {
-    saved = JSON.parse(localStorage.getItem(KEY) ?? '{}') ?? {};
-  } catch {
-    // unreadable: start over
-  }
+  const saved = loadJourney();
   const shared = params.get('tab') === 'journey' && params.has('region');
-  return parseJourney(shared ? { region: params.get('region'), mode: params.get('mode'), beaten: saved.beaten } : saved);
+  if (!shared) return saved;
+  const linked = parseJourney({ region: params.get('region'), mode: params.get('mode'), beaten: saved.beaten });
+  const { region, mode } = saved;
+  return region === linked.region && mode === linked.mode ? linked : { ...linked, own: { region, mode } };
+}
+
+/** What the visitor picks is theirs from then on, also on a page from a link. */
+export function pickJourney(current: JourneySelection, next: JourneySelection): JourneySelection {
+  const { own } = current;
+  if (!own) return next;
+  return { ...next, own: { region: next.region === current.region ? own.region : undefined, mode: next.mode === current.mode ? own.mode : undefined } };
+}
+
+/** Away from the page a link opened, everything follows the visitor's own choices. */
+export const leaveLink = ({ own, region, mode, beaten }: JourneySelection): JourneySelection => ({ region: own?.region ?? region, mode: own?.mode ?? mode, beaten });
+
+/** Takes over progress and mode from another tab. The region stays: it is what this tab looks at. */
+export function syncJourney(current: JourneySelection): JourneySelection {
+  const saved = loadJourney();
+  const mine = leaveLink(current);
+  const same = saved.mode === mine.mode && REGIONS.every((r) => (saved.beaten[r] ?? 0) === (mine.beaten[r] ?? 0));
+  if (same) return current; // saving again would go back and forth between the tabs
+  const { own } = current;
+  return own?.mode ? { ...current, beaten: saved.beaten, own: { ...own, mode: saved.mode } } : { ...current, beaten: saved.beaten, mode: saved.mode };
 }
 
 export function saveJourney(selection: JourneySelection): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify(selection));
+    localStorage.setItem(KEY, JSON.stringify(leaveLink(selection)));
   } catch {
     // storage is unavailable: progress lasts for this visit
   }

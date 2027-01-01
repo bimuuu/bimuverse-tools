@@ -145,7 +145,7 @@ function loadStorageCache() {
     if (!raw) return;
     const parsed = JSON.parse(raw) as Record<string, BattleTermDetails | null>;
     for (const [k, v] of Object.entries(parsed)) {
-      memoryCache.set(k, v);
+      if (v) memoryCache.set(k, v); // ask again for what was missing
     }
   } catch {
     // ignore storage errors
@@ -156,7 +156,7 @@ function saveStorageCache() {
   try {
     const obj: Record<string, BattleTermDetails | null> = {};
     for (const [k, v] of memoryCache.entries()) {
-      obj[k] = v;
+      if (v) obj[k] = v;
     }
     localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
   } catch {
@@ -224,8 +224,7 @@ export async function fetchBattleTerm(
       const res = await fetch(`https://pokeapi.co/api/v2/${kind}/${slug}`);
       if (!res.ok) {
         console.warn(`[BattleTerms] Not found on PokéAPI -> ${kind}:${rawName} (slug: ${slug}, status: ${res.status})`);
-        memoryCache.set(key, null);
-        saveStorageCache();
+        if (res.status === 404) memoryCache.set(key, null); // anything else may work the next time
         return null;
       }
       const data = await res.json();

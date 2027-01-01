@@ -1,3 +1,4 @@
+import { createSavedList } from './savedList';
 import type { StartData, StartFight, Starter } from '../types';
 
 export type StartStep = 'pick' | 'carry' | 'balls' | 'catch' | 'village' | 'train';
@@ -28,22 +29,10 @@ export function getStarters(data: StartData, group: string, count = 6): StarterE
     .slice(0, count);
 }
 
-const KEY = 'bimuverse-start';
-
 export const parseSteps = (saved: unknown): StartStep[] => (Array.isArray(saved) ? START_STEPS.filter((step) => saved.includes(step)) : []);
 
-export function readSteps(): StartStep[] {
-  try {
-    return parseSteps(JSON.parse(localStorage.getItem(KEY) ?? '[]'));
-  } catch {
-    return []; // unreadable: start over
-  }
-}
+const ticks = createSavedList('bimuverse-start', (x): x is StartStep => START_STEPS.includes(x as StartStep), START_STEPS.length);
 
-export function saveSteps(steps: StartStep[]): void {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(steps));
-  } catch {
-    // storage is unavailable: ticks last for this visit
-  }
-}
+export const useSteps = () => parseSteps(ticks.use());
+export const readSteps = () => parseSteps(ticks.get());
+export const saveSteps = (steps: StartStep[]) => ticks.set(parseSteps(steps));

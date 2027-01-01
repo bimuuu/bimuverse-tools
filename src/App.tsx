@@ -70,18 +70,23 @@ import { toUpgradeFilters, type UpgradeSource } from "./utils/upgrade";
 import { getFaq } from "./utils/faq";
 import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenBiomeContext, OpenBiomeGroupContext, OpenCatchingContext, OpenCountersContext, OpenHeldContext, OpenItemContext, OpenMoveContext, OpenPlaceContext, OpenRaidContext, HuntContext, type CounterFoe } from "./utils/openItem";
 import {
+  leaveLink,
+  pickJourney,
   readJourney,
   saveJourney,
+  syncJourney,
   type JourneySelection,
   withProgress,
 } from "./utils/journey";
+import { readLanguage, saveLanguage } from "./utils/language";
+import { listenToOtherTabs } from "./utils/otherTabs";
 import { readCatching, writeCatching } from "./utils/catching";
 import { readFishing, writeFishing } from "./utils/fishing";
 import { readBreeding, writeBreeding } from "./utils/breeding";
 import { readEvolution, writeEvolution } from "./utils/evolutionWays";
 import { readTraining, writeTraining } from "./utils/training";
 import { readRaid, writeRaid } from "./utils/raid";
-import { addWishes, HUNT_SIZE, ownHunt, readHunt, saveHunt, toggleWish, wishKey, writeHunt, type HuntSelection, type HuntWish } from "./utils/hunt";
+import { addWishes, HUNT_SIZE, ownHunt, readHunt, saveHunt, syncHunt, toggleWish, wishKey, writeHunt, type HuntSelection, type HuntWish } from "./utils/hunt";
 import {
   editMember,
   joinsTeam,
@@ -89,6 +94,7 @@ import {
   placeMember,
   readSelection,
   saveTeam,
+  syncTeam,
   writeSelection,
   TEAM_SIZE,
   type BuildsSelection,
@@ -160,10 +166,7 @@ const App: React.FC = () => {
   const [startPart, setStartPart] = useState<StartPart | null>(null);
   const handleStartArrive = useCallback(() => setStartPart(null), []);
 
-  const [lang, setLang] = useState<Language>(() => {
-    const saved = localStorage.getItem("bimuverse-lang");
-    return saved === "th" ? "th" : "en";
-  });
+  const [lang, setLang] = useState<Language>(readLanguage);
 
   const [formsDexId, setFormsDexId] = useState(() => readDex(initial, "forms"));
   const [legendaryId, setLegendaryId] = useState(() => readDex(initial, "legendary"));
@@ -172,6 +175,11 @@ const App: React.FC = () => {
     readJourney(initial),
   );
   useEffect(() => saveJourney(journey), [journey]);
+  const changeJourney = (change: JourneySelection | ((current: JourneySelection) => JourneySelection)) =>
+    setJourney((current) => pickJourney(current, typeof change === "function" ? change(current) : change));
+  useEffect(() => {
+    if (activeTab !== "journey") setJourney((current) => (current.own ? leaveLink(current) : current));
+  }, [activeTab]);
 
   const [raid, setRaid] = useState<RaidSelection>(() =>
     readRaid(initial),
@@ -209,6 +217,16 @@ const App: React.FC = () => {
   useEffect(() => {
     if (!hunt.shared) saveHunt(hunt);
   }, [hunt]);
+
+  useEffect(
+    () =>
+      listenToOtherTabs(() => {
+        setJourney(syncJourney);
+        setBuilds(syncTeam);
+        setHunt(syncHunt);
+      }),
+    [],
+  );
 
   // The set on the Builds page that led to the Upgrade page.
   const [upgradeSource, setUpgradeSource] = useState<UpgradeSource | null>(null);
@@ -257,7 +275,7 @@ const App: React.FC = () => {
   const [trainerId, setTrainerId] = useState(() => initial.get("trainer") || "");
 
   useEffect(() => {
-    localStorage.setItem("bimuverse-lang", lang);
+    saveLanguage(lang);
     document.documentElement.lang = lang;
   }, [lang]);
 
@@ -507,7 +525,7 @@ const App: React.FC = () => {
 
   const handleOpenJourney = (region: Region) => {
     closeDetails();
-    setJourney((current) => ({ ...current, region }));
+    changeJourney((current) => ({ ...current, region }));
     setActiveTab("journey");
     window.scrollTo({ top: 0 });
   };
@@ -758,7 +776,7 @@ const App: React.FC = () => {
               Object.values(journey.beaten).some(Boolean)
                 ? undefined
                 : (region, count) => {
-                    setJourney((current) => withProgress(current, region, count, REGION_TRAINERS));
+                    changeJourney((current) => withProgress(current, region, count, REGION_TRAINERS));
                     handleWelcomeAnswer("journey");
                   }
             }
@@ -769,9 +787,9 @@ const App: React.FC = () => {
         {showResume && !welcome && (
           <ResumeCard
             journey={journey}
-            onJourney={setJourney}
+            onJourney={changeJourney}
             onOpenJourney={(region) => {
-              setJourney((current) => ({ ...current, region }));
+              changeJourney((current) => ({ ...current, region }));
               handleOpenPage("journey");
             }}
             onOpenBuilds={handleBuildForTrainer}
@@ -1063,7 +1081,7 @@ const App: React.FC = () => {
         ) : activeTab === "journey" ? (
           <JourneyPage
             selection={journey}
-            onChange={setJourney}
+            onChange={changeJourney}
             onOpenTrainer={(id) => {
               setTrainerId(id);
               handleOpenPage("trainers");
@@ -1133,7 +1151,7 @@ const App: React.FC = () => {
               setJourney(journey);
               finishWelcome(); // no questions for someone who plays already
             }}
-            onMode={(mode) => setJourney((current) => ({ ...current, mode }))}
+            onMode={(mode) => changeJourney((current) => ({ ...current, mode }))}
             onLangChange={setLang}
             onOpenPage={handleOpenPage}
             lang={lang}

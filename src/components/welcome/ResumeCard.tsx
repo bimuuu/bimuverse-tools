@@ -5,7 +5,7 @@ import type { Translations } from '../../i18n/translations';
 import type { JourneySelection } from '../../utils/journey';
 import { useJourney } from '../../utils/pokemonDetails';
 import { getResume, getResumeKey, getTrainerId, hideResume, readHiddenResume, REGION_TRAINERS, type Resume } from '../../utils/resume';
-import { readSteps, saveSteps, START_STEPS, type StartStep } from '../../utils/start';
+import { saveSteps, START_STEPS, useSteps, type StartStep } from '../../utils/start';
 import { TrainerEmblem } from '../trainer/TrainerEmblem';
 
 interface ResumeCardProps {
@@ -25,21 +25,17 @@ type TrainerResume = Extract<Resume, { kind: 'trainer' }>;
 
 /** Picks up where a returning visitor left off: the next step of the first day, or the next trainer to beat. */
 export const ResumeCard: React.FC<ResumeCardProps> = ({ journey, onJourney, ...props }) => {
-  const [steps, setSteps] = useState(readSteps);
+  const steps = useSteps();
   const [hidden, setHidden] = useState(readHiddenResume);
   /** Takes back the last tick, for a slip of the finger. */
   const [undo, setUndo] = useState<(() => void) | null>(null);
   const resume = getResume(journey, steps);
   if (!resume || hidden === getResumeKey(resume)) return null;
 
-  const changeSteps = (next: StartStep[]) => {
-    setSteps(next);
-    saveSteps(next);
-  };
   const finish = () => {
     if (resume.kind === 'step') {
-      changeSteps([...steps, resume.step]);
-      setUndo(() => () => changeSteps(steps));
+      saveSteps([...steps, resume.step]);
+      setUndo(() => () => saveSteps(steps));
     } else {
       const { region, done } = resume;
       onJourney({ ...journey, region, beaten: { ...journey.beaten, [region]: done + 1 } });

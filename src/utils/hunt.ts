@@ -247,6 +247,17 @@ export function saveHunt(selection: HuntSelection): void {
   }
 }
 
+/** Takes over the list from another tab. */
+export function syncHunt(current: HuntSelection): HuntSelection {
+  const saved = loadHunt();
+  const text = (hunt: HuntSelection) => {
+    const params = new URLSearchParams();
+    writeHunt(params, hunt);
+    return params.toString();
+  };
+  return current.shared || text(saved) === text(current) ? current : saved;
+}
+
 /** Both lists in one, the first before the second. */
 export const joinHunts = (a: HuntSelection, b: HuntSelection): HuntSelection =>
   tidy({ list: [...a.list, ...b.list], got: [...new Set([...a.got, ...b.got])], skip: a.list.length ? a.skip : b.skip });

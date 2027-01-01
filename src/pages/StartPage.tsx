@@ -1,10 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ArrowRight, Backpack, BookOpen, Check, Flag, IdCard, Map as MapIcon, Moon, Sun, type LucideIcon } from 'lucide-react';
 import type { PageTab, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { useFilter } from '../utils/pageFilters';
 import { useStart } from '../utils/pokemonDetails';
-import { getStarters, readSteps, saveSteps, START_STEPS, type StartPart, type StartStep } from '../utils/start';
+import { getStarters, saveSteps, START_STEPS, useSteps, type StartPart, type StartStep } from '../utils/start';
 import { AreaCard } from '../components/AreaCard';
 import { BigSprite } from '../components/BigSprite';
 import { TYPE_LOOKS } from '../components/cardLooks';
@@ -53,7 +53,7 @@ export const StartPage: React.FC<StartPageProps> = ({ spawns, selectedDexId, onS
   const byDex = useByDex(spawns);
   const pokemonOf = (dex: number) => byDex.get(dex)!;
   const [group, setGroup] = useFilter('start', 'group');
-  const [done, setDone] = useState(readSteps);
+  const done = useSteps();
   const startersRef = useRef<HTMLElement>(null);
   const stepsRef = useRef<HTMLElement>(null);
   const earlyRef = useRef<HTMLElement>(null);
@@ -65,11 +65,7 @@ export const StartPage: React.FC<StartPageProps> = ({ spawns, selectedDexId, onS
     onArrive();
   }, [ready, goTo, onArrive]);
 
-  const change = (steps: StartStep[]) => {
-    setDone(steps);
-    saveSteps(steps);
-  };
-  const toggle = (step: StartStep) => change(done.includes(step) ? done.filter((s) => s !== step) : [...done, step]);
+  const toggle = (step: StartStep) => saveSteps(done.includes(step) ? done.filter((s) => s !== step) : [...done, step]);
   const next = START_STEPS.find((step) => !done.includes(step));
 
   const shown = data ? getStarters(data, group) : [];
@@ -168,7 +164,7 @@ export const StartPage: React.FC<StartPageProps> = ({ spawns, selectedDexId, onS
                     {x.stepsDone(done.length, START_STEPS.length)} <span className="text-slate-400">· {x.saved}</span>
                   </p>
                 </div>
-                {done.length > 0 && <ClearButton onClick={() => change([])}>{x.reset}</ClearButton>}
+                {done.length > 0 && <ClearButton onClick={() => saveSteps([])}>{x.reset}</ClearButton>}
               </div>
               <ol className="grid gap-2.5 lg:grid-cols-2">
                 {START_STEPS.map((step, i) => {

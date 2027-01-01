@@ -133,6 +133,13 @@ export function loadTeam(): TeamMember[] {
   }
 }
 
+/** Takes over the team from another tab. */
+export function syncTeam(current: BuildsSelection): BuildsSelection {
+  const team = loadTeam();
+  if (current.shared || encodeTeam(team) === encodeTeam(current.team)) return current;
+  return { ...current, team, slot: current.slot !== null && current.slot <= team.length ? current.slot : null, guest: undefined };
+}
+
 export function saveTeam(team: TeamMember[]): void {
   try {
     localStorage.setItem(STORAGE_KEY, encodeTeam(team));
