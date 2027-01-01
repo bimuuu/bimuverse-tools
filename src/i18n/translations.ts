@@ -1,4 +1,5 @@
 import type { ItemWayKind } from '../utils/itemFinder';
+import type { PowerId } from "../utils/powers";
 import type { BerryWay } from "../utils/berries";
 import type { ShinyMethodId } from "../utils/shiny";
 import type { CatchTipId } from "../utils/catching";
@@ -64,6 +65,7 @@ export interface Translations {
   navBreeding: string;
   navEvolution: string;
   navUpgrade: string;
+  navPowers: string;
   navHunt: string;
   navCatching: string;
   navRide: string;
@@ -494,6 +496,46 @@ export interface Translations {
     setTitle: string;
     noSets: string;
     noneFound: string;
+    notes: string[];
+  };
+  /** How to use Mega, Dynamax and Z-Moves. */
+  powers: {
+    title: string;
+    subtitle: string;
+    /** Button on the Forms page. */
+    open: string;
+    pick: string;
+    stepsTitle: string;
+    fight: string;
+    pickMove: string;
+    teamTitle: string;
+    noTeam: string;
+    noTeamHint: string;
+    makeTeam: string;
+    holds: string;
+    knows: (move: string) => string;
+    soup: (type: string) => string;
+    byType: (types: string) => string;
+    dynamaxOnly: string;
+    typeOnly: string;
+    cannot: Record<PowerId, string>;
+    toTera: string;
+    powers: Record<
+      PowerId,
+      {
+        name: string;
+        short: string;
+        facts: [label: string, value: string][];
+        /** In the order of POWER_STEPS. */
+        steps: [title: string, text: string][];
+        battle: [title: string, text: string];
+        button: string;
+        team: string;
+        list: string;
+        notes: string[];
+      }
+    >;
+    /** Shown with every power. */
     notes: string[];
   };
   /** What Terastallizing does. */

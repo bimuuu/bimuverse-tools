@@ -21,6 +21,7 @@ import {
   SpawnLookupPage,
   HuntPage,
   SpecialFormsPage,
+  PowersPage,
   LegendaryPage,
   ShinyPage,
   BreedingPage,
@@ -104,7 +105,7 @@ import {
 const loadSearch = () => import("./components/search/SearchDialog");
 const SearchDialog = lazy(() => loadSearch().then((m) => ({ default: m.SearchDialog })));
 
-const TABS: PageTab[] = ["spawns", "hunt", "forms", "legendary", "shiny", "breeding", "evolution", "upgrade", "catching", "fishing", "ride", "fossils", "start", "journey", "builds", "plans", "counters", "moves", "abilities", "held", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "biomes", "places", "berries", "money", "help", "about"];
+const TABS: PageTab[] = ["spawns", "hunt", "forms", "powers", "legendary", "shiny", "breeding", "evolution", "upgrade", "catching", "fishing", "ride", "fossils", "start", "journey", "builds", "plans", "counters", "moves", "abilities", "held", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "biomes", "places", "berries", "money", "help", "about"];
 
 const readTab = (params: URLSearchParams): PageTab =>
   TABS.find((tab) => tab === params.get("tab")) ?? "spawns";
@@ -839,12 +840,35 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
           <SpecialFormsPage
             selectedDexId={formsDexId}
             onSelect={setFormsDexId}
+            onOpenPowers={(kind) => {
+              setFilters((all) => ({ ...all, powers: { power: kind === "gmax" ? "dynamax" : kind === "zmove" ? "zmove" : "" } }));
+              handleOpenPage("powers");
+            }}
             onJumpToSpawnType={handleJumpToSpawnType}
             onJumpToPokemon={handleJumpToPokemon}
             onOpenBuilds={handleBuildPokemon}
             onOpenFood={handleFindFood}
             onOpenShiny={handleFindShiny}
             onOpenLegendary={handleOpenLegendary}
+            lang={lang}
+            t={t}
+          />
+        ) : activeTab === "powers" ? (
+          <PowersPage
+            team={builds.shared ? loadTeam() : builds.team}
+            onEditTeam={() =>
+              openBuilds((current) => ({ ...current, team: current.shared ? loadTeam() : current.team, shared: false, slot: null, guest: undefined }))
+            }
+            onOpenForms={(kind) => {
+              setFormsDexId(null);
+              setFilters((all) => ({ ...all, forms: { kind } }));
+              handleOpenPage("forms");
+            }}
+            onOpenTera={() => {
+              setUpgradeSource(null);
+              setFilters((all) => ({ ...all, upgrade: { goal: "tera" } }));
+              handleOpenPage("upgrade");
+            }}
             lang={lang}
             t={t}
           />

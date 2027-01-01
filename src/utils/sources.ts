@@ -109,7 +109,7 @@ export const PACK_SOURCES: SourceText[] = [
     name: 'Mega Showdown + ZA Megas',
     files: ['megaShowdown', 'zaMega'],
     text: { en: 'Mega Evolution, Gigantamax, Z-Moves, Tera and their items.', th: 'ร่าง Mega, Gigantamax, Z-Move, Tera และไอเทมที่ใช้' },
-    pages: ['forms', 'upgrade', 'abilities', 'builds', 'items', 'places'],
+    pages: ['forms', 'powers', 'upgrade', 'abilities', 'builds', 'items', 'places'],
   },
   {
     name: 'LumyMon',

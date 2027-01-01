@@ -32,6 +32,7 @@ import {
   UserRound,
   Utensils,
   Wand2,
+  Zap,
   type LucideIcon,
 } from "lucide-react";
 import type { NavGroup, PageTab } from "../types";
@@ -50,6 +51,7 @@ export const MENU: { id: NavGroup; pages: MenuPage[] }[] = [
       { id: "spawns", icon: Compass, activeClass: "bg-emerald-500" },
       { id: "hunt", icon: MapIcon, activeClass: "bg-lime-400" },
       { id: "forms", icon: Sparkles, activeClass: "bg-violet-400" },
+      { id: "powers", icon: Zap, activeClass: "bg-amber-400" },
       { id: "catching", icon: Target, activeClass: "bg-red-400" },
       { id: "fishing", icon: Fish, activeClass: "bg-sky-400" },
       { id: "ride", icon: Bike, activeClass: "bg-cyan-300" },

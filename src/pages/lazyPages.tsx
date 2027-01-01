@@ -46,6 +46,7 @@ function lazyPage<P extends D, D extends object>(tab: PageTab, loadPage: () => P
 export const SpawnLookupPage = lazyPage('spawns', () => import('./SpawnLookupPage').then((m) => m.SpawnLookupPage), () => merge(loadSpawns(), loadEvolutions()));
 export const HuntPage = lazyPage('hunt', () => import('./HuntPage').then((m) => m.HuntPage), loadSpawns);
 export const SpecialFormsPage = lazyPage('forms', () => import('./SpecialFormsPage').then((m) => m.SpecialFormsPage), loadSpawns);
+export const PowersPage = lazyPage('powers', () => import('./PowersPage').then((m) => m.PowersPage), loadSpawns);
 export const LegendaryPage = lazyPage('legendary', () => import('./LegendaryPage').then((m) => m.LegendaryPage), loadSpawns);
 export const ShinyPage = lazyPage('shiny', () => import('./ShinyPage').then((m) => m.ShinyPage), () => merge(loadSpawns(), loadEvolutions()));
 export const BreedingPage = lazyPage('breeding', () => import('./BreedingPage').then((m) => m.BreedingPage), loadSpawns);
