@@ -2172,6 +2172,7 @@ export const th: Translations = {
     removeFromTeam: "เอาออกจากทีม",
     clearTeam: "ล้างทีม",
     teamCleared: "ล้างทีมแล้ว",
+    setsReplaced: (name) => (name ? `เปลี่ยนเป็นเซ็ตที่เหมาะกับ ${name} แล้ว` : "เปลี่ยนเป็นเซ็ตทั่วไปแล้ว"),
     undo: "เลิกทำ",
     transformNote: (label, needs, delta) => `เซ็ตนี้คิดจากร่าง ${label}: ใช้ ${needs} แปลงร่างระหว่างสู้ ค่าพลังรวม ${delta}`,
     powersTitle: "พลังพิเศษเฉพาะตัว",

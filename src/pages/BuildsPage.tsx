@@ -40,6 +40,7 @@ import { Panel } from '../components/Panel';
 import { getTeamLink } from '../utils/shareLink';
 import { findTrainer, readTrainerId, useTrainers } from '../utils/trainerTeams';
 import { useByDex } from '../utils/byDex';
+import { TickedBar } from '../components/dex/TickedBar';
 import { EmptyBox } from '../components/EmptyBox';
 
 interface BuildsPageProps {
@@ -71,7 +72,17 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
 
   // Which set is best depends on the opponent, its forms and the level, so picked sets are dropped when those change.
   const withBestSets = team.map(({ dexId, form }) => ({ dexId, form }));
-  const changeFoeForms = (foeForms: BuildsSelection['foeForms']) => onChange({ ...selection, team: withBestSets, foeForms });
+  /** The sets that were dropped last, to take them back while the team is still as it was left then. */
+  const [dropped, setDropped] = useState<{ before: BuildsSelection; team: TeamMember[] } | null>(null);
+  const undoable = dropped?.team === team ? dropped.before : null;
+  const changeFight = (change: Pick<BuildsSelection, 'trainerId' | 'level' | 'foeForms'>) => {
+    // Typing a level changes it digit by digit, so the first one counts.
+    const before = undoable ?? (team.some(({ set }) => set !== undefined) ? selection : null);
+    setDropped(before && { before, team: withBestSets });
+    onChange({ ...selection, ...change, team: withBestSets });
+  };
+  const undoFight = ({ team, trainerId, level, foeForms }: BuildsSelection) => onChange({ ...selection, team, trainerId, level, foeForms });
+  const changeFoeForms = (foeForms: BuildsSelection['foeForms']) => changeFight({ foeForms });
 
   const byDex = useByDex(spawns);
   const [suggesting, setSuggesting] = useState(false);
@@ -246,11 +257,11 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
       <OpponentPanel
         trainer={trainer}
         waiting={waiting}
-        onTrainer={(trainerId) => onChange({ ...selection, team: withBestSets, trainerId, foeForms: undefined, level: undefined })}
+        onTrainer={(trainerId) => changeFight({ trainerId, foeForms: undefined, level: undefined })}
         journey={journey}
         level={level}
         autoLevel={autoLevel}
-        onLevel={(next) => onChange({ ...selection, team: withBestSets, level: next })}
+        onLevel={(next) => changeFight({ level: next })}
         levelMovesOnly={levelMovesOnly}
         onLevelMovesOnly={setLevelMovesOnly}
         t={t}
@@ -264,6 +275,10 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
           nameOf={(plan) => getPlanName(plan, findTrainer(trainersData, readPlanLink(plan.link).trainerId), t)}
           t={t}
         />
+      )}
+
+      {undoable && !waiting && (
+        <TickedBar text={t.builds.setsReplaced(trainer?.name)} line={[]} onLine={() => undefined} onUndo={() => undoFight(undoable)} onClose={() => setDropped(null)} t={t} />
       )}
 
       <div ref={resultRef} className="scroll-mt-36 lg:scroll-mt-24">

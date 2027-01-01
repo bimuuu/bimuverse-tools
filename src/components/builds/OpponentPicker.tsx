@@ -94,17 +94,6 @@ export const OpponentPicker: React.FC<OpponentPickerProps> = ({ trainer, waiting
         {trainer && <span className="shrink-0 rounded-lg bg-slate-950/70 px-2.5 py-1.5 text-xs font-bold text-white">{t.builds.changeOpponent}</span>}
       </button>
       )}
-      {(trainer || waiting) && (
-        <button
-          type="button"
-          onClick={() => onChange(undefined)}
-          aria-label={t.builds.clearOpponent}
-          title={t.builds.clearOpponent}
-          className="flex w-11 shrink-0 items-center justify-center rounded-xl border border-slate-700 bg-slate-800/80 text-slate-200 hover:border-rose-400/60 hover:text-rose-200 cursor-pointer"
-        >
-          <X className="h-5 w-5" />
-        </button>
-      )}
       {open && (
         <Modal label={t.builds.pickOpponent} closeLabel={t.closeModal} onClose={() => setOpen(false)}>
           <h2 className="mb-4 pr-14 text-xl font-extrabold text-white">{t.builds.pickOpponent}</h2>
@@ -122,6 +111,20 @@ export const OpponentPicker: React.FC<OpponentPickerProps> = ({ trainer, waiting
               t={t}
             />}
           </div>
+          {/* Far from the button that closes the window. */}
+          {(trainer || waiting) && (
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                onChange(undefined);
+              }}
+              className="mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border-2 border-slate-600 bg-slate-800 px-4 text-sm font-bold text-white hover:border-rose-300 cursor-pointer"
+            >
+              <X aria-hidden className="h-4.5 w-4.5 shrink-0 text-rose-300" />
+              {t.builds.clearOpponent}
+            </button>
+          )}
         </Modal>
       )}
     </div>

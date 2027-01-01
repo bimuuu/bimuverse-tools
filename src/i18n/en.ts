@@ -2148,6 +2148,7 @@ export const en: Translations = {
     removeFromTeam: "Remove from team",
     clearTeam: "Clear team",
     teamCleared: "Team cleared",
+    setsReplaced: (name) => (name ? `Now using the best sets against ${name}` : "Now using the best general sets"),
     undo: "Undo",
     transformNote: (label, needs, delta) => `Based on the ${label} form: transform in battle with ${needs}, base stats ${delta}`,
     powersTitle: "Signature powers",
