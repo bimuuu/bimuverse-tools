@@ -1,0 +1,27 @@
+name: Check for a new COBBLEVERSE version
+
+on:
+  schedule:
+    # Mondays, 09:17 in Thailand
+    - cron: "17 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Open an issue if there is a newer version
+        run: node .github/check-modpack.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
