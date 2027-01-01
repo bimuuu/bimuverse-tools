@@ -62,6 +62,7 @@ test('the window of a form tells where it is found', () => {
   for (const [dexId, label, , fusedOrBattle] of (searchData as unknown as SearchData).forms) if (!fusedOrBattle) expect([dexId, label, Boolean(place(dexId, label))]).toEqual([dexId, label, isPlaceKnown(dexId, label)]);
   expect(place(52, 'Alola')).toBe('Alolan');
   expect(place(52, 'Galar')).toBe('Galarian');
+  expect(place(562, 'Galar')).toBe('Galarian');
   expect(place(741, 'Pa’u')).toBe("Pa'u");
   expect(place(550, 'Blue-Striped')).toBe('Blue');
   expect(place(25, 'Belle')).toBe('Cosplay Belle');

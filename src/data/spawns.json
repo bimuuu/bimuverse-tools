@@ -17855,7 +17855,7 @@
     ],
     "spawnRaw": "Desert",
     "condition": "MinY=0",
-    "forms": "",
+    "forms": "Galarian form spawns in herds led by an Alpha Runerigus or Spiritomb in Ruins, Trail Ruins, Ancient City, Desert Pyramid",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/562.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/562.png",
     "conditions": [],
@@ -29437,7 +29437,7 @@
     ],
     "spawnRaw": "Jungle, Sparse Jungle, Bamboo Jungle, Savanna, Savanna Plateau, Windswept Savanna",
     "condition": "Day, Weather clear",
-    "forms": "",
+    "forms": "Blue, Yellow: herds, Day",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/931.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/931.png",
     "conditions": [
@@ -31579,7 +31579,7 @@
     ],
     "spawnRaw": "All Overworld biomes",
     "condition": "Only in Cobblemon ruins and, Gimmighoul Towers",
-    "forms": "",
+    "forms": "Roaming form spawns in Cobblemon Ruins and Gimmighoul Towers",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/999.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/999.png",
     "conditions": [

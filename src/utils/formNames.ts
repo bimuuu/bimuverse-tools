@@ -18,10 +18,12 @@ const WILD_FORMS: Record<number, string[]> = {
   849: ['Low-Key'],
   890: ['Eternamax'],
   901: ['Bloodmoon'],
+  931: ['Blue', 'Yellow'],
   964: ['Hero'],
+  999: ['Roaming'],
 };
-/** Whether the site tells where a form is found; of the regional ones only Galarian Yamask is missing. Checked by tests/forms.test.ts. */
-export const isPlaceKnown = (dexId: number, label: string): boolean => (isRegional(label) ? dexId !== 562 : Boolean(WILD_FORMS[dexId]?.includes(label)));
+/** Whether the site tells where a form is found. Checked by tests/forms.test.ts. */
+export const isPlaceKnown = (dexId: number, label: string): boolean => isRegional(label) || Boolean(WILD_FORMS[dexId]?.includes(label));
 /** "Alolan" for "Alola". */
 export const getRegionName = (label: string): string | undefined => (isRegional(label) ? REGIONS[label.split('-')[0]] : undefined);
 

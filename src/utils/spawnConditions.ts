@@ -10,7 +10,7 @@ export type PlainCondition = (typeof PLAIN_CONDITIONS)[number];
 /** Conditions that name places, blocks or items. */
 export const NAMED_CONDITIONS = ['in', 'at', 'also', 'more', 'morenight', 'near', 'need', 'fish', 'fishonly', 'fishno', 'fishrare', 'nature'] as const;
 export type NamedCondition = (typeof NAMED_CONDITIONS)[number];
-export const CONDITION_NOTES = ['firestone', 'skylight', 'cobweb', 'letters', 'bronzor', 'alolarattata', 'yanmega', 'origin', 'vivillon', 'flabebe', 'sixcolors', 'furfrou', 'zygarde', 'rockday', 'rocknight', 'rockdusk', 'meltan', 'tartapple', 'sweetapple', 'sinistea', 'runerigus', 'palafin', 'kingambit', 'gholdengo', 'stakes', 'poltchageist', 'sinistcha', 'porygon', 'porygonz'] as const;
+export const CONDITION_NOTES = ['firestone', 'skylight', 'cobweb', 'letters', 'bronzor', 'alolarattata', 'yanmega', 'origin', 'vivillon', 'flabebe', 'sixcolors', 'furfrou', 'zygarde', 'rockday', 'rocknight', 'rockdusk', 'meltan', 'tartapple', 'sweetapple', 'sinistea', 'runerigus', 'alphaherd', 'palafin', 'kingambit', 'gholdengo', 'stakes', 'poltchageist', 'sinistcha', 'porygon', 'porygonz'] as const;
 export type ConditionNote = (typeof CONDITION_NOTES)[number];
 export type MoonPhase = 'full' | 'new' | 'waninggibbous' | 'lastquarter' | 'waningcrescent' | 'waxingcrescent' | 'firstquarter' | 'waxinggibbous';
 

@@ -67,7 +67,7 @@
 "Also by fishing in River|Fishing": [{"items":[["fish","River"]]}],
 "Suspicious Sand, Gravel., Use Resurrection Machine|Fossil / Resurrection|Underwater": [{"items":[["dig"],["revive"]]}],
 "Only Fishing in a Slime chunk|Fishing": [{"items":[["fishonly","Slime chunk"]]}],
-"MinY=2": [{"items":[["y",2,null]]}],
+"MinY=2": [{"items":[["night"]]}],
 "More common near minecraft igloo (Night)|Day|Night": [{"items":[["day"],["night"],["morenight","Igloo"]]}],
 "Frozen Peaks: Day, Weather Clear; Snowy Taiga: Night, Min Y=0|Day|Night|Weather Clear": [{"name":"Frozen Peaks","items":[["day"],["clear"]]},{"name":"Snowy Taiga","items":[["night"],["y",0,null]]}],
 "Also by fishing in: Deep Cold Ocean|Fishing": [{"items":[["fish","Deep Cold Ocean"]]}],
@@ -94,7 +94,7 @@
 "(Night, Y > 0)|Night": [{"items":[["night"],["y",0,null]]}],
 "Also by fishing in all Ocean Biomes, Min Y=48|Fishing|Height / Cave": [{"items":[["y",null,48],["fish","All Ocean biomes"]]}],
 "Also by fishing in all Ocean Biomes, Min Y=48|Fishing": [{"items":[["y",null,48],["fish","All Ocean biomes"]]}],
-"Also by fishing in Ocean, Min Y=48|Fishing": [{"items":[["y",null,48],["fish","Ocean"]]}],
+"Also by fishing in Ocean, Min Y=48|Fishing": [{"items":[["y",48,null],["fish","Ocean"]]}],
 "Day, Weather Clear, Lush Caves: Y -41 to 9|Day|Height / Cave|Weather Clear": [{"items":[["day"],["clear"],["n","yanmega"]]}],
 "Use an Upgrade on a Data Monitor": [{"items":[["n","porygon"]]}],
 "Use a Dubious Disc on a Data Monitor": [{"items":[["n","porygonz"]]}],
@@ -312,6 +312,9 @@
 "Also by fishing in Jagged Peaks, Frozen Peaks, Stony Peaks, Snowy Slopes, Windswept Hills, Windswept Gravelly Hills,Plains, Sunflower Plains, Meadow,Savanna, Savanna Plateau, Windswept Savanna,Jungle, Sparse Jungle, Bamboo Jungle": [{"items":[["fish","Jagged Peaks","Frozen Peaks","Stony Peaks","Snowy Slopes","Windswept Hills","Windswept Gravelly Hills","Plains","Sunflower Plains","Meadow","Savanna","Savanna Plateau","Windswept Savanna","Jungle","Sparse Jungle","Bamboo Jungle"]]}],
 "Hero-form: Switch Palafin out (do not let it faint), Send Palafin back into battle.": [{"name":"Hero","items":[["n","palafin"]]}],
 "To use the shrines you will have to first collect 8 stakes of the same type": [{"items":[["n","stakes"]]}],
+"Galarian form spawns in herds led by an Alpha Runerigus or Spiritomb in Ruins, Trail Ruins, Ancient City, Desert Pyramid": [{"name":"Galarian","items":[["at","Cobblemon Ruins","Trail Ruins","Ancient City","Desert Pyramid"],["n","alphaherd"]]}],
+"Blue, Yellow: herds, Day": [{"name":"Blue","items":[["day"],["in","same"]]},{"name":"Yellow","items":[["day"],["in","same"]]}],
+"Roaming form spawns in Cobblemon Ruins and Gimmighoul Towers": [{"name":"Roaming","items":[["at","Cobblemon Ruins","Gimmighoul Tower"]]}],
 "Counterfeit and Artisan": [{"items":[["n","poltchageist"]]}],
 "Unremarkable and Masterpiece": [{"items":[["n","sinistcha"]]}]
 }

@@ -54,8 +54,8 @@ export const en: Translations = {
       description: "Pick up to 12 Pokémon and see the fewest COBBLEVERSE biomes that have them all, with the time, food and ball for each.",
     },
     forms: {
-      title: "Mega, Gigantamax and Z-Move forms",
-      description: "See which Pokémon have a Mega, Primal, Gigantamax or Z-Move form in COBBLEVERSE, and how their stats change.",
+      title: "Mega, Gigantamax, fusion and item forms",
+      description: "See which COBBLEVERSE Pokémon Mega Evolve, Gigantamax, fuse like Necrozma, change form with an item like Rotom, or have a signature Z-Move.",
     },
     powers: {
       title: "How to Mega Evolve, Gigantamax and Tera",
@@ -273,7 +273,8 @@ export const en: Translations = {
       tartapple: "Use a Tart Apple on Applin",
       sweetapple: "Use a Sweet Apple on Applin",
       sinistea: "Phony and Antique forms",
-      runerigus: "In Dark Forest: at night, Y 60 or higher",
+      runerigus: "In Dark Forest: at night, Y 60 or lower",
+      alphaherd: "Comes only in a herd led by an Alpha Runerigus or Alpha Spiritomb",
       palafin: "Switch Palafin out without fainting, then send it back in",
       kingambit: "Bisharp must defeat 3 Bisharp in a row without fainting",
       gholdengo: "Gimmighoul evolves with 999 Gimmighoul Coins in your inventory",

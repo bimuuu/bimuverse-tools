@@ -42,7 +42,7 @@ Use the search button to find any Pokémon, move, ability, item, place, trainer 
 | Breeding | Plan a pair for the IVs, nature, ability, egg moves or shiny you want |
 | Upgrade | Pick a Pokémon you already have and see how to get the nature, IVs, ability, Tera type and Dynamax level of its set: what to use, how many, and where to get it |
 | Training | See how many Pokémon to beat for an EV spread, where to find them, and what items or candies cost instead |
-| Forms | See which Pokémon have a Mega, Primal, Gigantamax or Z-Move form, and how their stats change |
+| Forms | See which Pokémon have a Mega, Primal, Gigantamax, fusion, item form or signature Z-Move, and how their stats change |
 | Powers | Follow the steps to use Mega Evolution, Gigantamax, Z-Moves and Tera, from finding the items to the button in battle, and see what each Pokémon in your team needs |
 
 ### Battle

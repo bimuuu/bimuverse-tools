@@ -73,8 +73,8 @@ export const th: Translations = {
       description: "เลือกโปเกม่อนได้ถึง 12 ตัว แล้วดูว่าไปไบโอมไหนใน COBBLEVERSE ถึงจะครบโดยเดินทางน้อยที่สุด พร้อมเวลา อาหาร และบอลที่ควรใช้",
     },
     forms: {
-      title: "ร่าง Mega, Gigantamax และ Z-Move",
-      description: "ดูว่าโปเกม่อนตัวไหนใน COBBLEVERSE มีร่าง Mega, Primal, Gigantamax หรือ Z-Move และค่าพลังเปลี่ยนไปแค่ไหน",
+      title: "ร่าง Mega, Gigantamax รวมร่าง และใช้ไอเทม",
+      description: "ดูว่าโปเกม่อนตัวไหนใน COBBLEVERSE มีร่าง Mega, Gigantamax รวมร่างได้อย่าง Necrozma เปลี่ยนร่างด้วยไอเทมอย่าง Rotom หรือมี Z-Move เฉพาะตัว",
     },
     powers: {
       title: "วิธีใช้ Mega, Gigantamax, Z-Move และ Tera",
@@ -291,7 +291,8 @@ export const th: Translations = {
       tartapple: "ใช้ Tart Apple กับ Applin",
       sweetapple: "ใช้ Sweet Apple กับ Applin",
       sinistea: "มีร่าง Phony และ Antique",
-      runerigus: "ใน Dark Forest ต้องเป็นกลางคืน และ Y 60 ขึ้นไป",
+      runerigus: "ใน Dark Forest ต้องเป็นกลางคืน และ Y 60 ลงไป",
+      alphaherd: "มากับฝูงที่มี Alpha Runerigus หรือ Alpha Spiritomb เป็นจ่าฝูงเท่านั้น",
       palafin: "สลับ Palafin ออกโดยไม่ให้หมดสติ แล้วส่งกลับลงสนาม",
       kingambit: "ให้ Bisharp ชนะ Bisharp 3 ตัวติดกันโดยไม่หมดสติเลย",
       gholdengo: "Gimmighoul วิวัฒนาการเมื่อมี Gimmighoul Coin 999 เหรียญในกระเป๋า",
