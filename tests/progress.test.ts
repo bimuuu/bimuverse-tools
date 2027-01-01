@@ -3,6 +3,7 @@ import { getLevelCap, leaveLink, pickJourney, readJourney, saveJourney, syncJour
 import { loadHunt, readHunt, saveHunt, syncHunt } from '../src/utils/hunt';
 import { readLanguage, saveLanguage } from '../src/utils/language';
 import { listenToOtherTabs } from '../src/utils/otherTabs';
+import { getUsualLevel } from '../src/utils/evaluateMember';
 import { loadTeam, readSelection, saveTeam, syncTeam } from '../src/utils/team';
 import type { JourneyData } from '../src/types';
 import { Browser } from './browser';
@@ -168,4 +169,13 @@ test('the level cap is that of the next trainer', () => {
   const data = { regions: [{ id: 'kanto', caps: { default: [20, 30, 40] } }] } as unknown as JourneyData;
   const cap = (beaten: JourneySelection['beaten']) => getLevelCap(data, { ...mine, beaten });
   expect([cap({}), cap({ kanto: 1 }), cap({ kanto: 3 })]).toEqual([null, 30, 100]);
+});
+
+test('the usual level is that of the opponent, then the own cap, but never the cap for a team from a link', () => {
+  const foes = [{ level: 21 }, { level: 25 }];
+  expect(getUsualLevel({}, foes, 40)).toBe(25);
+  expect(getUsualLevel({}, [{ level: 120 }], 40)).toBe(100);
+  expect(getUsualLevel({}, undefined, 40)).toBe(40);
+  expect(getUsualLevel({}, [], undefined)).toBe(50);
+  expect(getUsualLevel({ shared: true }, undefined, 40)).toBe(50);
 });

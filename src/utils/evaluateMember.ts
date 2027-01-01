@@ -2,7 +2,7 @@ import type { BattleData, BuildsData, PokemonDetailForm, PokemonDetails, SpawnEn
 import type { Foe } from './battleForms';
 import { toSetId } from './buildAdvisor';
 import { getSpecialForms, getTransforms } from './specialForms';
-import type { TeamMember } from './team';
+import type { BuildsSelection, TeamMember } from './team';
 import { getOptions, type BuildOption } from './teamAdvisor';
 
 /** A member with everything worked out for a level and an opponent. */
@@ -30,6 +30,12 @@ interface Situation {
 }
 
 export const DEFAULT_LEVEL = 50;
+
+/** The level that goes with the opponent; without one, the highest the player can use. A team from a link without a level was made at 50. */
+export function getUsualLevel({ shared }: Pick<BuildsSelection, 'shared'>, foes: { level: number }[] | undefined, cap: number | undefined): number {
+  if (foes?.length) return Math.min(100, Math.max(...foes.map((m) => m.level)));
+  return (!shared && cap) || DEFAULT_LEVEL;
+}
 
 export function evaluateMember(member: TeamMember, pokemon: SpawnEntry, details: PokemonDetails, { level, levelMovesOnly = false, foes, balloonPops, battle, builds }: Situation): Evaluated {
   const special = getSpecialForms(member.dexId);

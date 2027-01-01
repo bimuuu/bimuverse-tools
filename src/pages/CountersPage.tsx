@@ -7,7 +7,7 @@ import { countWins, findCounters, getAceSlot, getSetFoes, getTrainerFoe, rankCou
 import { DEFAULT_LEVEL, evaluateMember } from '../utils/evaluateMember';
 import type { JourneySelection } from '../utils/journey';
 import { useLevelMovesOnly } from '../utils/moveChoice';
-import { useNextTrainer } from '../utils/nextTrainer';
+import { useLevelCap, useNextTrainer } from '../utils/nextTrainer';
 import { useFilter } from '../utils/pageFilters';
 import { getResume } from '../utils/resume';
 import { useSteps } from '../utils/start';
@@ -87,7 +87,10 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, team, journe
   const offered = useTrainers(chosen ? [] : [mode]);
 
   const linked = Math.round(Number(levelText));
-  const wildLevel = linked >= 1 && linked <= 100 ? linked : DEFAULT_LEVEL;
+  const chosenLevel = linked >= 1 && linked <= 100 ? linked : undefined;
+  const { cap, loading: capLoading } = useLevelCap(journey);
+  const wildLevel = chosenLevel ?? cap ?? DEFAULT_LEVEL;
+  const levelWaiting = capLoading && !chosenLevel;
 
   const ids = useMemo(() => (chosen ? [...team.map((m) => m.dexId), ...(wild ? [wild.dexId!] : [])] : []), [chosen, team, wild]);
   const details = useTeamDetails(ids);
@@ -98,10 +101,10 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, team, journe
   const wildDetails = wild && details.found.get(wild.dexId!);
   const evaluatedFoe = useMemo(
     () =>
-      wild && wildDetails && battle.data && builds.data
+      wild && wildDetails && !levelWaiting && battle.data && builds.data
         ? evaluateMember({ dexId: wild.dexId!, form: form || undefined }, wild, wildDetails, { level: wildLevel, battle: battle.data, builds: builds.data })
         : null,
-    [wild, wildDetails, form, wildLevel, battle.data, builds.data],
+    [wild, wildDetails, form, wildLevel, levelWaiting, battle.data, builds.data],
   );
   const foes = useMemo(() => {
     if (trainer) return getTrainerFoe(trainer, slot && trainer.team[Number(slot)] ? Number(slot) : getAceSlot(trainer), form ? Number(form) : undefined);
@@ -149,6 +152,7 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, team, journe
   /** A new foe starts from its usual form, with nothing open. */
   const choose = (next: { pokemon?: number; trainer?: string }) => {
     setPokemon(next.pokemon ? String(next.pokemon) : '');
+    setTyped(null); // phones keep the cursor in the box, so leaving it is not noticed
     setTrainerId(next.trainer ?? '');
     setForm('');
     setSlot('');
@@ -184,7 +188,7 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, team, journe
                 inputMode="numeric"
                 min={1}
                 max={100}
-                value={typed ?? wildLevel}
+                value={typed ?? (levelWaiting ? '' : wildLevel)}
                 onFocus={(e) => e.target.select()}
                 onChange={(e) => {
                   setTyped(e.target.value);
@@ -196,7 +200,7 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, team, journe
               />
             </label>
           )}
-          {chosen && <ClearButton onClick={() => choose({})}>{t.clearChoice}</ClearButton>}
+          {chosen && <ClearButton onClick={() => (choose({}), setLevelText(''))}>{t.clearChoice}</ClearButton>}
         </div>
         {trainer && (
           <div className="mt-4">

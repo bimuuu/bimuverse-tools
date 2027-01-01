@@ -20,7 +20,7 @@ import { TYPE_LOOKS } from '../components/cardLooks';
 import { TypeBadge } from '../components/TypeBadge';
 import type { Build, Matchup } from '../utils/buildAdvisor';
 import { useBattleData, useBuilds, useTeamDetails } from '../utils/pokemonDetails';
-import { DEFAULT_LEVEL, evaluateMember, type Evaluated } from '../utils/evaluateMember';
+import { evaluateMember, getUsualLevel, type Evaluated } from '../utils/evaluateMember';
 import { formatDelta, getFoes, type Foe } from '../utils/battleForms';
 import { getSpecialForms, getTransforms } from '../utils/specialForms';
 import { hasLegendaryGuide } from '../utils/legendary';
@@ -28,7 +28,7 @@ import type { UpgradeChoice, UpgradeSource } from '../utils/upgrade';
 import { getSetGoals } from '../utils/breeding';
 import { getBaseStatTotal } from '../utils/statSummary';
 import type { HuntWish } from '../utils/hunt';
-import { useNextTrainer } from '../utils/nextTrainer';
+import { useLevelCap, useNextTrainer } from '../utils/nextTrainer';
 import { useOrigin } from '../utils/pageHistory';
 import type { JourneySelection } from '../utils/journey';
 import { useLevelMovesOnly } from '../utils/moveChoice';
@@ -73,8 +73,10 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
   const levelMovesOnly = useLevelMovesOnly();
   const { team, guest } = selection;
 
-  const autoLevel = trainer?.team.length ? Math.min(100, Math.max(...trainer.team.map((m) => m.level))) : DEFAULT_LEVEL;
+  const ownCap = useLevelCap(journey);
+  const autoLevel = getUsualLevel(selection, trainer?.team, ownCap.cap);
   const level = selection.level ?? autoLevel;
+  const levelWaiting = ownCap.loading && !selection.level && !selection.trainerId && !selection.shared;
 
   // Which set is best depends on the opponent, its forms and the level, so picked sets are dropped when those change.
   const withBestSets = team.map(({ dexId, form }) => ({ dexId, form }));
@@ -114,10 +116,10 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
       members.map((member): Evaluated | null => {
         const data = details.found.get(member.dexId);
         const pokemon = byDex.get(member.dexId);
-        if (waiting || !data || !pokemon || !battle.data || !builds.data) return null;
+        if (waiting || levelWaiting || !data || !pokemon || !battle.data || !builds.data) return null;
         return evaluateMember(member, pokemon, data, { level, levelMovesOnly, foes, battle: battle.data, builds: builds.data });
       }),
-    [members, details.found, battle.data, builds.data, byDex, level, levelMovesOnly, foes, waiting],
+    [members, details.found, battle.data, builds.data, byDex, level, levelMovesOnly, foes, waiting, levelWaiting],
   );
   /** Members that have a set, once all are loaded. */
   const fielded = useMemo(() => {
@@ -228,14 +230,15 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
         onSlot={(next) => (next < team.length ? openSet(next) : openSlot(next))}
         onOverview={() => openSet(null)}
         onRemove={removeAt}
-        link={getTeamLink(selection)}
+        // Without an opponent the level is the sender's own.
+        link={getTeamLink(trainer ? selection : { ...selection, level })}
         onClear={() => {
           setCleared(team);
           setTeam([]);
         }}
         onUndoClear={team.length === 0 && cleared.length > 0 ? () => setTeam(cleared) : undefined}
         shared={Boolean(selection.shared)}
-        onBackToMine={() => onChange({ ...selection, team: loadTeam(), slot: null, guest: undefined, shared: false })}
+        onBackToMine={() => onChange({ ...selection, team: loadTeam(), level: selection.trainerId ? selection.level : undefined, slot: null, guest: undefined, shared: false })}
         onKeepShared={() => onChange({ ...selection, shared: false })}
         onHunt={() => onOpenHunt(team.map(({ dexId, form }) => ({ dexId, form })))}
         t={t}
@@ -298,6 +301,8 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
         }}
         level={level}
         autoLevel={autoLevel}
+        ownCap={ownCap.cap}
+        levelWaiting={levelWaiting}
         onLevel={(next) => changeFight({ level: next })}
         t={t}
       />

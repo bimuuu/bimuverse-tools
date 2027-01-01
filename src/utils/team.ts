@@ -43,7 +43,7 @@ export interface BuildsSelection {
   slot: number | null;
   /** Shown without being in the team, because the team is full. */
   guest?: TeamMember;
-  /** Left out: the opponent's highest level, or 50. */
+  /** Left out: see getUsualLevel. */
   level?: number;
   trainerId?: string;
   /** Form picked for each of the opponent's Pokémon; see getFoes. */

@@ -22,9 +22,13 @@ interface OpponentPanelProps {
   /** The chosen one is beaten, while they are the next. */
   onWin: (name: string) => void;
   level: number;
-  /** The level that goes with the opponent. */
+  /** See getUsualLevel. */
   autoLevel: number;
-  /** Undefined: the one that goes with the opponent. */
+  /** The highest level the player can use, if their progress is known. */
+  ownCap?: number;
+  /** That one is about to come. */
+  levelWaiting: boolean;
+  /** Undefined: the usual one. */
   onLevel: (level: number | undefined) => void;
   t: Translations;
 }
@@ -32,11 +36,11 @@ interface OpponentPanelProps {
 const LABEL = 'mb-1.5 text-sm font-bold text-white';
 
 /** Who the team is for, and what it can use by then. The next trainer is offered, never picked by itself: a new opponent drops the sets that were chosen. */
-export const OpponentPanel: React.FC<OpponentPanelProps> = ({ trainer, waiting, onTrainer, journey, onWin, level, autoLevel, onLevel, t }) => {
+export const OpponentPanel: React.FC<OpponentPanelProps> = ({ trainer, waiting, onTrainer, journey, onWin, level, autoLevel, ownCap, levelWaiting, onLevel, t }) => {
   const b = t.builds;
   const openCounters = useContext(OpenCountersContext);
   const { next, loading, data } = useNextTrainer(journey);
-  const cap = trainer && data?.regions.find(({ id }) => id === trainer.region)?.caps[trainer.mode][trainer.order - 1];
+  const cap = trainer ? data?.regions.find(({ id }) => id === trainer.region)?.caps[trainer.mode][trainer.order - 1] : waiting ? undefined : ownCap;
   // Text while typing, so the box can be emptied.
   const [levelText, setLevelText] = useState<string | null>(null);
   // Phones keep the cursor in the box when a button is pressed.
@@ -92,8 +96,8 @@ export const OpponentPanel: React.FC<OpponentPanelProps> = ({ trainer, waiting, 
                 {b.sameLevel} <span className="whitespace-nowrap">Lv. {autoLevel}</span>
               </Choice>
             )}
-            {cap !== undefined && cap > autoLevel && (
-              <Choice accent="teal" active={level === cap} onClick={() => level !== cap && onLevel(cap)} className="flex-1 px-2 py-1.5">
+            {cap !== undefined && (!trainer || cap > autoLevel) && (
+              <Choice accent="teal" active={level === cap} onClick={() => level !== cap && onLevel(cap === autoLevel ? undefined : cap)} className="flex-1 px-2 py-1.5">
                 {b.capLevel} <span className="whitespace-nowrap">Lv. {cap}</span>
               </Choice>
             )}
@@ -103,7 +107,7 @@ export const OpponentPanel: React.FC<OpponentPanelProps> = ({ trainer, waiting, 
               inputMode="numeric"
               min={1}
               max={100}
-              value={levelText ?? level}
+              value={levelText ?? (levelWaiting ? '' : level)}
               onFocus={(e) => e.target.select()}
               onChange={(e) => {
                 setLevelText(e.target.value);
