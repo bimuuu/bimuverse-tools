@@ -9,6 +9,7 @@ export const getPageLabels = (t: Translations): Record<PageTab, string> => ({
   forms: t.navForms,
   powers: t.navPowers,
   basics: t.navBasics,
+  tools: t.navTools,
   legendary: t.navLegendary,
   builds: t.navBuilds,
   plans: t.navPlans,

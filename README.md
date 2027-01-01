@@ -58,6 +58,7 @@ Use the search button to find any Pokémon, move, ability, item, place, trainer 
 | Biomes | Pick the biome you are in, and see what spawns there by day or night, on land, in water, underground or while fishing, with chances |
 | Places | Pick an area or what you want, and see which structures have it, what is inside with chances, how to get there, and which Pokémon spawn there |
 | Money | See what earns CobbleDollars, how much each way pays, and how long it takes to afford something |
+| Keys & tools | Look up the keys of the modpack, and how to make and use Waystones, backpacks, the PokéNav and wireless storage |
 
 Not sure how to find something? Press **?** at the top for common questions.
 

@@ -29,6 +29,7 @@ import {
   Star,
   Swords,
   HeartPulse,
+  Keyboard,
   Target,
   Trees,
   UserRound,
@@ -93,6 +94,7 @@ export const MENU: { id: NavGroup; pages: MenuPage[] }[] = [
       { id: "places", icon: MapPin, activeClass: "bg-teal-300" },
       { id: "berries", icon: Cherry, activeClass: "bg-blue-400" },
       { id: "money", icon: Coins, activeClass: "bg-emerald-400" },
+      { id: "tools", icon: Keyboard, activeClass: "bg-indigo-300" },
     ],
   },
 ];

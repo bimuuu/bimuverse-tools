@@ -23,6 +23,7 @@ import {
   HuntPage,
   SpecialFormsPage,
   PowersPage,
+  ToolsPage,
   BasicsPage,
   LegendaryPage,
   ShinyPage,
@@ -109,7 +110,7 @@ import {
 const loadSearch = () => import("./components/search/SearchDialog");
 const SearchDialog = lazy(() => loadSearch().then((m) => ({ default: m.SearchDialog })));
 
-const TABS: PageTab[] = ["spawns", "dex", "hunt", "forms", "powers", "legendary", "shiny", "breeding", "evolution", "upgrade", "catching", "fishing", "ride", "fossils", "start", "journey", "builds", "plans", "counters", "moves", "abilities", "held", "training", "trainers", "raid", "type-chart", "basics", "drops", "food", "items", "biomes", "places", "berries", "money", "help", "about"];
+const TABS: PageTab[] = ["spawns", "dex", "hunt", "forms", "powers", "legendary", "shiny", "breeding", "evolution", "upgrade", "catching", "fishing", "ride", "fossils", "start", "journey", "builds", "plans", "counters", "moves", "abilities", "held", "training", "trainers", "raid", "type-chart", "basics", "drops", "food", "items", "biomes", "places", "berries", "money", "tools", "help", "about"];
 
 const readTab = (params: URLSearchParams): PageTab =>
   TABS.find((tab) => tab === params.get("tab")) ?? "spawns";
@@ -893,6 +894,8 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
           />
         ) : activeTab === "basics" ? (
           <BasicsPage lang={lang} t={t} />
+        ) : activeTab === "tools" ? (
+          <ToolsPage lang={lang} t={t} />
         ) : activeTab === "powers" ? (
           <PowersPage
             team={builds.shared ? loadTeam() : builds.team}

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { ArrowRight, Backpack, BookOpen, Check, Flag, IdCard, Map as MapIcon, Moon, Sun, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Backpack, BookOpen, Check, Flag, Keyboard, IdCard, Map as MapIcon, Moon, Sun, type LucideIcon } from 'lucide-react';
 import type { PageTab, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { useFilter } from '../utils/pageFilters';
@@ -285,6 +285,19 @@ export const StartPage: React.FC<StartPageProps> = ({ spawns, selectedDexId, onS
             <span className="min-w-0 flex-1">
               <span className="block text-base font-extrabold leading-tight">{t.guide.title}</span>
               <span className="mt-0.5 block text-sm text-slate-300">{t.guide.subtitle}</span>
+            </span>
+            <ArrowRight className="h-5 w-5 shrink-0 text-slate-400" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onOpenPage('tools')}
+            className="-mt-4 flex min-h-16 w-full items-center gap-4 rounded-2xl border-2 border-indigo-300/70 bg-slate-900 p-4 text-left text-white shadow-lg hover:border-indigo-300 cursor-pointer"
+          >
+            <Keyboard className="h-8 w-8 shrink-0 text-indigo-300" />
+            <span className="min-w-0 flex-1">
+              <span className="block text-base font-extrabold leading-tight">{t.tools.title}</span>
+              <span className="mt-0.5 block text-sm text-slate-300">{t.tools.subtitle}</span>
             </span>
             <ArrowRight className="h-5 w-5 shrink-0 text-slate-400" />
           </button>

@@ -1,3 +1,4 @@
+import type { KeyGroup, KeyId, MouseKeyId, ToolId } from '../utils/tools';
 import type { ItemWayKind } from '../utils/itemFinder';
 import type { BasicsId, BasicsTopic } from "../utils/basics";
 import type { GuideFirst, GuideLater } from "../utils/guide";
@@ -69,6 +70,7 @@ export interface Translations {
   navUpgrade: string;
   navPowers: string;
   navBasics: string;
+  navTools: string;
   navDex: string;
   navHunt: string;
   navCatching: string;
@@ -1378,6 +1380,23 @@ export interface Translations {
     gacha: string;
     placeOf: (name: string, biomes: string) => string;
     notes: string;
+  };
+  /** Keys and handy things of the modpack. */
+  tools: {
+    title: string;
+    subtitle: string;
+    show: string;
+    views: Record<"keys" | "tools", string>;
+    groups: Record<KeyGroup, string>;
+    /** What it does, and what else to know. */
+    keys: Record<KeyId, [name: string, note?: string]>;
+    /** Buttons of the mouse. */
+    mouse: Record<MouseKeyId, string>;
+    needs: (tool: string) => string;
+    craft: string;
+    fromOld: string;
+    entries: Record<ToolId, { name: string; short: string; steps: string[] }>;
+    notes: Record<"keys" | "tools", string[]>;
   };
   /** The player's own Pokédex. */
   dex: {

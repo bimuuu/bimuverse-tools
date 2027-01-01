@@ -209,6 +209,11 @@ export const PICTURE_SOURCES: { name: string; file: SourceId; license: string; l
 
 export const OTHER_SOURCES: { name: string; url: string; text: LocalText }[] = [
   {
+    name: 'Waystones, CobbleNav, Sophisticated Backpacks, Tom’s Simple Storage, Comforts, Xaero’s Maps',
+    url: MODPACK_URL,
+    text: { en: 'The tools and keys on the Keys & tools page. All of them come with the modpack.', th: 'เครื่องมือและปุ่มในหน้าปุ่มและเครื่องมือ ทุกตัวมากับ modpack' },
+  },
+  {
     name: 'LUMYVERSE',
     url: 'https://www.lumyverse.com',
     text: { en: 'The list of spawn places on the Spawns page, by the makers of the modpack.', th: 'ตารางจุดเกิดในหน้าคลัง จัดทำโดยผู้สร้าง modpack' },
