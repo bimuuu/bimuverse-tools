@@ -269,6 +269,18 @@ export interface Translations {
   // Type Chart Page
   quickPokemonNoMatch: string;
   typeChart: {
+    matrix: {
+      open: string;
+      title: string;
+      hint: string;
+      press: string;
+      attacking: string;
+      defending: string;
+      attacker: (type: string) => string;
+      defender: (type: string) => string;
+      pair: (attacker: string, defender: string) => string;
+      legend: Record<"strong" | "weak" | "zero" | "normal", string>;
+    };
     examples: { defense: string; defenseHint: string; offense: string; offenseHint: string };
     title: string;
     subtitle: string;
@@ -281,14 +293,6 @@ export interface Translations {
     zeroHint: string;
     neutral: (count: number) => string;
   } & Record<"defense" | "offense", { view: string; viewHint: string; pick: string; strong: string; strongHint: string; weak: string; weakHint: string }>;
-  openMatrixBtn: string;
-  matrixTitle: string;
-  matrixSubtitle: string;
-  matrixAxisAtk: string;
-  legendSuperEffective: string;
-  legendNotVeryEffective: string;
-  legendImmune: string;
-  legendNeutral: string;
 
   // Evolution Chain
   viewEvolution: string;
@@ -2098,6 +2102,18 @@ const th: Translations = {
 
   quickPokemonNoMatch: "ไม่พบโปเกม่อนที่ค้นหา",
   typeChart: {
+    matrix: {
+      open: "ดูตารางรวม",
+      title: "ตารางธาตุรวม",
+      hint: "แถวซ้ายคือธาตุของท่า แถวบนคือธาตุของตัวที่โดน",
+      press: "กดธาตุหรือช่องในตาราง เพื่อดูทีละคู่",
+      attacking: "ท่า",
+      defending: "ตัวที่โดน",
+      attacker: (type) => `ท่าธาตุ${type} ตีแต่ละธาตุแรงแค่ไหน`,
+      defender: (type) => `ธาตุ${type} โดนแต่ละท่าแรงแค่ไหน`,
+      pair: (attacker, defender) => `ท่าธาตุ${attacker} ตีธาตุ${defender}`,
+      legend: { strong: "ตีแรง", weak: "ตีเบา", zero: "ไม่เข้า", normal: "ปกติ" },
+    },
     examples: { defense: "ตัวอย่างให้ลองกด", defenseHint: "แต่ละตัวมีธาตุที่ตีแล้วแรงถึง ×4", offense: "ธาตุที่ตีแรงได้หลายธาตุ", offenseHint: "กดเพื่อดูว่าตีธาตุไหนแรง และธาตุไหนต้านได้" },
     title: "ตารางธาตุ",
     subtitle: "ดูว่าธาตุไหนแพ้อะไร และท่าธาตุไหนตีแรง",
@@ -2112,15 +2128,6 @@ const th: Translations = {
     defense: { view: "แพ้ธาตุอะไร", viewHint: "เลือก 1–2 ธาตุ หรือค้นชื่อโปเกม่อน", pick: "เลือก 1–2 ธาตุ", strong: "แพ้", strongHint: "โดนธาตุเหล่านี้ตีแล้วเจ็บ", weak: "ต้าน", weakHint: "โดนธาตุเหล่านี้ตีแล้วเจ็บน้อย" },
     offense: { view: "ตีธาตุไหนแรง", viewHint: "เลือกธาตุของท่าที่จะใช้", pick: "เลือกธาตุของท่า", strong: "ตีแรง", strongHint: "ใช้ตีธาตุเหล่านี้แล้วแรงขึ้น", weak: "ตีเบา", weakHint: "ธาตุเหล่านี้ต้านได้" },
   },
-  openMatrixBtn: "ดูตารางรวม",
-  matrixTitle: "ตารางธาตุรวม 18×18",
-  matrixSubtitle:
-    "แถวแนวนอน = ธาตุโจมตี · คอลัมน์แนวตั้ง = ธาตุป้องกัน (เลื่อนแนวนอนได้บนมือถือ)",
-  matrixAxisAtk: "โจมตี ↓ / ป้องกัน →",
-  legendSuperEffective: "×2 ชนะทาง",
-  legendNotVeryEffective: "×0.5 ต้าน",
-  legendImmune: "×0 ไม่เข้า",
-  legendNeutral: "×1 ปกติ",
 
   viewEvolution: "ดูสายวิวัฒนาการ",
   noEvolution: "ไม่วิวัฒนาการ",
@@ -4281,6 +4288,18 @@ const en: Translations = {
 
   quickPokemonNoMatch: "No matching Pokémon",
   typeChart: {
+    matrix: {
+      open: "Full chart",
+      title: "Full type chart",
+      hint: "On the left the type of the move, on top the type of the Pokémon that is hit",
+      press: "Press a type or a square to look at it on its own",
+      attacking: "Move",
+      defending: "Target",
+      attacker: (type) => `How hard ${type} moves hit each type`,
+      defender: (type) => `How hard each move hits ${type} types`,
+      pair: (attacker, defender) => `${attacker} move on ${defender}`,
+      legend: { strong: "Hits hard", weak: "Hits weakly", zero: "No effect", normal: "Normal" },
+    },
     examples: { defense: "Try one of these", defenseHint: "Each one takes ×4 damage from some type", offense: "Types that hit many others hard", offenseHint: "Select one to see what it hits hard and what resists it" },
     title: "Type Chart",
     subtitle: "See what a type is weak to, and what a move hits hard",
@@ -4295,15 +4314,6 @@ const en: Translations = {
     defense: { view: "Weaknesses", viewHint: "Pick 1–2 types or search a Pokémon", pick: "Pick 1–2 types", strong: "Weak to", strongHint: "These types hit it hard", weak: "Resists", weakHint: "These types do less damage" },
     offense: { view: "Best targets", viewHint: "Pick the type of the move", pick: "Pick the type of the move", strong: "Strong against", strongHint: "It hits these types hard", weak: "Weak against", weakHint: "These types resist it" },
   },
-  openMatrixBtn: "Full Chart",
-  matrixTitle: "18×18 Type Effectiveness Matrix",
-  matrixSubtitle:
-    "Rows = Attacking type · Columns = Defending type (scroll horizontally on mobile)",
-  matrixAxisAtk: "ATK ↓ / DEF →",
-  legendSuperEffective: "×2 Super Effective",
-  legendNotVeryEffective: "×0.5 Not Very Effective",
-  legendImmune: "×0 No Effect",
-  legendNeutral: "×1 Normal",
 
   viewEvolution: "Evolution Chain",
   noEvolution: "Does not evolve",

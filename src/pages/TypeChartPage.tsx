@@ -1,13 +1,11 @@
-import React, { useEffect, useRef, useState } from "react";
-import { ChevronDown, Compass, Grid3X3, Shield, Swords, X } from "lucide-react";
+import React, { useRef, useState } from "react";
+import { ChevronDown, Compass, Grid3X3, Shield, Swords } from "lucide-react";
 import type { PokemonType, SpawnEntry } from "../types";
 import type { Translations } from "../i18n/translations";
 import {
   ALL_TYPES,
-  TYPE_COLORS,
   getDefensiveMatchupTiers,
   getOffensiveMatchupTiers,
-  getMatchupMultiplier,
 } from "../utils/typeEffectiveness";
 import { useFilter } from "../utils/pageFilters";
 import { BackToClose } from "../utils/pageHistory";
@@ -20,6 +18,7 @@ import { PokemonBanner } from "../components/pokemon/PokemonBanner";
 import { TypeButtons } from "../components/TypeButtons";
 import { ExampleCards } from "../components/pokemon/ExampleCards";
 import { StrongTypes } from "../components/types/StrongTypes";
+import { TypeMatrix } from "../components/types/TypeMatrix";
 import { useByDex } from "../utils/byDex";
 
 interface TypeChartPageProps {
@@ -38,27 +37,6 @@ const VIEWS = [
 
 /** Well known, and each takes ×4 from some type. */
 const EXAMPLES = [6, 130, 149, 248, 445, 460];
-
-const SHORT_LABEL: Record<PokemonType, string> = {
-  normal: "NOR",
-  fire: "FIR",
-  water: "WAT",
-  electric: "ELE",
-  grass: "GRA",
-  ice: "ICE",
-  fighting: "FIG",
-  poison: "POI",
-  ground: "GRO",
-  flying: "FLY",
-  psychic: "PSY",
-  bug: "BUG",
-  rock: "ROC",
-  ghost: "GHO",
-  dragon: "DRA",
-  dark: "DAR",
-  steel: "STE",
-  fairy: "FAI",
-};
 
 /** A type with how hard it hits. Only the icon is in colour, so that many side by side stay easy to read. */
 const HitTile: React.FC<{ hit: Hit; big?: boolean; t: Translations }> = ({ hit: [type, times], big, t }) => {
@@ -112,16 +90,6 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({ spawns, onJumpToSp
     .slice(0, defense ? 2 : 1);
   const pokemon = defense && from ? spawns.find((s) => String(s.dexId) === from && s.types.join() === types.join()) : undefined;
 
-  // Close matrix modal on Escape
-  useEffect(() => {
-    if (!matrixOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMatrixOpen(false);
-    };
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [matrixOpen]);
-
   const select = (next: PokemonType[], dexId?: number) => {
     setTypesFilter(next.join(","));
     setFrom(dexId ? String(dexId) : "");
@@ -149,10 +117,10 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({ spawns, onJumpToSp
         <button
           type="button"
           onClick={() => setMatrixOpen(true)}
-          className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl border border-sky-400/50 bg-sky-400/10 px-3.5 text-sm font-semibold text-sky-100 hover:bg-sky-400/20 cursor-pointer"
+          className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl bg-sky-300 px-3.5 text-sm font-bold text-slate-950 hover:bg-sky-200 cursor-pointer"
         >
           <Grid3X3 className="h-4 w-4" />
-          {t.openMatrixBtn}
+          {x.matrix.open}
         </button>
       </div>
 
@@ -289,134 +257,8 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({ spawns, onJumpToSp
         )}
       </div>
 
-      {/* 18x18 Matrix Modal */}
       {matrixOpen && <BackToClose onClose={() => setMatrixOpen(false)} />}
-      {matrixOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-3 sm:p-6 backdrop-blur-sm"
-          onClick={() => setMatrixOpen(false)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={t.matrixTitle}
-        >
-          <div
-            className="flex max-h-[90vh] w-full max-w-6xl flex-col rounded-2xl border border-slate-700 bg-slate-900 p-4 sm:p-6 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <div className="flex items-center gap-2">
-                  <Grid3X3 className="h-5 w-5 text-emerald-400" />
-                  <h2 className="text-lg font-bold text-white">
-                    {t.matrixTitle}
-                  </h2>
-                </div>
-                <p className="mt-1 text-xs text-slate-400">
-                  {t.matrixSubtitle}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setMatrixOpen(false)}
-                className="min-h-10 sm:min-h-0 inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 transition-colors hover:border-slate-600 hover:bg-slate-700 cursor-pointer"
-                aria-label={t.closeModal}
-              >
-                <X className="h-4 w-4" />
-                <span>{t.closeModal}</span>
-              </button>
-            </div>
-
-            <div className="mb-3 flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-              <span className="rounded-md border border-emerald-500/40 bg-emerald-500/20 px-2 py-0.5 text-emerald-300">
-                {t.legendSuperEffective}
-              </span>
-              <span className="rounded-md border border-rose-500/40 bg-rose-500/20 px-2 py-0.5 text-rose-300">
-                {t.legendNotVeryEffective}
-              </span>
-              <span className="rounded-md border border-slate-600 bg-slate-800 px-2 py-0.5 text-slate-200">
-                {t.legendImmune}
-              </span>
-              <span className="rounded-md border border-slate-800 bg-slate-950/60 px-2 py-0.5 text-slate-500">
-                {t.legendNeutral}
-              </span>
-            </div>
-
-            <div className="overflow-auto rounded-xl border border-slate-800 bg-slate-950/60">
-              <table className="w-full min-w-[780px] border-collapse text-center text-[11px]">
-                <thead className="sticky top-0 z-20 bg-slate-900">
-                  <tr>
-                    <th className="sticky left-0 z-30 border-b border-r border-slate-800 bg-slate-900 px-2 py-2 text-left text-[10px] font-bold text-slate-400 whitespace-nowrap">
-                      {t.matrixAxisAtk}
-                    </th>
-                    {ALL_TYPES.map((defType) => {
-                      const color = TYPE_COLORS[defType];
-                      return (
-                        <th
-                          key={`h-${defType}`}
-                          className="border-b border-slate-800 bg-slate-900 px-1 py-2 font-bold"
-                          title={t.typeNames[defType]}
-                        >
-                          <span
-                            className={`inline-block rounded border px-1.5 py-0.5 text-[10px] ${color.bg} ${color.text} ${color.border}`}
-                          >
-                            {SHORT_LABEL[defType]}
-                          </span>
-                        </th>
-                      );
-                    })}
-                  </tr>
-                </thead>
-                <tbody>
-                  {ALL_TYPES.map((atkType) => {
-                    const atkColor = TYPE_COLORS[atkType];
-                    return (
-                      <tr
-                        key={`r-${atkType}`}
-                        className="hover:bg-slate-800/30"
-                      >
-                        <th className="sticky left-0 z-10 border-b border-r border-slate-800 bg-slate-900 px-2 py-1.5 text-left">
-                          <span
-                            className={`inline-block w-full rounded border px-1.5 py-0.5 text-center text-[10px] font-bold ${atkColor.bg} ${atkColor.text} ${atkColor.border}`}
-                          >
-                            {t.typeNames[atkType]}
-                          </span>
-                        </th>
-                        {ALL_TYPES.map((defType) => {
-                          const mult = getMatchupMultiplier(atkType, defType);
-                          let cellClass = "text-slate-700";
-                          let cellText = "·";
-                          if (mult === 2) {
-                            cellClass =
-                              "bg-emerald-500/20 text-emerald-300 font-bold";
-                            cellText = "2";
-                          } else if (mult === 0.5) {
-                            cellClass =
-                              "bg-rose-500/15 text-rose-300 font-semibold";
-                            cellText = "½";
-                          } else if (mult === 0) {
-                            cellClass =
-                              "bg-slate-800 text-slate-200 font-bold";
-                            cellText = "0";
-                          }
-                          return (
-                            <td
-                              key={`c-${atkType}-${defType}`}
-                              className={`border-b border-l border-slate-800/60 py-1.5 font-mono ${cellClass}`}
-                              title={`${t.typeNames[atkType]} → ${t.typeNames[defType]}: ×${mult}`}
-                            >
-                              {cellText}
-                            </td>
-                          );
-                        })}
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      )}
+      {matrixOpen && <TypeMatrix onClose={() => setMatrixOpen(false)} t={t} />}
     </section>
   );
 };
