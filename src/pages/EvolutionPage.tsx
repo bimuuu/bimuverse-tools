@@ -6,6 +6,7 @@ import { PageNotes } from '../components/PageNotes';
 import { EvolutionItemBanner, EvolutionItemList } from '../components/evolution/EvolutionItems';
 import { PokemonPicker } from '../components/builds/PokemonPicker';
 import { ExampleCards } from '../components/pokemon/ExampleCards';
+import { EvolutionLine } from '../components/evolution/EvolutionLine';
 import { EvolutionStepCard, type StepTexts } from '../components/evolution/EvolutionStepCard';
 import { getEvolutionItems, getFamilySteps, getItemSteps } from '../utils/evolutionWays';
 import { useEvolution } from '../utils/pokemonDetails';
@@ -186,6 +187,7 @@ export const EvolutionPage: React.FC<EvolutionPageProps> = ({ spawns, selection,
               </button>
             </div>
           )}
+          {pokemon && steps.length > 1 && <EvolutionLine steps={steps} texts={texts} current={pokemon.dexId!} onSelect={select} />}
           {steps.length ? (
             <div className={GRID}>
               {steps.map((step) => (

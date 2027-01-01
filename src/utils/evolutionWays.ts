@@ -141,6 +141,26 @@ export function getFamilySteps(data: EvolutionData, dexId: number): EvolutionSte
   return [...ordered];
 }
 
+/** The stages of a family, from its steps in order; one entry for each regional line. */
+export function getFamilyLines(steps: EvolutionStep[]): EvolutionTarget[][][] {
+  const roots = steps.map((s) => s.from).filter((from, i, all) => !steps.some((s) => isSame(s.to, from)) && all.findIndex((x) => isSame(x, from)) === i);
+  return roots.map((root) => {
+    const stages = [[root]];
+    const seen = [root];
+    for (;;) {
+      const next: EvolutionTarget[] = [];
+      for (const from of stages[stages.length - 1])
+        for (const { from: f, to } of steps)
+          if (isSame(f, from) && !seen.some((x) => isSame(x, to))) {
+            seen.push(to);
+            next.push(to);
+          }
+      if (!next.length) return stages;
+      stages.push(next);
+    }
+  });
+}
+
 export function readEvolution(params: URLSearchParams): EvolutionSelection {
   if (params.get('tab') !== 'evolution') return { view: 'pokemon' };
   const item = params.get('item') ?? undefined;
@@ -161,22 +181,4 @@ export function getLookName(look: string, t: Translations): string {
   if (stage) return t.evolution.stage(Number(stage));
   if (look === 'full') return t.evolution.stageFull;
   return LOOK_NAMES[look] ?? look.split(/[-_]/).map(capital).join(' ');
-}
-
-export interface LinkText {
-  texts: string[];
-  /** There are other ways or regional forms. */
-  more: boolean;
-}
-
-/** The usual way from one species to the next, for a family tree. */
-export function describeLink(from: number, to: number, texts: WayTexts): LinkText | null {
-  const steps = texts.data.steps.filter((s) => s.from[0] === from && s.to[0] === to);
-  const step = steps.find((s) => !s.from[1] && !s.to[1]) ?? steps[0];
-  if (!step) return null;
-  const form = step.from[1];
-  return {
-    texts: [...(form ? [texts.t.evolution.onlyForm(form.replace(/-/g, ' '))] : []), ...describeWay(step.ways[0], texts)],
-    more: steps.length > 1 || step.ways.length > 1,
-  };
 }

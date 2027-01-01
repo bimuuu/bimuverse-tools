@@ -3,9 +3,8 @@ import biomeIds from "../../data/biome-ids.json";
 import { getGroupId, getGroupQuery } from "../../utils/biomeGroups";
 import { OpenBiomeContext, OpenBiomeGroupContext } from "../../utils/openItem";
 import { ChevronDown, ChevronRight, GitBranch, MapPin } from "lucide-react";
-import type { EvolutionNode, SpawnEntry, PokemonType } from "../../types";
+import type { SpawnEntry, PokemonType } from "../../types";
 import type { Translations } from "../../i18n/translations";
-import { hasEvolution } from "../../utils/evolution";
 import { getSpecialForms } from "../../utils/specialForms";
 import { getBiomeLook, getGroupLook } from "../biomes/biomeLooks";
 import { SpecialFormBadges } from "../forms/SpecialFormBadges";
@@ -19,8 +18,8 @@ const FIRST_BIOMES = 6;
 
 interface SpawnCardProps {
   entry: SpawnEntry;
-  evolutionChain: EvolutionNode | null;
-  onOpenEvolution: (root: EvolutionNode, currentName: string) => void;
+  canEvolve: boolean;
+  onOpenEvolution: (dexId: number) => void;
   onTypeClick: (type: PokemonType) => void;
   onOpenForms: (dexId: number) => void;
   onOpenDetail: (dexId: number) => void;
@@ -32,7 +31,7 @@ interface SpawnCardProps {
 
 export const SpawnCard: React.FC<SpawnCardProps> = ({
   entry,
-  evolutionChain,
+  canEvolve,
   onOpenEvolution,
   onTypeClick,
   onOpenForms,
@@ -46,7 +45,6 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
   const [allBiomes, setAllBiomes] = useState(false);
   const long = entry.biomes.length > FIRST_BIOMES + 1;
   const { dexId } = entry;
-  const canEvolve = hasEvolution(evolutionChain);
   const specialForms = getSpecialForms(entry.dexId);
 
   return (
@@ -114,10 +112,10 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
         </>
       }
       action={
-        canEvolve && evolutionChain ? (
+        canEvolve && dexId ? (
           <button
             type="button"
-            onClick={() => onOpenEvolution(evolutionChain, entry.name)}
+            onClick={() => onOpenEvolution(dexId)}
             className="relative z-10 min-h-10 sm:min-h-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-2.5 py-1 text-[12px] font-semibold text-emerald-300 transition-colors hover:border-emerald-500/50 hover:bg-emerald-500/15 hover:text-emerald-200 cursor-pointer"
           >
             <GitBranch className="h-3.5 w-3.5" />

@@ -2,7 +2,6 @@ import React, { useContext, useMemo, useState } from "react";
 import { RotateCcw } from 'lucide-react';
 import type {
   EvolutionDataset,
-  EvolutionNode,
   Language,
   SpawnEntry,
 } from "../types";
@@ -11,17 +10,15 @@ import { ALL_TYPES } from "../utils/typeEffectiveness";
 import { ALL_CATEGORIES } from "../utils/pokemonCategories";
 import { GENERATIONS } from "../utils/filterCounts";
 import { SPAWN_RARITIES, filterSpawns, type SpawnFilterValues } from "../utils/spawnFilters";
-import { getEvolutionChain } from "../utils/evolution";
+import { getEvolutionChain, hasEvolution } from "../utils/evolution";
 import { matchPokemon } from "../utils/searchName";
 import { HuntContext } from "../utils/openItem";
 import { HuntBar } from "../components/hunt/HuntBar";
 import { SpawnCard } from "../components/spawn/SpawnCard";
 import { SpawnFilters } from "../components/spawn/SpawnFilters";
 import { PokemonDetailModal } from "../components/pokemon/PokemonDetailModal";
-import { EvolutionModal } from "../components/EvolutionModal";
 import { useFilter } from "../utils/pageFilters";
 import { useShownCount } from "../utils/shownCount";
-import { BackToClose } from "../utils/pageHistory";
 import { FilterBar } from "../components/FilterParts";
 import { NoResults, SearchHints } from "../components/search/SearchHints";
 import { ClearButton } from "../components/ClearButton";
@@ -33,7 +30,6 @@ import { MoreButton } from "../components/MoreButton";
 interface SpawnLookupPageProps {
   spawns: SpawnEntry[];
   evolutionData: EvolutionDataset;
-  onJumpToPokemon: (name: string) => void;
   onOpenBuilds: (dexId: number, form?: string) => void;
   onOpenFood: (dexId: number, form?: string) => void;
   onOpenLegendary: (dexId: number) => void;
@@ -51,7 +47,6 @@ const PAGE_SIZE = 48;
 export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   spawns,
   evolutionData,
-  onJumpToPokemon,
   onOpenBuilds,
   onOpenFood,
   onOpenLegendary,
@@ -72,10 +67,6 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   const [selectedCategory, setSelectedCategory] = useFilter("spawns", "category", ALL_CATEGORIES);
   const [detailOnSpecial, setDetailOnSpecial] = useState(false);
   const [visibleCount, setVisibleCount] = useShownCount("spawns", PAGE_SIZE, [search, selectedRarity, selectedGen, selectedType, selectedCategory]);
-  const [evoModal, setEvoModal] = useState<{
-    root: EvolutionNode;
-    currentName: string;
-  } | null>(null);
 
   const chosen: SpawnFilterValues = { type: selectedType, category: selectedCategory, rarity: selectedRarity, gen: selectedGen };
   const setters = { type: onTypeChange, category: setSelectedCategory, rarity: setSelectedRarity, gen: setSelectedGen };
@@ -175,14 +166,8 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
               <SpawnCard
                 key={entry.id}
                 entry={entry}
-                evolutionChain={getEvolutionChain(
-                  evolutionData,
-                  entry.name,
-                  entry.dexId,
-                )}
-                onOpenEvolution={(root, currentName) =>
-                  setEvoModal({ root, currentName })
-                }
+                canEvolve={hasEvolution(getEvolutionChain(evolutionData, entry.name, entry.dexId))}
+                onOpenEvolution={onOpenEvolution}
                 onTypeClick={(type) => onTypeChange(type)}
                 onOpenForms={(dexId) => openDetail(dexId, true)}
                 onOpenDetail={(dexId) => openDetail(dexId, false)}
@@ -192,23 +177,6 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
               />
             ))}
           </div>
-
-          {evoModal && <BackToClose onClose={() => setEvoModal(null)} />}
-          {evoModal && (
-            <EvolutionModal
-              root={evoModal.root}
-              currentName={evoModal.currentName}
-              spawns={spawns}
-              onOpenEvolution={onOpenEvolution}
-              lang={lang}
-              onClose={() => setEvoModal(null)}
-              onSelectPokemon={(name) => {
-                setEvoModal(null);
-                onJumpToPokemon(name);
-              }}
-              t={t}
-            />
-          )}
 
           <MoreButton left={filtered.length - visibleCount} onClick={() => setVisibleCount((c) => c + PAGE_SIZE)} accent="emerald" className="mt-8" t={t} />
         </>

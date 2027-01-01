@@ -778,7 +778,6 @@ const App: React.FC = () => {
         <PageBoundary key={activeTab} t={t}>
         {activeTab === "spawns" ? (
           <SpawnLookupPage
-            onJumpToPokemon={handleJumpToPokemon}
             onOpenBuilds={handleBuildPokemon}
             onOpenFood={handleFindFood}
             onOpenShiny={handleFindShiny}

@@ -292,7 +292,6 @@ export interface Translations {
 
   // Evolution Chain
   viewEvolution: string;
-  evolutionTitle: string;
   noEvolution: string;
   noEvolutionShort: string;
   closeModal: string;
@@ -1618,8 +1617,6 @@ export interface Translations {
     or: string;
     orElse: string;
     orTrade: string;
-    otherWays: string;
-    onlyForm: (form: string) => string;
     level: (n: number) => string;
     useItem: (item: string) => string;
     tradeWith: (name: string) => string;
@@ -2126,7 +2123,6 @@ const th: Translations = {
   legendNeutral: "×1 ปกติ",
 
   viewEvolution: "ดูสายวิวัฒนาการ",
-  evolutionTitle: "สายวิวัฒนาการ",
   noEvolution: "ไม่วิวัฒนาการ",
   noEvolutionShort: "ไม่วิวัฒนาการ",
   closeModal: "ปิด",
@@ -3759,8 +3755,6 @@ const th: Translations = {
     or: " หรือ ",
     orElse: "หรือ",
     orTrade: "หรือแลกกับผู้เล่นอื่น",
-    otherWays: "มีวิธีหรือร่างอื่นด้วย",
-    onlyForm: (form) => `เฉพาะร่าง ${form}`,
     level: (n) => `Lv. ${n} ขึ้นไป`,
     useItem: (item) => `ใช้ ${item}`,
     tradeWith: (name) => `แลกกับ ${name}`,
@@ -4312,7 +4306,6 @@ const en: Translations = {
   legendNeutral: "×1 Normal",
 
   viewEvolution: "Evolution Chain",
-  evolutionTitle: "Evolution Chain",
   noEvolution: "Does not evolve",
   noEvolutionShort: "No Evolution",
   closeModal: "Close",
@@ -5931,8 +5924,6 @@ const en: Translations = {
     or: " or ",
     orElse: "or",
     orTrade: "Or trade it with another player",
-    otherWays: "Other ways or forms too",
-    onlyForm: (form) => `${form} only`,
     level: (n) => `Lv. ${n} or higher`,
     useItem: (item) => `Use ${item}`,
     tradeWith: (name) => `Trade for ${name}`,
