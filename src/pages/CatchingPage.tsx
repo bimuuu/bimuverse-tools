@@ -120,7 +120,7 @@ const Content: React.FC<CatchingPageProps & { pokemon: SpawnEntry; dexId: number
           onChange={(id) => onChange({ ...selection, form: id || undefined })}
           accent="red"
           className="mt-3"
-          typeColumns="grid-cols-3 md:grid-cols-6 lg:grid-cols-3"
+          typeColumns="grid-cols-2 min-[360px]:grid-cols-3 md:grid-cols-6 lg:grid-cols-3"
           t={t}
         />
         <SituationPicker selection={situation} onChange={onChange} conditions={possible} meal={data.meal} t={t} />

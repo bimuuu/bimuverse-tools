@@ -70,7 +70,7 @@ interface ChoiceProps<T extends string> {
   t: Translations;
 }
 
-const TYPE_COLUMNS = 'grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-9 xl:grid-cols-[repeat(18,minmax(0,1fr))]';
+const TYPE_COLUMNS = 'grid-cols-2 min-[360px]:grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-9 xl:grid-cols-[repeat(18,minmax(0,1fr))]';
 
 /** `narrow` is for a window, which does not get as wide as the page. */
 export const TypeFilter: React.FC<ChoiceProps<PokemonType> & { title?: string; narrow?: boolean }> = ({ value, onChange, counts, narrow, t, title = t.filterType }) => (
@@ -81,7 +81,7 @@ export const TypeFilter: React.FC<ChoiceProps<PokemonType> & { title?: string; n
       isOff={(type) => isDeadEnd(value, counts, type)}
       label={title}
       stacked={!narrow}
-      className={narrow ? 'grid-cols-3 md:grid-cols-6' : TYPE_COLUMNS}
+      className={narrow ? 'grid-cols-2 min-[360px]:grid-cols-3 md:grid-cols-6' : TYPE_COLUMNS}
       t={t}
     />
   </FilterGroup>

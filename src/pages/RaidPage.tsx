@@ -160,7 +160,7 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, journey, 
                   selected={type ? [type] : []}
                   onToggle={(x) => onChange({ ...selection, type: type === x ? undefined : x })}
                   label={r.crystal}
-                  className={`grid-cols-3 sm:grid-cols-6 lg:grid-cols-9 ${type ? 'max-sm:hidden' : ''}`}
+                  className={`grid-cols-2 min-[360px]:grid-cols-3 md:grid-cols-6 lg:grid-cols-9 ${type ? 'max-sm:hidden' : ''}`}
                   t={t}
                 />
               </div>
