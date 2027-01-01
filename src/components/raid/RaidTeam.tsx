@@ -3,12 +3,14 @@ import { Shield, ShieldAlert } from 'lucide-react';
 import type { PokemonType, RaidBoss, SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { evaluateMember } from '../../utils/evaluateMember';
+import { useLevelMovesOnly } from '../../utils/moveChoice';
 import { useBattleData, useBuilds, useTeamDetails } from '../../utils/pokemonDetails';
 import { getBossAbility, rankRaidTeam, type RaidAnswer } from '../../utils/raidTeam';
 import type { TeamMember } from '../../utils/team';
 import { BigSprite } from '../BigSprite';
 import { TYPE_LOOKS } from '../cardLooks';
 import { LoadError } from '../LoadError';
+import { MoveChoice } from '../MoveChoice';
 import { TypeBadge } from '../TypeBadge';
 
 interface RaidTeamProps {
@@ -42,10 +44,11 @@ export const RaidTeam: React.FC<RaidTeamProps> = ({ team, types, boss, level, by
   const details = useTeamDetails([...team.map((m) => m.dexId), ...(boss ? [boss.dexId] : [])]);
   const battle = useBattleData();
   const builds = useBuilds();
+  const levelMovesOnly = useLevelMovesOnly();
   const key = types.join();
   const answers = useMemo(() => {
     if (!battle.data || !builds.data) return null;
-    const data = { level, battle: battle.data, builds: builds.data };
+    const data = { level, levelMovesOnly, battle: battle.data, builds: builds.data };
     const members = [];
     for (const member of team) {
       const entry = byDex.get(member.dexId);
@@ -57,7 +60,7 @@ export const RaidTeam: React.FC<RaidTeamProps> = ({ team, types, boss, level, by
     const bossDetails = boss && details.found.get(boss.dexId);
     if (boss && !bossDetails) return null;
     return rankRaidTeam(members, { types: key.split(',') as PokemonType[], ability: bossDetails && getBossAbility(boss, bossDetails), moves: boss?.moves }, level, battle.data, builds.data);
-  }, [team, key, boss, level, byDex, details.found, battle.data, builds.data]);
+  }, [team, key, boss, level, levelMovesOnly, byDex, details.found, battle.data, builds.data]);
   const retry = () => {
     details.retry();
     [battle, builds].forEach((s) => s.failed && s.retry());
@@ -66,6 +69,7 @@ export const RaidTeam: React.FC<RaidTeamProps> = ({ team, types, boss, level, by
   return (
     <section className="mt-4 border-t border-slate-800 pt-4">
       <h3 className="text-base font-bold text-white">{t.counters.teamTitle}</h3>
+      <MoveChoice accent="rose" className="mb-3 mt-2 sm:max-w-xl" t={t} />
       {battle.failed || builds.failed || details.failed.size > 0 ? (
         <LoadError onRetry={retry} className="mt-2" t={t} />
       ) : !answers ? (
