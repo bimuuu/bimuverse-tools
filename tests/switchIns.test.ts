@@ -36,6 +36,14 @@ test('every trainer has the battle size of the modpack', () => {
   expect(sizes('hell-mode-triples')).toEqual([0, 0, 52]);
 });
 
+test('every trainer tells how many items can be used', () => {
+  for (const { id, itemUses, fullRestores } of Object.values(sets).flat()) {
+    expect([id, itemUses >= 1 && itemUses <= 7, fullRestores >= 1 && fullRestores <= itemUses]).toEqual([id, true, true]);
+  }
+  const uses = (id: string) => Object.values(sets).flat().find((x) => x.id === id)?.itemUses;
+  expect([uses('default-hoenn-rudi'), uses('hell-mode-kanto-brock')]).toEqual([1, 2]);
+});
+
 test('warns when the recommended move does nothing to the one likely to come in', () => {
   const { team, foes, plans } = plansFor(singles.find((t) => t.id === 'default-johto-valerio')!);
   const raichu = team.findIndex((m) => m.name === 'Raichu');

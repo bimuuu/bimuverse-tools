@@ -1078,6 +1078,10 @@ export interface TrainerEntry {
   order: number;
   role: TrainerRole;
   pasteUrl: string;
+  /** Items each side may use in the battle, the player too. */
+  itemUses: number;
+  /** How many of theirs they can use. They carry nothing else. */
+  fullRestores: number;
   team: TrainerPokemon[];
 }
 

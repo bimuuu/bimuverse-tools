@@ -197,6 +197,9 @@ export interface Translations {
   weakOf: (weak: number, total: number) => string;
   upToLevel: (level: number) => string;
   battleSize: (size: number) => string;
+  trainerHeals: (count: number) => string;
+  ownItemUses: (count: number) => string;
+  trainerHealsTip: string;
   teamOf: (name: string) => string;
   showTeamDetails: string;
   noHeldItem: string;

@@ -9,6 +9,7 @@ import { Choice } from '../Choices';
 import { MoveChoice } from '../MoveChoice';
 import { Panel } from '../Panel';
 import { TrainerEmblem } from '../trainer/TrainerEmblem';
+import { TrainerItems } from '../trainer/TrainerItems';
 import { WinButton } from '../trainer/WinButton';
 import { OpponentPicker } from './OpponentPicker';
 import { StepNumber } from './TeamBar';
@@ -58,6 +59,7 @@ export const OpponentPanel: React.FC<OpponentPanelProps> = ({ trainer, waiting, 
       ) : (
         <OpponentPicker trainer={trainer} waiting={waiting} next={next} journey={journey} onChange={onTrainer} onClear={() => onTrainer(undefined)} t={t} />
       )}
+      {trainer && <TrainerItems trainer={trainer} tip className="mt-2" t={t} />}
       {trainer && (
         <div className="mt-2 flex flex-col gap-2 sm:flex-row">
           {trainer.team.length > 0 && (

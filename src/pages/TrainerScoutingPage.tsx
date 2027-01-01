@@ -19,6 +19,7 @@ import { TeamReady } from "../components/trainer/TeamReady";
 import { TeamWeaknessSummary } from "../components/trainer/TeamWeaknessSummary";
 import { TrainerPokemonCard } from "../components/trainer/TrainerPokemonCard";
 import { TrainerBanner } from "../components/trainer/TrainerBanner";
+import { TrainerItems } from "../components/trainer/TrainerItems";
 import { TrainerTiles } from "../components/trainer/TrainerTiles";
 import { RegionModeBar } from "../components/trainer/RegionModeBar";
 import { TrainersLoading } from "../components/trainer/TrainersLoading";
@@ -228,6 +229,7 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
                   t={t}
                 />
               )}
+              <TrainerItems trainer={activeTrainer} t={t} />
               <TeamWeaknessSummary summary={weaknessSummary} teamSize={team.length} onTypeClick={onJumpToSpawnType} t={t} />
               {ownTeam.length > 0 && <TeamReady trainer={activeTrainer} team={ownTeam} spawns={spawns} t={t} />}
               <div className="flex flex-wrap items-center gap-2">
