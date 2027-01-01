@@ -49,6 +49,11 @@ test('the search knows every form there is, each by a name of its own', () => {
   expect(names.filter((name, i) => names.indexOf(name) !== i)).toEqual([]);
 });
 
+test('every form with a way to get it has a picture of its own', () => {
+  const all = Object.values(special as unknown as Record<string, { name: string; forms: { label: string; sprite?: string; item?: string; move?: string; kind: string }[] }>);
+  expect(all.flatMap(({ name, forms }) => forms.filter((f) => !f.sprite && (f.item || f.move || f.kind === 'gmax')).map((f) => `${name} ${f.label}`))).toEqual([]);
+});
+
 test('names of forms read as they are said', () => {
   expect(getFormName('Charizard', 'Mega X')).toBe('Mega Charizard X');
   expect(getFormName('Darmanitan', 'Galar-Zen')).toBe('Galarian Darmanitan (Zen)');
