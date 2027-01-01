@@ -22,7 +22,9 @@ export const FormChoices: React.FC<FormChoicesProps> = ({ evaluated, onChange, c
     ...details.forms.map((f) => ({ id: f.label ?? '', text: getFormText(f.label, t), types: f.types, sprite: f.sprite })),
     ...getTransforms(getSpecialForms(pokemon.dexId)).map((f) => ({ id: f.label, text: f.label, types: f.types ?? variant.types, sprite: f.sprite, needs: f.item ?? (f.move && t.requiresMove(f.move)) })),
   ];
-  return <FormPicker options={options} value={(transform ?? variant).label ?? ''} onChange={(id) => onChange(id || undefined)} accent="teal" picture={pokemon.sprite} title={t.builds.form} className={className} t={t} />;
+  const value = (transform ?? variant).label ?? '';
+  // A new form drops the chosen set, so pressing the same one again must do nothing.
+  return <FormPicker options={options} value={value} onChange={(id) => id !== value && onChange(id || undefined)} accent="teal" picture={pokemon.sprite} title={t.builds.form} className={className} t={t} />;
 };
 
 /** Name of the final evolution a set was made for; ids of regional forms end with the region. */
@@ -45,7 +47,7 @@ export const SetButtons: React.FC<SetButtonsProps> = ({ options, current, onChan
   return (
     <div role="group" aria-label={t.builds.setLabel} className="mb-3 flex flex-wrap gap-2">
       {options.map((o) => (
-        <Choice key={o.index} active={o === current} accent="teal" onClick={() => onChange(o)} className="px-3 py-1.5 text-left">
+        <Choice key={o.index} active={o === current} accent="teal" onClick={() => o !== current && onChange(o)} className="px-3 py-1.5 text-left">
           {o.build.role ? t.builds.roles[o.build.role] ?? o.build.role : t.builds.customRole}
           {severalFinals && o.build.borrowedFrom && <span className="font-normal"> · {getFinalName(spawns, o.build.borrowedFrom)}</span>}
           {wins && <span className="ml-1.5 text-xs font-normal">({t.builds.winsShort(o.wins, o.matchups.length)})</span>}

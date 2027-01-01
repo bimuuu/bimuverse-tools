@@ -20,7 +20,7 @@ import { TYPE_LOOKS } from '../components/cardLooks';
 import { TypeBadge } from '../components/TypeBadge';
 import type { Build, Matchup } from '../utils/buildAdvisor';
 import { useBattleData, useBuilds, useTeamDetails } from '../utils/pokemonDetails';
-import { evaluateMember, getUsualLevel, type Evaluated } from '../utils/evaluateMember';
+import { evaluateMember, getUsualLevel, toKeptSet, type Evaluated } from '../utils/evaluateMember';
 import { formatDelta, getFoes, type Foe } from '../utils/battleForms';
 import { getSpecialForms, getTransforms } from '../utils/specialForms';
 import { hasLegendaryGuide } from '../utils/legendary';
@@ -158,7 +158,8 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
   /** Changes the open slot's Pokémon, or adds one when none is open. */
   const pick = (dexId: number) => {
     setLooking(false);
-    if (shown && !guest && memberIndex !== null) replaceAt(memberIndex, { dexId });
+    if (shown && !guest && shown.dexId === dexId) showResult();
+    else if (shown && !guest && memberIndex !== null) replaceAt(memberIndex, { dexId });
     else {
       const member = { dexId };
       const next = placeMember(selection, member);
@@ -351,7 +352,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
             onOpenTraining={onOpenTraining}
             onOpenUpgrade={onOpenUpgrade}
             onFormChange={(form) => updateShown({ form, set: undefined })}
-            onSetChange={(set) => updateShown({ set })}
+            onSetChange={(set) => updateShown({ set: toKeptSet(evaluated[memberIndex]!.options, set) })}
             level={level}
             trainer={trainer}
             foes={foes}

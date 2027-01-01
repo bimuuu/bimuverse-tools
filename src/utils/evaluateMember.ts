@@ -20,6 +20,9 @@ export interface Evaluated {
   chosen: BuildOption | undefined;
 }
 
+/** What a member keeps for a pressed set. The best one is the same as none chosen, so going back to it leaves nothing to save. */
+export const toKeptSet = (options: Pick<BuildOption, 'index'>[], index: number): number | undefined => (index === options[0]?.index ? undefined : index);
+
 interface Situation {
   level: number;
   levelMovesOnly?: boolean;

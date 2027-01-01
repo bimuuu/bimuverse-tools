@@ -75,7 +75,10 @@ export const MatchupList: React.FC<MatchupListProps> = ({
   const unhandled = senders ? matchups.filter((m) => m.verdict === 'avoid').map((m) => m.foe.mon.species) : [];
 
   const formIndex = ({ mon, form }: Foe) => (form ? mon.forms!.indexOf(form) : NORMAL_FORM);
-  const setForms = (pick: (foe: Foe) => number) => onFoeForms(foes.map((f) => (f.mon.forms ? pick(f) : undefined)));
+  /** Other forms drop the chosen sets, so the same ones again change nothing. */
+  const setForms = (pick: (foe: Foe) => number) => {
+    if (foes.some((f) => f.mon.forms && pick(f) !== formIndex(f))) onFoeForms(foes.map((f) => (f.mon.forms ? pick(f) : undefined)));
+  };
   const withForms = foes.filter((f) => f.mon.forms?.length);
   const allNormal = withForms.every((f) => !f.form);
   const allSpecial = withForms.every((f) => f.form);
