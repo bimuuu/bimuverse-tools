@@ -62,7 +62,7 @@ export const MovesPage = lazyPage('moves', () => import('./MovesPage').then((m) 
 export const AbilitiesPage = lazyPage('abilities', () => import('./AbilitiesPage').then((m) => m.AbilitiesPage), loadSpawns);
 export const HeldItemsPage = lazyPage('held', () => import('./HeldItemsPage').then((m) => m.HeldItemsPage), loadSpawns);
 export const TrainingPage = lazyPage('training', () => import('./TrainingPage').then((m) => m.TrainingPage), loadSpawns);
-export const TrainerScoutingPage = lazyPage('trainers', () => import('./TrainerScoutingPage').then((m) => m.TrainerScoutingPage), () => merge(loadTrainers(), loadEvolutions()));
+export const TrainerScoutingPage = lazyPage('trainers', () => import('./TrainerScoutingPage').then((m) => m.TrainerScoutingPage), () => merge(merge(loadSpawns(), loadTrainers()), loadEvolutions()));
 export const RaidPage = lazyPage('raid', () => import('./RaidPage').then((m) => m.RaidPage), loadSpawns);
 export const TypeChartPage = lazyPage('type-chart', () => import('./TypeChartPage').then((m) => m.TypeChartPage), loadSpawns);
 export const DropsPage = lazyPage('drops', () => import('./DropsPage').then((m) => m.DropsPage), loadSpawns);

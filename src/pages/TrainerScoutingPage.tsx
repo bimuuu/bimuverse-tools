@@ -5,6 +5,7 @@ import type {
   Language,
   PokemonType,
   Region,
+  SpawnEntry,
   TrainerEntry,
   TrainerMode,
   TrainersDataset,
@@ -14,18 +15,23 @@ import { getTeamWeaknessSummary } from "../utils/typeEffectiveness";
 import { getEvolutionChain } from "../utils/evolution";
 import { applyForm } from "../utils/battleForms";
 import { OpenCountersContext } from "../utils/openItem";
+import { TeamReady } from "../components/trainer/TeamReady";
 import { TeamWeaknessSummary } from "../components/trainer/TeamWeaknessSummary";
 import { TrainerPokemonCard } from "../components/trainer/TrainerPokemonCard";
 import { TrainerBanner } from "../components/trainer/TrainerBanner";
 import { TrainerTiles } from "../components/trainer/TrainerTiles";
 import { RegionModeBar } from "../components/trainer/RegionModeBar";
 import { getTrainerLook } from "../components/trainer/trainerLooks";
+import type { TeamMember } from "../utils/team";
 import { getTopLevel, getTrainers } from "../utils/trainers";
 import { PageHeader } from "../components/PageHeader";
 import { Panel } from "../components/Panel";
 import { EmptyBox } from "../components/EmptyBox";
 
 interface TrainerScoutingPageProps {
+  spawns: SpawnEntry[];
+  /** The visitor's own team. */
+  team: TeamMember[];
   trainersData: TrainersDataset;
   evolutionData: EvolutionDataset;
   selectedTrainerId: string;
@@ -50,6 +56,8 @@ function findTrainer(
 }
 
 export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
+  spawns,
+  team: ownTeam,
   trainersData,
   evolutionData,
   selectedTrainerId,
@@ -177,6 +185,7 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
             />
             <div className="flex flex-col gap-4 p-3 sm:p-4">
               <TeamWeaknessSummary summary={weaknessSummary} teamSize={team.length} onTypeClick={onJumpToSpawnType} t={t} />
+              {ownTeam.length > 0 && <TeamReady trainer={activeTrainer} team={ownTeam} spawns={spawns} t={t} />}
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"

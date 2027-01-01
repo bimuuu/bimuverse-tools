@@ -1,5 +1,5 @@
-import React from 'react';
-import { GitBranch, ShieldCheck } from 'lucide-react';
+import React, { useState } from 'react';
+import { ChevronDown, GitBranch, ShieldCheck } from 'lucide-react';
 import type { EvolutionNode, Language, PokemonType, TrainerPokemon, ZMoveOption } from '../../types';
 import { BigSprite } from '../BigSprite';
 import { TYPE_LOOKS } from '../cardLooks';
@@ -47,6 +47,23 @@ import { getCompactEvolutionPath, hasEvolution, toSpeciesSlug } from '../../util
 import { TypeBadge } from '../TypeBadge';
 import { BattleTermTooltip } from './BattleTermTooltip';
 import { FormSwitcher } from './FormSwitcher';
+
+/** A type it is weak to. Four times as weak stands out. */
+const WeakTo: React.FC<{ type: PokemonType; quad: boolean; onClick: (type: PokemonType) => void; t: Translations }> = ({ type, quad, onClick, t }) => {
+  const { icon: Icon, tile, mark } = TYPE_LOOKS[type];
+  return (
+    <button
+      type="button"
+      onClick={() => onClick(type)}
+      title={t.clickTypeHint}
+      className={`inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-bold cursor-pointer hover:brightness-125 sm:min-h-9 ${quad ? `text-slate-950 ${tile}` : 'bg-slate-800 text-slate-100'}`}
+    >
+      <Icon aria-hidden className={`h-4 w-4 shrink-0 ${quad ? '' : mark}`} />
+      {t.typeNames[type]}
+      {quad && <span className="rounded bg-slate-950 px-1 text-xs font-extrabold text-white">×4</span>}
+    </button>
+  );
+};
 
 interface TrainerPokemonCardProps {
   mon: TrainerPokemon;
@@ -96,6 +113,8 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
   lang,
   t,
 }) => {
+  /** Phones show what beats it first; wide screens always show everything. */
+  const [open, setOpen] = useState(false);
   const forms = baseMon.forms ?? [];
   const activeForm = forms[selectedForm];
   const mon = applyForm(baseMon, activeForm);
@@ -169,21 +188,35 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
         </div>
         <div className="flex flex-wrap gap-1.5">
           {weaknesses.map((w) => (
-            <TypeBadge key={w.type} type={w.type} label={t.typeNames[w.type]} multiplier={w.multiplier === 4 ? 4 : undefined} onClick={onWeaknessTypeClick} title={t.clickTypeHint} />
+            <WeakTo key={w.type} type={w.type} quad={w.multiplier === 4} onClick={onWeaknessTypeClick} t={t} />
           ))}
           {weaknesses.length === 0 && '—'}
         </div>
       </div>
 
-      <div className="px-3">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-label={`${mon.species}: ${t.cardMore}`}
+        onClick={() => setOpen(!open)}
+        className="mx-3 flex min-h-11 items-center justify-between gap-2 rounded-xl border border-slate-700 px-3 text-left text-sm font-bold text-slate-100 cursor-pointer md:hidden"
+      >
+        {t.cardMore}
+        <ChevronDown aria-hidden className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${open ? 'rotate-180' : ''}`} />
+      </button>
+
+      <div className={`px-3 md:block ${open ? '' : 'hidden'}`}>
         <h5 className="mb-1.5 text-xs font-bold text-slate-300">{t.movesLabel}</h5>
         <div className="grid grid-cols-2 gap-1.5">
           {mon.moves.map((move, idx) => {
             const moveType = getMoveType(move);
+            const { icon: TypeIcon, tile } = TYPE_LOOKS[moveType ?? 'normal'];
             return (
               <BattleTermTooltip key={`${move}-${idx}`} kind="move" name={move} lang={lang} align={idx % 2 === 1 ? 'right' : 'left'}>
-                <div className="flex min-h-9 items-center gap-2 rounded-lg bg-slate-800/80 px-2 py-1 text-xs font-semibold text-slate-100 transition-colors hover:bg-slate-700">
-                  <span className={`h-3 w-3 shrink-0 rounded-full ${moveType ? TYPE_DOT_COLORS[moveType] : 'bg-slate-600'}`} aria-hidden="true" />
+                <div className="flex min-h-10 items-center gap-1.5 rounded-lg bg-slate-800/80 px-1.5 py-1 text-[13px] font-semibold text-slate-100 transition-colors hover:bg-slate-700">
+                  <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-slate-950 ${tile}`}>
+                    {moveType && <TypeIcon aria-label={t.typeNames[moveType]} className="h-4 w-4" />}
+                  </span>
                   <span className="min-w-0 break-words leading-tight">{formatBattleTermName('move', move)}</span>
                 </div>
               </BattleTermTooltip>
@@ -192,7 +225,7 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-1.5 px-3">
+      <div className={`grid-cols-2 gap-1.5 px-3 md:grid ${open ? 'grid' : 'hidden'}`}>
         <div className="min-w-0">
           <h5 className="mb-1.5 text-xs font-bold text-slate-300">{t.itemLabel}</h5>
           {mon.item ? (

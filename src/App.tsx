@@ -1088,6 +1088,7 @@ const App: React.FC = () => {
           />
         ) : activeTab === "trainers" ? (
           <TrainerScoutingPage
+            team={builds.shared ? loadTeam() : builds.team}
             selectedTrainerId={trainerId}
             onSelectTrainer={setTrainerId}
             onJumpToSpawnType={handleJumpToSpawnType}

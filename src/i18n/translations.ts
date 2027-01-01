@@ -181,6 +181,12 @@ export interface Translations {
   selectTrainer: string;
   teamWeaknessTitle: string;
   teamWeaknessHint: string;
+  teamReadyTitle: string;
+  teamReadyCount: (good: number, total: number) => string;
+  teamReadyHint: (level: number, forms: boolean) => string;
+  teamReadyNobody: string;
+  teamReadyFind: string;
+  cardMore: string;
   weakToLabel: string;
   clickTypeHint: string;
   itemLabel: string;
@@ -2022,6 +2028,12 @@ const th: Translations = {
   selectTrainer: "เลือกเทรนเนอร์",
   teamWeaknessTitle: "ธาตุที่ควรพาไปสู้",
   teamWeaknessHint: "กดธาตุเพื่อหาโปเกม่อนธาตุนั้น",
+  teamReadyTitle: "ทีมคุณพร้อมแค่ไหน",
+  teamReadyCount: (good, total) => `ได้เปรียบ ${good} จาก ${total} ตัว`,
+  teamReadyHint: (level, forms) => `คิดจากเซ็ตของคุณที่ Lv. ${level}${forms ? " และร่างพิเศษที่เทรนเนอร์ใช้" : ""} กดเพื่อดูวิธีเอาชนะ`,
+  teamReadyNobody: "ในทีมยังไม่มีใครสู้ได้ดี",
+  teamReadyFind: "หาตัวที่เหมาะ",
+  cardMore: "ท่า ไอเทม อบิลิตี้",
   weakToLabel: "แพ้ทาง",
   clickTypeHint: "คลิกเพื่อค้นหาในหน้าจุดเกิด",
   itemLabel: "ไอเทม",
@@ -4227,6 +4239,12 @@ const en: Translations = {
   selectTrainer: "Select Trainer",
   teamWeaknessTitle: "Types to bring",
   teamWeaknessHint: "Pick a type to find Pokémon of it",
+  teamReadyTitle: "Is your team ready?",
+  teamReadyCount: (good, total) => `Favoured against ${good} of ${total}`,
+  teamReadyHint: (level, forms) => `With your sets at Lv. ${level}${forms ? ", against the special forms this trainer uses" : ""}. Press one to see how to beat it`,
+  teamReadyNobody: "No one in your team does well here",
+  teamReadyFind: "Find one that does",
+  cardMore: "Moves, item, ability",
   weakToLabel: "Weak to",
   clickTypeHint: "Click to find in Spawn Lookup",
   itemLabel: "Held Item",
