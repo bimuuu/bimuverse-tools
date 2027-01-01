@@ -1,7 +1,8 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, MapPinOff, PartyPopper, Users, X } from 'lucide-react';
 import type { Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
+import { setCaught } from '../utils/caught';
 import { addWishes, getPlan, getPrey, getRegionalForms, HUNT_SIZE, loadHunt, wishKey, type HuntSelection, type HuntSpot, type HuntWish, type Prey } from '../utils/hunt';
 import { hasLegendaryGuide } from '../utils/legendary';
 import { getHuntLink } from '../utils/shareLink';
@@ -105,7 +106,16 @@ export const HuntPage: React.FC<HuntPageProps> = ({ spawns, selection, onChange,
     if (!list.some((w) => w.dexId === dexId && !w.form)) change({ list: [...list, { dexId }] });
   };
   const remove = (key: string) => change({ list: list.filter((w) => wishKey(w) !== key), got: got.filter((k) => k !== key) });
-  const toggleCaught = (key: string) => change({ got: got.includes(key) ? got.filter((k) => k !== key) : [...got, key] });
+  /** What a tick here added to the Pokédex, to take back with it. */
+  const addedToDex = useRef(new Map<string, number[]>());
+  const toggleCaught = (key: string) => {
+    const on = !got.includes(key);
+    change({ got: on ? [...got, key] : got.filter((k) => k !== key) });
+    // The plan may have sent the player after an earlier stage: that is the one they have now.
+    const dexId = prey.get(key)?.dexId ?? list.find((w) => wishKey(w) === key)!.dexId;
+    if (on) addedToDex.current.set(key, setCaught([dexId], true));
+    else setCaught(addedToDex.current.get(key) ?? [], false);
+  };
   const toggleSkip = (id: string) => change({ skip: skip.includes(id) ? skip.filter((x) => x !== id) : [...skip, id] });
 
   const forms = added && food.data && evolution.data ? getRegionalForms(food.data, evolution.data, added.dexId) : [];

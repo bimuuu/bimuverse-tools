@@ -4,6 +4,7 @@ import type { Translations } from '../i18n/translations';
 /** Page names as in the menus. */
 export const getPageLabels = (t: Translations): Record<PageTab, string> => ({
   spawns: t.navSpawns,
+  dex: t.navDex,
   hunt: t.navHunt,
   forms: t.navForms,
   powers: t.navPowers,

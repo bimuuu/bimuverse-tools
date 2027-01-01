@@ -1,4 +1,5 @@
 import { parseBasket, readBasket, saveBasket, type Basket } from './basket';
+import { decodeCaught, encodeCaught, joinCaught, readCaught, saveCaught } from './caught';
 import { joinHunts, parseHunt, writeHunt, type HuntSelection } from './hunt';
 import { parseJourney, type JourneySelection } from './journey';
 import { newPlanId, parsePlans, PLANS_SIZE, readPlans, savePlans, type BattlePlan } from './plans';
@@ -18,9 +19,11 @@ export interface Backup extends AppProgress {
   stars: readonly Star[];
   steps: StartStep[];
   basket: Basket;
+  /** Numbers of the Pokémon ticked in the Pokédex. */
+  caught: readonly number[];
 }
 
-export const readBackup = (app: AppProgress): Backup => ({ ...app, plans: readPlans(), stars: readStars(), steps: readSteps(), basket: readBasket() });
+export const readBackup = (app: AppProgress): Backup => ({ ...app, plans: readPlans(), stars: readStars(), steps: readSteps(), basket: readBasket(), caught: readCaught() });
 
 /** Nothing but the mode, which is a setting. */
 export const emptyBackup = ({ journey }: AppProgress): Backup => ({
@@ -29,22 +32,24 @@ export const emptyBackup = ({ journey }: AppProgress): Backup => ({
   team: [],
   steps: [],
   basket: [],
+  caught: [],
   hunt: { list: [], got: [], skip: [] },
   journey: { region: 'kanto', mode: journey.mode, beaten: {} },
 });
 
 /** Leaves what the app holds to the app. */
-export function saveBackup({ plans, stars, steps, basket }: Backup): void {
+export function saveBackup({ plans, stars, steps, basket, caught }: Backup): void {
   savePlans(plans);
   saveStars(stars);
   saveSteps(steps);
   saveBasket(basket);
+  saveCaught(caught);
 }
 
 export const countBeatenTrainers = ({ beaten }: JourneySelection) => Object.values(beaten).reduce((sum, n) => sum + n, 0);
 
-export const isEmptyBackup = ({ plans, stars, team, journey, steps, hunt, basket }: Backup): boolean =>
-  ![plans, stars, team, steps, hunt.list, basket].some((list) => list.length) && !countBeatenTrainers(journey);
+export const isEmptyBackup = ({ plans, stars, team, journey, steps, hunt, basket, caught }: Backup): boolean =>
+  ![plans, stars, team, steps, hunt.list, basket, caught].some((list) => list.length) && !countBeatenTrainers(journey);
 
 /** Keeps all that is `here` and adds what is `there`. Also how many did not fit. */
 export function joinBackups(here: Backup, there: Backup): { joined: Backup; left: number } {
@@ -74,6 +79,7 @@ export function joinBackups(here: Backup, there: Backup): { joined: Backup; left
       steps: START_STEPS.filter((step) => here.steps.includes(step) || there.steps.includes(step)),
       hunt,
       basket: [...counts],
+      caught: joinCaught(here.caught, there.caught),
     },
     left: Math.max(0, plans.length - PLANS_SIZE) + Math.max(0, stars.length - STARS_SIZE) + (wishes - hunt.list.length),
   };
@@ -90,10 +96,10 @@ const LONGEST = 100_000;
 const pipe = (bytes: BlobPart, stream: CompressionStream | DecompressionStream) => new Response(new Blob([bytes]).stream().pipeThrough(stream));
 
 /** The data is behind a "#", which browsers do not send to the server. */
-export async function getBackupLink({ team, hunt, ...rest }: Backup): Promise<string> {
+export async function getBackupLink({ team, hunt, caught, ...rest }: Backup): Promise<string> {
   const params = new URLSearchParams();
   writeHunt(params, hunt);
-  const json = JSON.stringify({ ...rest, team: encodeTeam(team), hunt: params.toString() });
+  const json = JSON.stringify({ ...rest, team: encodeTeam(team), hunt: params.toString(), caught: encodeCaught(caught) });
   const bytes = new Uint8Array(await pipe(json, new CompressionStream('deflate')).arrayBuffer());
   const text = btoa(Array.from(bytes, (b) => String.fromCharCode(b)).join(''))
     .replace(/\+/g, '-')
@@ -118,6 +124,7 @@ export async function parseBackup(text: string): Promise<Backup | 'none' | 'cut'
       stars: parseStars(saved.stars),
       steps: parseSteps(saved.steps),
       basket: parseBasket(saved.basket),
+      caught: decodeCaught(saved.caught),
       journey: parseJourney(saved.journey),
       team: decodeTeam(String(saved.team ?? '')),
       hunt: parseHunt(new URLSearchParams(String(saved.hunt ?? ''))),

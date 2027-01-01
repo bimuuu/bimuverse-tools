@@ -40,6 +40,7 @@ interface PlansPageProps {
   onOpenJourney: (region: Region) => void;
   onOpenSteps: () => void;
   onOpenHunt: () => void;
+  onOpenDex: () => void;
   onOpenBasket: () => void;
   /** A starred Pokémon. */
   onOpenPokemon: (entry: SpawnEntry) => void;
@@ -63,7 +64,7 @@ const MAIN = `${BUTTON} bg-violet-300 font-extrabold text-slate-950 hover:bg-vio
 const PLAIN = `${BUTTON} border border-slate-600 bg-slate-800 font-semibold text-white hover:border-violet-300`;
 
 /** Everything of this player in one place: what is under way, the teams kept for each fight, the stars, and the settings. */
-export const PlansPage: React.FC<PlansPageProps> = ({ spawns, builds, journey, hunt, onOpenPlan, onOpenBuilds, onOpenJourney, onOpenSteps, onOpenHunt, onOpenBasket, onOpenPokemon, onBuildPokemon, onOpenSpawns, onOpenItems, onRestore, onMode, onLangChange, onOpenPage, lang, t }) => {
+export const PlansPage: React.FC<PlansPageProps> = ({ spawns, builds, journey, hunt, onOpenPlan, onOpenBuilds, onOpenJourney, onOpenSteps, onOpenHunt, onOpenDex, onOpenBasket, onOpenPokemon, onBuildPokemon, onOpenSpawns, onOpenItems, onRestore, onMode, onLangChange, onOpenPage, lang, t }) => {
   const p = t.plans;
   const openCounters = useContext(OpenCountersContext);
   const plans = usePlans();
@@ -166,7 +167,7 @@ export const PlansPage: React.FC<PlansPageProps> = ({ spawns, builds, journey, h
         })}
 
       <h2 className="mb-3 text-lg font-extrabold text-white">{p.ongoing}</h2>
-      <OngoingCards journey={journey} hunt={hunt} team={builds.team} spriteOf={spriteOf} onOpenJourney={onOpenJourney} onOpenSteps={onOpenSteps} onOpenBuilds={onOpenBuilds} onOpenHunt={onOpenHunt} onOpenBasket={onOpenBasket} t={t} />
+      <OngoingCards journey={journey} hunt={hunt} team={builds.team} spriteOf={spriteOf} onOpenJourney={onOpenJourney} onOpenSteps={onOpenSteps} onOpenBuilds={onOpenBuilds} onOpenHunt={onOpenHunt} onOpenDex={onOpenDex} onOpenBasket={onOpenBasket} t={t} />
       <RecentPages onOpen={onOpenPage} t={t} />
 
       <div className="mb-4 mt-8">

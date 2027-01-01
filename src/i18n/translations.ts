@@ -69,6 +69,7 @@ export interface Translations {
   navUpgrade: string;
   navPowers: string;
   navBasics: string;
+  navDex: string;
   navHunt: string;
   navCatching: string;
   navRide: string;
@@ -950,6 +951,10 @@ export interface Translations {
     huntLeft: (n: number) => string;
     huntDone: string;
     huntCount: (got: number, all: number) => string;
+    noDex: string;
+    noDexHint: string;
+    dexCount: (n: number) => string;
+    dexLeft: (n: number) => string;
     noBasket: string;
     noBasketHint: string;
     basketKinds: (n: number) => string;
@@ -1373,6 +1378,36 @@ export interface Translations {
     gacha: string;
     placeOf: (name: string, biomes: string) => string;
     notes: string;
+  };
+  /** The player's own Pokédex. */
+  dex: {
+    title: string;
+    subtitle: string;
+    /** For a backup. */
+    count: string;
+    /** After the number of those caught. */
+    ofAll: (all: number) => string;
+    regions: string;
+    show: string;
+    views: Record<"all" | "missing" | "evolve" | "caught", string>;
+    sort: string;
+    sorts: Record<"number" | "easy", string>;
+    caught: string;
+    from: (name: string) => string;
+    ticked: (name: string) => string;
+    unticked: (name: string) => string;
+    tickedMany: (n: number) => string;
+    untickedMany: (n: number) => string;
+    tickLine: (names: string, more: number) => string;
+    tickAll: (n: number) => string;
+    untickAll: (n: number) => string;
+    huntFirst: (n: number) => string;
+    complete: string;
+    noneCaught: string;
+    noneCaughtHint: string;
+    noneReady: string;
+    noneReadyHint: string;
+    notes: string[];
   };
   hunt: {
     copyLink: string;

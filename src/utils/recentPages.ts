@@ -4,7 +4,7 @@ import { createSavedList } from './savedList';
 
 export const RECENT_PAGES = 4;
 /** These have a card of their own on the My page. */
-const ON_CARDS: PageTab[] = ['journey', 'builds', 'hunt'];
+const ON_CARDS: PageTab[] = ['journey', 'builds', 'hunt', 'dex'];
 
 const isPage = (x: unknown): x is PageTab => !ON_CARDS.includes(x as PageTab) && MENU.some(({ pages }) => pages.some(({ id }) => id === x));
 const recent = createSavedList('bimuverse-pages', isPage, RECENT_PAGES);

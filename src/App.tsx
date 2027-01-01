@@ -19,6 +19,7 @@ import type { DropsSelection } from "./pages/DropsPage";
 import { PageBoundary } from "./components/PageBoundary";
 import {
   SpawnLookupPage,
+  DexPage,
   HuntPage,
   SpecialFormsPage,
   PowersPage,
@@ -108,7 +109,7 @@ import {
 const loadSearch = () => import("./components/search/SearchDialog");
 const SearchDialog = lazy(() => loadSearch().then((m) => ({ default: m.SearchDialog })));
 
-const TABS: PageTab[] = ["spawns", "hunt", "forms", "powers", "legendary", "shiny", "breeding", "evolution", "upgrade", "catching", "fishing", "ride", "fossils", "start", "journey", "builds", "plans", "counters", "moves", "abilities", "held", "training", "trainers", "raid", "type-chart", "basics", "drops", "food", "items", "biomes", "places", "berries", "money", "help", "about"];
+const TABS: PageTab[] = ["spawns", "dex", "hunt", "forms", "powers", "legendary", "shiny", "breeding", "evolution", "upgrade", "catching", "fishing", "ride", "fossils", "start", "journey", "builds", "plans", "counters", "moves", "abilities", "held", "training", "trainers", "raid", "type-chart", "basics", "drops", "food", "items", "biomes", "places", "berries", "money", "help", "about"];
 
 const readTab = (params: URLSearchParams): PageTab =>
   TABS.find((tab) => tab === params.get("tab")) ?? "spawns";
@@ -221,6 +222,8 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
 
   // Pokémon whose details are open on the spawn page
   const [spawnDetailId, setSpawnDetailId] = useState(() => readDex(initial, "spawns"));
+  // The same on the Pokédex page
+  const [dexDetailId, setDexDetailId] = useState(() => readDex(initial, "dex"));
 
   const [builds, setBuilds] = useState<BuildsSelection>(() =>
     readSelection(initial),
@@ -303,6 +306,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
         setActiveTab(tab);
         setFilters((all) => ({ ...all, [tab]: readFilters(tab, params) }));
         if (tab === "spawns") setSpawnDetailId(readDex(params, tab));
+        if (tab === "dex") setDexDetailId(readDex(params, tab));
         if (tab === "forms") setFormsDexId(readDex(params, tab));
         if (tab === "legendary") setLegendaryId(readDex(params, tab));
         if (tab === "shiny") setShinyId(readDex(params, tab));
@@ -340,6 +344,9 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
     writeFilters(activeTab, params, filters);
     if (activeTab === "spawns" && spawnDetailId) {
       params.set("pokemon", String(spawnDetailId));
+    }
+    if (activeTab === "dex" && dexDetailId) {
+      params.set("pokemon", String(dexDetailId));
     }
     if (activeTab === "forms" && formsDexId) {
       params.set("pokemon", String(formsDexId));
@@ -425,7 +432,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
       params.set("trainer", trainerId);
     }
     syncAddress(`${window.location.pathname}?${params.toString()}`);
-  }, [activeTab, filters, spawnDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, fishing, rideId, fossilId, starterId, journey, raid, builds, hunt, drops, food, itemId, placeId, biomeId, berryId, moveId, abilityId, heldId, money, training, trainerId]);
+  }, [activeTab, filters, spawnDetailId, dexDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, fishing, rideId, fossilId, starterId, journey, raid, builds, hunt, drops, food, itemId, placeId, biomeId, berryId, moveId, abilityId, heldId, money, training, trainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setFilters((all) => ({ ...all, spawns: { type } }));
@@ -450,6 +457,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
   // Closes the details, which would be open again on the way back.
   const closeDetails = () => {
     setSpawnDetailId(null);
+    setDexDetailId(null);
     setFormsDexId(null);
     setLegendaryId(null);
     setRideId(null);
@@ -845,6 +853,18 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
             lang={lang}
             t={t}
           />
+        ) : activeTab === "dex" ? (
+          <DexPage
+            detailDexId={dexDetailId}
+            onDetailChange={setDexDetailId}
+            onOpenBuilds={handleBuildPokemon}
+            onOpenFood={handleFindFood}
+            onOpenShiny={handleFindShiny}
+            onOpenLegendary={handleOpenLegendary}
+            onOpenEvolution={handleOpenEvolution}
+            lang={lang}
+            t={t}
+          />
         ) : activeTab === "hunt" ? (
           <HuntPage
             selection={hunt}
@@ -1188,6 +1208,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
             onOpenJourney={handleOpenJourney}
             onOpenSteps={() => handleOpenStart("steps")}
             onOpenHunt={() => handleOpenHunt()}
+            onOpenDex={() => handleOpenPage("dex")}
             onOpenBasket={() => {
               setMoney({ calc: "buy" });
               handleOpenPage("money");

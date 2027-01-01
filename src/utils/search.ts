@@ -9,6 +9,7 @@ const HAS = { builds: 1, evolution: 2, drops: 4, legendary: 8, fishing: 16, ride
 /** Other words for what a page is about. They work in both languages, whichever is shown. */
 const KEYWORDS: Record<PageTab, string[]> = {
   spawns: ['spawn', 'spawns', 'pokedex', 'dex', 'pokemon', 'location', 'where', 'stats', 'คลัง', 'โปเกม่อน', 'โปเกมอน', 'เกิดที่ไหน', 'ที่เกิด', 'ค่าพลัง', 'หาโปเกม่อน'],
+  dex: ['my pokedex', 'pokedex', 'dex', 'caught', 'tracker', 'checklist', 'collection', 'living dex', 'complete pokedex', 'missing pokemon', 'progress', 'สมุดโปเกม่อน', 'สมุดโปเกมอน', 'สมุด', 'โปเกเดกซ์', 'โปเกเด็กซ์', 'จับแล้ว', 'ยังไม่จับ', 'ยังขาด', 'สะสม', 'จับครบ'],
   hunt: ['hunt', 'hunt plan', 'plan', 'planner', 'route', 'trip', 'team location', 'catch team', 'แผนล่า', 'แผน', 'วางแผน', 'ล่า', 'ไปจับที่ไหน', 'จับหลายตัว'],
   forms: ['forms', 'mega', 'mega evolution', 'gigantamax', 'gmax', 'dynamax', 'primal', 'z-move', 'z move', 'ร่างพิเศษ', 'เมก้า', 'ไดแมกซ์'],
   powers: ['how to mega', 'how to mega evolve', 'use mega', 'mega bracelet', 'keystone', 'mega stone', 'how to dynamax', 'how to gigantamax', 'dynamax band', 'power spot', 'max soup', 'z-ring', 'z ring', 'z-crystal', 'z crystal', 'z-move', 'how to use z-move', 'mega', 'dynamax', 'gigantamax', 'tera orb', 'how to tera', 'how to terastallize', 'use tera', 'tera', 'เทรา', 'วิธีใช้ tera', 'วิธีใช้ mega', 'วิธี mega', 'เมก้า', 'แปลงร่าง', 'ไดแมกซ์', 'ท่า z', 'แหวน z', 'กำไล mega'],

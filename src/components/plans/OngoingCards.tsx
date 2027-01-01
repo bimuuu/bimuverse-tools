@@ -3,6 +3,7 @@ import { ArrowRight, type LucideIcon } from 'lucide-react';
 import type { PageTab } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { useBasket } from '../../utils/basket';
+import { DEX_SIZE, useCaught } from '../../utils/caught';
 import { HUNT_SIZE, wishKey, type HuntSelection } from '../../utils/hunt';
 import type { JourneySelection } from '../../utils/journey';
 import { getMenuPage } from '../../utils/menu';
@@ -24,6 +25,7 @@ interface OngoingCardsProps {
   onOpenSteps: () => void;
   onOpenBuilds: () => void;
   onOpenHunt: () => void;
+  onOpenDex: () => void;
   onOpenBasket: () => void;
   t: Translations;
 }
@@ -31,10 +33,11 @@ interface OngoingCardsProps {
 const PICTURES = 4;
 
 /** What the player is in the middle of on other pages, each with a way back to it. */
-export const OngoingCards: React.FC<OngoingCardsProps> = ({ journey, hunt, team, spriteOf, onOpenJourney, onOpenSteps, onOpenBuilds, onOpenHunt, onOpenBasket, t }) => {
+export const OngoingCards: React.FC<OngoingCardsProps> = ({ journey, hunt, team, spriteOf, onOpenJourney, onOpenSteps, onOpenBuilds, onOpenHunt, onOpenDex, onOpenBasket, t }) => {
   const p = t.plans;
   const r = t.resume;
   const basket = useBasket();
+  const caught = useCaught().length;
   const stops = useJourney().data?.regions;
   const resume = getResume(journey, readSteps());
   const finished = !resume && Object.values(journey.beaten).some(Boolean);
@@ -58,7 +61,7 @@ export const OngoingCards: React.FC<OngoingCardsProps> = ({ journey, hunt, team,
     return { icon, tile: activeClass };
   };
   return (
-    <ul className="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-4">
+    <ul className="grid grid-cols-2 gap-2 max-xl:[&>:last-child]:col-span-2 sm:gap-3 xl:grid-cols-5">
       <Card {...look('journey')} label={t.navJourney} {...progress()} />
       <Card
         {...look('builds')}
@@ -83,6 +86,14 @@ export const OngoingCards: React.FC<OngoingCardsProps> = ({ journey, hunt, team,
         ))}
         more={wanted.length - PICTURES}
         onClick={onOpenHunt}
+      />
+      <Card
+        {...look('dex')}
+        label={t.navDex}
+        title={caught ? p.dexCount(caught) : p.noDex}
+        text={caught ? (caught < DEX_SIZE ? p.dexLeft(DEX_SIZE - caught) : t.dex.complete) : p.noDexHint}
+        idle={!caught}
+        onClick={onOpenDex}
       />
       <Card
         {...look('money')}
@@ -127,7 +138,7 @@ const Card: React.FC<CardProps> = ({ icon: Icon, tile, label, title, text, idle,
           <Icon className="h-4.5 w-4.5" />
         </span>
         <span className="min-w-0 flex-1">{label}</span>
-        <ArrowRight className="h-4 w-4 shrink-0 text-slate-400" />
+        <ArrowRight className="h-4 w-4 shrink-0 max-[359px]:hidden text-slate-400" />
       </span>
       <span className="w-full">
         <span className="block text-base font-extrabold leading-tight text-white [overflow-wrap:anywhere]">{title}</span>

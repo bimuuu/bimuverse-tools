@@ -2,6 +2,7 @@ import {
   Backpack,
   Bike,
   Bone,
+  BookCheck,
   BookOpen,
   Cherry,
   ChevronsUp,
@@ -50,6 +51,7 @@ export const MENU: { id: NavGroup; pages: MenuPage[] }[] = [
     id: "pokemon",
     pages: [
       { id: "spawns", icon: Compass, activeClass: "bg-emerald-500" },
+      { id: "dex", icon: BookCheck, activeClass: "bg-rose-300" },
       { id: "hunt", icon: MapIcon, activeClass: "bg-lime-400" },
       { id: "forms", icon: Sparkles, activeClass: "bg-violet-400" },
       { id: "powers", icon: Zap, activeClass: "bg-amber-400" },

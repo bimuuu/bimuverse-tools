@@ -26,6 +26,7 @@ import { FormPicker, getFormText, ONE_PER_TYPE } from './FormPicker';
 import { TYPE_LOOKS } from '../cardLooks';
 import { CategoryPill } from '../category/CategoryPill';
 import { getCategoryCard } from '../category/categoryLooks';
+import { CaughtButton } from '../dex/CaughtButton';
 import { StarButton } from '../StarButton';
 import { TypeBadge } from '../TypeBadge';
 import { DropTables, PastureNotes } from '../drops/DropTables';
@@ -229,6 +230,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
                 </span>
               ))}
             </div>
+            {dexId > 0 && <CaughtButton dexId={dexId} name={pokemon.name} className="mt-3 rounded-xl px-3" t={t} />}
           </div>
         </div>
       </header>
