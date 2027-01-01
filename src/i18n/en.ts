@@ -6,7 +6,7 @@ export const en: Translations = {
   navSpawns: "Spawns",
   navForms: "Forms",
   navLegendary: "Legendary",
-  navGroups: { pokemon: "Pokémon", battle: "Battle", items: "Items" },
+  navGroups: { explore: "Explore", catch: "Catch", raise: "Raise", battle: "Battle", items: "Items" },
   navBuilds: "Builds",
   navMoves: "Moves",
   navAbilities: "Abilities",
@@ -2129,6 +2129,7 @@ export const en: Translations = {
 
   feedbackLabel: "Report Issue / Feedback",
   feedbackShort: "Feedback",
+  footer: { tagline: "Helps you find, raise and battle in COBBLEVERSE", links: "More on this site" },
   aboutLabel: "Data sources",
   notesTitle: "Good to know",
 

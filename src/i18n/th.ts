@@ -25,7 +25,7 @@ export const th: Translations = {
   navSpawns: "คลัง",
   navForms: "ร่างพิเศษ",
   navLegendary: "ตัวในตำนาน",
-  navGroups: { pokemon: "โปเกม่อน", battle: "ต่อสู้", items: "หาของ" },
+  navGroups: { explore: "ผจญภัย", catch: "ตามจับ", raise: "พัฒนา", battle: "ต่อสู้", items: "ไอเทม" },
   navBuilds: "จัดเซ็ต",
   navMoves: "ท่า",
   navAbilities: "อบิลิตี้",
@@ -2167,6 +2167,7 @@ export const th: Translations = {
 
   feedbackLabel: "แจ้งปัญหา / เสนอแนะ",
   feedbackShort: "แจ้งปัญหา",
+  footer: { tagline: "ตัวช่วยหา เลี้ยง และสู้ใน COBBLEVERSE", links: "อื่นๆ ในเว็บ" },
   aboutLabel: "ที่มาข้อมูล",
   notesTitle: "ควรรู้",
 

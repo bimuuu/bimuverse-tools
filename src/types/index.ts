@@ -1,7 +1,7 @@
 export type Language = 'th' | 'en';
 
 /** Menus of the header. */
-export type NavGroup = 'pokemon' | 'battle' | 'items';
+export type NavGroup = 'explore' | 'catch' | 'raise' | 'battle' | 'items';
 
 export type PageTab = 'spawns' | 'dex' | 'hunt' | 'forms' | 'powers' | 'basics' | 'legendary' | 'builds' | 'plans' | 'counters' | 'drops' | 'food' | 'items' | 'biomes' | 'places' | 'berries' | 'money' | 'tools' | 'shiny' | 'breeding' | 'evolution' | 'upgrade' | 'catching' | 'fishing' | 'ride' | 'fossils' | 'moves' | 'abilities' | 'held' | 'start' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'help' | 'about';
 

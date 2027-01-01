@@ -40,7 +40,7 @@ export const ToolsPage: React.FC<{ lang: Language; t: Translations }> = ({ lang,
         {(['', ...VIEWS] as const).map((id) => {
           const Icon = id ? Wrench : Keyboard;
           return (
-            <Choice key={id} active={view === id} accent="indigo" onClick={() => setView(id)} className="flex min-h-14 items-center justify-center gap-2.5 px-2 text-base">
+            <Choice key={id} active={view === id} accent="fuchsia" onClick={() => setView(id)} className="flex min-h-14 items-center justify-center gap-2.5 px-2 text-base">
               <Icon aria-hidden className="h-5 w-5 shrink-0" />
               {x.views[id || 'keys']}
             </Choice>

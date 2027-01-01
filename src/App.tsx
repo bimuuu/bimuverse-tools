@@ -13,6 +13,7 @@ import type {
   SearchEntry,
   TrainingSelection,
 } from "./types";
+import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import type { FoodSelection } from "./pages/FoodPage";
 import type { DropsSelection } from "./pages/DropsPage";
@@ -59,7 +60,6 @@ import {
 import { FiltersContext, readFilters, writeFilters, type PageFilters } from "./utils/pageFilters";
 import { chooseFreely, listenToHistory, OriginContext, syncAddress, useOrigin } from "./utils/pageHistory";
 import { addRecentPage } from "./utils/recentPages";
-import { FEEDBACK_URL } from "./utils/sources";
 import { finishWelcome, isWelcomePending, tickStarter, type WelcomeAnswer } from "./utils/welcome";
 import type { StartPart, StartStep } from "./utils/start";
 import { REGION_TRAINERS } from "./utils/resume";
@@ -1296,28 +1296,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
         </div>
       )}
 
-      <footer className="border-t border-slate-800/80 bg-slate-950/90">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
-          <span className="text-xs text-slate-400">{t.appTitle}</span>
-          <div className="flex items-center gap-5">
-          <a
-            href={FEEDBACK_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-10 sm:min-h-8 items-center text-xs font-medium text-slate-400 underline-offset-4 hover:text-slate-200 hover:underline"
-          >
-            {t.feedbackShort}
-          </a>
-          <button
-            type="button"
-            onClick={() => handleOpenPage("about")}
-            className="min-h-10 sm:min-h-8 text-xs font-medium text-slate-400 underline-offset-4 hover:text-slate-200 hover:underline cursor-pointer"
-          >
-            {t.aboutLabel}
-          </button>
-          </div>
-        </div>
-      </footer>
+      <Footer onOpenPage={handleOpenPage} t={t} />
     </div>
   );
 };

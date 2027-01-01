@@ -1681,6 +1681,7 @@ export interface Translations {
   feedbackLabel: string;
   /** Where there is little room. */
   feedbackShort: string;
+  footer: { tagline: string; /** For screen readers. */ links: string };
   aboutLabel: string;
   notesTitle: string;
 

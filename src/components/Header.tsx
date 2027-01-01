@@ -7,6 +7,7 @@ import { MENU } from "../utils/menu";
 import { getPageLabels } from "../utils/pages";
 import { FEEDBACK_URL } from "../utils/sources";
 import { loadTexts } from "../utils/texts";
+import { Logo } from "./Logo";
 
 interface HeaderProps {
   activeTab: PageTab;
@@ -19,10 +20,8 @@ interface HeaderProps {
   t: Translations;
 }
 
-/** Columns of a menu and how many each page takes, so that every row is full. */
-const menuGrid = (count: number) => (count === 4 ? "grid-cols-2" : count === 8 ? "grid-cols-4" : count === 7 ? "grid-cols-12" : "grid-cols-6");
-const menuCell = (count: number, i: number) =>
-  count === 4 || count === 8 ? "" : count === 7 ? (i < 4 ? "col-span-3" : "col-span-4") : count % 3 === 2 && i > count - 3 ? "col-span-3" : "col-span-2";
+/** Three in a row, or two when that is all that is left for the last one. */
+const menuCell = (count: number, i: number) => (count % 3 === 2 && i > count - 3 ? "col-span-3" : "col-span-2");
 
 export const Header: React.FC<HeaderProps> = ({
   activeTab,
@@ -60,19 +59,7 @@ export const Header: React.FC<HeaderProps> = ({
           }}
           className="flex items-center gap-2 text-left cursor-pointer group shrink-0"
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 shadow-lg shadow-emerald-950/60 transition-transform group-hover:scale-105">
-            <svg
-              viewBox="0 0 24 24"
-              className="h-5 w-5 text-white"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-            >
-              <circle cx="12" cy="12" r="9" />
-              <path d="M3 12h6m6 0h6" />
-              <circle cx="12" cy="12" r="2.5" fill="currentColor" />
-            </svg>
-          </div>
+          <Logo className="h-9 w-9 transition-transform group-hover:scale-105" />
           <div className="hidden leading-tight sm:block">
             <span className="block text-base font-extrabold leading-tight tracking-tight text-white">
               {t.appTitle}
@@ -96,7 +83,7 @@ export const Header: React.FC<HeaderProps> = ({
         </button>
         </div>
 
-        {/* Three menus: a full-width row on small screens; from lg they span the
+        {/* Five menus: a full-width row on small screens; from lg they span the
             middle column of the card grid. The open menu is as wide as the row. */}
         <nav
           ref={navRef}
@@ -112,43 +99,31 @@ export const Header: React.FC<HeaderProps> = ({
             if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget))
               setOpen(null);
           }}
-          className="relative order-last grid w-full grid-cols-3 gap-1 rounded-xl border border-slate-800 bg-slate-900/90 p-1 lg:order-none"
+          className="relative order-last grid w-full grid-cols-5 gap-1 rounded-xl border border-slate-800 bg-slate-900/90 p-1 lg:order-none"
         >
           {MENU.map(({ id, pages }) => {
             const current = pages.find((p) => p.id === activeTab);
             const isOpen = open === id;
-            const Icon = current?.icon;
             return (
               <React.Fragment key={id}>
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpen(isOpen ? null : id)}
-                  className={`flex h-10 items-center justify-center gap-1.5 rounded-lg px-1.5 text-[13px] lg:gap-1 lg:px-1 xl:gap-1.5 xl:px-1.5 font-semibold transition-colors cursor-pointer ${
+                  title={current && labels[current.id]}
+                  className={`flex h-10 min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg px-0.5 text-[13px] font-bold leading-none transition-colors cursor-pointer sm:flex-row sm:gap-1.5 lg:flex-col lg:gap-0.5 xl:flex-row xl:gap-1 ${
                     current
                       ? `${current.activeClass} text-slate-950 shadow-sm`
                       : isOpen
                         ? "bg-slate-800 text-white"
-                        : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                        : "text-slate-200 hover:bg-slate-800 hover:text-white"
                   }`}
                 >
-                  {Icon && <Icon className="hidden h-4 w-4 shrink-0 sm:block lg:hidden xl:block" />}
-                  <span className="min-w-0 text-left leading-tight">
-                    {current && (
-                      <span className="block text-xs font-medium leading-none opacity-80">
-                        {t.navGroups[id]}
-                      </span>
-                    )}
-                    <span className="block truncate">
-                      {current ? labels[current.id] : t.navGroups[id]}
-                    </span>
-                  </span>
-                  <ChevronDown
-                    className={`h-3.5 w-3.5 shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`}
-                  />
+                  {t.navGroups[id]}
+                  <ChevronDown aria-hidden className={`h-3 w-3 shrink-0 transition-transform sm:h-3.5 sm:w-3.5 ${isOpen ? "rotate-180" : ""}`} />
                 </button>
                 {isOpen && (
-                  <div className={`absolute inset-x-0 top-full z-50 mt-1.5 grid ${menuGrid(pages.length)} gap-1 rounded-xl border border-slate-700 bg-slate-900 p-1 shadow-2xl shadow-black/60`}>
+                  <div className={`absolute inset-x-0 top-full z-50 mt-1.5 grid grid-cols-6 gap-1 rounded-xl border border-slate-700 bg-slate-900 p-1.5 shadow-2xl shadow-black/60`}>
                     {pages.map(({ id: page, icon: PageIcon, activeClass }, i) => (
                       <button
                         key={page}
@@ -160,13 +135,15 @@ export const Header: React.FC<HeaderProps> = ({
                           setOpen(null);
                           onTabChange(page);
                         }}
-                        className={`${menuCell(pages.length, i)} flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-center text-[13px] font-semibold leading-tight cursor-pointer ${
+                        className={`${menuCell(pages.length, i)} flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-lg px-1 py-2 text-center text-[13px] font-semibold leading-tight cursor-pointer ${
                           activeTab === page
                             ? `${activeClass} text-slate-950`
                             : "text-slate-200 hover:bg-slate-800 hover:text-white"
                         }`}
                       >
-                        <PageIcon className="h-4 w-4 shrink-0" />
+                        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-950 ${activeTab === page ? "" : activeClass}`}>
+                          <PageIcon aria-hidden className="h-5 w-5" />
+                        </span>
                         {labels[page]}
                       </button>
                     ))}

@@ -292,9 +292,9 @@ export const StartPage: React.FC<StartPageProps> = ({ spawns, selectedDexId, onS
           <button
             type="button"
             onClick={() => onOpenPage('tools')}
-            className="-mt-4 flex min-h-16 w-full items-center gap-4 rounded-2xl border-2 border-indigo-300/70 bg-slate-900 p-4 text-left text-white shadow-lg hover:border-indigo-300 cursor-pointer"
+            className="-mt-4 flex min-h-16 w-full items-center gap-4 rounded-2xl border-2 border-fuchsia-300/70 bg-slate-900 p-4 text-left text-white shadow-lg hover:border-fuchsia-300 cursor-pointer"
           >
-            <Keyboard className="h-8 w-8 shrink-0 text-indigo-300" />
+            <Keyboard className="h-8 w-8 shrink-0 text-fuchsia-300" />
             <span className="min-w-0 flex-1">
               <span className="block text-base font-extrabold leading-tight">{t.tools.title}</span>
               <span className="mt-0.5 block text-sm text-slate-300">{t.tools.subtitle}</span>
