@@ -41,7 +41,26 @@ export function countSlots(who: AbilityOwner[]): Record<AbilitySlot, number> {
   const count = (slot: AbilitySlot) => new Set(who.filter((o) => getSlot(o) === slot).map(([dex]) => dex)).size;
   return { normal: count('normal'), hidden: count('hidden'), special: count('special') };
 }
+
+type Ability = AbilitiesData['abilities'][string];
+
+/** How many Pokémon it is recommended for; forms of one Pokémon count once. */
+export const countUsed = ({ used = [] }: Ability): number => new Set(used.map(([dex]) => dex)).size;
+
 /** Most used in the recommended sets first. */
-export const byUse = (a: AbilitiesData['abilities'][string], b: AbilitiesData['abilities'][string]): number => (b.used ?? 0) - (a.used ?? 0);
+export const byUse = (a: Ability, b: Ability): number => countUsed(b) - countUsed(a);
+
+/** Those it is recommended for, best first. */
+export function getRecommended({ used = [], who }: Ability): AbilityOwner[] {
+  return [
+    ...new Set(
+      used.flatMap(([dex, form]) => {
+        const own = who.filter((owner) => owner[0] === dex);
+        const exact = own.filter((owner) => owner[2] === form);
+        return exact.length ? exact : own;
+      }),
+    ),
+  ];
+}
 
 export const countOwners = (who: AbilityOwner[]): number => new Set(who.map(([dex]) => dex)).size;

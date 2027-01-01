@@ -570,7 +570,7 @@ export interface HeldData {
 
 /** public/data/abilities.json. Pokémon with a form are named "dex/form". */
 export interface AbilitiesData {
-  abilities: Record<string, { /** Thai name, where it differs. */ th?: string; goals?: AbilityGoal[]; /** Species whose recommended sets use it. */ used?: number; who: AbilityOwner[] }>;
+  abilities: Record<string, { /** Thai name, where it differs. */ th?: string; goals?: AbilityGoal[]; /** Those whose recommended sets use it, best first. */ used?: [dex: number, form?: string][]; who: AbilityOwner[] }>;
   forms: Record<string, { types: PokemonType[]; sprite?: string; item?: string; move?: string }>;
   /** Pokémon with more than one normal ability. */
   normals: Record<string, string[]>;

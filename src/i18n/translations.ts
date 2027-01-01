@@ -848,6 +848,8 @@ export interface Translations {
     world: Record<WorldEffect, string>;
     whoTitle: (count: number) => string;
     whoHint: string;
+    usedFirst: string;
+    recommended: string;
     ways: Record<AbilityWayId, string>;
     how: {
       always: (name: string) => string;
@@ -2846,6 +2848,8 @@ const th: Translations = {
     },
     whoTitle: (count) => `ตัวที่มี ${count} ตัว`,
     whoHint: "กดที่ตัวเพื่อดูวิธีได้",
+    usedFirst: "เรียงตัวที่แนะนำไว้บนสุด",
+    recommended: "แนะนำ",
     ways: { always: "มีอยู่แล้ว", share: "จับตัวที่มี", capsule: "ใช้ Ability Capsule", meal: "กินอาหารก่อนออกหา", patch: "ใช้ Ability Patch", raid: "จับจาก Raid Den", breed: "ผสมพันธุ์", fish: "ตกปลาด้วย Enigma Berry", form: "เปลี่ยนร่าง" },
     how: {
       always: (name) => `${name} ทุกตัวมีอบิลิตี้นี้ ยกเว้นตัวที่ได้อบิลิตี้ซ่อน`,
@@ -5039,6 +5043,8 @@ const en: Translations = {
     },
     whoTitle: (count) => `${count} Pokémon ${count === 1 ? "has" : "have"} it`,
     whoHint: "Select one to see how to get it",
+    usedFirst: "top picks are shown first",
+    recommended: "Top pick",
     ways: { always: "It already has it", share: "Catch one that has it", capsule: "Use an Ability Capsule", meal: "Eat a meal, then search", patch: "Use an Ability Patch", raid: "Catch it in a Raid Den", breed: "Breed for it", fish: "Fish with an Enigma Berry", form: "Change form" },
     how: {
       always: (name) => `Every ${name} has this ability, except those with their hidden one`,

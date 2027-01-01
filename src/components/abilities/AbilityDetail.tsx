@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Globe } from 'lucide-react';
 import type { AbilitiesData, AbilityGoal, AbilityOwner, BreedingSelection, Language, PokemonType, SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
-import { ABILITY_SLOTS, countOwners, countSlots, getAbilityWays, getSlot, getWorldEffect, ownerKey, type AbilitySlot, type AbilityWayId } from '../../utils/abilities';
+import { ABILITY_SLOTS, countOwners, countSlots, countUsed, getAbilityWays, getRecommended, getSlot, getWorldEffect, ownerKey, type AbilitySlot, type AbilityWayId } from '../../utils/abilities';
 import { getThaiEffect } from '../../utils/battleTerms';
 import { hasThai, matchPokemon } from '../../utils/searchName';
 import { getAbilityLook } from '../cardLooks';
@@ -44,6 +44,8 @@ interface Row {
   entry: SpawnEntry;
   types: PokemonType[];
   sprite: string;
+  /** Its recommended sets use this ability. */
+  recommended: boolean;
 }
 
 /** One ability: what it does, then every Pokémon that has it and how to get it on that one. */
@@ -53,19 +55,19 @@ export const AbilityDetail: React.FC<AbilityDetailProps> = ({ id, goal, data, in
   const [slot, setSlot] = useState<AbilitySlot | ''>('');
   const [query, setQuery] = useState('');
   const [visible, setVisible] = useState(SHOWN);
-  const rows = useMemo(
-    () =>
-      ability.who.flatMap((owner): Row[] => {
-        const entry = byDex.get(owner[0]);
-        if (!entry) return [];
-        const form = data.forms[ownerKey(owner)];
-        return [{ key: `${ownerKey(owner)}:${owner[1]}`, owner, entry, types: form?.types ?? entry.types, sprite: form?.sprite ?? entry.sprite }];
-      }),
-    [ability, data, byDex],
-  );
+  const rows = useMemo(() => {
+    const best = getRecommended(ability);
+    return [...best, ...ability.who.filter((owner) => !best.includes(owner))].flatMap((owner): Row[] => {
+      const entry = byDex.get(owner[0]);
+      if (!entry) return [];
+      const form = data.forms[ownerKey(owner)];
+      return [{ key: `${ownerKey(owner)}:${owner[1]}`, owner, entry, types: form?.types ?? entry.types, sprite: form?.sprite ?? entry.sprite, recommended: best.includes(owner) }];
+    });
+  }, [ability, data, byDex]);
   // With a single Pokémon there is nothing to choose from.
   const [openKey, setOpenKey] = useState<string | null>(rows.length === 1 ? rows[0].key : null);
   const counts = countSlots(ability.who);
+  const used = countUsed(ability);
   const slots = ABILITY_SLOTS.filter((s) => counts[s]);
   const text = query.trim();
   const shown = rows.filter((r) => (!slot || getSlot(r.owner) === slot) && (!text || matchPokemon(r.entry, text) >= 0));
@@ -129,7 +131,13 @@ export const AbilityDetail: React.FC<AbilityDetailProps> = ({ id, goal, data, in
         <h3 id="ability-owners" className="text-lg font-bold text-white">
           {x.whoTitle(countOwners(ability.who))}
         </h3>
-        {rows.length > 1 && <p className="mt-0.5 text-sm text-slate-300">{x.whoHint}</p>}
+        {used > 0 && rows.length > 1 && (
+          <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-200">
+            <span className="rounded-md bg-emerald-300 px-2 py-0.5 text-[13px] font-bold text-slate-950">{t.held.users(used)}</span>
+            {x.usedFirst}
+          </p>
+        )}
+        {rows.length > 1 && <p className="mt-1 text-sm text-slate-300">{x.whoHint}</p>}
         {(slots.length > 1 || rows.length > 6) && (
           <div className="mt-3 flex flex-col gap-3">
             {slots.length > 1 && (
@@ -161,7 +169,8 @@ export const AbilityDetail: React.FC<AbilityDetailProps> = ({ id, goal, data, in
                 otherName={hasThai(text) ? r.entry.th : undefined}
                 sprite={r.sprite}
                 types={r.types}
-                side={<span className={`shrink-0 rounded-md px-2 py-0.5 text-xs font-bold ${SLOT_STYLES[kind]}`}>{x.slots[kind]}</span>}
+                note={r.recommended && <span className="inline-block rounded-md bg-emerald-300 px-2 py-0.5 text-xs font-bold text-slate-950">{x.recommended}</span>}
+                side={<span className={`max-w-16 shrink-0 rounded-md px-2 py-0.5 text-center text-xs font-bold leading-tight sm:max-w-none ${SLOT_STYLES[kind]}`}>{x.slots[kind]}</span>}
                 open={open}
                 onToggle={() => setOpenKey(open ? null : r.key)}
                 accent="orange"
