@@ -4,6 +4,52 @@ import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
+const TERM_NAMES = "virtual:battle-term-names";
+
+/** The names of moves, items and abilities without their Thai texts, which only Thai visitors load. */
+function battleTermNames(): Plugin {
+  const file = path.resolve("src/data/battle_terms_th.json");
+  return {
+    name: "battle-term-names",
+    resolveId: (id) => (id === TERM_NAMES ? `\0${id}` : undefined),
+    load(id) {
+      if (id !== `\0${TERM_NAMES}`) return;
+      this.addWatchFile(file);
+      const terms: Record<string, object> = JSON.parse(fs.readFileSync(file, "utf8"));
+      return `export default ${JSON.stringify(Object.fromEntries(Object.entries(terms).map(([kind, texts]) => [kind, Object.keys(texts).join(" ")])))};`;
+    },
+  };
+}
+
+/** Starts the download of the chosen language together with the site, not after it. See src/utils/texts.ts. */
+function preloadLanguage(): Plugin {
+  const files = { en: ["/src/i18n/en.ts"], th: ["/src/i18n/th.ts", "/src/data/battle_terms_th.json"] };
+  let base = "/";
+  return {
+    name: "preload-language",
+    apply: "build",
+    configResolved: (config) => void (base = config.base),
+    transformIndexHtml: {
+      order: "post",
+      handler(_, { bundle }) {
+        const chunks = Object.values(bundle ?? {});
+        const urls = Object.fromEntries(
+          Object.entries(files).map(([lang, ends]) => [
+            lang,
+            ends.map((end) => {
+              const chunk = chunks.find((c) => c.type === "chunk" && c.facadeModuleId?.replace(/\\/g, "/").endsWith(end));
+              if (!chunk) throw new Error(`No file of its own for ${end}`);
+              return base + chunk.fileName;
+            }),
+          ]),
+        );
+        const script = `(function(u,l){try{l=localStorage.getItem("bimuverse-lang")}catch(e){}(u[l]||u.en).forEach(function(h){var k=document.createElement("link");k.rel="modulepreload";k.crossOrigin="";k.href=h;document.head.appendChild(k)})})(${JSON.stringify(urls)})`;
+        return [{ tag: "script", children: script, injectTo: "head-prepend" }];
+      },
+    },
+  };
+}
+
 const TRAINERS = "virtual:trainers/";
 
 /** Serves the teams of each mode as a module of its own: together they make one file of 900 kB. */
@@ -24,7 +70,7 @@ function trainerModes(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), trainerModes()],
+  plugins: [react(), tailwindcss(), trainerModes(), battleTermNames(), preloadLanguage()],
   base: "/bimuverse-tools/",
   build: {
     // The largest file left is the spawn list (585 kB, 62 kB compressed).

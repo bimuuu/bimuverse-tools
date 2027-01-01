@@ -1,6 +1,7 @@
-import battleTermsTh from '../data/battle_terms_th.json';
+import names from 'virtual:battle-term-names';
 import moveTypesData from '../data/move_types.json';
 import type { Language, PokemonType } from '../types';
+import { thaiEffects } from './texts';
 
 export type BattleTermKind = 'move' | 'item' | 'ability';
 
@@ -33,11 +34,10 @@ const ALIAS_MAP: Record<BattleTermKind, Record<string, string>> = {
   },
 };
 
-const dict = battleTermsTh as Record<BattleTermKind, Record<string, string>>;
 const moveTypeMap = moveTypesData as Record<string, PokemonType>;
 
 // Build compact-key lookup maps so Showdown-style names like "shadowball" or "swiftswim"
-// resolve cleanly to both the Thai dictionary and the canonical PokéAPI slug.
+// resolve cleanly to both the Thai texts and the canonical PokéAPI slug.
 const compactToSlug: Record<BattleTermKind, Map<string, string>> = {
   move: new Map(),
   item: new Map(),
@@ -45,7 +45,7 @@ const compactToSlug: Record<BattleTermKind, Map<string, string>> = {
 };
 
 (['move', 'item', 'ability'] as BattleTermKind[]).forEach((kind) => {
-  for (const slug of Object.keys(dict[kind] || {})) {
+  for (const slug of names[kind].split(' ')) {
     compactToSlug[kind].set(slug.replace(/[^a-z0-9]/g, ''), slug);
   }
 });
@@ -64,8 +64,6 @@ export function normalizeSlug(name: string): string {
 export function toBattleTermSlug(kind: BattleTermKind, rawName: string): string {
   const cleaned = normalizeSlug(rawName);
   if (ALIAS_MAP[kind]?.[cleaned]) return ALIAS_MAP[kind][cleaned];
-  if (dict[kind]?.[cleaned]) return cleaned;
-
   const compact = cleaned.replace(/[^a-z0-9]/g, '');
   return compactToSlug[kind].get(compact) || cleaned;
 }
@@ -116,7 +114,7 @@ export function getMoveType(rawName: string): PokemonType | null {
 
 export function getThaiEffect(kind: BattleTermKind, rawName: string): string | null {
   const slug = toBattleTermSlug(kind, rawName);
-  return dict[kind]?.[slug] || null;
+  return thaiEffects[kind]?.[slug] || null;
 }
 
 export function getLocalizedEffect(

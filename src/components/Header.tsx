@@ -6,6 +6,7 @@ import { preloadPage } from "../pages/lazyPages";
 import { MENU } from "../utils/menu";
 import { getPageLabels } from "../utils/pages";
 import { FEEDBACK_URL } from "../utils/sources";
+import { loadTexts } from "../utils/texts";
 
 interface HeaderProps {
   activeTab: PageTab;
@@ -236,6 +237,7 @@ export const Header: React.FC<HeaderProps> = ({
                 key={code}
                 type="button"
                 onClick={() => onLangChange(code)}
+                onPointerEnter={() => void loadTexts(code).catch(() => undefined)}
                 className={`rounded-lg px-2 py-1 text-xs font-bold uppercase sm:px-2.5 transition-all cursor-pointer ${
                   lang === code
                     ? "bg-slate-700 text-white"

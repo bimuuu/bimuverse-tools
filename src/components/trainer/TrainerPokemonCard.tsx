@@ -212,7 +212,7 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
             const moveType = getMoveType(move);
             const { icon: TypeIcon, tile } = TYPE_LOOKS[moveType ?? 'normal'];
             return (
-              <BattleTermTooltip key={`${move}-${idx}`} kind="move" name={move} lang={lang} align={idx % 2 === 1 ? 'right' : 'left'}>
+              <BattleTermTooltip key={`${move}-${idx}`} kind="move" name={move} lang={lang} t={t} align={idx % 2 === 1 ? 'right' : 'left'}>
                 <div className="flex min-h-10 items-center gap-1.5 rounded-lg bg-slate-800/80 px-1.5 py-1 text-[13px] font-semibold text-slate-100 transition-colors hover:bg-slate-700">
                   <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-slate-950 ${tile}`}>
                     {moveType && <TypeIcon aria-label={t.typeNames[moveType]} className="h-4 w-4" />}
@@ -229,7 +229,7 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
         <div className="min-w-0">
           <h5 className="mb-1.5 text-xs font-bold text-slate-300">{t.itemLabel}</h5>
           {mon.item ? (
-            <BattleTermTooltip kind="item" name={mon.item} lang={lang} align="left">
+            <BattleTermTooltip kind="item" name={mon.item} lang={lang} t={t} align="left">
               <div className="flex min-h-10 items-center gap-1.5 rounded-lg bg-slate-800/80 px-2 py-1 text-xs font-semibold leading-tight text-amber-200 transition-colors hover:bg-slate-700">
                 <ItemIcon id={mon.item} className="h-7 w-7" />
                 <span className="min-w-0 break-words">{mon.item}</span>
@@ -242,7 +242,7 @@ export const TrainerPokemonCard: React.FC<TrainerPokemonCardProps> = ({
         <div className="min-w-0">
           <h5 className="mb-1.5 text-xs font-bold text-slate-300">{t.abilityLabel}</h5>
           {mon.ability ? (
-            <BattleTermTooltip kind="ability" name={mon.ability} lang={lang} align="right">
+            <BattleTermTooltip kind="ability" name={mon.ability} lang={lang} t={t} align="right">
               <div className="flex min-h-10 items-center rounded-lg bg-slate-800/80 px-2 py-1 text-xs font-semibold leading-tight text-sky-200 transition-colors hover:bg-slate-700">
                 <span className="min-w-0 break-words">{formatBattleTermName('ability', mon.ability)}</span>
               </div>

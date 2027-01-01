@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type {
   BreedingSelection,
   CatchSelection,
@@ -13,7 +13,6 @@ import type {
   SearchEntry,
   TrainingSelection,
 } from "./types";
-import { translations } from "./i18n/translations";
 import { Header } from "./components/Header";
 import type { FoodSelection } from "./pages/FoodPage";
 import type { DropsSelection } from "./pages/DropsPage";
@@ -64,6 +63,7 @@ import { ResumeCard } from "./components/welcome/ResumeCard";
 import { WelcomeCard } from "./components/welcome/WelcomeCard";
 import { getPageLabels } from "./utils/pages";
 import { BackToOrigin } from "./components/BackToOrigin";
+import { LoadError } from "./components/LoadError";
 import { ScrollTopButton } from "./components/ScrollTopButton";
 import { readMoney, writeMoney } from "./utils/money";
 import { toUpgradeFilters, type UpgradeSource } from "./utils/upgrade";
@@ -78,7 +78,8 @@ import {
   type JourneySelection,
   withProgress,
 } from "./utils/journey";
-import { readLanguage, saveLanguage } from "./utils/language";
+import { saveLanguage } from "./utils/language";
+import { loadTexts, type Texts } from "./utils/texts";
 import { listenToOtherTabs } from "./utils/otherTabs";
 import { readCatching, writeCatching } from "./utils/catching";
 import { readFishing, writeFishing } from "./utils/fishing";
@@ -136,7 +137,7 @@ const readFood = (params: URLSearchParams): FoodSelection =>
         fishing: params.has("fishing"),
       };
 
-const App: React.FC = () => {
+const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
   const [initial] = useState(() => new URLSearchParams(window.location.search));
   const [activeTab, setActiveTab] = useState<PageTab>(() => readTab(initial));
 
@@ -166,7 +167,18 @@ const App: React.FC = () => {
   const [startPart, setStartPart] = useState<StartPart | null>(null);
   const handleStartArrive = useCallback(() => setStartPart(null), []);
 
-  const [lang, setLang] = useState<Language>(readLanguage);
+  const [{ lang, t }, setTexts] = useState(firstTexts);
+  /** The language that was pressed last, and whether its texts could not be loaded. */
+  const wantedLang = useRef(lang);
+  const [failedLang, setFailedLang] = useState<Language | null>(null);
+  const changeLang = (next: Language) => {
+    wantedLang.current = next;
+    setFailedLang(null);
+    loadTexts(next).then(
+      (texts) => wantedLang.current === next && setTexts(texts),
+      () => wantedLang.current === next && setFailedLang(next),
+    );
+  };
 
   const [formsDexId, setFormsDexId] = useState(() => readDex(initial, "forms"));
   const [legendaryId, setLegendaryId] = useState(() => readDex(initial, "legendary"));
@@ -730,7 +742,6 @@ const App: React.FC = () => {
     handleSearchOpen(entry, tab);
   };
 
-  const t = translations[lang];
   const originTab = useOrigin();
   const origin = useMemo(() => {
     const page = originTab && getPageLabels(t)[originTab];
@@ -746,7 +757,7 @@ const App: React.FC = () => {
         activeTab={activeTab}
         onTabChange={handleChoosePage}
         lang={lang}
-        onLangChange={setLang}
+        onLangChange={changeLang}
         onSearch={() => setSearching(true)}
         onSearchSoon={() => void loadSearch().catch(() => undefined)}
         t={t}
@@ -1152,7 +1163,7 @@ const App: React.FC = () => {
               finishWelcome(); // no questions for someone who plays already
             }}
             onMode={(mode) => changeJourney((current) => ({ ...current, mode }))}
-            onLangChange={setLang}
+            onLangChange={changeLang}
             onOpenPage={handleOpenPage}
             lang={lang}
             t={t}
@@ -1201,6 +1212,11 @@ const App: React.FC = () => {
         </PageBoundary>
       )}
       <ScrollTopButton label={t.backToTop} />
+      {failedLang && (
+        <div className="fixed inset-x-4 bottom-4 z-50 mx-auto w-fit rounded-xl bg-slate-950 shadow-xl">
+          <LoadError onRetry={() => changeLang(failedLang)} t={t} />
+        </div>
+      )}
 
       <footer className="border-t border-slate-800/80 bg-slate-950/90">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">

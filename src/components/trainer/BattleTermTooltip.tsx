@@ -11,12 +11,13 @@ import {
   type BattleTermKind,
 } from '../../utils/battleTerms';
 import { TypeBadge } from '../TypeBadge';
-import { translations } from '../../i18n/translations';
+import type { Translations } from '../../i18n/translations';
 
 interface BattleTermTooltipProps {
   kind: BattleTermKind;
   name: string;
   lang: Language;
+  t: Translations;
   align?: 'left' | 'right' | 'center';
   className?: string;
   children: React.ReactNode;
@@ -47,6 +48,7 @@ export const BattleTermTooltip: React.FC<BattleTermTooltipProps> = ({
   kind,
   name,
   lang,
+  t,
   align = 'left',
   className = '',
   children,
@@ -182,7 +184,7 @@ export const BattleTermTooltip: React.FC<BattleTermTooltipProps> = ({
               {details.type && (
                 <TypeBadge
                   type={details.type}
-                  label={translations[lang].typeNames[details.type]}
+                  label={t.typeNames[details.type]}
                 />
               )}
               {damageMeta && (
