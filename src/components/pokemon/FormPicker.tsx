@@ -36,7 +36,7 @@ export const ONE_PER_TYPE = 17;
 export const getFormText = (label: string | undefined, t: Translations) => label?.replace(/-/g, ' ') ?? t.normalForm;
 
 /** The forms of a Pokémon as buttons; nothing for those with a single one. */
-export const FormPicker: React.FC<FormPickerProps> = ({ options, value, onChange, accent, picture, title, className = '', typeColumns = 'grid-cols-3 md:grid-cols-6', t }) => {
+export const FormPicker: React.FC<FormPickerProps> = ({ options, value, onChange, accent, picture, title, className = '', typeColumns, t }) => {
   if (options.length < 2) return null;
   const chosen = options.find((o) => o.id === value);
   const label = title ?? t.battleFormLabel;

@@ -4,7 +4,7 @@ import type { PokemonType } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import type { FilterCounts, Generation } from '../../utils/filterCounts';
 import { SPECIAL_FORM_FILTERS, type SpecialFormFilter } from '../../utils/specialForms';
-import { GenFilter, TileFilter, TypeFilter } from '../FilterParts';
+import { GenFilter, TileFilter, TypePairFilter } from '../FilterParts';
 
 /** The colours of the badges on the cards, solid. */
 const KIND_LOOKS: Record<SpecialFormFilter, { icon: LucideIcon; tile: string }> = {
@@ -18,8 +18,8 @@ interface FormFiltersProps {
   onKind: (value: SpecialFormFilter | '') => void;
   gen: Generation | '';
   onGen: (value: Generation | '') => void;
-  type: PokemonType | '';
-  onType: (value: PokemonType | '') => void;
+  type: readonly PokemonType[];
+  onType: (value: PokemonType[]) => void;
   counts: FilterCounts<'kind' | 'gen' | 'type'>;
   t: Translations;
 }
@@ -31,6 +31,6 @@ export const FormFilters: React.FC<FormFiltersProps> = ({ kind, onKind, gen, onG
       <TileFilter title={t.formsFilterLabel} ids={SPECIAL_FORM_FILTERS} labels={t.formsFilters} looks={KIND_LOOKS} value={kind} onChange={onKind} counts={counts.kind} className="sm:grid-cols-3" />
       <GenFilter value={gen} onChange={onGen} counts={counts.gen} accent="violet" t={t} />
     </div>
-    <TypeFilter value={type} onChange={onType} counts={counts.type} t={t} />
+    <TypePairFilter value={type} onChange={onType} counts={counts.type} t={t} />
   </>
 );

@@ -14,7 +14,7 @@ import { ClearButton } from '../components/ClearButton';
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
-import { FilterBar } from '../components/FilterParts';
+import { FilterBar, getResultsId } from '../components/FilterParts';
 import { BerryFilters } from '../components/berries/BerryFilters';
 
 interface BerriesPageProps {
@@ -59,7 +59,7 @@ export const BerriesPage: React.FC<BerriesPageProps> = ({ selectedId, onSelect, 
       <PageHeader title={b.title} subtitle={b.subtitle} />
 
       <Panel raised>
-        <FilterBar id="berries-filters" search={search} onSearch={setSearch} placeholder={b.search} active={active} accent="blue" t={t}>
+        <FilterBar id="berries-filters" search={search} onSearch={setSearch} placeholder={b.search} active={active} accent="blue" found={data ? results.length : undefined} t={t}>
           <BerryFilters use={use} onUse={setUse} way={way} onWay={setWay} counts={counts} t={t} />
         </FilterBar>
         <SearchHints
@@ -85,7 +85,7 @@ export const BerriesPage: React.FC<BerriesPageProps> = ({ selectedId, onSelect, 
         </div>
       ) : (
         <>
-          <div className="my-4 flex min-h-7 items-center justify-between gap-2 text-xs font-medium text-slate-400">
+          <div id={getResultsId('berries-filters')} tabIndex={-1} className="my-4 flex min-h-7 scroll-mt-32 outline-none items-center justify-between gap-2 text-xs font-medium text-slate-400">
             <span aria-live="polite">{results.length > 0 && b.count(results.length)}</span>
             {(search || active.length > 0) && (
               <ClearButton

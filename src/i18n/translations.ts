@@ -85,6 +85,8 @@ export interface Translations {
   filterRarity: string;
   filterGen: string;
   filterType: string;
+  /** Where two types can be picked. */
+  filterTypePair: string;
   filterCategory: string;
   rarityLabel: (rarity: string) => string;
   genOption: (gen: number) => string;
@@ -95,6 +97,8 @@ export interface Translations {
   activeFilters: string;
   /** Button that shows the filters on phones. */
   filtersButton: string;
+  /** Button under the filters on phones. */
+  showResults: (count: number) => string;
   backToTop: string;
   /** Way back after a link. */
   backToPage: (page: string) => string;

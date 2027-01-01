@@ -17,7 +17,7 @@ import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
 import { AbilityCard } from '../components/abilities/AbilityCard';
 import { ABILITY_LOOKS } from '../components/cardLooks';
-import { FilterBar, TileFilter } from '../components/FilterParts';
+import { FilterBar, getResultsId, TileFilter } from '../components/FilterParts';
 import { MoreButton } from '../components/MoreButton';
 import { useByDex } from '../utils/byDex';
 
@@ -70,7 +70,7 @@ export const AbilitiesPage: React.FC<AbilitiesPageProps> = ({ spawns, selectedId
       <PageHeader title={x.title} subtitle={x.subtitle} className="mb-4 sm:mb-6" />
 
       <Panel raised>
-        <FilterBar id="abilities-filters" search={query} onSearch={(value) => change(() => setQuery(value))} placeholder={x.searchPlaceholder} active={goal ? [{ label: x.goals[goal], clear: clearGoal }] : []} accent="orange" t={t}>
+        <FilterBar id="abilities-filters" search={query} onSearch={(value) => change(() => setQuery(value))} placeholder={x.searchPlaceholder} active={goal ? [{ label: x.goals[goal], clear: clearGoal }] : []} accent="orange" found={abilities.data && battle.data ? list.length : undefined} t={t}>
           <TileFilter title={x.goalsTitle} ids={ABILITY_GOALS} labels={x.goals} looks={ABILITY_LOOKS} value={goal} onChange={(value) => change(() => setGoal(value))} counts={counts.goal} className="grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6" />
         </FilterBar>
         <SearchHints
@@ -92,7 +92,7 @@ export const AbilitiesPage: React.FC<AbilitiesPageProps> = ({ spawns, selectedId
         <div role="status" aria-label={t.detailsLoading} className="mt-4 h-96 animate-pulse rounded-2xl bg-slate-800/60" />
       ) : (
         <>
-          <div className="mb-3 mt-4 flex min-h-10 items-center justify-between gap-2">
+          <div id={getResultsId('abilities-filters')} tabIndex={-1} className="mb-3 mt-4 flex min-h-10 scroll-mt-32 outline-none items-center justify-between gap-2">
             <p role="status" className="text-sm text-slate-300">
               {list.length > 0 && x.count(list.length)}
               {!query && <span className="text-slate-400"> · {t.held.order}</span>}

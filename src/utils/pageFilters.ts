@@ -1,5 +1,6 @@
-import { createContext, useCallback, useContext } from 'react';
-import type { PageTab } from '../types';
+import { createContext, useCallback, useContext, useMemo } from 'react';
+import type { PageTab, PokemonType } from '../types';
+import { ALL_TYPES } from './typeEffectiveness';
 
 /** Search text and filters per page. They live in the app, so they survive a change of page and are part of the link. */
 export type PageFilters = Partial<Record<PageTab, Record<string, string>>>;
@@ -51,4 +52,15 @@ export function useFilter<T extends string = string>(tab: PageTab, name: string,
   const value = (filters[tab]?.[name] ?? '') as T | '';
   const set = useCallback((next: T | '') => setFilter(tab, name, next), [setFilter, tab, name]);
   return [!value || !allowed || allowed.includes(value) ? value : '', set];
+}
+
+/** "fire" or "fire.flying", as in the address. */
+export const parseTypePair = (text: string): PokemonType[] => [...new Set(text.split('.'))].filter((type): type is PokemonType => ALL_TYPES.includes(type as PokemonType)).slice(0, 2);
+
+/** The filter "type" of a page where a Pokémon can be found by both of its types. */
+export function useTypePair(tab: PageTab): [PokemonType[], (value: PokemonType[]) => void] {
+  const [text, setText] = useFilter(tab, 'type');
+  const types = useMemo(() => parseTypePair(text), [text]);
+  const set = useCallback((value: PokemonType[]) => setText(value.join('.')), [setText]);
+  return [types, set];
 }

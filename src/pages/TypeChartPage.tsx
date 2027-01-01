@@ -15,7 +15,7 @@ import { ClearButton } from "../components/ClearButton";
 import { PageHeader } from "../components/PageHeader";
 import { Panel } from "../components/Panel";
 import { PokemonBanner } from "../components/pokemon/PokemonBanner";
-import { TypeButtons } from "../components/TypeButtons";
+import { TYPE_COLUMNS, TypeButtons } from "../components/TypeButtons";
 import { ExampleCards } from "../components/pokemon/ExampleCards";
 import { StrongTypes } from "../components/types/StrongTypes";
 import { TypeMatrix } from "../components/types/TypeMatrix";
@@ -168,7 +168,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({ spawns, onJumpToSp
               </ClearButton>
             )}
           </div>
-          <TypeButtons selected={types} onToggle={toggle} label={texts.pick} className="grid-cols-2 min-[360px]:grid-cols-3 md:grid-cols-6 lg:grid-cols-3" t={t} />
+          <TypeButtons selected={types} onToggle={toggle} label={texts.pick} className={`${TYPE_COLUMNS} lg:grid-cols-5`} t={t} />
           {types.length > 0 && (
             <button
               type="button"

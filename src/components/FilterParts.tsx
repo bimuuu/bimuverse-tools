@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { flushSync } from 'react-dom';
 import { X, type LucideIcon } from 'lucide-react';
 import type { PokemonType } from '../types';
 import type { Translations } from '../i18n/translations';
@@ -6,7 +7,7 @@ import { GENERATIONS, isDeadEnd, type Generation } from '../utils/filterCounts';
 import { ACCENTS, type Accent } from './accents';
 import { FILTER_BUTTON, FILTER_IDLE } from './Choices';
 import { FilterToggle } from './FilterToggle';
-import { TypeButtons } from './TypeButtons';
+import { TYPE_COLUMNS, TypeButtons } from './TypeButtons';
 import { SearchBox } from './SearchBox';
 
 export const FilterGroup: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
@@ -70,7 +71,7 @@ interface ChoiceProps<T extends string> {
   t: Translations;
 }
 
-const TYPE_COLUMNS = 'grid-cols-2 min-[360px]:grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-9 xl:grid-cols-[repeat(18,minmax(0,1fr))]';
+const WIDE_TYPE_COLUMNS = `${TYPE_COLUMNS} xl:grid-cols-[repeat(18,minmax(0,1fr))]`;
 
 /** `narrow` is for a window, which does not get as wide as the page. */
 export const TypeFilter: React.FC<ChoiceProps<PokemonType> & { title?: string; narrow?: boolean }> = ({ value, onChange, counts, narrow, t, title = t.filterType }) => (
@@ -80,8 +81,29 @@ export const TypeFilter: React.FC<ChoiceProps<PokemonType> & { title?: string; n
       onToggle={(type) => onChange(value === type ? '' : type)}
       isOff={(type) => isDeadEnd(value, counts, type)}
       label={title}
-      stacked={!narrow}
-      className={narrow ? 'grid-cols-2 min-[360px]:grid-cols-3 md:grid-cols-6' : TYPE_COLUMNS}
+      className={narrow ? TYPE_COLUMNS : WIDE_TYPE_COLUMNS}
+      t={t}
+    />
+  </FilterGroup>
+);
+
+interface TypePairFilterProps {
+  /** None, one, or both types of a Pokémon. */
+  value: readonly PokemonType[];
+  onChange: (value: PokemonType[]) => void;
+  counts: Record<string, number>;
+  t: Translations;
+}
+
+/** Finds Pokémon that have both types. A third one takes the place of the first. */
+export const TypePairFilter: React.FC<TypePairFilterProps> = ({ value, onChange, counts, t }) => (
+  <FilterGroup title={t.filterTypePair}>
+    <TypeButtons
+      selected={value}
+      onToggle={(type) => onChange(value.includes(type) ? value.filter((other) => other !== type) : [...value, type].slice(-2))}
+      isOff={(type) => isDeadEnd(value, counts, type)}
+      label={t.filterTypePair}
+      className={WIDE_TYPE_COLUMNS}
       t={t}
     />
   </FilterGroup>
@@ -119,14 +141,25 @@ interface FilterBarProps {
   accent: Accent;
   /** Folds the buttons away on every screen, for a list inside a window. */
   folded?: boolean;
+  /** Results, for the button that leads to them on phones. Left out while they load. Give the line above them the id from getResultsId. */
+  found?: number;
   /** The buttons. */
   children: React.ReactNode;
   t: Translations;
 }
 
+export const getResultsId = (id: string) => `${id}-results`;
+
 /** Search box with the filter buttons below. Phones fold the buttons away and show what is chosen instead. */
-export const FilterBar: React.FC<FilterBarProps> = ({ id, search, onSearch, placeholder, active, accent, folded, children, t }) => {
+export const FilterBar: React.FC<FilterBarProps> = ({ id, search, onSearch, placeholder, active, accent, folded, found, children, t }) => {
   const [open, setOpen] = useState(false);
+  const showResults = () => {
+    flushSync(() => setOpen(false));
+    const results = document.getElementById(getResultsId(id));
+    results?.scrollIntoView({ block: 'start' });
+    // The pressed button is gone: readers go on from the results.
+    results?.focus({ preventScroll: true });
+  };
   return (
     <>
       <div className="flex items-center gap-2">
@@ -152,6 +185,18 @@ export const FilterBar: React.FC<FilterBarProps> = ({ id, search, onSearch, plac
 
       <div id={id} className={`mt-4 flex-col gap-3 ${folded ? '' : 'sm:flex'} ${open ? 'flex' : 'hidden'}`}>
         {children}
+        {!folded && found !== undefined && (
+          <div className="sticky bottom-0 z-10 -mx-4 -mb-4 rounded-b-2xl border-t border-slate-700 bg-slate-900 px-4 py-2.5 sm:hidden">
+            <button
+              type="button"
+              disabled={!found}
+              onClick={showResults}
+              className={`min-h-11 w-full rounded-xl border-2 text-sm font-bold cursor-pointer disabled:cursor-default ${found ? `text-slate-950 ${ACCENTS[accent].active}` : 'border-slate-700 bg-slate-800 text-slate-300'}`}
+            >
+              {t.showResults(found)}
+            </button>
+          </div>
+        )}
       </div>
     </>
   );

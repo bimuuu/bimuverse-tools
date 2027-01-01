@@ -7,7 +7,7 @@ import { isDeadEnd } from '../../utils/filterCounts';
 import { SPAWN_RARITIES, type SpawnFilterCounts, type SpawnFilterValues, type SpawnRarity } from '../../utils/spawnFilters';
 import { CATEGORY_LOOKS } from '../category/categoryLooks';
 import { FILTER_BUTTON, FILTER_IDLE } from '../Choices';
-import { FilterGroup, GenFilter, TileFilter, TypeFilter } from '../FilterParts';
+import { FilterGroup, GenFilter, TileFilter, TypePairFilter } from '../FilterParts';
 
 interface SpawnFiltersProps {
   chosen: SpawnFilterValues;
@@ -29,7 +29,7 @@ const RARITY_ACTIVE: Record<SpawnRarity, string> = {
 /** Every choice as a button; the chosen one clears itself when pressed again. */
 export const SpawnFilters: React.FC<SpawnFiltersProps> = ({ chosen, onChoose, counts, t }) => (
   <>
-    <TypeFilter value={chosen.type} onChange={(value) => onChoose('type', value)} counts={counts.type} t={t} />
+    <TypePairFilter value={chosen.type} onChange={(value) => onChoose('type', value)} counts={counts.type} t={t} />
     <TileFilter
       title={t.filterCategory}
       ids={ALL_CATEGORIES}

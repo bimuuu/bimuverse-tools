@@ -18,6 +18,7 @@ import { formatShare } from '../utils/spawnFood';
 import { ClearButton } from '../components/ClearButton';
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
+import { TYPE_COLUMNS } from '../components/TypeButtons';
 import { Panel } from '../components/Panel';
 import { useByDex } from '../utils/byDex';
 
@@ -120,7 +121,7 @@ const Content: React.FC<CatchingPageProps & { pokemon: SpawnEntry; dexId: number
           onChange={(id) => onChange({ ...selection, form: id || undefined })}
           accent="red"
           className="mt-3"
-          typeColumns="grid-cols-2 min-[360px]:grid-cols-3 md:grid-cols-6 lg:grid-cols-3"
+          typeColumns={`${TYPE_COLUMNS} lg:grid-cols-5`}
           t={t}
         />
         <SituationPicker selection={situation} onChange={onChange} conditions={possible} meal={data.meal} t={t} />

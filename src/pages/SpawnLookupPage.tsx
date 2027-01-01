@@ -6,7 +6,6 @@ import type {
   SpawnEntry,
 } from "../types";
 import type { Translations } from "../i18n/translations";
-import { ALL_TYPES } from "../utils/typeEffectiveness";
 import { ALL_CATEGORIES } from "../utils/pokemonCategories";
 import { GENERATIONS } from "../utils/filterCounts";
 import { SPAWN_RARITIES, filterSpawns, type SpawnFilterValues } from "../utils/spawnFilters";
@@ -17,9 +16,9 @@ import { HuntBar } from "../components/hunt/HuntBar";
 import { SpawnCard } from "../components/spawn/SpawnCard";
 import { SpawnFilters } from "../components/spawn/SpawnFilters";
 import { PokemonDetailModal } from "../components/pokemon/PokemonDetailModal";
-import { useFilter } from "../utils/pageFilters";
+import { useFilter, useTypePair } from "../utils/pageFilters";
 import { useShownCount } from "../utils/shownCount";
-import { FilterBar } from "../components/FilterParts";
+import { FilterBar, getResultsId } from "../components/FilterParts";
 import { NoResults, SearchHints } from "../components/search/SearchHints";
 import { ClearButton } from "../components/ClearButton";
 import { PageHeader } from "../components/PageHeader";
@@ -63,25 +62,25 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   const [search, onSearchChange] = useFilter("spawns", "q");
   const [selectedRarity, setSelectedRarity] = useFilter("spawns", "rarity", SPAWN_RARITIES);
   const [selectedGen, setSelectedGen] = useFilter("spawns", "gen", GENERATIONS);
-  const [selectedType, onTypeChange] = useFilter("spawns", "type", ALL_TYPES);
+  const [selectedTypes, setSelectedTypes] = useTypePair("spawns");
   const [selectedCategory, setSelectedCategory] = useFilter("spawns", "category", ALL_CATEGORIES);
   const [detailOnSpecial, setDetailOnSpecial] = useState(false);
-  const [visibleCount, setVisibleCount] = useShownCount("spawns", PAGE_SIZE, [search, selectedRarity, selectedGen, selectedType, selectedCategory]);
+  const [visibleCount, setVisibleCount] = useShownCount("spawns", PAGE_SIZE, [search, selectedRarity, selectedGen, selectedTypes, selectedCategory]);
 
-  const chosen: SpawnFilterValues = { type: selectedType, category: selectedCategory, rarity: selectedRarity, gen: selectedGen };
-  const setters = { type: onTypeChange, category: setSelectedCategory, rarity: setSelectedRarity, gen: setSelectedGen };
+  const chosen: SpawnFilterValues = { type: selectedTypes, category: selectedCategory, rarity: selectedRarity, gen: selectedGen };
+  const setters = { type: setSelectedTypes, category: setSelectedCategory, rarity: setSelectedRarity, gen: setSelectedGen };
   const found = useMemo(() => {
     const q = search.trim();
     return q ? spawns.filter((entry) => matchPokemon(entry, q) >= 0) : spawns;
   }, [spawns, search]);
   const { list: filtered, counts } = useMemo(
-    () => filterSpawns(found, { type: selectedType, category: selectedCategory, rarity: selectedRarity, gen: selectedGen }),
-    [found, selectedType, selectedCategory, selectedRarity, selectedGen],
+    () => filterSpawns(found, { type: selectedTypes, category: selectedCategory, rarity: selectedRarity, gen: selectedGen }),
+    [found, selectedTypes, selectedCategory, selectedRarity, selectedGen],
   );
 
   /** In words, to take them off while the buttons are folded away. */
   const active = [
-    selectedType && { label: t.typeNames[selectedType], clear: () => onTypeChange("") },
+    ...selectedTypes.map((type) => ({ label: t.typeNames[type], clear: () => setSelectedTypes(selectedTypes.filter((other) => other !== type)) })),
     selectedCategory && { label: t.categoryNames[selectedCategory], clear: () => setSelectedCategory("") },
     selectedRarity && { label: t.rarityLabel(selectedRarity), clear: () => setSelectedRarity("") },
     selectedGen && { label: t.genOption(Number(selectedGen)), clear: () => setSelectedGen("") },
@@ -92,7 +91,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
     onSearchChange("");
     setSelectedRarity("");
     setSelectedGen("");
-    onTypeChange("");
+    setSelectedTypes([]);
     setSelectedCategory("");
   };
   const clearFilters = () => {
@@ -117,7 +116,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
 
       {/* Filter Bar */}
       <Panel raised>
-        <FilterBar id="spawn-filters" search={search} onSearch={onSearchChange} active={active} accent="emerald" t={t}>
+        <FilterBar id="spawn-filters" search={search} onSearch={onSearchChange} active={active} accent="emerald" found={filtered.length} t={t}>
           <SpawnFilters chosen={chosen} onChoose={(name, value) => (setters[name] as (v: typeof value) => void)(value)} counts={counts} t={t} />
         </FilterBar>
         <SearchHints
@@ -136,7 +135,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
       <PageNotes title={t.spawnConditions.chanceTitle} notes={t.spawnConditions.chanceNotes} className="mt-4" t={t} />
 
       {/* Count */}
-      <div className="my-4 flex min-h-8 items-center justify-between gap-3 text-sm font-medium text-slate-300">
+      <div id={getResultsId("spawn-filters")} tabIndex={-1} className="my-4 flex min-h-8 scroll-mt-32 outline-none items-center justify-between gap-3 text-sm font-medium text-slate-300">
         <span>{filtered.length > 0 && t.resultsCount(shown.length, filtered.length)}</span>
         {hasFilters && (
           <ClearButton onClick={resetAll} compact>
@@ -168,7 +167,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
                 entry={entry}
                 canEvolve={hasEvolution(getEvolutionChain(evolutionData, entry.name, entry.dexId))}
                 onOpenEvolution={onOpenEvolution}
-                onTypeClick={(type) => onTypeChange(type)}
+                onTypeClick={(type) => setSelectedTypes([type])}
                 onOpenForms={(dexId) => openDetail(dexId, true)}
                 onOpenDetail={(dexId) => openDetail(dexId, false)}
                 onOpenBuilds={onOpenBuilds}
@@ -195,7 +194,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
           onClose={() => onDetailChange(null)}
           onTypeClick={(type) => {
             onDetailChange(null);
-            onTypeChange(type);
+            setSelectedTypes([type]);
           }}
           lang={lang}
           t={t}

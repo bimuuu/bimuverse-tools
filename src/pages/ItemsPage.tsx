@@ -18,7 +18,7 @@ import { ClearButton } from '../components/ClearButton';
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
-import { FilterBar } from '../components/FilterParts';
+import { FilterBar, getResultsId } from '../components/FilterParts';
 import { ItemFilters } from '../components/items/ItemFilters';
 import { MoreButton } from '../components/MoreButton';
 import { useByDex } from '../utils/byDex';
@@ -64,7 +64,7 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
       <PageHeader title={i.title} subtitle={i.subtitle} />
 
       <Panel raised>
-        <FilterBar id="items-filters" search={search} onSearch={setSearch} placeholder={i.search} active={active} accent="amber" t={t}>
+        <FilterBar id="items-filters" search={search} onSearch={setSearch} placeholder={i.search} active={active} accent="amber" found={data ? results.length : undefined} t={t}>
           <ItemFilters group={group} onGroup={setGroup} way={way} onWay={setWay} counts={counts} t={t} />
         </FilterBar>
         <SearchHints
@@ -90,7 +90,7 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
         </div>
       ) : (
         <>
-          <div className="my-4 flex min-h-7 items-center justify-between gap-2 text-xs font-medium text-slate-400">
+          <div id={getResultsId('items-filters')} tabIndex={-1} className="my-4 flex min-h-7 scroll-mt-32 outline-none items-center justify-between gap-2 text-xs font-medium text-slate-400">
             <span aria-live="polite">{results.length > 0 && i.count(shown.length, results.length)}</span>
             {(search || active.length > 0) && (
               <ClearButton

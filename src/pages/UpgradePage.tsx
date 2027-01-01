@@ -171,7 +171,7 @@ export const UpgradePage: React.FC<UpgradePageProps> = ({ spawns, source, arrivi
         return (
           <div>
             <h3 className="mb-2 text-sm font-bold text-white">{x.teraTitle}</h3>
-            <TypeButtons selected={type && type !== 'stellar' ? [type] : []} onToggle={(id) => setType(id)} label={x.teraTitle} className="grid-cols-2 min-[400px]:grid-cols-3 md:grid-cols-6" t={t} />
+            <TypeButtons selected={type && type !== 'stellar' ? [type] : []} onToggle={(id) => setType(id)} label={x.teraTitle} t={t} />
             <button
               type="button"
               aria-pressed={type === 'stellar'}

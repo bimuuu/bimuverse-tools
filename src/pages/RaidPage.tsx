@@ -9,7 +9,7 @@ import type { TeamMember } from '../utils/team';
 import { KIND_STYLES, RAID_STARS, fits, formatPercent, getTierFor } from '../utils/raid';
 import { matchPokemon } from '../utils/searchName';
 import { PageNotes } from '../components/PageNotes';
-import { TypeButtons } from '../components/TypeButtons';
+import { TYPE_COLUMNS, TypeButtons } from '../components/TypeButtons';
 import { TYPE_LOOKS } from '../components/cardLooks';
 import { PokemonCard } from '../components/pokemon/PokemonCard';
 import { PokemonDetailModal } from '../components/pokemon/PokemonDetailModal';
@@ -165,7 +165,7 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, journey, 
                   selected={type ? [type] : []}
                   onToggle={(x) => onChange({ ...selection, type: type === x ? undefined : x })}
                   label={r.crystal}
-                  className={`grid-cols-2 min-[360px]:grid-cols-3 md:grid-cols-6 lg:grid-cols-9 ${type ? 'max-sm:hidden' : ''}`}
+                  className={`${TYPE_COLUMNS} ${type ? 'max-sm:hidden' : ''}`}
                   t={t}
                 />
               </div>

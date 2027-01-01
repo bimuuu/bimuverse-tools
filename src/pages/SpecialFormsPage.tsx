@@ -8,13 +8,12 @@ import {
 } from '../utils/specialForms';
 import { GENERATIONS, applyFilters } from '../utils/filterCounts';
 import { matchPokemon } from '../utils/searchName';
-import { ALL_TYPES } from '../utils/typeEffectiveness';
 import { FormFilters } from '../components/forms/FormFilters';
 import { SpecialFormCard } from '../components/forms/SpecialFormCard';
 import { PokemonDetailModal } from '../components/pokemon/PokemonDetailModal';
 import { useShownCount } from '../utils/shownCount';
-import { useFilter } from '../utils/pageFilters';
-import { FilterBar } from '../components/FilterParts';
+import { useFilter, useTypePair } from '../utils/pageFilters';
+import { FilterBar, getResultsId } from '../components/FilterParts';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
 import { ClearButton } from '../components/ClearButton';
 import { PageHeader } from '../components/PageHeader';
@@ -54,8 +53,8 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
   const [search, setSearch] = useFilter('forms', 'q');
   const [kind, setKind] = useFilter('forms', 'kind', SPECIAL_FORM_FILTERS);
   const [gen, setGen] = useFilter('forms', 'gen', GENERATIONS);
-  const [type, setType] = useFilter('forms', 'type', ALL_TYPES);
-  const [visibleCount, setVisibleCount] = useShownCount('forms', PAGE_SIZE, [search, kind, gen, type]);
+  const [types, setTypes] = useTypePair('forms');
+  const [visibleCount, setVisibleCount] = useShownCount('forms', PAGE_SIZE, [search, kind, gen, types]);
 
   const all = useMemo(() => spawns.map((pokemon) => ({ pokemon, special: getSpecialForms(pokemon.dexId) })), [spawns]);
 
@@ -67,12 +66,12 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
   }, [all, search]);
   const { list: results, counts } = useMemo(
     () =>
-      applyFilters(found, { kind, gen, type }, ({ pokemon, special }) => ({
+      applyFilters(found, { kind, gen, type: types }, ({ pokemon, special }) => ({
         kind: SPECIAL_FORM_FILTERS.filter((id) => countSpecialForms(special, id)),
         gen: [String(pokemon.gen)],
         type: pokemon.types,
       })),
-    [found, kind, gen, type],
+    [found, kind, gen, types],
   );
 
   const shown = results.slice(0, visibleCount);
@@ -81,12 +80,12 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
   const active = [
     kind && { label: t.formsFilters[kind], clear: () => setKind('') },
     gen && { label: t.genOption(Number(gen)), clear: () => setGen('') },
-    type && { label: t.typeNames[type], clear: () => setType('') },
+    ...types.map((type) => ({ label: t.typeNames[type], clear: () => setTypes(types.filter((other) => other !== type)) })),
   ].filter((x) => x !== '');
   const clearFilters = () => {
     setKind('');
     setGen('');
-    setType('');
+    setTypes([]);
   };
   const resetAll = () => {
     setSearch('');
@@ -98,8 +97,8 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
       <PageHeader title={t.formsTitle} subtitle={t.formsSubtitle} />
 
       <Panel raised>
-        <FilterBar id="forms-filters" search={search} onSearch={setSearch} active={active} accent="violet" t={t}>
-          <FormFilters kind={kind} onKind={setKind} gen={gen} onGen={setGen} type={type} onType={setType} counts={counts} t={t} />
+        <FilterBar id="forms-filters" search={search} onSearch={setSearch} active={active} accent="violet" found={results.length} t={t}>
+          <FormFilters kind={kind} onKind={setKind} gen={gen} onGen={setGen} type={types} onType={setTypes} counts={counts} t={t} />
         </FilterBar>
         <SearchHints
           tab="forms"
@@ -114,7 +113,7 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
         />
       </Panel>
 
-      <div className="my-4 flex min-h-8 items-center justify-between gap-3 text-sm font-medium text-slate-300">
+      <div id={getResultsId('forms-filters')} tabIndex={-1} className="my-4 flex min-h-8 scroll-mt-32 outline-none items-center justify-between gap-3 text-sm font-medium text-slate-300">
         <span>{results.length > 0 && t.resultsCount(shown.length, results.length)}</span>
         {(search || active.length > 0) && (
           <ClearButton onClick={resetAll} compact>{t.resetFilters}</ClearButton>
@@ -130,7 +129,7 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
               key={pokemon.id}
               entry={pokemon}
               special={special}
-              onTypeClick={setType}
+              onTypeClick={(type) => setTypes([type])}
               onOpenDetail={onSelect}
               onViewSpawn={onJumpToPokemon}
               t={t}

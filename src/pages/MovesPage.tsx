@@ -9,7 +9,7 @@ import { useBattleData, useMoves } from '../utils/pokemonDetails';
 import { hasThai, matchPokemon } from '../utils/searchName';
 import { useShownCount } from '../utils/shownCount';
 import { ALL_TYPES } from '../utils/typeEffectiveness';
-import { FilterBar } from '../components/FilterParts';
+import { FilterBar, getResultsId } from '../components/FilterParts';
 import { Choice } from '../components/Choices';
 import { Modal } from '../components/Modal';
 import { MoveDetail } from '../components/moves/MoveDetail';
@@ -101,7 +101,7 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
       <PageHeader title={x.title} subtitle={x.subtitle} className="mb-4 sm:mb-6" />
 
       <Panel raised>
-        <FilterBar id="moves-filters" search={query} onSearch={(value) => change(() => setQuery(value))} placeholder={x.searchPlaceholder} active={active} accent="green" t={t}>
+        <FilterBar id="moves-filters" search={query} onSearch={(value) => change(() => setQuery(value))} placeholder={x.searchPlaceholder} active={active} accent="green" found={moves.data && battle.data ? list.length : undefined} t={t}>
           <MoveFilters
             goal={goal}
             onGoal={(value) => change(() => setGoal(value))}
@@ -134,7 +134,7 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
         <div role="status" aria-label={t.detailsLoading} className="mt-4 h-96 animate-pulse rounded-2xl bg-slate-800/60" />
       ) : (
         <>
-          <div className="mb-3 mt-4 flex min-h-10 flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <div id={getResultsId('moves-filters')} tabIndex={-1} className="mb-3 mt-4 flex min-h-10 scroll-mt-32 outline-none flex-wrap items-center justify-between gap-x-4 gap-y-2">
             <p role="status" className="text-sm text-slate-300">
               {list.length > 0 && t.movesCount(list.length)}
             </p>

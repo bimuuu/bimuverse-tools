@@ -8,7 +8,8 @@ export type SpawnRarity = (typeof SPAWN_RARITIES)[number];
 
 /** Empty where nothing is chosen. */
 export interface SpawnFilterValues {
-  type: PokemonType | '';
+  /** Up to two; a Pokémon must have them all. */
+  type: readonly PokemonType[];
   category: PokemonCategory | '';
   rarity: SpawnRarity | '';
   gen: Generation | '';

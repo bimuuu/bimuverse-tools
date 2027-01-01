@@ -132,7 +132,6 @@ export const RaidBossModal: React.FC<RaidBossModalProps> = ({ data, pokemon, bos
                       setPicking(false);
                     }}
                     label={r.crystal}
-                    className="grid-cols-2 min-[360px]:grid-cols-3 md:grid-cols-6"
                     t={t}
                   />
                 </div>
