@@ -1,3 +1,4 @@
+import type { FormMoment, FormNote } from '../utils/formWays';
 import type { KeyGroup, KeyId, MouseKeyId, ToolId } from '../utils/tools';
 import type { ItemWayKind } from '../utils/itemFinder';
 import type { BasicsId, BasicsTopic } from "../utils/basics";
@@ -242,6 +243,17 @@ export interface Translations {
     first: (forms: string[]) => string;
     canFuse: string;
     with: (partner: string) => string;
+  };
+  formWays: {
+    title: (form: string) => string;
+    use: (pokemon: string, item: string) => string;
+    hold: (pokemon: string, item: string) => string;
+    holdNote: string;
+    build: (cells: number, cores: number) => string;
+    buildNote: (minutes: number) => string;
+    battleOnly: string;
+    notes: Record<FormNote, string>;
+    moments: Record<FormMoment, string>;
   };
   formsViewSpawn: string;
   formsViewDetail: string;

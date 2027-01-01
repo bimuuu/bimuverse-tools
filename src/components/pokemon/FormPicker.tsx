@@ -59,12 +59,11 @@ export const FormPicker: React.FC<FormPickerProps> = ({ options, value, onChange
       ) : (
         <div role="group" aria-label={label} className={picture === undefined ? 'flex flex-wrap gap-1.5' : 'grid grid-cols-2 gap-2 sm:flex sm:flex-wrap'}>
           {options.map((o) => (
-            <Choice key={o.id} active={o.id === value} accent={accent} onClick={() => onChange(o.id)} className={picture === undefined ? 'px-3 py-1.5' : 'flex items-center gap-2 py-1 pl-1.5 pr-2 text-left sm:pr-3'}>
+            <Choice key={o.id} active={o.id === value} accent={accent} onClick={() => onChange(o.id)} className={picture === undefined ? 'px-3 py-1.5' : 'grid grid-cols-[auto_1fr] items-center gap-x-2 gap-y-1 py-1 pl-1.5 pr-2 text-left sm:pr-3'}>
               {picture !== undefined && <BigSprite src={o.sprite ?? picture} className="h-11 w-11 shrink-0 sm:h-12 sm:w-12" />}
-              <span className="min-w-0 [overflow-wrap:anywhere]">
-                {o.text}
-                {o.needs && <span className={`mt-0.5 block text-xs font-semibold ${o.id === value ? 'text-slate-800' : 'text-violet-200'}`}>{o.needs}</span>}
-              </span>
+              <span className="min-w-0 [overflow-wrap:anywhere]">{o.text}</span>
+              {/* Across the whole button: names of items are longer than the space beside the picture. */}
+              {o.needs && <span className={`col-span-2 block pb-1 pl-1 text-xs font-semibold ${o.id === value ? 'text-slate-800' : 'text-violet-200'}`}>{o.needs}</span>}
             </Choice>
           ))}
         </div>

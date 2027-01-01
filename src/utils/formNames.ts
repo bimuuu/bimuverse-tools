@@ -4,8 +4,24 @@ import { hasThai, matchThai } from './searchName';
 const REGIONS: Record<string, string> = { Alola: 'Alolan', Galar: 'Galarian', Hisui: 'Hisuian', Paldea: 'Paldean' };
 /** Whether a form is one of a region, which is found or evolved in the wild. "Galar-Zen" is a state of one. */
 export const isRegional = (label: string): boolean => label in REGIONS || label.startsWith('Paldea-');
-/** Whether the site tells where a form is found; it does for all regional ones but Galarian Yamask. Checked by tests/forms.test.ts. */
-export const isPlaceKnown = (dexId: number, label: string): boolean => isRegional(label) && dexId !== 562;
+/** Other forms that are found in the wild or evolve into it. */
+const WILD_FORMS: Record<number, string[]> = {
+  25: ['Rock-Star', 'Pop-Star', 'PhD', 'Libre', 'Belle'],
+  249: ['Shadow'],
+  351: ['Sunny', 'Rainy', 'Snowy'],
+  413: ['Sandy', 'Trash'],
+  550: ['Blue-Striped', 'White-Striped'],
+  670: ['Eternal'],
+  741: ['Pom-Pom', 'Pa’u', 'Sensu'],
+  744: ['Dusk'],
+  745: ['Midnight', 'Dusk'],
+  849: ['Low-Key'],
+  890: ['Eternamax'],
+  901: ['Bloodmoon'],
+  964: ['Hero'],
+};
+/** Whether the site tells where a form is found; of the regional ones only Galarian Yamask is missing. Checked by tests/forms.test.ts. */
+export const isPlaceKnown = (dexId: number, label: string): boolean => (isRegional(label) ? dexId !== 562 : Boolean(WILD_FORMS[dexId]?.includes(label)));
 /** "Alolan" for "Alola". */
 export const getRegionName = (label: string): string | undefined => (isRegional(label) ? REGIONS[label.split('-')[0]] : undefined);
 

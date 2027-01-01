@@ -3,6 +3,7 @@ import type { SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { toSetId } from '../../utils/buildAdvisor';
 import type { Evaluated } from '../../utils/evaluateMember';
+import { getFormWay } from '../../utils/formWays';
 import { getFusions } from '../../utils/fusions';
 import { getSpecialForms, getTransforms } from '../../utils/specialForms';
 import type { BuildOption } from '../../utils/teamAdvisor';
@@ -20,8 +21,12 @@ interface FormChoicesProps {
 export const FormChoices: React.FC<FormChoicesProps> = ({ evaluated, onChange, className = 'mb-4', t }) => {
   const { pokemon, details, variant, transform } = evaluated;
   const fusions = getFusions(pokemon.dexId);
+  const needed = (label?: string) => {
+    const way = getFormWay(pokemon.dexId, label);
+    return fusions.find((f) => f.label === label)?.item.name ?? (way && 'item' in way ? way.item.name : undefined);
+  };
   const options = [
-    ...details.forms.map((f) => ({ id: f.label ?? '', text: getFormText(f.label, t), types: f.types, sprite: f.sprite, needs: fusions.find(({ label }) => label === f.label)?.item.name })),
+    ...details.forms.map((f) => ({ id: f.label ?? '', text: getFormText(f.label, t), types: f.types, sprite: f.sprite, needs: needed(f.label) })),
     ...getTransforms(getSpecialForms(pokemon.dexId)).map((f) => ({ id: f.label, text: f.label, types: f.types ?? variant.types, sprite: f.sprite, needs: f.item ?? (f.move && t.requiresMove(f.move)) })),
   ];
   const value = (transform ?? variant).label ?? '';

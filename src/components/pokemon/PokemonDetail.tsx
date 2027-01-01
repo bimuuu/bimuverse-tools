@@ -15,6 +15,7 @@ import { formatBattleTermName, getThaiEffect } from '../../utils/battleTerms';
 import { getDropTables, getJobsFor } from '../../utils/drops';
 import { useBattleData, useDrops, usePokemonDetails } from '../../utils/pokemonDetails';
 import { getFormPower, getSoup } from '../../utils/powers';
+import { getFormWay } from '../../utils/formWays';
 import { getFusedOrigins } from '../../utils/fusions';
 import { getTransforms } from '../../utils/specialForms';
 import { getDefensiveMatchupTiers } from '../../utils/typeEffectiveness';
@@ -38,6 +39,7 @@ import { ZMoveRow } from './ZMoveRow';
 import { LoadError } from '../LoadError';
 import { HowToButton } from '../powers/HowToButton';
 import { HintButton } from '../HintButton';
+import { FormWayGuide } from '../forms/FormWayGuide';
 import { FusionGuide } from '../forms/FusionGuide';
 import { FormPlace } from '../spawn/SpawnConditions';
 
@@ -152,6 +154,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
     : Math.max(0, variants.findIndex((v) => v.label && v.label.replace(/-/g, ' ') === originLabel?.replace(/-/g, ' ')));
   const variant = variants[variantIndex] ?? variants[0];
 
+  const way = selected.startsWith('v') ? getFormWay(pokemon.dexId, variant.label) : undefined;
   const fusion = selected.startsWith('v') ? fusions.find((f) => f.label === variant.label) : undefined;
 
   const stats = form?.baseStats ?? variant.baseStats;
@@ -313,6 +316,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
       ) : (
         <>
           {selected.startsWith('v') && variant.label && <FormPlace entry={pokemon} label={variant.label} t={t} />}
+          {way && <FormWayGuide way={way} name={pokemon.name} label={variant.label!} t={t} />}
           {fusion && <FusionGuide fusion={fusion} pokemon={{ name: pokemon.name, dexId }} t={t} />}
           {form && (
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
