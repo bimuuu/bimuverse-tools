@@ -228,8 +228,7 @@ export interface Translations {
   detailsLoading: string;
   detailsFailed: string;
   retry: string;
-  statRangeTitle: string;
-  statRangeNote: string;
+  statView: { label: string; base: string; note: string };
   statLevels: Record<"great" | "good" | "fair" | "low", string>;
   matchupTitle: string;
   matchupWeak: string;
@@ -2051,8 +2050,7 @@ const th: Translations = {
   detailsLoading: "กำลังโหลดข้อมูล",
   detailsFailed: "โหลดข้อมูลไม่สำเร็จ",
   retry: "ลองใหม่",
-  statRangeTitle: "ค่าจริงที่ Lv.50 / Lv.100",
-  statRangeNote: "ต่ำสุด–สูงสุด ขึ้นกับ IV, EV และนิสัย",
+  statView: { label: "ดูค่าพลัง", base: "ค่าพื้นฐาน", note: "แถบเข้มคือค่าต่ำสุด แถบจางคือค่าสูงสุด ขึ้นกับ IV, EV และนิสัย" },
   statLevels: { great: "สูงมาก", good: "สูง", fair: "ปานกลาง", low: "ต่ำ" },
   matchupWeak: "แพ้ธาตุ",
   matchupResist: "ทนธาตุ",
@@ -4234,8 +4232,7 @@ const en: Translations = {
   detailsLoading: "Loading data",
   detailsFailed: "Could not load the data",
   retry: "Try again",
-  statRangeTitle: "Actual stats at Lv.50 / Lv.100",
-  statRangeNote: "Lowest–highest, depending on IVs, EVs and nature",
+  statView: { label: "Show stats at", base: "Base", note: "Solid bar: lowest. Faded bar: highest. It depends on IVs, EVs and nature" },
   statLevels: { great: "Very high", good: "High", fair: "Average", low: "Low" },
   matchupWeak: "Weak to",
   matchupResist: "Resists",

@@ -1,5 +1,5 @@
 import React, { useContext, useState } from 'react';
-import { Map as MapIcon, ChevronDown, ChevronRight, Gauge, Gem, Heart, Route, Shield, ShieldAlert, ShieldCheck, ShieldPlus, Sparkles, Star, Sword, Target, Utensils, Wand2, type LucideIcon } from 'lucide-react';
+import { Map as MapIcon, ChevronDown, ChevronRight, Gem, Route, ShieldAlert, ShieldCheck, Star, Target, Utensils, Wand2, type LucideIcon } from 'lucide-react';
 import { OpenAbilityContext, OpenCatchingContext, OpenCountersContext, OpenRaidContext, HuntContext } from '../../utils/openItem';
 import type {
   BaseStats,
@@ -11,12 +11,10 @@ import type {
   SpecialFormEntry,
 } from '../../types';
 import type { Translations } from '../../i18n/translations';
-import { formatDelta } from '../../utils/battleForms';
 import { formatBattleTermName, getThaiEffect } from '../../utils/battleTerms';
 import { getDropTables, getJobsFor } from '../../utils/drops';
 import { useBattleData, useDrops, usePokemonDetails } from '../../utils/pokemonDetails';
 import { getTransforms } from '../../utils/specialForms';
-import { getBaseStatTotal, getStatRange } from '../../utils/statSummary';
 import { getDefensiveMatchupTiers } from '../../utils/typeEffectiveness';
 import { hasLegendaryGuide } from '../../utils/legendary';
 import { isRaidBoss } from '../../utils/raid';
@@ -31,6 +29,7 @@ import { TypeBadge } from '../TypeBadge';
 import { DropTables, PastureNotes } from '../drops/DropTables';
 import { PastureJobCard } from '../drops/PastureJobCard';
 import { PokemonMoves } from './PokemonMoves';
+import { PokemonStats, type StatLevel } from './PokemonStats';
 import { ZMoveRow } from './ZMoveRow';
 import { LoadError } from '../LoadError';
 
@@ -54,35 +53,9 @@ interface PokemonDetailProps {
   t: Translations;
 }
 
-const STATS: { key: keyof BaseStats; icon: LucideIcon }[] = [
-  { key: 'hp', icon: Heart },
-  { key: 'atk', icon: Sword },
-  { key: 'def', icon: Shield },
-  { key: 'spa', icon: Sparkles },
-  { key: 'spd', icon: ShieldPlus },
-  { key: 'spe', icon: Gauge },
-];
-/** The colour of a bar tells how good the stat is. */
-const STAT_LEVELS = [
-  { id: 'great', from: 110, bar: 'bg-emerald-400', text: 'text-emerald-300' },
-  { id: 'good', from: 85, bar: 'bg-lime-400', text: 'text-lime-300' },
-  { id: 'fair', from: 60, bar: 'bg-amber-400', text: 'text-amber-300' },
-  { id: 'low', from: 0, bar: 'bg-rose-400', text: 'text-rose-300' },
-] as const;
-const getStatLevel = (value: number) => STAT_LEVELS.find((l) => value >= l.from) ?? STAT_LEVELS[3];
 const BOX = 'rounded-xl border border-slate-700/70 bg-slate-950/50 p-3';
 const TITLE = 'text-base font-bold text-white';
 const SUMMARY = 'flex min-h-9 cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-slate-200 hover:text-white [&::-webkit-details-marker]:hidden';
-const MAX_STAT = 220;
-const LEVELS = [50, 100] as const;
-
-const deltaColor = (delta: number) => (delta > 0 ? 'text-emerald-400' : 'text-rose-400');
-const optionClass = (active: boolean) =>
-  `min-h-9 rounded-lg border px-3 text-sm font-semibold transition-colors cursor-pointer ${
-    active
-      ? 'border-violet-500/70 bg-violet-500/20 text-violet-100'
-      : 'border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-600 hover:text-white'
-  }`;
 
 const Requirement: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
   <div className="rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-2">
@@ -146,7 +119,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
   const zMoves = special?.zMoves ?? [];
   const [tab, setTab] = useState<DetailTab>(startTab);
   const drops = useDrops(tab === 'drops');
-  const [level, setLevel] = useState<(typeof LEVELS)[number]>(50);
+  const [level, setLevel] = useState<StatLevel>('base');
   // "v0" = normal form, "v1"… = other variants, "s0"… = special forms, "z" = signature Z-Move
   const [chosen, setSelected] = useState<string | null>(null);
   const startIndex = startForm ? details?.forms.findIndex((f) => f.label === startForm) ?? 0 : 0;
@@ -169,8 +142,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
   const stats = form?.baseStats ?? variant.baseStats;
   const compareStats = form ? form.base?.baseStats ?? variant.baseStats : variants[0].baseStats;
   const types = form?.types ?? variant.types;
-  const changed = Boolean(stats && compareStats && STATS.some(({ key }) => stats[key] !== compareStats[key]));
-  const bstDelta = stats && compareStats ? getBaseStatTotal(stats) - getBaseStatTotal(compareStats) : 0;
+  const changed = Boolean(stats && compareStats && (Object.keys(stats) as (keyof BaseStats)[]).some((key) => stats[key] !== compareStats[key]));
   const sprite = form?.sprite ?? variant.sprite ?? pokemon.sprite;
   const learnset = details?.learnsets[variant.learnset];
   const moveCount = learnset
@@ -348,71 +320,10 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
           )}
 
           {stats && (
-            <section className={BOX}>
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <h3 className={TITLE}>{t.baseStatsLabel}</h3>
-                <p className="flex flex-wrap items-baseline gap-x-2 text-sm text-slate-300">
-                  {t.statLabels.bst}
-                  <strong className="text-2xl font-extrabold leading-none tabular-nums text-white">{getBaseStatTotal(stats)}</strong>
-                  {bstDelta !== 0 && <strong className={`text-base tabular-nums ${deltaColor(bstDelta)}`}>{formatDelta(bstDelta)}</strong>}
-                  {form?.base && <span className="text-xs">{t.comparedWith(form.base.label)}</span>}
-                </p>
-              </div>
-              <div className="flex flex-col gap-2.5">
-                {STATS.map(({ key, icon: Icon }) => {
-                  const delta = changed && compareStats ? stats[key] - compareStats[key] : 0;
-                  const { bar, text } = getStatLevel(stats[key]);
-                  return (
-                    <div key={key} className="flex items-center gap-2.5 text-sm">
-                      <span className="flex w-28 shrink-0 items-center gap-1.5 font-semibold text-slate-100 sm:w-36">
-                        <Icon aria-hidden className="h-4 w-4 shrink-0 text-slate-400" />
-                        {t.statLabels[key]}
-                      </span>
-                      <strong className={`w-9 shrink-0 text-right text-lg leading-none tabular-nums ${text}`}>{stats[key]}</strong>
-                      {changed && <strong className={`w-9 shrink-0 text-right tabular-nums ${delta ? deltaColor(delta) : 'text-slate-500'}`}>{delta ? formatDelta(delta) : '–'}</strong>}
-                      <span className="h-3.5 min-w-6 flex-1 overflow-hidden rounded-full bg-slate-800">
-                        <span className={`block h-full rounded-full ${bar}`} style={{ width: `${Math.min(100, (stats[key] / MAX_STAT) * 100)}%` }} />
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-              <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-300">
-                {STAT_LEVELS.map(({ id, bar }) => (
-                  <li key={id} className="flex items-center gap-1.5">
-                    <span aria-hidden className={`h-2.5 w-2.5 rounded-full ${bar}`} />
-                    {t.statLevels[id]}
-                  </li>
-                ))}
-              </ul>
+            <PokemonStats stats={stats} before={changed ? compareStats : null} beforeLabel={form?.base?.label} level={level} onLevel={setLevel} t={t}>
               {form?.kind === 'gmax' && <p className="mt-2 text-xs text-emerald-300">{t.gmaxHpNote}</p>}
               {showZ && <p className="mt-2 text-xs text-slate-300">{t.zMoveNote}</p>}
-              <details className="group mt-3 border-t border-slate-800 pt-2">
-                <summary className={SUMMARY}>
-                  {t.statRangeTitle}
-                  <ChevronDown aria-hidden className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
-                </summary>
-                <div role="group" aria-label={t.statRangeTitle} className="mt-2 flex gap-1.5">
-                  {LEVELS.map((lv) => (
-                    <button key={lv} type="button" aria-pressed={level === lv} onClick={() => setLevel(lv)} className={optionClass(level === lv)}>
-                      Lv.{lv}
-                    </button>
-                  ))}
-                </div>
-                <dl className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                  {STATS.map(({ key }) => {
-                    const [min, max] = getStatRange(key, stats[key], level);
-                    return (
-                      <div key={key} className="rounded-lg bg-slate-800/60 px-3 py-2">
-                        <dt className="text-xs text-slate-300">{t.statLabels[key]}</dt>
-                        <dd className="text-base font-bold tabular-nums text-white">{min === max ? min : `${min}–${max}`}</dd>
-                      </div>
-                    );
-                  })}
-                </dl>
-                <p className="mt-2 text-xs text-slate-300">{t.statRangeNote}</p>
-              </details>
-            </section>
+            </PokemonStats>
           )}
 
           <section className="grid gap-3 sm:grid-cols-2" aria-label={t.matchupTitle}>
