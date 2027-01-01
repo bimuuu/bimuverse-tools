@@ -27,6 +27,7 @@ import {
   ShieldCheck,
   Star,
   Swords,
+  HeartPulse,
   Target,
   Trees,
   UserRound,
@@ -77,6 +78,7 @@ export const MENU: { id: NavGroup; pages: MenuPage[] }[] = [
       { id: "trainers", icon: Swords, activeClass: "bg-amber-500" },
       { id: "raid", icon: Gem, activeClass: "bg-rose-400" },
       { id: "type-chart", icon: Grid3X3, activeClass: "bg-sky-500" },
+      { id: "basics", icon: HeartPulse, activeClass: "bg-fuchsia-300" },
     ],
   },
   {

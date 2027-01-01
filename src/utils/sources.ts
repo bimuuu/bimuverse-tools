@@ -89,7 +89,7 @@ export const PACK_SOURCES: SourceText[] = [
     name: 'Cobblemon',
     files: ['cobblemon'],
     text: { en: 'Stats, moves, abilities, evolutions, drops, spawns, items, berries with their pictures, and the battle system.', th: 'ค่าพลัง ท่า อบิลิตี้ การวิวัฒนาการ ของดรอป การเกิด ไอเทม เบอร์รี่และรูปเบอร์รี่ และระบบต่อสู้' },
-    pages: ['spawns', 'hunt', 'catching', 'fishing', 'ride', 'fossils', 'start', 'builds', 'moves', 'abilities', 'held', 'training', 'drops', 'food', 'shiny', 'breeding', 'evolution', 'upgrade', 'items', 'berries', 'biomes', 'places'],
+    pages: ['spawns', 'hunt', 'catching', 'fishing', 'ride', 'fossils', 'start', 'builds', 'moves', 'abilities', 'held', 'training', 'basics', 'drops', 'food', 'shiny', 'breeding', 'evolution', 'upgrade', 'items', 'berries', 'biomes', 'places'],
   },
   {
     name: 'COBBLEVERSE datapacks',

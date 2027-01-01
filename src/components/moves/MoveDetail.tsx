@@ -10,6 +10,7 @@ import { FilterBar, TypeFilter } from '../FilterParts';
 import { TYPE_LOOKS } from '../cardLooks';
 import { Choice } from '../Choices';
 import { Fold, WindowHeader } from '../WindowParts';
+import { BasicsButton } from '../basics/BasicsButton';
 import { LearnWay } from './LearnWay';
 import { MoveEffects } from './MoveEffects';
 import { ClearButton } from '../ClearButton';
@@ -126,6 +127,7 @@ export const MoveDetail: React.FC<MoveDetailProps> = ({ id, data, info, byDex, o
           <MoveEffects move={move} info={info} t={t} />
         </div>
         <p className="text-base leading-relaxed text-slate-100">{(lang === 'th' && getThaiEffect('move', id)) || info.desc}</p>
+        <BasicsButton id={id} desc={info.desc} t={t} />
         {info.priority ? (
           <p className={`rounded-xl px-3 py-2 text-sm font-semibold ${info.priority > 0 ? 'bg-yellow-300/15 text-yellow-100' : 'bg-rose-400/15 text-rose-100'}`}>{t.movePriorityHint(info.priority)}</p>
         ) : null}

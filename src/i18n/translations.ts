@@ -1,4 +1,5 @@
 import type { ItemWayKind } from '../utils/itemFinder';
+import type { BasicsId, BasicsTopic } from "../utils/basics";
 import type { PowerId } from "../utils/powers";
 import type { BerryWay } from "../utils/berries";
 import type { ShinyMethodId } from "../utils/shiny";
@@ -66,6 +67,7 @@ export interface Translations {
   navEvolution: string;
   navUpgrade: string;
   navPowers: string;
+  navBasics: string;
   navHunt: string;
   navCatching: string;
   navRide: string;
@@ -544,6 +546,33 @@ export interface Translations {
     >;
     /** Shown with every power. */
     notes: string[];
+  };
+  /** What statuses, weather, terrain and hazards do. */
+  basics: {
+    title: string;
+    subtitle: string;
+    pick: string;
+    safe: string;
+    causes: string;
+    cures: string;
+    longer: string;
+    move: string;
+    ability: string;
+    topics: Record<
+      BasicsTopic,
+      {
+        name: string;
+        short: string;
+        /** Link from a move or an ability. */
+        open: string;
+        facts: [label: string, value: string][];
+        /** Over what BASICS_HELP lists. */
+        help?: [title: string, text: string];
+        notes: string[];
+      }
+    >;
+    /** The first effect stands out. `thai` is shown under the name of the game. */
+    entries: Record<BasicsId, { name: string; thai?: string; effects: string[] }>;
   };
   /** What Terastallizing does. */
   tera: {

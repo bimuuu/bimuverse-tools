@@ -8,6 +8,7 @@ import { hasThai, matchPokemon } from '../../utils/searchName';
 import { getAbilityLook } from '../cardLooks';
 import { Choice } from '../Choices';
 import { WindowHeader } from '../WindowParts';
+import { BasicsButton } from '../basics/BasicsButton';
 import { AbilityWay } from './AbilityWay';
 import { SearchBox } from '../SearchBox';
 import { MoreButton } from '../MoreButton';
@@ -117,6 +118,7 @@ export const AbilityDetail: React.FC<AbilityDetailProps> = ({ id, goal, data, in
     <article className="flex flex-col gap-4">
       <WindowHeader look={look} icon={look.icon} title={info.name} subtitle={lang === 'th' ? ability.th : undefined} note={ability.goals?.map((g) => x.goals[g]).join(' · ')} />
       <p className="text-base leading-relaxed text-slate-100">{(lang === 'th' && getThaiEffect('ability', id)) || info.desc}</p>
+      <BasicsButton id={id} desc={info.desc} t={t} />
       {world && (
         <p className="flex gap-3 rounded-xl bg-emerald-400/15 p-3 text-sm leading-relaxed text-emerald-50">
           <Globe className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" />

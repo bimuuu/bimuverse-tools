@@ -44,6 +44,7 @@ Use the search button to find any Pokémon, move, ability, item, place, trainer 
 | Trainers | Scout the teams of gym leaders, the Elite Four and champions in five modes |
 | Raids | Check Raid Den bosses, their weaknesses and the loot by star level |
 | Types | Look up type matchups for attack and defense |
+| Basics | See what statuses, weather, terrain and hazards do in battle, and how to cure or clear them |
 
 ### Items
 

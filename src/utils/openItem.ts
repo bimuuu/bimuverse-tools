@@ -1,5 +1,6 @@
 import { createContext } from 'react';
 import type { PageTab, RaidSelection, SearchEntry } from '../types';
+import type { BasicsTopic } from './basics';
 import type { HuntWish } from './hunt';
 import type { PowerId } from './powers';
 
@@ -35,6 +36,9 @@ export const OpenHeldContext = createContext<(id: string) => void>(() => undefin
 
 /** Opens the steps for using a power such as Mega, from anywhere. */
 export const OpenPowerContext = createContext<(power: PowerId) => void>(() => undefined);
+
+/** Opens what statuses, weather, terrain or hazards do, from anywhere. */
+export const OpenBasicsContext = createContext<(topic: BasicsTopic) => void>(() => undefined);
 
 /** The player's hunt plan, to fill from anywhere. */
 export const HuntContext = createContext<{

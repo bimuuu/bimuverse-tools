@@ -22,6 +22,7 @@ import {
   HuntPage,
   SpecialFormsPage,
   PowersPage,
+  BasicsPage,
   LegendaryPage,
   ShinyPage,
   BreedingPage,
@@ -69,8 +70,9 @@ import { ScrollTopButton } from "./components/ScrollTopButton";
 import { readMoney, writeMoney } from "./utils/money";
 import { toUpgradeFilters, type UpgradeSource } from "./utils/upgrade";
 import { getFaq } from "./utils/faq";
+import type { BasicsTopic } from "./utils/basics";
 import type { PowerId } from "./utils/powers";
-import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenBiomeContext, OpenBiomeGroupContext, OpenCatchingContext, OpenCountersContext, OpenHeldContext, OpenPowerContext, OpenItemContext, OpenMoveContext, OpenPlaceContext, OpenRaidContext, HuntContext, type CounterFoe } from "./utils/openItem";
+import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenBiomeContext, OpenBiomeGroupContext, OpenCatchingContext, OpenCountersContext, OpenHeldContext, OpenPowerContext, OpenBasicsContext, OpenItemContext, OpenMoveContext, OpenPlaceContext, OpenRaidContext, HuntContext, type CounterFoe } from "./utils/openItem";
 import {
   leaveLink,
   pickJourney,
@@ -106,7 +108,7 @@ import {
 const loadSearch = () => import("./components/search/SearchDialog");
 const SearchDialog = lazy(() => loadSearch().then((m) => ({ default: m.SearchDialog })));
 
-const TABS: PageTab[] = ["spawns", "hunt", "forms", "powers", "legendary", "shiny", "breeding", "evolution", "upgrade", "catching", "fishing", "ride", "fossils", "start", "journey", "builds", "plans", "counters", "moves", "abilities", "held", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "biomes", "places", "berries", "money", "help", "about"];
+const TABS: PageTab[] = ["spawns", "hunt", "forms", "powers", "legendary", "shiny", "breeding", "evolution", "upgrade", "catching", "fishing", "ride", "fossils", "start", "journey", "builds", "plans", "counters", "moves", "abilities", "held", "training", "trainers", "raid", "type-chart", "basics", "drops", "food", "items", "biomes", "places", "berries", "money", "help", "about"];
 
 const readTab = (params: URLSearchParams): PageTab =>
   TABS.find((tab) => tab === params.get("tab")) ?? "spawns";
@@ -640,6 +642,12 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
     handleOpenPage("powers");
   };
 
+  const handleOpenBasics = (topic: BasicsTopic) => {
+    closeDetails();
+    setFilters((all) => ({ ...all, basics: { topic: topic === "status" ? "" : topic } }));
+    handleOpenPage("basics");
+  };
+
   const handleOpenHunt = (wishes: HuntWish[] = []) => {
     closeDetails();
     setHunt((current) => addWishes(ownHunt(current), wishes));
@@ -780,6 +788,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
       <OpenAbilityContext.Provider value={handleOpenAbility}>
       <OpenHeldContext.Provider value={handleOpenHeld}>
       <OpenPowerContext.Provider value={handleOpenPower}>
+      <OpenBasicsContext.Provider value={handleOpenBasics}>
       <OpenPlaceContext.Provider value={handleOpenPlace}>
       <OpenBiomeContext.Provider value={handleOpenBiome}>
       <OpenBiomeGroupContext.Provider value={handleOpenBiomeGroup}>
@@ -857,6 +866,8 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
             lang={lang}
             t={t}
           />
+        ) : activeTab === "basics" ? (
+          <BasicsPage lang={lang} t={t} />
         ) : activeTab === "powers" ? (
           <PowersPage
             team={builds.shared ? loadTeam() : builds.team}
@@ -1224,6 +1235,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
       </OpenBiomeGroupContext.Provider>
       </OpenBiomeContext.Provider>
       </OpenPlaceContext.Provider>
+      </OpenBasicsContext.Provider>
       </OpenPowerContext.Provider>
       </OpenHeldContext.Provider>
       </OpenAbilityContext.Provider>

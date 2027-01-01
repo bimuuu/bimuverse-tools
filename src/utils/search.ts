@@ -31,6 +31,7 @@ const KEYWORDS: Record<PageTab, string[]> = {
   trainers: ['trainer', 'trainers', 'gym leader', 'gym leaders', 'elite four', 'champion', 'เทรนเนอร์', 'หัวหน้ายิม', 'จตุรเทพ', 'แชมเปี้ยน'],
   raid: ['raid', 'raids', 'raid den', 'boss', 'bosses', 'เรด', 'บอส'],
   'type-chart': ['type', 'types', 'type chart', 'weakness', 'weak', 'resist', 'ธาตุ', 'ตารางธาตุ', 'จุดอ่อน', 'แพ้ทาง'],
+  basics: ['battle basics', 'basics', 'status', 'statuses', 'status effect', 'status effects', 'status condition', 'burn', 'burned', 'paralysis', 'paralyzed', 'poison', 'poisoned', 'badly poisoned', 'sleep', 'asleep', 'freeze', 'frozen', 'confusion', 'confused', 'weather', 'rain', 'sun', 'sandstorm', 'snow', 'terrain', 'hazard', 'hazards', 'entry hazard', 'entry hazards', 'spikes', 'พื้นฐาน', 'พื้นฐานสู้', 'พื้นฐานการสู้', 'พื้นฐานการต่อสู้', 'สถานะ', 'ติดสถานะ', 'ไหม้', 'ชา', 'อัมพาต', 'พิษ', 'ติดพิษ', 'หลับ', 'แช่แข็ง', 'สับสน', 'มึนงง', 'สภาพอากาศ', 'อากาศ', 'ฝน', 'แดด', 'พายุทราย', 'สนามพลัง', 'กับดัก'],
   drops: ['drop', 'drops', 'loot', 'pasture', 'pasture block', 'farm', 'ดรอป', 'ของดรอป', 'ฟาร์ม', 'ทุ่งเลี้ยง'],
   food: ['food', 'meal', 'snack', 'poke snack', 'bait', 'cooking', 'spawn rate', 'อาหาร', 'ทำอาหาร', 'เหยื่อ', 'ขนม'],
   items: ['item', 'items', 'item finder', 'shop', 'buy', 'craft', 'recipe', 'tm', 'tms', 'ไอเทม', 'หาของ', 'ร้านค้า', 'ซื้อ', 'คราฟต์'],
