@@ -21,9 +21,11 @@ import { TrainerPokemonCard } from "../components/trainer/TrainerPokemonCard";
 import { TrainerBanner } from "../components/trainer/TrainerBanner";
 import { TrainerTiles } from "../components/trainer/TrainerTiles";
 import { RegionModeBar } from "../components/trainer/RegionModeBar";
+import { TrainersLoading } from "../components/trainer/TrainersLoading";
 import { getTrainerLook } from "../components/trainer/trainerLooks";
 import type { TeamMember } from "../utils/team";
 import { getTopLevel, getTrainers } from "../utils/trainers";
+import { findTrainer, inMode, readTrainerId, useTrainers } from "../utils/trainerTeams";
 import { PageHeader } from "../components/PageHeader";
 import { Panel } from "../components/Panel";
 import { EmptyBox } from "../components/EmptyBox";
@@ -32,7 +34,6 @@ interface TrainerScoutingPageProps {
   spawns: SpawnEntry[];
   /** The visitor's own team. */
   team: TeamMember[];
-  trainersData: TrainersDataset;
   evolutionData: EvolutionDataset;
   selectedTrainerId: string;
   onSelectTrainer: (id: string) => void;
@@ -44,21 +45,18 @@ interface TrainerScoutingPageProps {
   t: Translations;
 }
 
-/** The trainer at `order` in a mode and region, or the first one there. */
-function findTrainer(
+/** The first trainer in a mode and region. */
+function getFirst(
   data: TrainersDataset,
   mode: TrainerMode,
   region: Region,
-  order?: number,
 ): TrainerEntry | undefined {
-  const list = getTrainers(data, mode, region);
-  return list.find((tr) => tr.order === order) ?? list[0];
+  return getTrainers(data, mode, region)[0];
 }
 
 export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
   spawns,
   team: ownTeam,
-  trainersData,
   evolutionData,
   selectedTrainerId,
   onSelectTrainer,
@@ -71,20 +69,12 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
 }) => {
   const openCounters = useContext(OpenCountersContext);
   // Mode and region follow from the selected trainer, so one id describes the whole view.
-  const activeTrainer: TrainerEntry | undefined = useMemo(
-    () =>
-      Object.values(trainersData)
-        .flat()
-        .find((tr) => tr.id === selectedTrainerId) ??
-      findTrainer(trainersData, "default", "kanto"),
-    [trainersData, selectedTrainerId],
+  const { mode, region } = readTrainerId(selectedTrainerId) ?? { mode: "default", region: "kanto" };
+  const { data: trainersData, waiting, failed } = useTrainers([mode]);
+  const activeTrainer = useMemo(
+    () => findTrainer(trainersData, selectedTrainerId) ?? getFirst(trainersData, mode, region),
+    [trainersData, selectedTrainerId, mode, region],
   );
-  const mode: TrainerMode = activeTrainer?.mode ?? "default";
-  const region: Region = activeTrainer?.region ?? "kanto";
-
-  const selectTrainer = (trainer: TrainerEntry | undefined) => {
-    if (trainer) onSelectTrainer(trainer.id);
-  };
 
   const regionalTrainers = useMemo(
     () => getTrainers(trainersData, mode, region),
@@ -147,7 +137,7 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
       <button
         type="button"
         disabled={!next}
-        onClick={() => selectTrainer(next)}
+        onClick={() => onSelectTrainer(next.id)}
         aria-label={next ? `${label}: ${next.name}` : label}
         className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-700 bg-slate-800/80 text-white hover:border-amber-400 cursor-pointer disabled:cursor-default disabled:opacity-35 disabled:hover:border-slate-700"
       >
@@ -164,16 +154,19 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
         <RegionModeBar
           region={region}
           mode={mode}
-          onRegion={(r) => selectTrainer(findTrainer(trainersData, mode, r))}
+          // Without a name it stands for the first one, also before the teams are there.
+          onRegion={(r) => onSelectTrainer(getFirst(trainersData, mode, r)?.id ?? `${mode}-${r}-`)}
           // Same trainer in the other mode, to compare teams quickly.
-          onMode={(m) => selectTrainer(findTrainer(trainersData, m, region, activeTrainer?.order))}
+          onMode={(m) => onSelectTrainer(inMode(activeTrainer?.id ?? (selectedTrainerId || `${mode}-${region}-`), mode, m))}
           accent="amber"
           t={t}
         />
       </Panel>
-      <TrainerTiles trainers={regionalTrainers} selectedId={activeTrainerId} onSelect={onSelectTrainer} strip t={t} />
+      {!waiting && <TrainerTiles trainers={regionalTrainers} selectedId={activeTrainerId} onSelect={onSelectTrainer} strip t={t} />}
 
-      {!activeTrainer || team.length === 0 ? (
+      {waiting ? (
+        <TrainersLoading failed={failed} className="h-screen" t={t} />
+      ) : !activeTrainer || team.length === 0 ? (
         <EmptyBox title={t.noTeamData} className="mt-4" />
       ) : (
         <>

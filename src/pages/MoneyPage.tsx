@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Calculator, Map } from 'lucide-react';
-import type { Language, MoneyData, MoneySelection, MoneyView, PageTab, TrainersDataset } from '../types';
+import type { Language, MoneyData, MoneySelection, MoneyView, PageTab, TrainerEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { MONEY_GUIDES } from '../i18n/moneyGuides';
 import { PageNotes } from '../components/PageNotes';
@@ -9,6 +9,7 @@ import { MoneyGoal } from '../components/money/MoneyGoal';
 import { MoneyWayModal } from '../components/money/MoneyWayModal';
 import { formatMoney, getMoneyView, getMoneyWays, type MoneyStage, type MoneyWay, type MoneyWayId } from '../utils/money';
 import { useMoney } from '../utils/pokemonDetails';
+import { useTrainers } from '../utils/trainerTeams';
 import { BackToClose } from '../utils/pageHistory';
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
@@ -16,7 +17,6 @@ import { AreaCard } from '../components/AreaCard';
 import { MONEY_LOOKS } from '../components/cardLooks';
 
 interface MoneyPageProps {
-  trainersData: TrainersDataset;
   selection: MoneySelection;
   onChange: (selection: MoneySelection) => void;
   onOpenPage: (page: PageTab) => void;
@@ -34,13 +34,15 @@ export const MoneyPage: React.FC<MoneyPageProps> = (props) => {
   const { t } = props;
   const m = t.money;
   const { data, failed, retry } = useMoney();
+  // What the gyms pay is told for the modpack as it comes.
+  const { data: { default: trainers }, failed: noTrainers } = useTrainers(['default']);
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       <PageHeader title={m.title} subtitle={m.subtitle} />
-      {failed ? (
-        <LoadError onRetry={retry} t={t} />
-      ) : data ? (
-        <Content data={data} {...props} />
+      {failed || noTrainers ? (
+        <LoadError onRetry={noTrainers ? () => window.location.reload() : retry} t={t} />
+      ) : data && trainers ? (
+        <Content data={data} trainers={trainers} {...props} />
       ) : (
         <div role="status" aria-label={t.detailsLoading} className="grid animate-pulse grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 9 }, (_, n) => (
@@ -52,10 +54,9 @@ export const MoneyPage: React.FC<MoneyPageProps> = (props) => {
   );
 };
 
-const Content: React.FC<MoneyPageProps & { data: MoneyData }> = ({ data, trainersData, selection, onChange, onOpenPage, lang, t }) => {
+const Content: React.FC<MoneyPageProps & { data: MoneyData; trainers: TrainerEntry[] }> = ({ data, trainers, selection, onChange, onOpenPage, lang, t }) => {
   const m = t.money;
   const [open, setOpen] = useState<MoneyWayId | null>(null);
-  const trainers = trainersData.default;
   const ways = useMemo(() => getMoneyWays(data, trainers), [data, trainers]);
   const { goal } = selection;
   /** Counts up so that the goal box starts anew with the amount sent there. */
@@ -106,7 +107,7 @@ const Content: React.FC<MoneyPageProps & { data: MoneyData }> = ({ data, trainer
 
       {/* Both stay mounted, so nothing picked is lost on a look at the other one. */}
       <div hidden={view !== 'calc'}>
-        <MoneyCalculator data={data} trainersData={trainersData} calc={selection.calc ?? 'battle'} onCalcChange={(calc) => onChange({ ...selection, calc, view: 'calc' })} sell={selection.sell} onSellChange={(sell) => onChange({ ...selection, sell })} onEarn={earn} lang={lang} t={t} />
+        <MoneyCalculator data={data} calc={selection.calc ?? 'battle'} onCalcChange={(calc) => onChange({ ...selection, calc, view: 'calc' })} sell={selection.sell} onSellChange={(sell) => onChange({ ...selection, sell })} onEarn={earn} lang={lang} t={t} />
       </div>
 
       <div className={view === 'ways' ? 'flex flex-col gap-6' : 'hidden'}>

@@ -1214,7 +1214,14 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
       <ScrollTopButton label={t.backToTop} />
       {failedLang && (
         <div className="fixed inset-x-4 bottom-4 z-50 mx-auto w-fit rounded-xl bg-slate-950 shadow-xl">
-          <LoadError onRetry={() => changeLang(failedLang)} t={t} />
+          <LoadError
+            onRetry={() => {
+              // After an update of the site the file is gone for this open tab.
+              saveLanguage(failedLang);
+              window.location.reload();
+            }}
+            t={t}
+          />
         </div>
       )}
 

@@ -1,7 +1,9 @@
-import React, { useContext, useMemo, useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { ArrowRight, ArrowRightLeft, ClipboardList, Compass, PackageSearch, Settings, Star as StarIcon, Wand2 } from 'lucide-react';
-import type { Language, PageTab, Region, SpawnEntry, TrainerMode, TrainersDataset } from '../types';
+import type { Language, PageTab, Region, SpawnEntry, TrainerMode } from '../types';
 import type { Translations } from '../i18n/translations';
+import { findTrainer, readTrainerId, useTrainers } from '../utils/trainerTeams';
+import { TrainersLoading } from '../components/trainer/TrainersLoading';
 import { closeBackupLink, emptyBackup, isEmptyBackup, joinBackups, readBackup, readBackupLink, saveBackup, type AppProgress, type Backup } from '../utils/backup';
 import { useByDex } from '../utils/byDex';
 import type { HuntSelection } from '../utils/hunt';
@@ -29,7 +31,6 @@ import { WindowTabs, type WindowTab } from '../components/WindowParts';
 
 interface PlansPageProps {
   spawns: SpawnEntry[];
-  trainersData: TrainersDataset;
   /** The player's own, as it is on the Builds page now. */
   builds: BuildsSelection;
   journey: JourneySelection;
@@ -62,18 +63,20 @@ const MAIN = `${BUTTON} bg-violet-300 font-extrabold text-slate-950 hover:bg-vio
 const PLAIN = `${BUTTON} border border-slate-600 bg-slate-800 font-semibold text-white hover:border-violet-300`;
 
 /** Everything of this player in one place: what is under way, the teams kept for each fight, the stars, and the settings. */
-export const PlansPage: React.FC<PlansPageProps> = ({ spawns, trainersData, builds, journey, hunt, onOpenPlan, onOpenBuilds, onOpenJourney, onOpenSteps, onOpenHunt, onOpenBasket, onOpenPokemon, onBuildPokemon, onOpenSpawns, onOpenItems, onRestore, onMode, onLangChange, onOpenPage, lang, t }) => {
+export const PlansPage: React.FC<PlansPageProps> = ({ spawns, builds, journey, hunt, onOpenPlan, onOpenBuilds, onOpenJourney, onOpenSteps, onOpenHunt, onOpenBasket, onOpenPokemon, onBuildPokemon, onOpenSpawns, onOpenItems, onRestore, onMode, onLangChange, onOpenPage, lang, t }) => {
   const p = t.plans;
   const openCounters = useContext(OpenCountersContext);
   const plans = usePlans();
   const byDex = useByDex(spawns);
   const evolution = useEvolution();
-  const trainers = useMemo(() => new Map(Object.values(trainersData).flat().map((trainer) => [trainer.id, trainer])), [trainersData]);
   const [deleted, setDeleted] = useState<{ plan: BattlePlan; at: number } | null>(null);
   const stars = useStars();
   const [unstarred, setUnstarred] = useState<{ star: Star; name: string; at: number } | null>(null);
   const [picked, setShow] = useFilter('plans', 'show', SHOWS);
   const show: Show = picked || 'battles';
+  const { data: trainersData, waiting, failed: noTrainers } = useTrainers(
+    show === 'battles' ? [builds.trainerId, ...plans.map((plan) => readPlanLink(plan.link).trainerId)].map((id) => readTrainerId(id)?.mode) : [],
+  );
   /** Waits for an answer, because the team on the Builds page is in no plan. */
   const [opening, setOpening] = useState<BattlePlan | null>(null);
 
@@ -107,7 +110,7 @@ export const PlansPage: React.FC<PlansPageProps> = ({ spawns, trainersData, buil
     const entry = byDex.get(mon.dexId);
     return { name: `${entry?.name ?? ''}${mon.form ? ` (${mon.form.replace(/-/g, ' ')})` : ''}`, sprite: spriteOf(mon), type: entry?.types[0] };
   };
-  const trainerOf = (selection: BuildsSelection) => (selection.trainerId ? trainers.get(selection.trainerId) : undefined);
+  const trainerOf = (selection: BuildsSelection) => findTrainer(trainersData, selection.trainerId);
   const nameOf = (plan: BattlePlan) => getPlanName(plan, trainerOf(readPlanLink(plan.link)), t);
 
   const unsaved = builds.team.length > 0 && !isTeamKept(plans, builds);
@@ -170,7 +173,9 @@ export const PlansPage: React.FC<PlansPageProps> = ({ spawns, trainersData, buil
         <WindowTabs tabs={tabs} value={show} onChange={(id) => setShow(id === 'battles' ? '' : id)} label={p.keptLabel} />
       </div>
 
-      {show === 'battles' ? (
+      {waiting ? (
+        <TrainersLoading failed={noTrainers} className="h-64" t={t} />
+      ) : show === 'battles' ? (
         <>
           {plans.length > 0 && (
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">

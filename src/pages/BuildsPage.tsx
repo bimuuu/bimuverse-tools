@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Egg, ShieldCheck } from 'lucide-react';
-import type { BaseStats, BattleData, BreedingSelection, BuildsData, Language, SpawnEntry, TrainerEntry, TrainersDataset } from '../types';
+import type { BaseStats, BattleData, BreedingSelection, BuildsData, Language, SpawnEntry, TrainerEntry } from '../types';
 import { BigSprite } from '../components/BigSprite';
 import { ExampleCards } from '../components/pokemon/ExampleCards';
 import type { Translations } from '../i18n/translations';
@@ -36,12 +36,12 @@ import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
 import { getTeamLink } from '../utils/shareLink';
+import { findTrainer, readTrainerId, useTrainers } from '../utils/trainerTeams';
 import { useByDex } from '../utils/byDex';
 import { EmptyBox } from '../components/EmptyBox';
 
 interface BuildsPageProps {
   spawns: SpawnEntry[];
-  trainersData: TrainersDataset;
   selection: BuildsSelection;
   onChange: (selection: BuildsSelection) => void;
   onOpenBreeding: (selection: BreedingSelection) => void;
@@ -56,10 +56,10 @@ interface BuildsPageProps {
 const EXAMPLES = [445, 448, 94, 6, 658, 149];
 const PICKER_ID = 'builds-pokemon';
 
-export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, selection, onChange, onOpenBreeding, onOpenTraining, onOpenUpgrade, onOpenHunt, onOpenPlans, lang, t }) => {
+export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onChange, onOpenBreeding, onOpenTraining, onOpenUpgrade, onOpenHunt, onOpenPlans, lang, t }) => {
   const openCounters = useContext(OpenCountersContext);
-  const findTrainer = (id?: string): TrainerEntry | undefined => Object.values(trainersData).flat().find((tr) => tr.id === id);
-  const trainer = useMemo(() => findTrainer(selection.trainerId), [trainersData, selection.trainerId]);
+  const { data: trainersData, waiting, failed: noTrainer } = useTrainers([readTrainerId(selection.trainerId)?.mode]);
+  const trainer = findTrainer(trainersData, selection.trainerId);
   const foes = useMemo(() => trainer && getFoes(trainer.team, selection.foeForms), [trainer, selection.foeForms]);
   const [levelMovesOnly, setLevelMovesOnly] = useState(false);
   const { team, guest } = selection;
@@ -88,16 +88,16 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
   const battle = useBattleData(needsData);
   const builds = useBuilds(needsData);
 
-  // Null while a member is still loading.
+  // Null while a member or the opponent is still loading.
   const evaluated = useMemo(
     () =>
       members.map((member): Evaluated | null => {
         const data = details.found.get(member.dexId);
         const pokemon = byDex.get(member.dexId);
-        if (!data || !pokemon || !battle.data || !builds.data) return null;
+        if (waiting || !data || !pokemon || !battle.data || !builds.data) return null;
         return evaluateMember(member, pokemon, data, { level, levelMovesOnly, foes, battle: battle.data, builds: builds.data });
       }),
-    [members, details.found, battle.data, builds.data, byDex, level, levelMovesOnly, foes],
+    [members, details.found, battle.data, builds.data, byDex, level, levelMovesOnly, foes, waiting],
   );
   /** Members that have a set, once all are loaded. */
   const fielded = useMemo(() => {
@@ -169,8 +169,8 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
   const [cleared, setCleared] = useState<TeamMember[]>([]);
   const setTeam = (next: TeamMember[]) => onChange({ ...selection, team: next, slot: null, guest: undefined });
 
-  const failed = needsData && (battle.failed || builds.failed || details.failed.size > 0);
-  const retry = () => [battle, builds, details].forEach((x) => x.retry());
+  const failed = noTrainer || (needsData && (battle.failed || builds.failed || details.failed.size > 0));
+  const retry = () => noTrainer ? window.location.reload() : [battle, builds, details].forEach((x) => x.retry());
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
@@ -250,8 +250,8 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
         </h2>
         <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
           <OpponentPicker
-            trainersData={trainersData}
             trainer={trainer}
+            waiting={waiting}
             onChange={(trainerId) => onChange({ ...selection, team: withBestSets, trainerId, foeForms: undefined, level: undefined })}
             t={t}
           />
@@ -293,12 +293,12 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
         )}
       </Panel>
 
-      {team.length > 0 && (
+      {team.length > 0 && !waiting && (
         <PlanBar
           selection={selection}
           onKept={(planId) => onChange({ ...selection, planId })}
           onOpenPlans={onOpenPlans}
-          nameOf={(plan) => getPlanName(plan, findTrainer(readPlanLink(plan.link).trainerId), t)}
+          nameOf={(plan) => getPlanName(plan, findTrainer(trainersData, readPlanLink(plan.link).trainerId), t)}
           t={t}
         />
       )}

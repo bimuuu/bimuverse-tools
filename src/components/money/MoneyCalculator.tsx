@@ -1,6 +1,6 @@
 import React from 'react';
 import { Coins, PiggyBank, ShoppingBasket, Swords, type LucideIcon } from 'lucide-react';
-import type { Language, MoneyCalc, MoneyData, TrainersDataset } from '../../types';
+import type { Language, MoneyCalc, MoneyData } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { FILTER_BUTTON, FILTER_IDLE } from '../Choices';
 import { Panel } from '../Panel';
@@ -18,7 +18,6 @@ const CALCS: [MoneyCalc, LucideIcon][] = [
 
 interface MoneyCalculatorProps {
   data: MoneyData;
-  trainersData: TrainersDataset;
   calc: MoneyCalc;
   onCalcChange: (calc: MoneyCalc) => void;
   sell?: string;
@@ -30,7 +29,7 @@ interface MoneyCalculatorProps {
 }
 
 /** One calculator at a time. All but the basket stay mounted, so nothing picked is lost on a look at another. */
-export const MoneyCalculator: React.FC<MoneyCalculatorProps> = ({ data, trainersData, calc, onCalcChange, sell, onSellChange, onEarn, lang, t }) => {
+export const MoneyCalculator: React.FC<MoneyCalculatorProps> = ({ data, calc, onCalcChange, sell, onSellChange, onEarn, lang, t }) => {
   const m = t.money;
   return (
     <Panel as="section" aria-labelledby="money-calc" raised>
@@ -52,7 +51,7 @@ export const MoneyCalculator: React.FC<MoneyCalculatorProps> = ({ data, trainers
         ))}
       </div>
       <div hidden={calc !== 'battle'}>
-        <BattleCalculator data={data} trainersData={trainersData} t={t} />
+        <BattleCalculator data={data} t={t} />
       </div>
       <div hidden={calc !== 'sell'}>
         <SellCalculator data={data} sell={sell} onSellChange={onSellChange} lang={lang} t={t} />

@@ -1,12 +1,14 @@
 import React, { useRef, useState } from 'react';
 import { PawPrint, Swords } from 'lucide-react';
-import type { MoneyData, Region, TrainerMode, TrainersDataset } from '../../types';
+import type { MoneyData, Region, TrainerMode } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { formatMoney, getBattlePayout, getTrainerPayout } from '../../utils/money';
 import { REGIONS } from '../../utils/journey';
 import { getAce, getTrainers } from '../../utils/trainers';
+import { useTrainers } from '../../utils/trainerTeams';
 import { BigSprite } from '../BigSprite';
 import { ModePicker } from '../trainer/ModePicker';
+import { TrainersLoading } from '../trainer/TrainersLoading';
 import { CALC_GRID, PhoneBar, RESULT_BOX } from '../CalcParts';
 import { Choice, FILTER_IDLE } from '../Choices';
 import { Stepper, Total } from './MoneyParts';
@@ -14,7 +16,7 @@ import { Stepper, Total } from './MoneyParts';
 const LEVELS = [10, 25, 50, 75, 100];
 
 /** What winning pays, against wild Pokémon or a trainer of a region. */
-export const BattleCalculator: React.FC<{ data: MoneyData; trainersData: TrainersDataset; t: Translations }> = ({ data, trainersData, t }) => {
+export const BattleCalculator: React.FC<{ data: MoneyData; t: Translations }> = ({ data, t }) => {
   const m = t.money;
   const [mode, setMode] = useState<TrainerMode>('default');
   /** Null: wild Pokémon. */
@@ -24,6 +26,7 @@ export const BattleCalculator: React.FC<{ data: MoneyData; trainersData: Trainer
   const [level, setLevel] = useState(50);
   const resultRef = useRef<HTMLElement>(null);
 
+  const { data: trainersData, waiting, failed } = useTrainers(region ? [mode] : []);
   // The place in the region stays when the region or the mode changes.
   const trainers = region ? getTrainers(trainersData, mode, region).filter((tr) => tr.team.length > 0) : [];
   const trainer = trainers.find((tr) => tr.order === order) ?? trainers[0];
@@ -50,6 +53,7 @@ export const BattleCalculator: React.FC<{ data: MoneyData; trainersData: Trainer
         {region ? (
           <>
             <ModePicker value={mode} onChange={setMode} accent="emerald" folded t={t} />
+            {waiting && <TrainersLoading failed={failed} className="h-96" t={t} />}
             <div role="group" aria-label={m.opponent} className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {trainers.map((tr) => {
                 const on = tr === trainer;
@@ -72,7 +76,7 @@ export const BattleCalculator: React.FC<{ data: MoneyData; trainersData: Trainer
                 );
               })}
             </div>
-            <PhoneBar icon={Swords} label={trainer.name} value={formatMoney(payout.average)} target={resultRef} />
+            {trainer && <PhoneBar icon={Swords} label={trainer.name} value={formatMoney(payout.average)} target={resultRef} />}
           </>
         ) : (
           <>
@@ -95,7 +99,7 @@ export const BattleCalculator: React.FC<{ data: MoneyData; trainersData: Trainer
         )}
       </div>
 
-      <section ref={resultRef} aria-label={m.average} className={`${RESULT_BOX} flex flex-col gap-4`}>
+      <section ref={resultRef} aria-label={m.average} className={`${RESULT_BOX} ${waiting ? 'hidden' : 'flex'} flex-col gap-4`}>
         <div className="flex items-center gap-3">
           <span className="shrink-0 rounded-xl bg-slate-800/80 p-1.5">
             {ace ? <BigSprite key={ace.sprite} src={ace.sprite} className="h-16 w-16" /> : <PawPrint aria-hidden className="m-2 h-12 w-12 text-lime-300" />}

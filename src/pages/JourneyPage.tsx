@@ -1,10 +1,11 @@
 import React, { useRef, useState } from 'react';
 import { Crown, PartyPopper, Undo2 } from 'lucide-react';
-import type { Language, Region, TrainersDataset } from '../types';
+import type { Language, Region } from '../types';
 import type { Translations } from '../i18n/translations';
 import { REGIONS, type JourneySelection } from '../utils/journey';
 import { getStructureBiomes } from '../utils/legendary';
 import { useJourney } from '../utils/pokemonDetails';
+import { useTrainers } from '../utils/trainerTeams';
 import { ClearButton } from '../components/ClearButton';
 import { PageNotes } from '../components/PageNotes';
 import { StopCard } from '../components/journey/StopCard';
@@ -14,9 +15,9 @@ import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
 import { RegionModeBar } from '../components/trainer/RegionModeBar';
+import { TrainersLoading } from '../components/trainer/TrainersLoading';
 
 interface JourneyPageProps {
-  trainersData: TrainersDataset;
   selection: JourneySelection;
   onChange: (selection: JourneySelection) => void;
   onOpenTrainer: (trainerId: string) => void;
@@ -26,10 +27,11 @@ interface JourneyPageProps {
   t: Translations;
 }
 
-export const JourneyPage: React.FC<JourneyPageProps> = ({ trainersData, selection, onChange, onOpenTrainer, onOpenBuilds, onOpenLegendaries, lang, t }) => {
+export const JourneyPage: React.FC<JourneyPageProps> = ({ selection, onChange, onOpenTrainer, onOpenBuilds, onOpenLegendaries, lang, t }) => {
   const j = t.journey;
   const { region, mode, beaten } = selection;
   const { data, failed, retry } = useJourney();
+  const trainers = useTrainers([mode]);
   /** Trainer looked at instead of the next one. */
   const [viewed, setViewed] = useState<number | null>(null);
   /** Progress just cleared, to bring it back after a slip of the finger. */
@@ -66,7 +68,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ trainersData, selectio
     if (detailRef.current && detailRef.current.getBoundingClientRect().top < 0) detailRef.current.scrollIntoView({ block: 'start' });
   };
   const stateOf = (i: number) => (i < done ? 'done' : i === done ? 'next' : 'later');
-  const trainerAt = (i: number) => trainersData[mode].find((x) => x.region === region && x.order === i + 1)!;
+  const trainer = index === null ? undefined : trainers.data[mode]?.find((x) => x.region === region && x.order === index + 1);
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
@@ -112,20 +114,22 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ trainersData, selectio
                   </button>
                 )}
               </section>
+            ) : !trainer ? (
+              <TrainersLoading failed={trainers.failed} className="h-96" t={t} />
             ) : (
               <StopCard
                 key={`${region}|${index}`}
                 data={data}
                 stop={current.stops[index]}
-                trainer={trainerAt(index)}
+                trainer={trainer}
                 order={index + 1}
                 cap={current.caps[mode][index]}
                 level={current.levels[mode][index]}
                 state={stateOf(index)}
                 ownRewards={mode === 'default'}
                 onBeaten={() => toggle(index)}
-                onOpenTeam={() => onOpenTrainer(trainerAt(index).id)}
-                onOpenBuilds={() => onOpenBuilds(trainerAt(index).id)}
+                onOpenTeam={() => onOpenTrainer(trainer.id)}
+                onOpenBuilds={() => onOpenBuilds(trainer.id)}
                 lang={lang}
                 t={t}
               />

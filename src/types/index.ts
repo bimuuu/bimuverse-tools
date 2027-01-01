@@ -1065,7 +1065,8 @@ export interface TrainerEntry {
   team: TrainerPokemon[];
 }
 
-export type TrainersDataset = Record<TrainerMode, TrainerEntry[]>;
+/** The modes loaded so far. */
+export type TrainersDataset = Partial<Record<TrainerMode, TrainerEntry[]>>;
 
 export interface WeaknessEntry {
   type: PokemonType;

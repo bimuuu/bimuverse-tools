@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Users } from 'lucide-react';
-import type { Language, SpawnEntry, TrainersDataset } from '../types';
+import type { Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { applyForm, NORMAL_FORM } from '../utils/battleForms';
 import { countWins, findCounters, getAceSlot, getSetFoes, getTrainerFoe, rankCounters, sortCounters, summarizeFoe, type Counter } from '../utils/counters';
@@ -11,6 +11,7 @@ import { useBattleData, useBuilds, useCandidates, useTeamDetails } from '../util
 import type { TeamMember } from '../utils/team';
 import type { Candidate, RarityLimit } from '../utils/teamAdvisor';
 import { getTrainers } from '../utils/trainers';
+import { findTrainer, readTrainerId, useTrainers } from '../utils/trainerTeams';
 import { BigSprite } from '../components/BigSprite';
 import { FormChoices } from '../components/builds/SetChoices';
 import { PokemonPicker } from '../components/builds/PokemonPicker';
@@ -27,13 +28,13 @@ import { Panel } from '../components/Panel';
 import { ExampleCards } from '../components/pokemon/ExampleCards';
 import { FormSwitcher } from '../components/trainer/FormSwitcher';
 import { RegionModeBar } from '../components/trainer/RegionModeBar';
+import { TrainersLoading } from '../components/trainer/TrainersLoading';
 import { MoreButton } from '../components/MoreButton';
 import { useByDex } from '../utils/byDex';
 import { EmptyBox } from '../components/EmptyBox';
 
 interface CountersPageProps {
   spawns: SpawnEntry[];
-  trainersData: TrainersDataset;
   /** The visitor's own team. */
   team: TeamMember[];
   journey: Pick<JourneySelection, 'region' | 'mode'>;
@@ -51,7 +52,7 @@ const MOST = 18;
 const keyOf = ({ dexId, form }: { dexId: number; form?: string }) => (form ? `${dexId}.${form}` : String(dexId));
 const nameForm = (name: string, form?: string) => (form ? `${name} (${form.replace(/-/g, ' ')})` : name);
 
-export const CountersPage: React.FC<CountersPageProps> = ({ spawns, trainersData, team, journey, onOpenBuilds, onOpenTeam, lang, t }) => {
+export const CountersPage: React.FC<CountersPageProps> = ({ spawns, team, journey, onOpenBuilds, onOpenTeam, lang, t }) => {
   const x = t.counters;
   const [pokemon, setPokemon] = useFilter('counters', 'pokemon');
   const [form, setForm] = useFilter('counters', 'form');
@@ -67,9 +68,13 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, trainersData
   const limit = limitChoice || 'Ultra-Rare';
 
   const byDex = useByDex(spawns);
-  const trainer = useMemo(() => (trainerId ? Object.values(trainersData).flat().find((tr) => tr.id === trainerId) : undefined), [trainersData, trainerId]);
-  const wild = trainer ? undefined : byDex.get(Number(pokemon));
-  const chosen = Boolean(trainer || wild);
+  const linkedMode = readTrainerId(trainerId)?.mode;
+  const { data: trainersData, waiting, failed: noTrainers } = useTrainers([linkedMode]);
+  const trainer = findTrainer(trainersData, trainerId);
+  const wild = trainer || waiting ? undefined : byDex.get(Number(pokemon));
+  const chosen = Boolean(trainer || waiting || wild);
+  /** To pick one from. */
+  const offered = useTrainers(chosen ? [] : [mode]);
 
   const linked = Math.round(Number(levelText));
   const wildLevel = linked >= 1 && linked <= 100 ? linked : DEFAULT_LEVEL;
@@ -147,9 +152,9 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, trainersData
   const nameOf = (c: Counter) => nameForm(byDex.get(c.dexId)?.name ?? '', c.form);
   const spriteOf = (c: Counter) => c.sprite ?? byDex.get(c.dexId)?.sprite ?? '';
 
-  const failed = chosen && (battle.failed || builds.failed || candidates.failed || details.failed.size > 0);
-  const retry = () => [battle, builds, candidates, details].forEach((d) => d.retry());
-  const trainers = getTrainers(trainersData, mode, region);
+  const failed = chosen && (noTrainers || battle.failed || builds.failed || candidates.failed || details.failed.size > 0);
+  const retry = () => noTrainers ? window.location.reload() : [battle, builds, candidates, details].forEach((d) => d.retry());
+  const trainers = getTrainers(offered.data, mode, region);
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
@@ -239,6 +244,7 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, trainersData
             <h2 className="text-lg font-bold text-white">{x.acesTitle}</h2>
             <p className="mb-3 mt-0.5 text-sm text-slate-300">{x.acesHint}</p>
             <RegionModeBar region={region} mode={mode} onRegion={setRegion} onMode={setMode} accent="amber" t={t} />
+            {offered.waiting && <TrainersLoading failed={offered.failed} className="mt-3 h-96" t={t} />}
             <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
               {trainers.filter((tr) => tr.team.length).map((tr) => {
                 const ace = tr.team[getAceSlot(tr)];

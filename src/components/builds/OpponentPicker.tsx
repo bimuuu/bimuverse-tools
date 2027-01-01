@@ -1,28 +1,32 @@
 import React, { useState } from 'react';
 import { Swords, X } from 'lucide-react';
-import type { Region, TrainerEntry, TrainerMode, TrainersDataset } from '../../types';
+import type { Region, TrainerEntry, TrainerMode } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { getTopLevel, getTrainers } from '../../utils/trainers';
+import { useTrainers } from '../../utils/trainerTeams';
 import { Modal } from '../Modal';
 import { getModeLabels } from '../trainer/ModePicker';
 import { RegionModeBar } from '../trainer/RegionModeBar';
 import { TrainerEmblem } from '../trainer/TrainerEmblem';
 import { getTrainerLook } from '../trainer/trainerLooks';
+import { TrainersLoading } from '../trainer/TrainersLoading';
 import { TrainerTiles } from '../trainer/TrainerTiles';
 
 interface OpponentPickerProps {
-  trainersData: TrainersDataset;
   trainer?: TrainerEntry;
+  /** One is chosen, but not loaded yet. */
+  waiting: boolean;
   /** Undefined: build for no one in particular. */
   onChange: (trainerId: string | undefined) => void;
   t: Translations;
 }
 
 /** The trainer to build against, picked from badges in a window. */
-export const OpponentPicker: React.FC<OpponentPickerProps> = ({ trainersData, trainer, onChange, t }) => {
+export const OpponentPicker: React.FC<OpponentPickerProps> = ({ trainer, waiting, onChange, t }) => {
   const [open, setOpen] = useState(false);
   const [region, setRegion] = useState<Region>('kanto');
   const [mode, setMode] = useState<TrainerMode>('default');
+  const teams = useTrainers(open ? [mode] : []);
   const show = () => {
     if (trainer) {
       setRegion(trainer.region);
@@ -49,14 +53,14 @@ export const OpponentPicker: React.FC<OpponentPickerProps> = ({ trainersData, tr
           </span>
         )}
         <span className="min-w-0 flex-1">
-          <span className="block break-words text-base font-extrabold leading-tight text-white">{trainer ? trainer.name : t.builds.pickOpponent}</span>
+          <span className="block break-words text-base font-extrabold leading-tight text-white">{trainer ? trainer.name : waiting ? t.detailsLoading : t.builds.pickOpponent}</span>
           <span className="block text-xs font-medium text-slate-100">
-            {trainer ? `${t.journey.regions[trainer.region]} · Lv. ${getTopLevel(trainer)} · ${getModeLabels(t)[trainer.mode]}` : t.builds.noOpponent}
+            {trainer ? `${t.journey.regions[trainer.region]} · Lv. ${getTopLevel(trainer)} · ${getModeLabels(t)[trainer.mode]}` : waiting ? '' : t.builds.noOpponent}
           </span>
         </span>
         {trainer && <span className="hidden shrink-0 rounded-lg bg-slate-950/70 sm:block px-2.5 py-1.5 text-xs font-bold text-white">{t.builds.changeOpponent}</span>}
       </button>
-      {trainer && (
+      {(trainer || waiting) && (
         <button
           type="button"
           onClick={() => onChange(undefined)}
@@ -72,15 +76,15 @@ export const OpponentPicker: React.FC<OpponentPickerProps> = ({ trainersData, tr
           <h2 className="mb-4 pr-14 text-xl font-extrabold text-white">{t.builds.pickOpponent}</h2>
           <RegionModeBar region={region} mode={mode} onRegion={setRegion} onMode={setMode} accent="teal" t={t} />
           <div className="mt-4">
-            <TrainerTiles
-              trainers={getTrainers(trainersData, mode, region).filter((x) => x.team.length > 0)}
+            {teams.waiting ? <TrainersLoading failed={teams.failed} className="h-72" t={t} /> : <TrainerTiles
+              trainers={getTrainers(teams.data, mode, region).filter((x) => x.team.length > 0)}
               selectedId={trainer?.id}
               onSelect={(id) => {
                 setOpen(false);
                 onChange(id);
               }}
               t={t}
-            />
+            />}
           </div>
         </Modal>
       )}

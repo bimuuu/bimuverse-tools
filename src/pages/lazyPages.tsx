@@ -1,27 +1,28 @@
 import React, { lazy, type ComponentType } from 'react';
-import type { EvolutionDataset, PageTab, SpawnEntry, TrainersDataset } from '../types';
+import type { EvolutionDataset, PageTab, SpawnEntry } from '../types';
+import { readJourney } from '../utils/journey';
+import { loadTrainers, readTrainerId } from '../utils/trainerTeams';
 
 // Each page and the data it needs are separate files, loaded when the page is first opened.
 // The browser keeps them after that. Pages get the data as props, so they need not wait for it.
 const loadSpawns = async () => ({ spawns: (await import('../data/spawns.json')).default as SpawnEntry[] });
 const loadEvolutions = async () => ({ evolutionData: (await import('../data/evolution-chains.json')).default as EvolutionDataset });
-const loadTrainers = async (): Promise<{ trainersData: TrainersDataset }> => {
-  const [normal, tough, hell, toughTriples, hellTriples] = await Promise.all([
-    import('virtual:trainers/default'),
-    import('virtual:trainers/tough-gyms'),
-    import('virtual:trainers/hell-mode'),
-    import('virtual:trainers/tough-triples'),
-    import('virtual:trainers/hell-mode-triples'),
-  ]);
-  return {
-    trainersData: {
-      default: normal.default,
-      'tough-gyms': tough.default,
-      'hell-mode': hell.default,
-      'tough-triples': toughTriples.default,
-      'hell-mode-triples': hellTriples.default,
-    },
-  };
+
+/** Pages ask for the trainers of a mode themselves. This starts the one they will ask for first together with the page, where that is known. */
+function startTrainers(tab: PageTab): void {
+  const params = new URLSearchParams(window.location.search);
+  const here = params.get('tab') === tab;
+  const linked = here ? readTrainerId(params.get('trainer') ?? undefined)?.mode : undefined;
+  const mode =
+    tab === 'money' ? 'default'
+    : tab === 'journey' || (tab === 'counters' && here && !params.get('pokemon')) ? (linked ?? readJourney(params).mode)
+    : tab === 'trainers' && here ? (linked ?? 'default')
+    : linked;
+  if (mode) loadTrainers(mode).catch(() => undefined);
+}
+const withTrainers = <D,>(tab: PageTab, loadData: () => Promise<D>) => () => {
+  startTrainers(tab);
+  return loadData();
 };
 
 const merge = async <A, B>(a: Promise<A>, b: Promise<B>): Promise<A & B> => ({ ...(await a), ...(await b) });
@@ -55,15 +56,15 @@ export const FishingPage = lazyPage('fishing', () => import('./FishingPage').the
 export const RidePage = lazyPage('ride', () => import('./RidePage').then((m) => m.RidePage), loadSpawns);
 export const FossilsPage = lazyPage('fossils', () => import('./FossilsPage').then((m) => m.FossilsPage), loadSpawns);
 export const StartPage = lazyPage('start', () => import('./StartPage').then((m) => m.StartPage), loadSpawns);
-export const JourneyPage = lazyPage('journey', () => import('./JourneyPage').then((m) => m.JourneyPage), loadTrainers);
-export const BuildsPage = lazyPage('builds', () => import('./BuildsPage').then((m) => m.BuildsPage), () => merge(loadSpawns(), loadTrainers()));
-export const PlansPage = lazyPage('plans', () => import('./PlansPage').then((m) => m.PlansPage), () => merge(loadSpawns(), loadTrainers()));
-export const CountersPage = lazyPage('counters', () => import('./CountersPage').then((m) => m.CountersPage), () => merge(loadSpawns(), loadTrainers()));
+export const JourneyPage = lazyPage('journey', () => import('./JourneyPage').then((m) => m.JourneyPage), withTrainers('journey', loadNothing));
+export const BuildsPage = lazyPage('builds', () => import('./BuildsPage').then((m) => m.BuildsPage), withTrainers('builds', loadSpawns));
+export const PlansPage = lazyPage('plans', () => import('./PlansPage').then((m) => m.PlansPage), loadSpawns);
+export const CountersPage = lazyPage('counters', () => import('./CountersPage').then((m) => m.CountersPage), withTrainers('counters', loadSpawns));
 export const MovesPage = lazyPage('moves', () => import('./MovesPage').then((m) => m.MovesPage), loadSpawns);
 export const AbilitiesPage = lazyPage('abilities', () => import('./AbilitiesPage').then((m) => m.AbilitiesPage), loadSpawns);
 export const HeldItemsPage = lazyPage('held', () => import('./HeldItemsPage').then((m) => m.HeldItemsPage), loadSpawns);
 export const TrainingPage = lazyPage('training', () => import('./TrainingPage').then((m) => m.TrainingPage), loadSpawns);
-export const TrainerScoutingPage = lazyPage('trainers', () => import('./TrainerScoutingPage').then((m) => m.TrainerScoutingPage), () => merge(merge(loadSpawns(), loadTrainers()), loadEvolutions()));
+export const TrainerScoutingPage = lazyPage('trainers', () => import('./TrainerScoutingPage').then((m) => m.TrainerScoutingPage), withTrainers('trainers', () => merge(loadSpawns(), loadEvolutions())));
 export const RaidPage = lazyPage('raid', () => import('./RaidPage').then((m) => m.RaidPage), loadSpawns);
 export const TypeChartPage = lazyPage('type-chart', () => import('./TypeChartPage').then((m) => m.TypeChartPage), loadSpawns);
 export const DropsPage = lazyPage('drops', () => import('./DropsPage').then((m) => m.DropsPage), loadSpawns);
@@ -72,6 +73,6 @@ export const ItemsPage = lazyPage('items', () => import('./ItemsPage').then((m) 
 export const BiomesPage = lazyPage('biomes', () => import('./BiomesPage').then((m) => m.BiomesPage), loadSpawns);
 export const PlacesPage = lazyPage('places', () => import('./PlacesPage').then((m) => m.PlacesPage), loadSpawns);
 export const BerriesPage = lazyPage('berries', () => import('./BerriesPage').then((m) => m.BerriesPage), loadNothing);
-export const MoneyPage = lazyPage('money', () => import('./MoneyPage').then((m) => m.MoneyPage), loadTrainers);
+export const MoneyPage = lazyPage('money', () => import('./MoneyPage').then((m) => m.MoneyPage), withTrainers('money', loadNothing));
 export const HelpPage = lazyPage('help', () => import('./HelpPage').then((m) => m.HelpPage), loadNothing);
 export const AboutPage = lazyPage('about', () => import('./AboutPage').then((m) => m.AboutPage), loadNothing);
