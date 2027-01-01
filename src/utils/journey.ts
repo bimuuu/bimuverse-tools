@@ -34,6 +34,17 @@ export function getLevelCap({ regions }: JourneyData, { mode, beaten }: JourneyS
 
 const KEY = 'bimuverse-journey';
 
+/** Only what makes sense of something saved. */
+export function parseJourney(x: unknown): JourneySelection {
+  const { region, mode, beaten: counts } = (x ?? {}) as Partial<JourneySelection>;
+  const beaten: JourneySelection['beaten'] = {};
+  for (const r of REGIONS) {
+    const n = Number(counts?.[r]);
+    if (Number.isInteger(n) && n > 0) beaten[r] = Math.min(n, 13);
+  }
+  return { region: REGIONS.includes(region!) ? region! : 'kanto', mode: MODES.includes(mode!) ? mode! : 'default', beaten };
+}
+
 /** The link decides what is shown; progress is always the visitor's own. */
 export function readJourney(params: URLSearchParams): JourneySelection {
   let saved: Partial<JourneySelection> = {};
@@ -43,14 +54,7 @@ export function readJourney(params: URLSearchParams): JourneySelection {
     // unreadable: start over
   }
   const shared = params.get('tab') === 'journey' && params.has('region');
-  const region = (shared ? params.get('region') : saved.region) as Region;
-  const mode = (shared ? params.get('mode') : saved.mode) as TrainerMode;
-  const beaten: JourneySelection['beaten'] = {};
-  for (const r of REGIONS) {
-    const n = Number(saved.beaten?.[r]);
-    if (Number.isInteger(n) && n > 0) beaten[r] = Math.min(n, 13);
-  }
-  return { region: REGIONS.includes(region) ? region : 'kanto', mode: MODES.includes(mode) ? mode : 'default', beaten };
+  return parseJourney(shared ? { region: params.get('region'), mode: params.get('mode'), beaten: saved.beaten } : saved);
 }
 
 export function saveJourney(selection: JourneySelection): void {

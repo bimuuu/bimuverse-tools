@@ -4,10 +4,10 @@ import { useSyncExternalStore } from 'react';
 export function createSavedList<T>(key: string, isValid: (x: unknown) => x is T, size: number) {
   let list: readonly T[] | null = null;
   const listeners = new Set<() => void>();
+  const parse = (x: unknown): readonly T[] => (Array.isArray(x) ? x.filter(isValid).slice(0, size) : []);
   const read = (): readonly T[] => {
     try {
-      const saved: unknown = JSON.parse(localStorage.getItem(key) ?? '[]');
-      return Array.isArray(saved) ? saved.filter(isValid).slice(0, size) : [];
+      return parse(JSON.parse(localStorage.getItem(key) ?? '[]'));
     } catch {
       return []; // unreadable: start over
     }
@@ -36,5 +36,5 @@ export function createSavedList<T>(key: string, isValid: (x: unknown) => x is T,
       window.removeEventListener('storage', onStorage);
     };
   };
-  return { get, set, use: () => useSyncExternalStore(subscribe, get) };
+  return { get, set, parse, use: () => useSyncExternalStore(subscribe, get) };
 }

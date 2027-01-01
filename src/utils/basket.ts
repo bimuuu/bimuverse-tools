@@ -1,66 +1,32 @@
-import { useSyncExternalStore } from 'react';
 import type { ItemFinderData, ItemGroup } from '../types';
 import { searchItems, type ItemEntry } from './itemFinder';
+import { createSavedList } from './savedList';
 
 /** What the player wants to buy, in the order it was added. */
 export type Basket = readonly (readonly [id: string, count: number])[];
 
-const KEY = 'bimuverse-basket';
 export const MAX_COUNT = 9999;
 
-const isRow = (row: unknown): row is [string, number] => Array.isArray(row) && typeof row[0] === 'string' && Number.isInteger(row[1]) && row[1] > 0 && row[1] <= MAX_COUNT;
+const isRow = (row: unknown): row is Basket[number] => Array.isArray(row) && typeof row[0] === 'string' && Number.isInteger(row[1]) && row[1] > 0 && row[1] <= MAX_COUNT;
 
-function read(): Basket {
-  try {
-    const saved: unknown = JSON.parse(localStorage.getItem(KEY) ?? '[]');
-    return Array.isArray(saved) ? saved.filter(isRow) : [];
-  } catch {
-    return []; // unreadable: start over
-  }
-}
+const basket = createSavedList('bimuverse-basket', isRow, Infinity);
+export const readBasket = basket.get;
+export const parseBasket = basket.parse;
+export const saveBasket = basket.set;
 
-let basket: Basket | null = null;
-const listeners = new Set<() => void>();
-const current = (): Basket => (basket ??= read());
-
-function save(next: Basket): void {
-  basket = next;
-  try {
-    localStorage.setItem(KEY, JSON.stringify(next));
-  } catch {
-    // storage is unavailable: the basket lasts for this visit
-  }
-  listeners.forEach((tell) => tell());
-}
-
-const subscribe = (tell: () => void) => {
-  // Another tab changed it.
-  const onStorage = (e: StorageEvent) => {
-    if (e.key !== KEY && e.key !== null) return;
-    basket = null;
-    tell();
-  };
-  listeners.add(tell);
-  window.addEventListener('storage', onStorage);
-  return () => {
-    listeners.delete(tell);
-    window.removeEventListener('storage', onStorage);
-  };
-};
-
-export const useBasket = (): Basket => useSyncExternalStore(subscribe, current);
+export const useBasket = basket.use;
 export const countInBasket = (list: Basket, id: string): number => list.find(([key]) => key === id)?.[1] ?? 0;
 
 /** Zero takes it out. */
 export function setInBasket(id: string, count: number): void {
   const n = Math.min(MAX_COUNT, Math.max(0, count));
-  const list = current();
-  if (!n) save(list.filter(([key]) => key !== id));
-  else if (countInBasket(list, id)) save(list.map((row) => (row[0] === id ? [id, n] : row)));
-  else save([...list, [id, n]]);
+  const list = readBasket();
+  if (!n) saveBasket(list.filter(([key]) => key !== id));
+  else if (countInBasket(list, id)) saveBasket(list.map((row) => (row[0] === id ? [id, n] : row)));
+  else saveBasket([...list, [id, n]]);
 }
-export const addToBasket = (id: string, count = 1): void => setInBasket(id, countInBasket(current(), id) + count);
-export const emptyBasket = (): void => save([]);
+export const addToBasket = (id: string, count = 1): void => setInBasket(id, countInBasket(readBasket(), id) + count);
+export const emptyBasket = (): void => saveBasket([]);
 
 export interface BasketRow {
   id: string;

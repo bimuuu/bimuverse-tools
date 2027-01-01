@@ -13,6 +13,8 @@ export const hasStar = (item: string) => item !== 'cobbledgacha:koban_coin';
 
 /** Newest first. */
 export const useStars = stars.use;
+export const readStars = stars.get;
+export const parseStars = stars.parse;
 export const saveStars = stars.set;
 
 /** False: there is no room for it. */

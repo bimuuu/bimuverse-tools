@@ -1121,6 +1121,14 @@ const App: React.FC = () => {
             onBuildPokemon={handleBuildPokemon}
             onOpenSpawns={() => handleOpenPage("spawns")}
             onOpenItems={() => handleOpenPage("items")}
+            onRestore={({ team, journey, hunt }) => {
+              saveTeam(team);
+              setBuilds((current) => (current.shared ? current : { team, slot: null }));
+              saveHunt(hunt);
+              setHunt((current) => (current.shared ? current : hunt));
+              setJourney(journey);
+              finishWelcome(); // no questions for someone who plays already
+            }}
             lang={lang}
             t={t}
           />

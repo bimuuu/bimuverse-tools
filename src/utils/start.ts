@@ -30,10 +30,11 @@ export function getStarters(data: StartData, group: string, count = 6): StarterE
 
 const KEY = 'bimuverse-start';
 
+export const parseSteps = (saved: unknown): StartStep[] => (Array.isArray(saved) ? START_STEPS.filter((step) => saved.includes(step)) : []);
+
 export function readSteps(): StartStep[] {
   try {
-    const saved: unknown = JSON.parse(localStorage.getItem(KEY) ?? '[]');
-    return Array.isArray(saved) ? START_STEPS.filter((step) => saved.includes(step)) : [];
+    return parseSteps(JSON.parse(localStorage.getItem(KEY) ?? '[]'));
   } catch {
     return []; // unreadable: start over
   }

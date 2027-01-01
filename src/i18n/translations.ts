@@ -770,6 +770,35 @@ export interface Translations {
     findPokemon: string;
     findItems: string;
   };
+  /** Taking plans, stars and progress to another device as text. */
+  backup: {
+    open: string;
+    title: string;
+    hint: string;
+    copyTab: string;
+    pasteTab: string;
+    /** The team on the Builds page, as a label beside its size. */
+    team: string;
+    beaten: string;
+    copy: string;
+    copied: string;
+    copyHint: string;
+    copyFailed: string;
+    /** For screen readers. */
+    text: string;
+    once: string;
+    nothing: string;
+    placeholder: string;
+    found: string;
+    bad: Record<"none" | "cut", string>;
+    restore: string;
+    join: string;
+    joinHint: string;
+    replace: string;
+    replaceHint: string;
+    done: string;
+    doneLeft: (n: number) => string;
+  };
   plans: {
     /** The plans and the stars, as a group of tabs. */
     keptLabel: string;
@@ -2511,7 +2540,7 @@ const th: Translations = {
       forms: ["ร่าง Alolan, Galarian, Hisuian ดูตรงไหน", "อยู่ในกล่อง “ฟอร์มพิเศษ” บนการ์ดของตัวนั้นในหน้าคลัง ส่วน Mega และ Gigantamax อยู่ในหน้าร่างพิเศษ"],
       legend: ["ทำไมตัวในตำนานหลายตัวไม่มี % การเกิด", "เพราะไม่ได้เกิดเองแบบสุ่ม ต้องไปที่เฉพาะหรือใช้ของอัญเชิญ หน้าตัวในตำนานบอกวิธีทีละขั้น"],
       groups: ["“All Forest biomes” หมายถึงอะไร", "ไปไบโอมไหนก็ได้ในกลุ่มนั้น กดที่ชื่อบนการ์ดเพื่อดูว่ามีไบโอมอะไรบ้าง"],
-      saved: ["ทีมและความคืบหน้าจะหายไหม", "เก็บไว้ในเบราว์เซอร์ที่ใช้อยู่ เปลี่ยนเครื่องหรือล้างข้อมูลเบราว์เซอร์แล้วจะไม่เห็น ถ้าอยากเก็บหลายทีม ให้กด “บันทึกแผนนี้” ในหน้าจัดเซ็ต ถ้าจะย้ายทีม ให้คัดลอกลิงก์ทีมไปเปิดในเครื่องใหม่"],
+      saved: ["ทีมและความคืบหน้าจะหายไหม", "เก็บไว้ในเบราว์เซอร์ที่ใช้อยู่ เปลี่ยนเครื่องหรือล้างข้อมูลเบราว์เซอร์แล้วจะไม่เห็น ถ้าอยากเก็บหลายทีม ให้กด “บันทึกแผนนี้” ในหน้าจัดเซ็ต ถ้าจะย้ายทุกอย่างไปอีกเครื่อง ให้กด “สำรองหรือย้ายเครื่อง” ในหน้าแผนของฉัน"],
       share: ["ส่งทีมหรือแผนให้เพื่อนอย่างไร", "ในหน้าจัดเซ็ตกด “คัดลอกลิงก์ทีม” (ในมือถือเป็นรูปโซ่) ส่วนแผนล่าให้คัดลอกที่อยู่เว็บส่งได้เลย ของเดิมที่เพื่อนบันทึกไว้จะไม่หาย"],
       server: ["ทำไมในเซิร์ฟเวอร์ที่เล่นไม่เหมือนในเว็บ", "เว็บนี้ใช้ข้อมูลของ COBBLEVERSE แบบดั้งเดิม เซิร์ฟเวอร์ที่ปรับการตั้งค่าหรือเพิ่มม็อดเองจึงอาจต่างไป"],
       wrong: ["เจอข้อมูลผิดหรืออยากเสนอแนะ แจ้งที่ไหน", "กดปุ่มด้านล่าง แล้วบอกว่าเจอที่หน้าไหนและควรเป็นอย่างไร ต้องมีบัญชี GitHub"],
@@ -2829,6 +2858,35 @@ const th: Translations = {
     how: "กดปุ่มดาวบนการ์ดหรือในหน้าต่างรายละเอียด",
     findPokemon: "ไปหาโปเกม่อน",
     findItems: "ไปหาไอเทม",
+  },
+  backup: {
+    open: "สำรองหรือย้ายเครื่อง",
+    title: "สำรองหรือย้ายเครื่อง",
+    hint: "คัดลอกทุกอย่างเป็นข้อความ แล้วนำไปวางในอีกเครื่อง",
+    copyTab: "คัดลอกจากเครื่องนี้",
+    pasteTab: "วางในเครื่องนี้",
+    team: "ตัวในทีมที่จัดอยู่",
+    beaten: "เทรนเนอร์ที่ชนะแล้ว",
+    copy: "คัดลอกข้อความ",
+    copied: "คัดลอกแล้ว",
+    copyHint: "ส่งข้อความนี้ให้ตัวเอง เปิดหน้านี้ในอีกเครื่อง แล้วเลือก “วางในเครื่องนี้”",
+    copyFailed: "คัดลอกให้ไม่ได้ กดค้างที่ข้อความด้านล่างแล้วเลือกคัดลอกเอง",
+    text: "ข้อความสำรอง",
+    once: "สองเครื่องไม่ได้เชื่อมกัน ถ้าแก้อะไรเพิ่ม ให้คัดลอกใหม่อีกครั้ง",
+    nothing: "เครื่องนี้ยังไม่มีอะไรให้คัดลอก",
+    placeholder: "วางข้อความจากอีกเครื่องที่นี่",
+    found: "ในข้อความนี้มี",
+    bad: {
+      none: "ไม่ใช่ข้อความสำรองของเว็บนี้ ต้องขึ้นต้นด้วย BIMUVERSE1",
+      cut: "ข้อความไม่ครบหรือถูกแก้ ลองคัดลอกใหม่ทั้งหมด",
+    },
+    restore: "นำเข้าเครื่องนี้",
+    join: "รวมกับของเดิม",
+    joinHint: "ของในเครื่องนี้อยู่ครบ ส่วนยิมใช้ความคืบหน้าของเครื่องที่ชนะมากกว่า",
+    replace: "แทนที่ของเดิมทั้งหมด",
+    replaceHint: "เครื่องนี้จะมีแค่สิ่งที่อยู่ในข้อความ",
+    done: "นำเข้าเรียบร้อยแล้ว",
+    doneLeft: (n) => `นำเข้าแล้ว แต่มี ${n} อย่างที่ใส่ไม่พอ`,
   },
   plans: {
     keptLabel: "สิ่งที่เก็บไว้",
@@ -4789,7 +4847,7 @@ const en: Translations = {
       forms: ["Where are Alolan, Galarian and Hisuian forms?", "In the “Special Forms” box on the Pokémon's card on the Spawns page. Mega and Gigantamax are on the Forms page"],
       legend: ["Why do many legendaries have no spawn %?", "They don't spawn at random. You go to a certain place or use an item to summon them. The Legendary page shows each step"],
       groups: ["What does “All Forest biomes” mean?", "Any biome in that group works. Press the name on the card to see which ones they are"],
-      saved: ["Can I lose my team and progress?", "They are kept in this browser. You won't see them on another device or after clearing browser data. To keep several teams, press “Save this plan” on the Builds page. To move a team, copy its link and open it on the new device"],
+      saved: ["Can I lose my team and progress?", "They are kept in this browser. You won't see them on another device or after clearing browser data. To keep several teams, press “Save this plan” on the Builds page. To take everything to another device, press “Back up or move” on the My plans page"],
       share: ["How do I send my team or plan to a friend?", "On the Builds page press “Copy team link” (a chain icon on phones). For the Hunt plan, copy the web address. What your friend has saved is kept"],
       server: ["Why is my server different from this site?", "The site follows the original COBBLEVERSE. A server that changes settings or adds mods can differ"],
       wrong: ["I found a mistake or have an idea. Where do I send it?", "Press the button below and say which page it is on and what it should be. You need a GitHub account"],
@@ -5107,6 +5165,35 @@ const en: Translations = {
     how: "Press the star on a card or in its details",
     findPokemon: "Find a Pokémon",
     findItems: "Find an item",
+  },
+  backup: {
+    open: "Back up or move",
+    title: "Back up or move to another device",
+    hint: "Copy everything as text and paste it on your other device",
+    copyTab: "Copy from this device",
+    pasteTab: "Paste on this device",
+    team: "In your current team",
+    beaten: "Trainers beaten",
+    copy: "Copy the text",
+    copied: "Copied",
+    copyHint: "Send the text to yourself, open this page on the other device and choose “Paste on this device”",
+    copyFailed: "Could not copy. Hold the text below and choose Copy",
+    text: "Backup text",
+    once: "The devices are not linked. After more changes, copy the text again",
+    nothing: "Nothing to copy on this device yet",
+    placeholder: "Paste the text from your other device here",
+    found: "This text holds",
+    bad: {
+      none: "This is not a backup from this site. It has to start with BIMUVERSE1",
+      cut: "Part of the text is missing or changed. Copy all of it again",
+    },
+    restore: "Bring it to this device",
+    join: "Add to what is here",
+    joinHint: "Everything on this device stays. Gym progress comes from the device with more wins",
+    replace: "Replace everything here",
+    replaceHint: "This device will have only what is in the text",
+    done: "Everything is in",
+    doneLeft: (n) => `Brought in, but there was no room for ${n} more`,
   },
   plans: {
     keptLabel: "What you kept",

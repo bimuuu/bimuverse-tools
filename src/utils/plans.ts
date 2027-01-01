@@ -21,6 +21,8 @@ const isPlan = (x: unknown): x is BattlePlan => {
 
 const plans = createSavedList('bimuverse-plans', isPlan, PLANS_SIZE);
 export const usePlans = plans.use;
+export const readPlans = plans.get;
+export const parsePlans = plans.parse;
 /** Also puts back what was deleted. */
 export const savePlans = plans.set;
 
@@ -33,11 +35,13 @@ export function getPlanLink({ team, level, trainerId, foeForms }: BuildsSelectio
 export const getPlanName = ({ name }: BattlePlan, trainer: { name: string } | undefined, t: Translations): string =>
   name ?? (trainer ? t.plans.against(trainer.name) : t.plans.anyone);
 
+export const newPlanId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
 /** Newest first. Null when there is no room. */
 export function addPlan(selection: BuildsSelection): string | null {
   const list = plans.get();
   if (list.length >= PLANS_SIZE) return null;
-  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const id = newPlanId();
   savePlans([{ id, link: getPlanLink(selection) }, ...list]);
   return id;
 }

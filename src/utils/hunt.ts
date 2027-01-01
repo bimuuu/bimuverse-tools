@@ -217,7 +217,7 @@ export function writeHunt(params: URLSearchParams, { list, got, skip }: HuntSele
   if (skip.length) params.set('skip', skip.map((id) => id.replace(NAMESPACE, '')).join('.'));
 }
 
-function parseHunt(params: URLSearchParams): HuntSelection {
+export function parseHunt(params: URLSearchParams): HuntSelection {
   const parts = (name: string, by: string) => (params.get(name) ?? '').split(by).filter(Boolean);
   return tidy({
     list: parts('list', '_').map((part) => {
@@ -246,6 +246,10 @@ export function saveHunt(selection: HuntSelection): void {
     // Storage is blocked or full: the link still holds the list.
   }
 }
+
+/** Both lists in one, the first before the second. */
+export const joinHunts = (a: HuntSelection, b: HuntSelection): HuntSelection =>
+  tidy({ list: [...a.list, ...b.list], got: [...new Set([...a.got, ...b.got])], skip: a.list.length ? a.skip : b.skip });
 
 /** The list of a link, or the saved one. */
 export function readHunt(params: URLSearchParams): HuntSelection {
