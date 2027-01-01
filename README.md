@@ -79,9 +79,9 @@ npm install
 npm run dev
 ```
 
-Then open the address shown in the terminal. `npm run build` checks the types and writes the finished site to `dist/`.
+Then open the address shown in the terminal. `npm run build` checks the types and writes the finished site to `dist/`. `npm test` checks that shared links, backups and saved progress still work.
 
-Built with React, TypeScript, Vite and Tailwind CSS. Every push to `main` is deployed to GitHub Pages.
+Built with React, TypeScript, Vite and Tailwind CSS. Every push to `main` is tested and then deployed to GitHub Pages.
 
 | Folder | Contents |
 | --- | --- |
@@ -90,6 +90,7 @@ Built with React, TypeScript, Vite and Tailwind CSS. Every push to `main` is dep
 | `src/i18n` | English and Thai texts |
 | `src/data` | Data included in the site |
 | `public/data` | Data loaded only when a page needs it |
+| `tests` | Automated tests |
 
 ## Credits
 
