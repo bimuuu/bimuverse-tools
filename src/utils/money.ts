@@ -90,7 +90,8 @@ export function parseAmount(text: string): number {
 }
 export const formatMoney = (n: number): string => Math.round(n).toLocaleString('en-US');
 
-export const getMoneyView = ({ view, goal }: MoneySelection): MoneyView => view ?? (goal ? 'ways' : 'calc');
+/** The ways to earn, unless a calculator was asked for. */
+export const getMoneyView = ({ view, goal, calc }: MoneySelection): MoneyView => view ?? (calc && !goal ? 'calc' : 'ways');
 
 export function readMoney(params: URLSearchParams): MoneySelection {
   if (params.get('tab') !== 'money') return {};
@@ -105,7 +106,7 @@ export function readMoney(params: URLSearchParams): MoneySelection {
   };
 }
 export function writeMoney(params: URLSearchParams, { goal, item, calc, sell, view }: MoneySelection): void {
-  if (view && view !== getMoneyView({ goal })) params.set('view', view);
+  if (view && view !== getMoneyView({ goal, calc: calc === 'battle' ? undefined : calc })) params.set('view', view);
   if (goal) params.set('goal', String(goal));
   if (goal && item) params.set('item', item);
   if (calc && calc !== 'battle') params.set('calc', calc);

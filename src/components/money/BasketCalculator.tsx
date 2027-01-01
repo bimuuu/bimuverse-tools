@@ -1,5 +1,5 @@
 import React, { useContext, useMemo, useRef, useState } from 'react';
-import { MapPin, Minus, Plus, ShoppingBasket, Star, TrendingUp, X } from 'lucide-react';
+import { MapPin, Plus, ShoppingBasket, Star, TrendingUp, X } from 'lucide-react';
 import type { ItemFinderData, Language } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { addToBasket, BUY_KINDS, countInBasket, emptyBasket, getBuyItems, MAX_COUNT, planShopping, setInBasket, useBasket, type BasketRow, type BuyKind } from '../../utils/basket';
@@ -12,9 +12,9 @@ import { TileFilter } from '../FilterParts';
 import { ItemIcon } from '../items/ItemIcon';
 import { LoadError } from '../LoadError';
 import { SearchBox } from '../SearchBox';
+import { CALC_GRID, ItemTile, MoreItems, PhoneTotal, RESULT_BOX, Stepper, Total } from './MoneyParts';
 
 const FOUND = 12;
-const STEP = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-700 text-white transition-colors hover:bg-slate-600 cursor-pointer disabled:cursor-default disabled:opacity-40';
 const KIND_LOOKS = { ...ITEM_LOOKS, popular: { icon: Star, tile: 'bg-emerald-300' } };
 
 interface BasketCalculatorProps {
@@ -48,7 +48,7 @@ const Content: React.FC<BasketCalculatorProps & { data: ItemFinderData }> = ({ d
   const kinds = visits.reduce((n, visit) => n + visit.rows.length, 0);
 
   return (
-    <div className="mt-4 grid items-start gap-4 lg:grid-cols-[3fr_2fr] lg:gap-5">
+    <div className={CALC_GRID}>
       <div className="flex min-w-0 flex-col gap-3">
         <SearchBox
           value={query}
@@ -79,21 +79,17 @@ const Content: React.FC<BasketCalculatorProps & { data: ItemFinderData }> = ({ d
             {shown.map(({ id, item }) => {
               const n = countInBasket(basket, id);
               return (
-                <button
+                <ItemTile
                   key={id}
-                  type="button"
+                  id={id}
+                  name={item.name}
+                  thai={lang === 'th' && item.th}
+                  price={Math.min(...item.shops!.map(([, price]) => price))}
+                  on={n > 0}
+                  corner={n ? `×${n}` : <Plus aria-hidden className="h-4 w-4" />}
                   onClick={() => addToBasket(id)}
                   aria-label={b.add(item.name)}
-                  className={`relative flex min-w-0 flex-col items-start rounded-xl border-2 p-2.5 text-left transition-colors cursor-pointer ${n ? 'border-emerald-300 bg-emerald-400/15' : 'border-slate-700 bg-slate-800/80 hover:border-emerald-300'}`}
-                >
-                  <ItemIcon id={id} className="h-11 w-11" />
-                  <span className={`absolute right-2 top-2 flex h-7 min-w-7 items-center justify-center rounded-lg px-1.5 text-sm font-extrabold tabular-nums ${n ? 'bg-emerald-300 text-slate-950' : 'bg-slate-700 text-white'}`}>
-                    {n ? `×${n}` : <Plus aria-hidden className="h-4 w-4" />}
-                  </span>
-                  <span className="mt-1.5 max-w-full break-words text-sm font-bold leading-tight text-white">{item.name}</span>
-                  {lang === 'th' && item.th && <span className="mt-0.5 max-w-full break-words text-xs text-slate-300">{item.th}</span>}
-                  <span className="mt-auto pt-1 text-sm font-extrabold tabular-nums text-emerald-300">{formatMoney(Math.min(...item.shops!.map(([, price]) => price)))}</span>
-                </button>
+                />
               );
             })}
           </div>
@@ -101,28 +97,12 @@ const Content: React.FC<BasketCalculatorProps & { data: ItemFinderData }> = ({ d
           <p className="rounded-xl bg-slate-800/60 px-4 py-6 text-center text-sm text-slate-300">{t.money.goalNotFound}</p>
         )}
         {found.length > shown.length && (
-          <button type="button" onClick={() => setAllShown(true)} className="min-h-11 rounded-xl bg-slate-800 px-3 text-sm font-semibold text-slate-200 hover:bg-slate-700 hover:text-white cursor-pointer">
-            {t.money.moreItems(found.length - shown.length)}
-          </button>
+          <MoreItems onClick={() => setAllShown(true)}>{t.money.moreItems(found.length - shown.length)}</MoreItems>
         )}
-        {kinds > 0 && (
-          <div className="sticky bottom-0 z-10 -mx-4 bg-slate-900 px-4 py-2 lg:hidden">
-            <button
-              type="button"
-              onClick={() => listRef.current?.scrollIntoView({ block: 'start' })}
-              className="flex min-h-12 w-full items-center justify-between gap-2 rounded-xl bg-emerald-300 px-3 font-extrabold text-slate-950 cursor-pointer"
-            >
-              <span className="flex min-w-0 items-center gap-2 text-sm">
-                <ShoppingBasket aria-hidden className="h-5 w-5 shrink-0" />
-                {b.see(kinds)}
-              </span>
-              <span className="text-lg tabular-nums">{formatMoney(total)}</span>
-            </button>
-          </div>
-        )}
+        {kinds > 0 && <PhoneTotal icon={ShoppingBasket} label={b.see(kinds)} amount={total} target={listRef} />}
       </div>
 
-      <section ref={listRef} aria-labelledby="basket-title" className="min-w-0 scroll-mt-32 rounded-2xl bg-slate-950/70 p-3 sm:p-4 lg:sticky lg:top-24 lg:flex lg:max-h-[calc(100vh-7rem)] lg:flex-col">
+      <section ref={listRef} aria-labelledby="basket-title" className={`${RESULT_BOX} lg:flex lg:max-h-[calc(100vh-7rem)] lg:flex-col`}>
         <div className="flex min-h-10 items-center justify-between gap-2">
           <h3 id="basket-title" className="flex items-center gap-2 text-lg font-extrabold text-white">
             <ShoppingBasket aria-hidden className="h-5 w-5 text-emerald-300" />
@@ -139,10 +119,7 @@ const Content: React.FC<BasketCalculatorProps & { data: ItemFinderData }> = ({ d
         ) : (
           <>
             <div className="mt-2 border-b border-slate-800 pb-3">
-              <p aria-live="polite" className="flex flex-wrap items-baseline justify-between gap-x-3">
-                <span className="text-sm font-semibold text-slate-200">{b.total}</span>
-                <span className="text-3xl font-extrabold tabular-nums text-emerald-300">{formatMoney(total)}</span>
-              </p>
+              <Total label={b.total} amount={total} />
               <button
                 type="button"
                 onClick={() => onEarn(total)}
@@ -190,8 +167,6 @@ const Content: React.FC<BasketCalculatorProps & { data: ItemFinderData }> = ({ d
 const Row: React.FC<{ row: BasketRow; name: string; dearer: string; t: Translations }> = ({ row: { id, count, price }, name, dearer, t }) => {
   const b = t.basket;
   const openItem = useContext(OpenItemContext);
-  /** Set while typing, so that the box may be empty for a moment. */
-  const [text, setText] = useState<string>();
   return (
     <li className="rounded-xl bg-slate-800/80 p-2">
       <div className="flex items-center gap-2">
@@ -207,29 +182,7 @@ const Row: React.FC<{ row: BasketRow; name: string; dearer: string; t: Translati
         </button>
       </div>
       <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-        <button type="button" disabled={count <= 1} onClick={() => setInBasket(id, count - 1)} aria-label={b.less(name)} className={STEP}>
-          <Minus aria-hidden className="h-4 w-4" />
-        </button>
-        <input
-          type="text"
-          inputMode="numeric"
-          autoComplete="off"
-          aria-label={b.howMany(name)}
-          value={text ?? String(count)}
-          onChange={(e) => {
-            const digits = e.target.value.replace(/\D/g, '').slice(0, 4);
-            setText(digits);
-            if (Number(digits)) setInBasket(id, Number(digits));
-          }}
-          onBlur={() => setText(undefined)}
-          className="h-11 w-14 rounded-xl border border-slate-600 bg-slate-950 text-center font-bold tabular-nums text-white outline-none focus:border-emerald-300"
-        />
-        <button type="button" disabled={count >= MAX_COUNT} onClick={() => addToBasket(id)} aria-label={b.more(name)} className={STEP}>
-          <Plus aria-hidden className="h-4 w-4" />
-        </button>
-        <button type="button" disabled={count >= MAX_COUNT} onClick={() => addToBasket(id, 10)} aria-label={b.moreTen(name)} className={`${STEP} text-sm font-bold`}>
-          +10
-        </button>
+        <Stepper name={name} value={count} max={MAX_COUNT} onChange={(n) => setInBasket(id, n)} ten t={t} />
         <span className="ml-auto pr-1 text-base font-extrabold tabular-nums text-emerald-300">{formatMoney(price * count)}</span>
       </div>
       {dearer && <p className="mt-1.5 text-xs text-slate-300">{b.dearer(dearer)}</p>}

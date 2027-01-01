@@ -25,8 +25,8 @@ interface MoneyPageProps {
 }
 
 const VIEWS: [MoneyView, typeof Calculator][] = [
-  ['calc', Calculator],
   ['ways', Map],
+  ['calc', Calculator],
 ];
 const STAGES: MoneyStage[] = ['early', 'middle', 'late'];
 
@@ -106,7 +106,7 @@ const Content: React.FC<MoneyPageProps & { data: MoneyData }> = ({ data, trainer
 
       {/* Both stay mounted, so nothing picked is lost on a look at the other one. */}
       <div hidden={view !== 'calc'}>
-        <MoneyCalculator data={data} trainersData={trainersData} calc={selection.calc ?? 'battle'} onCalcChange={(calc) => onChange({ ...selection, calc })} sell={selection.sell} onSellChange={(sell) => onChange({ ...selection, sell })} onEarn={earn} lang={lang} t={t} />
+        <MoneyCalculator data={data} trainersData={trainersData} calc={selection.calc ?? 'battle'} onCalcChange={(calc) => onChange({ ...selection, calc, view: 'calc' })} sell={selection.sell} onSellChange={(sell) => onChange({ ...selection, sell })} onEarn={earn} lang={lang} t={t} />
       </div>
 
       <div className={view === 'ways' ? 'flex flex-col gap-6' : 'hidden'}>
@@ -129,7 +129,7 @@ const Content: React.FC<MoneyPageProps & { data: MoneyData }> = ({ data, trainer
       <PageNotes notes={m.rules(data.multiplier)} t={t} />
 
       {open && <BackToClose onClose={() => setOpen(null)} />}
-      {open && <MoneyWayModal id={open} data={data} trainers={trainers} onClose={() => setOpen(null)} onOpenPage={onOpenPage} lang={lang} t={t} />}
+      {open && <MoneyWayModal way={Object.values(ways).flat().find((way) => way.id === open)!} data={data} trainers={trainers} onClose={() => setOpen(null)} onOpenPage={onOpenPage} lang={lang} t={t} />}
     </div>
   );
 };

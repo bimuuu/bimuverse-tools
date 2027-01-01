@@ -1070,7 +1070,6 @@ export interface Translations {
     kinds: string;
     sellGroups: Record<SellGroup, string>;
     moreItems: (count: number) => string;
-    getItem: (name: string) => string;
     amount: string;
     total: string;
     packed: (items: string, total: string) => string;
@@ -3057,7 +3056,7 @@ const th: Translations = {
     title: "หาเงิน (CobbleDollars)",
     subtitle: "เงินมาจากไหน ได้เท่าไร และวิธีไหนเหมาะกับช่วงที่เล่นอยู่",
     goalLabel: "อยากได้เงินเท่าไร",
-    goalPlaceholder: "จำนวนเงิน หรือชื่อไอเทมที่อยากซื้อ...",
+    goalPlaceholder: "จำนวนเงิน หรือชื่อของ",
     goalNotFound: "ไม่มีร้านไหนขายไอเทมนี้",
     stages: { early: "เริ่มต้น", middle: "กลางเกม", late: "ท้ายเกม", added: "ส่วนเสริม (ไม่ได้มากับ COBBLEVERSE)" },
     units: { win: "ต่อครั้งที่ชนะ", item: "ต่อชิ้น", hour: "ต่อชั่วโมงต่อตัว", trip: "ต่อรอบ" },
@@ -3090,7 +3089,6 @@ const th: Translations = {
     kinds: "หมวดของที่รับซื้อ",
     sellGroups: { popular: "น่าขาย", vitamins: "PP และวิตามิน", healing: "ยา", valuables: "ของมีค่า", food: "อาหารในม็อด", vanilla: "อาหาร Minecraft" },
     moreItems: (count) => `ดูอีก ${count} ชิ้น`,
-    getItem: (name) => `ไม่รู้ว่า ${name} หาจากไหน?`,
     amount: "จำนวน",
     total: "ขายได้รวม",
     packed: (items, total) => `ทำเป็นของชิ้นนี้ก่อนขายได้มากกว่า: ${items} = ${total}`,
@@ -5236,7 +5234,7 @@ const en: Translations = {
     title: "Earn CobbleDollars",
     subtitle: "Where money comes from, how much you get, and what suits the point you are at",
     goalLabel: "How much do you need?",
-    goalPlaceholder: "An amount, or an item to buy...",
+    goalPlaceholder: "Amount or item to buy",
     goalNotFound: "No shop sells that item",
     stages: { early: "Early game", middle: "Mid game", late: "Late game", added: "Add-ons (not part of COBBLEVERSE)" },
     units: { win: "per win", item: "each", hour: "per hour for one", trip: "per trip" },
@@ -5269,7 +5267,6 @@ const en: Translations = {
     kinds: "Kinds of items they buy",
     sellGroups: { popular: "Worth selling", vitamins: "PP & vitamins", healing: "Medicine", valuables: "Valuables", food: "Modded food", vanilla: "Minecraft food" },
     moreItems: (count) => `${count} more`,
-    getItem: (name) => `Not sure where to find ${name}?`,
     amount: "How many",
     total: "You get",
     packed: (items, total) => `Make them into this first to get more: ${items} = ${total}`,

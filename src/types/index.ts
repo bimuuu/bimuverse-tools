@@ -857,7 +857,7 @@ export interface MoneySelection {
   goal?: number;
   /** Item the goal is the price of. */
   item?: string;
-  /** Without one, a goal opens the ways to earn it and anything else the calculator. */
+  /** Without one: the calculator when only that is chosen, or else the ways to earn. */
   view?: MoneyView;
   calc?: MoneyCalc;
   /** Item picked in the calculator. */
