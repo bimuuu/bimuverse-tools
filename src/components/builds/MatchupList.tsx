@@ -35,6 +35,8 @@ interface MatchupListProps {
   team?: Ally[];
   trainerId: string;
   trainerName: string;
+  /** How many each side has out at a time. */
+  size: 1 | 2 | 3;
   /** The whole opposing team in the chosen forms. */
   foes: Foe[];
   /** Takes the new form of every foe, by position in the team. */
@@ -73,6 +75,7 @@ export const MatchupList: React.FC<MatchupListProps> = ({
   team,
   trainerId,
   trainerName,
+  size,
   foes,
   onFoeForms,
   battle,
@@ -114,6 +117,7 @@ export const MatchupList: React.FC<MatchupListProps> = ({
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-lg font-extrabold text-white">{senders ? t.builds.teamMatchups(trainerName) : t.builds.matchups(trainerName)}</h2>
+          {size > 1 && <p className="mt-0.5 text-sm font-semibold text-violet-200">{t.builds.sizeNote(size)}</p>}
           {withForms.length > 0 && <p className="mt-0.5 text-sm text-slate-300">{t.builds.matchupsHint}</p>}
         </div>
         <div className="flex flex-wrap gap-1.5 text-sm font-bold">

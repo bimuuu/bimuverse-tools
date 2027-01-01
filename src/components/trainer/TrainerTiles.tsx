@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import type { TrainerEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
-import { getTopLevel } from '../../utils/trainers';
+import { getBattleSize, getTopLevel } from '../../utils/trainers';
+import { BattleSizeBadge } from './BattleSizeBadge';
 import { TrainerEmblem } from './TrainerEmblem';
 import { getTrainerLook } from './trainerLooks';
 
@@ -24,6 +25,8 @@ export const TrainerTiles: React.FC<TrainerTilesProps> = ({ trainers, selectedId
     const chosen = list?.querySelector<HTMLElement>('[aria-pressed="true"]')?.parentElement;
     if (strip && list && chosen) list.scrollLeft = chosen.offsetLeft - (list.clientWidth - chosen.offsetWidth) / 2;
   }, [strip, selectedId]);
+  /** Where everyone battles alike, the name of the mode is enough. */
+  const mixed = new Set(trainers.map(getBattleSize)).size > 1;
   return (
     <ul
       ref={listRef}
@@ -44,6 +47,7 @@ export const TrainerTiles: React.FC<TrainerTilesProps> = ({ trainers, selectedId
               <TrainerEmblem spot={trainer} className="h-10 w-10" />
               <span className="w-full break-words text-xs font-extrabold leading-tight text-white">{trainer.name}</span>
               <span className="text-xs font-semibold leading-none text-slate-100">Lv. {getTopLevel(trainer)}</span>
+              {mixed && <BattleSizeBadge trainer={trainer} t={t} />}
               {trainer.id === nextId && <span className="mt-0.5 rounded-md bg-lime-300 px-1.5 py-0.5 text-xs font-extrabold leading-tight text-slate-950">{t.builds.nextTag}</span>}
             </button>
           </li>

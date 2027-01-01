@@ -1,16 +1,9 @@
-import type { BuildsData, TrainerEntry } from '../types';
+import type { BuildsData } from '../types';
 import type { Foe } from './battleForms';
 import { getAttackValues, toFighter, toFoeFighter, type Build, type BuildInput, type Matchup, type Verdict } from './buildAdvisor';
 import { ABSORBS, type Fighter } from './damage';
 import { assignFoes } from './teamAdvisor';
 import { getMatchupMultiplier } from './typeEffectiveness';
-
-/** Trainers of the normal mode who send out two Pokémon at once. */
-const DOUBLE_BATTLES = new Set(['default-kanto-giovanni', 'default-hoenn-tell', 'default-hoenn-rocco']);
-
-/** Only Default and Tough Gyms battle one against one. */
-export const isSingleBattle = ({ id, mode }: Pick<TrainerEntry, 'id' | 'mode'>): boolean =>
-  (mode === 'default' || mode === 'tough-gyms') && !DOUBLE_BATTLES.has(id);
 
 /** A team member with its set worked out. */
 export interface Ally {

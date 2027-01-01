@@ -27,7 +27,8 @@ import { hasLegendaryGuide } from '../utils/legendary';
 import type { UpgradeChoice, UpgradeSource } from '../utils/upgrade';
 import { getSetGoals } from '../utils/breeding';
 import { getBaseStatTotal } from '../utils/statSummary';
-import { isSingleBattle, type Ally } from '../utils/switchIns';
+import { getBattleSize } from '../utils/trainers';
+import type { Ally } from '../utils/switchIns';
 import type { HuntWish } from '../utils/hunt';
 import { useLevelCap, useNextTrainer } from '../utils/nextTrainer';
 import { useOrigin } from '../utils/pageHistory';
@@ -153,7 +154,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
     [trainer, fielded, byDex],
   );
   const allies = useMemo(
-    () => (trainer && isSingleBattle(trainer) ? fielded?.map((f): Ally => ({ name: nameOf(f.member), matchups: f.matchups, build: f.build, input: f.input })) : undefined),
+    () => (trainer && getBattleSize(trainer) === 1 ? fielded?.map((f): Ally => ({ name: nameOf(f.member), matchups: f.matchups, build: f.build, input: f.input })) : undefined),
     [trainer, fielded, byDex],
   );
 
@@ -398,6 +399,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
                     team={allies}
                     trainerId={trainer.id}
                     trainerName={trainer.name}
+                    size={getBattleSize(trainer)}
                     foes={foes!}
                     onFoeForms={changeFoeForms}
                     battle={battle.data}
@@ -491,7 +493,7 @@ const BuildResult: React.FC<BuildResultProps> = ({
 }) => {
   const { pokemon, details, variant, transform, form, options, chosen: current } = evaluated;
   const self = useMemo(
-    () => (trainer && current && isSingleBattle(trainer) ? [{ name: pokemon.name, matchups: current.matchups, build: current.build, input: evaluated.input }] : undefined),
+    () => (trainer && current && getBattleSize(trainer) === 1 ? [{ name: pokemon.name, matchups: current.matchups, build: current.build, input: evaluated.input }] : undefined),
     [trainer, current, pokemon.name, evaluated.input],
   );
   const special = getSpecialForms(pokemon.dexId);
@@ -614,6 +616,7 @@ const BuildResult: React.FC<BuildResultProps> = ({
           team={self}
           trainerId={trainer.id}
           trainerName={trainer.name}
+          size={getBattleSize(trainer)}
           foes={foes}
           onFoeForms={onFoeForms}
           battle={battle}

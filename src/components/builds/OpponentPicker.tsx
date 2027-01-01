@@ -7,6 +7,7 @@ import type { Translations } from '../../i18n/translations';
 import { getTopLevel, getTrainers } from '../../utils/trainers';
 import { useTrainers } from '../../utils/trainerTeams';
 import { Modal } from '../Modal';
+import { BattleSizeBadge } from '../trainer/BattleSizeBadge';
 import { getModeLabels } from '../trainer/ModePicker';
 import { RegionModeBar } from '../trainer/RegionModeBar';
 import { TrainerEmblem } from '../trainer/TrainerEmblem';
@@ -56,7 +57,10 @@ export const OpponentPicker: React.FC<OpponentPickerProps> = ({ trainer, waiting
           <TrainerEmblem spot={offered} className="h-11 w-11" />
           <span className="min-w-0 flex-1">
             <span className="block text-xs font-bold text-lime-200">{t.builds.next}</span>
-            <span className="block break-words text-base font-extrabold leading-tight text-white">{offered.name}</span>
+            <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-base font-extrabold leading-tight text-white">
+              {offered.name}
+              <BattleSizeBadge trainer={offered} t={t} />
+            </span>
             <span className="block text-xs font-medium text-slate-100">{describe(offered.region, offered.level, offered.mode)}</span>
           </span>
           <span className="shrink-0 rounded-lg bg-lime-300 px-2.5 py-1.5 text-xs font-extrabold text-slate-950">{t.builds.pickNext}</span>
@@ -86,6 +90,7 @@ export const OpponentPicker: React.FC<OpponentPickerProps> = ({ trainer, waiting
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-base font-extrabold leading-tight text-white">
             {trainer ? trainer.name : waiting ? t.detailsLoading : t.builds.pickOpponent}
+            {trainer && <BattleSizeBadge trainer={trainer} t={t} />}
             {trainer && trainer.id === next?.id && <span className={TAG}>{t.builds.nextTag}</span>}
           </span>
           <span className="block text-xs font-medium text-slate-100">

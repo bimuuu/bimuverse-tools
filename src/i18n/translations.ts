@@ -196,6 +196,7 @@ export interface Translations {
   nextTrainer: string;
   weakOf: (weak: number, total: number) => string;
   upToLevel: (level: number) => string;
+  battleSize: (size: number) => string;
   teamOf: (name: string) => string;
   showTeamDetails: string;
   noHeldItem: string;
@@ -1660,6 +1661,7 @@ export interface Translations {
     stayWith: (move: string) => string;
     safeMove: (move: string, foes: string) => string;
     switchNote: string;
+    sizeNote: (size: number) => string;
     othersToo: (names: string) => string;
     suggestTitle: string;
     suggestHint: string;

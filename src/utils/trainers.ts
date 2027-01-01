@@ -27,6 +27,15 @@ export function getPrize({ region, order }: TrainerSpot): string | undefined {
   return order === CHAMPION_ORDER ? `cobbleversebadges:${region}_league_trophy` : undefined;
 }
 
+/** Trainers of the Default mode who send out two Pokémon at once. */
+const DOUBLE_BATTLES = new Set(['default-kanto-giovanni', 'default-hoenn-tell', 'default-hoenn-rocco']);
+
+/** How many Pokémon each side has out at a time. */
+export function getBattleSize({ id, mode }: Pick<TrainerEntry, 'id' | 'mode'>): 1 | 2 | 3 {
+  if (mode.endsWith('triples')) return 3;
+  return mode === 'hell-mode' || DOUBLE_BATTLES.has(id) ? 2 : 1;
+}
+
 export const getTopLevel = ({ team }: TrainerEntry): number => Math.max(0, ...team.map((m) => m.level));
 
 /** The strongest Pokémon; the last one when several share the highest level. */

@@ -4,6 +4,7 @@ import type { Translations } from '../../i18n/translations';
 import { getAce, getSpecialty } from '../../utils/trainers';
 import { BigSprite } from '../BigSprite';
 import { TypeBadge } from '../TypeBadge';
+import { BattleSizeBadge } from './BattleSizeBadge';
 import { TrainerEmblem } from './TrainerEmblem';
 import { getTrainerLook } from './trainerLooks';
 
@@ -39,6 +40,7 @@ export const TrainerBanner: React.FC<TrainerBannerProps> = ({ trainer, eyebrow, 
               <TypeBadge type={type} label={t.typeNames[type]} />
             </span>
           )}
+          <BattleSizeBadge trainer={trainer} t={t} />
           {facts}
         </div>
       </div>

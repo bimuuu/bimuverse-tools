@@ -6,12 +6,13 @@ import trainers from '../src/data/trainers.json';
 import type { BattleData, BattleForm, BuildsData, PokemonDetails, SpawnEntry, TrainersDataset } from '../src/types';
 import { getFoes, NORMAL_FORM } from '../src/utils/battleForms';
 import { evaluateMember } from '../src/utils/evaluateMember';
-import { getSwitchPlan, isSingleBattle } from '../src/utils/switchIns';
+import { getSwitchPlan } from '../src/utils/switchIns';
+import { getBattleSize } from '../src/utils/trainers';
 
 const battle = battleData as unknown as BattleData;
 const builds = buildsData as unknown as BuildsData;
 const sets = trainers as unknown as Required<TrainersDataset>;
-const singles = [...sets.default, ...sets['tough-gyms']].filter(isSingleBattle);
+const singles = [...sets.default, ...sets['tough-gyms']].filter((x) => getBattleSize(x) === 1);
 const details = import.meta.glob<PokemonDetails>('../public/data/pokemon/*.json', { eager: true, import: 'default' });
 const TEAM = [6, 130, 65, 445, 212, 26];
 
@@ -26,9 +27,13 @@ const plansFor = (trainer: (typeof singles)[number], normal = false) => {
   return { foes, team, plans: team.map((_, member) => foes.map((foe) => getSwitchPlan(team, member, foe, foes)!)) };
 };
 
-test('battles with more than one Pokémon out at a time are left out', () => {
-  expect(singles).toHaveLength(101);
-  expect(Object.values(sets).flat().filter(isSingleBattle)).toHaveLength(101);
+test('every trainer has the battle size of the modpack', () => {
+  const sizes = (mode: keyof typeof sets) => [1, 2, 3].map((n) => sets[mode].filter((x) => getBattleSize(x) === n).length);
+  expect(sizes('default')).toEqual([49, 3, 0]);
+  expect(sizes('tough-gyms')).toEqual([52, 0, 0]);
+  expect(sizes('hell-mode')).toEqual([0, 52, 0]);
+  expect(sizes('tough-triples')).toEqual([0, 0, 52]);
+  expect(sizes('hell-mode-triples')).toEqual([0, 0, 52]);
 });
 
 test('warns when the recommended move does nothing to the one likely to come in', () => {
