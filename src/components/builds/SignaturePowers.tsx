@@ -2,7 +2,9 @@ import React from 'react';
 import type { Learnset, PokemonDetailForm, SpecialFormEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import type { Build } from '../../utils/buildAdvisor';
+import { getSoup } from '../../utils/powers';
 import { ZMoveRow } from '../pokemon/ZMoveRow';
+import { HowToButton } from '../powers/HowToButton';
 import { TypeBadge } from '../TypeBadge';
 
 interface SignaturePowersProps {
@@ -58,7 +60,7 @@ export const SignaturePowers: React.FC<SignaturePowersProps> = ({ special, form,
             </div>
             <p className="mt-1.5 text-emerald-400">{t.builds.gmaxTurns}</p>
             <p className="mt-1.5 text-xs text-slate-400">
-              {t.requiresLabel}: <span className="font-semibold text-amber-200">Max Soup / Sweet Max Soup</span>
+              {t.requiresLabel}: <span className="font-semibold text-amber-200">{getSoup(special.name)}</span>
             </p>
           </div>
         ))}
@@ -70,6 +72,10 @@ export const SignaturePowers: React.FC<SignaturePowersProps> = ({ special, form,
             t={t}
           />
         ))}
+      </div>
+      <div className="mt-1 flex flex-wrap gap-x-4">
+        {gmax.length > 0 && <HowToButton power="dynamax" t={t} />}
+        {zMoves.length > 0 && <HowToButton power="zmove" t={t} />}
       </div>
     </section>
   );

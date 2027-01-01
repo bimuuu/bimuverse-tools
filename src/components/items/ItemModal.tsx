@@ -1,9 +1,10 @@
 import React, { useContext, useMemo } from 'react';
-import { Backpack, Cherry, Coins, Egg, GitBranch, Plus, ShoppingBasket } from 'lucide-react';
+import { Backpack, Cherry, Coins, Egg, GitBranch, Plus, ShoppingBasket, Zap } from 'lucide-react';
 import { addToBasket, countInBasket, useBasket } from '../../utils/basket';
 import { getUsedIn } from '../../utils/itemFinder';
 import { useMoney } from '../../utils/pokemonDetails';
-import { OpenBerryContext, OpenHeldContext } from '../../utils/openItem';
+import { OpenBerryContext, OpenHeldContext, OpenPowerContext } from '../../utils/openItem';
+import { getItemPower } from '../../utils/powerItems';
 import { Modal } from '../Modal';
 import { StarButton } from '../StarButton';
 import { PokemonSprite } from '../TypeBadge';
@@ -34,6 +35,8 @@ export const ItemModal: React.FC<ItemModalProps> = ({ id, texts, onClose, onOpen
   const item = data.items[id];
   const openBerry = useContext(OpenBerryContext);
   const openHeld = useContext(OpenHeldContext);
+  const openPower = useContext(OpenPowerContext);
+  const power = getItemPower(id);
   const sellPrice = useMoney().data?.items[id]?.price;
   const inBasket = countInBasket(useBasket(), id);
   const usedIn = useMemo(() => getUsedIn(data, id), [data, id]);
@@ -60,6 +63,12 @@ export const ItemModal: React.FC<ItemModalProps> = ({ id, texts, onClose, onOpen
               <button type="button" onClick={() => openBerry(id)} className={CHIP}>
                 <Cherry className="h-3.5 w-3.5 text-blue-300" />
                 {t.berries.open}
+              </button>
+            )}
+            {power && (
+              <button type="button" onClick={() => openPower(power)} className={CHIP}>
+                <Zap className="h-3.5 w-3.5 text-amber-300" />
+                {t.powers.howTo(t.powers.powers[power].button)}
               </button>
             )}
             {item.groups?.includes('battle') && (

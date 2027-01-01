@@ -1,10 +1,10 @@
 import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, ChevronsUp, Dumbbell, Sparkles, type LucideIcon } from 'lucide-react';
+import { ArrowRight, ChevronsUp, Dumbbell, Sparkles, Zap, type LucideIcon } from 'lucide-react';
 import type { Language, PokemonType, SpawnEntry, TrainingSelection } from '../types';
 import type { Translations } from '../i18n/translations';
 import { STATS } from '../utils/breeding';
 import { getItemWays } from '../utils/itemFinder';
-import { OpenItemContext } from '../utils/openItem';
+import { OpenItemContext, OpenPowerContext } from '../utils/openItem';
 import { DEFAULT_LEVEL, evaluateMember } from '../utils/evaluateMember';
 import { FiltersContext, useFilter } from '../utils/pageFilters';
 import { useBattleData, useBuilds, useItems, useTeamDetails } from '../utils/pokemonDetails';
@@ -81,6 +81,7 @@ export const UpgradePage: React.FC<UpgradePageProps> = ({ spawns, source, arrivi
   const x = t.upgrade;
   const items = useItems();
   const openItem = useContext(OpenItemContext);
+  const openPower = useContext(OpenPowerContext);
   const byDex = useByDex(spawns);
   const planRef = useRef<HTMLDivElement>(null);
   const { setFilter } = useContext(FiltersContext);
@@ -348,6 +349,7 @@ export const UpgradePage: React.FC<UpgradePageProps> = ({ spawns, source, arrivi
             </Panel>
           )}
           {!(prefilled && answer) && result()}
+          {(goal === 'tera' || goal === 'dynamax' || goal === 'gmax') && link(Zap, t.powers.howTo(t.powers.powers[goal === 'tera' ? 'tera' : 'dynamax'].button), () => openPower(goal === 'tera' ? 'tera' : 'dynamax'))}
           {goal === 'tera' && <TeraGuide type={type} own={evaluated?.form.types} t={t} />}
         </div>
       )}

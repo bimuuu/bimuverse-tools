@@ -1,10 +1,13 @@
 import type { FaqGroup, FaqId, PageTab } from '../types';
+import type { PowerId } from './powers';
 
 export interface FaqEntry {
   id: FaqId;
   group: FaqGroup;
   /** Pages that go with the answer. */
   pages: PageTab[];
+  /** What the Powers page opens on. */
+  power?: PowerId;
   /** Ends with the button for reports. */
   feedback?: boolean;
   /** Comes before names when one of its words is all that was typed: many names start with "Tera". */
@@ -22,10 +25,11 @@ export const FAQ: FaqEntry[] = [
   { id: 'names', group: 'find', pages: ['spawns', 'biomes', 'items'], words: ["don't know the name", 'dont know the name', 'unknown name', 'forgot name', 'ไม่รู้ชื่อ', 'จำชื่อไม่ได้', 'ลืมชื่อ'] },
   { id: 'many', group: 'find', pages: ['hunt'], words: ['several', 'many pokemon', 'multiple pokemon', 'one trip', 'หลายตัว', 'รอบเดียว'] },
   { id: 'item', group: 'find', pages: ['items', 'places'], words: ['where to get', 'how to get', 'find item', 'ได้จากไหน', 'หาไอเทมยังไง', 'ซื้อที่ไหน'] },
+  { id: 'powers', group: 'find', pages: ['powers'], words: ['no mega button', 'mega button', "can't mega", 'cant mega', "can't mega evolve", 'mega not working', 'no dynamax button', 'dynamax button', "can't dynamax", 'cant dynamax', 'dynamax not working', 'no z-move button', 'z-move button', "can't use z-move", 'z-move not working', 'no tera button', 'tera button', "can't tera", 'cant tera', 'tera not working', 'ปุ่มไม่ขึ้น', 'ไม่มีปุ่ม', 'ปุ่ม mega', 'ปุ่ม tera', 'ปุ่ม dynamax', 'กด mega ไม่ได้', 'mega ไม่ได้', 'dynamax ไม่ได้', 'tera ไม่ได้', 'ใช้ z-move ไม่ได้'] },
   { id: 'next', group: 'find', pages: ['start', 'journey'], words: ['what next', 'what to do', 'where to go', 'stuck', 'ทำอะไรต่อ', 'ไปไหนต่อ', 'ไปต่อไม่ถูก', 'เริ่มยังไง'] },
   { id: 'percent', group: 'read', pages: ['spawns'], words: ['%', 'percent', 'percentage', 'spawn chance', 'spawn rate', 'chance', 'เปอร์เซ็นต์', 'เปอเซ็น', 'โอกาสเกิด', '%การเกิด', 'อัตราเกิด'] },
   { id: 'pokenav', group: 'read', pages: ['spawns'], words: ['pokenav', 'poke nav', 'cobblenav', 'apply bucket chance', 'bucket', 'โปเกแนฟ', 'โปเกแนป', 'ไม่ตรงกับเกม', '%ไม่ตรง'] },
-  { id: 'tera', group: 'read', pages: ['upgrade', 'type-chart'], first: true, words: ['tera', 'terastal', 'terastallize', 'tera type', 'stellar tera', 'tera stellar', 'เทรา', 'เทร่า', 'เทอรา', 'ธาตุ tera', 'แปลงธาตุ'] },
+  { id: 'tera', group: 'read', pages: ['powers', 'upgrade', 'type-chart'], power: 'tera', first: true, words: ['tera', 'terastal', 'terastallize', 'tera type', 'stellar tera', 'tera stellar', 'เทรา', 'เทร่า', 'เทอรา', 'ธาตุ tera', 'แปลงธาตุ'] },
   { id: 'forms', group: 'read', pages: ['spawns', 'forms'], words: ['regional form', 'regional forms', 'alolan', 'alola', 'galarian', 'galar', 'hisuian', 'hisui', 'paldean', 'paldea', 'อโลลา', 'กาลาร์', 'ฮิซุย', 'พัลเดีย', 'ร่างภูมิภาค'] },
   { id: 'legend', group: 'read', pages: ['legendary'], words: ['legendary spawn', 'legendary chance', 'ตำนานเกิดที่ไหน', 'ตัวในตำนานไม่เกิด'] },
   { id: 'groups', group: 'read', pages: ['biomes'], words: ['all forest biomes', 'all biomes', 'biome group', 'กลุ่มไบโอม'] },

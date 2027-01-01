@@ -6,7 +6,7 @@ export type NavGroup = 'pokemon' | 'battle' | 'items';
 export type PageTab = 'spawns' | 'hunt' | 'forms' | 'powers' | 'legendary' | 'builds' | 'plans' | 'counters' | 'drops' | 'food' | 'items' | 'biomes' | 'places' | 'berries' | 'money' | 'shiny' | 'breeding' | 'evolution' | 'upgrade' | 'catching' | 'fishing' | 'ride' | 'fossils' | 'moves' | 'abilities' | 'held' | 'start' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'help' | 'about';
 
 export type FaqGroup = 'find' | 'read' | 'site';
-export type FaqId = 'missing' | 'where' | 'names' | 'many' | 'item' | 'next' | 'percent' | 'pokenav' | 'tera' | 'forms' | 'legend' | 'groups' | 'saved' | 'share' | 'server' | 'wrong';
+export type FaqId = 'missing' | 'where' | 'names' | 'many' | 'item' | 'powers' | 'next' | 'percent' | 'pokenav' | 'tera' | 'forms' | 'legend' | 'groups' | 'saved' | 'share' | 'server' | 'wrong';
 
 export type PokemonType =
   | 'normal'

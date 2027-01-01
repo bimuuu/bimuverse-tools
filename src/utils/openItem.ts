@@ -1,6 +1,7 @@
 import { createContext } from 'react';
 import type { PageTab, RaidSelection, SearchEntry } from '../types';
 import type { HuntWish } from './hunt';
+import type { PowerId } from './powers';
 
 /** Opens anything the site search knows on the page it belongs to, from anywhere. */
 export const OpenEntryContext = createContext<(entry: SearchEntry, tab: PageTab) => void>(() => undefined);
@@ -31,6 +32,9 @@ export const OpenAbilityContext = createContext<(id: string) => void>(() => unde
 
 /** Opens an item on the Held items page, from anywhere. */
 export const OpenHeldContext = createContext<(id: string) => void>(() => undefined);
+
+/** Opens the steps for using a power such as Mega, from anywhere. */
+export const OpenPowerContext = createContext<(power: PowerId) => void>(() => undefined);
 
 /** The player's hunt plan, to fill from anywhere. */
 export const HuntContext = createContext<{

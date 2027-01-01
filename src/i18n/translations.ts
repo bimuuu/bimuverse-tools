@@ -502,6 +502,8 @@ export interface Translations {
   powers: {
     title: string;
     subtitle: string;
+    /** Link next to what a power needs. */
+    howTo: (power: string) => string;
     /** Button on the Forms page. */
     open: string;
     pick: string;

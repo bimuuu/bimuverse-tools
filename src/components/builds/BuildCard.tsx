@@ -5,9 +5,11 @@ import type { Translations } from '../../i18n/translations';
 import type { Build, PlannedMove } from '../../utils/buildAdvisor';
 import { NATURES } from '../../utils/damage';
 import { formatBattleTermName, getThaiEffect } from '../../utils/battleTerms';
+import { getItemPower } from '../../utils/powerItems';
 import { ItemIcon } from '../items/ItemIcon';
 import { OpenItemButton } from '../items/OpenItemButton';
 import { PriorityBadge } from '../moves/PriorityBadge';
+import { HowToButton } from '../powers/HowToButton';
 import { TypeBadge } from '../TypeBadge';
 
 interface BuildCardProps {
@@ -51,25 +53,31 @@ export const BuildCard: React.FC<BuildCardProps> = ({ build, level, battle, data
   const itemNote = (id: string) =>
     isMegaStone(id) ? t.builds.megaNote : isZCrystal(id) ? t.builds.zNote : (lang === 'th' && getThaiEffect('item', id)) || data.items[id]?.desc;
 
-  const itemRow = (id: string, main: boolean) => (
-    <li
-      key={id}
-      className={`rounded-xl border px-3 py-2 ${main ? 'border-teal-500/40 bg-teal-500/5' : 'border-slate-800 bg-slate-950/50'}`}
-    >
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-        <ItemIcon id={id} />
-        <span className={`text-sm font-semibold ${main ? 'text-teal-100' : 'text-amber-200'}`}>{data.items[id]?.name ?? id}</span>
-        {main && (
-          <span className="rounded bg-teal-400 px-1.5 text-[12px] font-bold text-slate-950">{t.builds.mainItem}</span>
-        )}
-        <span className="text-[12px] text-slate-400">
-          {data.items[id]?.sources.map((s) => t.builds.itemSources[s]).join(' · ')}
-        </span>
-      </div>
-      {itemNote(id) && <p className="mt-0.5 text-xs leading-relaxed text-slate-400">{itemNote(id)}</p>}
-      {data.items[id] && <OpenItemButton id={id} t={t} />}
-    </li>
-  );
+  const itemRow = (id: string, main: boolean) => {
+    const power = getItemPower(id);
+    return (
+      <li
+        key={id}
+        className={`rounded-xl border px-3 py-2 ${main ? 'border-teal-500/40 bg-teal-500/5' : 'border-slate-800 bg-slate-950/50'}`}
+      >
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <ItemIcon id={id} />
+          <span className={`text-sm font-semibold ${main ? 'text-teal-100' : 'text-amber-200'}`}>{data.items[id]?.name ?? id}</span>
+          {main && (
+            <span className="rounded bg-teal-400 px-1.5 text-[12px] font-bold text-slate-950">{t.builds.mainItem}</span>
+          )}
+          <span className="text-[12px] text-slate-400">
+            {data.items[id]?.sources.map((s) => t.builds.itemSources[s]).join(' · ')}
+          </span>
+        </div>
+        {itemNote(id) && <p className="mt-0.5 text-xs leading-relaxed text-slate-400">{itemNote(id)}</p>}
+        <div className="flex flex-wrap gap-x-4">
+          {data.items[id] && <OpenItemButton id={id} t={t} />}
+          {power && <HowToButton power={power} className="mt-1" t={t} />}
+        </div>
+      </li>
+    );
+  };
 
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
@@ -151,10 +159,11 @@ export const BuildCard: React.FC<BuildCardProps> = ({ build, level, battle, data
               </div>
             )}
             {build.tera && (
-              <div className="flex gap-2">
+              <div className="flex items-center gap-2">
                 <dt className="w-20 shrink-0 text-slate-400">{t.builds.tera}</dt>
                 <dd>
                   <TypeBadge type={build.tera} label={t.typeNames[build.tera]} />
+                  <HowToButton power="tera" className="ml-3" t={t} />
                 </dd>
               </div>
             )}

@@ -1,8 +1,9 @@
-import React, { useDeferredValue } from 'react';
+import React, { useContext, useDeferredValue } from 'react';
 import { ArrowRight, Check, ChevronDown, MessageSquare } from 'lucide-react';
 import type { FaqGroup, PageTab } from '../types';
 import type { Translations } from '../i18n/translations';
 import { FAQ, FAQ_GROUPS } from '../utils/faq';
+import { OpenPowerContext } from '../utils/openItem';
 import { useFilter } from '../utils/pageFilters';
 import { getPageLabels } from '../utils/pages';
 import { FEEDBACK_URL } from '../utils/sources';
@@ -38,6 +39,7 @@ const CheckLine: React.FC<{ text: string }> = ({ text }) => {
 /** Answers on how to find things and how to read them. */
 export const HelpPage: React.FC<HelpPageProps> = ({ onOpenPage, t }) => {
   const x = t.faq;
+  const openPower = useContext(OpenPowerContext);
   const labels = getPageLabels(t);
   const [query, setQuery] = useFilter('help', 'q');
   const [group, setGroup] = useFilter<FaqGroup>('help', 'group', FAQ_GROUPS);
@@ -98,7 +100,7 @@ export const HelpPage: React.FC<HelpPageProps> = ({ onOpenPage, t }) => {
         </div>
       )}
       <ul className="mt-4 space-y-2.5">
-        {list.map(({ id, pages, feedback }) => {
+        {list.map(({ id, pages, power, feedback }) => {
           const [question, answer, ...checks] = x.items[id];
           const isOpen = openId === id;
           return (
@@ -127,7 +129,7 @@ export const HelpPage: React.FC<HelpPageProps> = ({ onOpenPage, t }) => {
                   )}
                   <div className="mt-4 flex flex-wrap gap-2">
                     {pages.map((tab) => (
-                      <button key={tab} type="button" onClick={() => onOpenPage(tab)} className={BUTTON}>
+                      <button key={tab} type="button" onClick={() => (tab === 'powers' ? openPower(power ?? 'mega') : onOpenPage(tab))} className={BUTTON}>
                         <PageIcon tab={tab} />
                         {labels[tab]}
                         <ArrowRight className="h-4 w-4 shrink-0 text-slate-400" />

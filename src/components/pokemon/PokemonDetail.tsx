@@ -14,6 +14,7 @@ import type { Translations } from '../../i18n/translations';
 import { formatBattleTermName, getThaiEffect } from '../../utils/battleTerms';
 import { getDropTables, getJobsFor } from '../../utils/drops';
 import { useBattleData, useDrops, usePokemonDetails } from '../../utils/pokemonDetails';
+import { getSoup } from '../../utils/powers';
 import { getTransforms } from '../../utils/specialForms';
 import { getDefensiveMatchupTiers } from '../../utils/typeEffectiveness';
 import { hasLegendaryGuide } from '../../utils/legendary';
@@ -33,6 +34,7 @@ import { PokemonMoves } from './PokemonMoves';
 import { PokemonStats, type StatLevel } from './PokemonStats';
 import { ZMoveRow } from './ZMoveRow';
 import { LoadError } from '../LoadError';
+import { HowToButton } from '../powers/HowToButton';
 
 const TABS = ['stats', 'moves', 'drops'] as const;
 export type DetailTab = (typeof TABS)[number];
@@ -58,10 +60,11 @@ const BOX = 'rounded-xl border border-slate-700/70 bg-slate-950/50 p-3';
 const TITLE = 'text-base font-bold text-white';
 const SUMMARY = 'flex min-h-9 cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-slate-200 hover:text-white [&::-webkit-details-marker]:hidden';
 
-const Requirement: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
+const Requirement: React.FC<{ label: string; link?: React.ReactNode; children: React.ReactNode }> = ({ label, link, children }) => (
   <div className="rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-2">
     <div className="text-[12px] text-slate-400">{label}</div>
     <div className="mt-0.5 text-sm font-semibold text-amber-200">{children}</div>
+    {link}
   </div>
 );
 
@@ -299,8 +302,11 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
         <>
           {form && (
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <Requirement label={t.requiresLabel}>
-                {form.item ?? (form.move ? t.requiresMove(form.move) : form.kind === 'gmax' ? 'Max Soup / Sweet Max Soup' : t.formNoTrigger)}
+              <Requirement
+                label={t.requiresLabel}
+                link={(form.item || form.move || form.kind === 'gmax') && <HowToButton power={form.kind === 'gmax' ? 'dynamax' : form.item?.endsWith('-Z') ? 'zmove' : 'mega'} t={t} />}
+              >
+                {form.item ?? (form.move ? t.requiresMove(form.move) : form.kind === 'gmax' ? getSoup(pokemon.name) : t.formNoTrigger)}
               </Requirement>
               {form.gmaxMove && (
                 <Requirement label={t.gmaxMoveLabel}>
@@ -318,6 +324,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
               {zMoves.map((z) => (
                 <ZMoveRow key={z.item} z={z} t={t} />
               ))}
+              <HowToButton power="zmove" className="self-start" t={t} />
             </div>
           )}
 

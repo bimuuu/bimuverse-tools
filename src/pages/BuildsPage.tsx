@@ -33,6 +33,7 @@ import { loadTeam, placeMember, readPlanLink, TEAM_SIZE, type BuildsSelection, t
 import { getPlanName } from '../utils/plans';
 import { assignFoes, getSwaps, getTeamTypes, type RarityLimit } from '../utils/teamAdvisor';
 import { LoadError } from '../components/LoadError';
+import { HowToButton } from '../components/powers/HowToButton';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
 import { getTeamLink } from '../utils/shareLink';
@@ -503,6 +504,7 @@ const BuildResult: React.FC<BuildResultProps> = ({
               transform.item ?? t.requiresMove(transform.move ?? ''),
               formatDelta(getBaseStatTotal(transform.baseStats) - getBaseStatTotal(transformFrom)),
             )}
+            {!transform.item && <HowToButton power="mega" className="ml-3" t={t} />}
           </p>
         )}
 

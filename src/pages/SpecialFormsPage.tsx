@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useContext, useMemo } from 'react';
 import { ArrowRight, Zap } from 'lucide-react';
 import type { Language, PokemonType, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
@@ -6,9 +6,9 @@ import {
   countSpecialForms,
   getSpecialForms,
   SPECIAL_FORM_FILTERS,
-  type SpecialFormFilter,
 } from '../utils/specialForms';
 import { GENERATIONS, applyFilters } from '../utils/filterCounts';
+import { OpenPowerContext } from '../utils/openItem';
 import { matchPokemon } from '../utils/searchName';
 import { FormFilters } from '../components/forms/FormFilters';
 import { SpecialFormCard } from '../components/forms/SpecialFormCard';
@@ -27,8 +27,6 @@ interface SpecialFormsPageProps {
   /** Pokémon whose details are open, if any. */
   selectedDexId: number | null;
   onSelect: (dexId: number | null) => void;
-  /** Opens how to use the kind of form that is picked. */
-  onOpenPowers: (kind: SpecialFormFilter | '') => void;
   onJumpToSpawnType: (type: PokemonType) => void;
   onJumpToPokemon: (name: string) => void;
   onOpenBuilds: (dexId: number, form?: string) => void;
@@ -45,7 +43,6 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
   spawns,
   selectedDexId,
   onSelect,
-  onOpenPowers,
   onJumpToSpawnType,
   onJumpToPokemon,
   onOpenBuilds,
@@ -55,6 +52,7 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
   lang,
   t,
 }) => {
+  const openPower = useContext(OpenPowerContext);
   const [search, setSearch] = useFilter('forms', 'q');
   const [kind, setKind] = useFilter('forms', 'kind', SPECIAL_FORM_FILTERS);
   const [gen, setGen] = useFilter('forms', 'gen', GENERATIONS);
@@ -100,7 +98,7 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       <PageHeader title={t.formsTitle} subtitle={t.formsSubtitle} />
-      <button type="button" onClick={() => onOpenPowers(kind)} className="mb-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-amber-300 px-4 text-left text-sm font-bold text-slate-950 hover:bg-amber-200 cursor-pointer">
+      <button type="button" onClick={() => openPower(kind === 'gmax' ? 'dynamax' : kind || 'mega')} className="mb-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-amber-300 px-4 text-left text-sm font-bold text-slate-950 hover:bg-amber-200 cursor-pointer">
         <Zap aria-hidden className="h-4 w-4 shrink-0" />
         {t.powers.open}
         <ArrowRight aria-hidden className="h-4 w-4 shrink-0" />

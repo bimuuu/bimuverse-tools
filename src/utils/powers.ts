@@ -58,6 +58,9 @@ const NO_DYNAMAX = [888, 889, 890];
 const REGIONAL = /^(alola|galar|hisui|paldea)/i;
 const plain = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, '');
 
+/** What gives a Pokémon its Gigantamax form. */
+export const getSoup = (species: string): string => (species === 'Urshifu' ? 'Sweet Max Soup' : 'Max Soup');
+
 /** One thing a Pokémon can do with a power. */
 export interface PowerUse {
   /** What it turns into, or the move it gets. */
@@ -89,7 +92,7 @@ export function getPowerUses(power: PowerId, dexId: number, form?: string): Powe
   const own = gmax.filter((f) => variant(f) && form && plain(variant(f)!) === plain(form));
   return (own.length ? own : gmax.filter((f) => !variant(f))).map((f) => ({
     result: f.gmaxMove?.name ?? f.label,
-    item: toItem(special.name === 'Urshifu' ? 'Sweet Max Soup' : 'Max Soup'),
+    item: toItem(getSoup(special.name)),
     type: f.gmaxMove?.type,
   }));
 }

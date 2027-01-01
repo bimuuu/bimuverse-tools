@@ -69,7 +69,8 @@ import { ScrollTopButton } from "./components/ScrollTopButton";
 import { readMoney, writeMoney } from "./utils/money";
 import { toUpgradeFilters, type UpgradeSource } from "./utils/upgrade";
 import { getFaq } from "./utils/faq";
-import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenBiomeContext, OpenBiomeGroupContext, OpenCatchingContext, OpenCountersContext, OpenHeldContext, OpenItemContext, OpenMoveContext, OpenPlaceContext, OpenRaidContext, HuntContext, type CounterFoe } from "./utils/openItem";
+import type { PowerId } from "./utils/powers";
+import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenBiomeContext, OpenBiomeGroupContext, OpenCatchingContext, OpenCountersContext, OpenHeldContext, OpenPowerContext, OpenItemContext, OpenMoveContext, OpenPlaceContext, OpenRaidContext, HuntContext, type CounterFoe } from "./utils/openItem";
 import {
   leaveLink,
   pickJourney,
@@ -633,6 +634,12 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
     window.scrollTo({ top: 0 });
   };
 
+  const handleOpenPower = (power: PowerId) => {
+    closeDetails();
+    setFilters((all) => ({ ...all, powers: { power: power === "mega" ? "" : power } }));
+    handleOpenPage("powers");
+  };
+
   const handleOpenHunt = (wishes: HuntWish[] = []) => {
     closeDetails();
     setHunt((current) => addWishes(ownHunt(current), wishes));
@@ -772,6 +779,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
       <OpenMoveContext.Provider value={handleOpenMove}>
       <OpenAbilityContext.Provider value={handleOpenAbility}>
       <OpenHeldContext.Provider value={handleOpenHeld}>
+      <OpenPowerContext.Provider value={handleOpenPower}>
       <OpenPlaceContext.Provider value={handleOpenPlace}>
       <OpenBiomeContext.Provider value={handleOpenBiome}>
       <OpenBiomeGroupContext.Provider value={handleOpenBiomeGroup}>
@@ -840,10 +848,6 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
           <SpecialFormsPage
             selectedDexId={formsDexId}
             onSelect={setFormsDexId}
-            onOpenPowers={(kind) => {
-              setFilters((all) => ({ ...all, powers: { power: kind === "gmax" ? "dynamax" : kind === "zmove" ? "zmove" : "" } }));
-              handleOpenPage("powers");
-            }}
             onJumpToSpawnType={handleJumpToSpawnType}
             onJumpToPokemon={handleJumpToPokemon}
             onOpenBuilds={handleBuildPokemon}
@@ -1220,6 +1224,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
       </OpenBiomeGroupContext.Provider>
       </OpenBiomeContext.Provider>
       </OpenPlaceContext.Provider>
+      </OpenPowerContext.Provider>
       </OpenHeldContext.Provider>
       </OpenAbilityContext.Provider>
       </OpenMoveContext.Provider>

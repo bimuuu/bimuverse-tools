@@ -550,6 +550,7 @@ export const en: Translations = {
   powers: {
     title: "How to use Mega, Gigantamax, Z-Moves and Tera",
     subtitle: "Pick a power and follow the steps, from finding the items to the button in battle",
+    howTo: (power) => `How to use ${power}`,
     open: "How to use these in battle",
     pick: "Power",
     stepsTitle: "Steps",
@@ -716,6 +717,15 @@ export const en: Translations = {
       ],
       many: ["How do I catch several Pokémon in one trip?", "Add up to 12 to the Hunt plan. It shows the fewest biomes you need to visit to find them all"],
       item: ["Where do I get an item?", "The Item finder shows every way to get it, such as crafting, buying or drops. To see what is inside a structure, use the Places page"],
+      powers: [
+        "Why is there no Mega, Dynamax, Z-Move or Tera button?",
+        "Something it needs is missing. Check these for the power you want",
+        "Mega: the Pokémon holds its own stone, and you wear or hold a Mega Bracelet. Rayquaza needs the move Dragon Ascent instead of a stone",
+        "Dynamax: a Power Spot is within 32 blocks, and you wear or hold a Dynamax Band",
+        "Z-Move: the Pokémon holds a Z-Crystal and knows a move that fits it, and you wear or hold a Z-Ring",
+        "Tera: you wear a Tera Orb with charge left. Holding it in your hand is not enough",
+        "Already used: each power works once per battle",
+      ],
       next: ["What should I do next in the game?", "Just started? Follow the First day page step by step. Already playing? The Journey page shows the next gym and how to get there"],
       percent: ["What does the spawn % on a card mean?", "Each time a Pokémon spawns near you, this is the chance that it is that one, at the best spot and time. 5% is about 1 in 20. Food is not counted"],
       pokenav: ["Why is the % different from the PokéNav?", "Tick Apply Bucket Chance in the PokéNav before you compare. The PokéNav counts the spot you stand on, so it is often lower than the card"],
