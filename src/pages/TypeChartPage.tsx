@@ -18,7 +18,9 @@ import { PageHeader } from "../components/PageHeader";
 import { Panel } from "../components/Panel";
 import { PokemonBanner } from "../components/pokemon/PokemonBanner";
 import { TypeButtons } from "../components/TypeButtons";
-import { EmptyBox } from "../components/EmptyBox";
+import { ExampleCards } from "../components/pokemon/ExampleCards";
+import { StrongTypes } from "../components/types/StrongTypes";
+import { useByDex } from "../utils/byDex";
 
 interface TypeChartPageProps {
   spawns: SpawnEntry[];
@@ -33,6 +35,9 @@ const VIEWS = [
   ["defense", Shield],
   ["offense", Swords],
 ] as const;
+
+/** Well known, and each takes ×4 from some type. */
+const EXAMPLES = [6, 130, 149, 248, 445, 460];
 
 const SHORT_LABEL: Record<PokemonType, string> = {
   normal: "NOR",
@@ -98,6 +103,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({ spawns, onJumpToSp
   const defense = mode === "defense";
   const [typesFilter, setTypesFilter] = useFilter("type-chart", "types");
   const [from, setFrom] = useFilter("type-chart", "from");
+  const byDex = useByDex(spawns);
   const [matrixOpen, setMatrixOpen] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
 
@@ -120,6 +126,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({ spawns, onJumpToSp
     setTypesFilter(next.join(","));
     setFrom(dexId ? String(dexId) : "");
   };
+  const selectPokemon = (dexId: number) => select(byDex.get(dexId)!.types.slice(0, 2), dexId);
   // One more than fits takes the place of the oldest.
   const toggle = (type: PokemonType) => select(types.includes(type) ? types.filter((other) => other !== type) : [...types, type].slice(defense ? -2 : -1));
 
@@ -180,7 +187,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({ spawns, onJumpToSp
                 spawns={spawns}
                 label={x.pokemon}
                 selected={pokemon}
-                onSelect={(dexId) => select(spawns.find((s) => s.dexId === dexId)!.types.slice(0, 2), dexId)}
+                onSelect={selectPokemon}
                 t={t}
               />
             </div>
@@ -221,7 +228,11 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({ spawns, onJumpToSp
         </Panel>
 
         {types.length === 0 ? (
-          <EmptyBox title={texts.pick} hint={texts.viewHint} />
+          defense ? (
+            <ExampleCards title={x.examples.defense} hint={x.examples.defenseHint} ids={EXAMPLES} byDex={byDex} className="min-w-0" columns="grid-cols-2 sm:grid-cols-3" onSelect={selectPokemon} t={t} />
+          ) : (
+            <StrongTypes onSelect={toggle} t={t} />
+          )
         ) : (
           <div ref={resultRef} aria-live="polite" className="flex min-w-0 scroll-mt-32 flex-col gap-3 lg:scroll-mt-24">
             {pokemon ? (

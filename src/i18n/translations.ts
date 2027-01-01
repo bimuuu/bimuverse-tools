@@ -269,6 +269,7 @@ export interface Translations {
   // Type Chart Page
   quickPokemonNoMatch: string;
   typeChart: {
+    examples: { defense: string; defenseHint: string; offense: string; offenseHint: string };
     title: string;
     subtitle: string;
     pokemon: string;
@@ -2097,6 +2098,7 @@ const th: Translations = {
 
   quickPokemonNoMatch: "ไม่พบโปเกม่อนที่ค้นหา",
   typeChart: {
+    examples: { defense: "ตัวอย่างให้ลองกด", defenseHint: "แต่ละตัวมีธาตุที่ตีแล้วแรงถึง ×4", offense: "ธาตุที่ตีแรงได้หลายธาตุ", offenseHint: "กดเพื่อดูว่าตีธาตุไหนแรง และธาตุไหนต้านได้" },
     title: "ตารางธาตุ",
     subtitle: "ดูว่าธาตุไหนแพ้อะไร และท่าธาตุไหนตีแรง",
     pokemon: "ค้นจากชื่อโปเกม่อน",
@@ -4279,6 +4281,7 @@ const en: Translations = {
 
   quickPokemonNoMatch: "No matching Pokémon",
   typeChart: {
+    examples: { defense: "Try one of these", defenseHint: "Each one takes ×4 damage from some type", offense: "Types that hit many others hard", offenseHint: "Select one to see what it hits hard and what resists it" },
     title: "Type Chart",
     subtitle: "See what a type is weak to, and what a move hits hard",
     pokemon: "Search by Pokémon",
