@@ -1,18 +1,23 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronDown, Globe } from 'lucide-react';
-import type { AbilitiesData, AbilityOwner, BreedingSelection, Language, PokemonType, SpawnEntry } from '../../types';
+import { Globe } from 'lucide-react';
+import type { AbilitiesData, AbilityGoal, AbilityOwner, BreedingSelection, Language, PokemonType, SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { ABILITY_SLOTS, countOwners, countSlots, getAbilityWays, getSlot, getWorldEffect, ownerKey, type AbilitySlot, type AbilityWayId } from '../../utils/abilities';
 import { getThaiEffect } from '../../utils/battleTerms';
 import { hasThai, matchPokemon } from '../../utils/searchName';
-import { PokemonSprite, TypeBadge } from '../TypeBadge';
+import { getAbilityLook } from '../cardLooks';
+import { Choice } from '../Choices';
+import { WindowHeader } from '../WindowParts';
 import { AbilityWay } from './AbilityWay';
 import { SearchBox } from '../SearchBox';
 import { MoreButton } from '../MoreButton';
 import { GoToButtons } from '../pokemon/GoToButtons';
+import { PokemonRow } from '../pokemon/PokemonRow';
 
 interface AbilityDetailProps {
   id: string;
+  /** What it was searched for; gives the colour, as on its card. */
+  goal: AbilityGoal | '';
   data: AbilitiesData;
   info: { name: string; desc: string };
   names: Record<string, { name: string }>;
@@ -42,7 +47,7 @@ interface Row {
 }
 
 /** One ability: what it does, then every Pokémon that has it and how to get it on that one. */
-export const AbilityDetail: React.FC<AbilityDetailProps> = ({ id, data, info, names, byDex, onOpenSpawn, onOpenBuilds, onOpenBreeding, onOpenRaid, onOpenForms, lang, t }) => {
+export const AbilityDetail: React.FC<AbilityDetailProps> = ({ id, goal, data, info, names, byDex, onOpenSpawn, onOpenBuilds, onOpenBreeding, onOpenRaid, onOpenForms, lang, t }) => {
   const x = t.abilitiesPage;
   const ability = data.abilities[id];
   const [slot, setSlot] = useState<AbilitySlot | ''>('');
@@ -70,6 +75,7 @@ export const AbilityDetail: React.FC<AbilityDetailProps> = ({ id, data, info, na
     setOpenKey(null);
   };
   const world = getWorldEffect(id);
+  const look = getAbilityLook(ability.goals, goal);
   const nameOf = ({ owner: [, , form], entry }: Row) => (form ? `${entry.name} (${form.replace(/-/g, ' ')})` : entry.name);
 
   const tell = (way: AbilityWayId, row: Row): { text: string; chance?: string; onOpen?: () => void } => {
@@ -107,13 +113,10 @@ export const AbilityDetail: React.FC<AbilityDetailProps> = ({ id, data, info, na
 
   return (
     <article className="flex flex-col gap-4">
-      <header className="pr-14">
-        <h2 className="text-2xl font-extrabold text-white">{info.name}</h2>
-        {lang === 'th' && ability.th && <p className="text-sm text-slate-400">{ability.th}</p>}
-        <p className="mt-2.5 text-base leading-relaxed text-slate-100">{(lang === 'th' && getThaiEffect('ability', id)) || info.desc}</p>
-      </header>
+      <WindowHeader look={look} icon={look.icon} title={info.name} subtitle={lang === 'th' ? ability.th : undefined} note={ability.goals?.map((g) => x.goals[g]).join(' · ')} />
+      <p className="text-base leading-relaxed text-slate-100">{(lang === 'th' && getThaiEffect('ability', id)) || info.desc}</p>
       {world && (
-        <p className="flex gap-3 rounded-xl border border-emerald-400/50 bg-emerald-400/10 p-3 text-sm leading-relaxed text-emerald-50">
+        <p className="flex gap-3 rounded-xl bg-emerald-400/15 p-3 text-sm leading-relaxed text-emerald-50">
           <Globe className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" />
           <span>
             <strong className="block font-bold text-white">{x.worldTitle}</strong>
@@ -123,26 +126,18 @@ export const AbilityDetail: React.FC<AbilityDetailProps> = ({ id, data, info, na
       )}
 
       <section aria-labelledby="ability-owners">
-        <h3 id="ability-owners" className="text-base font-bold text-white">
+        <h3 id="ability-owners" className="text-lg font-bold text-white">
           {x.whoTitle(countOwners(ability.who))}
         </h3>
-        {rows.length > 1 && <p className="mt-0.5 text-sm text-slate-400">{x.whoHint}</p>}
+        {rows.length > 1 && <p className="mt-0.5 text-sm text-slate-300">{x.whoHint}</p>}
         {(slots.length > 1 || rows.length > 6) && (
           <div className="mt-3 flex flex-col gap-3">
             {slots.length > 1 && (
               <div role="group" aria-label={x.slotLabel} className="flex flex-wrap gap-1.5">
                 {(['', ...slots] as (AbilitySlot | '')[]).map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    aria-pressed={slot === s}
-                    onClick={() => change(() => setSlot(s))}
-                    className={`min-h-10 rounded-lg border px-3 text-sm font-semibold cursor-pointer ${
-                      slot === s ? 'border-orange-300 bg-orange-300 text-slate-950' : 'border-slate-700 bg-slate-950/60 text-slate-200 hover:border-slate-500 hover:text-white'
-                    }`}
-                  >
-                    {s ? x.slots[s] : t.moveSources.all} <span className="font-normal">{s ? counts[s] : countOwners(ability.who)}</span>
-                  </button>
+                  <Choice key={s} active={slot === s} accent="orange" onClick={() => change(() => setSlot(s))}>
+                    {s ? x.slots[s] : t.moveSources.all} <span className="tabular-nums opacity-75">{s ? counts[s] : countOwners(ability.who)}</span>
+                  </Choice>
                 ))}
               </div>
             )}
@@ -160,35 +155,23 @@ export const AbilityDetail: React.FC<AbilityDetailProps> = ({ id, data, info, na
             const [dex, , form] = r.owner;
             const ways = open ? getAbilityWays(data, r.owner) : [];
             return (
-              <li key={r.key} className={open ? 'rounded-2xl border border-orange-300/50 bg-orange-300/5 p-1.5 sm:col-span-2' : ''}>
-                <button
-                  type="button"
-                  aria-expanded={open}
-                  onClick={() => setOpenKey(open ? null : r.key)}
-                  className="flex w-full items-center gap-2.5 rounded-xl border border-slate-700/70 bg-slate-950/50 px-2.5 py-2 text-left hover:border-orange-300/60 hover:bg-slate-800/60 cursor-pointer"
-                >
-                  <PokemonSprite src={r.sprite} alt="" className="h-12 w-12 shrink-0" />
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-bold text-white">{nameOf(r)}</span>
-                    {hasThai(text) && <span className="block truncate text-xs text-slate-400">{r.entry.th}</span>}
-                    <span className="mt-1 flex flex-wrap gap-1">
-                      {r.types.map((v) => (
-                        <TypeBadge key={v} type={v} label={t.typeNames[v]} />
-                      ))}
-                    </span>
-                  </span>
-                  <span className={`shrink-0 rounded-md px-2 py-0.5 text-xs font-bold ${SLOT_STYLES[kind]}`}>{x.slots[kind]}</span>
-                  <ChevronDown className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${open ? 'rotate-180' : ''}`} />
-                </button>
-                {open && (
-                  <div className="mt-1.5 flex flex-col gap-1.5">
-                    {ways.map((way, i) => (
-                      <AbilityWay key={way} way={way} {...tell(way, r)} easiest={i === 0 && ways.length > 1} t={t} />
-                    ))}
-                    <GoToButtons onOpenBuilds={() => onOpenBuilds(dex, kind === 'special' ? undefined : form)} onOpenSpawn={() => onOpenSpawn(r.entry.name)} t={t} />
-                  </div>
-                )}
-              </li>
+              <PokemonRow
+                key={r.key}
+                name={nameOf(r)}
+                otherName={hasThai(text) ? r.entry.th : undefined}
+                sprite={r.sprite}
+                types={r.types}
+                side={<span className={`shrink-0 rounded-md px-2 py-0.5 text-xs font-bold ${SLOT_STYLES[kind]}`}>{x.slots[kind]}</span>}
+                open={open}
+                onToggle={() => setOpenKey(open ? null : r.key)}
+                accent="orange"
+                t={t}
+              >
+                {ways.map((way, i) => (
+                  <AbilityWay key={way} way={way} {...tell(way, r)} easiest={i === 0 && ways.length > 1} t={t} />
+                ))}
+                <GoToButtons onOpenBuilds={() => onOpenBuilds(dex, kind === 'special' ? undefined : form)} onOpenSpawn={() => onOpenSpawn(r.entry.name)} t={t} />
+              </PokemonRow>
             );
           })}
         </ul>

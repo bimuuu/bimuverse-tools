@@ -1,4 +1,4 @@
-import { ArrowLeftRight, BatteryCharging, Bomb, Bone, Box, Bug, Cherry, Circle, CircleDot, CloudSun, Cog, Coins, Compass, CookingPot, Cpu, Crown, Disc3, Droplet, Dumbbell, Egg, Eye, Feather, Fish, Flame, FlaskConical, Gauge, Gem, Ghost, GitBranch, Heart, HeartPulse, Leaf, Lock, Moon, Mountain, Origami, Package, PawPrint, Pill, Shield, ShieldOff, Shovel, Skull, Snowflake, Sparkles, Star, Store, Swords, TrendingDown, TrendingUp, Utensils, Waves, Zap, ZapOff, type LucideIcon } from 'lucide-react';
+import { ArrowLeftRight, BatteryCharging, Bomb, Bone, Box, Bug, Cherry, Circle, CircleDot, CloudSun, Cog, Coins, Compass, CookingPot, Cpu, Crown, Disc3, Droplet, Dumbbell, Egg, Eye, Feather, Fish, Fingerprint, Flame, FlaskConical, Gauge, Gem, Ghost, GitBranch, Heart, HeartPulse, Leaf, Lock, Moon, Mountain, Origami, Package, PawPrint, Pill, Shield, ShieldOff, Shovel, Skull, Snowflake, Sparkles, Star, Store, Swords, TrendingDown, TrendingUp, Utensils, Waves, Zap, ZapOff, type LucideIcon } from 'lucide-react';
 import type { AbilityGoal, BerryUse, ItemGroup, MoveGoal, PlaceArea, PokemonType } from '../types';
 import type { MoneyWayId } from '../utils/money';
 import type { ShinyMethodId } from '../utils/shiny';
@@ -118,6 +118,12 @@ export const ABILITY_LOOKS: Record<AbilityGoal, CardLook & { icon: LucideIcon }>
   inflict: { ...TYPE_LOOKS.poison, icon: Skull },
   trap: { ...TYPE_LOOKS.ground, icon: Lock },
 };
+
+/** The colour of an ability: what it was searched for, or the first thing it is good for. */
+export function getAbilityLook(goals: readonly AbilityGoal[] = [], chosen: AbilityGoal | '' = ''): CardLook & { icon: LucideIcon } {
+  const goal = chosen || goals[0];
+  return goal ? ABILITY_LOOKS[goal] : { ...TYPE_LOOKS.steel, icon: Fingerprint };
+}
 
 export const SHINY_LOOKS: Record<ShinyMethodId, CardLook & { icon: LucideIcon }> = {
   ...FOOD_LOOKS,

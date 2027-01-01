@@ -27,16 +27,16 @@ export const AbilityWay: React.FC<AbilityWayProps> = ({ way, chance, text, easie
   const item = ITEMS[way];
   return (
     <div className={`flex gap-3 rounded-xl border p-3 ${easiest ? 'border-orange-300/60 bg-orange-300/10' : 'border-slate-700/70 bg-slate-950/50'}`}>
-      <span aria-hidden className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${easiest ? 'bg-orange-300 text-slate-950' : 'bg-slate-800 text-orange-200'}`}>
-        <Icon className="h-5 w-5" />
+      <span aria-hidden className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${easiest ? 'bg-orange-300 text-slate-950' : 'bg-slate-800 text-orange-200'}`}>
+        <Icon className="h-6 w-6" />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold text-white">
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] font-bold text-white">
           {x.ways[way]}
           {easiest && <span className="rounded bg-orange-300 px-1.5 text-xs font-bold text-slate-950">{t.movesPage.easiest}</span>}
           {chance && <span className="ml-auto text-sm font-extrabold tabular-nums text-orange-200">{chance}</span>}
         </p>
-        <p className="mt-0.5 text-sm leading-relaxed text-slate-300">{text}</p>
+        <p className="mt-0.5 text-sm leading-relaxed text-slate-200">{text}</p>
         {(item || onOpen) && (
           <button type="button" onClick={item ? () => openItem(item) : onOpen} className={BUTTON}>
             {x.links[way as keyof typeof x.links]}

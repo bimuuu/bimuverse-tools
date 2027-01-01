@@ -42,16 +42,16 @@ export const LearnWay: React.FC<LearnWayProps> = ({ way, id, move, type, pokemon
   const link = way === 'tm' || way === 'legacy' ? `tm:${id}` : way === 'breeder' ? 'tmcraft:pokemon_breeder_table' : way === 'tutor' ? 'tmcraft:move_tutor_table' : null;
   return (
     <div className={`flex gap-3 rounded-xl border p-3 ${easiest ? 'border-green-400/60 bg-green-400/10' : 'border-slate-700/70 bg-slate-950/50'}`}>
-      <span aria-hidden className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${easiest ? 'bg-green-400 text-slate-950' : 'bg-slate-800 text-green-300'}`}>
-        <Icon className="h-5 w-5" />
+      <span aria-hidden className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${easiest ? 'bg-green-400 text-slate-950' : 'bg-slate-800 text-green-300'}`}>
+        <Icon className="h-6 w-6" />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold text-white">
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] font-bold text-white">
           {x.ways[way]}
           {easiest && <span className="rounded bg-green-400 px-1.5 text-xs font-bold text-slate-950">{x.easiest}</span>}
           {count !== undefined && <span className="text-xs font-normal text-slate-300">{x.worksFor(count)}</span>}
         </p>
-        <p className="mt-0.5 text-sm leading-relaxed text-slate-300">{text}</p>
+        <p className="mt-0.5 text-sm leading-relaxed text-slate-200">{text}</p>
         {link && (
           <button type="button" onClick={() => openItem(link)} className={`mt-2 ${BUTTON}`}>
             {way === 'tm' || way === 'legacy' ? x.getTm : x.getBlock}

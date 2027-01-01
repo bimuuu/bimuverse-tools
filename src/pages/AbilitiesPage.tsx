@@ -118,7 +118,7 @@ export const AbilitiesPage: React.FC<AbilitiesPageProps> = ({ spawns, selectedId
 
           {shown && (
             <Modal key={shown} label={battle.data.abilities[shown].name} closeLabel={t.closeModal} onClose={() => onSelect(null)}>
-              <AbilityDetail id={shown} data={abilities.data} info={battle.data.abilities[shown]} names={battle.data.abilities} byDex={byDex} {...open} lang={lang} t={t} />
+              <AbilityDetail id={shown} goal={goal} data={abilities.data} info={battle.data.abilities[shown]} names={battle.data.abilities} byDex={byDex} {...open} lang={lang} t={t} />
             </Modal>
           )}
         </>

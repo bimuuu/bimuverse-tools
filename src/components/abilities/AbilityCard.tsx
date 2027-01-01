@@ -1,11 +1,10 @@
 import React from 'react';
-import { Fingerprint } from 'lucide-react';
 import type { AbilitiesData, AbilityGoal, Language } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { countOwners, countSlots, getWorldEffect } from '../../utils/abilities';
 import { getThaiEffect } from '../../utils/battleTerms';
 import { AreaCard } from '../AreaCard';
-import { ABILITY_LOOKS, TYPE_LOOKS } from '../cardLooks';
+import { getAbilityLook } from '../cardLooks';
 
 interface AbilityCardProps {
   id: string;
@@ -23,8 +22,7 @@ interface AbilityCardProps {
 /** An ability in the colour of what it is good for. */
 export const AbilityCard: React.FC<AbilityCardProps> = ({ id, ability, info, goal, withThai, onClick, lang, t }) => {
   const x = t.abilitiesPage;
-  const kind = goal || ability.goals?.[0];
-  const look = kind ? ABILITY_LOOKS[kind] : { ...TYPE_LOOKS.steel, icon: Fingerprint };
+  const look = getAbilityLook(ability.goals, goal);
   const counts = countSlots(ability.who);
   return (
     <AreaCard

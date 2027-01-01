@@ -1,5 +1,4 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
 import type { BaseStats, BreedingSelection, Language, MoveInfo, MoveLearner, MovesData, PokemonType, SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { applyFilters } from '../../utils/filterCounts';
@@ -8,14 +7,16 @@ import { countWays, getLearnWays, getMainWay, LEARN_WAYS, type LearnBy } from '.
 import { useMoveLearners } from '../../utils/pokemonDetails';
 import { hasThai, matchPokemon } from '../../utils/searchName';
 import { FilterBar, TypeFilter } from '../FilterParts';
-import { PokemonSprite, TypeBadge } from '../TypeBadge';
+import { TYPE_LOOKS } from '../cardLooks';
+import { Choice } from '../Choices';
+import { Fold, WindowHeader } from '../WindowParts';
 import { LearnWay } from './LearnWay';
-import { MoveNumbers } from './MoveNumbers';
-import { PriorityBadge } from './PriorityBadge';
+import { MoveEffects } from './MoveEffects';
 import { ClearButton } from '../ClearButton';
 import { LoadError } from '../LoadError';
 import { MoreButton } from '../MoreButton';
 import { GoToButtons } from '../pokemon/GoToButtons';
+import { PokemonRow } from '../pokemon/PokemonRow';
 
 interface MoveDetailProps {
   id: string;
@@ -97,22 +98,38 @@ export const MoveDetail: React.FC<MoveDetailProps> = ({ id, data, info, byDex, o
   };
   const nameOf = (r: Row) => (r.form ? `${r.entry.name} (${r.form.replace(/-/g, ' ')})` : r.entry.name);
 
+  const look = TYPE_LOOKS[info.type];
+  const numbers: [label: string, value: string | number][] = [];
+  if (info.power !== undefined) numbers.push([t.movePower, info.power]);
+  if (info.accuracy || info.category !== 'status') numbers.push([t.moveAccuracy, info.accuracy ? `${info.accuracy}%` : x.neverMisses]);
+  numbers.push(['PP', info.pp]);
+
   return (
     <article className="flex flex-col gap-4">
-      <header className="pr-14">
-        <h2 className="text-2xl font-extrabold text-white">{info.name}</h2>
-        {lang === 'th' && move.th && <p className="text-sm text-slate-400">{move.th}</p>}
-        <MoveNumbers info={info} className="mt-2" t={t} />
-        <p className="mt-2.5 text-sm leading-relaxed text-slate-200">
-          {(lang === 'th' && getThaiEffect('move', id)) || info.desc}
-        </p>
+      <WindowHeader
+        look={look}
+        icon={look.icon}
+        title={info.name}
+        subtitle={lang === 'th' ? move.th : undefined}
+        note={`${t.typeNames[info.type]} · ${t.moveCategories[info.category]}`}
+      />
+      <div className="flex flex-col gap-3">
+        <dl className="grid auto-cols-fr grid-flow-col gap-2">
+          {numbers.map(([label, value]) => (
+            <div key={label} className="rounded-xl bg-slate-800 px-2 py-2.5 text-center">
+              <dt className="text-[13px] font-semibold text-slate-300">{label}</dt>
+              <dd className="mt-0.5 text-xl font-extrabold leading-7 tabular-nums text-white sm:text-2xl sm:leading-8">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="flex flex-wrap items-center gap-1.5 empty:hidden">
+          <MoveEffects move={move} info={info} t={t} />
+        </div>
+        <p className="text-base leading-relaxed text-slate-100">{(lang === 'th' && getThaiEffect('move', id)) || info.desc}</p>
         {info.priority ? (
-          <p className={`mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 rounded-lg border-l-4 px-3 py-2 text-sm font-semibold ${info.priority > 0 ? 'border-yellow-300 bg-yellow-300/10 text-yellow-100' : 'border-rose-400 bg-rose-400/10 text-rose-100'}`}>
-            <PriorityBadge priority={info.priority} t={t} />
-            {t.movePriorityHint(info.priority)}
-          </p>
+          <p className={`rounded-xl px-3 py-2 text-sm font-semibold ${info.priority > 0 ? 'bg-yellow-300/15 text-yellow-100' : 'bg-rose-400/15 text-rose-100'}`}>{t.movePriorityHint(info.priority)}</p>
         ) : null}
-      </header>
+      </div>
 
       {failed ? (
         <LoadError onRetry={retry} t={t} />
@@ -122,29 +139,27 @@ export const MoveDetail: React.FC<MoveDetailProps> = ({ id, data, info, byDex, o
         <>
           {main && (
             <section aria-label={x.howTitle}>
-              <h3 className="mb-2 text-base font-bold text-white">{x.howTitle}</h3>
+              <h3 className="mb-2 text-lg font-bold text-white">{x.howTitle}</h3>
               <LearnWay way={main} id={id} move={move} type={info.type} count={wayCounts.get(main)} easiest={main !== 'star'} t={t} />
               {others.length > 0 && (
-                <details className="group mt-2 rounded-xl border border-slate-800">
-                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3 text-sm font-semibold text-slate-200 hover:text-white [&::-webkit-details-marker]:hidden">
-                    {x.otherWays(others.length)}
-                    <ChevronDown className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
-                  </summary>
-                  <div className="grid gap-2 border-t border-slate-800 p-2 sm:grid-cols-2">
-                    {others.map((w) => (
-                      <LearnWay key={w} way={w} id={id} move={move} type={info.type} count={wayCounts.get(w)} t={t} />
-                    ))}
-                  </div>
-                </details>
+                <div className="mt-2">
+                  <Fold label={x.otherWays(others.length)}>
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {others.map((w) => (
+                        <LearnWay key={w} way={w} id={id} move={move} type={info.type} count={wayCounts.get(w)} t={t} />
+                      ))}
+                    </div>
+                  </Fold>
+                </div>
               )}
             </section>
           )}
 
           <section aria-labelledby="move-learners">
-            <h3 id="move-learners" className="text-base font-bold text-white">
+            <h3 id="move-learners" className="text-lg font-bold text-white">
               {x.whoTitle(move.count)}
             </h3>
-            <p className="mb-3 mt-0.5 text-sm text-slate-400">
+            <p className="mb-3 mt-0.5 text-sm text-slate-300">
               {move.stat && rows.length > 1 && `${x.sortedBy(t.statLabels[move.stat])} · `}
               {x.whoHint}
             </p>
@@ -153,17 +168,9 @@ export const MoveDetail: React.FC<MoveDetailProps> = ({ id, data, info, byDex, o
                 {wayCounts.size > 1 && (
                   <div role="group" aria-label={x.wayLabel} className="flex flex-wrap gap-1.5">
                     {(['', ...wayCounts.keys()] as (LearnBy | '')[]).map((w) => (
-                      <button
-                        key={w}
-                        type="button"
-                        aria-pressed={way === w}
-                        onClick={() => change(() => setWay(w))}
-                        className={`min-h-10 rounded-lg border px-2.5 text-xs font-semibold cursor-pointer sm:min-h-9 ${
-                          way === w ? 'border-green-400 bg-green-400/20 text-green-100' : 'border-slate-700 bg-slate-950/60 text-slate-300 hover:border-slate-500 hover:text-white'
-                        }`}
-                      >
-                        {w ? x.ways[w] : t.moveSources.all} <span className="font-normal text-slate-400">{w ? wayCounts.get(w) : move.count}</span>
-                      </button>
+                      <Choice key={w} active={way === w} accent="green" onClick={() => change(() => setWay(w))}>
+                        {w ? x.ways[w] : t.moveSources.all} <span className="tabular-nums opacity-75">{w ? wayCounts.get(w) : move.count}</span>
+                      </Choice>
                     ))}
                   </div>
                 )}
@@ -208,56 +215,51 @@ export const MoveDetail: React.FC<MoveDetailProps> = ({ id, data, info, byDex, o
                 {shown.slice(0, visible).map((r) => {
                   const open = openKey === r.key;
                   const [, level] = r.learner;
+                  // The way it is filtered by, or else the easiest.
+                  const told = way || r.ways[0];
                   const stab = info.category !== 'status' && r.types.includes(info.type);
                   return (
-                    <li key={r.key} className={open ? 'rounded-2xl border border-green-400/50 bg-green-400/5 p-1.5 sm:col-span-2' : ''}>
-                      <button
-                        type="button"
-                        aria-expanded={open}
-                        onClick={() => setOpenKey(open ? null : r.key)}
-                        className="flex w-full items-center gap-2.5 rounded-xl border border-slate-700/70 bg-slate-950/50 px-2.5 py-2 text-left hover:border-green-400/60 hover:bg-slate-800/60 cursor-pointer"
-                      >
-                        <PokemonSprite src={r.sprite} alt="" className="h-12 w-12 shrink-0" />
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-bold text-white">{nameOf(r)}</span>
-                          {hasThai(text) && <span className="block truncate text-xs text-slate-400">{r.entry.th}</span>}
-                          <span className="mt-1 flex flex-wrap gap-1">
-                            {r.types.map((v) => (
-                              <TypeBadge key={v} type={v} label={t.typeNames[v]} />
-                            ))}
+                    <PokemonRow
+                      key={r.key}
+                      name={nameOf(r)}
+                      otherName={hasThai(text) ? r.entry.th : undefined}
+                      sprite={r.sprite}
+                      types={r.types}
+                      note={
+                        <>
+                          {told && (told === 'level' ? x.atLevel(level) : x.ways[told])}
+                          {stab && <strong className="font-bold text-emerald-300"> · STAB</strong>}
+                        </>
+                      }
+                      side={
+                        move.stat &&
+                        r.stats && (
+                          <span className="shrink-0 text-center">
+                            <span className="block text-xl font-extrabold leading-none tabular-nums text-white">{r.stats[move.stat]}</span>
+                            <span className="text-xs font-semibold text-slate-300">{t.statLabels[move.stat]}</span>
                           </span>
-                          <span className="mt-1 block truncate text-xs text-slate-300">
-                            {r.ways.length ? (r.ways[0] === 'level' ? x.atLevel(level) : x.ways[r.ways[0]]) : ''}
-                            {stab && <span className="font-semibold text-emerald-300"> · STAB</span>}
-                          </span>
-                        </span>
-                        {move.stat && r.stats && (
-                          <span className="shrink-0 text-right">
-                            <span className="block text-base font-extrabold leading-none tabular-nums text-white">{r.stats[move.stat]}</span>
-                            <span className="text-xs text-slate-400">{t.statLabels[move.stat]}</span>
-                          </span>
-                        )}
-                        <ChevronDown className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${open ? 'rotate-180' : ''}`} />
-                      </button>
-                      {open && (
-                        <div className="mt-1.5 flex flex-col gap-1.5">
-                          {r.ways.map((w, i) => (
-                            <LearnWay
-                              key={w}
-                              way={w}
-                              id={id}
-                              move={move}
-                              type={info.type}
-                              pokemon={{ name: nameOf(r), level }}
-                              easiest={i === 0 && w !== 'star'}
-                              onBreed={() => onOpenBreeding({ dexId: r.dex, form: r.form, moves: [id] })}
-                              t={t}
-                            />
-                          ))}
-                          <GoToButtons onOpenBuilds={() => onOpenBuilds(r.dex, r.form)} onOpenSpawn={() => onOpenSpawn(r.entry.name)} t={t} />
-                        </div>
-                      )}
-                    </li>
+                        )
+                      }
+                      open={open}
+                      onToggle={() => setOpenKey(open ? null : r.key)}
+                      accent="green"
+                      t={t}
+                    >
+                      {r.ways.map((w, i) => (
+                        <LearnWay
+                          key={w}
+                          way={w}
+                          id={id}
+                          move={move}
+                          type={info.type}
+                          pokemon={{ name: nameOf(r), level }}
+                          easiest={i === 0 && w !== 'star'}
+                          onBreed={() => onOpenBreeding({ dexId: r.dex, form: r.form, moves: [id] })}
+                          t={t}
+                        />
+                      ))}
+                      <GoToButtons onOpenBuilds={() => onOpenBuilds(r.dex, r.form)} onOpenSpawn={() => onOpenSpawn(r.entry.name)} t={t} />
+                    </PokemonRow>
                   );
                 })}
               </ul>
