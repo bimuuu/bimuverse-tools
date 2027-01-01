@@ -1570,7 +1570,10 @@ export interface Translations {
     level: string;
     ownLevel: string;
     conditions: Record<Exclude<CatchCondition, "meal">, string>;
-    meal: (name: string, times: number) => string;
+    meal: string;
+    moreHint: string;
+    tipsHint: string;
+    tipsHintOnce: string;
     reset: string;
     recommended: string;
     best: string;
@@ -3670,7 +3673,10 @@ const th: Translations = {
       mate: "ตัวเราคนละเพศ",
       twin: "คนละเพศและชนิดเดียวกัน",
     },
-    meal: (name, times) => `กิน ${name} ก่อน (×${times})`,
+    meal: "กินอาหารเพิ่มโอกาสก่อน",
+    moreHint: "เช่น ที่มืด ในน้ำ หรือเคยจับแล้ว",
+    tipsHint: "กดเพื่อดูว่าบอลที่แนะนำเปลี่ยนเป็นอะไร",
+    tipsHintOnce: "เทียบกับบอลที่ปาซ้ำได้ กดเพื่อดูบอลที่แนะนำใหม่",
     reset: "กลับเป็นค่าเริ่มต้น",
     recommended: "บอลที่แนะนำ",
     best: "โอกาสสูงสุด",
@@ -5834,7 +5840,10 @@ const en: Translations = {
       mate: "Mine is the other gender",
       twin: "Other gender, same species",
     },
-    meal: (name, times) => `Eat a ${name} first (×${times})`,
+    meal: "Eat the catching meal first",
+    moreHint: "Such as dark places, water or caught before",
+    tipsHint: "Press one to see which balls it makes best",
+    tipsHintOnce: "Compared with a ball you can keep throwing. Press one to see the new best balls",
     reset: "Back to normal",
     recommended: "Recommended balls",
     best: "Best chance",

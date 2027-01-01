@@ -170,6 +170,8 @@ export interface CatchTip {
   id: CatchTipId;
   next: CatchSelection;
   best: BallResult;
+  /** Best chance as things are, with a ball that keeps its bonus. */
+  now: number;
 }
 
 const WORTH_IT = 1.15;
@@ -186,7 +188,7 @@ export function getTips(data: CatchingData, target: CatchTarget, s: CatchSelecti
     ['dim', !has(s, 'dim') && !has(s, 'dark') && toggleCondition(s, 'dim')],
   ];
   return options
-    .flatMap(([id, next]) => (next ? [{ id, next, best: bestOf(next) }] : []))
+    .flatMap(([id, next]) => (next ? [{ id, next, best: bestOf(next), now }] : []))
     .filter((tip) => tip.best.chance > now * WORTH_IT)
     .sort((a, b) => b.best.chance - a.best.chance)
     .slice(0, 3);

@@ -1,16 +1,18 @@
-import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import React, { useRef } from 'react';
+import { ArrowRight, BedDouble, CloudMoon, HeartCrack, Swords, Target, Timer, Utensils, type LucideIcon } from 'lucide-react';
 import type { CatchSelection, Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { PageNotes } from '../components/PageNotes';
 import { PokemonPicker } from '../components/builds/PokemonPicker';
 import { ExampleCards } from '../components/pokemon/ExampleCards';
 import { BallCard } from '../components/catching/BallCard';
-import { BallTable } from '../components/catching/BallTable';
+import { BallList } from '../components/catching/BallList';
 import { SituationPicker } from '../components/catching/SituationPicker';
+import { PhoneBar } from '../components/CalcParts';
+import { ItemIcon } from '../components/items/ItemIcon';
 import { FormPicker, getFormText } from '../components/pokemon/FormPicker';
 import { PokemonBanner } from '../components/pokemon/PokemonBanner';
-import { getAdvice, getConditions, getTarget, getTips, isOutleveled, rankBalls } from '../utils/catching';
+import { getAdvice, getConditions, getTarget, getTips, isOutleveled, rankBalls, type CatchTipId } from '../utils/catching';
 import { useCatching, usePokemonDetails } from '../utils/pokemonDetails';
 import { formatShare } from '../utils/spawnFood';
 import { ClearButton } from '../components/ClearButton';
@@ -27,6 +29,14 @@ interface CatchingPageProps {
   t: Translations;
 }
 
+const TIP_LOOKS: Record<CatchTipId, [LucideIcon, string]> = {
+  battle: [Swords, 'bg-orange-300'],
+  one: [HeartCrack, 'bg-rose-300'],
+  sleep: [BedDouble, 'bg-violet-300'],
+  meal: [Utensils, 'bg-pink-300'],
+  late: [Timer, 'bg-amber-300'],
+  dim: [CloudMoon, 'bg-indigo-300'],
+};
 const EXAMPLES = [143, 149, 94, 144, 25, 448];
 
 export const CatchingPage: React.FC<CatchingPageProps> = (props) => {
@@ -44,12 +54,12 @@ export const CatchingPage: React.FC<CatchingPageProps> = (props) => {
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       <PageHeader title={c.title} subtitle={c.subtitle} className="mb-4 sm:mb-6" />
 
-      <Panel raised className="flex flex-col gap-3 sm:flex-row sm:items-end">
-        <div className="w-full sm:w-80">
+      <Panel raised className="flex items-end gap-2 sm:gap-3">
+        <div className="min-w-0 flex-1 sm:max-w-80">
           <PokemonPicker spawns={spawns} label={c.pick} selected={pokemon} onSelect={select} t={t} />
         </div>
         {pokemon && (
-          <ClearButton onClick={() => onChange({})} className="max-sm:hidden w-fit">{c.clear}</ClearButton>
+          <ClearButton onClick={() => onChange({})} className="shrink-0">{c.clear}</ClearButton>
         )}
       </Panel>
 
@@ -64,6 +74,7 @@ export const CatchingPage: React.FC<CatchingPageProps> = (props) => {
 
 const Content: React.FC<CatchingPageProps & { pokemon: SpawnEntry; dexId: number }> = ({ pokemon, dexId, selection, onChange, lang, t }) => {
   const c = t.catching;
+  const resultRef = useRef<HTMLDivElement>(null);
   const catching = useCatching();
   const details = usePokemonDetails(dexId);
   const data = catching.data;
@@ -113,60 +124,64 @@ const Content: React.FC<CatchingPageProps & { pokemon: SpawnEntry; dexId: number
           t={t}
         />
         <SituationPicker selection={situation} onChange={onChange} conditions={possible} meal={data.meal} t={t} />
-        <div aria-live="polite" className="sticky bottom-0 z-10 -mx-4 -mb-4 mt-4 flex items-center justify-between gap-3 rounded-b-2xl border-t border-red-400/40 bg-slate-900 px-4 py-2.5 lg:hidden">
-          <span className="min-w-0">
-            <span className="block text-xs text-slate-400">{c.best}</span>
-            <span className="block text-sm font-bold text-white">{best.ball.name}</span>
-          </span>
-          <span className="shrink-0 text-right">
-            <span className="block text-xl font-extrabold leading-tight tabular-nums text-red-200">{formatShare(best.chance)}</span>
-            <span className="block text-xs text-slate-300">{best.once ? c.onlyFirst : c.bring(best.count)}</span>
-          </span>
-        </div>
+        <div className="h-3 lg:hidden" />
+        <PhoneBar icon={Target} label={`${best.ball.name} · ${best.once ? c.onlyFirst : c.bring(best.count)}`} value={formatShare(best.chance)} target={resultRef} accent="red" />
       </Panel>
 
-      <div className="flex min-w-0 flex-col gap-4">
-        {isOutleveled(situation) && <p className="rounded-xl border border-amber-400/40 bg-amber-400/10 px-3 py-2.5 text-sm text-amber-100">{c.outleveled}</p>}
+      <div ref={resultRef} className="flex min-w-0 scroll-mt-32 flex-col gap-4">
+        {isOutleveled(situation) && <p className="rounded-xl bg-amber-300/15 px-3 py-2.5 text-sm font-semibold text-amber-100">{c.outleveled}</p>}
         <section aria-labelledby="catching-balls">
           <h2 id="catching-balls" className="mb-2 text-lg font-bold text-white">
             {c.recommended}
           </h2>
-          <ol className="grid gap-3 sm:grid-cols-3">
+          <ol aria-live="polite" className="grid gap-3 sm:grid-cols-2">
             {top.map((result, i) => (
               <BallCard key={result.ball.id} result={result} first={i === 0} cheapest={result === cheapest} lang={lang} t={t} />
             ))}
           </ol>
-          <p className="mt-2 text-xs text-slate-400">{c.bringNote}</p>
+          <p className="mt-2 text-sm text-slate-300">{c.bringNote}</p>
         </section>
 
         {tips.length > 0 && (
           <Panel as="section" aria-labelledby="catching-tips">
-            <h2 id="catching-tips" className="text-base font-bold text-white">
+            <h2 id="catching-tips" className="text-lg font-bold text-white">
               {c.tipsTitle}
             </h2>
-            <div className="mt-2 flex flex-col gap-2">
-              {tips.map((tip) => (
-                <button
-                  key={tip.id}
-                  type="button"
-                  onClick={() => onChange(tip.next)}
-                  className="flex min-h-12 items-center justify-between gap-3 rounded-xl border border-slate-700 bg-slate-950/50 px-3 py-2 text-left hover:border-red-400/60 cursor-pointer"
-                >
-                  <span className="min-w-0 text-sm font-semibold text-slate-100">
-                    {tip.id === 'meal' ? c.tipMeal(data.meal.name) : c.tips[tip.id]}
-                    <span className="block text-xs font-normal text-slate-400">{c.with(tip.best.ball.name)}</span>
-                  </span>
-                  <span className="flex shrink-0 items-center gap-1 text-base font-extrabold tabular-nums text-red-200">
-                    {formatShare(tip.best.chance)}
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
-                </button>
-              ))}
+            <p className="mt-0.5 text-sm text-slate-300">{best.once ? c.tipsHintOnce : c.tipsHint}</p>
+            <div className="mt-3 flex flex-col gap-2">
+              {tips.map((tip) => {
+                const [Icon, tile] = TIP_LOOKS[tip.id];
+                return (
+                  <button
+                    key={tip.id}
+                    type="button"
+                    onClick={() => onChange(tip.next)}
+                    className="flex min-h-16 w-full flex-wrap items-center gap-x-3 gap-y-1.5 rounded-xl border-2 border-slate-700 bg-slate-800/60 px-2.5 py-2 text-left hover:border-red-300 cursor-pointer"
+                  >
+                    {tip.id === 'meal' ? (
+                      <ItemIcon id={data.meal.id} className="h-11 w-11" />
+                    ) : (
+                      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-950 ${tile}`}>
+                        <Icon aria-hidden className="h-6 w-6" />
+                      </span>
+                    )}
+                    <span className="min-w-0 flex-1 basis-40">
+                      <span className="block text-base font-bold leading-tight text-white">{tip.id === 'meal' ? c.tipMeal(data.meal.name) : c.tips[tip.id]}</span>
+                      <span className="mt-0.5 block text-[13px] text-slate-300">{c.with(tip.best.ball.name)}</span>
+                    </span>
+                    <span className="ml-auto flex shrink-0 items-center gap-1.5 tabular-nums">
+                      <span className="text-sm font-semibold text-slate-300">{formatShare(tip.now)}</span>
+                      <ArrowRight aria-hidden className="h-4 w-4 text-slate-300" />
+                      <span className="text-xl font-extrabold text-emerald-300">{formatShare(tip.best.chance)}</span>
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </Panel>
         )}
 
-        <BallTable data={data} ranked={ranked} lang={lang} t={t} />
+        <BallList data={data} ranked={ranked} lang={lang} t={t} />
 
         <PageNotes notes={c.rules} t={t} />
       </div>

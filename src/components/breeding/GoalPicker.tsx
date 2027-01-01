@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Dna, Leaf, ScrollText, Sparkles, Star, Wand2, type LucideIcon } from 'lucide-react';
+import { Dna, Leaf, ScrollText, Sparkles, Star, Wand2, type LucideIcon } from 'lucide-react';
 import type { BaseStats, BattleData, BreedingSelection } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { getUsefulIvs, MAX_MOVES, STATS, type BreedingPlan } from '../../utils/breeding';
@@ -9,6 +9,7 @@ import { TYPE_LOOKS } from '../cardLooks';
 import { Choice } from '../Choices';
 import { findNature, NaturePicker, type NatureUp } from '../NaturePicker';
 import { ClearButton } from '../ClearButton';
+import { ToggleCard } from '../ToggleCard';
 
 export type SetGoals = Pick<BreedingSelection, 'ivs' | 'nature' | 'hidden' | 'moves'>;
 export interface GoalSet {
@@ -29,34 +30,22 @@ interface GoalPickerProps {
 const sameGoals = (a: SetGoals, b: SetGoals) =>
   a.nature === b.nature && Boolean(a.hidden) === Boolean(b.hidden) && String(a.ivs ?? '') === String(b.ivs ?? '') && [...(a.moves ?? [])].sort().join() === [...(b.moves ?? [])].sort().join();
 
-interface GoalProps {
-  on: boolean;
+type GoalProps = Omit<React.ComponentProps<typeof ToggleCard>, 'picture' | 'accent'> & {
   icon: LucideIcon;
   /** Background of the icon. */
   tile: string;
-  label: string;
-  note: string;
-  disabled?: boolean;
-  onToggle: () => void;
-  children?: React.ReactNode;
-}
+};
 
-const Goal: React.FC<GoalProps> = ({ on, icon: Icon, tile, label, note, disabled, onToggle, children }) => (
-  <div className={`rounded-xl border-2 ${on ? 'border-orange-300 bg-orange-300/10' : 'border-slate-700 bg-slate-800/60'} ${disabled ? 'opacity-50' : ''}`}>
-    <button type="button" aria-pressed={on} disabled={disabled} onClick={onToggle} className="flex min-h-14 w-full items-center gap-3 px-2.5 py-2 text-left cursor-pointer disabled:cursor-default">
+const Goal: React.FC<GoalProps> = ({ icon: Icon, tile, ...card }) => (
+  <ToggleCard
+    {...card}
+    accent="orange"
+    picture={
       <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-950 ${tile}`}>
         <Icon aria-hidden className="h-5.5 w-5.5" />
       </span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-base font-bold leading-tight text-white">{label}</span>
-        <span className={`mt-0.5 block text-[13px] leading-snug ${on ? 'font-semibold text-orange-100' : 'text-slate-300'}`}>{note}</span>
-      </span>
-      <span aria-hidden className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 ${on ? 'border-orange-300 bg-orange-300 text-slate-950' : 'border-slate-500'}`}>
-        {on && <Check className="h-4.5 w-4.5" strokeWidth={3} />}
-      </span>
-    </button>
-    {on && children && <div className="px-2.5 pb-3 pt-1">{children}</div>}
-  </div>
+    }
+  />
 );
 
 /** What the egg should have: a recommended set in one press, or each wish by itself. */
