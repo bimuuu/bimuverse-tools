@@ -9,7 +9,7 @@ import { Choice } from '../Choices';
 import { MoveChoice } from '../MoveChoice';
 import { Panel } from '../Panel';
 import { TrainerEmblem } from '../trainer/TrainerEmblem';
-import { TrainerItems } from '../trainer/TrainerItems';
+import { BOX_BUTTON, TrainerItems } from '../trainer/TrainerItems';
 import { WinButton } from '../trainer/WinButton';
 import { OpponentPicker } from './OpponentPicker';
 import { StepNumber } from './TeamBar';
@@ -60,21 +60,31 @@ export const OpponentPanel: React.FC<OpponentPanelProps> = ({ trainer, waiting, 
       ) : (
         <OpponentPicker trainer={trainer} waiting={waiting} next={next} journey={journey} onChange={onTrainer} onClear={() => onTrainer(undefined)} t={t} />
       )}
-      {trainer && <TrainerItems trainer={trainer} tip className="mt-2" lang={lang} t={t} />}
       {trainer && (
-        <div className="mt-2 flex flex-col gap-2 sm:flex-row">
-          {trainer.team.length > 0 && (
-            <button
-              type="button"
-              onClick={() => openCounters({ trainerId: trainer.id })}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-pink-300/70 bg-pink-300/10 px-4 text-sm font-bold text-pink-100 hover:bg-pink-300/25 cursor-pointer"
-            >
-              <ShieldCheck aria-hidden className="h-4.5 w-4.5 shrink-0" />
-              {t.counters.openTeam}
-            </button>
-          )}
-          {next?.id === trainer.id && <WinButton name={trainer.name} onClick={() => onWin(trainer.name)} t={t} />}
-          {next && next.id !== trainer.id && (
+        <TrainerItems
+          trainer={trainer}
+          tip
+          action={
+            trainer.team.length > 0 && (
+              <button
+                type="button"
+                onClick={() => openCounters({ trainerId: trainer.id })}
+                className={`${BOX_BUTTON} border-2 border-pink-300/70 bg-pink-300/10 font-bold text-pink-100 hover:bg-pink-300/25`}
+              >
+                <ShieldCheck aria-hidden className="h-4.5 w-4.5 shrink-0" />
+                {t.counters.openTeam}
+              </button>
+            )
+          }
+          className="mt-2"
+          lang={lang}
+          t={t}
+        />
+      )}
+      {trainer && next && (
+        <div className="mt-2 grid">
+          {next.id === trainer.id && <WinButton name={trainer.name} onClick={() => onWin(trainer.name)} t={t} />}
+          {next.id !== trainer.id && (
             <button
               type="button"
               onClick={() => onTrainer(next.id)}
