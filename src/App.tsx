@@ -1075,6 +1075,7 @@ const App: React.FC = () => {
           <RaidPage
             selection={raid}
             journey={journey}
+            team={builds.shared ? loadTeam() : builds.team}
             onOpenJourney={() => handleOpenPage("journey")}
             onChange={setRaid}
             onJumpToSpawnType={handleJumpToSpawnType}

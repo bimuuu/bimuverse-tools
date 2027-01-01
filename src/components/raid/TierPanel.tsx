@@ -16,6 +16,8 @@ interface TierPanelProps {
   /** Bosses in the list below. */
   bossCount: number;
   onSeeBosses: () => void;
+  /** Who of the visitor's team to send. */
+  team?: React.ReactNode;
   lang: Language;
   t: Translations;
 }
@@ -28,7 +30,7 @@ const COMMON_SHOWN = 3;
 const PLAIN_LOOK = { icon: Gem, frame: 'border-rose-400/50', band: 'from-rose-600/70 to-rose-600/20', tile: 'bg-rose-300', mark: 'text-rose-200' };
 
 /** What the crystal in front of the player means, in the order it is needed: how to fight it, then what it gives. */
-export const TierPanel: React.FC<TierPanelProps> = ({ data, tier, type, bossCount, onSeeBosses, lang, t }) => {
+export const TierPanel: React.FC<TierPanelProps> = ({ data, tier, type, bossCount, onSeeBosses, team, lang, t }) => {
   const r = t.raid;
   const info = tier ? data.tiers[tier - 1] : undefined;
   const look = type && tier !== 7 ? TYPE_LOOKS[type] : PLAIN_LOOK;
@@ -82,7 +84,10 @@ export const TierPanel: React.FC<TierPanelProps> = ({ data, tier, type, bossCoun
 
       <div className="border-b border-slate-800 p-4 sm:p-5">
         {type && tier !== 7 ? (
-          <AttackAdvice types={[type]} wide t={t} />
+          <>
+            <AttackAdvice types={[type]} wide t={t} />
+            {team}
+          </>
         ) : (
           <p className="flex items-start gap-2.5 text-base font-semibold leading-snug text-amber-100">
             {tier === 7 ? <Sparkles aria-hidden className="h-5 w-5 shrink-0 text-amber-300" /> : <ArrowUp aria-hidden className="h-5 w-5 shrink-0 text-amber-300" />}

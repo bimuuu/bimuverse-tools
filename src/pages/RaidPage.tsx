@@ -2,8 +2,10 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BarChart3, Flag, Gem, Gift, Star, Swords, X } from 'lucide-react';
 import type { Language, PokemonType, RaidBoss, RaidSelection, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
+import { DEFAULT_LEVEL } from '../utils/evaluateMember';
 import { getLevelCap, type JourneySelection } from '../utils/journey';
 import { useJourney, useRaid } from '../utils/pokemonDetails';
+import type { TeamMember } from '../utils/team';
 import { KIND_STYLES, RAID_STARS, fits, formatPercent, getTierFor } from '../utils/raid';
 import { matchPokemon } from '../utils/searchName';
 import { PageNotes } from '../components/PageNotes';
@@ -12,6 +14,7 @@ import { TYPE_LOOKS } from '../components/cardLooks';
 import { PokemonCard } from '../components/pokemon/PokemonCard';
 import { PokemonDetailModal } from '../components/pokemon/PokemonDetailModal';
 import { RaidBossModal } from '../components/raid/RaidBossModal';
+import { RaidTeam } from '../components/raid/RaidTeam';
 import { TierPanel } from '../components/raid/TierPanel';
 import { useFilter } from '../utils/pageFilters';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
@@ -29,6 +32,8 @@ interface RaidPageProps {
   spawns: SpawnEntry[];
   selection: RaidSelection;
   journey: JourneySelection;
+  /** The visitor's own team. */
+  team: TeamMember[];
   onOpenJourney: () => void;
   onChange: (selection: RaidSelection) => void;
   onJumpToSpawnType: (type: PokemonType) => void;
@@ -42,7 +47,7 @@ interface RaidPageProps {
 
 const PAGE_SIZE = 30;
 
-export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, journey, onOpenJourney, onChange, onJumpToSpawnType, onOpenBuilds, onOpenFood, onOpenShiny, onOpenLegendary, lang, t }) => {
+export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, journey, team, onOpenJourney, onChange, onJumpToSpawnType, onOpenBuilds, onOpenFood, onOpenShiny, onOpenLegendary, lang, t }) => {
   const r = t.raid;
   const { tier, type, dexId } = selection;
   const { data, failed, retry } = useRaid();
@@ -167,7 +172,7 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, journey, 
             )}
           </Panel>
 
-          {tier || type ? <TierPanel data={data} tier={tier} type={type} bossCount={results.length} onSeeBosses={() => listRef.current?.scrollIntoView()} lang={lang} t={t} /> : <p className="mt-3 text-sm text-slate-400">{r.startHint}</p>}
+          {tier || type ? <TierPanel data={data} tier={tier} type={type} bossCount={results.length} onSeeBosses={() => listRef.current?.scrollIntoView()} team={type && team.length > 0 && <RaidTeam team={team} type={type} level={cap ?? DEFAULT_LEVEL} byDex={byDex} onOpenBuilds={onOpenBuilds} t={t} />} lang={lang} t={t} /> : <p className="mt-3 text-sm text-slate-400">{r.startHint}</p>}
 
           <div ref={listRef} className="mt-8 flex scroll-mt-36 flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>

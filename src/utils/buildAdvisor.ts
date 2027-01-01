@@ -463,7 +463,7 @@ const speedOf = (f: Fighter) => f.stats.spe * (f.item === 'choicescarf' ? 1.5 : 
 const average = (d: Damage) => (d.min + d.max) / 2;
 
 /** Expected damage per turn, counting misses and turns lost to charging or recharging. */
-function perTurn(damage: Damage, info: MoveInfo, traits: MoveTraits | undefined): number {
+export function perTurn(damage: Damage, info: MoveInfo, traits: MoveTraits | undefined): number {
   return average(damage) * ((info.accuracy ?? 100) / 100) * (traits?.charge || traits?.recharge ? 0.5 : 1);
 }
 

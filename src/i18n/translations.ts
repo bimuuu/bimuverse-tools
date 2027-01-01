@@ -1658,6 +1658,8 @@ export interface Translations {
     forYou: string;
     forYouText: (cap: number, stars: number) => string;
     forYouNote: string;
+    teamHint: (level: number) => string;
+    teamNone: string;
     noProgress: string;
     setProgress: string;
     fight: string;
@@ -3849,6 +3851,8 @@ const th: Translations = {
     forYou: "แนะนำ",
     forYouText: (cap, stars) => `ตอนนี้ใช้ได้ถึง Lv. ${cap} แนะนำ ${stars} ดาว`,
     forYouNote: "เทียบจากเลเวลเท่านั้น ดาวสูงบอสเลือดเยอะ ควรมีเพื่อนช่วย",
+    teamHint: (level) => `เรียงจากท่าที่ตีแรงสุด คิดจากเซ็ตของคุณที่ Lv. ${level} ยังไม่ดูท่าของบอส`,
+    teamNone: "ในทีมยังไม่มีท่าที่ตีธาตุนี้แรง ลองหาตัวที่ใช้ท่าธาตุด้านบนได้",
     noProgress: "อยากรู้ว่าควรลงกี่ดาว บอกก่อนว่าชนะยิมไหนมาแล้ว",
     setProgress: "เลือกยิมที่ชนะ",
     fight: "วิธีสู้",
@@ -6030,6 +6034,8 @@ const en: Translations = {
     forYou: "For you",
     forYouText: (cap, stars) => `You can use up to Lv. ${cap}: try ${stars} ${stars === 1 ? "star" : "stars"}`,
     forYouNote: "Based on levels only. Bosses with many stars have a lot of HP, so bring friends",
+    teamHint: (level) => `Hardest hitting first, with your sets at Lv. ${level}. The boss’s own moves are not counted`,
+    teamNone: "No one in your team has an attack that hits this type hard. Look for Pokémon with attacks of the types above",
     noProgress: "Not sure how many stars to try? Tell us which gyms you have beaten",
     setProgress: "Choose beaten gyms",
     fight: "How to fight",
