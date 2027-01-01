@@ -229,7 +229,7 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
                   t={t}
                 />
               )}
-              <TrainerItems trainer={activeTrainer} t={t} />
+              <TrainerItems trainer={activeTrainer} lang={lang} t={t} />
               <TeamWeaknessSummary summary={weaknessSummary} teamSize={team.length} onTypeClick={onJumpToSpawnType} t={t} />
               {ownTeam.length > 0 && <TeamReady trainer={activeTrainer} team={ownTeam} spawns={spawns} t={t} />}
               <div className="flex flex-wrap items-center gap-2">

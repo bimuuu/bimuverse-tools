@@ -315,6 +315,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
         ownCap={ownCap.cap}
         levelWaiting={levelWaiting}
         onLevel={(next) => changeFight({ level: next })}
+        lang={lang}
         t={t}
       />
 

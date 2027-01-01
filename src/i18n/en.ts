@@ -359,6 +359,12 @@ export const en: Translations = {
   weakOf: (weak, total) => `${weak} of ${total} weak`,
   upToLevel: (level) => `up to Lv.\u00a0${level}`,
   battleSize: (size) => `${size}v${size}`,
+  battleItems: {
+    open: "Get items for this battle",
+    title: (trainer) => `Items to take to ${trainer}`,
+    limit: (uses) => `You can use ${uses} ${uses === 1 ? "item" : "items"} in this battle, more won't help`,
+    shops: "See basket and cheapest shops",
+  },
   trainerHeals: (count) => `Can heal with ${count} Full ${count === 1 ? "Restore" : "Restores"}`,
   ownItemUses: (count) => `You can use ${count} ${count === 1 ? "item" : "items"} in this battle`,
   trainerHealsTip: "Full Restore brings HP back to full, so beating a Pokémon in one hit leaves no time to heal it",

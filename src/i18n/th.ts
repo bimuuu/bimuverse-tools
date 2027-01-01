@@ -383,6 +383,12 @@ export const th: Translations = {
   weakOf: (weak, total) => `แพ้ ${weak} จาก ${total} ตัว`,
   upToLevel: (level) => `สูงสุด Lv.\u00a0${level}`,
   battleSize: (size) => `${size} ต่อ ${size}`,
+  battleItems: {
+    open: "เตรียมยาไปสู้",
+    title: (trainer) => `ยาที่ควรพกไปสู้กับ ${trainer}`,
+    limit: (uses) => `ใช้ได้ ${uses} ครั้ง ซื้อเกินนี้ก็ใช้ในการสู้นี้ไม่ได้`,
+    shops: "ดูตะกร้าและร้านที่ถูกสุด",
+  },
   trainerHeals: (count) => `เขาใช้ Full Restore ได้ ${count} ครั้ง`,
   ownItemUses: (count) => `คุณใช้ไอเทมได้ ${count} ครั้งในการสู้นี้`,
   trainerHealsTip: "Full Restore ฟื้น HP จนเต็ม ถ้าล้มได้ในท่าเดียว เขาจะไม่มีจังหวะรักษา",

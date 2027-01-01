@@ -197,6 +197,12 @@ export interface Translations {
   weakOf: (weak: number, total: number) => string;
   upToLevel: (level: number) => string;
   battleSize: (size: number) => string;
+  battleItems: {
+    open: string;
+    title: (trainer: string) => string;
+    limit: (uses: number) => string;
+    shops: string;
+  };
   trainerHeals: (count: number) => string;
   ownItemUses: (count: number) => string;
   trainerHealsTip: string;

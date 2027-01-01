@@ -15,6 +15,9 @@ export const OpenCountersContext = createContext<(foe: CounterFoe) => void>(() =
 /** Opens an item on the Item finder page, from anywhere. */
 export const OpenItemContext = createContext<(id: string) => void>(() => undefined);
 
+/** Opens the shopping basket on the Money page, from anywhere. */
+export const OpenBasketContext = createContext<() => void>(() => undefined);
+
 /** Opens a biome on the Biomes page, from anywhere. `forDex` is the Pokémon the player looks for there. */
 export const OpenBiomeContext = createContext<(id: string, forDex?: number | null) => void>(() => undefined);
 /** Opens the biomes of a group, such as "All Forest biomes", on the Biomes page. */

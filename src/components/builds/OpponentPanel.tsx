@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
-import type { TrainerEntry } from '../../types';
+import type { Language, TrainerEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import type { JourneySelection } from '../../utils/journey';
 import { OpenCountersContext } from '../../utils/openItem';
@@ -31,13 +31,14 @@ interface OpponentPanelProps {
   levelWaiting: boolean;
   /** Undefined: the usual one. */
   onLevel: (level: number | undefined) => void;
+  lang: Language;
   t: Translations;
 }
 
 const LABEL = 'mb-1.5 text-sm font-bold text-white';
 
 /** Who the team is for, and what it can use by then. The next trainer is offered, never picked by itself: a new opponent drops the sets that were chosen. */
-export const OpponentPanel: React.FC<OpponentPanelProps> = ({ trainer, waiting, onTrainer, journey, onWin, level, autoLevel, ownCap, levelWaiting, onLevel, t }) => {
+export const OpponentPanel: React.FC<OpponentPanelProps> = ({ trainer, waiting, onTrainer, journey, onWin, level, autoLevel, ownCap, levelWaiting, onLevel, lang, t }) => {
   const b = t.builds;
   const openCounters = useContext(OpenCountersContext);
   const { next, loading, data } = useNextTrainer(journey);
@@ -59,7 +60,7 @@ export const OpponentPanel: React.FC<OpponentPanelProps> = ({ trainer, waiting, 
       ) : (
         <OpponentPicker trainer={trainer} waiting={waiting} next={next} journey={journey} onChange={onTrainer} onClear={() => onTrainer(undefined)} t={t} />
       )}
-      {trainer && <TrainerItems trainer={trainer} tip className="mt-2" t={t} />}
+      {trainer && <TrainerItems trainer={trainer} tip className="mt-2" lang={lang} t={t} />}
       {trainer && (
         <div className="mt-2 flex flex-col gap-2 sm:flex-row">
           {trainer.team.length > 0 && (

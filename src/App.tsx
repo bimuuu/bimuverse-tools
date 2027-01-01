@@ -76,7 +76,7 @@ import { toUpgradeFilters, type UpgradeSource } from "./utils/upgrade";
 import { getFaq } from "./utils/faq";
 import type { BasicsTopic } from "./utils/basics";
 import type { PowerId } from "./utils/powers";
-import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenBiomeContext, OpenBiomeGroupContext, OpenCatchingContext, OpenCountersContext, OpenHeldContext, OpenPowerContext, OpenBasicsContext, OpenItemContext, OpenMoveContext, OpenPlaceContext, OpenRaidContext, OpenFormContext, HuntContext, type CounterFoe } from "./utils/openItem";
+import { OpenAbilityContext, OpenEntryContext, OpenBasketContext, OpenBerryContext, OpenBiomeContext, OpenBiomeGroupContext, OpenCatchingContext, OpenCountersContext, OpenHeldContext, OpenPowerContext, OpenBasicsContext, OpenItemContext, OpenMoveContext, OpenPlaceContext, OpenRaidContext, OpenFormContext, HuntContext, type CounterFoe } from "./utils/openItem";
 import {
   leaveLink,
   pickJourney,
@@ -657,6 +657,11 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
     window.scrollTo({ top: 0 });
   };
 
+  const handleOpenBasket = () => {
+    setMoney({ calc: "buy" });
+    handleOpenPage("money");
+  };
+
   const handleOpenPower = (power: PowerId) => {
     closeDetails();
     setFilters((all) => ({ ...all, powers: { power: power === "mega" ? "" : power } }));
@@ -817,6 +822,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
 
       <FiltersContext.Provider value={filtersContext}>
       <OpenItemContext.Provider value={handleOpenItem}>
+      <OpenBasketContext.Provider value={handleOpenBasket}>
       <OpenBerryContext.Provider value={handleOpenBerry}>
       <OpenCatchingContext.Provider value={handleOpenCatching}>
       <OpenCountersContext.Provider value={handleOpenCounters}>
@@ -1030,10 +1036,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
               setMoney({ goal, item });
               handleOpenPage("money");
             }}
-            onOpenBasket={() => {
-              setMoney({ calc: "buy" });
-              handleOpenPage("money");
-            }}
+            onOpenBasket={handleOpenBasket}
             onOpenLegendary={handleOpenLegendary}
             lang={lang}
             t={t}
@@ -1248,10 +1251,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
             onOpenSteps={() => handleOpenStart("steps")}
             onOpenHunt={() => handleOpenHunt()}
             onOpenDex={() => handleOpenPage("dex")}
-            onOpenBasket={() => {
-              setMoney({ calc: "buy" });
-              handleOpenPage("money");
-            }}
+            onOpenBasket={handleOpenBasket}
             onOpenPokemon={({ dexId, name }) => {
               handleJumpToPokemon(name);
               setSpawnDetailId(dexId);
@@ -1310,6 +1310,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
       </OpenCountersContext.Provider>
       </OpenCatchingContext.Provider>
       </OpenBerryContext.Provider>
+      </OpenBasketContext.Provider>
       </OpenItemContext.Provider>
       </FiltersContext.Provider>
       {searching && (
