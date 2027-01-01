@@ -40,6 +40,156 @@ export const en: Translations = {
   navHelp: "Help",
   navPlans: "My page",
   navCounters: "Counters",
+  seo: {
+    spawns: {
+      title: "Pokémon spawns and guides",
+      description: "Find where 1,025 Pokémon spawn in COBBLEVERSE, with biomes, rarity, stats, moves and evolutions, plus guides for battles, items and legendaries.",
+    },
+    dex: {
+      title: "My Pokédex checklist",
+      description: "Tick the Pokémon you have in COBBLEVERSE, see which are missing in each region and which you can get by evolving. Has a shiny collection too.",
+    },
+    hunt: {
+      title: "Pokémon hunt planner",
+      description: "Pick up to 12 Pokémon and see the fewest COBBLEVERSE biomes that have them all, with the time, food and ball for each.",
+    },
+    forms: {
+      title: "Mega, Gigantamax and Z-Move forms",
+      description: "See which Pokémon have a Mega, Primal, Gigantamax or Z-Move form in COBBLEVERSE, and how their stats change.",
+    },
+    powers: {
+      title: "How to Mega Evolve, Gigantamax and Tera",
+      description: "Steps to use Mega Evolution, Gigantamax, Z-Moves and Tera in COBBLEVERSE, from finding the items to the button in battle.",
+    },
+    legendary: {
+      title: "How to get legendary Pokémon",
+      description: "Steps to get each legendary Pokémon in COBBLEVERSE: the structure to find, the items you need and how to summon it.",
+    },
+    shiny: {
+      title: "Shiny hunting odds",
+      description: "Compare the ways to get a shiny Pokémon in COBBLEVERSE and the chance of each one.",
+    },
+    breeding: {
+      title: "Breeding planner",
+      description: "Plan a pair in COBBLEVERSE for the IVs, nature, ability, egg moves or shiny you want, and see what each parent should hold.",
+    },
+    evolution: {
+      title: "How every Pokémon evolves",
+      description: "See how each Pokémon evolves in COBBLEVERSE, where to get the items, and which Pokémon an item can evolve.",
+    },
+    upgrade: {
+      title: "Change nature, IVs, ability and Tera",
+      description: "Improve a Pokémon you already have in COBBLEVERSE: what changes its nature, IVs, ability, Tera type and Dynamax level, and where to get it.",
+    },
+    catching: {
+      title: "Catch rate calculator",
+      description: "Compare every Poké Ball for a Pokémon in COBBLEVERSE: the chance per throw, how many to bring and what they cost.",
+    },
+    fishing: {
+      title: "Fishing guide and bait",
+      description: "See which Pokémon bite in each kind of water in COBBLEVERSE, and which enchantments and bait bring the one you want.",
+    },
+    ride: {
+      title: "Best Pokémon to ride",
+      description: "Find a Pokémon to fly, run or swim on in COBBLEVERSE, compare speed and seats, and see which Aprijuice makes it faster.",
+    },
+    fossils: {
+      title: "Fossils and how to revive them",
+      description: "See what each fossil revives into in COBBLEVERSE, where to dig for it, and how to run the Resurrection Machine.",
+    },
+    start: {
+      title: "First day guide for beginners",
+      description: "Start COBBLEVERSE the easy way: what you begin with, which starter does best in the first four gyms, and what to do first.",
+    },
+    journey: {
+      title: "Gym order and level caps",
+      description: "See which COBBLEVERSE gym comes next, its level cap, its rewards and where to find it.",
+    },
+    builds: {
+      title: "Best builds and team planner",
+      description: "Get moves, items and EVs for a team of six in COBBLEVERSE, adjusted to the trainer you face.",
+    },
+    plans: {
+      title: "My page",
+      description: "Your saved teams, starred Pokémon and items, next gym and hunt plan for COBBLEVERSE, kept in this browser.",
+    },
+    counters: {
+      title: "Best counters for any Pokémon",
+      description: "Pick a Pokémon you can't beat in COBBLEVERSE and see who beats it, who to send from your team, and which move to use.",
+    },
+    moves: {
+      title: "Moves and how to teach them",
+      description: "Find a move by name or by what it does, see which Pokémon learn it in COBBLEVERSE, and the easiest way to teach it.",
+    },
+    abilities: {
+      title: "Abilities and hidden abilities",
+      description: "Find an ability by name or by what it does, see which Pokémon have it in COBBLEVERSE, and how to get hidden abilities.",
+    },
+    held: {
+      title: "Held items and where to get them",
+      description: "Find an item to hold in COBBLEVERSE by what it does, see how to get it, and which Pokémon suit it.",
+    },
+    training: {
+      title: "EV training and leveling",
+      description: "See how many Pokémon to beat for an EV spread in COBBLEVERSE, where to find them, and what items or candies cost instead.",
+    },
+    trainers: {
+      title: "Gym leader and champion teams",
+      description: "Scout the teams of COBBLEVERSE gym leaders, the Elite Four and champions in five modes, with what beats them.",
+    },
+    raid: {
+      title: "Raid Den bosses and loot",
+      description: "Check COBBLEVERSE Raid Den bosses, their weaknesses and the loot by star level.",
+    },
+    "type-chart": {
+      title: "Type chart",
+      description: "Look up Pokémon type matchups for attack and defense while you play COBBLEVERSE, two types at once included.",
+    },
+    basics: {
+      title: "Battle basics: statuses and weather",
+      description: "See what statuses, weather, terrain and hazards do in COBBLEVERSE battles, and how to cure or clear them.",
+    },
+    drops: {
+      title: "Pokémon drops and Pasture jobs",
+      description: "Find which Pokémon drop an item in COBBLEVERSE, and what they do in a Pasture Block.",
+    },
+    food: {
+      title: "Poké Snacks and spawn food",
+      description: "Choose meals, Poké Snacks and bait that raise the chance of the Pokémon you want in COBBLEVERSE.",
+    },
+    items: {
+      title: "Item finder: how to get any item",
+      description: "Look up any item or TM in COBBLEVERSE and see the easiest way to get it, with recipes, shop prices and chances.",
+    },
+    biomes: {
+      title: "Biomes and what spawns there",
+      description: "Pick a COBBLEVERSE biome and see what spawns there by day or night, on land, in water or underground, with chances.",
+    },
+    places: {
+      title: "Structures, loot and where to find them",
+      description: "See which COBBLEVERSE structures have the loot you want, what is inside with chances, and how to get there.",
+    },
+    berries: {
+      title: "Berries: where to find and how to cross",
+      description: "See where to find each of the 70 berries in COBBLEVERSE, which two to cross for the rest, and how to grow them faster.",
+    },
+    money: {
+      title: "How to earn CobbleDollars",
+      description: "See what earns CobbleDollars in COBBLEVERSE, how much each way pays, and how long it takes to afford something.",
+    },
+    tools: {
+      title: "Keys, Waystones and backpacks",
+      description: "The default keys of COBBLEVERSE, and how to make and use Waystones, backpacks, the PokéNav and wireless storage.",
+    },
+    help: {
+      title: "Help and common questions",
+      description: "Answers to common COBBLEVERSE questions: what to do next, where to find a Pokémon or an item, and how to read the numbers.",
+    },
+    about: {
+      title: "Where the data comes from",
+      description: "The COBBLEVERSE version, mods and sources behind the data of Bimuverse Tools, a fan-made companion site.",
+    },
+  },
 
   spawnTitle: "Pokémon Spawn Lookup",
   spawnSubtitle:

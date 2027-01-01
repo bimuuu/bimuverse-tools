@@ -1,6 +1,8 @@
 import type { PageTab } from '../types';
 import type { Translations } from '../i18n/translations';
 
+export const TABS: PageTab[] = ['spawns', 'dex', 'hunt', 'forms', 'powers', 'legendary', 'shiny', 'breeding', 'evolution', 'upgrade', 'catching', 'fishing', 'ride', 'fossils', 'start', 'journey', 'builds', 'plans', 'counters', 'moves', 'abilities', 'held', 'training', 'trainers', 'raid', 'type-chart', 'basics', 'drops', 'food', 'items', 'biomes', 'places', 'berries', 'money', 'tools', 'help', 'about'];
+
 /** Page names as in the menus. */
 export const getPageLabels = (t: Translations): Record<PageTab, string> => ({
   spawns: t.navSpawns,

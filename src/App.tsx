@@ -65,7 +65,8 @@ import type { StartPart, StartStep } from "./utils/start";
 import { REGION_TRAINERS } from "./utils/resume";
 import { ResumeCard } from "./components/welcome/ResumeCard";
 import { WelcomeCard } from "./components/welcome/WelcomeCard";
-import { getPageLabels } from "./utils/pages";
+import { getPageLabels, TABS } from "./utils/pages";
+import { describePage } from "./utils/seo";
 import { BackToOrigin } from "./components/BackToOrigin";
 import { LoadError } from "./components/LoadError";
 import { ScrollTopButton } from "./components/ScrollTopButton";
@@ -109,8 +110,6 @@ import {
 
 const loadSearch = () => import("./components/search/SearchDialog");
 const SearchDialog = lazy(() => loadSearch().then((m) => ({ default: m.SearchDialog })));
-
-const TABS: PageTab[] = ["spawns", "dex", "hunt", "forms", "powers", "legendary", "shiny", "breeding", "evolution", "upgrade", "catching", "fishing", "ride", "fossils", "start", "journey", "builds", "plans", "counters", "moves", "abilities", "held", "training", "trainers", "raid", "type-chart", "basics", "drops", "food", "items", "biomes", "places", "berries", "money", "tools", "help", "about"];
 
 const readTab = (params: URLSearchParams): PageTab =>
   TABS.find((tab) => tab === params.get("tab")) ?? "spawns";
@@ -778,7 +777,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
     return page ? { page, label: t.backToPage(page) } : null;
   }, [originTab, t]);
   useEffect(() => {
-    document.title = `${getPageLabels(t)[activeTab]} · ${t.appTitle}`;
+    describePage(activeTab, t);
   }, [t, activeTab]);
 
   return (

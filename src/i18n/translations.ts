@@ -35,6 +35,7 @@ import type {
   TrainerRole,
   MoveSource,
   NavGroup,
+  PageTab,
   Region,
   PokemonCategory,
   PokemonType,
@@ -85,6 +86,8 @@ export interface Translations {
   navHelp: string;
   navPlans: string;
   navCounters: string;
+  /** What search engines show, and the title of the browser tab. */
+  seo: Record<PageTab, { title: string; description: string }>;
 
   // Spawn Lookup Page
   spawnTitle: string;

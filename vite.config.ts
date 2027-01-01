@@ -3,6 +3,7 @@ import path from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import { getSitemap } from "./src/utils/seo";
 
 const TERM_NAMES = "virtual:battle-term-names";
 
@@ -50,6 +51,17 @@ function preloadLanguage(): Plugin {
   };
 }
 
+/** Lists the pages for search engines: the menus are buttons, which they do not follow. */
+function sitemap(): Plugin {
+  return {
+    name: "sitemap",
+    apply: "build",
+    generateBundle() {
+      this.emitFile({ type: "asset", fileName: "sitemap.xml", source: getSitemap() });
+    },
+  };
+}
+
 const TRAINERS = "virtual:trainers/";
 
 /** Serves the teams of each mode as a module of its own: together they make one file of 900 kB. */
@@ -70,7 +82,7 @@ function trainerModes(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), trainerModes(), battleTermNames(), preloadLanguage()],
+  plugins: [react(), tailwindcss(), trainerModes(), battleTermNames(), preloadLanguage(), sitemap()],
   base: "/bimuverse-tools/",
   build: {
     // The largest file left is the spawn list (585 kB, 62 kB compressed).
