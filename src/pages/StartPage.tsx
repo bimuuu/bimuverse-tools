@@ -30,6 +30,8 @@ interface StartPageProps {
   goTo: StartPart | null;
   onArrive: () => void;
   onOpenStep: (step: StartStep) => void;
+  /** Opens what to read first. */
+  onOpenGuide: () => void;
   onOpenPage: (tab: PageTab) => void;
   onOpenSpawn: (name: string) => void;
   onOpenBuilds: (dexId: number, form?: string) => void;
@@ -47,7 +49,7 @@ const SectionTitle: React.FC<{ title: string; hint: string }> = ({ title, hint }
   </div>
 );
 
-export const StartPage: React.FC<StartPageProps> = ({ spawns, selectedDexId, onSelect, goTo, onArrive, onOpenStep, onOpenPage, onOpenSpawn, onOpenBuilds, onOpenEvolution, t }) => {
+export const StartPage: React.FC<StartPageProps> = ({ spawns, selectedDexId, onSelect, goTo, onArrive, onOpenStep, onOpenGuide, onOpenPage, onOpenSpawn, onOpenBuilds, onOpenEvolution, t }) => {
   const x = t.start;
   const { data, failed, retry } = useStart();
   const byDex = useByDex(spawns);
@@ -272,6 +274,19 @@ export const StartPage: React.FC<StartPageProps> = ({ spawns, selectedDexId, onS
               <span className="mt-0.5 block text-sm font-medium">{x.journeyText}</span>
             </span>
             <ArrowRight className="h-6 w-6 shrink-0" />
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenGuide}
+            className="-mt-4 flex min-h-16 w-full items-center gap-4 rounded-2xl border-2 border-yellow-300/70 bg-slate-900 p-4 text-left text-white shadow-lg hover:border-yellow-300 cursor-pointer"
+          >
+            <BookOpen className="h-8 w-8 shrink-0 text-yellow-300" />
+            <span className="min-w-0 flex-1">
+              <span className="block text-base font-extrabold leading-tight">{t.guide.title}</span>
+              <span className="mt-0.5 block text-sm text-slate-300">{t.guide.subtitle}</span>
+            </span>
+            <ArrowRight className="h-5 w-5 shrink-0 text-slate-400" />
           </button>
 
           <PageNotes notes={x.notes} t={t} />

@@ -8,6 +8,8 @@ export interface FaqEntry {
   pages: PageTab[];
   /** What the Powers page opens on. */
   power?: PowerId;
+  /** Has the button for what to read first. */
+  guide?: boolean;
   /** Ends with the button for reports. */
   feedback?: boolean;
   /** Comes before names when one of its words is all that was typed: many names start with "Tera". */
@@ -20,6 +22,7 @@ export const FAQ_GROUPS: FaqGroup[] = ['find', 'read', 'site'];
 
 /** The questions in the order of the page: what people get stuck on most comes first. The texts are in translations.ts. */
 export const FAQ: FaqEntry[] = [
+  { id: 'new', group: 'find', pages: ['start'], guide: true, words: ['new here', 'beginner', 'beginners', 'newbie', 'beginner guide', 'guide', 'what to read', 'where to start', 'basics', 'tutorial', 'glossary', 'stab', 'what is ev', 'what is iv', 'มือใหม่', 'เพิ่งเริ่ม', 'เริ่มตรงไหน', 'อ่านอะไรก่อน', 'ควรอ่าน', 'คู่มือ', 'ไกด์', 'ไม่รู้จะเริ่ม', 'คำศัพท์', 'สอนเล่น'] },
   { id: 'missing', group: 'find', pages: ['spawns', 'food'], words: ['not spawning', "doesn't spawn", 'wont spawn', "won't spawn", 'no spawn', "can't find", 'cant find', 'ไม่เกิด', 'ไม่ยอมเกิด', 'หาไม่เจอ', 'ไม่เจอ', 'ไม่โผล่'] },
   { id: 'where', group: 'find', pages: ['spawns'], words: ['where to find', 'how to find', 'find pokemon', 'หายังไง', 'หาอย่างไร', 'หาที่ไหน'] },
   { id: 'names', group: 'find', pages: ['spawns', 'biomes', 'items'], words: ["don't know the name", 'dont know the name', 'unknown name', 'forgot name', 'ไม่รู้ชื่อ', 'จำชื่อไม่ได้', 'ลืมชื่อ'] },

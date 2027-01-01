@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, CircleCheck, CircleHelp, Compass, Flag, PackageSearch, Rocket, Swords, Wand2, X, type LucideIcon } from 'lucide-react';
+import { ArrowLeft, BookOpen, CircleCheck, CircleHelp, Compass, Flag, PackageSearch, Rocket, Swords, Wand2, X, type LucideIcon } from 'lucide-react';
 import type { Region } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import type { WelcomeAnswer } from '../../utils/welcome';
@@ -22,6 +22,7 @@ const ANSWERS: Record<Level, [WelcomeAnswer, LucideIcon][]> = {
   new: [
     ['choose', CircleHelp],
     ['chosen', CircleCheck],
+    ['guide', BookOpen],
   ],
   playing: [
     ['journey', Flag],
@@ -79,7 +80,7 @@ export const WelcomeCard: React.FC<WelcomeCardProps> = ({ onAnswer, onProgress, 
         {asksBeaten && onProgress ? (
           <BeatenPicker onPick={onProgress} t={t} />
         ) : (
-          <div className={`mt-4 grid gap-3 sm:grid-cols-2 ${options.length > 2 ? 'lg:grid-cols-4' : ''}`}>
+          <div className={`mt-4 grid gap-3 sm:grid-cols-2 ${options.length === 3 ? 'lg:grid-cols-3' : options.length > 3 ? 'lg:grid-cols-4' : ''}`}>
             {options.map(({ id, icon: Icon, text: [title, hint], choose }) => (
               <button
                 key={id}

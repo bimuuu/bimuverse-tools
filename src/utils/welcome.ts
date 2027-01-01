@@ -1,6 +1,6 @@
 import { START_STEPS, readSteps, saveSteps } from './start';
 
-export type WelcomeAnswer = 'choose' | 'chosen' | 'journey' | 'builds' | 'spawns' | 'items';
+export type WelcomeAnswer = 'choose' | 'chosen' | 'guide' | 'journey' | 'builds' | 'spawns' | 'items';
 
 const KEY = 'bimuverse-welcome';
 

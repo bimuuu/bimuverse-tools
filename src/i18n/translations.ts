@@ -1,5 +1,6 @@
 import type { ItemWayKind } from '../utils/itemFinder';
 import type { BasicsId, BasicsTopic } from "../utils/basics";
+import type { GuideFirst, GuideLater } from "../utils/guide";
 import type { PowerId } from "../utils/powers";
 import type { BerryWay } from "../utils/berries";
 import type { ShinyMethodId } from "../utils/shiny";
@@ -596,6 +597,22 @@ export interface Translations {
     notesTitle: string;
     notes: string[];
   };
+  /** What someone new should read first, on the Help page. */
+  guide: {
+    title: string;
+    subtitle: string;
+    /** The other half of the page. */
+    questions: string;
+    start: [title: string, text: string];
+    firstTitle: string;
+    firstHint: string;
+    first: Record<GuideFirst, [title: string, text: string]>;
+    laterTitle: string;
+    laterHint: string;
+    later: Record<GuideLater, string>;
+    wordsTitle: string;
+    words: string[];
+  };
   faq: {
     title: string;
     subtitle: string;
@@ -830,7 +847,7 @@ export interface Translations {
     beatenHint: string;
     beatenNone: string;
     levels: Record<"new" | "playing", [title: string, hint: string]>;
-    answers: Record<"choose" | "chosen" | "journey" | "builds" | "spawns" | "items", [title: string, hint: string]>;
+    answers: Record<"choose" | "chosen" | "guide" | "journey" | "builds" | "spawns" | "items", [title: string, hint: string]>;
   };
   stars: {
     star: string;

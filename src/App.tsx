@@ -688,6 +688,10 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
     finishWelcome();
     setWelcome(false);
   };
+  const handleOpenReading = () => {
+    setFilters((all) => ({ ...all, help: { view: "guide" } }));
+    handleOpenPage("help");
+  };
   const handleWelcomeAnswer = (answer: WelcomeAnswer) => {
     chooseFreely();
     closeWelcome();
@@ -695,6 +699,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
       if (answer === "chosen") tickStarter();
       return handleOpenStart(answer === "chosen" ? "steps" : "pick");
     }
+    if (answer === "guide") return handleOpenReading();
     handleOpenPage(answer);
   };
   const handleOpenGuide = () => {
@@ -1109,6 +1114,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
             goTo={startPart}
             onArrive={handleStartArrive}
             onOpenStep={handleOpenStep}
+            onOpenGuide={handleOpenReading}
             onOpenPage={handleOpenPage}
             onOpenSpawn={handleJumpToPokemon}
             onOpenBuilds={handleBuildPokemon}
