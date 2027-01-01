@@ -1,8 +1,8 @@
 import React, { useContext, useMemo, useState } from 'react';
-import { ArrowRight, ArrowRightLeft, ClipboardList, Compass, PackageSearch, Star as StarIcon, Wand2 } from 'lucide-react';
-import type { Language, Region, SpawnEntry, TrainersDataset } from '../types';
+import { ArrowRight, ArrowRightLeft, ClipboardList, Compass, PackageSearch, Settings, Star as StarIcon, Wand2 } from 'lucide-react';
+import type { Language, PageTab, Region, SpawnEntry, TrainerMode, TrainersDataset } from '../types';
 import type { Translations } from '../i18n/translations';
-import { joinBackups, readBackup, saveBackup, type AppProgress, type Backup } from '../utils/backup';
+import { emptyBackup, isEmptyBackup, joinBackups, readBackup, saveBackup, type AppProgress, type Backup } from '../utils/backup';
 import { useByDex } from '../utils/byDex';
 import type { HuntSelection } from '../utils/hunt';
 import type { JourneySelection } from '../utils/journey';
@@ -11,6 +11,7 @@ import { BackToClose } from '../utils/pageHistory';
 import { useFilter } from '../utils/pageFilters';
 import { addPlan, changePlan, getPlanName, isTeamKept, PLANS_SIZE, savePlans, usePlans, type BattlePlan } from '../utils/plans';
 import { useEvolution } from '../utils/pokemonDetails';
+import { readRecentPages, saveRecentPages } from '../utils/recentPages';
 import { getSpecialForms, getTransforms } from '../utils/specialForms';
 import { saveStars, useStars, type Star } from '../utils/stars';
 import { encodeTeam, readPlanLink, type BuildsSelection, type TeamMember } from '../utils/team';
@@ -19,8 +20,10 @@ import { EmptyBox } from '../components/EmptyBox';
 import { Modal } from '../components/Modal';
 import { PageHeader } from '../components/PageHeader';
 import { BackupModal } from '../components/plans/BackupModal';
+import { MySettings } from '../components/plans/MySettings';
 import { OngoingCards } from '../components/plans/OngoingCards';
 import { PlanCard } from '../components/plans/PlanCard';
+import { RecentPages } from '../components/plans/RecentPages';
 import { StarredItems, StarredPokemon } from '../components/plans/StarredLists';
 import { WindowTabs, type WindowTab } from '../components/WindowParts';
 
@@ -44,6 +47,9 @@ interface PlansPageProps {
   onOpenItems: () => void;
   /** From a backup; the page saves the rest itself. */
   onRestore: (progress: AppProgress) => void;
+  onMode: (mode: TrainerMode) => void;
+  onLangChange: (lang: Language) => void;
+  onOpenPage: (tab: PageTab) => void;
   lang: Language;
   t: Translations;
 }
@@ -55,8 +61,8 @@ const BUTTON = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-x
 const MAIN = `${BUTTON} bg-violet-300 font-extrabold text-slate-950 hover:bg-violet-200`;
 const PLAIN = `${BUTTON} border border-slate-600 bg-slate-800 font-semibold text-white hover:border-violet-300`;
 
-/** What the player has under way, the teams kept for each fight, and the Pokémon and items they starred. */
-export const PlansPage: React.FC<PlansPageProps> = ({ spawns, trainersData, builds, journey, hunt, onOpenPlan, onOpenBuilds, onOpenJourney, onOpenSteps, onOpenHunt, onOpenBasket, onOpenPokemon, onBuildPokemon, onOpenSpawns, onOpenItems, onRestore, lang, t }) => {
+/** Everything of this player in one place: what is under way, the teams kept for each fight, the stars, and the settings. */
+export const PlansPage: React.FC<PlansPageProps> = ({ spawns, trainersData, builds, journey, hunt, onOpenPlan, onOpenBuilds, onOpenJourney, onOpenSteps, onOpenHunt, onOpenBasket, onOpenPokemon, onBuildPokemon, onOpenSpawns, onOpenItems, onRestore, onMode, onLangChange, onOpenPage, lang, t }) => {
   const p = t.plans;
   const openCounters = useContext(OpenCountersContext);
   const plans = usePlans();
@@ -73,7 +79,15 @@ export const PlansPage: React.FC<PlansPageProps> = ({ spawns, trainersData, buil
 
   /** The window for taking everything to another device. Holds what is on this one. */
   const [moving, setMoving] = useState<Backup | null>(null);
-  const [restored, setRestored] = useState<{ before: Backup; left: number } | null>(null);
+  const [restored, setRestored] = useState<{ before: Backup; pages: readonly PageTab[]; text: (b: Translations) => string } | null>(null);
+  const [setting, setSetting] = useState(false);
+  const own = () => readBackup({ team: builds.team, journey, hunt });
+  /** With a way back at the top of the page. */
+  const change = (before: Backup, next: Backup, text: (b: Translations) => string) => {
+    setRestored({ before, pages: readRecentPages(), text });
+    restore(next);
+    window.scrollTo({ top: 0 });
+  };
   const restore = (backup: Backup) => {
     saveBackup(backup);
     onRestore(backup);
@@ -124,19 +138,27 @@ export const PlansPage: React.FC<PlansPageProps> = ({ spawns, trainersData, buil
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <PageHeader title={p.title} subtitle={p.subtitle} className="" />
-        <button type="button" onClick={() => setMoving(readBackup({ team: builds.team, journey, hunt }))} className={`${PLAIN} shrink-0`}>
-          <ArrowRightLeft className="h-4 w-4 shrink-0 text-violet-300" />
-          {t.backup.open}
-        </button>
+        <div className="flex shrink-0 gap-2">
+          <button type="button" onClick={() => setMoving(own())} className={`${PLAIN} flex-1 max-sm:px-2`}>
+            <ArrowRightLeft className="h-4 w-4 shrink-0 text-violet-300" />
+            {t.backup.open}
+          </button>
+          <button type="button" onClick={() => setSetting(true)} className={`${PLAIN} max-sm:px-3`}>
+            <Settings className="h-4 w-4 shrink-0 text-violet-300" />
+            {t.mine.settings}
+          </button>
+        </div>
       </div>
       {restored &&
-        undoBar(restored.left ? t.backup.doneLeft(restored.left) : t.backup.done, () => {
+        undoBar(restored.text(t), () => {
+          saveRecentPages(restored.pages);
           restore(restored.before);
           setRestored(null);
         })}
 
       <h2 className="mb-3 text-lg font-extrabold text-white">{p.ongoing}</h2>
-      <OngoingCards journey={journey} hunt={hunt} spriteOf={spriteOf} onOpenJourney={onOpenJourney} onOpenSteps={onOpenSteps} onOpenHunt={onOpenHunt} onOpenBasket={onOpenBasket} t={t} />
+      <OngoingCards journey={journey} hunt={hunt} team={builds.team} spriteOf={spriteOf} onOpenJourney={onOpenJourney} onOpenSteps={onOpenSteps} onOpenBuilds={onOpenBuilds} onOpenHunt={onOpenHunt} onOpenBasket={onOpenBasket} t={t} />
+      <RecentPages onOpen={onOpenPage} t={t} />
 
       <div className="mb-4 mt-8">
         <WindowTabs tabs={tabs} value={show} onChange={(id) => setShow(id === 'battles' ? '' : id)} label={p.keptLabel} />
@@ -244,6 +266,28 @@ export const PlansPage: React.FC<PlansPageProps> = ({ spawns, trainersData, buil
         </>
       )}
 
+      {setting && <BackToClose onClose={() => setSetting(false)} />}
+      {setting && (
+        <MySettings
+          mode={journey.mode}
+          onMode={onMode}
+          onLangChange={onLangChange}
+          onClear={
+            isEmptyBackup(own())
+              ? undefined
+              : () => {
+                  const before = own();
+                  change(before, emptyBackup(before), (b) => b.mine.cleared);
+                  saveRecentPages([]);
+                  setSetting(false);
+                }
+          }
+          onClose={() => setSetting(false)}
+          lang={lang}
+          t={t}
+        />
+      )}
+
       {moving && <BackToClose onClose={() => setMoving(null)} />}
       {moving && (
         <BackupModal
@@ -251,8 +295,7 @@ export const PlansPage: React.FC<PlansPageProps> = ({ spawns, trainersData, buil
           onClose={() => setMoving(null)}
           onRestore={(backup, way) => {
             const { joined, left } = way === 'join' ? joinBackups(moving, backup) : { joined: backup, left: 0 };
-            restore(joined);
-            setRestored({ before: moving, left });
+            change(moving, joined, (b) => (left ? b.backup.doneLeft(left) : b.backup.done));
             setMoving(null);
           }}
           t={t}

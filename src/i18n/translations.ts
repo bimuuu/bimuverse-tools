@@ -799,7 +799,13 @@ export interface Translations {
     done: string;
     doneLeft: (n: number) => string;
   };
+  /** Parts of the My page beside the plans. */
+  mine: Record<"settings" | "recent" | "modeHint" | "language" | "data" | "dataHint" | "clear" | "clearTitle" | "clearHint" | "clearNow" | "cleared" | "nothing", string>;
   plans: {
+    team: string;
+    teamCount: (n: number, most: number) => string;
+    noTeam: string;
+    noTeamHint: string;
     /** The plans and the stars, as a group of tabs. */
     keptLabel: string;
     battlesHint: string;
@@ -1955,7 +1961,7 @@ const th: Translations = {
   navRaid: "Raid Den",
   navTypeChart: "ตารางธาตุ",
   navHelp: "ถาม-ตอบ",
-  navPlans: "แผนของฉัน",
+  navPlans: "ของฉัน",
   navCounters: "แก้ทาง",
 
   spawnTitle: "คลังโปเกม่อน & จุดเกิด",
@@ -2540,7 +2546,7 @@ const th: Translations = {
       forms: ["ร่าง Alolan, Galarian, Hisuian ดูตรงไหน", "อยู่ในกล่อง “ฟอร์มพิเศษ” บนการ์ดของตัวนั้นในหน้าคลัง ส่วน Mega และ Gigantamax อยู่ในหน้าร่างพิเศษ"],
       legend: ["ทำไมตัวในตำนานหลายตัวไม่มี % การเกิด", "เพราะไม่ได้เกิดเองแบบสุ่ม ต้องไปที่เฉพาะหรือใช้ของอัญเชิญ หน้าตัวในตำนานบอกวิธีทีละขั้น"],
       groups: ["“All Forest biomes” หมายถึงอะไร", "ไปไบโอมไหนก็ได้ในกลุ่มนั้น กดที่ชื่อบนการ์ดเพื่อดูว่ามีไบโอมอะไรบ้าง"],
-      saved: ["ทีมและความคืบหน้าจะหายไหม", "เก็บไว้ในเบราว์เซอร์ที่ใช้อยู่ เปลี่ยนเครื่องหรือล้างข้อมูลเบราว์เซอร์แล้วจะไม่เห็น ถ้าอยากเก็บหลายทีม ให้กด “บันทึกแผนนี้” ในหน้าจัดเซ็ต ถ้าจะย้ายทุกอย่างไปอีกเครื่อง ให้กด “สำรองหรือย้ายเครื่อง” ในหน้าแผนของฉัน"],
+      saved: ["ทีมและความคืบหน้าจะหายไหม", "เก็บไว้ในเบราว์เซอร์ที่ใช้อยู่ เปลี่ยนเครื่องหรือล้างข้อมูลเบราว์เซอร์แล้วจะไม่เห็น ถ้าอยากเก็บหลายทีม ให้กด “บันทึกแผนนี้” ในหน้าจัดเซ็ต ถ้าจะย้ายทุกอย่างไปอีกเครื่อง ให้กด “สำรองหรือย้ายเครื่อง” ในหน้าของฉัน"],
       share: ["ส่งทีมหรือแผนให้เพื่อนอย่างไร", "ในหน้าจัดเซ็ตกด “คัดลอกลิงก์ทีม” (ในมือถือเป็นรูปโซ่) ส่วนแผนล่าให้คัดลอกที่อยู่เว็บส่งได้เลย ของเดิมที่เพื่อนบันทึกไว้จะไม่หาย"],
       server: ["ทำไมในเซิร์ฟเวอร์ที่เล่นไม่เหมือนในเว็บ", "เว็บนี้ใช้ข้อมูลของ COBBLEVERSE แบบดั้งเดิม เซิร์ฟเวอร์ที่ปรับการตั้งค่าหรือเพิ่มม็อดเองจึงอาจต่างไป"],
       wrong: ["เจอข้อมูลผิดหรืออยากเสนอแนะ แจ้งที่ไหน", "กดปุ่มด้านล่าง แล้วบอกว่าเจอที่หน้าไหนและควรเป็นอย่างไร ต้องมีบัญชี GitHub"],
@@ -2847,7 +2853,7 @@ const th: Translations = {
   stars: {
     star: "ติดดาวไว้",
     remove: "เอาดาวออก",
-    added: "เก็บไว้ในหน้าแผนของฉันแล้ว",
+    added: "เก็บไว้ในหน้าของฉันแล้ว",
     removed: "เอาดาวออกแล้ว",
     removedName: (name) => `เอาดาวออกจาก ${name} แล้ว`,
     full: (most) => `ติดดาวได้ ${most} อย่าง เอาอันเก่าออกก่อน`,
@@ -2869,7 +2875,7 @@ const th: Translations = {
     beaten: "เทรนเนอร์ที่ชนะแล้ว",
     copy: "คัดลอกข้อความ",
     copied: "คัดลอกแล้ว",
-    copyHint: "ส่งข้อความนี้ให้ตัวเอง เปิดหน้านี้ในอีกเครื่อง แล้วเลือก “วางในเครื่องนี้”",
+    copyHint: "ส่งข้อความนี้ให้ตัวเอง ในอีกเครื่องกด “สำรองหรือย้ายเครื่อง” ในหน้าของฉัน แล้วเลือก “วางในเครื่องนี้”",
     copyFailed: "คัดลอกให้ไม่ได้ กดค้างที่ข้อความด้านล่างแล้วเลือกคัดลอกเอง",
     text: "ข้อความสำรอง",
     once: "สองเครื่องไม่ได้เชื่อมกัน ถ้าแก้อะไรเพิ่ม ให้คัดลอกใหม่อีกครั้ง",
@@ -2888,10 +2894,28 @@ const th: Translations = {
     done: "นำเข้าเรียบร้อยแล้ว",
     doneLeft: (n) => `นำเข้าแล้ว แต่มี ${n} อย่างที่ใส่ไม่พอ`,
   },
+  mine: {
+    settings: "ตั้งค่า",
+    recent: "หน้าที่เพิ่งเปิด",
+    modeHint: "เลือกให้ตรงกับเซิร์ฟเวอร์ที่เล่น ใช้กับหน้าเส้นทาง แก้ทาง และแผนสู้ยิม",
+    language: "ภาษา",
+    data: "ข้อมูลของฉัน",
+    dataHint: "เก็บไว้ในเบราว์เซอร์นี้เท่านั้น ล้างข้อมูลเบราว์เซอร์แล้วจะหาย",
+    clear: "ล้างข้อมูลในเครื่องนี้",
+    clearTitle: "ล้างข้อมูลในเครื่องนี้?",
+    clearHint: "แผนสู้ยิม ดาว ทีม ยิมที่ชนะแล้ว แผนล่า ตะกร้า และหน้าที่เพิ่งเปิดจะหายไป กดย้อนกลับได้จนกว่าจะออกจากหน้านี้",
+    clearNow: "ล้างทั้งหมด",
+    cleared: "ล้างข้อมูลแล้ว",
+    nothing: "ยังไม่มีข้อมูลให้ล้าง",
+  },
   plans: {
+    team: "ทีมที่จัดอยู่",
+    teamCount: (n, most) => `มี ${n}/${most} ตัว`,
+    noTeam: "ยังไม่มีทีม",
+    noTeamHint: "เลือกตัวที่ใช้ แล้วดูเซ็ตที่แนะนำ",
     keptLabel: "สิ่งที่เก็บไว้",
     battlesHint: "เปิดแผนเพื่อดูว่าใครควรสู้กับใคร",
-    title: "แผนของฉัน",
+    title: "ของฉัน",
     subtitle: "สิ่งที่ทำค้างไว้ ทีมที่จัดไว้สู้ และสิ่งที่ติดดาว เก็บไว้ในเบราว์เซอร์นี้",
     ongoing: "ทำค้างไว้",
     battles: "แผนสู้ยิม",
@@ -2903,7 +2927,7 @@ const th: Translations = {
     changed: (name) => `มีการแก้จาก “${name}” ที่ยังไม่ได้บันทึก`,
     keepChanges: "บันทึกการแก้ไข",
     keepNew: "บันทึกเป็นแผนใหม่",
-    see: "ดูแผนของฉัน",
+    see: "ดูแผนที่เก็บไว้",
     full: (most) => `เก็บได้ ${most} แผน ลบแผนที่ไม่ใช้ก่อนเพื่อบันทึกเพิ่ม`,
     against: (trainer) => `ทีมสู้ ${trainer}`,
     anyone: "ทีมทั่วไป",
@@ -4267,7 +4291,7 @@ const en: Translations = {
   navRaid: "Raids",
   navTypeChart: "Types",
   navHelp: "Help",
-  navPlans: "My plans",
+  navPlans: "My page",
   navCounters: "Counters",
 
   spawnTitle: "Pokémon Spawn Lookup",
@@ -4847,7 +4871,7 @@ const en: Translations = {
       forms: ["Where are Alolan, Galarian and Hisuian forms?", "In the “Special Forms” box on the Pokémon's card on the Spawns page. Mega and Gigantamax are on the Forms page"],
       legend: ["Why do many legendaries have no spawn %?", "They don't spawn at random. You go to a certain place or use an item to summon them. The Legendary page shows each step"],
       groups: ["What does “All Forest biomes” mean?", "Any biome in that group works. Press the name on the card to see which ones they are"],
-      saved: ["Can I lose my team and progress?", "They are kept in this browser. You won't see them on another device or after clearing browser data. To keep several teams, press “Save this plan” on the Builds page. To take everything to another device, press “Back up or move” on the My plans page"],
+      saved: ["Can I lose my team and progress?", "They are kept in this browser. You won't see them on another device or after clearing browser data. To keep several teams, press “Save this plan” on the Builds page. To take everything to another device, press “Back up or move” on My page"],
       share: ["How do I send my team or plan to a friend?", "On the Builds page press “Copy team link” (a chain icon on phones). For the Hunt plan, copy the web address. What your friend has saved is kept"],
       server: ["Why is my server different from this site?", "The site follows the original COBBLEVERSE. A server that changes settings or adds mods can differ"],
       wrong: ["I found a mistake or have an idea. Where do I send it?", "Press the button below and say which page it is on and what it should be. You need a GitHub account"],
@@ -5154,7 +5178,7 @@ const en: Translations = {
   stars: {
     star: "Star it",
     remove: "Remove star",
-    added: "Kept on the My plans page",
+    added: "Kept on My page",
     removed: "Star removed",
     removedName: (name) => `Star removed from ${name}`,
     full: (most) => `You can star ${most}. Remove an old one first`,
@@ -5176,7 +5200,7 @@ const en: Translations = {
     beaten: "Trainers beaten",
     copy: "Copy the text",
     copied: "Copied",
-    copyHint: "Send the text to yourself, open this page on the other device and choose “Paste on this device”",
+    copyHint: "Send the text to yourself. On the other device press “Back up or move” on My page and choose “Paste on this device”",
     copyFailed: "Could not copy. Hold the text below and choose Copy",
     text: "Backup text",
     once: "The devices are not linked. After more changes, copy the text again",
@@ -5195,10 +5219,28 @@ const en: Translations = {
     done: "Everything is in",
     doneLeft: (n) => `Brought in, but there was no room for ${n} more`,
   },
+  mine: {
+    settings: "Settings",
+    recent: "Recently opened",
+    modeHint: "Pick the one your server uses. Journey, Counters and your battle plans go by it",
+    language: "Language",
+    data: "My data",
+    dataHint: "Kept only in this browser. Clearing browser data removes it",
+    clear: "Clear this device",
+    clearTitle: "Clear everything on this device?",
+    clearHint: "Battle plans, stars, your team, gym progress, hunt plan, basket and recently opened pages will be removed. You can undo it until you leave this page",
+    clearNow: "Clear everything",
+    cleared: "Everything was cleared",
+    nothing: "Nothing to clear yet",
+  },
   plans: {
+    team: "Your current team",
+    teamCount: (n, most) => `${n} of ${most} Pokémon`,
+    noTeam: "No team yet",
+    noTeamHint: "Pick your Pokémon and see the best sets",
     keptLabel: "What you kept",
     battlesHint: "Open a plan to see who should fight whom",
-    title: "My plans",
+    title: "My page",
     subtitle: "What you have under way, your teams for each fight, and what you starred. Kept in this browser",
     ongoing: "Under way",
     battles: "Battle plans",
@@ -5210,7 +5252,7 @@ const en: Translations = {
     changed: (name) => `Changed from “${name}”, not saved yet`,
     keepChanges: "Save changes",
     keepNew: "Save as a new plan",
-    see: "See my plans",
+    see: "See saved plans",
     full: (most) => `You can keep ${most} plans. Delete one you no longer use to save more`,
     against: (trainer) => `Team for ${trainer}`,
     anyone: "Team for anyone",

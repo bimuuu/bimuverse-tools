@@ -33,7 +33,7 @@ Use the search button to find any Pokémon, move, ability, item, place, trainer 
 | --- | --- |
 | Journey | See which gym comes next, its level cap and its rewards |
 | Builds | Get moves, items and EVs for a team of six, adjusted to the trainer you face |
-| My plans | Keep a team for each trainer and open it again, star Pokémon and items to find them again, see your next gym, hunt plan and basket in one place, and copy it all to another device as text |
+| My page | Keep a team for each trainer and open it again, star Pokémon and items to find them again, see your next gym, team, hunt plan, basket and recent pages in one place, set your trainer mode, and copy it all to another device as text |
 | Counters | Pick a Pokémon you can't beat, or one a Gym Leader has, and see who to send from your team, who else beats it, and which move to use |
 | Moves | Find a move by name or by what it does, see which Pokémon can learn it, and the easiest way to teach it |
 | Abilities | Find an ability by name or by what it does, see which Pokémon have it, and how to get it, hidden abilities included |

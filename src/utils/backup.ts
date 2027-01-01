@@ -22,6 +22,17 @@ export interface Backup extends AppProgress {
 
 export const readBackup = (app: AppProgress): Backup => ({ ...app, plans: readPlans(), stars: readStars(), steps: readSteps(), basket: readBasket() });
 
+/** Nothing but the mode, which is a setting. */
+export const emptyBackup = ({ journey }: AppProgress): Backup => ({
+  plans: [],
+  stars: [],
+  team: [],
+  steps: [],
+  basket: [],
+  hunt: { list: [], got: [], skip: [] },
+  journey: { region: 'kanto', mode: journey.mode, beaten: {} },
+});
+
 /** Leaves what the app holds to the app. */
 export function saveBackup({ plans, stars, steps, basket }: Backup): void {
   savePlans(plans);

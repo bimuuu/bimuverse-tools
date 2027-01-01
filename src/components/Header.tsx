@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ChevronDown, CircleHelp, MessageSquare, Search } from "lucide-react";
+import { ChevronDown, CircleHelp, MessageSquare, Search, UserRound } from "lucide-react";
 import type { Language, NavGroup, PageTab } from "../types";
 import type { Translations } from "../i18n/translations";
 import { preloadPage } from "../pages/lazyPages";
@@ -21,7 +21,7 @@ interface HeaderProps {
 /** Columns of a menu and how many each page takes, so that every row is full. */
 const menuGrid = (count: number) => (count === 4 ? "grid-cols-2" : count === 8 ? "grid-cols-4" : count === 7 ? "grid-cols-12" : "grid-cols-6");
 const menuCell = (count: number, i: number) =>
-  count === 4 || count === 8 ? "" : count === 7 ? (i < 4 ? "col-span-3" : "col-span-4") : count === 5 && i > 2 ? "col-span-3" : "col-span-2";
+  count === 4 || count === 8 ? "" : count === 7 ? (i < 4 ? "col-span-3" : "col-span-4") : count % 3 === 2 && i > count - 3 ? "col-span-3" : "col-span-2";
 
 export const Header: React.FC<HeaderProps> = ({
   activeTab,
@@ -91,7 +91,7 @@ export const Header: React.FC<HeaderProps> = ({
           className="flex h-9 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-500 bg-slate-800 px-2.5 text-[13px] font-semibold text-white transition-colors sm:justify-start hover:border-emerald-400 hover:bg-slate-700 cursor-pointer sm:w-32 sm:flex-none lg:w-auto lg:max-w-56 lg:flex-1"
         >
           <Search className="h-4 w-4 shrink-0 text-emerald-300" />
-          <span className="truncate max-[389px]:hidden">{t.search.button}</span>
+          <span className="truncate max-[439px]:hidden">{t.search.button}</span>
         </button>
         </div>
 
@@ -176,18 +176,37 @@ export const Header: React.FC<HeaderProps> = ({
           })}
         </nav>
 
-        {/* Feedback, help and language */}
+        {/* The player's own page, feedback, help and language */}
         <div className="flex items-center gap-1.5 lg:justify-self-end">
+          <button
+            type="button"
+            onPointerEnter={() => preloadPage("plans")}
+            onFocus={() => preloadPage("plans")}
+            onClick={() => {
+              setOpen(null);
+              onTabChange("plans");
+            }}
+            title={t.navPlans}
+            aria-label={t.navPlans}
+            aria-current={activeTab === "plans" ? "page" : undefined}
+            className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border px-2.5 text-[13px] font-bold transition-colors cursor-pointer ${
+              activeTab === "plans"
+                ? "border-white bg-white text-slate-950"
+                : "border-violet-300 bg-violet-300 text-slate-950 hover:bg-violet-200"
+            }`}
+          >
+            <UserRound className="h-4 w-4 shrink-0" />
+            <span className="max-[359px]:hidden">{t.navPlans}</span>
+          </button>
           <a
             href={FEEDBACK_URL}
             target="_blank"
             rel="noopener noreferrer"
             title={t.feedbackLabel}
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-emerald-500/50 bg-emerald-500/15 px-2.5 text-xs font-semibold text-emerald-100 transition-colors hover:bg-emerald-500/25"
+            aria-label={t.feedbackLabel}
+            className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-500/50 bg-emerald-500/15 md:inline-flex text-emerald-100 transition-colors hover:bg-emerald-500/25"
           >
-            <MessageSquare className="hidden h-4 w-4 shrink-0 sm:block" />
-            <span className="xl:hidden">{t.feedbackShort}</span>
-            <span className="hidden xl:inline">{t.feedbackLabel}</span>
+            <MessageSquare className="h-4 w-4 shrink-0" />
           </a>
           <button
             type="button"

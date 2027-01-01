@@ -9,6 +9,7 @@ import { getMenuPage } from '../../utils/menu';
 import { useJourney } from '../../utils/pokemonDetails';
 import { getResume, REGION_TRAINERS } from '../../utils/resume';
 import { readSteps, START_STEPS } from '../../utils/start';
+import { TEAM_SIZE, type TeamMember } from '../../utils/team';
 import { BigSprite } from '../BigSprite';
 import { ItemIcon } from '../items/ItemIcon';
 import { TrainerEmblem } from '../trainer/TrainerEmblem';
@@ -16,9 +17,12 @@ import { TrainerEmblem } from '../trainer/TrainerEmblem';
 interface OngoingCardsProps {
   journey: JourneySelection;
   hunt: HuntSelection;
+  /** The one on the Builds page. */
+  team: TeamMember[];
   spriteOf: (mon: { dexId: number; form?: string }) => string;
   onOpenJourney: (region: JourneySelection['region']) => void;
   onOpenSteps: () => void;
+  onOpenBuilds: () => void;
   onOpenHunt: () => void;
   onOpenBasket: () => void;
   t: Translations;
@@ -27,7 +31,7 @@ interface OngoingCardsProps {
 const PICTURES = 4;
 
 /** What the player is in the middle of on other pages, each with a way back to it. */
-export const OngoingCards: React.FC<OngoingCardsProps> = ({ journey, hunt, spriteOf, onOpenJourney, onOpenSteps, onOpenHunt, onOpenBasket, t }) => {
+export const OngoingCards: React.FC<OngoingCardsProps> = ({ journey, hunt, team, spriteOf, onOpenJourney, onOpenSteps, onOpenBuilds, onOpenHunt, onOpenBasket, t }) => {
   const p = t.plans;
   const r = t.resume;
   const basket = useBasket();
@@ -54,8 +58,20 @@ export const OngoingCards: React.FC<OngoingCardsProps> = ({ journey, hunt, sprit
     return { icon, tile: activeClass };
   };
   return (
-    <ul className="grid gap-3 md:grid-cols-3">
+    <ul className="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-4">
       <Card {...look('journey')} label={t.navJourney} {...progress()} />
+      <Card
+        {...look('builds')}
+        label={t.navBuilds}
+        title={team.length ? p.team : p.noTeam}
+        text={team.length ? p.teamCount(team.length, TEAM_SIZE) : p.noTeamHint}
+        idle={!team.length}
+        pictures={team.slice(0, PICTURES).map((mon, i) => (
+          <BigSprite key={i} src={spriteOf(mon)} className="h-11 w-11" />
+        ))}
+        more={team.length - PICTURES}
+        onClick={onOpenBuilds}
+      />
       <Card
         {...look('hunt')}
         label={t.navHunt}
@@ -113,20 +129,16 @@ const Card: React.FC<CardProps> = ({ icon: Icon, tile, label, title, text, idle,
         <span className="min-w-0 flex-1">{label}</span>
         <ArrowRight className="h-4 w-4 shrink-0 text-slate-400" />
       </span>
-      <span className="flex w-full items-center gap-2">
-        <span className="min-w-0 flex-1">
-          <span className="block text-base font-extrabold leading-tight text-white">{title}</span>
-          {text && <span className="mt-0.5 block text-sm leading-snug text-slate-300">{text}</span>}
-        </span>
-        {/* Beside the text on phones, to keep the plans below in reach. */}
-        <span aria-hidden className="flex shrink-0 items-center gap-1.5 md:hidden">
-          {pictures.slice(0, 2)}
-        </span>
+      <span className="w-full">
+        <span className="block text-base font-extrabold leading-tight text-white [overflow-wrap:anywhere]">{title}</span>
+        {text && <span className="mt-0.5 block text-sm leading-snug text-slate-300">{text}</span>}
       </span>
       {pictures.length > 0 && (
-        <span aria-hidden className="mt-auto hidden items-center gap-2.5 overflow-hidden pt-1 md:flex">
-          {pictures}
-          {more > 0 && <span className="text-sm font-bold text-slate-300">+{more}</span>}
+        <span aria-hidden className="mt-auto flex items-center gap-1.5 overflow-hidden pt-1 sm:gap-2.5">
+          {pictures.slice(0, 2)}
+          {pictures.length > 2 && <span className="hidden gap-2.5 sm:flex">{pictures.slice(2)}</span>}
+          {pictures.length + more > 2 && <span className="text-sm font-bold text-slate-300 sm:hidden">+{pictures.length + Math.max(0, more) - 2}</span>}
+          {more > 0 && <span className="hidden text-sm font-bold text-slate-300 sm:inline">+{more}</span>}
         </span>
       )}
     </button>

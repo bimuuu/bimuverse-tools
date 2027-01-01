@@ -18,7 +18,7 @@ interface StarButtonProps {
 
 const NOTE_MS = 2500;
 
-/** Keeps a Pokémon or an item on the My plans page. */
+/** Keeps a Pokémon or an item on the My page. */
 export const StarButton: React.FC<StarButtonProps> = ({ star, name, className = 'right-4 top-17 sm:right-5', small, noteBelow, t }) => {
   const s = t.stars;
   const on = useStars().includes(star);

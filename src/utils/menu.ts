@@ -4,7 +4,6 @@ import {
   Bone,
   BookOpen,
   Cherry,
-  ClipboardList,
   ChevronsUp,
   CircleHelp,
   Coins,
@@ -30,6 +29,7 @@ import {
   Swords,
   Target,
   Trees,
+  UserRound,
   Utensils,
   Wand2,
   type LucideIcon,
@@ -67,7 +67,6 @@ export const MENU: { id: NavGroup; pages: MenuPage[] }[] = [
       { id: "start", icon: Rocket, activeClass: "bg-lime-300" },
       { id: "journey", icon: Flag, activeClass: "bg-indigo-400" },
       { id: "builds", icon: Wand2, activeClass: "bg-teal-400" },
-      { id: "plans", icon: ClipboardList, activeClass: "bg-violet-300" },
       { id: "counters", icon: ShieldCheck, activeClass: "bg-pink-300" },
       { id: "moves", icon: BookOpen, activeClass: "bg-green-400" },
       { id: "abilities", icon: Fingerprint, activeClass: "bg-orange-300" },
@@ -92,11 +91,13 @@ export const MENU: { id: NavGroup; pages: MenuPage[] }[] = [
   },
 ];
 
+/** Pages with a button of their own, outside the menus. */
+const MINE: MenuPage = { id: "plans", icon: UserRound, activeClass: "bg-violet-300" };
 const HELP: MenuPage = { id: "help", icon: CircleHelp, activeClass: "bg-yellow-300" };
 const ABOUT: MenuPage = { id: "about", icon: Info, activeClass: "bg-slate-200" };
 
 export const getMenuPage = (tab: PageTab): MenuPage =>
-  MENU.flatMap((group) => group.pages).find((page) => page.id === tab) ?? (tab === "help" ? HELP : ABOUT);
+  MENU.flatMap((group) => group.pages).find((page) => page.id === tab) ?? [MINE, HELP].find((page) => page.id === tab) ?? ABOUT;
 
 export const getMenuGroup = (tab: PageTab): NavGroup | undefined =>
   MENU.find((group) => group.pages.some((page) => page.id === tab))?.id;

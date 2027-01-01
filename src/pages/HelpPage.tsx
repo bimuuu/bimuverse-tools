@@ -63,7 +63,13 @@ export const HelpPage: React.FC<HelpPageProps> = ({ onOpenPage, t }) => {
 
   return (
     <section className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
-      <PageHeader title={x.title} subtitle={x.subtitle} className="mb-4 sm:mb-6" />
+      <div className="mb-4 flex flex-col items-start gap-3 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
+        <PageHeader title={x.title} subtitle={x.subtitle} className="" />
+        <a href={FEEDBACK_URL} target="_blank" rel="noopener noreferrer" className={`${BUTTON} shrink-0`}>
+          <MessageSquare className="h-4 w-4 shrink-0 text-emerald-300" />
+          {t.feedbackLabel}
+        </a>
+      </div>
 
       <Panel raised>
         <SearchBox value={query} onChange={(value) => change(() => setQuery(value))} placeholder={x.searchPlaceholder} accent="yellow" t={t} />
