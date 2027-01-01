@@ -414,9 +414,9 @@ export const th: Translations = {
   accuracyLabel: "ความแม่นยำ",
 
   formsTitle: "ร่างพิเศษ",
-  formsSubtitle: "ค้นหาว่าโปเกม่อนตัวไหนมี Mega, Gigantamax, รวมร่างได้ หรือมี Z-Move เฉพาะตัว และแรงขึ้นแค่ไหน",
+  formsSubtitle: "ค้นหาว่าโปเกม่อนตัวไหนมี Mega, Gigantamax, รวมร่างได้ เปลี่ยนร่างด้วยไอเทม หรือมี Z-Move เฉพาะตัว และแรงขึ้นแค่ไหน",
   formsFilterLabel: "ร่างพิเศษ",
-  formsFilters: { mega: "Mega / Primal", gmax: "Gigantamax", fusion: "รวมร่าง", zmove: "Z-Move เฉพาะตัว" },
+  formsFilters: { mega: "Mega / Primal", gmax: "Gigantamax", fusion: "รวมร่าง", item: "ใช้ไอเทม", zmove: "Z-Move เฉพาะตัว" },
   fusion: {
     title: (form) => `วิธีรวมร่าง ${form}`,
     steps: (item, partner, pokemon) => [
@@ -442,6 +442,9 @@ export const th: Translations = {
     holdNote: "ร่างเปลี่ยนทันที เอาไอเทมออกแล้วกลับเป็นร่างเดิม",
     build: (cells, cores) => `ใส่ Zygarde Cell ${cells} ชิ้นกับ Zygarde Core ${cores} ชิ้นใน Zygarde Cube แล้วถือไปคลิกขวาที่ Reassembly Unit`,
     buildNote: (minutes) => `รอ ${minutes} นาที แล้วคลิกที่เครื่องอีกครั้งเพื่อรับตัว`,
+    count: (forms) => `${forms} ร่าง`,
+    perType: (item) => `${item} ของแต่ละธาตุ`,
+    parts: (cells, cores) => `Zygarde Cell ×${cells} + Zygarde Core ×${cores}`,
     battleOnly: "เป็นร่างนี้เฉพาะตอนสู้",
     notes: {
       spend: "ใช้แล้วไอเทมหมดไป 1 ชิ้น",

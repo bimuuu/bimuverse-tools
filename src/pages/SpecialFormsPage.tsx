@@ -4,6 +4,7 @@ import type { Language, PokemonType, SpawnEntry, SpecialFormEntry } from '../typ
 import type { Translations } from '../i18n/translations';
 import {
   countSpecialForms,
+  getFormsEntry,
   getSpecialForms,
   matchSpecialForm,
   SPECIAL_FORM_FILTERS,
@@ -67,7 +68,7 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
   const [types, setTypes] = useTypePair('forms');
   const [visibleCount, setVisibleCount] = useShownCount('forms', PAGE_SIZE, [search, kind, gen, types]);
 
-  const all = useMemo(() => spawns.map((pokemon) => ({ pokemon, special: getSpecialForms(pokemon.dexId) })), [spawns]);
+  const all = useMemo(() => spawns.map((pokemon) => ({ pokemon, special: getFormsEntry(pokemon) })), [spawns]);
 
   // No query: only Pokémon with something special. With a query: everyone, so "has none" is also an answer.
   const found = useMemo(() => {
@@ -87,6 +88,9 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
 
   const shown = results.slice(0, visibleCount);
   const selected = selectedDexId ? spawns.find((s) => s.dexId === selectedDexId) : undefined;
+  // The window opens at the kind of form the player is looking for.
+  const special = selected && getFormsEntry(selected);
+  const startForm = selectedForm ?? (kind === 'fusion' ? special?.fusions : kind === 'item' || !getSpecialForms(selectedDexId) ? special?.itemForms : undefined)?.[0].label;
   /** In words, to take them off while the buttons are folded away. */
   const active = [
     kind && { label: t.formsFilters[kind], clear: () => setKind('') },
@@ -160,7 +164,7 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
         <PokemonDetailModal
           pokemon={selected}
           startOnSpecial
-          startForm={selectedForm}
+          startForm={startForm}
           onOpenBuilds={onOpenBuilds}
           onOpenFood={onOpenFood}
           onOpenLegendary={onOpenLegendary}

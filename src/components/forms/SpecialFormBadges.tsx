@@ -7,6 +7,7 @@ export const BADGE_STYLES: Record<SpecialFormFilter, string> = {
   mega: 'border-violet-500/40 bg-violet-500/15 text-violet-200',
   gmax: 'border-rose-500/40 bg-rose-500/15 text-rose-200',
   fusion: 'border-cyan-500/40 bg-cyan-500/15 text-cyan-200',
+  item: 'border-lime-500/40 bg-lime-500/15 text-lime-200',
   zmove: 'border-amber-500/40 bg-amber-500/15 text-amber-200',
 };
 

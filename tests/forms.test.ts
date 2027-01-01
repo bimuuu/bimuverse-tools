@@ -9,7 +9,7 @@ import { FORM_WAYS, getFormWay } from '../src/utils/formWays';
 import { getFusedOrigins, getFusions } from '../src/utils/fusions';
 import { createIndex, findElsewhere, getEntryPage, search } from '../src/utils/search';
 import { getFormPlace } from '../src/utils/spawnConditions';
-import { countSpecialForms, getSpecialForms, matchSpecialForm } from '../src/utils/specialForms';
+import { countSpecialForms, getFormsEntry, getSpecialForms, matchSpecialForm } from '../src/utils/specialForms';
 
 const index = createIndex(searchData as unknown as SearchData);
 const details = import.meta.glob<{ label?: string; baseStats: Record<string, number> }[]>('../public/data/pokemon/*.json', { eager: true, import: 'forms' });
@@ -78,6 +78,15 @@ test('a form is reached with an item of the modpack, and only real forms are nam
   for (const dexId of [493, 773]) expect(readForms(dexId).filter((f) => f.label && !getFormWay(dexId, f.label))).toEqual([]);
   expect(getFormWay(493, 'Fire')).toMatchObject({ kind: 'hold', item: { name: 'Flame Plate' } });
   expect(getFormWay(800, 'Dusk-Mane')).toBeUndefined();
+});
+
+test('the Forms page lists what an item changes, and other pages do not', () => {
+  const count = (dexId: number, name: string) => countSpecialForms(getFormsEntry({ dexId, name }), 'item');
+  expect([count(479, 'Rotom'), count(493, 'Arceus'), count(386, 'Deoxys'), count(658, 'Greninja')]).toEqual([5, 17, 3, 1]);
+  // By itself in battle, and with an item nobody can get.
+  expect([count(681, 'Aegislash'), count(670, 'Floette'), count(1, 'Bulbasaur')]).toEqual([0, 0, 0]);
+  expect(getSpecialForms(479)).toBeNull();
+  expect(matchSpecialForm({ name: 'Rotom' }, getFormsEntry({ dexId: 479, name: 'Rotom' }), 'heat rotom')).toBeGreaterThanOrEqual(0);
 });
 
 test('names of forms read as they are said', () => {

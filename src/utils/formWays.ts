@@ -73,5 +73,14 @@ const WAYS: Record<number, Record<string, FormWay>> = {
 /** How a form that is neither fused nor found in the wild is reached; undefined when that is not known. */
 export const getFormWay = (dexId: number | null | undefined, label: string | undefined): FormWay | undefined => (dexId && label ? WAYS[dexId]?.[label] : undefined);
 
+export type ItemFormWay = Exclude<FormWay, { kind: 'battle' }>;
+export interface ItemForm {
+  label: string;
+  way: ItemFormWay;
+}
+/** Forms a player changes to with an item they can get. */
+export const getItemForms = (dexId: number | null | undefined): ItemForm[] =>
+  Object.entries((dexId && WAYS[dexId]) || {}).flatMap(([label, way]) => (way.kind === 'battle' || ('note' in way && way.note === 'ange') ? [] : [{ label, way }]));
+
 /** All of them, for the tests. */
 export const FORM_WAYS = Object.entries(WAYS).flatMap(([dexId, ways]) => Object.entries(ways).map(([label, way]) => ({ dexId: Number(dexId), label, way })));

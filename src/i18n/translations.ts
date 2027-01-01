@@ -228,7 +228,7 @@ export interface Translations {
   formsTitle: string;
   formsSubtitle: string;
   formsFilterLabel: string;
-  formsFilters: Record<"mega" | "gmax" | "fusion" | "zmove", string>;
+  formsFilters: Record<"mega" | "gmax" | "fusion" | "item" | "zmove", string>;
   fusion: {
     title: (form: string) => string;
     steps: (item: string, partner: string, pokemon: string) => string[];
@@ -251,6 +251,10 @@ export interface Translations {
     holdNote: string;
     build: (cells: number, cores: number) => string;
     buildNote: (minutes: number) => string;
+    /** On the cards of the Forms page. */
+    count: (forms: number) => string;
+    perType: (item: string) => string;
+    parts: (cells: number, cores: number) => string;
     battleOnly: string;
     notes: Record<FormNote, string>;
     moments: Record<FormMoment, string>;

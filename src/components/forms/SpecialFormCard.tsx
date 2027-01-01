@@ -5,7 +5,8 @@ import type { Translations } from '../../i18n/translations';
 import { formatBoosts, formatDelta } from '../../utils/battleForms';
 import type { SpecialFormFilter } from '../../utils/specialForms';
 import { getFusedOrigins } from '../../utils/fusions';
-import { getFormText } from '../pokemon/FormPicker';
+import type { ItemForm } from '../../utils/formWays';
+import { getFormText, ONE_PER_TYPE } from '../pokemon/FormPicker';
 import { getBaseStatTotal } from '../../utils/statSummary';
 import { PokemonCard } from '../pokemon/PokemonCard';
 import { BADGE_STYLES } from './SpecialFormBadges';
@@ -37,6 +38,34 @@ const FormRow: React.FC<{ kind: SpecialFormFilter; label: string; detail: string
     {children && <span className="shrink-0 font-mono font-bold text-slate-200">{children}</span>}
   </li>
 );
+
+/** One row for each item; the one item per type of Arceus and Silvally as one. */
+const ItemFormRows: React.FC<{ forms: ItemForm[]; t: Translations }> = ({ forms, t }) => {
+  const w = t.formWays;
+  if (forms.length >= ONE_PER_TYPE) return <FormRow kind="item" label={w.count(forms.length)} detail={w.perType(forms[0].way.item.name.split(' ').pop()!)} />;
+  const byItem = new Map<string, ItemForm[]>();
+  for (const form of forms) {
+    const key = form.way.kind === 'build' ? form.label : form.way.item.id;
+    byItem.set(key, [...(byItem.get(key) ?? []), form]);
+  }
+  return (
+    <>
+      {[...byItem.values()].map((group) => {
+        const { label, way } = group[0];
+        const several = group.length > 1;
+        return (
+          <FormRow
+            key={label}
+            kind="item"
+            label={several ? w.count(group.length) : getFormText(label, t)}
+            detail={way.kind === 'build' ? w.parts(way.cells, way.cores) : way.item.name}
+            note={several ? group.map((f) => getFormText(f.label, t)).join(', ') : undefined}
+          />
+        );
+      })}
+    </>
+  );
+};
 
 export const SpecialFormCard: React.FC<SpecialFormCardProps> = ({
   entry,
@@ -88,6 +117,7 @@ export const SpecialFormCard: React.FC<SpecialFormCardProps> = ({
                   {entry.baseStats && <span className="text-emerald-400"> {formatDelta(total - getBaseStatTotal(entry.baseStats))}</span>}
                 </FormRow>
               ))}
+              {special.itemForms && <ItemFormRows forms={special.itemForms} t={t} />}
               {special.zMoves.map((z) => (
                 <FormRow
                   key={z.item}

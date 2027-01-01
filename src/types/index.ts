@@ -1,3 +1,4 @@
+import type { ItemForm } from '../utils/formWays';
 export type Language = 'th' | 'en';
 
 /** Menus of the header. */
@@ -1045,6 +1046,8 @@ export interface SpecialFormEntry {
   forms: SpecialForm[];
   zMoves: SignatureZMove[];
   fusions?: Fusion[];
+  /** Only on the Forms page. */
+  itemForms?: ItemForm[];
 }
 
 export interface TrainerPokemon {

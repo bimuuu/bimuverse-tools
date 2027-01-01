@@ -390,9 +390,9 @@ export const en: Translations = {
   accuracyLabel: "Accuracy",
 
   formsTitle: "Special Forms",
-  formsSubtitle: "See which Pokémon have a Mega, Gigantamax, fusion or signature Z-Move, and how much stronger they get",
+  formsSubtitle: "See which Pokémon have a Mega, Gigantamax, fusion, item form or signature Z-Move, and how much stronger they get",
   formsFilterLabel: "Special form",
-  formsFilters: { mega: "Mega / Primal", gmax: "Gigantamax", fusion: "Fusion", zmove: "Signature Z-Move" },
+  formsFilters: { mega: "Mega / Primal", gmax: "Gigantamax", fusion: "Fusion", item: "With an item", zmove: "Signature Z-Move" },
   fusion: {
     title: (form) => `How to fuse ${form}`,
     steps: (item, partner, pokemon) => [
@@ -418,6 +418,9 @@ export const en: Translations = {
     holdNote: "It changes at once, and changes back when you take the item away",
     build: (cells, cores) => `Put ${cells} Zygarde Cells and ${cores} Zygarde Core${cores > 1 ? "s" : ""} in a Zygarde Cube, then right-click a Reassembly Unit with it`,
     buildNote: (minutes) => `Wait ${minutes} minutes, then click the machine again to get it`,
+    count: (forms) => `${forms} forms`,
+    perType: (item) => `The ${item} of each type`,
+    parts: (cells, cores) => `Zygarde Cell ×${cells} + Zygarde Core ×${cores}`,
     battleOnly: "Only in battle",
     notes: {
       spend: "Uses up 1 item",
