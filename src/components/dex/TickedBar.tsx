@@ -8,7 +8,9 @@ interface TickedBarProps {
   /** The rest of its evolution line, if any is not ticked yet. */
   line: string[];
   onLine: () => void;
-  onUndo: () => void;
+  onUndo?: () => void;
+  /** A next step to take, in place of the way back. */
+  action?: { label: string; onClick: () => void };
   onClose: () => void;
   t: Translations;
 }
@@ -16,7 +18,7 @@ interface TickedBarProps {
 const NAMED = 3;
 
 /** Says what was ticked, and offers the rest of the line or a way back. */
-export const TickedBar: React.FC<TickedBarProps> = ({ text, line, onLine, onUndo, onClose, t }) => {
+export const TickedBar: React.FC<TickedBarProps> = ({ text, line, onLine, onUndo, action, onClose, t }) => {
   const origin = useContext(OriginContext);
   return (
     // On small screens the way back is at the bottom too, and the button to the top on the right.
@@ -26,8 +28,8 @@ export const TickedBar: React.FC<TickedBarProps> = ({ text, line, onLine, onUndo
           <p role="status" className="min-w-0 flex-1 pl-1.5 text-sm font-bold leading-tight text-white [overflow-wrap:anywhere]">
             {text}
           </p>
-          <button type="button" onClick={onUndo} className="min-h-11 shrink-0 rounded-xl border border-slate-500 px-3 text-sm font-semibold text-white hover:bg-slate-700 cursor-pointer">
-            {t.builds.undo}
+          <button type="button" onClick={action?.onClick ?? onUndo} className={`min-h-11 shrink-0 rounded-xl border px-3 text-sm cursor-pointer ${action ? 'border-teal-300 bg-teal-300 font-extrabold text-slate-950 hover:bg-teal-200' : 'border-slate-500 font-semibold text-white hover:bg-slate-700'}`}>
+            {action?.label ?? t.builds.undo}
           </button>
           <button type="button" aria-label={t.closeModal} onClick={onClose} className="flex h-11 w-9 shrink-0 items-center justify-center rounded-xl text-slate-300 hover:text-white cursor-pointer">
             <X aria-hidden className="h-4 w-4" />

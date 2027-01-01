@@ -1567,6 +1567,11 @@ export interface Translations {
     removeFromTeam: string;
     clearTeam: string;
     teamCleared: string;
+    /** Above the sets, the third step. */
+    setsTitle: string;
+    setsHint: string;
+    seeMoves: string;
+    joined: (name: string) => string;
     /** The recommended sets took the place of the chosen ones; for this opponent, if there is one. */
     setsReplaced: (name?: string) => string;
     undo: string;

@@ -28,6 +28,7 @@ import type { UpgradeChoice, UpgradeSource } from '../utils/upgrade';
 import { getSetGoals } from '../utils/breeding';
 import { getBaseStatTotal } from '../utils/statSummary';
 import type { HuntWish } from '../utils/hunt';
+import { useOrigin } from '../utils/pageHistory';
 import type { JourneySelection } from '../utils/journey';
 import { useLevelMovesOnly } from '../utils/moveChoice';
 import { loadTeam, placeMember, readPlanLink, TEAM_SIZE, type BuildsSelection, type TeamMember } from '../utils/team';
@@ -41,6 +42,7 @@ import { Panel } from '../components/Panel';
 import { getTeamLink } from '../utils/shareLink';
 import { findTrainer, readTrainerId, useTrainers } from '../utils/trainerTeams';
 import { useByDex } from '../utils/byDex';
+import { SetTabs } from '../components/builds/SetTabs';
 import { TickedBar } from '../components/dex/TickedBar';
 import { EmptyBox } from '../components/EmptyBox';
 
@@ -145,12 +147,18 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
   };
 
   const replaceAt = (index: number, member: TeamMember) =>
-    onChange({ ...selection, team: team.map((m, i) => (i === index ? member : m)), slot: index, guest: undefined });
+    join({ ...selection, team: team.map((m, i) => (i === index ? member : m)), slot: index, guest: undefined }, member);
   /** Changes the open slot's Pokémon, or adds one when none is open. */
   const pick = (dexId: number) => {
     setLooking(false);
     if (shown && !guest && memberIndex !== null) replaceAt(memberIndex, { dexId });
-    else onChange(placeMember(selection, { dexId }));
+    else {
+      const member = { dexId };
+      const next = placeMember(selection, member);
+      join(next, member);
+      // It is in the team already.
+      if (next.team === team && !next.guest) showResult();
+    }
   };
   const updateShown = (change: Partial<TeamMember>) => {
     if (!shown || memberIndex === null) return;
@@ -158,15 +166,34 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
     onChange(guest ? { ...selection, guest: next } : { ...selection, team: team.map((m, i) => (i === memberIndex ? next : m)) });
   };
   const resultRef = useRef<HTMLDivElement>(null);
-  /** Goes down to the overview once it is drawn, also when it was open already. */
-  const [overviewAsked, setOverviewAsked] = useState(0);
+  /** Goes down to the sets or the overview once drawn, also when they were open already. They start far below the team on phones. */
+  const [resultAsked, setResultAsked] = useState(0);
+  const showResult = () => setResultAsked((n) => n + 1);
   useEffect(() => {
-    if (overviewAsked) resultRef.current?.scrollIntoView();
-  }, [overviewAsked]);
+    if (resultAsked) resultRef.current?.scrollIntoView();
+  }, [resultAsked]);
+  // The same for a Pokémon opened from another page; from the menu the page starts at the top.
+  const arrived = useRef({ origin: useOrigin(), open: selection.slot !== null && selection.slot < team.length });
+  arrived.current.origin = useOrigin();
+  useEffect(() => {
+    const timer = window.setTimeout(() => arrived.current.origin && arrived.current.open && resultRef.current?.scrollIntoView());
+    return () => window.clearTimeout(timer);
+  }, []);
   const openSlot = (next: number | null) => {
     onChange({ ...selection, slot: next, guest: undefined });
     if (next === team.length) document.getElementById(PICKER_ID)?.focus();
   };
+  const openSet = (next: number | null) => {
+    openSlot(next);
+    showResult();
+  };
+  /** Who just joined, until the team changes again: says where the moves are. */
+  const [joined, setJoined] = useState<{ team: TeamMember[]; member: TeamMember } | null>(null);
+  const join = (next: BuildsSelection, member: TeamMember) => {
+    setJoined(next.team === team ? null : { team: next.team, member });
+    onChange(next);
+  };
+  const newest = joined?.team === team ? joined.member : null;
   /** Keeps showing the same Pokémon, unless it is the one removed. A waiting guest takes the free place. */
   const removeAt = (index: number) => {
     const { slot: open } = selection;
@@ -191,11 +218,8 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
       <TeamBar
         team={team.map(slotOf)}
         slot={slot}
-        onSlot={openSlot}
-        onOverview={() => {
-          openSlot(null);
-          setOverviewAsked((n) => n + 1);
-        }}
+        onSlot={(next) => (next < team.length ? openSet(next) : openSlot(next))}
+        onOverview={() => openSet(null)}
         onRemove={removeAt}
         link={getTeamLink(selection)}
         onClear={() => {
@@ -239,7 +263,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
           foes={foes?.length ?? 0}
           onSwap={(index) => {
             // From the suggestions the overview stays open, so more can be added.
-            if (pending) onChange({ ...selection, team: team.map((m, i) => (i === index ? pending : m)), slot: null, guest: undefined });
+            if (pending) join({ ...selection, team: team.map((m, i) => (i === index ? pending : m)), slot: null, guest: undefined }, pending);
             else replaceAt(index, asking);
             setPending(null);
           }}
@@ -280,7 +304,25 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
         <TickedBar text={t.builds.setsReplaced(trainer?.name)} line={[]} onLine={() => undefined} onUndo={() => undoFight(undoable)} onClose={() => setDropped(null)} t={t} />
       )}
 
+      {newest && !asking && (
+        <TickedBar
+          text={t.builds.joined(nameOf(newest))}
+          line={[]}
+          onLine={() => undefined}
+          action={{
+            label: t.builds.seeMoves,
+            onClick: () => {
+              setJoined(null);
+              openSet(team.indexOf(newest));
+            },
+          }}
+          onClose={() => setJoined(null)}
+          t={t}
+        />
+      )}
+
       <div ref={resultRef} className="scroll-mt-36 lg:scroll-mt-24">
+      {team.length > 0 && <SetTabs team={team.map(slotOf)} open={slot} onOpen={openSlot} t={t} />}
       {failed ? (
         <LoadError onRetry={retry} t={t} />
       ) : shown && memberIndex !== null ? (
@@ -355,9 +397,10 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
               limit={rarityLimit}
               onLimit={setRarityLimit}
               onAdd={(dexId, form) => {
-                const next = placeMember(selection, { dexId, form });
+                const member = { dexId, form };
+                const next = placeMember(selection, member);
                 if (next.guest) setPending(next.guest);
-                else onChange({ ...next, slot: null });
+                else join({ ...next, slot: null }, member);
               }}
               t={t}
             />

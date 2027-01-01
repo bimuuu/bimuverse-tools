@@ -111,6 +111,7 @@ export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, onOverview
                   <>
                     <BigSprite src={mon.sprite} className="h-16 w-16 sm:h-20 sm:w-20" />
                     <span className="mt-1 text-xs font-extrabold leading-tight text-white [overflow-wrap:anywhere]">{mon.name}</span>
+                    <span className={`mt-1 rounded-md px-1.5 py-0.5 text-xs font-extrabold leading-tight text-slate-950 ${selected ? 'bg-white' : 'bg-teal-300'}`}>{t.builds.seeMoves}</span>
                   </>
                 ) : (
                   <span className="flex flex-col items-center gap-1 text-xs text-slate-400">
