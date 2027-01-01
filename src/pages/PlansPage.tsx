@@ -1,14 +1,16 @@
 import React, { useContext, useMemo, useState } from 'react';
-import { ArrowRight, ClipboardList, Wand2 } from 'lucide-react';
-import type { Region, SpawnEntry, TrainersDataset } from '../types';
+import { ArrowRight, ClipboardList, Compass, PackageSearch, Star as StarIcon, Wand2 } from 'lucide-react';
+import type { Language, Region, SpawnEntry, TrainersDataset } from '../types';
 import type { Translations } from '../i18n/translations';
 import { useByDex } from '../utils/byDex';
 import type { HuntSelection } from '../utils/hunt';
 import type { JourneySelection } from '../utils/journey';
 import { OpenCountersContext } from '../utils/openItem';
+import { useFilter } from '../utils/pageFilters';
 import { addPlan, changePlan, getPlanName, isTeamKept, PLANS_SIZE, savePlans, usePlans, type BattlePlan } from '../utils/plans';
 import { useEvolution } from '../utils/pokemonDetails';
 import { getSpecialForms, getTransforms } from '../utils/specialForms';
+import { saveStars, useStars, type Star } from '../utils/stars';
 import { encodeTeam, readPlanLink, type BuildsSelection, type TeamMember } from '../utils/team';
 import { BigSprite } from '../components/BigSprite';
 import { EmptyBox } from '../components/EmptyBox';
@@ -16,6 +18,8 @@ import { Modal } from '../components/Modal';
 import { PageHeader } from '../components/PageHeader';
 import { OngoingCards } from '../components/plans/OngoingCards';
 import { PlanCard } from '../components/plans/PlanCard';
+import { StarredItems, StarredPokemon } from '../components/plans/StarredLists';
+import { WindowTabs, type WindowTab } from '../components/WindowParts';
 
 interface PlansPageProps {
   spawns: SpawnEntry[];
@@ -30,15 +34,24 @@ interface PlansPageProps {
   onOpenSteps: () => void;
   onOpenHunt: () => void;
   onOpenBasket: () => void;
+  /** A starred Pokémon. */
+  onOpenPokemon: (entry: SpawnEntry) => void;
+  onBuildPokemon: (dexId: number) => void;
+  onOpenSpawns: () => void;
+  onOpenItems: () => void;
+  lang: Language;
   t: Translations;
 }
+
+const SHOWS = ['pokemon', 'items'] as const;
+type Show = 'battles' | (typeof SHOWS)[number];
 
 const BUTTON = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm cursor-pointer';
 const MAIN = `${BUTTON} bg-violet-300 font-extrabold text-slate-950 hover:bg-violet-200`;
 const PLAIN = `${BUTTON} border border-slate-600 bg-slate-800 font-semibold text-white hover:border-violet-300`;
 
-/** What the player has under way, and the teams kept for each fight. */
-export const PlansPage: React.FC<PlansPageProps> = ({ spawns, trainersData, builds, journey, hunt, onOpenPlan, onOpenBuilds, onOpenJourney, onOpenSteps, onOpenHunt, onOpenBasket, t }) => {
+/** What the player has under way, the teams kept for each fight, and the Pokémon and items they starred. */
+export const PlansPage: React.FC<PlansPageProps> = ({ spawns, trainersData, builds, journey, hunt, onOpenPlan, onOpenBuilds, onOpenJourney, onOpenSteps, onOpenHunt, onOpenBasket, onOpenPokemon, onBuildPokemon, onOpenSpawns, onOpenItems, lang, t }) => {
   const p = t.plans;
   const openCounters = useContext(OpenCountersContext);
   const plans = usePlans();
@@ -46,6 +59,10 @@ export const PlansPage: React.FC<PlansPageProps> = ({ spawns, trainersData, buil
   const evolution = useEvolution();
   const trainers = useMemo(() => new Map(Object.values(trainersData).flat().map((trainer) => [trainer.id, trainer])), [trainersData]);
   const [deleted, setDeleted] = useState<{ plan: BattlePlan; at: number } | null>(null);
+  const stars = useStars();
+  const [unstarred, setUnstarred] = useState<{ star: Star; name: string; at: number } | null>(null);
+  const [picked, setShow] = useFilter('plans', 'show', SHOWS);
+  const show: Show = picked || 'battles';
   /** Waits for an answer, because the team on the Builds page is in no plan. */
   const [opening, setOpening] = useState<BattlePlan | null>(null);
 
@@ -68,6 +85,26 @@ export const PlansPage: React.FC<PlansPageProps> = ({ spawns, trainersData, buil
   };
   const current = trainerOf(builds);
 
+  const starredPokemon = stars.flatMap((star) => (typeof star === 'number' ? (byDex.get(star) ?? []) : []));
+  const starredItems = stars.filter((star) => typeof star === 'string');
+  const tabs: WindowTab<Show>[] = [
+    { id: 'battles', icon: ClipboardList, label: p.battles, count: plans.length },
+    { id: 'pokemon', icon: Compass, label: t.stars.pokemon, count: starredPokemon.length },
+    { id: 'items', icon: PackageSearch, label: t.stars.items, count: starredItems.length },
+  ];
+  const unstar = (star: Star, name: string) => {
+    setUnstarred({ star, name, at: stars.indexOf(star) });
+    saveStars(stars.filter((x) => x !== star));
+  };
+  const undoBar = (text: string, onUndo: () => void) => (
+    <div role="status" className="mb-3 flex items-center justify-between gap-2 rounded-xl border border-slate-700 bg-slate-900 py-1.5 pl-3 pr-1.5 text-sm text-slate-200">
+      <span className="min-w-0 [overflow-wrap:anywhere]">{text}</span>
+      <button type="button" onClick={onUndo} className={`${PLAIN} shrink-0`}>
+        {t.builds.undo}
+      </button>
+    </div>
+  );
+
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       <PageHeader title={p.title} subtitle={p.subtitle} />
@@ -75,89 +112,110 @@ export const PlansPage: React.FC<PlansPageProps> = ({ spawns, trainersData, buil
       <h2 className="mb-3 text-lg font-extrabold text-white">{p.ongoing}</h2>
       <OngoingCards journey={journey} hunt={hunt} spriteOf={spriteOf} onOpenJourney={onOpenJourney} onOpenSteps={onOpenSteps} onOpenHunt={onOpenHunt} onOpenBasket={onOpenBasket} t={t} />
 
-      <div className="mb-3 mt-8 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-extrabold text-white">
-          {p.battles} <span className="text-sm font-semibold text-slate-400">{plans.length}/{PLANS_SIZE}</span>
-        </h2>
-        {plans.length > 0 && (
-          <button type="button" onClick={onOpenBuilds} className={PLAIN}>
-            <Wand2 className="h-4 w-4 shrink-0 text-teal-300" />
-            {p.build}
-          </button>
-        )}
+      <div className="mb-4 mt-8">
+        <WindowTabs tabs={tabs} value={show} onChange={(id) => setShow(id === 'battles' ? '' : id)} label={p.keptLabel} />
       </div>
 
-      {deleted && room && (
-        <div role="status" className="mb-3 flex items-center justify-between gap-2 rounded-xl border border-slate-700 bg-slate-900 py-1.5 pl-3 pr-1.5 text-sm text-slate-200">
-          <span className="min-w-0 [overflow-wrap:anywhere]">{p.removed(nameOf(deleted.plan))}</span>
-          <button
-            type="button"
-            onClick={() => {
+      {show === 'battles' ? (
+        <>
+          {plans.length > 0 && (
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <p className="text-sm text-slate-300">{p.battlesHint}</p>
+              <button type="button" onClick={onOpenBuilds} className={PLAIN}>
+                <Wand2 className="h-4 w-4 shrink-0 text-teal-300" />
+                {p.build}
+              </button>
+            </div>
+          )}
+          {deleted &&
+            room &&
+            undoBar(p.removed(nameOf(deleted.plan)), () => {
               savePlans([...plans.slice(0, deleted.at), deleted.plan, ...plans.slice(deleted.at)]);
               setDeleted(null);
-            }}
-            className={`${PLAIN} shrink-0`}
-          >
-            {t.builds.undo}
-          </button>
-        </div>
-      )}
+            })}
 
-      {unsaved && (
-        <div className="mb-3 flex flex-col gap-3 rounded-2xl border-2 border-violet-300/60 bg-violet-300/10 p-3 sm:flex-row sm:items-center sm:px-4">
-          <div className="min-w-0 flex-1">
-            <p className="text-base font-extrabold text-white">{p.unsaved}</p>
-            <p className="text-sm text-slate-200">{room ? (current ? p.against(current.name) : p.noTrainer) : p.full(PLANS_SIZE)}</p>
-          </div>
-          <div aria-hidden className="flex gap-1">
-            {builds.team.map((mon, i) => (
-              <BigSprite key={i} src={spriteOf(mon)} className="h-10 w-10" />
-            ))}
-          </div>
-          {room && (
-            <button type="button" onClick={() => addPlan(builds)} className={MAIN}>
-              <ClipboardList className="h-4 w-4 shrink-0" />
-              {p.keep}
-            </button>
+          {unsaved && (
+            <div className="mb-3 flex flex-col gap-3 rounded-2xl border-2 border-violet-300/60 bg-violet-300/10 p-3 sm:flex-row sm:items-center sm:px-4">
+              <div className="min-w-0 flex-1">
+                <p className="text-base font-extrabold text-white">{p.unsaved}</p>
+                <p className="text-sm text-slate-200">{room ? (current ? p.against(current.name) : p.noTrainer) : p.full(PLANS_SIZE)}</p>
+              </div>
+              <div aria-hidden className="flex gap-1">
+                {builds.team.map((mon, i) => (
+                  <BigSprite key={i} src={spriteOf(mon)} className="h-10 w-10" />
+                ))}
+              </div>
+              {room && (
+                <button type="button" onClick={() => addPlan(builds)} className={MAIN}>
+                  <ClipboardList className="h-4 w-4 shrink-0" />
+                  {p.keep}
+                </button>
+              )}
+            </div>
           )}
-        </div>
-      )}
 
-      {plans.length > 0 ? (
-        <ul className="grid gap-3 lg:grid-cols-2">
-          {plans.map((plan) => {
-            const selection = readPlanLink(plan.link);
-            const trainer = trainerOf(selection);
-            const beaten = trainer?.mode === journey.mode ? (journey.beaten[trainer.region] ?? 0) : -1;
-            return (
-              <PlanCard
-                key={plan.id}
-                name={nameOf(plan)}
-                team={selection.team.map(slotOf)}
-                trainer={trainer}
-                level={selection.level}
-                state={!trainer || beaten < 0 ? undefined : trainer.order <= beaten ? 'beaten' : trainer.region === journey.region && trainer.order === beaten + 1 ? 'next' : undefined}
-                onOpen={() => open(plan)}
-                onRename={(name) => changePlan(plan.id, { name: name && name !== nameOf({ ...plan, name: undefined }) ? name : undefined })}
-                onDelete={() => {
-                  savePlans(plans.filter((x) => x.id !== plan.id));
-                  setDeleted({ plan, at: plans.indexOf(plan) });
-                }}
-                onCounters={() => openCounters({ trainerId: trainer!.id })}
-                t={t}
-              />
-            );
-          })}
-        </ul>
+          {plans.length > 0 ? (
+            <ul className="grid gap-3 lg:grid-cols-2">
+              {plans.map((plan) => {
+                const selection = readPlanLink(plan.link);
+                const trainer = trainerOf(selection);
+                const beaten = trainer?.mode === journey.mode ? (journey.beaten[trainer.region] ?? 0) : -1;
+                return (
+                  <PlanCard
+                    key={plan.id}
+                    name={nameOf(plan)}
+                    team={selection.team.map(slotOf)}
+                    trainer={trainer}
+                    level={selection.level}
+                    state={!trainer || beaten < 0 ? undefined : trainer.order <= beaten ? 'beaten' : trainer.region === journey.region && trainer.order === beaten + 1 ? 'next' : undefined}
+                    onOpen={() => open(plan)}
+                    onRename={(name) => changePlan(plan.id, { name: name && name !== nameOf({ ...plan, name: undefined }) ? name : undefined })}
+                    onDelete={() => {
+                      savePlans(plans.filter((x) => x.id !== plan.id));
+                      setDeleted({ plan, at: plans.indexOf(plan) });
+                    }}
+                    onCounters={() => openCounters({ trainerId: trainer!.id })}
+                    t={t}
+                  />
+                );
+              })}
+            </ul>
+          ) : (
+            !unsaved && (
+              <EmptyBox title={p.empty} hint={p.emptyHint}>
+                <button type="button" onClick={onOpenBuilds} className={`${MAIN} mt-4`}>
+                  {p.build}
+                  <ArrowRight className="h-4 w-4 shrink-0" />
+                </button>
+              </EmptyBox>
+            )
+          )}
+        </>
       ) : (
-        !unsaved && (
-          <EmptyBox title={p.empty} hint={p.emptyHint}>
-            <button type="button" onClick={onOpenBuilds} className={`${MAIN} mt-4`}>
-              {p.build}
-              <ArrowRight className="h-4 w-4 shrink-0" />
-            </button>
-          </EmptyBox>
-        )
+        <>
+          {unstarred &&
+            (typeof unstarred.star === 'number') === (show === 'pokemon') &&
+            !stars.includes(unstarred.star) &&
+            undoBar(t.stars.removedName(unstarred.name), () => {
+              saveStars([...stars.slice(0, unstarred.at), unstarred.star, ...stars.slice(unstarred.at)]);
+              setUnstarred(null);
+            })}
+          {(show === 'pokemon' ? starredPokemon : starredItems).length === 0 ? (
+            <EmptyBox title={show === 'pokemon' ? t.stars.noPokemon : t.stars.noItems} hint={t.stars.how}>
+              <span aria-hidden className="mx-auto mt-3 flex h-11 w-11 items-center justify-center rounded-xl border border-slate-600 bg-slate-800 text-yellow-300">
+                <StarIcon className="h-5 w-5" />
+              </span>
+              <button type="button" onClick={show === 'pokemon' ? onOpenSpawns : onOpenItems} className={`${MAIN} mt-4`}>
+                {show === 'pokemon' ? t.stars.findPokemon : t.stars.findItems}
+                <ArrowRight className="h-4 w-4 shrink-0" />
+              </button>
+            </EmptyBox>
+          ) : show === 'pokemon' ? (
+            <StarredPokemon list={starredPokemon} onOpen={onOpenPokemon} onOpenBuilds={onBuildPokemon} onRemove={unstar} t={t} />
+          ) : (
+            <StarredItems ids={starredItems} onRemove={unstar} lang={lang} t={t} />
+          )}
+        </>
       )}
 
       {opening && (

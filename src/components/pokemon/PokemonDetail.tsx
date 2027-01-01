@@ -25,6 +25,7 @@ import { FormPicker, getFormText, ONE_PER_TYPE } from './FormPicker';
 import { TYPE_LOOKS } from '../cardLooks';
 import { CategoryPill } from '../category/CategoryPill';
 import { getCategoryCard } from '../category/categoryLooks';
+import { StarButton } from '../StarButton';
 import { TypeBadge } from '../TypeBadge';
 import { DropTables, PastureNotes } from '../drops/DropTables';
 import { PastureJobCard } from '../drops/PastureJobCard';
@@ -204,6 +205,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
     <article className="flex flex-col gap-4">
       {/* Same colours as the card: the first type, or a rare kind. */}
       <header className={`relative -mx-4 -mt-4 overflow-hidden bg-gradient-to-r px-4 pb-4 pt-5 sm:-mx-5 sm:-mt-5 sm:px-5 ${rare ? rare.card.band : look.band}`}>
+        {dexId > 0 && <StarButton star={dexId} name={pokemon.name} t={t} />}
         <Mark aria-hidden className={`absolute -bottom-10 right-2 h-44 w-44 ${rare ? `opacity-25 ${rare.card.mark}` : `opacity-15 ${look.mark}`}`} />
         <div className="relative flex items-center gap-4 pr-12">
           <div className={`shrink-0 rounded-2xl p-2 ${rare ? rare.card.ring : 'bg-slate-950/50'}`}>

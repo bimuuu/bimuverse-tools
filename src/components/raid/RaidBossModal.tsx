@@ -80,6 +80,7 @@ export const RaidBossModal: React.FC<RaidBossModalProps> = ({ data, pokemon, bos
           name={pokemon.name}
           sprite={boss.sprite ?? pokemon.sprite}
           types={boss.types}
+          starId={pokemon.dexId}
           colorType={tera || undefined}
           note={`${title(boss)} · Lv. ${tier.level}`}
           t={t}

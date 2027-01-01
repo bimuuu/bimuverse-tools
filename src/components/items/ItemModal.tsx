@@ -5,6 +5,7 @@ import { getUsedIn } from '../../utils/itemFinder';
 import { useMoney } from '../../utils/pokemonDetails';
 import { OpenBerryContext, OpenHeldContext } from '../../utils/openItem';
 import { Modal } from '../Modal';
+import { StarButton } from '../StarButton';
 import { PokemonSprite } from '../TypeBadge';
 import { ItemIcon } from './ItemIcon';
 import { ItemWays } from './ItemWays';
@@ -42,7 +43,8 @@ export const ItemModal: React.FC<ItemModalProps> = ({ id, texts, onClose, onOpen
   return (
     <Modal label={item.name} closeLabel={t.closeModal} onClose={onClose}>
       <article className="flex flex-col gap-4 text-sm text-slate-200">
-        <div className="pr-12">
+        <div className="relative min-h-24 pr-12">
+          <StarButton star={id} name={item.name} className="right-0 top-13" t={t} />
           <div className="flex items-center gap-3">
             <ItemIcon id={id} className="h-12 w-12" />
             <div className="min-w-0">

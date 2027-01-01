@@ -3,6 +3,7 @@ import { ArrowRight, BarChart3, GitBranch, ShieldAlert, ThumbsUp, Wand2 } from '
 import type { SpawnEntry, StartData } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { isHard, type StarterEntry } from '../../utils/start';
+import { StarButton } from '../StarButton';
 import { BigSprite } from '../BigSprite';
 import { TrainerEmblem } from '../trainer/TrainerEmblem';
 import { TypeBadge } from '../TypeBadge';
@@ -37,7 +38,8 @@ export const StarterDetail: React.FC<StarterDetailProps> = ({ entry: { starter, 
 
   return (
     <article className="flex flex-col gap-4 text-sm text-slate-200">
-      <header className="flex items-center gap-4 pr-12">
+      <header className="relative flex items-center gap-4 pr-12">
+        <StarButton star={starter.dex} name={mon.name} className="right-0 top-13" t={t} />
         <span className="shrink-0 rounded-2xl bg-slate-950/60 p-2">
           <BigSprite src={mon.sprite} className="h-24 w-24" />
         </span>

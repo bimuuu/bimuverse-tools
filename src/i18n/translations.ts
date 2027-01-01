@@ -755,7 +755,25 @@ export interface Translations {
     levels: Record<"new" | "playing", [title: string, hint: string]>;
     answers: Record<"choose" | "chosen" | "journey" | "builds" | "spawns" | "items", [title: string, hint: string]>;
   };
+  stars: {
+    star: string;
+    remove: string;
+    added: string;
+    removed: string;
+    removedName: (name: string) => string;
+    full: (most: number) => string;
+    pokemon: string;
+    items: string;
+    noPokemon: string;
+    noItems: string;
+    how: string;
+    findPokemon: string;
+    findItems: string;
+  };
   plans: {
+    /** The plans and the stars, as a group of tabs. */
+    keptLabel: string;
+    battlesHint: string;
     title: string;
     subtitle: string;
     /** What is under way on other pages. */
@@ -2797,9 +2815,26 @@ const th: Translations = {
       items: ["หาไอเทม", "ได้จากไหน ซื้อที่ไหน"],
     },
   },
+  stars: {
+    star: "ติดดาวไว้",
+    remove: "เอาดาวออก",
+    added: "เก็บไว้ในหน้าแผนของฉันแล้ว",
+    removed: "เอาดาวออกแล้ว",
+    removedName: (name) => `เอาดาวออกจาก ${name} แล้ว`,
+    full: (most) => `ติดดาวได้ ${most} อย่าง เอาอันเก่าออกก่อน`,
+    pokemon: "โปเกม่อนติดดาว",
+    items: "ไอเทมติดดาว",
+    noPokemon: "ยังไม่มีโปเกม่อนที่ติดดาว",
+    noItems: "ยังไม่มีไอเทมที่ติดดาว",
+    how: "เปิดดูรายละเอียด แล้วกดปุ่มดาวมุมขวาบน",
+    findPokemon: "ไปหาโปเกม่อน",
+    findItems: "ไปหาไอเทม",
+  },
   plans: {
+    keptLabel: "สิ่งที่เก็บไว้",
+    battlesHint: "เปิดแผนเพื่อดูว่าใครควรสู้กับใคร",
     title: "แผนของฉัน",
-    subtitle: "สิ่งที่ทำค้างไว้ และทีมที่จัดไว้สู้แต่ละคน เก็บไว้ในเบราว์เซอร์นี้",
+    subtitle: "สิ่งที่ทำค้างไว้ ทีมที่จัดไว้สู้ และสิ่งที่ติดดาว เก็บไว้ในเบราว์เซอร์นี้",
     ongoing: "ทำค้างไว้",
     battles: "แผนสู้ยิม",
     build: "ไปจัดทีม",
@@ -5058,9 +5093,26 @@ const en: Translations = {
       items: ["Find an item", "Where to get or buy it"],
     },
   },
+  stars: {
+    star: "Star it",
+    remove: "Remove star",
+    added: "Kept on the My plans page",
+    removed: "Star removed",
+    removedName: (name) => `Star removed from ${name}`,
+    full: (most) => `You can star ${most}. Remove an old one first`,
+    pokemon: "Starred Pokémon",
+    items: "Starred items",
+    noPokemon: "No starred Pokémon yet",
+    noItems: "No starred items yet",
+    how: "Open the details and press the star at the top right",
+    findPokemon: "Find a Pokémon",
+    findItems: "Find an item",
+  },
   plans: {
+    keptLabel: "What you kept",
+    battlesHint: "Open a plan to see who should fight whom",
     title: "My plans",
-    subtitle: "What you have under way, and the teams you made for each fight. Kept in this browser",
+    subtitle: "What you have under way, your teams for each fight, and what you starred. Kept in this browser",
     ongoing: "Under way",
     battles: "Battle plans",
     build: "Build a team",

@@ -23,7 +23,7 @@ const KEYWORDS: Record<PageTab, string[]> = {
   start: ['start', 'starter', 'starters', 'guide', 'beginner', 'new player', 'first day', 'how to play', 'เริ่มเล่น', 'เริ่มต้น', 'ตัวเริ่มต้น', 'มือใหม่', 'วันแรก'],
   journey: ['journey', 'progress', 'gym', 'gyms', 'badge', 'level cap', 'เส้นทาง', 'ยิม', 'เข็มกลัด', 'เพดานเลเวล'],
   builds: ['build', 'builds', 'team', 'moveset', 'set', 'sets', 'จัดเซ็ต', 'จัดทีม', 'เซ็ต', 'ทีม'],
-  plans: ['my plans', 'plans', 'plan', 'saved', 'save', 'saved teams', 'my teams', 'gym plan', 'แผนของฉัน', 'แผน', 'บันทึก', 'ทีมที่บันทึก', 'แผนสู้ยิม', 'คลังส่วนตัว'],
+  plans: ['my plans', 'plans', 'plan', 'saved', 'save', 'saved teams', 'my teams', 'gym plan', 'แผนของฉัน', 'แผน', 'บันทึก', 'ทีมที่บันทึก', 'แผนสู้ยิม', 'คลังส่วนตัว', 'star', 'starred', 'favorite', 'favourites', 'bookmark', 'ดาว', 'ติดดาว', 'รายการโปรด'],
   counters: ['counter', 'counters', 'how to beat', 'beat', 'defeat', 'versus', 'vs', 'แก้ทาง', 'ชนะ', 'สู้ไม่ผ่าน', 'สู้ไม่ได้', 'แพ้', 'ปราบ'],
   moves: ['move', 'moves', 'attack', 'attacks', 'tm', 'tms', 'move tutor', 'learn', 'learnset', 'priority', 'ท่า', 'สอนท่า', 'เรียนท่า', 'ท่าโจมตี'],
   training: ['training', 'train', 'ev', 'evs', 'level', 'levels', 'level up', 'leveling', 'exp', 'xp', 'candy', 'ฝึก', 'เลเวล', 'เก็บเลเวล', 'ฝึกev', 'ลูกอม', 'อัพเลเวล'],

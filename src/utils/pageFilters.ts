@@ -24,6 +24,7 @@ const FILTERS: Partial<Record<PageTab, string[]>> = {
   ride: ['q', 'way', 'easy', 'group', 'sort'],
   fossils: ['view', 'have'],
   upgrade: ['pokemon', 'form', 'set', 'goal', 'up', 'down', 'stat', 'iv', 'ability', 'type', 'who'],
+  plans: ['show'],
   counters: ['pokemon', 'form', 'level', 'trainer', 'slot', 'limit', 'show'],
   'type-chart': ['types', 'mode', 'from'],
 };

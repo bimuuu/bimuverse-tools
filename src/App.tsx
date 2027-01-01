@@ -1114,6 +1114,14 @@ const App: React.FC = () => {
               setMoney({ calc: "buy" });
               handleOpenPage("money");
             }}
+            onOpenPokemon={({ dexId, name }) => {
+              handleJumpToPokemon(name);
+              setSpawnDetailId(dexId);
+            }}
+            onBuildPokemon={handleBuildPokemon}
+            onOpenSpawns={() => handleOpenPage("spawns")}
+            onOpenItems={() => handleOpenPage("items")}
+            lang={lang}
             t={t}
           />
         ) : activeTab === "counters" ? (

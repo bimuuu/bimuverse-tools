@@ -3,6 +3,7 @@ import type { PokemonType } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { BigSprite } from '../BigSprite';
 import { TYPE_LOOKS } from '../cardLooks';
+import { StarButton } from '../StarButton';
 import { TypeBadge } from '../TypeBadge';
 
 interface PokemonWindowHeaderProps {
@@ -11,6 +12,8 @@ interface PokemonWindowHeaderProps {
   types: PokemonType[];
   /** Gives the colour when it is not the first of the types. */
   colorType?: PokemonType;
+  /** Shows the star button for it. */
+  starId?: number | null;
   /** Line below the name. */
   note?: React.ReactNode;
   /** Shown below the types. */
@@ -19,11 +22,12 @@ interface PokemonWindowHeaderProps {
 }
 
 /** Top of a window about one Pokémon: big picture on the colour of its type. */
-export const PokemonWindowHeader: React.FC<PokemonWindowHeaderProps> = ({ name, sprite, types, colorType, note, children, t }) => {
+export const PokemonWindowHeader: React.FC<PokemonWindowHeaderProps> = ({ name, sprite, types, colorType, starId, note, children, t }) => {
   const look = TYPE_LOOKS[colorType ?? types[0] ?? 'normal'];
   const Mark = look.icon;
   return (
     <header className={`relative -mx-4 -mt-4 flex items-center gap-4 overflow-hidden bg-gradient-to-r px-4 pb-4 pr-14 pt-5 sm:-mx-5 sm:-mt-5 sm:px-5 sm:pr-16 ${look.band}`}>
+      {starId && <StarButton star={starId} name={name} t={t} />}
       <Mark aria-hidden className={`absolute -bottom-10 right-2 h-44 w-44 opacity-15 ${look.mark}`} />
       <div className="relative shrink-0 rounded-2xl bg-slate-950/50 p-2">
         <BigSprite key={sprite} src={sprite} className="h-24 w-24 sm:h-32 sm:w-32" />

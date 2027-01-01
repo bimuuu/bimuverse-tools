@@ -10,6 +10,7 @@ import { TYPE_LOOKS } from '../cardLooks';
 import { CategoryPill } from '../category/CategoryPill';
 import { AREA_ICONS } from '../IconChoices';
 import { ItemIcon } from '../items/ItemIcon';
+import { StarButton } from '../StarButton';
 import { TypeBadge } from '../TypeBadge';
 
 interface FossilDetailProps {
@@ -70,6 +71,7 @@ export const FossilDetail: React.FC<FossilDetailProps> = ({ row: { entry, recipe
   return (
     <article className="flex flex-col gap-4">
       <header className={`relative flex items-center gap-4 overflow-hidden rounded-2xl border-2 bg-gradient-to-r p-3 pr-14 ${band} ${frame}`}>
+        {entry.dexId && <StarButton star={entry.dexId} name={entry.name} className="right-2 top-13" t={t} />}
         <Icon aria-hidden className={`absolute -bottom-6 -right-4 h-32 w-32 opacity-15 ${mark}`} />
         <BigSprite src={entry.sprite} className="relative h-24 w-24 shrink-0 sm:h-32 sm:w-32" />
         <div className="relative min-w-0">

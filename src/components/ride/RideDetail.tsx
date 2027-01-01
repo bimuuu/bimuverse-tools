@@ -32,7 +32,7 @@ export const RideDetail: React.FC<RideDetailProps> = ({ row, data, onOpenSpawn, 
 
   return (
     <article className="flex flex-col gap-4">
-      <PokemonWindowHeader name={entry.name} sprite={form?.sprite ?? entry.sprite} types={types} note={form?.label} t={t}>
+      <PokemonWindowHeader name={entry.name} sprite={form?.sprite ?? entry.sprite} types={types} starId={entry.dexId} note={form?.label} t={t}>
         <RarityBadge rarity={entry.rarity} className="mt-2" t={t} />
       </PokemonWindowHeader>
 

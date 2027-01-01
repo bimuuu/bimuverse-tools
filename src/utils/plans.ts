@@ -1,5 +1,5 @@
-import { useSyncExternalStore } from 'react';
 import type { Translations } from '../i18n/translations';
+import { createSavedList } from './savedList';
 import { decodeTeam, encodeTeam, writeSelection, type BuildsSelection } from './team';
 
 /** A team kept together with the trainer it is meant for. */
@@ -11,7 +11,6 @@ export interface BattlePlan {
   link: string;
 }
 
-const KEY = 'bimuverse-plans';
 export const PLANS_SIZE = 30;
 export const NAME_SIZE = 40;
 
@@ -20,48 +19,10 @@ const isPlan = (x: unknown): x is BattlePlan => {
   return typeof id === 'string' && typeof link === 'string' && decodeTeam(new URLSearchParams(link).get('team')).length > 0 && (name === undefined || typeof name === 'string');
 };
 
-function read(): readonly BattlePlan[] {
-  try {
-    const saved: unknown = JSON.parse(localStorage.getItem(KEY) ?? '[]');
-    return Array.isArray(saved) ? saved.filter(isPlan).slice(0, PLANS_SIZE) : [];
-  } catch {
-    return []; // unreadable: start over
-  }
-}
-
-let plans: readonly BattlePlan[] | null = null;
-const listeners = new Set<() => void>();
-const current = () => (plans ??= read());
-
-/** Also puts back what was deleted. False: the browser did not keep it. */
-export function savePlans(next: readonly BattlePlan[]): boolean {
-  plans = next;
-  let kept = true;
-  try {
-    localStorage.setItem(KEY, JSON.stringify(next));
-  } catch {
-    kept = false; // storage is unavailable: the plans last for this visit
-  }
-  listeners.forEach((tell) => tell());
-  return kept;
-}
-
-const subscribe = (tell: () => void) => {
-  // Another tab changed it.
-  const onStorage = (e: StorageEvent) => {
-    if (e.key !== KEY && e.key !== null) return;
-    plans = null;
-    tell();
-  };
-  listeners.add(tell);
-  window.addEventListener('storage', onStorage);
-  return () => {
-    listeners.delete(tell);
-    window.removeEventListener('storage', onStorage);
-  };
-};
-
-export const usePlans = () => useSyncExternalStore(subscribe, current);
+const plans = createSavedList('bimuverse-plans', isPlan, PLANS_SIZE);
+export const usePlans = plans.use;
+/** Also puts back what was deleted. */
+export const savePlans = plans.set;
 
 export function getPlanLink({ team, level, trainerId, foeForms }: BuildsSelection): string {
   const params = new URLSearchParams();
@@ -74,15 +35,15 @@ export const getPlanName = ({ name }: BattlePlan, trainer: { name: string } | un
 
 /** Newest first. Null when there is no room. */
 export function addPlan(selection: BuildsSelection): string | null {
-  const list = current();
+  const list = plans.get();
   if (list.length >= PLANS_SIZE) return null;
   const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   savePlans([{ id, link: getPlanLink(selection) }, ...list]);
   return id;
 }
 
-export const changePlan = (id: string, change: Partial<Pick<BattlePlan, 'name' | 'link'>>): boolean =>
-  savePlans(current().map((plan) => (plan.id === id ? { ...plan, ...change } : plan)));
+export const changePlan = (id: string, change: Partial<Pick<BattlePlan, 'name' | 'link'>>): void =>
+  savePlans(plans.get().map((plan) => (plan.id === id ? { ...plan, ...change } : plan)));
 
 /** The plan that holds exactly this, and otherwise the opened one it was changed from. Another trainer makes it a new plan. */
 export function findPlan(list: readonly BattlePlan[], selection: BuildsSelection): { plan?: BattlePlan; saved: boolean } {

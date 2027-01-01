@@ -191,6 +191,7 @@ export const LegendaryModal: React.FC<LegendaryModalProps> = ({ pokemon, entry, 
           name={pokemon.name}
           sprite={pokemon.sprite}
           types={pokemon.types}
+          starId={entry.dexId}
           note={levels && l.levels(...levels)}
           t={t}
         >

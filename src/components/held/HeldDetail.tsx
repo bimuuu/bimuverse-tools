@@ -5,6 +5,7 @@ import { OpenItemContext } from '../../utils/openItem';
 import { ItemIcon } from '../items/ItemIcon';
 import { ItemWays } from '../items/ItemWays';
 import type { WayTexts } from '../items/WayDetails';
+import { StarButton } from '../StarButton';
 import { PokemonSprite } from '../TypeBadge';
 import { MoreButton } from '../MoreButton';
 
@@ -40,7 +41,8 @@ export const HeldDetail: React.FC<HeldDetailProps> = ({ card, forms, start, text
 
   return (
     <article className="flex flex-col gap-4 text-sm text-slate-200">
-      <header className="pr-12">
+      <header className="relative min-h-24 pr-12">
+        <StarButton key={id} star={id} name={item.name} className="right-0 top-13" t={t} />
         <div className="flex items-center gap-3">
           <span className="shrink-0 rounded-xl bg-slate-950/60 p-2">
             <ItemIcon id={id} className="h-14 w-14" />

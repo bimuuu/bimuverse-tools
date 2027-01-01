@@ -7,6 +7,7 @@ import { formatBattleTermName } from '../../utils/battleTerms';
 import { OpenItemContext } from '../../utils/openItem';
 import { ItemIcon } from '../items/ItemIcon';
 import { Modal } from '../Modal';
+import { StarButton } from '../StarButton';
 import { BerryPicture } from './BerryPicture';
 import { CrossSteps } from './CrossSteps';
 
@@ -81,7 +82,8 @@ export const BerryModal: React.FC<BerryModalProps> = ({ data, berry, routes, onC
   return (
     <Modal label={berry.name} closeLabel={t.closeModal} onClose={onClose}>
       <article className="flex flex-col gap-5 text-sm text-slate-200">
-        <div className="flex gap-3 pr-12">
+        <div className="relative flex min-h-24 gap-3 pr-12">
+          <StarButton star={berry.id} name={berry.name} className="right-0 top-13" t={t} />
           <BerryPicture berry={berry} className="h-14 w-14" />
           <div className="min-w-0">
             <h2 className="text-xl font-extrabold text-white">{berry.name}</h2>
