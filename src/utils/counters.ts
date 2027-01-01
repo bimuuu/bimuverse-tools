@@ -67,7 +67,7 @@ export function getAceSlot({ team }: TrainerEntry): number {
 
 /** `form` as in getFoes. */
 export const getTrainerFoe = (trainer: TrainerEntry, slot = getAceSlot(trainer), form?: number): Foe[] =>
-  getFoes(trainer.team, trainer.team.map(() => form)).filter((f) => f.slot === slot);
+  getFoes(trainer, trainer.team.map(() => form)).filter((f) => f.slot === slot);
 
 export interface FoeSummary {
   /** Attack types that hit it super effectively, hardest first. */

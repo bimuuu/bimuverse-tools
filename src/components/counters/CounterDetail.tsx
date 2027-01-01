@@ -5,6 +5,7 @@ import type { Translations } from '../../i18n/translations';
 import type { Attack } from '../../utils/buildAdvisor';
 import type { Counter } from '../../utils/counters';
 import { BuildCard } from '../builds/BuildCard';
+import { PartnerWarning } from '../builds/PartnerWarning';
 import { HuntButton } from '../hunt/HuntButton';
 import { VERDICT_BADGES } from './counterText';
 import { PokemonWindowHeader } from '../pokemon/PokemonWindowHeader';
@@ -68,6 +69,7 @@ export const CounterDetail: React.FC<CounterDetailProps> = ({ counter, name, spr
                 <span className={`shrink-0 rounded-lg px-2 py-0.5 text-xs font-bold ${VERDICT_BADGES[verdict]}`}>{t.builds.verdicts[verdict]}</span>
               </div>
               {attack(t.builds.use, best, t.builds.nothingWorks)}
+              <PartnerWarning move={best?.id} foe={foe} t={t} />
               {attack(t.builds.foeBest, opener ?? worst, t.builds.foeNothing)}
             </li>
           ))}

@@ -1662,6 +1662,7 @@ export interface Translations {
     safeMove: (move: string, foes: string) => string;
     switchNote: string;
     sizeNote: (size: number) => string;
+    hitsPartner: string;
     othersToo: (names: string) => string;
     suggestTitle: string;
     suggestHint: string;

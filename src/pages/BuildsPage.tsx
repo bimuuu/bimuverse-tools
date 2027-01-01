@@ -72,7 +72,7 @@ const PICKER_ID = 'builds-pokemon';
 export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onChange, journey, onJourney, onOpenBreeding, onOpenTraining, onOpenUpgrade, onOpenHunt, onOpenPlans, lang, t }) => {
   const { data: trainersData, waiting, failed: noTrainer } = useTrainers([readTrainerId(selection.trainerId)?.mode]);
   const trainer = findTrainer(trainersData, selection.trainerId);
-  const foes = useMemo(() => trainer && getFoes(trainer.team, selection.foeForms), [trainer, selection.foeForms]);
+  const foes = useMemo(() => trainer && getFoes(trainer, selection.foeForms), [trainer, selection.foeForms]);
   const levelMovesOnly = useLevelMovesOnly();
   const { team, guest } = selection;
 

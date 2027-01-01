@@ -1,4 +1,5 @@
 import type { BaseStats, MoveInfo, MoveTraits, PokemonType } from '../types';
+import { isSpread, SPREAD_SHARE } from './spreadMoves';
 import { getMatchupMultiplier } from './typeEffectiveness';
 
 // Damage of one move, following the formula of the battle engine bundled with the modpack.
@@ -168,8 +169,11 @@ function getStab(type: PokemonType, { types, typesBeforeTera, ability }: Fighter
 /** Id for Z-Moves and Max Moves, whose power and type are already final. */
 export const POWERED_MOVE = 'poweredmove';
 
-/** Damage per use, or null for moves this cannot estimate (status moves, special conditions). */
-export function getDamage(id: string, move: MoveInfo, traits: MoveTraits | undefined, user: Fighter, target: Fighter): Damage | null {
+/**
+ * Damage per use, or null for moves this cannot estimate (status moves, special conditions).
+ * `crowded`: both sides have more than one out, so attacks on everyone are softer.
+ */
+export function getDamage(id: string, move: MoveInfo, traits: MoveTraits | undefined, user: Fighter, target: Fighter, crowded = false): Damage | null {
   if (move.category === 'status' || traits?.ohko) return null;
   const type =
     id === POWERED_MOVE ? move.type : id === 'ivycudgel' && MASKS[user.item] ? MASKS[user.item] : getAttackType(move, user.ability);
@@ -240,10 +244,13 @@ export function getDamage(id: string, move: MoveInfo, traits: MoveTraits | undef
   if (defStat === 'spd' && target.item === 'assaultvest') defense *= 1.5;
   if (target.item === 'eviolite' && target.canEvolve) defense *= 1.5;
 
-  const base =
+  const whole =
     Math.floor(
       Math.floor((Math.floor((2 * user.level) / 5 + 2) * Math.max(1, Math.floor(power)) * Math.floor(attack)) / Math.floor(defense)) / 50,
     ) + 2;
+
+  // Halves round down, as in the battle engine.
+  const base = crowded && isSpread(id) ? Math.ceil(whole * SPREAD_SHARE - 0.5) : whole;
 
   let modifier = effectiveness;
   modifier *= getStab(type, user);

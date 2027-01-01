@@ -5,6 +5,7 @@ import type { Translations } from '../../i18n/translations';
 import type { Counter } from '../../utils/counters';
 import { BigSprite } from '../BigSprite';
 import { TYPE_LOOKS } from '../cardLooks';
+import { PartnerWarning } from '../builds/PartnerWarning';
 import { TypeBadge } from '../TypeBadge';
 import { describeCounter, VERDICT_BADGES } from './counterText';
 
@@ -48,6 +49,7 @@ export const CounterCard: React.FC<CounterCardProps> = ({ counter, name, sprite,
         {move ? (
           <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-300">
             {t.builds.use} <strong className="text-base font-extrabold leading-tight text-white">{move.name}</strong>
+            <PartnerWarning move={counter.matchups[0].best?.id} foe={counter.matchups[0].foe} t={t} />
           </span>
         ) : (
           <span className="text-sm text-slate-300">{t.builds.nothingWorks}</span>

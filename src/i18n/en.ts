@@ -2264,6 +2264,7 @@ export const en: Translations = {
     safeMove: (move, foes) => `To be safe, use ${move}: it works on ${foes}`,
     switchNote: "A guess from types and stats, so it can turn out different",
     sizeNote: (size) => `This battle is ${size} against ${size}, but the cards compare one against one`,
+    hitsPartner: "Also hits your partner",
     othersToo: (names) => `Also favoured: ${names}`,
     suggestTitle: "Who to add",
     suggestHint: "Finds Pokémon that cover this team's gaps, out of all you can have at this level",

@@ -17,7 +17,7 @@ const details = import.meta.glob<PokemonDetails>('../public/data/pokemon/*.json'
 const TEAM = [6, 130, 65, 445, 212, 26];
 
 const plansFor = (trainer: (typeof singles)[number], normal = false) => {
-  const foes = getFoes(trainer.team, normal ? trainer.team.map(() => NORMAL_FORM) : []);
+  const foes = getFoes(trainer, normal ? trainer.team.map(() => NORMAL_FORM) : []);
   const level = Math.max(...trainer.team.map((m) => m.level));
   const team = TEAM.map((dexId) => {
     const pokemon = (spawns as unknown as SpawnEntry[]).find((s) => s.dexId === dexId)!;

@@ -2288,6 +2288,7 @@ export const th: Translations = {
     safeMove: (move, foes) => `ไม่อยากเสี่ยง ใช้ ${move} แทน ตีเข้าทั้ง ${foes}`,
     switchNote: "คาดจากธาตุและค่าพลัง อาจไม่ตรงทุกครั้ง",
     sizeNote: (size) => `คนนี้สู้แบบ ${size} ต่อ ${size} แต่การ์ดด้านล่างเทียบทีละตัว`,
+    hitsPartner: "โดนเพื่อนข้างๆ ด้วย",
     othersToo: (names) => `ตัวอื่นที่ได้เปรียบ: ${names}`,
     suggestTitle: "ตัวที่ควรเพิ่ม",
     suggestHint: "หาตัวที่อุดจุดอ่อนของทีมนี้ จากโปเกม่อนทุกตัวที่มีได้ในเลเวลนี้",

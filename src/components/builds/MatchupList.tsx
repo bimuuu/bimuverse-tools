@@ -13,6 +13,7 @@ import { OpenCountersContext } from '../../utils/openItem';
 import { FormSwitcher } from '../trainer/FormSwitcher';
 import { TypeBadge } from '../TypeBadge';
 import { Panel } from '../Panel';
+import { PartnerWarning } from './PartnerWarning';
 import { SwitchBox } from './SwitchBox';
 
 const VERDICTS: Verdict[] = ['good', 'even', 'avoid'];
@@ -208,6 +209,7 @@ export const MatchupList: React.FC<MatchupListProps> = ({
                   ) : (
                     <p>{t.builds.nothingWorks}</p>
                   )}
+                  <PartnerWarning move={usable?.id} foe={foe} t={t} />
                 </div>
               </div>
 

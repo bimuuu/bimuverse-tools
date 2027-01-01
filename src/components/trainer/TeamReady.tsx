@@ -12,6 +12,7 @@ import type { TeamMember } from '../../utils/team';
 import { assignFoes } from '../../utils/teamAdvisor';
 import { getTopLevel } from '../../utils/trainers';
 import { BigSprite } from '../BigSprite';
+import { PartnerWarning } from '../builds/PartnerWarning';
 import { VERDICT_BADGES } from '../counters/counterText';
 import { LoadError } from '../LoadError';
 import { MoveChoice } from '../MoveChoice';
@@ -33,7 +34,7 @@ export const TeamReady: React.FC<TeamReadyProps> = ({ trainer, team, spawns, t }
   const builds = useBuilds();
   const levelMovesOnly = useLevelMovesOnly();
   const level = Math.min(100, getTopLevel(trainer));
-  const foes = useMemo(() => getFoes(trainer.team), [trainer]);
+  const foes = useMemo(() => getFoes(trainer), [trainer]);
 
   const answers = useMemo(() => {
     if (!battle.data || !builds.data) return null;
@@ -109,6 +110,7 @@ export const TeamReady: React.FC<TeamReadyProps> = ({ trainer, team, spawns, t }
                         <span className="mt-0.5 block break-words text-[13px] leading-tight text-slate-200">
                           {t.builds.use} <strong className="font-bold text-teal-200">{battle.data!.moves[best.id].name}</strong>
                         </span>
+                        <PartnerWarning move={best.id} foe={foe} t={t} />
                         <span className={`mt-1 inline-block rounded-md px-1.5 py-0.5 text-xs font-bold ${VERDICT_BADGES[verdict]}`}>{t.builds.verdicts[verdict]}</span>
                       </span>
                     </>

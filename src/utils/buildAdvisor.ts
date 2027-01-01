@@ -16,6 +16,7 @@ import type {
 } from '../types';
 import { applyForm, type Foe } from './battleForms';
 import { getActualStats, getAttackType, getDamage, NATURES, POWERED_MOVE, typeBoostItem, type Damage, type Fighter } from './damage';
+import { hitsPartner } from './spreadMoves';
 import { ALL_TYPES, getMatchupMultiplier } from './typeEffectiveness';
 
 export interface MoveOrigin {
@@ -501,10 +502,10 @@ function getOpeners({ mon, form }: Foe, { battle }: BuildInput): { attacks: Cand
   return { attacks, turns: form?.maxMoves ? DYNAMAX_TURNS : 1 };
 }
 
-function strongest(attacks: Candidate[], user: Fighter, target: Fighter) {
+function strongest(attacks: Candidate[], user: Fighter, target: Fighter, crowded?: boolean) {
   let best: { id: string; name?: string; damage: Damage; value: number } | null = null;
   for (const { id, name, info, traits } of attacks) {
-    const damage = getDamage(name ? POWERED_MOVE : id, info, traits, user, target);
+    const damage = getDamage(name ? POWERED_MOVE : id, info, traits, user, target, crowded);
     if (!damage) continue;
     const value = perTurn(damage, info, traits);
     if (!best || value > best.value) best = { id, name, damage, value };
@@ -518,7 +519,7 @@ export function getAttackValues(build: Build, foe: Foe, input: BuildInput): Map<
   const values = new Map<string, number>();
   if (!target) return values;
   for (const attack of toAttacks(build.moves.map((m) => m.id), input)) {
-    const hit = strongest([attack], toFighter(build, input), target);
+    const hit = strongest([attack], toFighter(build, input), target, foe.crowded);
     if (hit) values.set(attack.id, hit.value);
   }
   return values;
@@ -532,6 +533,14 @@ function turnsToWin(value: number, first?: { value: number; turns: number }): nu
   return value <= 0 ? NEVER : (first?.turns ?? 0) + Math.ceil(left / value);
 }
 
+/** The strongest attack, but one that spares the partner if it wins just as fast. */
+function pickAttack(attacks: Candidate[], user: Fighter, target: Fighter, foe: Foe) {
+  const best = strongest(attacks, user, target, foe.crowded);
+  if (!best || !hitsPartner(best.id, foe)) return best;
+  const spares = strongest(attacks.filter((a) => !hitsPartner(a.id, foe)), user, target, foe.crowded);
+  return spares && turnsToWin(spares.value) <= turnsToWin(best.value) ? spares : best;
+}
+
 export function getMatchups(build: Build, team: Foe[], input: BuildInput): Matchup[] {
   const me = toFighter(build, input);
   const hurt = input.balloonPops && me.item === 'airballoon' ? { ...me, item: '' } : me;
@@ -539,15 +548,15 @@ export function getMatchups(build: Build, team: Foe[], input: BuildInput): Match
   return team.flatMap((foe) => {
     const target = toFoeFighter(foe, input.builds);
     if (!target) return [];
-    const best = strongest(myAttacks, me, target);
+    const best = pickAttack(myAttacks, me, target, foe);
     // Its Dynamax wears off, so a longer fight goes on against its usual HP.
-    const later = target.dynamax ? strongest(myAttacks, me, toFoeFighter({ ...foe, form: undefined }, input.builds)!) : null;
+    const later = target.dynamax ? pickAttack(myAttacks, me, toFoeFighter({ ...foe, form: undefined }, input.builds)!, foe) : null;
     const mineIn = (get: (attack: { damage: Damage; value: number }) => number) =>
       target.dynamax
         ? turnsToWin(later ? get(later) : 0, { value: best ? get(best) : 0, turns: DYNAMAX_TURNS })
         : turnsToWin(best ? get(best) : 0);
 
-    const worst = strongest(toAttacks(foe.mon.moves.map(norm), input), target, hurt);
+    const worst = strongest(toAttacks(foe.mon.moves.map(norm), input), target, hurt, foe.crowded);
     const powered = getOpeners(foe, input);
     const candidate = powered && strongest(powered.attacks, target, hurt);
     // Attacks turn into Max Moves whether that helps or not, but a Z-Move is a choice.
@@ -582,10 +591,16 @@ export function getMatchups(build: Build, team: Foe[], input: BuildInput): Match
   });
 }
 
+/** How much an attack is worth in a set if it also hurts the partner. Ours. */
+const PARTNER_COST = 0.7;
+
 export function tailorBuild(build: Build, team: Foe[], input: BuildInput): Build {
   const { battle, builds, form, details, level, levelMovesOnly } = input;
   const me = toFighter(build, input);
-  const foes = team.flatMap((f) => toFoeFighter(f, builds) ?? []);
+  const foes = team.flatMap((foe) => {
+    const fighter = toFoeFighter(foe, builds);
+    return fighter ? [{ foe, fighter }] : [];
+  });
   if (!foes.length) return build;
   const learnable = getLearnableMoves(details.learnsets[form.learnset], level, levelMovesOnly);
   const current = build.moves.map((m) => m.id);
@@ -595,9 +610,9 @@ export function tailorBuild(build: Build, team: Foe[], input: BuildInput): Build
     const info = battle.moves[id];
     const t = builds.traits[id];
     if (!info || info.category === 'status' || t?.faints || t?.delayed || (t?.situational && !own.has(id))) continue;
-    values.set(id, foes.map((foe) => {
-      const damage = getDamage(id, info, t, me, foe);
-      return damage ? Math.min(100, perTurn(damage, info, t)) * (COSTLY.has(id) ? 0.4 : t?.selfDrop || t?.recoil ? 0.92 : 1) : 0;
+    values.set(id, foes.map(({ foe, fighter }) => {
+      const damage = getDamage(id, info, t, me, fighter, foe.crowded);
+      return damage ? Math.min(100, perTurn(damage, info, t)) * (hitsPartner(id, foe) ? PARTNER_COST : 1) * (COSTLY.has(id) ? 0.4 : t?.selfDrop || t?.recoil ? 0.92 : 1) : 0;
     }));
   }
   const total = (ids: string[]) => foes.reduce((sum, _, i) => sum + Math.max(0, ...ids.map((id) => values.get(id)?.[i] ?? 0)), 0);

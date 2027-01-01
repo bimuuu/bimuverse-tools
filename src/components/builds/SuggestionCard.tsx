@@ -8,6 +8,7 @@ import type { Suggestion } from '../../utils/teamAdvisor';
 import { BigSprite } from '../BigSprite';
 import { TYPE_LOOKS } from '../cardLooks';
 import { VERDICT_BADGES } from '../counters/counterText';
+import { PartnerWarning } from './PartnerWarning';
 import { HuntButton } from '../hunt/HuntButton';
 import { TypeBadge } from '../TypeBadge';
 import { TypeRow } from '../TypeRow';
@@ -71,7 +72,10 @@ export const SuggestionCard: React.FC<SuggestionCardProps> = ({ suggestion, name
                   {gaps.slice(0, MAX_GAPS).map((m) => (
                     <li key={m.foe.slot} className="flex items-start gap-2 text-sm leading-snug text-slate-200">
                       <Swords aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
-                      <span className="min-w-0">{b.beatsWith(m.foe.mon.species, m.best && battle.moves[m.best.id].name)}</span>
+                      <span className="min-w-0">
+                        {b.beatsWith(m.foe.mon.species, m.best && battle.moves[m.best.id].name)}
+                        <PartnerWarning move={m.best?.id} foe={m.foe} t={t} />
+                      </span>
                     </li>
                   ))}
                 </ul>
