@@ -440,7 +440,7 @@ export function toFighter(build: Build, input: BuildInput): Fighter {
 
 const toStats = ([hp, atk, def, spa, spd, spe]: number[]): BaseStats => ({ hp, atk, def, spa, spd, spe });
 
-function toFoeFighter({ mon: base, form }: Foe, builds: BuildsData): Fighter | null {
+export function toFoeFighter({ mon: base, form }: Foe, builds: BuildsData): Fighter | null {
   const mon = applyForm(base, form);
   if (!mon.baseStats) return null;
   // Aegislash attacks in its Blade Forme.
@@ -510,6 +510,18 @@ function strongest(attacks: Candidate[], user: Fighter, target: Fighter) {
     if (!best || value > best.value) best = { id, name, damage, value };
   }
   return best;
+}
+
+/** Damage per turn of each of the build's attacks against a foe, in percent of its HP. */
+export function getAttackValues(build: Build, foe: Foe, input: BuildInput): Map<string, number> {
+  const target = toFoeFighter(foe, input.builds);
+  const values = new Map<string, number>();
+  if (!target) return values;
+  for (const attack of toAttacks(build.moves.map((m) => m.id), input)) {
+    const hit = strongest([attack], toFighter(build, input), target);
+    if (hit) values.set(attack.id, hit.value);
+  }
+  return values;
 }
 
 const NEVER = 99;

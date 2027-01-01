@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React, { useContext, useMemo, useRef, useState } from 'react';
 import { Gauge, Shield, ShieldCheck, Swords, type LucideIcon } from 'lucide-react';
 import type { BattleData } from '../../types';
 import { BigSprite } from '../BigSprite';
@@ -8,15 +8,19 @@ import type { Translations } from '../../i18n/translations';
 import type { Attack, Matchup, Verdict } from '../../utils/buildAdvisor';
 import { applyForm, formatBoosts, getStatDelta, NORMAL_FORM, type Foe } from '../../utils/battleForms';
 import { formatBattleTermName } from '../../utils/battleTerms';
+import { getSwitchPlan, type Ally } from '../../utils/switchIns';
 import { OpenCountersContext } from '../../utils/openItem';
 import { FormSwitcher } from '../trainer/FormSwitcher';
 import { TypeBadge } from '../TypeBadge';
 import { Panel } from '../Panel';
+import { SwitchBox } from './SwitchBox';
 
 const VERDICTS: Verdict[] = ['good', 'even', 'avoid'];
 
 /** The team member to send against a foe. */
 export interface Sender {
+  /** Position in the team. */
+  member: number;
   name: string;
   sprite: string;
   /** Other members that also do well. */
@@ -27,6 +31,8 @@ interface MatchupListProps {
   matchups: Matchup[];
   /** One per matchup when the list is about a whole team. */
   senders?: Sender[];
+  /** Whoever can fight; left out where the foe sends out more than one at a time. */
+  team?: Ally[];
   trainerId: string;
   trainerName: string;
   /** The whole opposing team in the chosen forms. */
@@ -64,6 +70,7 @@ const Fact: React.FC<{ icon: LucideIcon; color: string; title: string; children?
 export const MatchupList: React.FC<MatchupListProps> = ({
   matchups,
   senders,
+  team,
   trainerId,
   trainerName,
   foes,
@@ -72,6 +79,18 @@ export const MatchupList: React.FC<MatchupListProps> = ({
   t,
 }) => {
   const openCounters = useContext(OpenCountersContext);
+  const plans = useMemo(
+    () => team && matchups.map((m, idx) => getSwitchPlan(team, senders?.[idx].member ?? 0, m.foe, foes)),
+    [team, matchups, senders, foes],
+  );
+  const list = useRef<HTMLUListElement>(null);
+  const [opened, setOpened] = useState<number[]>([]);
+  /** Height of a card before any box opened, so that the other rows keep theirs. */
+  const [rowHeight, setRowHeight] = useState(0);
+  const toggle = (slot: number) => {
+    if (!opened.length) setRowHeight((list.current?.firstElementChild as HTMLElement | null)?.offsetHeight ?? 0);
+    setOpened((now) => (now.includes(slot) ? now.filter((s) => s !== slot) : [...now, slot]));
+  };
   const unhandled = senders ? matchups.filter((m) => m.verdict === 'avoid').map((m) => m.foe.mon.species) : [];
 
   const formIndex = ({ mon, form }: Foe) => (form ? mon.forms!.indexOf(form) : NORMAL_FORM);
@@ -132,7 +151,11 @@ export const MatchupList: React.FC<MatchupListProps> = ({
           ))}
         </div>
       )}
-      <ul className="grid grid-cols-1 gap-3 md:auto-rows-fr md:grid-cols-2 md:gap-4 xl:grid-cols-3">
+      <ul
+        ref={list}
+        style={{ '--row': `${rowHeight}px` } as React.CSSProperties}
+        className={`grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-3 ${opened.length ? 'md:auto-rows-[minmax(var(--row),auto)]' : 'md:auto-rows-fr'}`}
+      >
         {matchups.map(({ foe, verdict, faster, best, worst, opener }, idx) => {
           const { form } = foe;
           const mon = applyForm(foe.mon, form);
@@ -142,6 +165,7 @@ export const MatchupList: React.FC<MatchupListProps> = ({
           const threat = worst && worst.damage.max > 0 ? worst : null;
           const first = opener && opener.damage.max > 0 ? opener : null;
           const sender = senders?.[idx];
+          const plan = plans?.[idx];
           return (
             <li key={foe.slot} className={`flex flex-col overflow-hidden rounded-2xl border-2 bg-slate-900 shadow-lg ${look.frame}`}>
               <div className={`relative flex items-center gap-3 overflow-hidden bg-gradient-to-r p-3 ${look.band}`}>
@@ -212,6 +236,19 @@ export const MatchupList: React.FC<MatchupListProps> = ({
                       selected={formIndex(foe)}
                       onSelect={(next) => setForms((f) => (f.slot === foe.slot ? next : formIndex(f)))}
                       owner={mon.species}
+                      t={t}
+                    />
+                  )}
+                  {plan && (
+                    <SwitchBox
+                      plan={plan}
+                      foeName={mon.species}
+                      member={sender?.member ?? 0}
+                      team={team!}
+                      move={usable?.id ?? null}
+                      open={opened.includes(foe.slot)}
+                      onToggle={() => toggle(foe.slot)}
+                      battle={battle}
                       t={t}
                     />
                   )}

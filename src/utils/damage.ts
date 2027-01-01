@@ -74,7 +74,7 @@ const MASKS: Record<string, PokemonType> = { hearthflamemask: 'fire', wellspring
 export const typeBoostItem = (type: PokemonType) => Object.keys(TYPE_ITEMS).find((id) => TYPE_ITEMS[id] === type)!;
 
 /** Moves of a type that do nothing to this ability. */
-const ABSORBS: Record<string, PokemonType> = {
+export const ABSORBS: Record<string, PokemonType> = {
   levitate: 'ground', eartheater: 'ground', flashfire: 'fire', wellbakedbody: 'fire', waterabsorb: 'water', stormdrain: 'water',
   dryskin: 'water', voltabsorb: 'electric', lightningrod: 'electric', motordrive: 'electric', sapsipper: 'grass',
 };

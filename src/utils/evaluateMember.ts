@@ -1,6 +1,6 @@
 import type { BattleData, BuildsData, PokemonDetailForm, PokemonDetails, SpawnEntry, SpecialForm } from '../types';
 import type { Foe } from './battleForms';
-import { toSetId } from './buildAdvisor';
+import { toSetId, type BuildInput } from './buildAdvisor';
 import { getSpecialForms, getTransforms } from './specialForms';
 import type { BuildsSelection, TeamMember } from './team';
 import { getOptions, type BuildOption } from './teamAdvisor';
@@ -16,6 +16,8 @@ export interface Evaluated {
   transform?: SpecialForm;
   /** What it fights as: the variant, or the variant with the transformation applied. */
   form: PokemonDetailForm;
+  /** What the sets were worked out from. */
+  input: BuildInput;
   options: BuildOption[];
   chosen: BuildOption | undefined;
 }
@@ -54,7 +56,8 @@ export function evaluateMember(member: TeamMember, pokemon: SpawnEntry, details:
         sprite: transform.sprite ?? variant.sprite,
       }
     : variant;
-  const options = getOptions({ id: toSetId(pokemon.name, form.label), form, details, special, transform, level, levelMovesOnly, balloonPops, battle, builds }, foes);
+  const input: BuildInput = { id: toSetId(pokemon.name, form.label), form, details, special, transform, level, levelMovesOnly, balloonPops, battle, builds };
+  const options = getOptions(input, foes);
   const chosen = options.find((o) => o.index === member.set) ?? options[0];
-  return { member, pokemon, details, variant, transform, form, options, chosen };
+  return { member, pokemon, details, variant, transform, form, input, options, chosen };
 }

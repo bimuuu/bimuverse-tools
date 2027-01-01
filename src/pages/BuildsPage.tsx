@@ -27,6 +27,7 @@ import { hasLegendaryGuide } from '../utils/legendary';
 import type { UpgradeChoice, UpgradeSource } from '../utils/upgrade';
 import { getSetGoals } from '../utils/breeding';
 import { getBaseStatTotal } from '../utils/statSummary';
+import { isSingleBattle, type Ally } from '../utils/switchIns';
 import type { HuntWish } from '../utils/hunt';
 import { useLevelCap, useNextTrainer } from '../utils/nextTrainer';
 import { useOrigin } from '../utils/pageHistory';
@@ -147,6 +148,14 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
   const spriteOf = (m: TeamMember) =>
     getTransforms(getSpecialForms(m.dexId)).find((f) => f.label === m.form)?.sprite ??
     details.found.get(m.dexId)?.forms.find((f) => f.label === m.form)?.sprite ?? byDex.get(m.dexId)?.sprite ?? '';
+  const sending = useMemo(
+    () => (trainer && fielded?.length ? sendList(fielded.map((f) => ({ name: nameOf(f.member), sprite: spriteOf(f.member), matchups: f.matchups }))) : null),
+    [trainer, fielded, byDex],
+  );
+  const allies = useMemo(
+    () => (trainer && isSingleBattle(trainer) ? fielded?.map((f): Ally => ({ name: nameOf(f.member), matchups: f.matchups, build: f.build, input: f.input })) : undefined),
+    [trainer, fielded, byDex],
+  );
 
   const slotOf = (m: TeamMember) => ({ name: nameOf(m), sprite: spriteOf(m), type: byDex.get(m.dexId)?.types[0] });
   const dropNewcomer = () => {
@@ -385,7 +394,8 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
                 trainer ? (
                   <MatchupList
                     key={trainer.id}
-                    {...sendList(fielded.map((f) => ({ name: nameOf(f.member), sprite: spriteOf(f.member), matchups: f.matchups })))}
+                    {...sending!}
+                    team={allies}
                     trainerId={trainer.id}
                     trainerName={trainer.name}
                     foes={foes!}
@@ -436,6 +446,7 @@ function sendList(team: { name: string; sprite: string; matchups: Matchup[] }[])
   return {
     matchups: assigned.map((a) => a.matchup),
     senders: assigned.map((a) => ({
+      member: a.member,
       name: team[a.member].name,
       sprite: team[a.member].sprite,
       others: a.others.map((i) => team[i].name),
@@ -479,6 +490,10 @@ const BuildResult: React.FC<BuildResultProps> = ({
   t,
 }) => {
   const { pokemon, details, variant, transform, form, options, chosen: current } = evaluated;
+  const self = useMemo(
+    () => (trainer && current && isSingleBattle(trainer) ? [{ name: pokemon.name, matchups: current.matchups, build: current.build, input: evaluated.input }] : undefined),
+    [trainer, current, pokemon.name, evaluated.input],
+  );
   const special = getSpecialForms(pokemon.dexId);
   const transformFrom = transform?.base?.baseStats ?? variant.baseStats;
   const look = TYPE_LOOKS[form.types[0] ?? 'normal'];
@@ -596,6 +611,7 @@ const BuildResult: React.FC<BuildResultProps> = ({
         <MatchupList
           key={trainer.id}
           matchups={current.matchups}
+          team={self}
           trainerId={trainer.id}
           trainerName={trainer.name}
           foes={foes}

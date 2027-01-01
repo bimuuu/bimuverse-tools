@@ -1650,6 +1650,16 @@ export interface Translations {
     teamMatchups: (name: string) => string;
     unhandled: (names: string) => string;
     send: string;
+    ifSwitch: string;
+    ifFaints: string;
+    moveFails: (move: string) => string;
+    moveWeak: (move: string) => string;
+    changeTo: (name: string, move: string | null) => string;
+    noAnswer: (move: string | null) => string;
+    badMatch: (move: string | null) => string;
+    stayWith: (move: string) => string;
+    safeMove: (move: string, foes: string) => string;
+    switchNote: string;
     othersToo: (names: string) => string;
     suggestTitle: string;
     suggestHint: string;
