@@ -13,6 +13,7 @@ const full: Backup = {
   steps: ['pick', 'balls'],
   basket: [['cobblemon:poke_ball', 20]],
   caught: [1, 2, 3, 25, 133, 1025],
+  shinies: [25, 129],
   team: [{ dexId: 445 }, { dexId: 38, form: 'Alola', set: 2 }],
   journey: { region: 'johto', mode: 'hell-mode', beaten: { kanto: 13, johto: 4 } },
   hunt: { list: [{ dexId: 25 }, { dexId: 38, form: 'Alola' }], got: ['25'], skip: ['minecraft:plains', 'minecraft:cherry_grove'] },
@@ -36,7 +37,7 @@ test.each([
   ['the text from before there were links', `BIMUVERSE1.${KEPT}.`],
 ])('a backup made earlier still opens: %s', async (_, text) => {
   // From before there was a Pokédex.
-  expect(await parseBackup(text)).toEqual({ ...full, caught: [] });
+  expect(await parseBackup(text)).toEqual({ ...full, caught: [], shinies: [] });
 });
 
 test('a link is found in a message, also with its lines broken', async () => {
@@ -96,6 +97,7 @@ test('adding keeps what is on both devices', () => {
     steps: ['train'],
     basket: [['cobblemon:poke_ball', 5], ['cobblemon:revive', 1]],
     caught: [3, 4],
+    shinies: [4, 25],
     team: [{ dexId: 149 }],
     journey: { region: 'sinnoh', mode: 'default', beaten: { kanto: 2 } },
     hunt: { list: [{ dexId: 7 }], got: ['7'], skip: [] },
@@ -110,6 +112,7 @@ test('adding keeps what is on both devices', () => {
   expect(joined.steps).toEqual(['pick', 'balls', 'train']);
   expect(joined.basket).toEqual([['cobblemon:poke_ball', 20], ['cobblemon:revive', 1]]);
   expect(joined.caught).toEqual([1, 2, 3, 4, 25, 133, 1025]);
+  expect(joined.shinies).toEqual([4, 25, 129]);
   expect(joined.journey).toEqual(full.journey);
   expect(joined.hunt.list.map(({ dexId }) => dexId)).toEqual([25, 38, 7]);
   expect(joined.hunt.got).toEqual(['25', '7']);

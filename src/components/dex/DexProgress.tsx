@@ -7,6 +7,8 @@ import { Panel } from '../Panel';
 interface DexProgressProps {
   /** Caught and all, of every generation in order. */
   gens: { got: number; all: number }[];
+  /** A shiny collection shows what is there, not how much of all: hardly anyone completes it. */
+  shiny: boolean;
   value: Generation | '';
   /** An empty value shows every region. */
   onChange: (value: Generation | '') => void;
@@ -20,17 +22,17 @@ const Bar: React.FC<{ share: number; className: string }> = ({ share, className 
 );
 
 /** How far the player is, in all and per region. A region is also the filter for its Pokémon. */
-export const DexProgress: React.FC<DexProgressProps> = ({ gens, value, onChange, t }) => {
+export const DexProgress: React.FC<DexProgressProps> = ({ gens, shiny, value, onChange, t }) => {
   const got = gens.reduce((sum, g) => sum + g.got, 0);
   const all = gens.reduce((sum, g) => sum + g.all, 0);
   return (
     <Panel raised>
       <p role="status" className="flex flex-wrap items-baseline gap-x-2 text-base font-bold text-slate-200">
         <span className="text-4xl font-extrabold tabular-nums text-white">{got.toLocaleString('en-US')}</span>
-        {t.dex.ofAll(all)}
-        <span className="ml-auto text-xl font-extrabold tabular-nums text-emerald-300">{got && got < all ? Math.min(99, Math.max(1, Math.round((got / all) * 100))) : got ? 100 : 0}%</span>
+        {shiny ? t.dex.shinies : t.dex.ofAll(all)}
+        {!shiny && <span className="ml-auto text-xl font-extrabold tabular-nums text-emerald-300">{got && got < all ? Math.min(99, Math.max(1, Math.round((got / all) * 100))) : got ? 100 : 0}%</span>}
       </p>
-      <Bar share={got / all} className="mt-2 h-3" />
+      {!shiny && <Bar share={got / all} className="mt-2 h-3" />}
       <div role="group" aria-label={t.dex.regions} className="mt-4 grid grid-cols-3 gap-1.5 lg:grid-cols-9">
         {gens.map((g, i) => {
           const id = String(i + 1) as Generation;
@@ -45,9 +47,9 @@ export const DexProgress: React.FC<DexProgressProps> = ({ gens, value, onChange,
             >
               <span className="block text-sm font-bold leading-tight">{GEN_REGIONS[i]}</span>
               <span className={`block text-xs font-semibold tabular-nums ${on ? '' : 'text-slate-300'}`}>
-                {g.got}/{g.all}
+                {shiny ? g.got : `${g.got}/${g.all}`}
               </span>
-              <Bar share={g.got / g.all} className="mt-1 h-1.5" />
+              {!shiny && <Bar share={g.got / g.all} className="mt-1 h-1.5" />}
             </button>
           );
         })}

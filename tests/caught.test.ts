@@ -3,7 +3,7 @@ import evolution from '../public/data/evolution.json';
 import spawns from '../src/data/spawns.json';
 import type { EvolutionStep } from '../src/types';
 import { emptyBackup, getBackupLink } from '../src/utils/backup';
-import { decodeCaught, DEX_SIZE, encodeCaught, GEN_REGIONS, getEvolvable, getLine, needsHunt, readCaught, setCaught } from '../src/utils/caught';
+import { decodeCaught, DEX_SIZE, encodeCaught, GEN_REGIONS, getEvolvable, getLine, needsHunt, readCaught, readShinies, saveCaught, setCaught, setShinies } from '../src/utils/caught';
 import { Browser } from './browser';
 
 const steps = evolution.steps as unknown as EvolutionStep[];
@@ -22,7 +22,7 @@ test.each([undefined, 7, 'zz', ''])('anything else is an empty list: %s', (text)
 test('a full Pokédex fits in a chat message', async () => {
   const nothing = emptyBackup({ team: [], hunt: { list: [], got: [], skip: [] }, journey: { region: 'kanto', mode: 'default', beaten: {} } });
   const half = all.filter((id) => (id * 7919) % 13 < 6);
-  for (const caught of [all, half]) expect((await new Browser().open().run(() => getBackupLink({ ...nothing, caught }))).length).toBeLessThan(700);
+  for (const caught of [all, half]) expect((await new Browser().open().run(() => getBackupLink({ ...nothing, caught, shinies: half }))).length).toBeLessThan(700);
 });
 
 test('only what changed is told, so that undoing leaves the earlier ticks', () => {
@@ -33,6 +33,17 @@ test('only what changed is told, so that undoing leaves the earlier ticks', () =
     expect(readCaught()).toEqual([1, 2, 3, 5]);
     setCaught(added, false);
     expect(readCaught()).toEqual([1, 5]);
+  });
+});
+
+test('shinies are kept apart from the rest', () => {
+  new Browser().open().run(() => {
+    saveCaught([]);
+    setCaught([1, 2], true);
+    expect(setShinies([2, 3], true)).toEqual([2, 3]);
+    expect([readCaught(), readShinies()]).toEqual([[1, 2], [2, 3]]);
+    setCaught([2], false);
+    expect(readShinies()).toEqual([2, 3]);
   });
 });
 

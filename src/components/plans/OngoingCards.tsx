@@ -3,7 +3,7 @@ import { ArrowRight, type LucideIcon } from 'lucide-react';
 import type { PageTab } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { useBasket } from '../../utils/basket';
-import { DEX_SIZE, useCaught } from '../../utils/caught';
+import { DEX_SIZE, useCaught, useShinies } from '../../utils/caught';
 import { HUNT_SIZE, wishKey, type HuntSelection } from '../../utils/hunt';
 import type { JourneySelection } from '../../utils/journey';
 import { getMenuPage } from '../../utils/menu';
@@ -38,6 +38,7 @@ export const OngoingCards: React.FC<OngoingCardsProps> = ({ journey, hunt, team,
   const r = t.resume;
   const basket = useBasket();
   const caught = useCaught().length;
+  const shinies = useShinies().length;
   const stops = useJourney().data?.regions;
   const resume = getResume(journey, readSteps());
   const finished = !resume && Object.values(journey.beaten).some(Boolean);
@@ -91,7 +92,7 @@ export const OngoingCards: React.FC<OngoingCardsProps> = ({ journey, hunt, team,
         {...look('dex')}
         label={t.navDex}
         title={caught ? p.dexCount(caught) : p.noDex}
-        text={caught ? (caught < DEX_SIZE ? p.dexLeft(DEX_SIZE - caught) : t.dex.complete) : p.noDexHint}
+        text={!caught ? p.noDexHint : shinies ? `${t.dex.sets.shiny} ${shinies}` : caught < DEX_SIZE ? p.dexLeft(DEX_SIZE - caught) : t.dex.complete}
         idle={!caught}
         onClick={onOpenDex}
       />

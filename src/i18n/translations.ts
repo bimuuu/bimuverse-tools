@@ -1387,6 +1387,11 @@ export interface Translations {
     count: string;
     /** After the number of those caught. */
     ofAll: (all: number) => string;
+    /** After the number of shinies. */
+    shinies: string;
+    noneShiny: string;
+    set: string;
+    sets: Record<"normal" | "shiny", string>;
     regions: string;
     show: string;
     views: Record<"all" | "missing" | "evolve" | "caught", string>;

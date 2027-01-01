@@ -21,7 +21,7 @@ const TEXT = 'block w-full resize-none rounded-xl border border-slate-600 bg-sla
 const BUTTON = 'flex min-h-14 w-full items-center gap-3 rounded-xl px-4 py-2.5 text-left cursor-pointer';
 
 /** What a backup holds, one box for each kind there is some of. */
-const Contents: React.FC<{ backup: Backup; t: Translations }> = ({ backup: { plans, stars, team, journey, steps, hunt, basket, caught }, t }) => {
+const Contents: React.FC<{ backup: Backup; t: Translations }> = ({ backup: { plans, stars, team, journey, steps, hunt, basket, caught, shinies }, t }) => {
   const rows: [string, number][] = [
     [t.plans.battles, plans.length],
     [t.backup.team, team.length],
@@ -30,6 +30,7 @@ const Contents: React.FC<{ backup: Backup; t: Translations }> = ({ backup: { pla
     [t.backup.beaten, countBeatenTrainers(journey)],
     [t.navStart, steps.length],
     [t.dex.count, caught.length],
+    [t.dex.sets.shiny, shinies.length],
     [t.navHunt, hunt.list.length],
     [t.basket.title, basket.length],
   ];

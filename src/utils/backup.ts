@@ -1,5 +1,5 @@
 import { parseBasket, readBasket, saveBasket, type Basket } from './basket';
-import { decodeCaught, encodeCaught, joinCaught, readCaught, saveCaught } from './caught';
+import { decodeCaught, encodeCaught, joinCaught, readCaught, readShinies, saveCaught, saveShinies } from './caught';
 import { joinHunts, parseHunt, writeHunt, type HuntSelection } from './hunt';
 import { parseJourney, type JourneySelection } from './journey';
 import { newPlanId, parsePlans, PLANS_SIZE, readPlans, savePlans, type BattlePlan } from './plans';
@@ -21,9 +21,11 @@ export interface Backup extends AppProgress {
   basket: Basket;
   /** Numbers of the Pokémon ticked in the Pokédex. */
   caught: readonly number[];
+  /** Those the player has as a shiny. */
+  shinies: readonly number[];
 }
 
-export const readBackup = (app: AppProgress): Backup => ({ ...app, plans: readPlans(), stars: readStars(), steps: readSteps(), basket: readBasket(), caught: readCaught() });
+export const readBackup = (app: AppProgress): Backup => ({ ...app, plans: readPlans(), stars: readStars(), steps: readSteps(), basket: readBasket(), caught: readCaught(), shinies: readShinies() });
 
 /** Nothing but the mode, which is a setting. */
 export const emptyBackup = ({ journey }: AppProgress): Backup => ({
@@ -33,23 +35,25 @@ export const emptyBackup = ({ journey }: AppProgress): Backup => ({
   steps: [],
   basket: [],
   caught: [],
+  shinies: [],
   hunt: { list: [], got: [], skip: [] },
   journey: { region: 'kanto', mode: journey.mode, beaten: {} },
 });
 
 /** Leaves what the app holds to the app. */
-export function saveBackup({ plans, stars, steps, basket, caught }: Backup): void {
+export function saveBackup({ plans, stars, steps, basket, caught, shinies }: Backup): void {
   savePlans(plans);
   saveStars(stars);
   saveSteps(steps);
   saveBasket(basket);
   saveCaught(caught);
+  saveShinies(shinies);
 }
 
 export const countBeatenTrainers = ({ beaten }: JourneySelection) => Object.values(beaten).reduce((sum, n) => sum + n, 0);
 
-export const isEmptyBackup = ({ plans, stars, team, journey, steps, hunt, basket, caught }: Backup): boolean =>
-  ![plans, stars, team, steps, hunt.list, basket, caught].some((list) => list.length) && !countBeatenTrainers(journey);
+export const isEmptyBackup = ({ plans, stars, team, journey, steps, hunt, basket, caught, shinies }: Backup): boolean =>
+  ![plans, stars, team, steps, hunt.list, basket, caught, shinies].some((list) => list.length) && !countBeatenTrainers(journey);
 
 /** Keeps all that is `here` and adds what is `there`. Also how many did not fit. */
 export function joinBackups(here: Backup, there: Backup): { joined: Backup; left: number } {
@@ -80,6 +84,7 @@ export function joinBackups(here: Backup, there: Backup): { joined: Backup; left
       hunt,
       basket: [...counts],
       caught: joinCaught(here.caught, there.caught),
+      shinies: joinCaught(here.shinies, there.shinies),
     },
     left: Math.max(0, plans.length - PLANS_SIZE) + Math.max(0, stars.length - STARS_SIZE) + (wishes - hunt.list.length),
   };
@@ -96,10 +101,10 @@ const LONGEST = 100_000;
 const pipe = (bytes: BlobPart, stream: CompressionStream | DecompressionStream) => new Response(new Blob([bytes]).stream().pipeThrough(stream));
 
 /** The data is behind a "#", which browsers do not send to the server. */
-export async function getBackupLink({ team, hunt, caught, ...rest }: Backup): Promise<string> {
+export async function getBackupLink({ team, hunt, caught, shinies, ...rest }: Backup): Promise<string> {
   const params = new URLSearchParams();
   writeHunt(params, hunt);
-  const json = JSON.stringify({ ...rest, team: encodeTeam(team), hunt: params.toString(), caught: encodeCaught(caught) });
+  const json = JSON.stringify({ ...rest, team: encodeTeam(team), hunt: params.toString(), caught: encodeCaught(caught), shinies: encodeCaught(shinies) });
   const bytes = new Uint8Array(await pipe(json, new CompressionStream('deflate')).arrayBuffer());
   const text = btoa(Array.from(bytes, (b) => String.fromCharCode(b)).join(''))
     .replace(/\+/g, '-')
@@ -125,6 +130,7 @@ export async function parseBackup(text: string): Promise<Backup | 'none' | 'cut'
       steps: parseSteps(saved.steps),
       basket: parseBasket(saved.basket),
       caught: decodeCaught(saved.caught),
+      shinies: decodeCaught(saved.shinies),
       journey: parseJourney(saved.journey),
       team: decodeTeam(String(saved.team ?? '')),
       hunt: parseHunt(new URLSearchParams(String(saved.hunt ?? ''))),

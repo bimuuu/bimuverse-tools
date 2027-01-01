@@ -8,21 +8,29 @@ export const GEN_REGIONS = ['Kanto', 'Johto', 'Hoenn', 'Sinnoh', 'Unova', 'Kalos
 
 const isDexId = (x: unknown): x is number => Number.isInteger(x) && (x as number) > 0 && (x as number) <= DEX_SIZE;
 const caught = createSavedList('bimuverse-caught', isDexId, DEX_SIZE);
+const shiny = createSavedList('bimuverse-caught-shiny', isDexId, DEX_SIZE);
 
 /** Numbers of the Pokémon the player ticked, lowest first. */
 export const useCaught = caught.use;
 export const readCaught = caught.get;
 export const saveCaught = caught.set;
+/** The same for those the player has as a shiny. */
+export const useShinies = shiny.use;
+export const readShinies = shiny.get;
+export const saveShinies = shiny.set;
 
 const sorted = (ids: Iterable<number>) => [...new Set(ids)].sort((a, b) => a - b);
 
-/** Ticks Pokémon, or takes the ticks off. Gives those that changed, to undo it. */
-export function setCaught(ids: readonly number[], on: boolean): number[] {
-  const list = caught.get();
+const change = (saved: typeof caught) => (ids: readonly number[], on: boolean): number[] => {
+  const list = saved.get();
   const changed = ids.filter((id) => list.includes(id) !== on);
-  if (changed.length) caught.set(on ? sorted([...list, ...changed]) : list.filter((id) => !changed.includes(id)));
+  if (changed.length) saved.set(on ? sorted([...list, ...changed]) : list.filter((id) => !changed.includes(id)));
   return changed;
-}
+};
+/** Ticks Pokémon, or takes the ticks off. Gives those that changed, to undo it. */
+export const setCaught = change(caught);
+/** Only the shiny ticks: who ticks one also calls `setCaught`, as a shiny is caught too. */
+export const setShinies = change(shiny);
 
 export const joinCaught = (a: readonly number[], b: readonly number[]) => sorted([...a, ...b]);
 

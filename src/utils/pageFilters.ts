@@ -7,7 +7,7 @@ export type PageFilters = Partial<Record<PageTab, Record<string, string>>>;
 
 const FILTERS: Partial<Record<PageTab, string[]>> = {
   spawns: ['q', 'rarity', 'gen', 'condition', 'type', 'category'],
-  dex: ['q', 'show', 'gen', 'type', 'sort', 'tap'],
+  dex: ['q', 'set', 'show', 'gen', 'type', 'sort', 'tap'],
   forms: ['q', 'kind', 'gen', 'type'],
   powers: ['power'],
   basics: ['topic'],

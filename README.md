@@ -15,7 +15,7 @@ Use the search button to find any Pokémon, move, ability, item, place, trainer 
 | Page | What it helps with |
 | --- | --- |
 | Spawns | Find where 1,025 Pokémon spawn, with their stats, moves and evolutions |
-| My Pokédex | Tick the Pokémon you have, see how far you are in each region, which are missing and which you can get by evolving, and send the next ones to the hunt plan |
+| My Pokédex | Tick the Pokémon you have, see how far you are in each region, which are missing and which you can get by evolving, and send the next ones to the hunt plan. Keep a shiny collection next to it |
 | Hunt plan | Pick up to 12 Pokémon, or your whole team, and see the fewest biomes that have them all, with the time, food and ball for each |
 | Forms | See which Pokémon have a Mega, Primal, Gigantamax or Z-Move form, and how their stats change |
 | Powers | Follow the steps to use Mega Evolution, Gigantamax, Z-Moves and Tera, from finding the items to the button in battle, and see what each Pokémon in your team needs |
