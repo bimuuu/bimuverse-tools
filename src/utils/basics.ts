@@ -69,6 +69,18 @@ const TEXTS: [BasicsTopic, RegExp][] = [
   ['status', /\bburn(s|ed|ing)?\b|paraly[sz]|poison(s|ed|ing)?\b(?!-type| types?)|sleep|frozen|freez|confus|status condition/i],
 ];
 
+/** Held items, by their id in held.json, that only make sense to who knows the topic. */
+export const HELD_TOPICS: Record<string, BasicsTopic> = {
+  weather_rocks: 'weather',
+  utility_umbrella: 'weather',
+  safety_goggles: 'weather',
+  terrain_extender: 'terrain',
+  terrain_seeds: 'terrain',
+  heavy_duty_boots: 'hazards',
+  flame_orb: 'status',
+  toxic_orb: 'status',
+};
+
 /** What to read up on to understand a move or an ability, from its English text. */
 export const getBasicsTopic = (id: string, desc: string): BasicsTopic | undefined =>
   CLEARS_HAZARDS.includes(id) ? 'hazards' : id.endsWith('terrain') ? 'terrain' : NOT_ABOUT.includes(id) ? undefined : TEXTS.find(([, words]) => words.test(desc))?.[0];

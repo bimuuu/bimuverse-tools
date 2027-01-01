@@ -14,7 +14,7 @@ import type { Translations } from '../../i18n/translations';
 import { formatBattleTermName, getThaiEffect } from '../../utils/battleTerms';
 import { getDropTables, getJobsFor } from '../../utils/drops';
 import { useBattleData, useDrops, usePokemonDetails } from '../../utils/pokemonDetails';
-import { getSoup } from '../../utils/powers';
+import { getFormPower, getSoup } from '../../utils/powers';
 import { getTransforms } from '../../utils/specialForms';
 import { getDefensiveMatchupTiers } from '../../utils/typeEffectiveness';
 import { hasLegendaryGuide } from '../../utils/legendary';
@@ -304,7 +304,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <Requirement
                 label={t.requiresLabel}
-                link={(form.item || form.move || form.kind === 'gmax') && <HowToButton power={form.kind === 'gmax' ? 'dynamax' : form.item?.endsWith('-Z') ? 'zmove' : 'mega'} t={t} />}
+                link={(form.item || form.move || form.kind === 'gmax') && <HowToButton power={getFormPower(form)} t={t} />}
               >
                 {form.item ?? (form.move ? t.requiresMove(form.move) : form.kind === 'gmax' ? getSoup(pokemon.name) : t.formNoTrigger)}
               </Requirement>

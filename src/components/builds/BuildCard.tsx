@@ -1,11 +1,14 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { ChevronDown } from 'lucide-react';
 import type { BaseStats, BattleData, BuildsData, Language } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import type { Build, PlannedMove } from '../../utils/buildAdvisor';
 import { NATURES } from '../../utils/damage';
 import { formatBattleTermName, getThaiEffect } from '../../utils/battleTerms';
+import { OpenAbilityContext, OpenMoveContext } from '../../utils/openItem';
 import { getItemPower } from '../../utils/powerItems';
+import type { PowerId } from '../../utils/powers';
+import { NameButton } from '../NameButton';
 import { ItemIcon } from '../items/ItemIcon';
 import { OpenItemButton } from '../items/OpenItemButton';
 import { PriorityBadge } from '../moves/PriorityBadge';
@@ -17,6 +20,8 @@ interface BuildCardProps {
   level: number;
   battle: BattleData;
   data: BuildsData;
+  /** Power whose link already stands above the set. */
+  explained?: PowerId;
   /** Shown under the set. */
   children?: React.ReactNode;
   lang: Language;
@@ -39,7 +44,9 @@ const Section: React.FC<{ title: string; note?: string; children: React.ReactNod
   </section>
 );
 
-export const BuildCard: React.FC<BuildCardProps> = ({ build, level, battle, data, children, lang, t }) => {
+export const BuildCard: React.FC<BuildCardProps> = ({ build, level, battle, data, explained, children, lang, t }) => {
+  const openMove = useContext(OpenMoveContext);
+  const openAbility = useContext(OpenAbilityContext);
   const nature = NATURES[build.nature.toLowerCase()];
   const [mainItem, ...otherItems] = build.items;
 
@@ -73,7 +80,7 @@ export const BuildCard: React.FC<BuildCardProps> = ({ build, level, battle, data
         {itemNote(id) && <p className="mt-0.5 text-xs leading-relaxed text-slate-400">{itemNote(id)}</p>}
         <div className="flex flex-wrap gap-x-4">
           {data.items[id] && <OpenItemButton id={id} t={t} />}
-          {power && <HowToButton power={power} className="mt-1" t={t} />}
+          {power && power !== explained && <HowToButton power={power} t={t} />}
         </div>
       </li>
     );
@@ -90,7 +97,7 @@ export const BuildCard: React.FC<BuildCardProps> = ({ build, level, battle, data
               <li key={move.id} className="rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-2">
                 <div className="flex items-start justify-between gap-2">
                   <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className="text-sm font-semibold text-white">{info.name}</span>
+                    <NameButton name={info.name} title={t.movesPage.open} onClick={() => openMove(move.id)} className="text-sm text-white" />
                     <TypeBadge type={move.type} label={t.typeNames[move.type]} />
                     <span className="text-[12px] text-slate-400">{t.moveCategories[info.category]}</span>
                     <PriorityBadge priority={info.priority} t={t} />
@@ -150,7 +157,10 @@ export const BuildCard: React.FC<BuildCardProps> = ({ build, level, battle, data
               <div className="flex gap-2">
                 <dt className="w-20 shrink-0 text-slate-400">{t.builds.ability}</dt>
                 <dd className="min-w-0 font-semibold text-sky-200">
-                  {battle.abilities[build.ability.id]?.name ?? formatBattleTermName('ability', build.ability.id)}
+                  <NameButton
+                    name={battle.abilities[build.ability.id]?.name ?? formatBattleTermName('ability', build.ability.id)}
+                    onClick={() => openAbility(build.ability!.id)}
+                  />
                   {build.ability.hidden && <span className="ml-1.5 text-[12px] font-normal text-slate-400">({t.hiddenAbility})</span>}
                   <span className="block text-xs font-normal leading-relaxed text-slate-400">
                     {(lang === 'th' && getThaiEffect('ability', build.ability.id)) || battle.abilities[build.ability.id]?.desc}

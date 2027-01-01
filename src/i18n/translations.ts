@@ -1777,6 +1777,7 @@ export interface Translations {
     hpLabel: string;
     hp: Record<CatchHp, string>;
     statusLabel: string;
+    statusHow: string;
     status: Record<CatchStatus, string>;
     whereLabel: string;
     inBattle: string;

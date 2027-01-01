@@ -58,6 +58,9 @@ const NO_DYNAMAX = [888, 889, 890];
 const REGIONAL = /^(alola|galar|hisui|paldea)/i;
 const plain = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, '');
 
+/** The power a form is reached with; Primal needs no steps of its own, Ultra comes with a Z-Crystal. */
+export const getFormPower = (form: Pick<SpecialForm, 'kind' | 'item'>): PowerId => (form.kind === 'gmax' ? 'dynamax' : form.item?.endsWith('-Z') ? 'zmove' : 'mega');
+
 /** What gives a Pokémon its Gigantamax form. */
 export const getSoup = (species: string): string => (species === 'Urshifu' ? 'Sweet Max Soup' : 'Max Soup');
 

@@ -2251,6 +2251,7 @@ export const th: Translations = {
     hpLabel: "เลือดที่เหลือ",
     hp: { full: "เต็ม", half: "ครึ่ง", low: "1 ใน 5", one: "1 HP" },
     statusLabel: "สถานะ",
+    statusHow: "ทำให้ติดสถานะอย่างไร",
     status: { none: "ปกติ", weak: "อัมพาต ไหม้ พิษ", sleep: "หลับ" },
     whereLabel: "ปาบอลตอนไหน",
     inBattle: "ระหว่างต่อสู้",

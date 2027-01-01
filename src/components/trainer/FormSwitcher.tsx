@@ -2,6 +2,8 @@ import React from 'react';
 import type { BattleForm, BattleFormKind } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { NORMAL_FORM } from '../../utils/battleForms';
+import type { PowerId } from '../../utils/powers';
+import { HowToButton } from '../powers/HowToButton';
 
 const FORM_ACTIVE_STYLES: Record<BattleFormKind, string> = {
   mega: 'border-violet-500/70 bg-violet-500/20 text-violet-200',
@@ -10,6 +12,8 @@ const FORM_ACTIVE_STYLES: Record<BattleFormKind, string> = {
   tera: 'border-cyan-500/70 bg-cyan-500/20 text-cyan-200',
   zmove: 'border-amber-500/70 bg-amber-500/20 text-amber-200',
 };
+
+const POWER_OF: Record<BattleFormKind, PowerId> = { mega: 'mega', dynamax: 'dynamax', gmax: 'dynamax', tera: 'tera', zmove: 'zmove' };
 
 const buttonClass = (activeClass: string | null) =>
   `min-h-10 sm:min-h-8 rounded-md border px-2.5 py-1 text-[12px] font-semibold transition-colors cursor-pointer ${
@@ -26,7 +30,7 @@ interface FormSwitcherProps {
   t: Translations;
 }
 
-/** Mega / Dynamax / Tera / Z-Move buttons for a trainer's Pokémon. */
+/** Mega / Dynamax / Tera / Z-Move buttons for a trainer's Pokémon, and where to read about the chosen one. */
 export const FormSwitcher: React.FC<FormSwitcherProps> = ({ forms, selected, onSelect, owner, t }) => (
   <div
     role="group"
@@ -53,5 +57,6 @@ export const FormSwitcher: React.FC<FormSwitcherProps> = ({ forms, selected, onS
         {form.kind === 'tera' && form.types && ` ${t.typeNames[form.types[0]]}`}
       </button>
     ))}
+    {forms[selected] && <HowToButton power={POWER_OF[forms[selected].kind]} className="-my-1 basis-full" t={t} />}
   </div>
 );

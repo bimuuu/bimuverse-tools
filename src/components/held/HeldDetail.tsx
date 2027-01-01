@@ -1,7 +1,9 @@
 import React, { useContext, useState } from 'react';
 import { Ban, Flame, PackageSearch, RotateCcw } from 'lucide-react';
 import type { HeldCard, HeldData } from '../../types';
+import { HELD_TOPICS } from '../../utils/basics';
 import { OpenItemContext } from '../../utils/openItem';
+import { BasicsTopicButton } from '../basics/BasicsButton';
 import { ItemIcon } from '../items/ItemIcon';
 import { ItemWays } from '../items/ItemWays';
 import type { WayTexts } from '../items/WayDetails';
@@ -54,6 +56,7 @@ export const HeldDetail: React.FC<HeldDetailProps> = ({ card, forms, start, text
         </div>
         <p className="mt-3 text-base leading-relaxed text-slate-100">{group ? effect!.split(' · ')[0] : effect}</p>
         {card.only && <p className="mt-1 font-bold text-amber-200">{x.only(card.only)}</p>}
+        {HELD_TOPICS[card.id] && <BasicsTopicButton topic={HELD_TOPICS[card.id]} className="mt-1" t={t} />}
       </header>
 
       {group && (

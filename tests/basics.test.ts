@@ -1,9 +1,10 @@
 import { expect, test } from 'vitest';
 import battle from '../public/data/battle-data.json';
+import held from '../public/data/held.json';
 import items from '../public/data/items.json';
 import { en } from '../src/i18n/en';
 import { th } from '../src/i18n/th';
-import { BASICS, BASICS_ENTRIES, BASICS_HELP, getBasicsTopic, type BasicsLinks } from '../src/utils/basics';
+import { BASICS, BASICS_ENTRIES, BASICS_HELP, getBasicsTopic, HELD_TOPICS, type BasicsLinks } from '../src/utils/basics';
 
 const moves = battle.moves as unknown as Record<string, { name: string; desc: string }>;
 const abilities = battle.abilities as unknown as Record<string, { name: string; desc: string }>;
@@ -33,4 +34,9 @@ test('both languages tell the same things', () => {
     for (const t of [en, th]) expect(Boolean(t.basics.topics[topic].help)).toBe(Boolean(BASICS_HELP[topic]));
     for (const { id } of BASICS_ENTRIES[topic]) expect([id, th.basics.entries[id].effects.length]).toEqual([id, en.basics.entries[id].effects.length]);
   }
+});
+
+test('held items that lead to a topic are on the Held items page', () => {
+  const ids = held.cards.map((card) => card.id);
+  for (const id of Object.keys(HELD_TOPICS)) expect(ids).toContain(id);
 });

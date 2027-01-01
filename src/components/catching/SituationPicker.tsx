@@ -3,6 +3,7 @@ import { BedDouble, BookOpenCheck, ChevronDown, CloudMoon, Droplet, Fish, Footpr
 import type { CatchHp, CatchSelection, CatchStatus, CatchingData } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { CATCH_HP, CATCH_STATUS, DEFAULT_LEVEL, toggleCondition, type PlaceCondition } from '../../utils/catching';
+import { BasicsTopicButton } from '../basics/BasicsButton';
 import { Choice } from '../Choices';
 import { ClearButton } from '../ClearButton';
 import { FilterGroup } from '../FilterParts';
@@ -96,6 +97,7 @@ export const SituationPicker: React.FC<SituationPickerProps> = ({ selection: s, 
         <div role="group" aria-label={c.statusLabel} className="grid grid-cols-3 gap-1.5">
           {CATCH_STATUS.map((id) => choice(id, STATUS_LOOKS[id], c.status[id], (s.status ?? 'none') === id, () => onChange({ ...s, status: id === 'none' ? undefined : id })))}
         </div>
+        <BasicsTopicButton topic="status" text={c.statusHow} className="mt-1" t={t} />
       </FilterGroup>
       <FilterGroup title={c.whereLabel}>
         <div role="group" aria-label={c.whereLabel} className="grid grid-cols-2 gap-1.5">

@@ -1,25 +1,18 @@
 import React, { useContext } from 'react';
-import { ArrowRight } from 'lucide-react';
 import type { Translations } from '../../i18n/translations';
-import { getBasicsTopic } from '../../utils/basics';
+import { getBasicsTopic, type BasicsTopic } from '../../utils/basics';
 import { OpenBasicsContext } from '../../utils/openItem';
+import { HintButton } from '../HintButton';
 import { TOPIC_LOOKS } from './basicsLooks';
 
-/** Under the text of a move or ability that speaks of a status, weather, terrain or hazard: opens what those do. */
-export const BasicsButton: React.FC<{ id: string; /** In English. */ desc: string; t: Translations }> = ({ id, desc, t }) => {
+/** Opens what the statuses, weather, terrains or hazards do. */
+export const BasicsTopicButton: React.FC<{ topic: BasicsTopic; /** Left out: the name of the topic's page. */ text?: string; className?: string; t: Translations }> = ({ topic, text, className = 'self-start', t }) => {
   const openBasics = useContext(OpenBasicsContext);
+  return <HintButton icon={TOPIC_LOOKS[topic].icon} text={text ?? t.basics.topics[topic].open} onClick={() => openBasics(topic)} className={className} />;
+};
+
+/** Under the text of a move or ability that speaks of one of those. */
+export const BasicsButton: React.FC<{ id: string; /** In English. */ desc: string; t: Translations }> = ({ id, desc, t }) => {
   const topic = getBasicsTopic(id, desc);
-  if (!topic) return null;
-  const Icon = TOPIC_LOOKS[topic].icon;
-  return (
-    <button
-      type="button"
-      onClick={() => openBasics(topic)}
-      className="inline-flex min-h-10 items-center gap-1.5 self-start text-left text-sm font-semibold text-amber-200 underline-offset-2 hover:text-amber-100 hover:underline cursor-pointer"
-    >
-      <Icon aria-hidden className="h-4 w-4 shrink-0" />
-      {t.basics.topics[topic].open}
-      <ArrowRight aria-hidden className="h-4 w-4 shrink-0" />
-    </button>
-  );
+  return topic ? <BasicsTopicButton topic={topic} t={t} /> : null;
 };

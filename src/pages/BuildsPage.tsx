@@ -33,6 +33,7 @@ import { loadTeam, placeMember, readPlanLink, TEAM_SIZE, type BuildsSelection, t
 import { getPlanName } from '../utils/plans';
 import { assignFoes, getSwaps, getTeamTypes, type RarityLimit } from '../utils/teamAdvisor';
 import { LoadError } from '../components/LoadError';
+import { getFormPower } from '../utils/powers';
 import { HowToButton } from '../components/powers/HowToButton';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
@@ -498,14 +499,16 @@ const BuildResult: React.FC<BuildResultProps> = ({
 
         <FormChoices evaluated={evaluated} onChange={onFormChange} t={t} />
         {transform?.baseStats && transformFrom && (
-          <p className="mb-3 text-xs leading-relaxed text-violet-200">
-            {t.builds.transformNote(
-              transform.label,
-              transform.item ?? t.requiresMove(transform.move ?? ''),
-              formatDelta(getBaseStatTotal(transform.baseStats) - getBaseStatTotal(transformFrom)),
-            )}
-            {!transform.item && <HowToButton power="mega" className="ml-3" t={t} />}
-          </p>
+          <div className="mb-4 flex flex-col gap-2.5 rounded-2xl border-2 border-violet-400/50 bg-violet-500/15 p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-4">
+            <p className="text-sm leading-relaxed text-violet-50">
+              {t.builds.transformNote(
+                transform.label,
+                transform.item ?? t.requiresMove(transform.move ?? ''),
+                formatDelta(getBaseStatTotal(transform.baseStats) - getBaseStatTotal(transformFrom)),
+              )}
+            </p>
+            <HowToButton power={getFormPower(transform)} strong className="shrink-0" t={t} />
+          </div>
         )}
 
         {!current ? (
@@ -526,7 +529,7 @@ const BuildResult: React.FC<BuildResultProps> = ({
                 ),
             )}
             <div className="mt-4">
-              <BuildCard build={current.build} level={level} battle={battle} data={builds} lang={lang} t={t}>
+              <BuildCard build={current.build} level={level} battle={battle} data={builds} explained={transform ? getFormPower(transform) : undefined} lang={lang} t={t}>
                 <MatchSet
                   build={current.build}
                   dexId={pokemon.dexId!}

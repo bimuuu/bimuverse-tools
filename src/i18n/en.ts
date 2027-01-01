@@ -2213,6 +2213,7 @@ export const en: Translations = {
     hpLabel: "HP left",
     hp: { full: "Full", half: "Half", low: "1/5", one: "1 HP" },
     statusLabel: "Status",
+    statusHow: "How to give it a status",
     status: { none: "None", weak: "Paralysis, burn, poison", sleep: "Asleep" },
     whereLabel: "When you throw",
     inBattle: "In battle",

@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
-import { BarChart3, ChevronDown, Coins, Crown, Gem, Wand2 } from 'lucide-react';
+import React, { useContext, useState } from 'react';
+import { BarChart3, ChevronDown, ChevronRight, Coins, Crown, Gem, Wand2 } from 'lucide-react';
 import type { Language, PokemonType, RaidBoss, RaidData, RaidSelection, SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { hasLegendaryGuide } from '../../utils/legendary';
 import { useBattleData, useTeamDetails } from '../../utils/pokemonDetails';
+import { OpenMoveContext } from '../../utils/openItem';
 import { getBossAbility } from '../../utils/raidTeam';
 import { canBeTera, fits, formatPercent, getOneIn, getSafeTypes } from '../../utils/raid';
 import type { TeamMember } from '../../utils/team';
@@ -63,6 +64,7 @@ export const RaidBossModal: React.FC<RaidBossModalProps> = ({ data, pokemon, bos
   // Mega, Gigantamax and forms only the boss has cannot be looked for in the wild.
   const wish = { dexId: boss.dexId, form: boss.build };
 
+  const openMove = useContext(OpenMoveContext);
   const moves = battle.data ? boss.moves.map((id) => ({ id, ...battle.data!.moves[id] })) : [];
   const safe = getSafeTypes(moves.filter((m) => m.category !== 'status').map((m) => m.type));
   const details = useTeamDetails([boss.dexId]).found.get(boss.dexId);
@@ -156,7 +158,13 @@ export const RaidBossModal: React.FC<RaidBossModalProps> = ({ data, pokemon, bos
                 {moves.map((m) => {
                   const { icon: Icon, tile } = TYPE_LOOKS[m.type];
                   return (
-                    <li key={m.id} className="flex items-center gap-2.5 rounded-xl bg-slate-800/70 px-2.5 py-2">
+                    <li key={m.id}>
+                      <button
+                        type="button"
+                        title={t.movesPage.open}
+                        onClick={() => openMove(m.id)}
+                        className="flex h-full w-full items-center gap-2.5 rounded-xl bg-slate-800/70 px-2.5 py-2 text-left hover:bg-slate-700 cursor-pointer"
+                      >
                       <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-950 ${tile}`}>
                         <Icon aria-hidden className="h-5 w-5" />
                       </span>
@@ -165,6 +173,8 @@ export const RaidBossModal: React.FC<RaidBossModalProps> = ({ data, pokemon, bos
                         <span className="block text-xs font-semibold text-slate-300">{t.typeNames[m.type]}</span>
                       </span>
                       {m.power && <span className="shrink-0 text-base font-extrabold tabular-nums text-white">{m.power}</span>}
+                        <ChevronRight aria-hidden className="h-4 w-4 shrink-0 text-slate-300" />
+                      </button>
                     </li>
                   );
                 })}
