@@ -15,6 +15,7 @@ import { Suggestions } from '../components/builds/Suggestions';
 import { SwapWindow } from '../components/builds/SwapWindow';
 import { StepNumber, TeamBar } from '../components/builds/TeamBar';
 import { TeamTypesCard } from '../components/builds/TeamTypesCard';
+import { PlanBar } from '../components/plans/PlanBar';
 import { TYPE_LOOKS } from '../components/cardLooks';
 import { TypeBadge } from '../components/TypeBadge';
 import type { Build, Matchup } from '../utils/buildAdvisor';
@@ -28,7 +29,8 @@ import { getSetGoals } from '../utils/breeding';
 import { getBaseStatTotal } from '../utils/statSummary';
 import type { HuntWish } from '../utils/hunt';
 import { OpenCountersContext } from '../utils/openItem';
-import { loadTeam, placeMember, TEAM_SIZE, type BuildsSelection, type TeamMember } from '../utils/team';
+import { loadTeam, placeMember, readPlanLink, TEAM_SIZE, type BuildsSelection, type TeamMember } from '../utils/team';
+import { getPlanName } from '../utils/plans';
 import { assignFoes, getSwaps, getTeamTypes, type RarityLimit } from '../utils/teamAdvisor';
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
@@ -45,6 +47,7 @@ interface BuildsPageProps {
   onOpenTraining: (evs: Partial<BaseStats>, dexId: number) => void;
   onOpenUpgrade: (choice: Partial<UpgradeChoice>, source: UpgradeSource) => void;
   onOpenHunt: (team: HuntWish[]) => void;
+  onOpenPlans: () => void;
   lang: Language;
   t: Translations;
 }
@@ -52,12 +55,10 @@ interface BuildsPageProps {
 const EXAMPLES = [445, 448, 94, 6, 658, 149];
 const PICKER_ID = 'builds-pokemon';
 
-export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, selection, onChange, onOpenBreeding, onOpenTraining, onOpenUpgrade, onOpenHunt, lang, t }) => {
+export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, selection, onChange, onOpenBreeding, onOpenTraining, onOpenUpgrade, onOpenHunt, onOpenPlans, lang, t }) => {
   const openCounters = useContext(OpenCountersContext);
-  const trainer: TrainerEntry | undefined = useMemo(
-    () => Object.values(trainersData).flat().find((tr) => tr.id === selection.trainerId),
-    [trainersData, selection.trainerId],
-  );
+  const findTrainer = (id?: string): TrainerEntry | undefined => Object.values(trainersData).flat().find((tr) => tr.id === id);
+  const trainer = useMemo(() => findTrainer(selection.trainerId), [trainersData, selection.trainerId]);
   const foes = useMemo(() => trainer && getFoes(trainer.team, selection.foeForms), [trainer, selection.foeForms]);
   const [levelMovesOnly, setLevelMovesOnly] = useState(false);
   const { team, guest } = selection;
@@ -279,6 +280,16 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
           </button>
         )}
       </Panel>
+
+      {team.length > 0 && (
+        <PlanBar
+          selection={selection}
+          onKept={(planId) => onChange({ ...selection, planId })}
+          onOpenPlans={onOpenPlans}
+          nameOf={(plan) => getPlanName(plan, findTrainer(readPlanLink(plan.link).trainerId), t)}
+          t={t}
+        />
+      )}
 
       {failed ? (
         <LoadError onRetry={retry} t={t} />

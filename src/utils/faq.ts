@@ -29,7 +29,7 @@ export const FAQ: FaqEntry[] = [
   { id: 'forms', group: 'read', pages: ['spawns', 'forms'], words: ['regional form', 'regional forms', 'alolan', 'alola', 'galarian', 'galar', 'hisuian', 'hisui', 'paldean', 'paldea', 'อโลลา', 'กาลาร์', 'ฮิซุย', 'พัลเดีย', 'ร่างภูมิภาค'] },
   { id: 'legend', group: 'read', pages: ['legendary'], words: ['legendary spawn', 'legendary chance', 'ตำนานเกิดที่ไหน', 'ตัวในตำนานไม่เกิด'] },
   { id: 'groups', group: 'read', pages: ['biomes'], words: ['all forest biomes', 'all biomes', 'biome group', 'กลุ่มไบโอม'] },
-  { id: 'saved', group: 'site', pages: ['builds', 'journey'], words: ['save', 'saved', 'lost', 'progress', 'new device', 'other device', 'sync', 'login', 'account', 'บันทึก', 'เซฟ', 'ข้อมูลหาย', 'ทีมหาย', 'เปลี่ยนเครื่อง', 'ล็อกอิน'] },
+  { id: 'saved', group: 'site', pages: ['plans', 'builds', 'journey'], words: ['save', 'saved', 'lost', 'progress', 'new device', 'other device', 'sync', 'login', 'account', 'บันทึก', 'เซฟ', 'ข้อมูลหาย', 'ทีมหาย', 'เปลี่ยนเครื่อง', 'ล็อกอิน'] },
   { id: 'share', group: 'site', pages: ['builds', 'hunt'], words: ['share', 'send', 'copy link', 'link', 'แชร์', 'ส่งให้เพื่อน', 'ลิงก์', 'ลิ้ง'] },
   { id: 'server', group: 'site', pages: ['about'], words: ['server', 'version', 'different', 'เซิร์ฟเวอร์', 'เซิฟ', 'เวอร์ชัน', 'ไม่เหมือนในเกม'] },
   { id: 'wrong', group: 'site', pages: [], feedback: true, words: ['wrong', 'bug', 'report', 'mistake', 'feedback', 'ข้อมูลผิด', 'แจ้งปัญหา', 'แจ้งข้อผิดพลาด', 'บั๊ก', 'เสนอแนะ'] },

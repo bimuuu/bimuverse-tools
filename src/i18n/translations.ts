@@ -77,6 +77,7 @@ export interface Translations {
   navRaid: string;
   navTypeChart: string;
   navHelp: string;
+  navPlans: string;
   navCounters: string;
 
   // Spawn Lookup Page
@@ -753,6 +754,55 @@ export interface Translations {
     beatenNone: string;
     levels: Record<"new" | "playing", [title: string, hint: string]>;
     answers: Record<"choose" | "chosen" | "journey" | "builds" | "spawns" | "items", [title: string, hint: string]>;
+  };
+  plans: {
+    title: string;
+    subtitle: string;
+    /** What is under way on other pages. */
+    ongoing: string;
+    battles: string;
+    build: string;
+    keep: string;
+    keepHint: string;
+    keepTeamHint: string;
+    kept: (name: string) => string;
+    changed: (name: string) => string;
+    keepChanges: string;
+    keepNew: string;
+    see: string;
+    full: (most: number) => string;
+    /** Names of plans that the player gave none. */
+    against: (trainer: string) => string;
+    anyone: string;
+    noTrainer: string;
+    level: (level: number) => string;
+    states: Record<"next" | "beaten", string>;
+    open: string;
+    name: string;
+    rename: string;
+    keepName: string;
+    remove: string;
+    removed: (name: string) => string;
+    unsaved: string;
+    empty: string;
+    emptyHint: string;
+    replaceTitle: string;
+    replaceHint: (name: string) => string;
+    keepFirst: string;
+    replace: string;
+    cancel: string;
+    noJourney: string;
+    noJourneyHint: string;
+    journeyDone: string;
+    noHunt: string;
+    noHuntHint: (most: number) => string;
+    huntLeft: (n: number) => string;
+    huntDone: string;
+    huntCount: (got: number, all: number) => string;
+    noBasket: string;
+    noBasketHint: string;
+    basketKinds: (n: number) => string;
+    basketPieces: (n: number) => string;
   };
   resume: {
     title: string;
@@ -1858,6 +1908,7 @@ const th: Translations = {
   navRaid: "Raid Den",
   navTypeChart: "ตารางธาตุ",
   navHelp: "ถาม-ตอบ",
+  navPlans: "แผนของฉัน",
   navCounters: "แก้ทาง",
 
   spawnTitle: "คลังโปเกม่อน & จุดเกิด",
@@ -2442,7 +2493,7 @@ const th: Translations = {
       forms: ["ร่าง Alolan, Galarian, Hisuian ดูตรงไหน", "อยู่ในกล่อง “ฟอร์มพิเศษ” บนการ์ดของตัวนั้นในหน้าคลัง ส่วน Mega และ Gigantamax อยู่ในหน้าร่างพิเศษ"],
       legend: ["ทำไมตัวในตำนานหลายตัวไม่มี % การเกิด", "เพราะไม่ได้เกิดเองแบบสุ่ม ต้องไปที่เฉพาะหรือใช้ของอัญเชิญ หน้าตัวในตำนานบอกวิธีทีละขั้น"],
       groups: ["“All Forest biomes” หมายถึงอะไร", "ไปไบโอมไหนก็ได้ในกลุ่มนั้น กดที่ชื่อบนการ์ดเพื่อดูว่ามีไบโอมอะไรบ้าง"],
-      saved: ["ทีมและความคืบหน้าจะหายไหม", "เก็บไว้ในเบราว์เซอร์ที่ใช้อยู่ เปลี่ยนเครื่องหรือล้างข้อมูลเบราว์เซอร์แล้วจะไม่เห็น ถ้าจะย้ายทีม ให้คัดลอกลิงก์ทีมไปเปิดในเครื่องใหม่"],
+      saved: ["ทีมและความคืบหน้าจะหายไหม", "เก็บไว้ในเบราว์เซอร์ที่ใช้อยู่ เปลี่ยนเครื่องหรือล้างข้อมูลเบราว์เซอร์แล้วจะไม่เห็น ถ้าอยากเก็บหลายทีม ให้กด “บันทึกแผนนี้” ในหน้าจัดเซ็ต ถ้าจะย้ายทีม ให้คัดลอกลิงก์ทีมไปเปิดในเครื่องใหม่"],
       share: ["ส่งทีมหรือแผนให้เพื่อนอย่างไร", "ในหน้าจัดเซ็ตกด “คัดลอกลิงก์ทีม” (ในมือถือเป็นรูปโซ่) ส่วนแผนล่าให้คัดลอกที่อยู่เว็บส่งได้เลย ของเดิมที่เพื่อนบันทึกไว้จะไม่หาย"],
       server: ["ทำไมในเซิร์ฟเวอร์ที่เล่นไม่เหมือนในเว็บ", "เว็บนี้ใช้ข้อมูลของ COBBLEVERSE แบบดั้งเดิม เซิร์ฟเวอร์ที่ปรับการตั้งค่าหรือเพิ่มม็อดเองจึงอาจต่างไป"],
       wrong: ["เจอข้อมูลผิดหรืออยากเสนอแนะ แจ้งที่ไหน", "กดปุ่มด้านล่าง แล้วบอกว่าเจอที่หน้าไหนและควรเป็นอย่างไร ต้องมีบัญชี GitHub"],
@@ -2745,6 +2796,53 @@ const th: Translations = {
       spawns: ["หาโปเกม่อน", "เกิดที่ไหน เมื่อไร"],
       items: ["หาไอเทม", "ได้จากไหน ซื้อที่ไหน"],
     },
+  },
+  plans: {
+    title: "แผนของฉัน",
+    subtitle: "สิ่งที่ทำค้างไว้ และทีมที่จัดไว้สู้แต่ละคน เก็บไว้ในเบราว์เซอร์นี้",
+    ongoing: "ทำค้างไว้",
+    battles: "แผนสู้ยิม",
+    build: "ไปจัดทีม",
+    keep: "บันทึกแผนนี้",
+    keepHint: "เก็บทีมนี้ไว้คู่กับคู่ต่อสู้ กลับมาเปิดได้ทุกเมื่อ",
+    keepTeamHint: "เก็บทีมนี้ไว้ แล้วจัดทีมใหม่ได้โดยทีมเดิมไม่หาย",
+    kept: (name) => `บันทึกไว้แล้วใน “${name}”`,
+    changed: (name) => `มีการแก้จาก “${name}” ที่ยังไม่ได้บันทึก`,
+    keepChanges: "บันทึกการแก้ไข",
+    keepNew: "บันทึกเป็นแผนใหม่",
+    see: "ดูแผนของฉัน",
+    full: (most) => `เก็บได้ ${most} แผน ลบแผนที่ไม่ใช้ก่อนเพื่อบันทึกเพิ่ม`,
+    against: (trainer) => `ทีมสู้ ${trainer}`,
+    anyone: "ทีมทั่วไป",
+    noTrainer: "ยังไม่ได้เลือกคู่ต่อสู้",
+    level: (level) => `คิดที่ Lv. ${level}`,
+    states: { next: "คนถัดไป", beaten: "ชนะแล้ว" },
+    open: "เปิดแผน",
+    name: "ชื่อแผน",
+    rename: "เปลี่ยนชื่อ",
+    keepName: "บันทึกชื่อ",
+    remove: "ลบแผน",
+    removed: (name) => `ลบ “${name}” แล้ว`,
+    unsaved: "ทีมที่จัดอยู่ยังไม่ได้บันทึก",
+    empty: "ยังไม่มีแผนที่บันทึกไว้",
+    emptyHint: "จัดทีมและเลือกคู่ต่อสู้ แล้วกด “บันทึกแผนนี้”",
+    replaceTitle: "ทีมที่จัดอยู่ยังไม่ได้บันทึก",
+    replaceHint: (name) => `ถ้าเปิด “${name}” ทีมนี้จะถูกแทนที่`,
+    keepFirst: "บันทึกทีมนี้ก่อน แล้วเปิด",
+    replace: "เปิดเลย ไม่บันทึก",
+    cancel: "ยกเลิก",
+    noJourney: "ยังไม่ได้เริ่ม",
+    noJourneyHint: "ติ๊กยิมที่ชนะแล้ว เพื่อดูว่าใครเป็นคนถัดไป",
+    journeyDone: "ชนะครบแล้ว",
+    noHunt: "ยังไม่มีตัวที่จะล่า",
+    noHuntHint: (most) => `เลือกได้ถึง ${most} ตัว แล้วดูว่าต้องไปที่ไหน`,
+    huntLeft: (n) => `เหลืออีก ${n} ตัว`,
+    huntDone: "จับครบแล้ว",
+    huntCount: (got, all) => `จับแล้ว ${got}/${all} ตัว`,
+    noBasket: "ตะกร้าว่าง",
+    noBasketHint: "ใส่ของที่อยากซื้อ แล้วดูว่าต้องใช้เงินเท่าไร",
+    basketKinds: (n) => `ของที่จะซื้อ ${n} อย่าง`,
+    basketPieces: (n) => `รวม ${n.toLocaleString("en-US")} ชิ้น`,
   },
   resume: {
     title: "เล่นต่อจากเดิม",
@@ -4076,6 +4174,7 @@ const en: Translations = {
   navRaid: "Raids",
   navTypeChart: "Types",
   navHelp: "Help",
+  navPlans: "My plans",
   navCounters: "Counters",
 
   spawnTitle: "Pokémon Spawn Lookup",
@@ -4655,7 +4754,7 @@ const en: Translations = {
       forms: ["Where are Alolan, Galarian and Hisuian forms?", "In the “Special Forms” box on the Pokémon's card on the Spawns page. Mega and Gigantamax are on the Forms page"],
       legend: ["Why do many legendaries have no spawn %?", "They don't spawn at random. You go to a certain place or use an item to summon them. The Legendary page shows each step"],
       groups: ["What does “All Forest biomes” mean?", "Any biome in that group works. Press the name on the card to see which ones they are"],
-      saved: ["Can I lose my team and progress?", "They are kept in this browser. You won't see them on another device or after clearing browser data. To move a team, copy its link and open it on the new device"],
+      saved: ["Can I lose my team and progress?", "They are kept in this browser. You won't see them on another device or after clearing browser data. To keep several teams, press “Save this plan” on the Builds page. To move a team, copy its link and open it on the new device"],
       share: ["How do I send my team or plan to a friend?", "On the Builds page press “Copy team link” (a chain icon on phones). For the Hunt plan, copy the web address. What your friend has saved is kept"],
       server: ["Why is my server different from this site?", "The site follows the original COBBLEVERSE. A server that changes settings or adds mods can differ"],
       wrong: ["I found a mistake or have an idea. Where do I send it?", "Press the button below and say which page it is on and what it should be. You need a GitHub account"],
@@ -4958,6 +5057,53 @@ const en: Translations = {
       spawns: ["Find a Pokémon", "Where and when it appears"],
       items: ["Find an item", "Where to get or buy it"],
     },
+  },
+  plans: {
+    title: "My plans",
+    subtitle: "What you have under way, and the teams you made for each fight. Kept in this browser",
+    ongoing: "Under way",
+    battles: "Battle plans",
+    build: "Build a team",
+    keep: "Save this plan",
+    keepHint: "Keep this team together with its opponent and open it any time",
+    keepTeamHint: "Keep this team, then build another without losing it",
+    kept: (name) => `Saved in “${name}”`,
+    changed: (name) => `Changed from “${name}”, not saved yet`,
+    keepChanges: "Save changes",
+    keepNew: "Save as a new plan",
+    see: "See my plans",
+    full: (most) => `You can keep ${most} plans. Delete one you no longer use to save more`,
+    against: (trainer) => `Team for ${trainer}`,
+    anyone: "Team for anyone",
+    noTrainer: "No opponent picked",
+    level: (level) => `Worked out at Lv. ${level}`,
+    states: { next: "Up next", beaten: "Beaten" },
+    open: "Open plan",
+    name: "Plan name",
+    rename: "Rename",
+    keepName: "Save name",
+    remove: "Delete plan",
+    removed: (name) => `Deleted “${name}”`,
+    unsaved: "Your current team is not saved",
+    empty: "No saved plans yet",
+    emptyHint: "Build a team, pick an opponent and press “Save this plan”",
+    replaceTitle: "Your current team is not saved",
+    replaceHint: (name) => `Opening “${name}” replaces this team`,
+    keepFirst: "Save this team, then open",
+    replace: "Open without saving",
+    cancel: "Cancel",
+    noJourney: "Not started yet",
+    noJourneyHint: "Tick the gyms you have beaten to see who is next",
+    journeyDone: "All beaten",
+    noHunt: "Nothing to hunt yet",
+    noHuntHint: (most) => `Pick up to ${most} Pokémon and see where to go`,
+    huntLeft: (n) => `${n} left to catch`,
+    huntDone: "All caught",
+    huntCount: (got, all) => `${got} of ${all} caught`,
+    noBasket: "Basket is empty",
+    noBasketHint: "Add what you want to buy and see what it costs",
+    basketKinds: (n) => `${n} ${n === 1 ? "item" : "items"} to buy`,
+    basketPieces: (n) => `${n.toLocaleString("en-US")} in total`,
   },
   resume: {
     title: "Pick up where you left off",

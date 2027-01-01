@@ -50,6 +50,8 @@ export interface BuildsSelection {
   foeForms?: (number | undefined)[];
   /** The team came from someone's link, so it does not replace the saved one. */
   shared?: boolean;
+  /** The plan that was opened, so that changes can be kept in it. */
+  planId?: string;
 }
 
 const findMember = (team: TeamMember[], { dexId, form }: TeamMember) => team.findIndex((m) => m.dexId === dexId && m.form === form);
@@ -79,6 +81,21 @@ export function placeMember(selection: BuildsSelection, member: TeamMember): Bui
   return { ...selection, team: [...team, member], slot: team.length, guest: undefined };
 }
 
+const readFoe = (params: URLSearchParams): Pick<BuildsSelection, 'level' | 'trainerId' | 'foeForms'> => {
+  const level = Math.round(Number(params.get('level')));
+  return {
+    level: level >= 1 && level <= 100 ? level : undefined,
+    trainerId: params.get('trainer') || undefined,
+    foeForms: decodeFoeForms(params.get('foes') ?? ''),
+  };
+};
+
+/** A plan, see getPlanLink. */
+export function readPlanLink(link: string): BuildsSelection {
+  const params = new URLSearchParams(link);
+  return { team: decodeTeam(params.get('team')), slot: null, ...readFoe(params) };
+}
+
 export function readSelection(params: URLSearchParams): BuildsSelection {
   const saved = loadTeam();
   if (params.get('tab') !== 'builds') return { team: saved, slot: null };
@@ -89,24 +106,23 @@ export function readSelection(params: URLSearchParams): BuildsSelection {
     : decodeTeam(params.get('team'));
   const team = linked.length ? linked : saved;
   const slot = single && linked.length ? 1 : Math.round(Number(params.get('slot')));
-  const level = Math.round(Number(params.get('level')));
   return {
     team,
     slot: slot >= 1 && slot <= team.length ? slot - 1 : null,
-    level: level >= 1 && level <= 100 ? level : undefined,
-    trainerId: params.get('trainer') || undefined,
-    foeForms: decodeFoeForms(params.get('foes') ?? ''),
+    ...readFoe(params),
+    planId: params.get('plan') || undefined,
     shared: saved.length > 0 && encodeTeam(team) !== encodeTeam(saved),
   };
 }
 
-export function writeSelection(params: URLSearchParams, { team, slot, level, trainerId, foeForms }: BuildsSelection): void {
+export function writeSelection(params: URLSearchParams, { team, slot, level, trainerId, foeForms, planId }: BuildsSelection): void {
   if (team.length) params.set('team', encodeTeam(team));
   if (slot !== null && slot < team.length) params.set('slot', String(slot + 1));
   if (level) params.set('level', String(level));
   if (trainerId) params.set('trainer', trainerId);
   const foes = trainerId && encodeFoeForms(foeForms ?? []);
   if (foes) params.set('foes', foes);
+  if (planId) params.set('plan', planId);
 }
 
 export function loadTeam(): TeamMember[] {

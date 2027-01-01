@@ -31,6 +31,7 @@ import {
   JourneyPage,
   StartPage,
   BuildsPage,
+  PlansPage,
   CountersPage,
   TrainingPage,
   UpgradePage,
@@ -94,7 +95,7 @@ import {
 const loadSearch = () => import("./components/search/SearchDialog");
 const SearchDialog = lazy(() => loadSearch().then((m) => ({ default: m.SearchDialog })));
 
-const TABS: PageTab[] = ["spawns", "hunt", "forms", "legendary", "shiny", "breeding", "evolution", "upgrade", "catching", "fishing", "ride", "fossils", "start", "journey", "builds", "counters", "moves", "abilities", "held", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "biomes", "places", "berries", "money", "help", "about"];
+const TABS: PageTab[] = ["spawns", "hunt", "forms", "legendary", "shiny", "breeding", "evolution", "upgrade", "catching", "fishing", "ride", "fossils", "start", "journey", "builds", "plans", "counters", "moves", "abilities", "held", "training", "trainers", "raid", "type-chart", "drops", "food", "items", "biomes", "places", "berries", "money", "help", "about"];
 
 const readTab = (params: URLSearchParams): PageTab =>
   TABS.find((tab) => tab === params.get("tab")) ?? "spawns";
@@ -831,6 +832,7 @@ const App: React.FC = () => {
             selection={builds}
             onChange={setBuilds}
             onOpenHunt={handleOpenHunt}
+            onOpenPlans={() => handleOpenPage("plans")}
             onOpenBreeding={handleOpenBreeding}
             onOpenTraining={(plan, dexId) => {
               setTraining({ plan, dexId });
@@ -1096,6 +1098,22 @@ const App: React.FC = () => {
             onOpenBuilds={handleBuildForTrainer}
             onOpenEvolution={handleOpenEvolution}
             lang={lang}
+            t={t}
+          />
+        ) : activeTab === "plans" ? (
+          <PlansPage
+            builds={builds.shared ? { team: loadTeam(), slot: null } : builds}
+            journey={journey}
+            hunt={ownHunt(hunt)}
+            onOpenPlan={(plan) => openBuilds(() => plan)}
+            onOpenBuilds={() => openBuilds((current) => ({ ...current, slot: null, guest: undefined }))}
+            onOpenJourney={handleOpenJourney}
+            onOpenSteps={() => handleOpenStart("steps")}
+            onOpenHunt={() => handleOpenHunt()}
+            onOpenBasket={() => {
+              setMoney({ calc: "buy" });
+              handleOpenPage("money");
+            }}
             t={t}
           />
         ) : activeTab === "counters" ? (
