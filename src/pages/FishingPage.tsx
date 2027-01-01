@@ -85,19 +85,19 @@ export const FishingPage: React.FC<FishingPageProps> = ({ spawns, selection, onC
               <h2 id="fishing-start" className="text-base font-bold text-white">
                 {x.startTitle}
               </h2>
-              <button type="button" onClick={() => openItem(data.rod.id)} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-700 bg-slate-950/60 px-3 text-sm font-semibold text-amber-200 hover:border-amber-300/60 cursor-pointer">
+              <button type="button" onClick={() => openItem(data.rod.id)} className="inline-flex min-h-11 items-center gap-2 rounded-xl border-2 border-slate-700 bg-slate-800/80 px-3 text-sm font-bold text-amber-200 hover:border-amber-300 cursor-pointer">
                 <ItemIcon id={data.rod.id} className="h-6 w-6" />
                 {x.getRod}
               </button>
             </div>
             <ol className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
               {x.steps((data.rod.price ?? 0).toLocaleString('en-US')).map(([title, text], i) => (
-                <li key={title} className="flex gap-3 rounded-xl border border-slate-700/70 bg-slate-950/50 p-3">
+                <li key={title} className="flex gap-3 rounded-xl bg-slate-800/60 p-3">
                   <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-400 text-sm font-extrabold text-slate-950">
                     {i + 1}
                   </span>
                   <span className="min-w-0">
-                    <strong className="block text-sm text-white">{title}</strong>
+                    <strong className="block text-base leading-tight text-white">{title}</strong>
                     <span className="mt-0.5 block text-sm leading-relaxed text-slate-300">{text}</span>
                   </span>
                 </li>

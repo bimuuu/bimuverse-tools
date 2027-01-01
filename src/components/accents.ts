@@ -8,6 +8,7 @@ export const ACCENTS = {
   yellow: { icon: 'text-yellow-300', border: 'border-yellow-300/50', focus: 'focus:border-yellow-300', hover: 'hover:border-yellow-300/60', active: 'border-yellow-300 bg-yellow-300', soft: 'border-yellow-300 bg-yellow-300/10' },
   teal: { icon: 'text-teal-300', border: 'border-teal-300/50', focus: 'focus:border-teal-300', hover: 'hover:border-teal-300/60', active: 'border-teal-300 bg-teal-300', soft: 'border-teal-300 bg-teal-300/10' },
   cyan: { icon: 'text-cyan-300', border: 'border-cyan-300/50', focus: 'focus:border-cyan-300', hover: 'hover:border-cyan-300/60', active: 'border-cyan-300 bg-cyan-300', soft: 'border-cyan-300 bg-cyan-300/10' },
+  sky: { icon: 'text-sky-300', border: 'border-sky-300/50', focus: 'focus:border-sky-300', hover: 'hover:border-sky-300/60', active: 'border-sky-300 bg-sky-300', soft: 'border-sky-300 bg-sky-300/10' },
   lime: { icon: 'text-lime-300', border: 'border-lime-300/50', focus: 'focus:border-lime-300', hover: 'hover:border-lime-300/60', active: 'border-lime-300 bg-lime-300', soft: 'border-lime-300 bg-lime-300/10' },
   amber: { icon: 'text-amber-300', border: 'border-amber-300/50', focus: 'focus:border-amber-300', hover: 'hover:border-amber-300/60', active: 'border-amber-300 bg-amber-300', soft: 'border-amber-300 bg-amber-300/10' },
   fuchsia: { icon: 'text-fuchsia-300', border: 'border-fuchsia-300/50', focus: 'focus:border-fuchsia-300', hover: 'hover:border-fuchsia-300/60', active: 'border-fuchsia-300 bg-fuchsia-300', soft: 'border-fuchsia-300 bg-fuchsia-300/10' },

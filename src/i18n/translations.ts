@@ -923,6 +923,7 @@ export interface Translations {
     time: string;
     found: (n: number, wait: string) => string;
     empty: (share: string) => string;
+    cardHint: string;
     showAll: (n: number) => string;
     showLess: string;
     myRod: string;
@@ -2923,6 +2924,7 @@ const th: Translations = {
     time: "ช่วงเวลา",
     found: (n, wait) => `ตกได้ ${n} แบบ · ปลากินเบ็ดทุก ~${wait}`,
     empty: (share) => `อีก ${share} จะดึงขึ้นมาแล้วไม่ได้อะไร`,
+    cardHint: "% คือโอกาสที่ตัวที่กัดเบ็ดเป็นตัวนี้ ด้านล่างคือเวลารอโดยเฉลี่ย กดเพื่อดูเหยื่อที่ช่วย",
     showAll: (n) => `ดูทั้งหมด ${n} รายการ`,
     showLess: "แสดงน้อยลง",
     myRod: "เบ็ดของฉัน",
@@ -5109,6 +5111,7 @@ const en: Translations = {
     time: "Time of day",
     found: (n, wait) => `${n} kinds bite · one bite every ~${wait}`,
     empty: (share) => `The other ${share} of the time you reel in nothing`,
+    cardHint: "%: chance that a bite is this one. Below it: average wait. Press one for the bait that helps",
     showAll: (n) => `Show all ${n}`,
     showLess: "Show less",
     myRod: "My rod",

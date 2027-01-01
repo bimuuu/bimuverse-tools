@@ -185,7 +185,7 @@ export const EvPlanner: React.FC<EvPlannerProps> = ({ data, spawns, selection, o
         <h2 id="training-items" className="mb-3 text-lg font-bold text-white">
           {x.itemsTitle}
         </h2>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {kinds.map(({ id, item, count, price }) => (
             <Panel as="button" key={id} type="button" onClick={() => openItem(id)} className={CARD}>
               <ItemIcon id={id} className="h-11 w-11" />

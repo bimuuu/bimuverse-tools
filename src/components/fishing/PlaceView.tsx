@@ -1,11 +1,13 @@
 import React, { useMemo, useState } from 'react';
-import { Castle, Flower2, Droplets, Mountain, MountainSnow, Shell, Sprout, Sun, TreePalm, Trees, Umbrella, Waves, type LucideIcon } from 'lucide-react';
+import { Castle, Flower2, Droplets, Moon, Mountain, MountainSnow, Shell, Sprout, Sun, TreePalm, Trees, Umbrella, Waves, type LucideIcon } from 'lucide-react';
 import type { FishingData, FishingSelection, Language, SpawnEntry, SpawnFoodData } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { getStructureName } from '../../i18n/spawnPlaces';
 import { DEFAULT_WATER, LEVELS, WATERS, getBiteSeconds, getCatchSeconds, getFish, getFishPlaces, getRod, type FishPlace, type Water } from '../../utils/fishing';
 import { formatShare } from '../../utils/spawnFood';
-import { BigSprite } from '../BigSprite';
+import { Choice } from '../Choices';
+import { ShowAllButton } from '../ShowAllButton';
+import { FishCard } from './FishCard';
 import { RodPicker } from './RodPicker';
 import { Panel } from '../Panel';
 
@@ -57,37 +59,31 @@ export const PlaceView: React.FC<FishingViewProps> = ({ data, spawns, byDex, sel
             const Icon = ICONS[w];
             const active = w === water;
             return (
-              <button
+              <Choice
                 key={w}
-                type="button"
-                aria-pressed={active}
+                active={active}
+                accent="sky"
                 onClick={() => onChange({ ...selection, water: w === DEFAULT_WATER ? undefined : w, place: undefined })}
-                className={`flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl border-2 px-1.5 py-2 text-center text-xs font-bold leading-tight transition-colors cursor-pointer sm:flex-row sm:gap-2 sm:text-sm ${
-                  active ? 'border-sky-400 bg-sky-400 text-slate-950' : 'border-slate-700 bg-slate-950/60 text-white hover:border-sky-400'
-                }`}
+                className="flex flex-col items-center justify-center gap-1 px-1.5 py-2 text-center sm:flex-row sm:gap-2 sm:text-sm"
               >
-                <Icon className={`h-5 w-5 shrink-0 ${active ? '' : 'text-sky-300'}`} />
+                <Icon aria-hidden className={`h-5 w-5 shrink-0 ${active ? '' : 'text-sky-300'}`} />
                 {x.waters[w]}
-              </button>
+              </Choice>
             );
           })}
         </div>
         {choices.length > 1 && (
-          <div role="group" aria-label={x.which} className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-slate-800 pt-3">
-            <span className="mr-1 text-xs text-slate-400">{x.which}</span>
-            {choices.map((p) => (
-              <button
-                key={p.key}
-                type="button"
-                aria-pressed={p === place}
-                onClick={() => onChange({ ...selection, place: p === choices[0] ? undefined : p.key })}
-                className={`min-h-10 rounded-lg border px-3 text-xs font-semibold cursor-pointer sm:min-h-9 ${
-                  p === place ? 'border-sky-400 bg-sky-400/20 text-sky-100' : 'border-slate-700 bg-slate-950/60 text-slate-300 hover:border-slate-500 hover:text-white'
-                }`}
-              >
-                {nameOf(p)}
-              </button>
-            ))}
+          <div className="mt-4">
+            <p aria-hidden className="mb-1.5 text-sm font-bold text-white">
+              {x.which}
+            </p>
+            <div role="group" aria-label={x.which} className="flex flex-wrap gap-1.5">
+              {choices.map((p) => (
+                <Choice key={p.key} active={p === place} accent="sky" onClick={() => onChange({ ...selection, place: p === choices[0] ? undefined : p.key })}>
+                  {nameOf(p)}
+                </Choice>
+              ))}
+            </div>
           </div>
         )}
       </Panel>
@@ -97,67 +93,52 @@ export const PlaceView: React.FC<FishingViewProps> = ({ data, spawns, byDex, sel
         <Panel as="section" aria-labelledby="fishing-found" border="border border-sky-400/40">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
-              <h2 id="fishing-found" className="text-lg font-extrabold text-white">
+              <h2 id="fishing-found" className="text-xl font-extrabold text-white">
                 {title}
               </h2>
-              {place.biomes.length > 1 && nameOf(place) !== x.mostBiomes && <p className="text-xs text-slate-400">{x.alsoIn(place.biomes.slice(1).map(biomeName).join(', '))}</p>}
+              {place.biomes.length > 1 && nameOf(place) !== x.mostBiomes && <p className="text-[13px] text-slate-300">{x.alsoIn(place.biomes.slice(1).map(biomeName).join(', '))}</p>}
               <p className="mt-0.5 text-sm text-slate-300" aria-live="polite">
                 {x.found(fish.length, x.duration(getBiteSeconds(data, rod.lure)))}
               </p>
             </div>
             {place.night && (
-              <div role="group" aria-label={x.time} className="flex rounded-xl border border-slate-700 bg-slate-950/60 p-1">
-                {[false, true].map((n) => (
-                  <button
-                    key={String(n)}
-                    type="button"
-                    aria-pressed={night === n}
-                    onClick={() => onChange({ ...selection, night: n || undefined })}
-                    className={`min-h-9 rounded-lg px-3 text-xs font-bold cursor-pointer ${night === n ? 'bg-sky-400 text-slate-950' : 'text-slate-300 hover:text-white'}`}
-                  >
-                    {n ? t.food.dayTimes.night : t.food.dayTimes.day}
-                  </button>
-                ))}
+              <div role="group" aria-label={x.time} className="flex gap-1.5">
+                {[false, true].map((n) => {
+                  const Icon = n ? Moon : Sun;
+                  return (
+                    <Choice key={String(n)} active={night === n} accent="sky" onClick={() => onChange({ ...selection, night: n || undefined })} className="flex items-center gap-1.5 px-3 py-1.5">
+                      <Icon aria-hidden className="h-4 w-4 shrink-0" />
+                      {n ? t.food.dayTimes.night : t.food.dayTimes.day}
+                    </Choice>
+                  );
+                })}
               </div>
             )}
           </div>
-          <ul className="mt-3 grid grid-cols-1 gap-2 min-[400px]:grid-cols-2 xl:grid-cols-3">
+          <p className="mt-2 text-[13px] text-slate-300">{x.cardHint}</p>
+          <ul className="mt-3 grid auto-rows-fr grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 xl:grid-cols-4">
             {shown.map((f) => {
               const entry = byDex.get(f.dex);
               return (
                 entry && (
-                  <li key={`${f.dex}|${f.label ?? ''}`}>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onChange({ view: 'pokemon', dexId: f.dex, form: f.label, lure: selection.lure, luck: selection.luck });
-                        window.scrollTo({ top: 0 });
-                      }}
-                      className="flex h-full w-full items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/50 px-2 py-1.5 text-left hover:border-sky-400/70 cursor-pointer"
-                    >
-                      <BigSprite src={entry.sprite} className="h-14 w-14 shrink-0" />
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-bold text-white">{entry.name}</span>
-                        {f.label && <span className="block truncate text-[11px] text-slate-400">{f.label.replace(/-/g, ' ')}</span>}
-                        <span className="block text-[11px] text-slate-400">~{x.duration(getCatchSeconds(data, f.chance, rod.lure))}</span>
-                      </span>
-                      <span className="shrink-0 text-base font-extrabold tabular-nums text-sky-200">{formatShare(f.chance)}</span>
-                    </button>
-                  </li>
+                  <FishCard
+                    key={`${f.dex}|${f.label ?? ''}`}
+                    pokemon={entry}
+                    types={spawns.forms[f.form].types}
+                    form={f.label}
+                    chance={formatShare(f.chance)}
+                    wait={`~${x.duration(getCatchSeconds(data, f.chance, rod.lure))}`}
+                    onClick={() => {
+                      onChange({ view: 'pokemon', dexId: f.dex, form: f.label, lure: selection.lure, luck: selection.luck });
+                      window.scrollTo({ top: 0 });
+                    }}
+                  />
                 )
               );
             })}
           </ul>
-          {fish.length > SHOWN && (
-            <button
-              type="button"
-              onClick={() => setAllFor(allFor === listKey ? '' : listKey)}
-              className="mt-3 min-h-11 w-full rounded-xl border border-slate-700 bg-slate-900 text-sm font-semibold text-slate-200 hover:border-sky-400/60 hover:text-white cursor-pointer"
-            >
-              {allFor === listKey ? x.showLess : x.showAll(fish.length)}
-            </button>
-          )}
-          {empty > 0.01 && <p className="mt-3 text-xs text-slate-400">{x.empty(formatShare(empty))}</p>}
+          {fish.length > SHOWN && <ShowAllButton open={allFor === listKey} onToggle={() => setAllFor(allFor === listKey ? '' : listKey)} more={x.showAll(fish.length)} less={x.showLess} />}
+          {empty > 0.01 && <p className="mt-3 text-[13px] text-slate-300">{x.empty(formatShare(empty))}</p>}
         </Panel>
       </div>
     </>

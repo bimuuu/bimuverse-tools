@@ -1,11 +1,12 @@
 import React, { useContext } from 'react';
-import { PackageSearch } from 'lucide-react';
+import { ChartNoAxesColumn, Dumbbell, Egg, Ellipsis, Gem, PackageSearch, Shapes, Smile, Star, Timer, type LucideIcon } from 'lucide-react';
 import type { FishingBait, FishingData, FishingSelection, Language, SpawnFoodData } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { formatBattleTermName } from '../../utils/battleTerms';
 import { BAIT_GROUPS, getBaits, type BaitGroup } from '../../utils/fishing';
 import { OpenItemContext } from '../../utils/openItem';
 import { formatShare, getRodBuckets } from '../../utils/spawnFood';
+import { Choice } from '../Choices';
 import { ItemIcon } from '../items/ItemIcon';
 import { Panel } from '../Panel';
 
@@ -17,6 +18,22 @@ interface BaitViewProps {
   lang: Language;
   t: Translations;
 }
+
+const WISH_LOOKS: Record<BaitGroup, [LucideIcon, string]> = {
+  rarity: [Gem, 'text-fuchsia-300'],
+  bite: [Timer, 'text-orange-300'],
+  shiny: [Star, 'text-yellow-300'],
+  type: [Shapes, 'text-emerald-300'],
+  egg: [Egg, 'text-orange-200'],
+  ev: [Dumbbell, 'text-red-300'],
+  iv: [ChartNoAxesColumn, 'text-sky-300'],
+  nature: [Smile, 'text-pink-300'],
+  other: [Ellipsis, 'text-slate-300'],
+};
+const wishIcon = (group: BaitGroup, active: boolean) => {
+  const [Icon, color] = WISH_LOOKS[group];
+  return <Icon aria-hidden className={`h-5 w-5 shrink-0 ${active ? '' : color}`} />;
+};
 
 /** Share of the two rarest groups. */
 function getRareShare(spawns: SpawnFoodData, tier: number): string {
@@ -58,17 +75,10 @@ export const BaitView: React.FC<BaitViewProps> = ({ data, spawns, selection, onC
         </h2>
         <div role="group" aria-labelledby="fishing-wish" className="mt-2 grid grid-cols-3 gap-1.5 sm:gap-2 lg:grid-cols-9">
           {BAIT_GROUPS.map((g) => (
-            <button
-              key={g}
-              type="button"
-              aria-pressed={g === group}
-              onClick={() => onChange({ ...selection, bait: g === 'rarity' ? undefined : g })}
-              className={`min-h-12 rounded-xl border-2 px-1.5 py-1.5 text-center text-xs font-bold leading-tight transition-colors cursor-pointer sm:text-sm ${
-                g === group ? 'border-sky-400 bg-sky-400 text-slate-950' : 'border-slate-700 bg-slate-950/60 text-white hover:border-sky-400'
-              }`}
-            >
+            <Choice key={g} active={g === group} accent="sky" onClick={() => onChange({ ...selection, bait: g === 'rarity' ? undefined : g })} className="flex flex-col items-center justify-center gap-1 px-1.5 py-2 text-center">
+              {wishIcon(g, g === group)}
               {x.wishes[g]}
-            </button>
+            </Choice>
           ))}
         </div>
         <p className="mt-3 text-sm text-slate-300">{x.howToUse}</p>
@@ -76,31 +86,30 @@ export const BaitView: React.FC<BaitViewProps> = ({ data, spawns, selection, onC
       <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {getBaits(data, group).map(({ bait, effects, others }) => (
           <li key={bait.id}>
-            <Panel
-              as="button"
+            <button
               type="button"
               onClick={() => openItem(bait.id)}
-              padding="p-3.5" className="flex h-full w-full items-start gap-3 text-left transition-colors hover:border-sky-400/60 cursor-pointer"
+              className="flex h-full w-full items-start gap-3 rounded-2xl border-2 border-slate-700 bg-slate-800/60 p-3.5 text-left hover:border-amber-300 cursor-pointer"
             >
-              <ItemIcon id={bait.id} className="h-10 w-10" />
+              <span className="shrink-0 rounded-xl bg-slate-950/60 p-1.5">
+                <ItemIcon id={bait.id} className="h-12 w-12" />
+              </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-sm font-bold text-white">
-                  {bait.name}
-                  {lang === 'th' && bait.th && <span className="font-normal text-slate-400"> {bait.th}</span>}
-                </span>
+                <span className="block text-base font-bold leading-tight text-white">{bait.name}</span>
+                {lang === 'th' && bait.th && <span className="block text-[13px] text-slate-300">{bait.th}</span>}
                 {effects.map((e) => (
-                  <span key={e.join()} className="mt-0.5 block text-sm font-semibold text-sky-200">
+                  <span key={e.join()} className="mt-1 block text-base font-bold leading-snug text-sky-200">
                     {describe(e)}
                   </span>
                 ))}
                 {others.map((e) => (
-                  <span key={e.join()} className="mt-0.5 block text-xs text-slate-300">
+                  <span key={e.join()} className="mt-0.5 block text-[13px] text-slate-200">
                     + {describe(e)}
                   </span>
                 ))}
               </span>
-              <PackageSearch aria-label={t.items.open} className="mt-0.5 h-4 w-4 shrink-0 text-amber-200" />
-            </Panel>
+              <PackageSearch aria-label={t.items.open} className="h-5 w-5 shrink-0 text-amber-200" />
+            </button>
           </li>
         ))}
       </ul>

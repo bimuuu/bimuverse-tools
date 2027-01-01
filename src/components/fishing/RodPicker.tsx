@@ -2,6 +2,7 @@ import React from 'react';
 import type { FishingSelection } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { LEVELS } from '../../utils/fishing';
+import { Choice } from '../Choices';
 import { Panel } from '../Panel';
 
 interface RodPickerProps {
@@ -27,7 +28,7 @@ export const RodPicker: React.FC<RodPickerProps> = ({ selection, onChange, hints
           const level = selection[kind] ?? 0;
           return (
             <div key={kind}>
-              <p id={`fishing-${kind}`} className="text-xs text-slate-300">
+              <p id={`fishing-${kind}`} className="text-[13px] text-slate-200">
                 <strong className="text-sm text-sky-200">{x.enchants[kind]}</strong> · {x.enchantHints[kind]}
               </p>
               <div role="group" aria-labelledby={`fishing-${kind}`} className="mt-1.5 grid grid-cols-4 gap-1.5">
@@ -35,19 +36,11 @@ export const RodPicker: React.FC<RodPickerProps> = ({ selection, onChange, hints
                   const active = level === n;
                   const top = kind === 'lure' && best === n;
                   return (
-                    <button
-                      key={n}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => onChange({ ...selection, [kind]: n || undefined })}
-                      className={`flex min-h-12 flex-col items-center justify-center rounded-xl border-2 px-1 py-1 leading-tight transition-colors cursor-pointer ${
-                        active ? 'border-sky-400 bg-sky-400 text-slate-950' : top ? 'border-emerald-400/70 bg-slate-950/60 text-white hover:border-sky-400' : 'border-slate-700 bg-slate-950/60 text-white hover:border-sky-400'
-                      }`}
-                    >
-                      <span className="text-sm font-bold">{n || x.none}</span>
-                      {hints[kind]?.[n] && <span className={`text-[11px] ${active ? 'text-slate-900' : 'text-slate-300'}`}>{hints[kind][n]}</span>}
-                      {top && <span className={`text-[11px] font-bold ${active ? 'text-slate-950' : 'text-emerald-300'}`}>{x.fastest}</span>}
-                    </button>
+                    <Choice key={n} active={active} accent="sky" onClick={() => onChange({ ...selection, [kind]: n || undefined })} className="flex flex-col items-center justify-center px-1 py-1.5">
+                      <span className="text-base">{n || x.none}</span>
+                      {hints[kind]?.[n] && <span className={`text-xs font-semibold ${active ? '' : 'text-slate-200'}`}>{hints[kind][n]}</span>}
+                      {top && <span className={`mt-0.5 rounded px-1 text-xs ${active ? 'bg-slate-950 text-emerald-300' : 'bg-emerald-300 text-slate-950'}`}>{x.fastest}</span>}
+                    </Choice>
                   );
                 })}
               </div>

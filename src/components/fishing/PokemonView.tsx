@@ -1,5 +1,5 @@
 import React, { useContext, useMemo, useState } from 'react';
-import { ArrowUpRight, MapPin, PackageSearch } from 'lucide-react';
+import { ArrowUpRight, Gem, MapPin, PackageSearch, ThumbsUp, Trophy } from 'lucide-react';
 import type { SpawnEntry } from '../../types';
 import { LEVELS, getBaitPicks, getCatchSeconds, getChanceWith, getFishSpots, getRod, type BaitPick, type FishSpot } from '../../utils/fishing';
 import { OpenItemContext } from '../../utils/openItem';
@@ -7,7 +7,11 @@ import { formatShare, formatTimes, getTargets, type SpawnTarget } from '../../ut
 import { PokemonPicker } from '../builds/PokemonPicker';
 import { describeSpot } from '../food/SpotCard';
 import { ItemIcon } from '../items/ItemIcon';
-import { BigSprite } from '../BigSprite';
+import { ACCENTS } from '../accents';
+import { TYPE_LOOKS } from '../cardLooks';
+import { ShowAllButton } from '../ShowAllButton';
+import { FormPicker, getFormText } from '../pokemon/FormPicker';
+import { FishCard } from './FishCard';
 import { PokemonBanner } from '../pokemon/PokemonBanner';
 import type { FishingViewProps } from './PlaceView';
 import { RodPicker } from './RodPicker';
@@ -19,6 +23,11 @@ interface PokemonViewProps extends FishingViewProps {
   onOpenSpawn: (name: string) => void;
 }
 
+const PICK_LOOKS = {
+  easy: { ...TYPE_LOOKS.water, icon: ThumbsUp },
+  best: { ...TYPE_LOOKS.grass, icon: Trophy },
+  rare: { ...TYPE_LOOKS.electric, icon: Gem },
+};
 const SHOWN_FISH = 24;
 const SHOWN_SPOTS = 6;
 
@@ -37,30 +46,25 @@ export const PokemonView: React.FC<PokemonViewProps> = (props) => {
 
   return (
     <>
-      <Panel raised className="flex flex-col gap-3 sm:flex-row sm:items-end">
-        <div className="w-full sm:w-80">
-          <PokemonPicker spawns={fished} label={x.pick} selected={pokemon} onSelect={select} t={t} />
-        </div>
-        {targets.length > 1 && (
-          <div role="group" aria-label={t.battleFormLabel} className="flex flex-wrap gap-1.5">
-            {targets.map((f) => (
-              <button
-                key={f.key}
-                type="button"
-                aria-pressed={f === target}
-                onClick={() => onChange({ ...selection, form: f.key || undefined, spot: undefined })}
-                className={`min-h-10 rounded-lg border px-3 text-xs font-semibold cursor-pointer sm:min-h-9 ${
-                  f === target ? 'border-sky-400 bg-sky-400/20 text-sky-100' : 'border-slate-700 bg-slate-950/60 text-slate-300 hover:border-slate-500 hover:text-white'
-                }`}
-              >
-                {f.label?.replace(/-/g, ' ') ?? t.normalForm}
-              </button>
-            ))}
+      <Panel raised>
+        <div className="flex items-end gap-2 sm:gap-3">
+          <div className="min-w-0 flex-1 sm:max-w-80">
+            <PokemonPicker spawns={fished} label={x.pick} selected={pokemon} onSelect={select} t={t} />
           </div>
-        )}
-        {selection.dexId && (
-          <ClearButton onClick={() => onChange({ view: 'pokemon', lure: selection.lure, luck: selection.luck })} className="w-fit sm:ml-auto">{x.clear}</ClearButton>
-        )}
+          {selection.dexId && (
+            <ClearButton onClick={() => onChange({ view: 'pokemon', lure: selection.lure, luck: selection.luck })} className="shrink-0">
+              {x.clear}
+            </ClearButton>
+          )}
+        </div>
+        <FormPicker
+          options={targets.map((f) => ({ id: f.key, text: getFormText(f.label, t), types: f.info.types }))}
+          value={target?.key ?? ''}
+          onChange={(key) => onChange({ ...selection, form: key || undefined, spot: undefined })}
+          accent="sky"
+          className="mt-3"
+          t={t}
+        />
       </Panel>
 
       {pokemon && target ? (
@@ -77,22 +81,12 @@ export const PokemonView: React.FC<PokemonViewProps> = (props) => {
           <h2 id="fishing-all" className="mb-3 text-base font-bold text-white">
             {x.allFish(fished.length)}
           </h2>
-          <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-8">
+          <ul className="grid auto-rows-fr grid-cols-2 gap-2 min-[400px]:grid-cols-3 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6">
             {(all ? fished : fished.slice(0, SHOWN_FISH)).map((s) => (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => select(s.dexId!)}
-                className="flex flex-col items-center gap-1 rounded-xl border border-slate-800 bg-slate-900/75 px-1 py-2 hover:border-sky-400/70 cursor-pointer"
-              >
-                <BigSprite src={s.sprite} className="h-16 w-16" />
-                <span className="w-full truncate text-center text-xs font-semibold text-slate-200">{s.name}</span>
-              </button>
+              <FishCard key={s.id} pokemon={s} onClick={() => select(s.dexId!)} />
             ))}
-          </div>
-          <button type="button" onClick={() => setAll(!all)} className="mt-3 min-h-11 w-full rounded-xl border border-slate-700 bg-slate-900 text-sm font-semibold text-slate-200 hover:border-sky-400/60 hover:text-white cursor-pointer">
-            {all ? x.showLess : x.showAll(fished.length)}
-          </button>
+          </ul>
+          <ShowAllButton open={all} onToggle={() => setAll(!all)} more={x.showAll(fished.length)} less={x.showLess} />
         </section>
       )}
     </>
@@ -135,20 +129,20 @@ const Answer: React.FC<PokemonViewProps & { pokemon: SpawnEntry; target: SpawnTa
           <PokemonBanner name={pokemon.name} form={target.label} sprite={pokemon.sprite} types={target.info.types} className="-mx-4 -mt-4 rounded-t-[14px]" t={t} />
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
             <div className="min-w-0">
-              <p className="text-xs font-semibold text-sky-200">{x.fishAt}</p>
-              <p className="flex items-start gap-1.5 text-xl font-extrabold leading-tight text-white">
-                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-sky-300" />
+              <p className="text-sm font-bold text-sky-200">{x.fishAt}</p>
+              <p className="flex items-start gap-1.5 text-2xl font-extrabold leading-tight text-white">
+                <MapPin className="mt-0.5 h-6 w-6 shrink-0 text-sky-300" />
                 {nameOf(spot)}
               </p>
               {spot.biomes.length > 1 && (
-                <details className="mt-1 text-xs text-slate-300">
+                <details className="mt-1 text-sm text-slate-200">
                   <summary className="inline-flex min-h-10 cursor-pointer items-center text-sky-200 hover:text-sky-100 sm:min-h-0">{x.sameIn(spot.biomes.length)}</summary>
                   <p className="mt-1 leading-relaxed">{spot.biomes.map(biomeName).join(', ')}</p>
                 </details>
               )}
               <ul className="mt-2 flex flex-wrap gap-1.5">
                 {describe(spot).map(({ text, special }) => (
-                  <li key={text} className={`rounded-lg border px-2 py-0.5 text-xs font-medium ${special ? 'border-amber-500/40 bg-amber-500/10 text-amber-200' : 'border-slate-700 bg-slate-800/70 text-slate-300'}`}>
+                  <li key={text} className={`rounded-md px-2 py-1 text-[13px] font-semibold ${special ? 'bg-amber-300 text-slate-950' : 'bg-slate-700 text-white'}`}>
                     {text}
                   </li>
                 ))}
@@ -156,12 +150,12 @@ const Answer: React.FC<PokemonViewProps & { pokemon: SpawnEntry; target: SpawnTa
             </div>
             <div className="flex min-w-0 flex-wrap gap-2" aria-live="polite">
               <div className="flex-1 rounded-xl bg-slate-950/60 px-3 py-2.5 sm:px-4">
-                <p className="text-xs text-slate-400">{x.chance}</p>
-                <p className="text-2xl font-extrabold tabular-nums text-sky-200">{formatShare(spot.chance)}</p>
+                <p className="text-[13px] font-semibold text-slate-200">{x.chance}</p>
+                <p className="text-3xl font-extrabold tabular-nums text-sky-200">{formatShare(spot.chance)}</p>
               </div>
               <div className="flex-1 whitespace-nowrap rounded-xl bg-slate-950/60 px-3 py-2.5 sm:px-4">
-                <p className="text-xs text-slate-400">{x.waiting}</p>
-                <p className="text-2xl font-extrabold tabular-nums text-white">{show(seconds(spot.chance))}</p>
+                <p className="text-[13px] font-semibold text-slate-200">{x.waiting}</p>
+                <p className="text-3xl font-extrabold tabular-nums text-white">{show(seconds(spot.chance))}</p>
               </div>
             </div>
           </div>
@@ -174,7 +168,7 @@ const Answer: React.FC<PokemonViewProps & { pokemon: SpawnEntry; target: SpawnTa
           <h2 id="fishing-bait" className="mb-3 text-lg font-bold text-white">
             {x.baitTitle}
           </h2>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-[repeat(auto-fit,minmax(17rem,1fr))] sm:gap-4">
             {picks.map((pick) => (
               <BaitCard key={pick.kind} pick={pick} base={spot.chance} name={(id) => data.baits.find((b) => b.id === id)!.name} time={show(pick.seconds)} poke={data.bait} t={t} />
             ))}
@@ -197,27 +191,23 @@ const Answer: React.FC<PokemonViewProps & { pokemon: SpawnEntry; target: SpawnTa
                   onChange({ ...selection, spot: s.key });
                   window.scrollTo({ top: 0 });
                 }}
-                className={`flex items-center justify-between gap-3 rounded-xl border px-3 py-2.5 text-left cursor-pointer ${s === spot ? 'border-sky-400 bg-sky-400/10' : 'border-slate-800 bg-slate-900/75 hover:border-sky-400/60'}`}
+                className={`flex items-center justify-between gap-3 rounded-xl border-2 px-3 py-2.5 text-left cursor-pointer ${s === spot ? ACCENTS.sky.soft : 'border-slate-700 bg-slate-800/60 hover:border-slate-400'}`}
               >
                 <span className="min-w-0">
-                  <span className="block truncate text-sm font-bold text-white">
+                  <span className="block break-words text-base font-bold leading-tight text-white">
                     {nameOf(s)}
-                    {s.biomes.length > 1 && s.biomes.length <= 8 && <span className="font-normal text-slate-400"> +{s.biomes.length - 1}</span>}
+                    {s.biomes.length > 1 && s.biomes.length <= 8 && <span className="font-semibold text-slate-300"> +{s.biomes.length - 1}</span>}
                   </span>
-                  <span className="block text-xs leading-snug text-slate-400">{describe(s).map((d) => d.text).join(' · ')}</span>
+                  <span className="mt-0.5 block text-[13px] leading-snug text-slate-300">{describe(s).map((d) => d.text).join(' · ')}</span>
                 </span>
                 <span className="shrink-0 text-right">
-                  <span className="block text-base font-extrabold tabular-nums text-sky-200">{formatShare(s.chance)}</span>
-                  <span className="block text-[11px] text-slate-400">{show(seconds(s.chance))}</span>
+                  <span className="block text-lg font-extrabold leading-tight tabular-nums text-sky-200">{formatShare(s.chance)}</span>
+                  <span className="block text-[13px] text-slate-300">{show(seconds(s.chance))}</span>
                 </span>
               </button>
             ))}
           </div>
-          {spots.length > SHOWN_SPOTS && (
-            <button type="button" onClick={() => setAll(!all)} className="mt-3 min-h-11 w-full rounded-xl border border-slate-700 bg-slate-900 text-sm font-semibold text-slate-200 hover:border-sky-400/60 hover:text-white cursor-pointer">
-              {all ? x.showLess : x.showAll(spots.length)}
-            </button>
-          )}
+          {spots.length > SHOWN_SPOTS && <ShowAllButton open={all} onToggle={() => setAll(!all)} more={x.showAll(spots.length)} less={x.showLess} />}
         </section>
       )}
 
@@ -233,29 +223,31 @@ const BaitCard: React.FC<{ pick: BaitPick; base: number; name: (id: string) => s
   const x = t.fishing;
   const openItem = useContext(OpenItemContext);
   const direct = pick.mix.length === 1 && pick.mix[0][1] === 1;
+  const { icon: Icon, frame, band, mark } = PICK_LOOKS[pick.kind];
   const row = (id: string, label: string) => (
-    <button key={id} type="button" onClick={() => openItem(id)} className="flex min-h-10 w-full items-center gap-2 rounded-lg px-1 text-left text-sm font-semibold text-white hover:bg-slate-800 cursor-pointer">
-      <ItemIcon id={id} className="h-7 w-7" />
+    <button key={id} type="button" onClick={() => openItem(id)} className="flex min-h-14 w-full items-center gap-3 rounded-xl border-2 border-slate-700 bg-slate-800/60 px-2.5 py-1.5 text-left text-base font-bold leading-tight text-white hover:border-amber-300 cursor-pointer">
+      <ItemIcon id={id} className="h-10 w-10" />
       <span className="min-w-0 flex-1">{label}</span>
-      <PackageSearch aria-label={t.items.open} className="h-4 w-4 shrink-0 text-amber-200" />
+      <PackageSearch aria-label={t.items.open} className="h-5 w-5 shrink-0 text-amber-200" />
     </button>
   );
   return (
-    <Panel as="article" border={pick.kind === 'easy' ? 'border border-sky-400/50' : undefined} className="flex flex-col gap-3">
-      <div className="flex items-start justify-between gap-3">
-        <span className={`rounded-lg px-2 py-0.5 text-xs font-bold ${pick.kind === 'easy' ? 'bg-sky-400 text-slate-950' : pick.kind === 'best' ? 'bg-emerald-400 text-slate-950' : 'border border-amber-500/40 bg-amber-500/10 text-amber-200'}`}>{x.picks[pick.kind]}</span>
-        <span className="text-right">
-          <span className="block text-2xl font-extrabold leading-none tabular-nums text-sky-200">{formatShare(pick.chance)}</span>
-          <span className="mt-1 block text-xs font-semibold text-emerald-300">
+    <article className={`flex flex-col overflow-hidden rounded-2xl border-2 bg-slate-900 ${frame.split(' ')[0]}`}>
+      <div className={`relative flex items-center justify-between gap-3 overflow-hidden bg-gradient-to-r p-3.5 ${band}`}>
+        <Icon aria-hidden className={`absolute -bottom-6 -right-3 h-24 w-24 opacity-15 ${mark}`} />
+        <h3 className="relative min-w-0 text-lg font-extrabold leading-tight text-white">{x.picks[pick.kind]}</h3>
+        <p className="relative shrink-0 rounded-xl bg-slate-950/85 px-3 py-2 text-center">
+          <span className="block text-2xl font-extrabold leading-none tabular-nums text-white">{formatShare(pick.chance)}</span>
+          <span className="mt-1 block text-[13px] font-bold text-emerald-300">
             ×{formatTimes(pick.chance / base)} · {time}
           </span>
-        </span>
+        </p>
       </div>
-      <div>{pick.mix.map(([id, n]) => row(id, n > 1 ? `${name(id)} ×${n}` : name(id)))}</div>
-      <div className="mt-auto border-t border-slate-800 pt-2 text-xs text-slate-300">
-        {direct ? x.direct : x.cook(poke.name)}
+      <div className="flex flex-1 flex-col gap-2 p-3.5">
+        {pick.mix.map(([id, n]) => row(id, n > 1 ? `${name(id)} ×${n}` : name(id)))}
+        <p className="pt-1 text-sm leading-relaxed text-slate-200">{direct ? x.direct : x.cook(poke.name)}</p>
         {!direct && row(poke.id, poke.name)}
       </div>
-    </Panel>
+    </article>
   );
 };

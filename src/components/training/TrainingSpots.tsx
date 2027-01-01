@@ -15,6 +15,7 @@ import { BigSprite } from '../BigSprite';
 import { AREA_LOOKS } from '../cardLooks';
 import { AREA_ICONS } from '../IconChoices';
 import { LoadError } from '../LoadError';
+import { ShowAllButton } from '../ShowAllButton';
 import { useByDex } from '../../utils/byDex';
 
 interface TrainingSpotsProps {
@@ -99,11 +100,7 @@ export const TrainingSpots: React.FC<TrainingSpotsProps> = ({ data, pokemon, sta
           })}
         </div>
       )}
-      {spots.length > SHOWN && (
-        <button type="button" onClick={() => setAll(!all)} className="mt-4 min-h-11 w-full rounded-xl border border-slate-700 bg-slate-900 text-sm font-semibold text-slate-200 hover:border-purple-400/60 hover:text-white cursor-pointer">
-          {all ? x.showLess : x.showAll(spots.length)}
-        </button>
-      )}
+      {spots.length > SHOWN && <ShowAllButton open={all} onToggle={() => setAll(!all)} more={x.showAll(spots.length)} less={x.showLess} />}
 
       {open && spawns && <BackToClose onClose={() => setOpen(null)} />}
       {open && spawns && (
