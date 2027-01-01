@@ -1279,6 +1279,7 @@ export interface Translations {
     notes: string;
   };
   hunt: {
+    copyLink: string;
     /** From the team on the Builds page. */
     open: string;
     /** On a card, once it is in the plan. */
@@ -2547,7 +2548,7 @@ const th: Translations = {
       legend: ["ทำไมตัวในตำนานหลายตัวไม่มี % การเกิด", "เพราะไม่ได้เกิดเองแบบสุ่ม ต้องไปที่เฉพาะหรือใช้ของอัญเชิญ หน้าตัวในตำนานบอกวิธีทีละขั้น"],
       groups: ["“All Forest biomes” หมายถึงอะไร", "ไปไบโอมไหนก็ได้ในกลุ่มนั้น กดที่ชื่อบนการ์ดเพื่อดูว่ามีไบโอมอะไรบ้าง"],
       saved: ["ทีมและความคืบหน้าจะหายไหม", "เก็บไว้ในเบราว์เซอร์ที่ใช้อยู่ เปลี่ยนเครื่องหรือล้างข้อมูลเบราว์เซอร์แล้วจะไม่เห็น ถ้าอยากเก็บหลายทีม ให้กด “บันทึกแผนนี้” ในหน้าจัดเซ็ต ถ้าจะย้ายทุกอย่างไปอีกเครื่อง ให้กด “สำรองหรือย้ายเครื่อง” ในหน้าของฉัน"],
-      share: ["ส่งทีมหรือแผนให้เพื่อนอย่างไร", "ในหน้าจัดเซ็ตกด “คัดลอกลิงก์ทีม” (ในมือถือเป็นรูปโซ่) ส่วนแผนล่าให้คัดลอกที่อยู่เว็บส่งได้เลย ของเดิมที่เพื่อนบันทึกไว้จะไม่หาย"],
+      share: ["ส่งทีมหรือแผนให้เพื่อนอย่างไร", "ในหน้าจัดเซ็ตกด “คัดลอกลิงก์ทีม” ในหน้าแผนล่ากด “คัดลอกลิงก์แผน” แล้วส่งให้เพื่อนได้เลย ของเดิมที่เพื่อนบันทึกไว้จะไม่หาย"],
       server: ["ทำไมในเซิร์ฟเวอร์ที่เล่นไม่เหมือนในเว็บ", "เว็บนี้ใช้ข้อมูลของ COBBLEVERSE แบบดั้งเดิม เซิร์ฟเวอร์ที่ปรับการตั้งค่าหรือเพิ่มม็อดเองจึงอาจต่างไป"],
       wrong: ["เจอข้อมูลผิดหรืออยากเสนอแนะ แจ้งที่ไหน", "กดปุ่มด้านล่าง แล้วบอกว่าเจอที่หน้าไหนและควรเป็นอย่างไร ต้องมีบัญชี GitHub"],
     },
@@ -3447,6 +3448,7 @@ const th: Translations = {
     notes: "ควรรู้",
   },
   hunt: {
+    copyLink: "คัดลอกลิงก์แผน",
     open: "ไปจับทีมนี้ที่ไหนดี",
     inPlan: "อยู่ในแผน",
     fullShort: "แผนเต็ม",
@@ -4872,7 +4874,7 @@ const en: Translations = {
       legend: ["Why do many legendaries have no spawn %?", "They don't spawn at random. You go to a certain place or use an item to summon them. The Legendary page shows each step"],
       groups: ["What does “All Forest biomes” mean?", "Any biome in that group works. Press the name on the card to see which ones they are"],
       saved: ["Can I lose my team and progress?", "They are kept in this browser. You won't see them on another device or after clearing browser data. To keep several teams, press “Save this plan” on the Builds page. To take everything to another device, press “Back up or move” on My page"],
-      share: ["How do I send my team or plan to a friend?", "On the Builds page press “Copy team link” (a chain icon on phones). For the Hunt plan, copy the web address. What your friend has saved is kept"],
+      share: ["How do I send my team or plan to a friend?", "On the Builds page press “Copy team link”. On the Hunt plan page press “Copy plan link”. What your friend has saved is kept"],
       server: ["Why is my server different from this site?", "The site follows the original COBBLEVERSE. A server that changes settings or adds mods can differ"],
       wrong: ["I found a mistake or have an idea. Where do I send it?", "Press the button below and say which page it is on and what it should be. You need a GitHub account"],
     },
@@ -5772,6 +5774,7 @@ const en: Translations = {
     notes: "Good to know",
   },
   hunt: {
+    copyLink: "Copy plan link",
     open: "Where to catch this team",
     inPlan: "In plan",
     fullShort: "Plan full",

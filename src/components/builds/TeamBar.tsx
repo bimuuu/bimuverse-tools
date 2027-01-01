@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from 'react';
-import { Check, LayoutGrid, Link2, Map as MapIcon, Plus, Trash2, X } from 'lucide-react';
+import React from 'react';
+import { LayoutGrid, Map as MapIcon, Plus, Trash2, X } from 'lucide-react';
 import { BigSprite } from '../BigSprite';
 import type { PokemonType } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { TYPE_LOOKS } from '../cardLooks';
 import { TEAM_SIZE } from '../../utils/team';
+import { CopyLinkButton } from '../CopyLinkButton';
 import { Panel } from '../Panel';
 
 export interface TeamSlot {
@@ -22,6 +23,8 @@ interface TeamBarProps {
   onOverview: () => void;
   onRemove: (index: number) => void;
   onClear: () => void;
+  /** To send the team to a friend. */
+  link: string;
   /** Set right after clearing. */
   onUndoClear?: () => void;
   shared: boolean;
@@ -44,15 +47,7 @@ const PLAIN = `${BUTTON} border border-slate-600 bg-slate-800 text-white`;
 /** What to do next with the team. */
 const MAIN = `${BUTTON} min-h-12 font-extrabold text-slate-950`;
 
-export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, onOverview, onRemove, onClear, onUndoClear, shared, onBackToMine, onKeepShared, onHunt, children, t }) => {
-  const [copied, setCopied] = useState(false);
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), 2000);
-    return () => clearTimeout(timer);
-  }, [copied]);
-  const copy = () => navigator.clipboard?.writeText(window.location.href).then(() => setCopied(true), () => undefined);
-
+export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, onOverview, onRemove, onClear, link, onUndoClear, shared, onBackToMine, onKeepShared, onHunt, children, t }) => {
   return (
     <Panel as="section" aria-label={t.builds.team} raised className="mb-4">
       {shared && (
@@ -76,14 +71,7 @@ export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, onOverview
         </h2>
         {team.length > 0 && (
           <div className="grid grid-cols-2 gap-2 sm:flex">
-            <button
-              type="button"
-              onClick={copy}
-              className={copied ? `${BUTTON} border border-emerald-300 bg-emerald-300 text-slate-950` : `${PLAIN} hover:border-sky-300`}
-            >
-              {copied ? <Check className="h-4.5 w-4.5 shrink-0" /> : <Link2 className="h-4.5 w-4.5 shrink-0 text-sky-300" />}
-              <span aria-live="polite">{copied ? t.builds.copied : t.builds.copyLink}</span>
-            </button>
+            <CopyLinkButton link={link} label={t.builds.copyLink} t={t} />
             <button type="button" onClick={onClear} className={`${PLAIN} hover:border-rose-300`}>
               <Trash2 className="h-4.5 w-4.5 shrink-0 text-rose-300" />
               {t.builds.clearTeam}

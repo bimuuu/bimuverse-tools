@@ -4,10 +4,12 @@ import type { Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { addWishes, getPlan, getPrey, getRegionalForms, HUNT_SIZE, loadHunt, wishKey, type HuntSelection, type HuntSpot, type HuntWish, type Prey } from '../utils/hunt';
 import { hasLegendaryGuide } from '../utils/legendary';
+import { getHuntLink } from '../utils/shareLink';
 import { useEvolution, useSpawnFood } from '../utils/pokemonDetails';
 import { BigSprite } from '../components/BigSprite';
 import { PokemonPicker } from '../components/builds/PokemonPicker';
 import { ClearButton } from '../components/ClearButton';
+import { CopyLinkButton } from '../components/CopyLinkButton';
 import { HuntList } from '../components/hunt/HuntList';
 import { StopCard, type Describe } from '../components/hunt/StopCard';
 import { StopDetail } from '../components/hunt/StopDetail';
@@ -151,6 +153,7 @@ export const HuntPage: React.FC<HuntPageProps> = ({ spawns, selection, onChange,
                 {h.useTeam}
               </button>
             )}
+            {list.length > 0 && <CopyLinkButton link={getHuntLink(list)} label={h.copyLink} t={t} />}
             {(list.length > 0 || skip.length > 0) && (
               <ClearButton
                 onClick={() => {

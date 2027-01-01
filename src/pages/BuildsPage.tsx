@@ -35,6 +35,7 @@ import { assignFoes, getSwaps, getTeamTypes, type RarityLimit } from '../utils/t
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
+import { getTeamLink } from '../utils/shareLink';
 import { useByDex } from '../utils/byDex';
 import { EmptyBox } from '../components/EmptyBox';
 
@@ -184,6 +185,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
           setOverviewAsked((n) => n + 1);
         }}
         onRemove={removeAt}
+        link={getTeamLink(selection)}
         onClear={() => {
           setCleared(team);
           setTeam([]);
