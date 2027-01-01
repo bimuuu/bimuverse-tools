@@ -930,6 +930,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
           <BuildsPage
             selection={builds}
             onChange={setBuilds}
+            journey={journey}
             onOpenHunt={handleOpenHunt}
             onOpenPlans={() => handleOpenPage("plans")}
             onOpenBreeding={handleOpenBreeding}

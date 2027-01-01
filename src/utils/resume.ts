@@ -1,4 +1,4 @@
-import type { Region, TrainerMode } from '../types';
+import type { JourneyData, Region, TrainerMode } from '../types';
 import { REGIONS, type JourneySelection } from './journey';
 import { START_STEPS, type StartStep } from './start';
 
@@ -23,6 +23,26 @@ export const getResumeKey = (resume: Resume) => (resume.kind === 'step' ? `start
 /** The id trainers.json gives, so that the teams need not be loaded for it. */
 export const getTrainerId = (mode: TrainerMode, region: Region, name: string) =>
   `${mode}-${region}-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+
+export interface NextTrainer {
+  id: string;
+  name: string;
+  region: Region;
+  /** Place in the region, from 1. */
+  order: number;
+  mode: TrainerMode;
+  /** Highest level in the team. */
+  level: number;
+}
+
+/** The trainer a resume leads to, or null if it leads elsewhere. */
+export function findNextTrainer({ regions }: Pick<JourneyData, 'regions'>, mode: TrainerMode, resume: Resume | null): NextTrainer | null {
+  if (resume?.kind !== 'trainer') return null;
+  const { region, done } = resume;
+  const { stops, levels } = regions.find(({ id }) => id === region)!;
+  const { name } = stops[done];
+  return { id: getTrainerId(mode, region, name), name, region, order: done + 1, mode, level: levels[mode][done] };
+}
 
 const KEY = 'bimuverse-resume-hidden';
 

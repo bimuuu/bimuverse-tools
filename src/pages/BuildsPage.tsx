@@ -1,11 +1,11 @@
-import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { Egg, ShieldCheck } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Egg } from 'lucide-react';
 import type { BaseStats, BattleData, BreedingSelection, BuildsData, Language, SpawnEntry, TrainerEntry } from '../types';
 import { BigSprite } from '../components/BigSprite';
 import { ExampleCards } from '../components/pokemon/ExampleCards';
 import type { Translations } from '../i18n/translations';
 import { BuildCard } from '../components/builds/BuildCard';
-import { OpponentPicker } from '../components/builds/OpponentPicker';
+import { OpponentPanel } from '../components/builds/OpponentPanel';
 import { MatchSet } from '../components/builds/MatchSet';
 import { FormChoices, getFinalName, SetButtons } from '../components/builds/SetChoices';
 import { MatchupList } from '../components/builds/MatchupList';
@@ -13,7 +13,7 @@ import { PokemonPicker } from '../components/builds/PokemonPicker';
 import { SignaturePowers } from '../components/builds/SignaturePowers';
 import { Suggestions } from '../components/builds/Suggestions';
 import { SwapWindow } from '../components/builds/SwapWindow';
-import { StepNumber, TeamBar } from '../components/builds/TeamBar';
+import { TeamBar } from '../components/builds/TeamBar';
 import { TeamTypesCard } from '../components/builds/TeamTypesCard';
 import { PlanBar } from '../components/plans/PlanBar';
 import { TYPE_LOOKS } from '../components/cardLooks';
@@ -28,7 +28,7 @@ import type { UpgradeChoice, UpgradeSource } from '../utils/upgrade';
 import { getSetGoals } from '../utils/breeding';
 import { getBaseStatTotal } from '../utils/statSummary';
 import type { HuntWish } from '../utils/hunt';
-import { OpenCountersContext } from '../utils/openItem';
+import type { JourneySelection } from '../utils/journey';
 import { loadTeam, placeMember, readPlanLink, TEAM_SIZE, type BuildsSelection, type TeamMember } from '../utils/team';
 import { getPlanName } from '../utils/plans';
 import { assignFoes, getSwaps, getTeamTypes, type RarityLimit } from '../utils/teamAdvisor';
@@ -46,6 +46,7 @@ interface BuildsPageProps {
   spawns: SpawnEntry[];
   selection: BuildsSelection;
   onChange: (selection: BuildsSelection) => void;
+  journey: JourneySelection;
   onOpenBreeding: (selection: BreedingSelection) => void;
   onOpenTraining: (evs: Partial<BaseStats>, dexId: number) => void;
   onOpenUpgrade: (choice: Partial<UpgradeChoice>, source: UpgradeSource) => void;
@@ -58,18 +59,15 @@ interface BuildsPageProps {
 const EXAMPLES = [445, 448, 94, 6, 658, 149];
 const PICKER_ID = 'builds-pokemon';
 
-export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onChange, onOpenBreeding, onOpenTraining, onOpenUpgrade, onOpenHunt, onOpenPlans, lang, t }) => {
-  const openCounters = useContext(OpenCountersContext);
+export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onChange, journey, onOpenBreeding, onOpenTraining, onOpenUpgrade, onOpenHunt, onOpenPlans, lang, t }) => {
   const { data: trainersData, waiting, failed: noTrainer } = useTrainers([readTrainerId(selection.trainerId)?.mode]);
   const trainer = findTrainer(trainersData, selection.trainerId);
   const foes = useMemo(() => trainer && getFoes(trainer.team, selection.foeForms), [trainer, selection.foeForms]);
   const [levelMovesOnly, setLevelMovesOnly] = useState(false);
   const { team, guest } = selection;
 
-  const autoLevel = trainer?.team.length ? Math.max(...trainer.team.map((m) => m.level)) : DEFAULT_LEVEL;
-  const level = selection.level ?? Math.min(100, autoLevel);
-  // Text while typing, so the box can be emptied.
-  const [levelText, setLevelText] = useState<string | null>(null);
+  const autoLevel = trainer?.team.length ? Math.min(100, Math.max(...trainer.team.map((m) => m.level))) : DEFAULT_LEVEL;
+  const level = selection.level ?? autoLevel;
 
   // Which set is best depends on the opponent, its forms and the level, so picked sets are dropped when those change.
   const withBestSets = team.map(({ dexId, form }) => ({ dexId, form }));
@@ -245,55 +243,18 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
         />
       )}
 
-      <Panel as="section" aria-labelledby="builds-opponent" raised className="mb-4">
-        <h2 id="builds-opponent" className="mb-3 flex items-center gap-2.5 text-base font-extrabold text-white">
-          <StepNumber n={2} />
-          {t.builds.opponent}
-        </h2>
-        <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-          <OpponentPicker
-            trainer={trainer}
-            waiting={waiting}
-            onChange={(trainerId) => onChange({ ...selection, team: withBestSets, trainerId, foeForms: undefined, level: undefined })}
-            t={t}
-          />
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <label htmlFor="builds-level" className="flex items-center gap-2 text-sm font-semibold text-slate-200">
-              {t.builds.level}
-              <input
-                id="builds-level"
-                type="number"
-                inputMode="numeric"
-                min={1}
-                max={100}
-                value={levelText ?? level}
-                onFocus={(e) => e.target.select()}
-                onChange={(e) => {
-                  setLevelText(e.target.value);
-                  const value = Math.round(Number(e.target.value));
-                  if (e.target.value && value >= 1 && value <= 100) onChange({ ...selection, team: withBestSets, level: value });
-                }}
-                onBlur={() => setLevelText(null)}
-                className="min-h-11 w-20 rounded-xl border border-slate-700/80 bg-slate-950/90 px-3 text-center text-base font-extrabold text-white outline-none focus:border-teal-500"
-              />
-            </label>
-            <label className="inline-flex min-h-11 max-w-64 cursor-pointer items-center gap-2 text-xs text-slate-300">
-              <input type="checkbox" checked={levelMovesOnly} onChange={(e) => setLevelMovesOnly(e.target.checked)} className="h-5 w-5 shrink-0 accent-teal-500" />
-              {t.builds.levelMovesOnly}
-            </label>
-          </div>
-        </div>
-        {trainer && trainer.team.length > 0 && (
-          <button
-            type="button"
-            onClick={() => openCounters({ trainerId: trainer.id })}
-            className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border-2 border-pink-300/70 bg-pink-300/10 px-4 text-sm font-bold text-pink-100 hover:bg-pink-300/25 cursor-pointer sm:w-auto"
-          >
-            <ShieldCheck aria-hidden className="h-4.5 w-4.5 shrink-0" />
-            {t.counters.openTeam}
-          </button>
-        )}
-      </Panel>
+      <OpponentPanel
+        trainer={trainer}
+        waiting={waiting}
+        onTrainer={(trainerId) => onChange({ ...selection, team: withBestSets, trainerId, foeForms: undefined, level: undefined })}
+        journey={journey}
+        level={level}
+        autoLevel={autoLevel}
+        onLevel={(next) => onChange({ ...selection, team: withBestSets, level: next })}
+        levelMovesOnly={levelMovesOnly}
+        onLevelMovesOnly={setLevelMovesOnly}
+        t={t}
+      />
 
       {team.length > 0 && !waiting && (
         <PlanBar

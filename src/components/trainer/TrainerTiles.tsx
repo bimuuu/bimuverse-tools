@@ -8,6 +8,8 @@ import { getTrainerLook } from './trainerLooks';
 interface TrainerTilesProps {
   trainers: TrainerEntry[];
   selectedId?: string;
+  /** The one that is next for the player. */
+  nextId?: string;
   onSelect: (id: string) => void;
   /** One line that scrolls sideways on phones, instead of several rows. */
   strip?: boolean;
@@ -15,7 +17,7 @@ interface TrainerTilesProps {
 }
 
 /** The trainers of a region in battle order, each with badge, name and level. */
-export const TrainerTiles: React.FC<TrainerTilesProps> = ({ trainers, selectedId, onSelect, strip, t }) => {
+export const TrainerTiles: React.FC<TrainerTilesProps> = ({ trainers, selectedId, nextId, onSelect, strip, t }) => {
   const listRef = useRef<HTMLUListElement>(null);
   useEffect(() => {
     const list = listRef.current;
@@ -42,6 +44,7 @@ export const TrainerTiles: React.FC<TrainerTilesProps> = ({ trainers, selectedId
               <TrainerEmblem spot={trainer} className="h-10 w-10" />
               <span className="w-full break-words text-xs font-extrabold leading-tight text-white">{trainer.name}</span>
               <span className="text-xs font-semibold leading-none text-slate-100">Lv. {getTopLevel(trainer)}</span>
+              {trainer.id === nextId && <span className="mt-0.5 rounded-md bg-lime-300 px-1.5 py-0.5 text-xs font-extrabold leading-tight text-slate-950">{t.builds.nextTag}</span>}
             </button>
           </li>
         );

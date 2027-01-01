@@ -1629,6 +1629,18 @@ export interface Translations {
     pickOpponent: string;
     changeOpponent: string;
     clearOpponent: string;
+    /** The trainer who is next on the player's journey. */
+    next: string;
+    nextTag: string;
+    pickNext: string;
+    pickOther: string;
+    goNext: (name: string) => string;
+    teamLevel: string;
+    /** Followed by a level. */
+    sameLevel: string;
+    capLevel: string;
+    movesLabel: string;
+    allMoves: string;
     levelMovesOnly: string;
     none: string;
     noneHint: string;
