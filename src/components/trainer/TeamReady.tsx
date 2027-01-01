@@ -5,6 +5,7 @@ import type { Translations } from '../../i18n/translations';
 import { applyForm, getFoes } from '../../utils/battleForms';
 import { useByDex } from '../../utils/byDex';
 import { evaluateMember, type Evaluated } from '../../utils/evaluateMember';
+import { useLevelMovesOnly } from '../../utils/moveChoice';
 import { OpenCountersContext } from '../../utils/openItem';
 import { useBattleData, useBuilds, useTeamDetails } from '../../utils/pokemonDetails';
 import type { TeamMember } from '../../utils/team';
@@ -13,6 +14,7 @@ import { getTopLevel } from '../../utils/trainers';
 import { BigSprite } from '../BigSprite';
 import { VERDICT_BADGES } from '../counters/counterText';
 import { LoadError } from '../LoadError';
+import { MoveChoice } from '../MoveChoice';
 
 interface TeamReadyProps {
   trainer: TrainerEntry;
@@ -29,6 +31,7 @@ export const TeamReady: React.FC<TeamReadyProps> = ({ trainer, team, spawns, t }
   const details = useTeamDetails(team.map((m) => m.dexId));
   const battle = useBattleData();
   const builds = useBuilds();
+  const levelMovesOnly = useLevelMovesOnly();
   const level = Math.min(100, getTopLevel(trainer));
   const foes = useMemo(() => getFoes(trainer.team), [trainer]);
 
@@ -40,11 +43,11 @@ export const TeamReady: React.FC<TeamReadyProps> = ({ trainer, team, spawns, t }
       if (!pokemon) continue;
       const own = details.found.get(member.dexId);
       if (!own) return null;
-      members.push(evaluateMember(member, pokemon, own, { level, foes, battle: battle.data, builds: builds.data }));
+      members.push(evaluateMember(member, pokemon, own, { level, levelMovesOnly, foes, battle: battle.data, builds: builds.data }));
     }
     const fielded = members.filter((m) => m.chosen);
     return assignFoes(fielded.map((m) => m.chosen!.matchups)).map((a) => ({ matchup: a.matchup, sender: fielded[a.member] }));
-  }, [team, byDex, details.found, battle.data, builds.data, level, foes]);
+  }, [team, byDex, details.found, battle.data, builds.data, level, levelMovesOnly, foes]);
 
   const retry = () => {
     details.retry();
@@ -63,12 +66,13 @@ export const TeamReady: React.FC<TeamReadyProps> = ({ trainer, team, spawns, t }
         )}
       </div>
       <p className="mb-2.5 text-xs text-slate-300">{t.teamReadyHint(level, foes.some((f) => f.form))}</p>
+      <MoveChoice accent="amber" className="mb-3 sm:max-w-xl" t={t} />
       {battle.failed || builds.failed || details.failed.size > 0 ? (
         <LoadError onRetry={retry} t={t} />
       ) : !answers ? (
         <div role="status" aria-label={t.detailsLoading} className="h-24 animate-pulse rounded-xl bg-slate-800/60" />
       ) : (
-        <ul className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-3">
           {answers.map(({ matchup: { foe, verdict, best }, sender: { member, pokemon, form } }) => {
             const mon = applyForm(foe.mon, foe.form);
             const stuck = verdict === 'avoid' || !best || best.damage.max <= 0;
@@ -82,7 +86,7 @@ export const TeamReady: React.FC<TeamReadyProps> = ({ trainer, team, spawns, t }
                     stuck ? 'border-rose-400/70 bg-rose-500/15 hover:border-rose-300' : 'border-slate-700 bg-slate-950/50 hover:border-slate-400'
                   }`}
                 >
-                  <span className="w-20 shrink-0 text-center">
+                  <span className="w-20 shrink-0 text-center max-[359px]:w-18">
                     <BigSprite src={mon.sprite} className="mx-auto h-12 w-12" />
                     <span className="mt-0.5 block break-words text-xs font-semibold leading-tight text-slate-200">{mon.species}</span>
                   </span>
@@ -97,7 +101,7 @@ export const TeamReady: React.FC<TeamReadyProps> = ({ trainer, team, spawns, t }
                     </span>
                   ) : (
                     <>
-                      <BigSprite src={form.sprite ?? pokemon.sprite} className="h-14 w-14 shrink-0" />
+                      <BigSprite src={form.sprite ?? pokemon.sprite} className="h-14 w-14 shrink-0 max-[359px]:h-11 max-[359px]:w-11" />
                       <span className="min-w-0 flex-1">
                         <span className="block break-words text-[15px] font-extrabold leading-tight text-white">
                           {member.form ? `${pokemon.name} (${member.form.replace(/-/g, ' ')})` : pokemon.name}

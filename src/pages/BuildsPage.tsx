@@ -29,6 +29,7 @@ import { getSetGoals } from '../utils/breeding';
 import { getBaseStatTotal } from '../utils/statSummary';
 import type { HuntWish } from '../utils/hunt';
 import type { JourneySelection } from '../utils/journey';
+import { useLevelMovesOnly } from '../utils/moveChoice';
 import { loadTeam, placeMember, readPlanLink, TEAM_SIZE, type BuildsSelection, type TeamMember } from '../utils/team';
 import { getPlanName } from '../utils/plans';
 import { assignFoes, getSwaps, getTeamTypes, type RarityLimit } from '../utils/teamAdvisor';
@@ -64,7 +65,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
   const { data: trainersData, waiting, failed: noTrainer } = useTrainers([readTrainerId(selection.trainerId)?.mode]);
   const trainer = findTrainer(trainersData, selection.trainerId);
   const foes = useMemo(() => trainer && getFoes(trainer.team, selection.foeForms), [trainer, selection.foeForms]);
-  const [levelMovesOnly, setLevelMovesOnly] = useState(false);
+  const levelMovesOnly = useLevelMovesOnly();
   const { team, guest } = selection;
 
   const autoLevel = trainer?.team.length ? Math.min(100, Math.max(...trainer.team.map((m) => m.level))) : DEFAULT_LEVEL;
@@ -262,8 +263,6 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
         level={level}
         autoLevel={autoLevel}
         onLevel={(next) => changeFight({ level: next })}
-        levelMovesOnly={levelMovesOnly}
-        onLevelMovesOnly={setLevelMovesOnly}
         t={t}
       />
 

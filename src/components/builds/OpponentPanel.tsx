@@ -4,10 +4,9 @@ import type { TrainerEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import type { JourneySelection } from '../../utils/journey';
 import { OpenCountersContext } from '../../utils/openItem';
-import { useJourney } from '../../utils/pokemonDetails';
-import { findNextTrainer, getResume } from '../../utils/resume';
-import { useSteps } from '../../utils/start';
+import { useNextTrainer } from '../../utils/nextTrainer';
 import { Choice } from '../Choices';
+import { MoveChoice } from '../MoveChoice';
 import { Panel } from '../Panel';
 import { TrainerEmblem } from '../trainer/TrainerEmblem';
 import { OpponentPicker } from './OpponentPicker';
@@ -24,20 +23,16 @@ interface OpponentPanelProps {
   autoLevel: number;
   /** Undefined: the one that goes with the opponent. */
   onLevel: (level: number | undefined) => void;
-  levelMovesOnly: boolean;
-  onLevelMovesOnly: (only: boolean) => void;
   t: Translations;
 }
 
 const LABEL = 'mb-1.5 text-sm font-bold text-white';
 
 /** Who the team is for, and what it can use by then. The next trainer is offered, never picked by itself: a new opponent drops the sets that were chosen. */
-export const OpponentPanel: React.FC<OpponentPanelProps> = ({ trainer, waiting, onTrainer, journey, level, autoLevel, onLevel, levelMovesOnly, onLevelMovesOnly, t }) => {
+export const OpponentPanel: React.FC<OpponentPanelProps> = ({ trainer, waiting, onTrainer, journey, level, autoLevel, onLevel, t }) => {
   const b = t.builds;
   const openCounters = useContext(OpenCountersContext);
-  const { data, failed } = useJourney();
-  const resume = getResume(journey, useSteps());
-  const next = data && findNextTrainer(data, journey.mode, resume);
+  const { next, loading, data } = useNextTrainer(journey);
   const cap = trainer && data?.regions.find(({ id }) => id === trainer.region)?.caps[trainer.mode][trainer.order - 1];
   // Text while typing, so the box can be emptied.
   const [levelText, setLevelText] = useState<string | null>(null);
@@ -50,11 +45,11 @@ export const OpponentPanel: React.FC<OpponentPanelProps> = ({ trainer, waiting, 
         <StepNumber n={2} />
         {b.opponent}
       </h2>
-      {!trainer && !waiting && resume?.kind === 'trainer' && !data && !failed ? (
+      {!trainer && !waiting && loading ? (
         // The next trainer is about to come, so nothing may move under the finger.
         <div role="status" aria-label={t.detailsLoading} className="h-16 animate-pulse rounded-xl bg-slate-800/60" />
       ) : (
-        <OpponentPicker trainer={trainer} waiting={waiting} next={next ?? undefined} journey={journey} onChange={onTrainer} t={t} />
+        <OpponentPicker trainer={trainer} waiting={waiting} next={next} journey={journey} onChange={onTrainer} onClear={() => onTrainer(undefined)} t={t} />
       )}
       {trainer && (
         <div className="mt-2 flex flex-col gap-2 sm:flex-row">
@@ -116,19 +111,7 @@ export const OpponentPanel: React.FC<OpponentPanelProps> = ({ trainer, waiting, 
             />
           </div>
         </div>
-        <div role="group" aria-labelledby="builds-moves-label">
-          <p id="builds-moves-label" className={LABEL}>
-            {b.movesLabel}
-          </p>
-          <div className="grid grid-cols-2 gap-2">
-            <Choice accent="teal" active={!levelMovesOnly} onClick={() => onLevelMovesOnly(false)} className="px-2 py-1.5">
-              {b.allMoves}
-            </Choice>
-            <Choice accent="teal" active={levelMovesOnly} onClick={() => onLevelMovesOnly(true)} className="px-2 py-1.5">
-              {b.levelMovesOnly}
-            </Choice>
-          </div>
-        </div>
+        <MoveChoice accent="teal" t={t} />
       </div>
     </Panel>
   );

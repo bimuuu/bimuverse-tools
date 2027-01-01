@@ -32,9 +32,9 @@ export const TeamWeaknessSummary: React.FC<TeamWeaknessSummaryProps> = ({ summar
                 <Icon className="h-5 w-5" />
               </span>
               <span className="min-w-0">
-                <span className="block text-sm font-extrabold leading-tight text-white">
+                <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sm font-extrabold leading-tight text-white">
                   {t.typeNames[type]}
-                  {quadCount > 0 && <span className="ml-1.5 rounded bg-rose-500 px-1 text-xs text-white">×4</span>}
+                  {quadCount > 0 && <span className="rounded bg-rose-500 px-1 text-xs text-white">×4</span>}
                 </span>
                 <span className="mt-0.5 block text-xs font-medium leading-tight text-slate-100">{t.weakOf(weakCount, teamSize)}</span>
               </span>

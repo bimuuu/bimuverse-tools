@@ -6,13 +6,18 @@ import { applyForm, NORMAL_FORM } from '../utils/battleForms';
 import { countWins, findCounters, getAceSlot, getSetFoes, getTrainerFoe, rankCounters, sortCounters, summarizeFoe, type Counter } from '../utils/counters';
 import { DEFAULT_LEVEL, evaluateMember } from '../utils/evaluateMember';
 import type { JourneySelection } from '../utils/journey';
+import { useLevelMovesOnly } from '../utils/moveChoice';
+import { useNextTrainer } from '../utils/nextTrainer';
 import { useFilter } from '../utils/pageFilters';
+import { getResume } from '../utils/resume';
+import { useSteps } from '../utils/start';
 import { useBattleData, useBuilds, useCandidates, useTeamDetails } from '../utils/pokemonDetails';
 import type { TeamMember } from '../utils/team';
 import type { Candidate, RarityLimit } from '../utils/teamAdvisor';
 import { getTrainers } from '../utils/trainers';
 import { findTrainer, readTrainerId, useTrainers } from '../utils/trainerTeams';
 import { BigSprite } from '../components/BigSprite';
+import { OpponentPicker } from '../components/builds/OpponentPicker';
 import { FormChoices } from '../components/builds/SetChoices';
 import { PokemonPicker } from '../components/builds/PokemonPicker';
 import { TYPE_LOOKS } from '../components/cardLooks';
@@ -22,6 +27,7 @@ import { CounterDetail } from '../components/counters/CounterDetail';
 import { FoeCard } from '../components/counters/FoeCard';
 import { LoadError } from '../components/LoadError';
 import { Modal } from '../components/Modal';
+import { MoveChoice } from '../components/MoveChoice';
 import { PageHeader } from '../components/PageHeader';
 import { PageNotes } from '../components/PageNotes';
 import { Panel } from '../components/Panel';
@@ -37,7 +43,7 @@ interface CountersPageProps {
   spawns: SpawnEntry[];
   /** The visitor's own team. */
   team: TeamMember[];
-  journey: Pick<JourneySelection, 'region' | 'mode'>;
+  journey: JourneySelection;
   onOpenBuilds: (dexId: number, form?: string, foe?: { trainerId: string; slot: number; form: number }) => void;
   onOpenTeam: () => void;
   lang: Language;
@@ -62,7 +68,11 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, team, journe
   const [limitChoice, setLimit] = useFilter('counters', 'limit', LIMITS);
   const [show, setShow] = useFilter('counters', 'show');
   const [typed, setTyped] = useState<string | null>(null);
-  const [region, setRegion] = useState(journey.region);
+  const resume = getResume(journey, useSteps());
+  const nextSpot = resume?.kind === 'trainer' ? resume : null;
+  const { next } = useNextTrainer(journey);
+  const levelMovesOnly = useLevelMovesOnly();
+  const [region, setRegion] = useState(nextSpot?.region ?? journey.region);
   const [mode, setMode] = useState(journey.mode);
   const [count, setCount] = useState(SHOWN);
   const limit = limitChoice || 'Ultra-Rare';
@@ -116,23 +126,23 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, team, journe
       const entry = byDex.get(member.dexId);
       if (!entry) continue;
       if (!data) return null;
-      const e = evaluateMember(member, entry, data, { level, foes, balloonPops: true, battle: battle.data, builds: builds.data });
+      const e = evaluateMember(member, entry, data, { level, levelMovesOnly, foes, balloonPops: true, battle: battle.data, builds: builds.data });
       if (e.chosen) list.push({ dexId: member.dexId, form: member.form, types: e.form.types, sprite: e.form.sprite ?? entry.sprite, build: e.chosen.build, matchups: e.chosen.matchups });
     }
     return sortCounters(list);
-  }, [foes, team, details.found, byDex, level, battle.data, builds.data]);
+  }, [foes, team, details.found, byDex, level, levelMovesOnly, battle.data, builds.data]);
 
   // Everything the answers depend on.
-  const key = foes?.length ? (trainer ? `${trainer.id}/${foes[0].slot}/${foes[0].form?.kind ?? ''}` : `${pokemon}.${form}/${wildLevel}`) : '';
+  const key = foes?.length ? (trainer ? `${trainer.id}/${foes[0].slot}/${foes[0].form?.kind ?? ''}` : `${pokemon}.${form}/${wildLevel}`) + (levelMovesOnly ? '/level-only' : '') : '';
   const [answers, setAnswers] = useState<{ key: string; list: Candidate[] } | null>(null);
   useEffect(() => {
     if (!key || !foes || !candidates.data || !battle.data || !builds.data) return;
     const abort = new AbortController();
-    findCounters(key, candidates.data, foes, level, spawns, battle.data, builds.data, abort.signal).then((list) => {
+    findCounters(key, candidates.data, foes, level, levelMovesOnly, spawns, battle.data, builds.data, abort.signal).then((list) => {
       if (list && !abort.signal.aborted) setAnswers({ key, list });
     });
     return () => abort.abort();
-  }, [key, foes, level, spawns, candidates.data, battle.data, builds.data]);
+  }, [key, foes, level, levelMovesOnly, spawns, candidates.data, battle.data, builds.data]);
   const list = answers?.key === key ? answers.list : null;
   const counters = useMemo(() => (list ? rankCounters(list, limit, MOST) : null), [list, limit]);
 
@@ -190,7 +200,8 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, team, journe
         </div>
         {trainer && (
           <div className="mt-4">
-            <h2 id="counters-team" className="mb-2 text-sm font-semibold text-slate-200">
+            <OpponentPicker trainer={trainer} waiting={false} next={next} journey={journey} onChange={(id) => choose({ trainer: id })} t={t} />
+            <h2 id="counters-team" className="mb-2 mt-4 text-sm font-semibold text-slate-200">
               {t.teamOf(trainer.name)}
             </h2>
             <div role="group" aria-labelledby="counters-team" className="grid grid-cols-3 gap-2 sm:grid-cols-6">
@@ -262,6 +273,9 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, team, journe
                       <BigSprite src={ace.sprite} className="card-picture relative mt-2 h-24 w-24" />
                       <span className="relative mt-2 block w-full break-words text-base font-extrabold leading-tight text-white">{ace.species}</span>
                       <span className="relative mt-0.5 text-sm font-semibold text-slate-200">Lv. {ace.level}</span>
+                      {nextSpot && mode === journey.mode && region === nextSpot.region && tr.order === nextSpot.done + 1 && (
+                        <span className="relative mt-1.5 rounded-md bg-lime-300 px-2 py-0.5 text-sm font-extrabold leading-tight text-slate-950">{t.builds.nextTag}</span>
+                      )}
                     </button>
                   </li>
                 );
@@ -282,7 +296,9 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, team, journe
             <FoeCard foe={foes[0]} name={foeName} owner={trainer?.name} summary={summary} battle={battle.data} lang={lang} t={t} />
           </div>
 
-          <section className="mt-8">
+          <MoveChoice accent="pink" className="mt-6 sm:max-w-xl" t={t} />
+
+          <section className="mt-6">
             <h2 className="text-lg font-bold text-white">{x.teamTitle}</h2>
             {team.length === 0 ? (
               <button type="button" onClick={onOpenTeam} className="mt-3 flex min-h-14 w-full items-center gap-3 rounded-2xl border-2 border-dashed border-slate-600 px-4 text-left text-sm font-semibold text-slate-200 hover:border-pink-300 hover:text-white cursor-pointer">
@@ -317,7 +333,7 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, team, journe
                     setLimit(id === 'Ultra-Rare' ? '' : id);
                     setCount(SHOWN);
                   }}
-                  className={`min-h-12 rounded-xl border-2 px-2 text-sm font-semibold leading-tight cursor-pointer ${
+                  className={`min-h-12 rounded-xl border-2 px-1 text-[13px] font-semibold leading-tight sm:px-2 sm:text-sm cursor-pointer ${
                     limit === id ? 'border-pink-300 bg-pink-300 text-slate-950' : 'border-slate-700 bg-slate-800/80 text-white hover:border-pink-300/70'
                   }`}
                 >

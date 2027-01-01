@@ -22,13 +22,14 @@ interface OpponentPickerProps {
   next?: NextTrainer;
   /** Where the window opens if no one is chosen. */
   journey: Pick<JourneySelection, 'region' | 'mode'>;
-  /** Undefined: build for no one in particular. */
-  onChange: (trainerId: string | undefined) => void;
+  onChange: (trainerId: string) => void;
+  /** Offers to go without an opponent. */
+  onClear?: () => void;
   t: Translations;
 }
 
 /** The trainer to build against, picked from badges in a window. */
-export const OpponentPicker: React.FC<OpponentPickerProps> = ({ trainer, waiting, next, journey, onChange, t }) => {
+export const OpponentPicker: React.FC<OpponentPickerProps> = ({ trainer, waiting, next, journey, onChange, onClear, t }) => {
   const [open, setOpen] = useState(false);
   const [region, setRegion] = useState<Region>(journey.region);
   const [mode, setMode] = useState<TrainerMode>(journey.mode);
@@ -112,12 +113,12 @@ export const OpponentPicker: React.FC<OpponentPickerProps> = ({ trainer, waiting
             />}
           </div>
           {/* Far from the button that closes the window. */}
-          {(trainer || waiting) && (
+          {onClear && (trainer || waiting) && (
             <button
               type="button"
               onClick={() => {
                 setOpen(false);
-                onChange(undefined);
+                onClear();
               }}
               className="mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border-2 border-slate-600 bg-slate-800 px-4 text-sm font-bold text-white hover:border-rose-300 cursor-pointer"
             >

@@ -156,10 +156,10 @@ export function rankCounters(candidates: Candidate[], limit: RarityLimit, count:
 // Kept while the visitor looks at other pages.
 let last: { key: string; list: Promise<Candidate[] | null> } | null = null;
 
-export async function findCounters(key: string, data: CandidatesData, foes: Foe[], level: number, spawns: SpawnEntry[], battle: BattleData, builds: BuildsData, signal: AbortSignal): Promise<Candidate[] | null> {
+export async function findCounters(key: string, data: CandidatesData, foes: Foe[], level: number, levelMovesOnly: boolean, spawns: SpawnEntry[], battle: BattleData, builds: BuildsData, signal: AbortSignal): Promise<Candidate[] | null> {
   if (last?.key === key) return last.list;
   const names = new Map(spawns.flatMap((s) => (s.dexId ? [[s.dexId, s.name] as const] : [])));
-  const list = await evaluateCandidates(data, { names, foes, level, levelMovesOnly: false, balloonPops: true, battle, builds }, signal);
+  const list = await evaluateCandidates(data, { names, foes, level, levelMovesOnly, balloonPops: true, battle, builds }, signal);
   if (list) last = { key, list: Promise.resolve(list) };
   return list;
 }
