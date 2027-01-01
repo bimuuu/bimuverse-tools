@@ -1,5 +1,5 @@
-import { BatteryCharging, Bone, Box, Bug, Cherry, Circle, CircleDot, Cog, Coins, Compass, CookingPot, Cpu, Crown, Disc3, Droplet, Dumbbell, Egg, Eye, Feather, Fish, Flame, FlaskConical, Gem, Ghost, GitBranch, Heart, Leaf, Moon, Mountain, Origami, Package, PawPrint, Pill, Shield, Shovel, Snowflake, Sparkles, Star, Store, Swords, TrendingDown, Utensils, Waves, Zap, type LucideIcon } from 'lucide-react';
-import type { BerryUse, ItemGroup, PlaceArea, PokemonType } from '../types';
+import { ArrowLeftRight, BatteryCharging, Bomb, Bone, Box, Bug, Cherry, Circle, CircleDot, CloudSun, Cog, Coins, Compass, CookingPot, Cpu, Crown, Disc3, Droplet, Dumbbell, Egg, Eye, Feather, Fish, Flame, FlaskConical, Gauge, Gem, Ghost, GitBranch, Heart, HeartPulse, Leaf, Lock, Moon, Mountain, Origami, Package, PawPrint, Pill, Shield, ShieldOff, Shovel, Skull, Snowflake, Sparkles, Star, Store, Swords, TrendingDown, TrendingUp, Utensils, Waves, Zap, ZapOff, type LucideIcon } from 'lucide-react';
+import type { AbilityGoal, BerryUse, ItemGroup, MoveGoal, PlaceArea, PokemonType } from '../types';
 import type { MoneyWayId } from '../utils/money';
 import type { ShinyMethodId } from '../utils/shiny';
 import type { FoodOption } from '../utils/spawnFood';
@@ -87,6 +87,36 @@ export const FOOD_LOOKS: Record<FoodOption['way'], CardLook & { icon: LucideIcon
   meal: { ...TYPE_LOOKS.fire, icon: Utensils },
   snack: { ...TYPE_LOOKS.psychic, icon: CookingPot },
   bait: { ...TYPE_LOOKS.water, icon: Fish },
+};
+
+export const MOVE_GOAL_LOOKS: Record<MoveGoal, { icon: LucideIcon; tile: string }> = {
+  first: { icon: Zap, tile: 'bg-yellow-300' },
+  heal: { icon: Heart, tile: 'bg-pink-300' },
+  up: { icon: TrendingUp, tile: 'bg-emerald-300' },
+  down: { icon: TrendingDown, tile: 'bg-rose-300' },
+  sleep: { icon: Moon, tile: 'bg-indigo-300' },
+  par: { icon: ZapOff, tile: 'bg-amber-300' },
+  brn: { icon: Flame, tile: 'bg-orange-400' },
+  psn: { icon: Skull, tile: 'bg-fuchsia-300' },
+  protect: { icon: Shield, tile: 'bg-sky-300' },
+  hazard: { icon: Bomb, tile: 'bg-stone-300' },
+  swap: { icon: ArrowLeftRight, tile: 'bg-teal-300' },
+  field: { icon: CloudSun, tile: 'bg-cyan-200' },
+};
+
+export const ABILITY_LOOKS: Record<AbilityGoal, CardLook & { icon: LucideIcon }> = {
+  field: { ...TYPE_LOOKS.ice, icon: CloudSun },
+  immune: { ...TYPE_LOOKS.ghost, icon: ShieldOff },
+  power: { ...TYPE_LOOKS.fire, icon: Swords },
+  raise: { ...TYPE_LOOKS.grass, icon: TrendingUp },
+  lower: { ...TYPE_LOOKS.fighting, icon: TrendingDown },
+  speed: { ...TYPE_LOOKS.water, icon: Gauge },
+  first: { ...TYPE_LOOKS.electric, icon: Zap },
+  bulk: { ...TYPE_LOOKS.dragon, icon: Shield },
+  heal: { ...TYPE_LOOKS.psychic, icon: Heart },
+  cure: { ...TYPE_LOOKS.bug, icon: HeartPulse },
+  inflict: { ...TYPE_LOOKS.poison, icon: Skull },
+  trap: { ...TYPE_LOOKS.ground, icon: Lock },
 };
 
 export const SHINY_LOOKS: Record<ShinyMethodId, CardLook & { icon: LucideIcon }> = {

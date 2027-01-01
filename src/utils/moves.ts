@@ -1,6 +1,7 @@
-import type { MoveEntry, MoveGoal, MoveLearner, PokemonType } from '../types';
+import type { MoveCategory, MoveEntry, MoveGoal, MoveLearner, PokemonType } from '../types';
 
 export const MOVE_GOALS: MoveGoal[] = ['first', 'heal', 'up', 'down', 'sleep', 'par', 'brn', 'psn', 'protect', 'hazard', 'swap', 'field'];
+export const MOVE_CATEGORIES: MoveCategory[] = ['physical', 'special', 'status'];
 
 /** When a move goes, compared with the others and whatever the speed. */
 export const MOVE_ORDERS = ['first', 'normal', 'last'] as const;

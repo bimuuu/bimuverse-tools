@@ -872,7 +872,6 @@ export interface Translations {
     moveType: string;
     clear: string;
     noMoves: string;
-    chance: (percent: number) => string;
     learners: (count: number) => string;
     neverMisses: string;
     sortLabel: string;
@@ -2869,7 +2868,6 @@ const th: Translations = {
     moveType: "ธาตุของท่า",
     clear: "ล้างตัวกรอง",
     noMoves: "ไม่พบท่าที่ตรงกับที่เลือก ลองล้างตัวกรอง",
-    chance: (percent) => `โอกาส ${percent}%`,
     learners: (count) => `เรียนได้ ${count.toLocaleString("en-US")} ตัว`,
     neverMisses: "ไม่พลาด",
     sortLabel: "เรียงตาม",
@@ -5056,7 +5054,6 @@ const en: Translations = {
     moveType: "Type of the move",
     clear: "Clear filters",
     noMoves: "No moves match. Try clearing the filters",
-    chance: (percent) => `${percent}% chance`,
     learners: (count) => `${count.toLocaleString("en-US")} Pokémon can learn it`,
     neverMisses: "Always hits",
     sortLabel: "Sort by",
