@@ -1,5 +1,5 @@
 import React, { useContext, useMemo, useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight, ExternalLink, Wand2 } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink, Wand2 } from "lucide-react";
 import type {
   EvolutionDataset,
   Language,
@@ -23,6 +23,10 @@ import { TrainerTiles } from "../components/trainer/TrainerTiles";
 import { RegionModeBar } from "../components/trainer/RegionModeBar";
 import { TrainersLoading } from "../components/trainer/TrainersLoading";
 import { getTrainerLook } from "../components/trainer/trainerLooks";
+import { TrainerEmblem } from "../components/trainer/TrainerEmblem";
+import type { JourneySelection } from "../utils/journey";
+import { getResume } from "../utils/resume";
+import { useSteps } from "../utils/start";
 import type { TeamMember } from "../utils/team";
 import { getTopLevel, getTrainers } from "../utils/trainers";
 import { findTrainer, inMode, readTrainerId, useTrainers } from "../utils/trainerTeams";
@@ -35,8 +39,12 @@ interface TrainerScoutingPageProps {
   /** The visitor's own team. */
   team: TeamMember[];
   evolutionData: EvolutionDataset;
+  /** Empty until one is chosen: the next one of the journey is shown then. */
   selectedTrainerId: string;
   onSelectTrainer: (id: string) => void;
+  /** The trainer shown without being chosen, so that the address can name them. */
+  onShown: (id: string) => void;
+  journey: JourneySelection;
   onJumpToSpawnType: (type: PokemonType) => void;
   onJumpToPokemon: (name: string) => void;
   onOpenBuilds: (trainerId: string) => void;
@@ -60,6 +68,8 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
   evolutionData,
   selectedTrainerId,
   onSelectTrainer,
+  onShown,
+  journey,
   onJumpToSpawnType,
   onJumpToPokemon,
   onOpenBuilds,
@@ -69,12 +79,24 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
 }) => {
   const openCounters = useContext(OpenCountersContext);
   // Mode and region follow from the selected trainer, so one id describes the whole view.
-  const { mode, region } = readTrainerId(selectedTrainerId) ?? { mode: "default", region: "kanto" };
+  const resume = getResume(journey, useSteps());
+  const next = resume?.kind === "trainer" ? resume : null;
+  const shownId = selectedTrainerId || `${journey.mode}-${next?.region ?? journey.region}-`;
+  const { mode, region } = readTrainerId(shownId) ?? { mode: "default", region: "kanto" };
   const { data: trainersData, waiting, failed } = useTrainers([mode]);
+  // Everyone is in every mode, so the teams of the mode on screen are enough to find them.
+  const nextTrainer = next ? getTrainers(trainersData, mode, next.region)[next.done] : undefined;
+  const nextId = nextTrainer && inMode(nextTrainer.id, mode, journey.mode);
   const activeTrainer = useMemo(
-    () => findTrainer(trainersData, selectedTrainerId) ?? getFirst(trainersData, mode, region),
-    [trainersData, selectedTrainerId, mode, region],
+    () => findTrainer(trainersData, shownId) ?? (selectedTrainerId ? undefined : nextTrainer) ?? getFirst(trainersData, mode, region),
+    [trainersData, shownId, selectedTrainerId, nextTrainer, mode, region],
   );
+  useEffect(() => {
+    // The very first trainer is what the bare address shows to anyone without progress.
+    const id = activeTrainer?.id ?? "";
+    onShown(id === "default-kanto-brock" ? "" : id);
+    return () => onShown("");
+  }, [activeTrainer?.id, onShown]);
 
   const regionalTrainers = useMemo(
     () => getTrainers(trainersData, mode, region),
@@ -155,14 +177,26 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
           region={region}
           mode={mode}
           // Without a name it stands for the first one, also before the teams are there.
-          onRegion={(r) => onSelectTrainer(getFirst(trainersData, mode, r)?.id ?? `${mode}-${r}-`)}
+          onRegion={(r) => onSelectTrainer((r === next?.region ? nextTrainer : getFirst(trainersData, mode, r))?.id ?? `${mode}-${r}-`)}
           // Same trainer in the other mode, to compare teams quickly.
-          onMode={(m) => onSelectTrainer(inMode(activeTrainer?.id ?? (selectedTrainerId || `${mode}-${region}-`), mode, m))}
+          onMode={(m) => onSelectTrainer(inMode(activeTrainer?.id ?? shownId, mode, m))}
           accent="amber"
           t={t}
         />
+        {/* Their tile is not in the row below. */}
+        {nextTrainer && nextId && (mode !== journey.mode || region !== nextTrainer.region) && (
+          <button
+            type="button"
+            onClick={() => onSelectTrainer(nextId)}
+            className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border-2 border-lime-300/70 bg-lime-300/10 px-4 text-sm font-bold text-lime-100 hover:bg-lime-300/25 cursor-pointer"
+          >
+            <TrainerEmblem spot={nextTrainer} className="h-6 w-6" />
+            {t.builds.goNext(nextTrainer.name)}
+            <ArrowRight aria-hidden className="h-4 w-4 shrink-0" />
+          </button>
+        )}
       </Panel>
-      {!waiting && <TrainerTiles trainers={regionalTrainers} selectedId={activeTrainerId} onSelect={onSelectTrainer} strip t={t} />}
+      {!waiting && <TrainerTiles trainers={regionalTrainers} selectedId={activeTrainerId} nextId={nextId} onSelect={onSelectTrainer} strip t={t} />}
 
       {waiting ? (
         <TrainersLoading failed={failed} className="h-screen" t={t} />

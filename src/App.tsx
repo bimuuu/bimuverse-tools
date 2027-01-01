@@ -293,6 +293,8 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
   const [food, setFood] = useState(() => readFood(initial));
 
   const [trainerId, setTrainerId] = useState(() => initial.get("trainer") || "");
+  /** The one the page shows by itself. Not kept as a choice, so that the page moves on with the journey. */
+  const [shownTrainerId, setShownTrainerId] = useState("");
 
   useEffect(() => {
     saveLanguage(lang);
@@ -428,11 +430,11 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
       if (food.spot) params.set("place", food.spot);
       if (food.fishing) params.set("fishing", "1");
     }
-    if (activeTab === "trainers" && trainerId) {
-      params.set("trainer", trainerId);
+    if (activeTab === "trainers" && (trainerId || shownTrainerId)) {
+      params.set("trainer", trainerId || shownTrainerId);
     }
     syncAddress(getAddress(activeTab, lang, params));
-  }, [activeTab, lang, filters, spawnDetailId, dexDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, fishing, rideId, fossilId, starterId, journey, raid, builds, hunt, drops, food, itemId, placeId, biomeId, berryId, moveId, abilityId, heldId, money, training, trainerId]);
+  }, [activeTab, lang, filters, spawnDetailId, dexDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, fishing, rideId, fossilId, starterId, journey, raid, builds, hunt, drops, food, itemId, placeId, biomeId, berryId, moveId, abilityId, heldId, money, training, trainerId, shownTrainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setFilters((all) => ({ ...all, spawns: { type } }));
@@ -1194,6 +1196,8 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
             team={builds.shared ? loadTeam() : builds.team}
             selectedTrainerId={trainerId}
             onSelectTrainer={setTrainerId}
+            onShown={setShownTrainerId}
+            journey={journey}
             onJumpToSpawnType={handleJumpToSpawnType}
             onJumpToPokemon={handleJumpToPokemon}
             onOpenBuilds={handleBuildForTrainer}

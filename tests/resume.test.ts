@@ -32,3 +32,8 @@ test('every trainer that can be offered has a team, at the level that is shown',
         expect(trainer!.order).toBe(next.order);
       }
 });
+
+test('a trainer has the same id in every mode, apart from the mode', () => {
+  const names = (mode: (typeof MODES)[number]) => trainers[mode].map(({ id }) => id.slice(mode.length)).sort();
+  for (const mode of MODES) expect(names(mode), mode).toEqual(names('default'));
+});
