@@ -13,6 +13,7 @@ import { BigSprite } from "../BigSprite";
 import { TYPE_LOOKS } from "../cardLooks";
 import { CategoryPill } from "../category/CategoryPill";
 import { getCategoryCard } from "../category/categoryLooks";
+import { StarButton } from "../StarButton";
 import { TypeBadge } from "../TypeBadge";
 
 const ROLE_STYLES: Record<StatRoleKey, string> = {
@@ -111,7 +112,7 @@ export const PokemonCard: React.FC<PokemonCardProps> = ({
           </div>
           <h3 className="mt-1 break-words text-lg font-extrabold leading-tight text-white">{entry.name}</h3>
           {entry.types.length > 0 && (
-            <div className="relative z-10 mt-1.5 flex w-fit flex-wrap gap-1.5">
+            <div className="relative z-10 mr-9 mt-1.5 flex w-fit flex-wrap gap-1.5">
               {entry.types.map((type) => (
                 <span key={type} className="inline-flex rounded-md bg-slate-950/70">
                   <TypeBadge type={type} label={t.typeNames[type]} onClick={onTypeClick} title={`${t.filterType}: ${t.typeNames[type]}`} />
@@ -120,6 +121,7 @@ export const PokemonCard: React.FC<PokemonCardProps> = ({
             </div>
           )}
         </div>
+        {entry.dexId && <StarButton small star={entry.dexId} name={entry.name} className="bottom-2.5 right-2.5" t={t} />}
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-3">

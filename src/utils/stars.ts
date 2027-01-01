@@ -8,6 +8,9 @@ export const STARS_SIZE = 200;
 const isStar = (x: unknown): x is Star => (typeof x === 'string' ? x.length > 0 : Number.isInteger(x) && (x as number) > 0 && (x as number) <= 1025);
 const stars = createSavedList('bimuverse-stars', isStar, STARS_SIZE);
 
+/** Only in the gacha mod: the Item finder, which the list of stars takes names from, does not have it. */
+export const hasStar = (item: string) => item !== 'cobbledgacha:koban_coin';
+
 /** Newest first. */
 export const useStars = stars.use;
 export const saveStars = stars.set;

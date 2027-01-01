@@ -118,6 +118,7 @@ export const BerriesPage: React.FC<BerriesPageProps> = ({ selectedId, onSelect, 
                     }
                     title={berry.name}
                     subtitle={[lang === 'th' && berry.th, b.uses[berry.use]].filter(Boolean).join(' · ')}
+                    star={{ id: berry.id, t }}
                     onClick={() => onSelect(berry.id)}
                   >
                     <span className="w-full rounded-xl bg-slate-800/80 px-3 py-2">

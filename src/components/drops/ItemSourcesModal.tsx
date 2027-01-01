@@ -3,7 +3,9 @@ import { MapPin } from 'lucide-react';
 import type { DropsData, Language } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { formatAmount, formatChance, formatRange, getPastureRate, type DropItem, type DropSource } from '../../utils/drops';
+import { hasStar } from '../../utils/stars';
 import { Modal } from '../Modal';
+import { StarButton } from '../StarButton';
 import { PokemonSprite } from '../TypeBadge';
 import { ItemIcon } from '../items/ItemIcon';
 import { OpenItemButton } from '../items/OpenItemButton';
@@ -28,7 +30,8 @@ export const ItemSourcesModal: React.FC<ItemSourcesModalProps> = ({ item, data, 
   return (
     <Modal label={item.name} closeLabel={t.closeModal} onClose={onClose}>
       <article className="flex flex-col gap-4">
-        <div className="pr-12">
+        <div className="relative min-h-24 pr-12">
+          {hasStar(item.id) && <StarButton star={item.id} name={item.name} className="right-0 top-13" t={t} />}
           <div className="flex items-center gap-3">
             <ItemIcon id={item.id} className="h-12 w-12" />
             <div className="min-w-0">

@@ -182,6 +182,8 @@ export const HeldItemsPage: React.FC<HeldItemsPageProps> = ({ spawns, selectedId
                   }
                   title={card.name ? (lang === 'th' && card.nameTh) || card.name : item.name}
                   subtitle={[card.name ? x.kinds(card.items.length) : lang === 'th' && item.th, card.only && x.only(card.only)].filter(Boolean).join(' · ')}
+                  // A group is starred item by item in its window.
+                  star={card.items.length === 1 ? { id, t } : undefined}
                   onClick={() => onSelect(shortId(id))}
                 >
                   <span className="min-h-12 px-1 text-[15px] font-semibold leading-6 text-white">{card[lang]}</span>

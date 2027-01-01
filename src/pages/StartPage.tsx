@@ -147,6 +147,7 @@ export const StartPage: React.FC<StartPageProps> = ({ spawns, selectedDexId, onS
                     }
                     title={mon.name}
                     subtitle={[mon.types.map((type) => t.typeNames[type]).join(' / '), x.region(data.groups.find((g) => g.id === from)!.name)].join(' · ')}
+                    star={{ id: starter.dex, t }}
                     onClick={() => onSelect(starter.dex)}
                   >
                     <EaseBar gyms={starter.gyms} data={data} t={t} />
@@ -229,6 +230,7 @@ export const StartPage: React.FC<StartPageProps> = ({ spawns, selectedDexId, onS
                     }
                     title={mon.name}
                     subtitle={x.levels(...level)}
+                    star={{ id: dex, t }}
                     onClick={() => onOpenSpawn(mon.name)}
                   >
                     <span className="text-xs font-bold text-amber-200">{x.helps}</span>

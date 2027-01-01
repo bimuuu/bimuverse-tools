@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Box, Cherry, Package, Sparkles, Tractor, type LucideIcon } from 'lucide-react';
 import type { Language, PokemonType, SpawnEntry } from '../types';
+import { hasStar } from '../utils/stars';
 import type { Translations } from '../i18n/translations';
 import { useDrops } from '../utils/pokemonDetails';
 import {
@@ -259,6 +260,7 @@ export const DropsPage: React.FC<DropsPageProps> = ({
                     }
                     title={item.name}
                     subtitle={(lang === 'th' && item.th) || t.drops.groups[item.group]}
+                    star={hasStar(item.id) ? { id: item.id, t } : undefined}
                     onClick={() => onChange({ view: 'items', item: item.id })}
                   >
                     <span className="flex w-full items-center gap-2.5">

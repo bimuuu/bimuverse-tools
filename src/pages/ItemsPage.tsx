@@ -128,6 +128,7 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
                     }
                     title={item.name}
                     subtitle={[lang === 'th' && item.th, i.groups[kind]].filter(Boolean).join(' · ')}
+                    star={{ id, t }}
                     onClick={() => onSelect(id)}
                   >
                     <span className="w-full rounded-xl bg-slate-800/80 px-3 py-2">
