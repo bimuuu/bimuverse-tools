@@ -498,7 +498,7 @@ export interface Translations {
     noneFound: string;
     notes: string[];
   };
-  /** How to use Mega, Dynamax and Z-Moves. */
+  /** How to use Mega, Dynamax, Z-Moves and Tera. */
   powers: {
     title: string;
     subtitle: string;
@@ -519,7 +519,11 @@ export interface Translations {
     dynamaxOnly: string;
     typeOnly: string;
     cannot: Record<PowerId, string>;
-    toTera: string;
+    teraPick: (type: string) => string;
+    teraShards: (count: number) => string;
+    teraFixed: string;
+    teraUnknown: string;
+    teraLoading: string;
     powers: Record<
       PowerId,
       {
@@ -531,6 +535,7 @@ export interface Translations {
         battle: [title: string, text: string];
         button: string;
         team: string;
+        /** Link to where to read more. */
         list: string;
         notes: string[];
       }

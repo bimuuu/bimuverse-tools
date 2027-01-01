@@ -3,13 +3,17 @@ import { Wand2 } from 'lucide-react';
 import type { SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { useByDex } from '../../utils/byDex';
-import { useTeamDetails } from '../../utils/pokemonDetails';
-import { canDynamax, getPowerUses, getTypeCrystal, type PowerId } from '../../utils/powers';
+import { DEFAULT_LEVEL, evaluateMember } from '../../utils/evaluateMember';
+import { useBattleData, useBuilds, useTeamDetails } from '../../utils/pokemonDetails';
+import { canDynamax, getPowerUses, getTeraShard, getTypeCrystal, type PowerId } from '../../utils/powers';
 import { getSpecialForms, getTransforms } from '../../utils/specialForms';
 import type { TeamMember } from '../../utils/team';
+import { NO_TERA_CHANGE } from '../../utils/upgrade';
+import { SHARDS_NEEDED } from '../../utils/upgradeRules';
 import { BigSprite } from '../BigSprite';
 import { TYPE_LOOKS } from '../cardLooks';
 import { EmptyBox } from '../EmptyBox';
+import { LoadError } from '../LoadError';
 import { PowerItems } from './PowerItems';
 
 interface PowerTeamProps {
@@ -24,17 +28,27 @@ interface PowerTeamProps {
 export const PowerTeam: React.FC<PowerTeamProps> = ({ power, spawns, team, onEditTeam, t }) => {
   const x = t.powers;
   const byDex = useByDex(spawns);
-  const { found } = useTeamDetails(team.filter((m) => m.form).map((m) => m.dexId));
+  // The Tera type comes from the set of each Pokémon.
+  const tera = power === 'tera';
+  const details = useTeamDetails(team.filter((m) => tera || m.form).map((m) => m.dexId));
+  const battle = useBattleData(tera && team.length > 0);
+  const builds = useBuilds(tera && team.length > 0);
 
   const members = team
-    .flatMap(({ dexId, form }) => {
+    .flatMap(({ dexId, form, set }) => {
       const entry = byDex.get(dexId);
       if (!entry) return [];
       // A set can be for the Mega form itself: it starts out as the normal one.
       const turned = getTransforms(getSpecialForms(dexId)).some((f) => f.label === form);
       const variant = turned ? undefined : form;
-      const own = variant ? found.get(dexId)?.forms.find((f) => f.label === variant) : undefined;
+      const data = details.found.get(dexId);
+      const own = variant ? data?.forms.find((f) => f.label === variant) : undefined;
       const uses = getPowerUses(power, dexId, variant);
+      const changes = tera && !NO_TERA_CHANGE.includes(dexId);
+      const evaluated =
+        changes && data && battle.data && builds.data
+          ? evaluateMember({ dexId, form: variant, set: turned ? undefined : set }, entry, data, { level: DEFAULT_LEVEL, battle: battle.data, builds: builds.data })
+          : undefined;
       return [
         {
           key: `${dexId}.${form ?? ''}`,
@@ -42,7 +56,9 @@ export const PowerTeam: React.FC<PowerTeamProps> = ({ power, spawns, team, onEdi
           sprite: own?.sprite || entry.sprite,
           types: own?.types ?? entry.types,
           uses,
-          able: power === 'mega' ? uses.length > 0 : power === 'zmove' || canDynamax(dexId),
+          able: power === 'mega' ? uses.length > 0 : power === 'dynamax' ? canDynamax(dexId) : true,
+          teraType: evaluated?.chosen?.build.tera,
+          teraNote: !changes ? x.teraFixed : !evaluated ? x.teraLoading : evaluated.chosen?.build.tera ? '' : x.teraUnknown,
         },
       ];
     })
@@ -58,9 +74,11 @@ export const PowerTeam: React.FC<PowerTeamProps> = ({ power, spawns, team, onEdi
       </EmptyBox>
     );
 
+  if (tera && (battle.failed || builds.failed || details.failed.size > 0)) return <LoadError onRetry={() => [battle, builds, details].forEach((source) => source.retry())} t={t} />;
+
   return (
     <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-      {members.map(({ key, name, sprite, types, uses, able }, index) => {
+      {members.map(({ key, name, sprite, types, uses, able, teraType, teraNote }, index) => {
         const look = TYPE_LOOKS[types[0]];
         return (
           <li key={`${key}.${index}`} className={`flex min-w-0 flex-col overflow-hidden rounded-2xl border-2 bg-slate-900 ${able ? look.frame : 'border-slate-800'}`}>
@@ -68,9 +86,16 @@ export const PowerTeam: React.FC<PowerTeamProps> = ({ power, spawns, team, onEdi
               <BigSprite src={sprite} className={`h-14 w-14 shrink-0 ${able ? '' : 'opacity-50 grayscale'}`} />
               <div className="min-w-0">
                 <p className="break-words text-base font-extrabold leading-tight text-white">{name}</p>
-                {uses.length === 0 && <p className="mt-0.5 text-sm text-slate-200">{!able ? x.cannot[power] : power === 'dynamax' ? x.dynamaxOnly : x.typeOnly}</p>}
+                {uses.length === 0 && !(tera && teraType) && <p className="mt-0.5 text-sm text-slate-200">{!able ? x.cannot[power] : tera ? teraNote : power === 'dynamax' ? x.dynamaxOnly : x.typeOnly}</p>}
               </div>
             </div>
+            {tera && teraType && (
+              <div className="p-3">
+                <p className="text-sm font-extrabold text-white">{x.teraPick(t.typeNames[teraType])}</p>
+                <p className="mb-1.5 text-sm text-slate-300">{x.teraShards(SHARDS_NEEDED)}</p>
+                <PowerItems items={[getTeraShard(teraType)]} t={t} />
+              </div>
+            )}
             {able && (uses.length > 0 || power === 'zmove') && (
               <div className="flex flex-col gap-3 p-3">
                 {uses.map((use) => (

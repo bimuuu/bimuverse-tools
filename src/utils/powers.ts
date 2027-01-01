@@ -1,8 +1,8 @@
 import type { PokemonType, SpecialForm } from '../types';
 import { getSpecialForms } from './specialForms';
 
-/** Powers that need an item of the trainer and a button in battle. Tera has its own guide on the Upgrade page. */
-export const POWERS = ['mega', 'dynamax', 'zmove'] as const;
+/** Powers that need an item of the trainer and a button in battle. What Tera does to types and damage is on the Upgrade page. */
+export const POWERS = ['mega', 'dynamax', 'zmove', 'tera'] as const;
 export type PowerId = (typeof POWERS)[number];
 
 export interface PowerItem {
@@ -40,6 +40,7 @@ export const POWER_STEPS: Record<PowerId, PowerStep[]> = {
     step(['Blank-Z'], [{ id: 'dawn-tower', en: 'Dawn Tower' }, { id: 'dusk-tower', en: 'Dusk Tower' }, { id: 'observatory', en: 'Observatory', th: 'หอดูดาว' }]),
     step(),
   ],
+  tera: [step(['Tera Orb']), step(), step()],
 };
 // This one is not called by its id.
 POWER_STEPS.zmove[0].items[0].id = 'mega_showdown:sparkling_stone_light';
@@ -50,6 +51,8 @@ const TYPE_CRYSTALS: Record<PokemonType, string> = {
   rock: 'Rockium-Z', ghost: 'Ghostium-Z', dragon: 'Dragonium-Z', dark: 'Darkinium-Z', steel: 'Steelium-Z', fairy: 'Fairium-Z',
 };
 export const getTypeCrystal = (type: PokemonType): PowerItem => toItem(TYPE_CRYSTALS[type]);
+
+export const getTeraShard = (type: PokemonType): PowerItem => toItem(`${type[0].toUpperCase()}${type.slice(1)} Tera Shard`);
 
 const NO_DYNAMAX = [888, 889, 890];
 const REGIONAL = /^(alola|galar|hisui|paldea)/i;
@@ -70,7 +73,7 @@ export interface PowerUse {
 /** What a Pokémon of its own can do with a power; a Dynamax without a form of its own and Z-Moves by type come on top. */
 export function getPowerUses(power: PowerId, dexId: number, form?: string): PowerUse[] {
   const special = getSpecialForms(dexId);
-  if (!special) return [];
+  if (!special || power === 'tera') return [];
   const regional = REGIONAL.test(form ?? '');
   if (power === 'zmove')
     return special.zMoves

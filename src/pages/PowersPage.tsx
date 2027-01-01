@@ -19,12 +19,13 @@ interface PowersPageProps {
   onEditTeam: () => void;
   /** Lists the Pokémon with such a form. */
   onOpenForms: (kind: SpecialFormFilter) => void;
+  /** Opens what Tera changes and how to change the type. */
   onOpenTera: () => void;
   lang: Language;
   t: Translations;
 }
 
-const FORM_KINDS: Record<PowerId, SpecialFormFilter> = { mega: 'mega', dynamax: 'gmax', zmove: 'zmove' };
+const FORM_KINDS: Record<Exclude<PowerId, 'tera'>, SpecialFormFilter> = { mega: 'mega', dynamax: 'gmax', zmove: 'zmove' };
 
 export const PowersPage: React.FC<PowersPageProps> = ({ spawns, team, onEditTeam, onOpenForms, onOpenTera, lang, t }) => {
   const x = t.powers;
@@ -44,7 +45,7 @@ export const PowersPage: React.FC<PowersPageProps> = ({ spawns, team, onEditTeam
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       <PageHeader title={x.title} subtitle={x.subtitle} className="mb-4 sm:mb-6" />
 
-      <div role="group" aria-label={x.pick} className="grid auto-rows-fr grid-cols-3 gap-2 sm:gap-4">
+      <div role="group" aria-label={x.pick} className="grid auto-rows-fr grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-4">
         {POWERS.map((id) => {
           const { picture, frame, band, mark, icon: Icon } = POWER_LOOKS[id];
           const active = power === id;
@@ -85,10 +86,7 @@ export const PowersPage: React.FC<PowersPageProps> = ({ spawns, team, onEditTeam
       <p className="mb-3 mt-0.5 text-sm text-slate-300">{text.team}</p>
       <PowerTeam power={power} spawns={spawns} team={team} onEditTeam={onEditTeam} t={t} />
 
-      <div className="mt-6 grid gap-3 sm:grid-cols-2">
-        {link(List, text.list, () => onOpenForms(FORM_KINDS[power]))}
-        {link(Gem, x.toTera, onOpenTera)}
-      </div>
+      <div className="mt-6 grid">{power === 'tera' ? link(Gem, text.list, onOpenTera) : link(List, text.list, () => onOpenForms(FORM_KINDS[power]))}</div>
       <PageNotes notes={[...text.notes, ...x.notes]} className="mt-6" t={t} />
     </section>
   );

@@ -17,7 +17,7 @@ Use the search button to find any Pokémon, move, ability, item, place, trainer 
 | Spawns | Find where 1,025 Pokémon spawn, with their stats, moves and evolutions |
 | Hunt plan | Pick up to 12 Pokémon, or your whole team, and see the fewest biomes that have them all, with the time, food and ball for each |
 | Forms | See which Pokémon have a Mega, Primal, Gigantamax or Z-Move form, and how their stats change |
-| Mega guide | Follow the steps to use Mega Evolution, Gigantamax and Z-Moves, from finding the items to the button in battle, and see what each Pokémon in your team needs |
+| Powers | Follow the steps to use Mega Evolution, Gigantamax, Z-Moves and Tera, from finding the items to the button in battle, and see what each Pokémon in your team needs |
 | Catching | Compare every Poké Ball for a Pokémon: the chance per throw, how many to bring and what they cost |
 | Fishing | See what bites in each kind of water, and which enchantments and bait bring the Pokémon you want |
 | Ride | Find a Pokémon to fly, run or swim on, compare speed and seats, and see which Aprijuice makes it faster |

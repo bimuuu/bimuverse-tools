@@ -4,7 +4,7 @@ import places from '../public/data/places.json';
 import spawns from '../src/data/spawns.json';
 import { en } from '../src/i18n/en';
 import { th } from '../src/i18n/th';
-import { getPowerUses, getTypeCrystal, POWER_STEPS, POWERS, type PowerItem } from '../src/utils/powers';
+import { getPowerUses, getTeraShard, getTypeCrystal, POWER_STEPS, POWERS, type PowerItem } from '../src/utils/powers';
 import { ALL_TYPES } from '../src/utils/typeEffectiveness';
 
 const known = items.items as unknown as Record<string, { name: string }>;
@@ -14,6 +14,7 @@ test('every item and place the guide opens exists under that name', () => {
   const shown: PowerItem[] = [
     ...POWERS.flatMap((power) => POWER_STEPS[power].flatMap((step) => step.items)),
     ...ALL_TYPES.map(getTypeCrystal),
+    ...ALL_TYPES.map(getTeraShard),
     ...(spawns as { dexId: number }[]).flatMap(({ dexId }) => POWERS.flatMap((power) => getPowerUses(power, dexId).flatMap((use) => use.item ?? []))),
   ];
   expect(shown.length).toBeGreaterThan(150);
