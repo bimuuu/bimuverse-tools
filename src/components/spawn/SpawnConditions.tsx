@@ -139,6 +139,8 @@ const TITLE = 'text-[13px] font-bold text-slate-200';
 
 const getFormLabel = (name: string, { spawnConditions: x }: Translations) => (name === 'wild' ? x.wild : name.endsWith('*') ? x.becomes(name.slice(0, -1)) : x.form(name));
 
+const getPlaceLabel = (name: string, { spawnConditions: x }: Translations) => (name === 'open' ? x.inOpen : name === 'outside' ? x.outside : name.endsWith(' @open') ? x.placeInOpen(name.slice(0, -6)) : name);
+
 /** Where one form is found, for the window that shows it; nothing when that is not known. */
 export const FormPlace: React.FC<{ entry: SpawnEntry; label: string; t: Translations }> = ({ entry, label, t }) => {
   const group = getFormPlace(entry, label);
@@ -174,7 +176,7 @@ export const SpawnConditions: React.FC<{ entry: SpawnEntry; t: Translations }> =
       {(known.length > 0 || raw) && (
         <section className={`${BOX} flex flex-col gap-2`}>
           <h4 className={TITLE}>{t.labelCondition}</h4>
-          <Groups groups={known} label={(name) => name} dexId={entry.dexId} t={t} />
+          <Groups groups={known} label={(name) => getPlaceLabel(name, t)} dexId={entry.dexId} t={t} />
           {raw && <Row icon={CircleHelp} color="text-slate-300">{raw}</Row>}
         </section>
       )}

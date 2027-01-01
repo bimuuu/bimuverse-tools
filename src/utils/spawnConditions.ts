@@ -22,7 +22,7 @@ export type SpawnCondition =
   | ['morewhen', PlainCondition]
   | ['n', ConditionNote];
 
-/** `name` is a biome the conditions are for, or a form. A form ending in "*" evolves into it. */
+/** `name` is what the conditions are for: biomes (" @open" after them: not under cover), "open", "outside" structures, or a form. A form ending in "*" evolves into it. */
 export interface ConditionGroup {
   name?: string;
   items: SpawnCondition[];

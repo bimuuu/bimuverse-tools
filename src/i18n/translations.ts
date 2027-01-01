@@ -141,6 +141,10 @@ export interface Translations {
     height: string;
     range: (min: number | null, max: number | null) => string;
     moreWhen: string;
+    /** Places that the conditions under it are for. */
+    inOpen: string;
+    outside: string;
+    placeInOpen: (place: string) => string;
     moon: string;
     or: string;
     phases: Record<MoonPhase, string>;
