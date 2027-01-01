@@ -27,7 +27,7 @@ export function describeEntry(entry: SearchEntry, text: string, lang: Language, 
   const thai = lang === 'th' || hasThai(text);
   switch (entry.kind) {
     case 'pokemon':
-      return { icon: <PokemonSprite src={`${SPRITES}/${entry.dexId}.png`} alt="" className="h-10 w-10 shrink-0" />, name: entry.name, note: thai ? entry.th : '' };
+      return { icon: <PokemonSprite src={`${SPRITES}/${entry.form?.sprite || entry.dexId}.png`} alt="" className="h-10 w-10 shrink-0" />, name: entry.name, note: entry.form ? s.formNote : thai ? entry.th : '' };
     case 'item':
       return { icon: <ItemIcon id={entry.id} />, name: entry.name, note: lang === 'th' ? entry.th : '' };
     case 'move':

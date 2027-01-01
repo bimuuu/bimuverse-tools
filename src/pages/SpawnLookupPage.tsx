@@ -36,6 +36,8 @@ interface SpawnLookupPageProps {
   onOpenEvolution: (dexId: number) => void;
   /** Pokémon whose details are open, if any. */
   detailDexId: number | null;
+  /** The form to show of it, by label. */
+  detailForm?: string;
   onDetailChange: (dexId: number | null) => void;
   lang: Language;
   t: Translations;
@@ -52,6 +54,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   onOpenShiny,
   onOpenEvolution,
   detailDexId,
+  detailForm,
   onDetailChange,
   lang,
   t,
@@ -187,6 +190,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
         <PokemonDetailModal
           pokemon={detailPokemon}
           startOnSpecial={detailOnSpecial}
+          startForm={detailForm}
           onOpenBuilds={onOpenBuilds}
           onOpenFood={onOpenFood}
           onOpenLegendary={onOpenLegendary}

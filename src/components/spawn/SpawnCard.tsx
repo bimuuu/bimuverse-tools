@@ -140,7 +140,7 @@ export const SpawnCard: React.FC<SpawnCardProps> = ({
           aria-label={`${t.formsViewDetail}: ${entry.name}`}
           className="relative z-10 inline-flex flex-wrap items-center gap-1 rounded-md text-left hover:brightness-125 cursor-pointer"
         >
-          <SpecialFormBadges entry={specialForms} />
+          <SpecialFormBadges entry={specialForms} t={t} />
           <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
         </button>
       )}

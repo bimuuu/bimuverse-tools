@@ -97,6 +97,11 @@
     image-rendering: pixelated;
     image-rendering: crisp-edges;
   }
+
+  /* Drawn pictures are larger than they are shown. */
+  .pixelated[src*='official-artwork'] {
+    image-rendering: auto;
+  }
 }
 
 /* Subtle custom scrollbar */

@@ -1,6 +1,8 @@
 import type { PageTab, SearchData, SearchEntry, SearchKind } from '../types';
 import { FAQ } from './faq';
 import type { BaitGroup, Water } from './fishing';
+import { getFormName, matchForm } from './formNames';
+import { getFusions } from './fusions';
 import { getThaiSound, hasThai, matchThai } from './searchName';
 
 /** Same bits as in scripts/lib/search.mjs. */
@@ -95,12 +97,14 @@ interface Indexed {
   th: string;
   /** Set for names that are spelled in many ways in Thai. */
   sound: string;
+  /** Set for a form: the Pokémon it is of. */
+  species?: { name: string; th: string };
 }
 export type SearchIndex = Indexed[];
 
-export const getKey = (entry: SearchEntry): string => `${entry.kind}:${entry.kind === 'pokemon' ? entry.dexId : entry.kind === 'page' ? entry.tab : entry.kind === 'fishing' ? (entry.water ?? `bait:${entry.bait}`) : entry.id}`;
+export const getKey = (entry: SearchEntry): string => `${entry.kind}:${entry.kind === 'pokemon' ? (entry.form ? `${entry.dexId}/${entry.form.label}` : entry.dexId) : entry.kind === 'page' ? entry.tab : entry.kind === 'fishing' ? (entry.water ?? `bait:${entry.bait}`) : entry.id}`;
 
-export function createIndex({ pokemon, items, moves, abilities, places, biomes, biomeGroups, trainers }: SearchData): SearchIndex {
+export function createIndex({ pokemon, forms, items, moves, abilities, places, biomes, biomeGroups, trainers }: SearchData): SearchIndex {
   const add = (entry: SearchEntry, name: string, th = ''): Indexed => ({
     entry,
     name: slug(name),
@@ -108,8 +112,16 @@ export function createIndex({ pokemon, items, moves, abilities, places, biomes, 
     th,
     sound: SPOKEN.includes(entry.kind) ? getThaiSound(th) : '',
   });
+  const byDex = new Map(pokemon.map((p) => [p[0], p]));
   return [
     ...pokemon.map(([dexId, name, has, th]) => add({ kind: 'pokemon', dexId, name, has, th }, name, th)),
+    // Without a sound: Thai text would find the Pokémon and all of its forms.
+    ...forms.map(([dexId, label, sprite, special]) => {
+      const [, species, has, th] = byDex.get(dexId)!;
+      const name = getFormName(species, label);
+      const form = { label, species, sprite, special: Boolean(special) || getFusions(dexId).some((f) => f.label === label) };
+      return { ...add({ kind: 'pokemon', dexId, name, has, th, form }, name), species: { name: species, th } };
+    }),
     ...items.map(([id, name, th, kind]) => add({ kind: 'item', id, name, th, berry: kind === 1, held: kind === 2 }, id.startsWith('tm:') ? name.replace(/^TM /, '') : name, th)),
     ...moves.map(([id, name, th]) => add({ kind: 'move', id, name, th }, name, th)),
     ...abilities.map(([id, name, th]) => add({ kind: 'ability', id, name, th }, name, th)),
@@ -177,7 +189,12 @@ function matchNames(index: SearchIndex, text: string): Hit[] {
   const thai = hasThai(text);
   const dexId = /^#?\d+$/.test(text.trim()) ? Number(text.trim().replace('#', '')) : 0;
   const hits: Hit[] = [];
-  for (const { entry, name, words, th } of index) {
+  for (const { entry, name, words, th, species } of index) {
+    if (species && entry.kind === 'pokemon' && entry.form) {
+      const rank = matchForm(species, entry.form.label, text);
+      if (rank >= 0) hits.push({ entry, rank, length: name.length });
+      continue;
+    }
     const isMove = entry.kind === 'item' && entry.id.startsWith('tm:');
     let rank = -1;
     if (isMove && name === (move || query)) rank = 0.5;
@@ -359,6 +376,7 @@ const OWN: Partial<Record<PageTab, SearchKind[]>> = {
 export function getEntryPage(entry: SearchEntry, from?: PageTab): PageTab {
   switch (entry.kind) {
     case 'pokemon':
+      if (entry.form) return entry.form.special ? 'forms' : 'spawns';
       return getPokemonPages(entry.has).find((tab) => tab !== from) ?? 'spawns';
     case 'item':
       return entry.berry ? 'berries' : 'items';
@@ -388,6 +406,8 @@ export interface ElsewhereHit {
   target: PageTab;
 }
 
+/** Opens its own details, on whatever page. */
+export const isForm = (entry: SearchEntry) => entry.kind === 'pokemon' && Boolean(entry.form);
 const isOn = (entry: SearchEntry, tab: PageTab) => entry.kind !== 'item' || (tab === 'berries' ? entry.berry : tab !== 'held' || entry.held);
 
 /** For the search box of one page: what the typed text is on the other pages. When the page has results of its own, only whole names count. */
@@ -409,8 +429,8 @@ export function findElsewhere(index: SearchIndex, text: string, tab: PageTab, ha
     // "Fire Stone" is not its ore or its block.
     const exact = entries.filter((e) => 'name' in e && (slug(e.name) || null) === slug(text));
     return (exact.length ? exact : entries)
-      .map((entry) => ({ entry, target: close && mine && isOn(entry, tab) ? tab : getEntryPage(entry, tab) }))
-      .filter((h) => (close && mine) || h.target !== tab)
+      .map((entry) => ({ entry, target: close && mine && isOn(entry, tab) && !isForm(entry) ? tab : getEntryPage(entry, tab) }))
+      .filter((h) => (close && mine) || isForm(h.entry) || h.target !== tab)
       .slice(0, kind === 'page' || kind === 'fishing' || kind === 'faq' ? 1 : 3);
   });
   // A misspelled name of this page is the likeliest.

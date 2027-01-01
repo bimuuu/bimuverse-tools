@@ -119,6 +119,10 @@ const readTab = (params: URLSearchParams): PageTab =>
 const readDex = (params: URLSearchParams, tab: PageTab): number | null =>
   readTab(params) === tab ? Number(params.get("pokemon")) || null : null;
 
+/** The form a details window is open on, for the two pages that can be told one. */
+const readDetailForm = (params: URLSearchParams): string | undefined =>
+  (readDex(params, "spawns") || readDex(params, "forms")) ? params.get("form") ?? undefined : undefined;
+
 const readDrops = (params: URLSearchParams): DropsSelection => ({
   view: params.get("view") === "jobs" ? "jobs" : "items",
   item: (params.get("tab") === "drops" && params.get("item")) || undefined,
@@ -187,6 +191,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
   };
 
   const [formsDexId, setFormsDexId] = useState(() => readDex(initial, "forms"));
+  const [detailForm, setDetailForm] = useState(() => readDetailForm(initial));
   const [legendaryId, setLegendaryId] = useState(() => readDex(initial, "legendary"));
 
   const [journey, setJourney] = useState<JourneySelection>(() =>
@@ -307,6 +312,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
       listenToHistory((params) => {
         const tab = readTab(params);
         setActiveTab(tab);
+        setDetailForm(readDetailForm(params));
         setFilters((all) => ({ ...all, [tab]: readFilters(tab, params) }));
         if (tab === "spawns") setSpawnDetailId(readDex(params, tab));
         if (tab === "dex") setDexDetailId(readDex(params, tab));
@@ -346,12 +352,14 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
     writeFilters(activeTab, params, filters);
     if (activeTab === "spawns" && spawnDetailId) {
       params.set("pokemon", String(spawnDetailId));
+      if (detailForm) params.set("form", detailForm);
     }
     if (activeTab === "dex" && dexDetailId) {
       params.set("pokemon", String(dexDetailId));
     }
     if (activeTab === "forms" && formsDexId) {
       params.set("pokemon", String(formsDexId));
+      if (detailForm) params.set("form", detailForm);
     }
     if (activeTab === "legendary" && legendaryId) {
       params.set("pokemon", String(legendaryId));
@@ -434,10 +442,11 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
       params.set("trainer", trainerId || shownTrainerId);
     }
     syncAddress(getAddress(activeTab, lang, params));
-  }, [activeTab, lang, filters, spawnDetailId, dexDetailId, formsDexId, legendaryId, shinyId, breeding, evolution, catching, fishing, rideId, fossilId, starterId, journey, raid, builds, hunt, drops, food, itemId, placeId, biomeId, berryId, moveId, abilityId, heldId, money, training, trainerId, shownTrainerId]);
+  }, [activeTab, lang, filters, spawnDetailId, dexDetailId, formsDexId, detailForm, legendaryId, shinyId, breeding, evolution, catching, fishing, rideId, fossilId, starterId, journey, raid, builds, hunt, drops, food, itemId, placeId, biomeId, berryId, moveId, abilityId, heldId, money, training, trainerId, shownTrainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setFilters((all) => ({ ...all, spawns: { type } }));
+    setDetailForm(undefined);
     setSpawnDetailId(null);
     setActiveTab("spawns");
     window.scrollTo({ top: 0 });
@@ -445,6 +454,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
 
   const handleJumpToPokemon = (name: string) => {
     setFilters((all) => ({ ...all, spawns: { q: name } }));
+    setDetailForm(undefined);
     setSpawnDetailId(null);
     setActiveTab("spawns");
     window.scrollTo({ top: 0 });
@@ -458,6 +468,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
   };
   // Closes the details, which would be open again on the way back.
   const closeDetails = () => {
+    setDetailForm(undefined);
     setSpawnDetailId(null);
     setDexDetailId(null);
     setFormsDexId(null);
@@ -746,7 +757,16 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
       }));
       return handleOpenPage(tab);
     }
-    const { dexId, name } = entry;
+    const { dexId, name, form } = entry;
+    if (form) {
+      closeDetails();
+      // The page behind the window shows the same Pokémon.
+      setFilters((all) => ({ ...all, [tab]: { q: form.species } }));
+      if (tab === "forms") setFormsDexId(dexId);
+      else setSpawnDetailId(dexId);
+      setDetailForm(form.label);
+      return handleOpenPage(tab);
+    }
     if (tab === "legendary") return handleOpenLegendary(dexId);
     if (tab === "catching") return handleOpenCatching(dexId);
     if (tab === "fishing") return handleOpenFishing(dexId);
@@ -851,7 +871,11 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
             onOpenLegendary={handleOpenLegendary}
             onOpenEvolution={handleOpenEvolution}
             detailDexId={spawnDetailId}
-            onDetailChange={setSpawnDetailId}
+            detailForm={detailForm}
+            onDetailChange={(dexId) => {
+              setDetailForm(undefined);
+              setSpawnDetailId(dexId);
+            }}
             lang={lang}
             t={t}
           />
@@ -883,7 +907,11 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
         ) : activeTab === "forms" ? (
           <SpecialFormsPage
             selectedDexId={formsDexId}
-            onSelect={setFormsDexId}
+            selectedForm={detailForm}
+            onSelect={(dexId) => {
+              setDetailForm(undefined);
+              setFormsDexId(dexId);
+            }}
             onJumpToSpawnType={handleJumpToSpawnType}
             onJumpToPokemon={handleJumpToPokemon}
             onOpenBuilds={handleBuildPokemon}

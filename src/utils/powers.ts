@@ -1,4 +1,5 @@
 import type { PokemonType, SpecialForm } from '../types';
+import { getFusedOrigins } from './fusions';
 import { getSpecialForms } from './specialForms';
 
 /** Powers that need an item of the trainer and a button in battle. What Tera does to types and damage is on the Upgrade page. */
@@ -76,6 +77,12 @@ export interface PowerUse {
   type?: PokemonType;
 }
 
+/** The forms it can turn from, e.g. "Complete" or "Dusk Mane / Dawn Wings". */
+const getOrigins = (dexId: number, label: string): string => {
+  const fused = getFusedOrigins(dexId, label).map((f) => f.label);
+  return (fused.length ? fused : [label]).map((x) => x.replace(/-/g, ' ')).join(' / ');
+};
+
 /** What a Pokémon of its own can do with a power; a Dynamax without a form of its own and Z-Moves by type come on top. */
 export function getPowerUses(power: PowerId, dexId: number, form?: string): PowerUse[] {
   const special = getSpecialForms(dexId);
@@ -89,7 +96,7 @@ export function getPowerUses(power: PowerId, dexId: number, form?: string): Powe
   if (power === 'mega')
     return special.forms
       .filter((f) => f.kind !== 'gmax' && (f.item || f.move))
-      .map((f) => ({ result: f.base ? `${f.label} (${f.base.label.replace(/-/g, ' ')})` : f.label, item: f.item ? toItem(f.item) : undefined, move: f.move }));
+      .map((f) => ({ result: f.base ? `${f.label} (${getOrigins(dexId, f.base.label)})` : f.label, item: f.item ? toItem(f.item) : undefined, move: f.move }));
   const gmax = special.forms.filter((f) => f.kind === 'gmax');
   const variant = (f: SpecialForm) => f.label.match(/\((.+)\)/)?.[1];
   const own = gmax.filter((f) => variant(f) && form && plain(variant(f)!) === plain(form));

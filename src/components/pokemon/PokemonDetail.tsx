@@ -1,5 +1,5 @@
 import React, { useContext, useState } from 'react';
-import { Map as MapIcon, ChevronDown, ChevronRight, Gem, Route, ShieldAlert, ShieldCheck, Star, Target, Utensils, Wand2, type LucideIcon } from 'lucide-react';
+import { Combine, Map as MapIcon, ChevronDown, ChevronRight, Gem, Route, ShieldAlert, ShieldCheck, Star, Target, Utensils, Wand2, type LucideIcon } from 'lucide-react';
 import { OpenAbilityContext, OpenCatchingContext, OpenCountersContext, OpenRaidContext, HuntContext } from '../../utils/openItem';
 import type {
   BaseStats,
@@ -15,6 +15,7 @@ import { formatBattleTermName, getThaiEffect } from '../../utils/battleTerms';
 import { getDropTables, getJobsFor } from '../../utils/drops';
 import { useBattleData, useDrops, usePokemonDetails } from '../../utils/pokemonDetails';
 import { getFormPower, getSoup } from '../../utils/powers';
+import { getFusedOrigins } from '../../utils/fusions';
 import { getTransforms } from '../../utils/specialForms';
 import { getDefensiveMatchupTiers } from '../../utils/typeEffectiveness';
 import { hasLegendaryGuide } from '../../utils/legendary';
@@ -36,6 +37,8 @@ import { PokemonStats, type StatLevel } from './PokemonStats';
 import { ZMoveRow } from './ZMoveRow';
 import { LoadError } from '../LoadError';
 import { HowToButton } from '../powers/HowToButton';
+import { HintButton } from '../HintButton';
+import { FusionGuide } from '../forms/FusionGuide';
 
 const TABS = ['stats', 'moves', 'drops'] as const;
 export type DetailTab = (typeof TABS)[number];
@@ -127,22 +130,28 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
   const [level, setLevel] = useState<StatLevel>('base');
   // "v0" = normal form, "v1"… = other variants, "s0"… = special forms, "z" = signature Z-Move
   const [chosen, setSelected] = useState<string | null>(null);
-  const startIndex = startForm ? details?.forms.findIndex((f) => f.label === startForm) ?? 0 : 0;
-  const selected =
-    chosen ??
-    (startOnSpecial && specialForms.length ? 's0' : startOnSpecial && zMoves.length ? 'z' : `v${Math.max(0, startIndex)}`);
+  const fusions = special?.fusions ?? [];
+  const getFormId = (label: string) => {
+    const at = specialForms.findIndex((f) => f.label === label);
+    return at >= 0 ? `s${at}` : `v${Math.max(0, details?.forms.findIndex((f) => f.label === label) ?? 0)}`;
+  };
+  const getSpecialId = () => (specialForms.length ? 's0' : zMoves.length ? 'z' : fusions.length ? getFormId(fusions[0].label) : 'v0');
+  const selected = chosen ?? (startForm ? getFormId(startForm) : startOnSpecial ? getSpecialId() : 'v0');
 
   const variants: PokemonDetailForm[] = details?.forms ?? [
     { types: pokemon.types, baseStats: pokemon.baseStats ?? null, abilities: [], hidden: [], learnset: 0 },
   ];
   const form = selected.startsWith('s') ? specialForms[Number(selected.slice(1))] : undefined;
   const showZ = selected === 'z';
+  const origins = form ? getFusedOrigins(pokemon.dexId, form.base?.label) : [];
   // The variant being shown, or the one a special form transforms from, e.g. "Gigantamax (Rapid Strike)".
   const originLabel = form?.base?.label ?? form?.label.match(/\((.+)\)/)?.[1];
   const variantIndex = selected.startsWith('v')
     ? Number(selected.slice(1))
     : Math.max(0, variants.findIndex((v) => v.label && v.label.replace(/-/g, ' ') === originLabel?.replace(/-/g, ' ')));
   const variant = variants[variantIndex] ?? variants[0];
+
+  const fusion = selected.startsWith('v') ? fusions.find((f) => f.label === variant.label) : undefined;
 
   const stats = form?.baseStats ?? variant.baseStats;
   const compareStats = form ? form.base?.baseStats ?? variant.baseStats : variants[0].baseStats;
@@ -302,6 +311,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
         )
       ) : (
         <>
+          {fusion && <FusionGuide fusion={fusion} pokemon={{ name: pokemon.name, dexId }} t={t} />}
           {form && (
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <Requirement
@@ -310,6 +320,21 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
               >
                 {form.item ?? (form.move ? t.requiresMove(form.move) : form.kind === 'gmax' ? getSoup(pokemon.name) : t.formNoTrigger)}
               </Requirement>
+              {origins.length > 0 && (
+                <Requirement
+                  label={t.fusion.from}
+                  link={
+                    <div className="flex flex-col items-start">
+                      {origins.map(({ label }) => (
+                        <HintButton key={label} icon={Combine} text={t.fusion.title(getFormText(label, t))} onClick={() => setSelected(getFormId(label))} />
+                      ))}
+                    </div>
+                  }
+                >
+                  {t.fusion.either(origins.map(({ label }) => getFormText(label, t)))}
+                  <span className="mt-0.5 block text-[13px] font-normal text-slate-300">{t.fusion.battleOnly}</span>
+                </Requirement>
+              )}
               {form.gmaxMove && (
                 <Requirement label={t.gmaxMoveLabel}>
                   <span className="inline-flex flex-wrap items-center gap-2">
@@ -331,7 +356,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
           )}
 
           {stats && (
-            <PokemonStats stats={stats} before={changed ? compareStats : null} beforeLabel={form?.base?.label} level={level} onLevel={setLevel} t={t}>
+            <PokemonStats stats={stats} before={changed ? compareStats : null} beforeLabel={form?.base && getFormText(form.base.label, t)} level={level} onLevel={setLevel} t={t}>
               {form?.kind === 'gmax' && <p className="mt-2 text-xs text-emerald-300">{t.gmaxHpNote}</p>}
               {showZ && <p className="mt-2 text-xs text-slate-300">{t.zMoveNote}</p>}
             </PokemonStats>

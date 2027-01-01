@@ -226,7 +226,17 @@ export interface Translations {
   formsTitle: string;
   formsSubtitle: string;
   formsFilterLabel: string;
-  formsFilters: Record<"mega" | "gmax" | "zmove", string>;
+  formsFilters: Record<"mega" | "gmax" | "fusion" | "zmove", string>;
+  fusion: {
+    title: (form: string) => string;
+    steps: (item: string, partner: string, pokemon: string) => string[];
+    undo: (partner: string) => string;
+    item: (item: string) => string;
+    from: string;
+    either: (forms: string[]) => string;
+    fromEither: (forms: string[]) => string;
+    battleOnly: string;
+  };
   formsViewSpawn: string;
   formsViewDetail: string;
   formsNoneShort: string;
@@ -468,6 +478,7 @@ export interface Translations {
     inPage: (page: string) => string;
     openPage: string;
     searchThis: string;
+    openForm: string;
     notHere: (text: string) => string;
     howToFind: string;
   };
@@ -643,6 +654,7 @@ export interface Translations {
     kinds: Record<SearchKind, string>;
     /** Under the name of a move. */
     moveNote: string;
+    formNote: string;
     biomeNote: string;
     placeNote: string;
     abilityNote: string;

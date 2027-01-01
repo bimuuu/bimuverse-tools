@@ -139,6 +139,15 @@ export interface SpecialForm {
   gmaxMove?: { name: string; type: PokemonType };
 }
 
+/** A form made of two Pokémon with an item. Its types and stats are with the other forms of the Pokémon. */
+export interface Fusion {
+  label: string;
+  /** Base stat total. */
+  total: number;
+  item: { id: string; name: string };
+  partner: { dexId: number; name: string };
+}
+
 export interface SignatureZMove {
   item: string;
   from: string;
@@ -871,6 +880,8 @@ export interface MoneySelection {
 /** public/data/search.json: the names the search box looks through. `has` is read by getPokemonPages. */
 export interface SearchData {
   pokemon: [dexId: number, name: string, has: number, th: string][];
+  /** `sprite` is the number of its picture, or the path of a larger one, 0 for none; `special` for Mega, Primal, Ultra and Gigantamax. */
+  forms: [dexId: number, label: string, sprite: number | string, special?: 1][];
   items: [id: string, name: string, th: string, kind?: 1 | 2][];
   moves: [id: string, name: string, th: string][];
   abilities: [id: string, name: string, th: string][];
@@ -881,7 +892,8 @@ export interface SearchData {
 }
 
 export type SearchEntry =
-  | { kind: 'pokemon'; dexId: number; name: string; has: number; th: string }
+  /** `form` is set when one form was found, with the name of its Pokémon, the number of its picture and whether the Special forms page is about it. */
+  | { kind: 'pokemon'; dexId: number; name: string; has: number; th: string; form?: { label: string; species: string; sprite: number | string; special: boolean } }
   | { kind: 'item'; id: string; name: string; th: string; berry: boolean; held: boolean }
   | { kind: 'trainer'; id: string; name: string; region: Region; role: TrainerRole }
   | { kind: 'move'; id: string; name: string; th: string }
@@ -1032,6 +1044,7 @@ export interface SpecialFormEntry {
   name: string;
   forms: SpecialForm[];
   zMoves: SignatureZMove[];
+  fusions?: Fusion[];
 }
 
 export interface TrainerPokemon {

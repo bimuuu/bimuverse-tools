@@ -10,7 +10,7 @@ interface PokemonDetailModalProps {
   /** Open on the first special form instead of the normal one. */
   startOnSpecial?: boolean;
   startTab?: DetailTab;
-  /** Form to open on, by label. */
+  /** Form to open on, by label; goes before `startOnSpecial`. */
   startForm?: string;
   onClose: () => void;
   onTypeClick: (type: PokemonType) => void;
@@ -24,6 +24,6 @@ interface PokemonDetailModalProps {
 
 export const PokemonDetailModal: React.FC<PokemonDetailModalProps> = ({ pokemon, onClose, ...detail }) => (
   <Modal label={pokemon.name} closeLabel={detail.t.closeModal} onClose={onClose}>
-    <PokemonDetail key={pokemon.id} pokemon={pokemon} special={getSpecialForms(pokemon.dexId)} {...detail} />
+    <PokemonDetail key={`${pokemon.id}/${detail.startForm ?? ''}`} pokemon={pokemon} special={getSpecialForms(pokemon.dexId)} {...detail} />
   </Modal>
 );

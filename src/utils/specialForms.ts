@@ -1,14 +1,23 @@
 import specialFormsJson from '../data/special-forms.json';
 import type { SpecialForm, SpecialFormEntry } from '../types';
+import { matchForm } from './formNames';
+import { getFusions } from './fusions';
 
 const DATA = specialFormsJson as unknown as Record<string, SpecialFormEntry>;
+/** Kyurem and Calyrex have fusions and nothing else. */
+const ALL: Record<string, SpecialFormEntry> = {
+  ...DATA,
+  646: { name: 'Kyurem', forms: [], zMoves: [], fusions: getFusions(646) },
+  800: { ...DATA[800], fusions: getFusions(800) },
+  898: { name: 'Calyrex', forms: [], zMoves: [], fusions: getFusions(898) },
+};
 
-export type SpecialFormFilter = 'mega' | 'gmax' | 'zmove';
-export const SPECIAL_FORM_FILTERS: SpecialFormFilter[] = ['mega', 'gmax', 'zmove'];
+export type SpecialFormFilter = 'mega' | 'gmax' | 'fusion' | 'zmove';
+export const SPECIAL_FORM_FILTERS: SpecialFormFilter[] = ['mega', 'gmax', 'fusion', 'zmove'];
 
-/** Forms unique to this species (Mega, Primal, Gigantamax, signature Z-Move), or null when it has none. */
+/** Forms unique to this species (Mega, Primal, Gigantamax, fusions, signature Z-Move), or null when it has none. */
 export function getSpecialForms(dexId: number | null | undefined): SpecialFormEntry | null {
-  return dexId ? DATA[String(dexId)] ?? null : null;
+  return dexId ? ALL[String(dexId)] ?? null : null;
 }
 
 /** Mega, Primal and Ultra forms that can be used in battle: they replace the stats for the rest of the fight. */
@@ -19,17 +28,22 @@ export const getTransforms = (entry: SpecialFormEntry | null): SpecialForm[] =>
 export function countSpecialForms(entry: SpecialFormEntry | null, filter: SpecialFormFilter): number {
   if (!entry) return 0;
   if (filter === 'zmove') return entry.zMoves.length;
+  if (filter === 'fusion') return entry.fusions?.length ?? 0;
   return entry.forms.filter((f) => (filter === 'gmax' ? f.kind === 'gmax' : f.kind !== 'gmax')).length;
 }
 
+/** How well the text names one of the special forms; -1 none. */
+export const matchSpecialForm = (pokemon: { name: string; th?: string }, entry: SpecialFormEntry | null, text: string): number =>
+  Math.max(-1, ...[...(entry?.forms ?? []), ...(entry?.fusions ?? [])].map(({ label }) => matchForm(pokemon, label, text)));
+
 /** Short badge texts, e.g. ["Mega ×2", "Gigantamax"]. */
-export function getSpecialFormBadges(entry: SpecialFormEntry): { filter: SpecialFormFilter; text: string }[] {
+export function getSpecialFormBadges(entry: SpecialFormEntry, fusion: string): { filter: SpecialFormFilter; text: string }[] {
   return SPECIAL_FORM_FILTERS.flatMap((filter) => {
     const count = countSpecialForms(entry, filter);
     if (!count) return [];
     const first = entry.forms[0];
     const name =
-      filter === 'zmove' ? 'Z-Move' : filter === 'gmax' ? 'Gigantamax' : first.kind === 'primal' ? first.label : 'Mega';
+      filter === 'zmove' ? 'Z-Move' : filter === 'fusion' ? fusion : filter === 'gmax' ? 'Gigantamax' : first.kind === 'primal' ? first.label : 'Mega';
     return [{ filter, text: count > 1 ? `${name} ×${count}` : name }];
   });
 }

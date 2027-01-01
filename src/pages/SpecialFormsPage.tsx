@@ -1,10 +1,11 @@
 import React, { useContext, useMemo } from 'react';
 import { ArrowRight, Zap } from 'lucide-react';
-import type { Language, PokemonType, SpawnEntry } from '../types';
+import type { Language, PokemonType, SpawnEntry, SpecialFormEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import {
   countSpecialForms,
   getSpecialForms,
+  matchSpecialForm,
   SPECIAL_FORM_FILTERS,
 } from '../utils/specialForms';
 import { GENERATIONS, applyFilters } from '../utils/filterCounts';
@@ -26,6 +27,8 @@ interface SpecialFormsPageProps {
   spawns: SpawnEntry[];
   /** Pokémon whose details are open, if any. */
   selectedDexId: number | null;
+  /** The form to show of it, by label; left out: its first special form. */
+  selectedForm?: string;
   onSelect: (dexId: number | null) => void;
   onJumpToSpawnType: (type: PokemonType) => void;
   onJumpToPokemon: (name: string) => void;
@@ -39,9 +42,14 @@ interface SpecialFormsPageProps {
 
 const PAGE_SIZE = 48;
 
+/** By the name of the Pokémon or of one of its special forms. */
+const matches = ({ pokemon, special }: { pokemon: SpawnEntry; special: SpecialFormEntry | null }, text: string) =>
+  matchPokemon(pokemon, text) >= 0 || matchSpecialForm(pokemon, special, text) >= 0;
+
 export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
   spawns,
   selectedDexId,
+  selectedForm,
   onSelect,
   onJumpToSpawnType,
   onJumpToPokemon,
@@ -65,7 +73,7 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
   const found = useMemo(() => {
     const query = search.trim();
     if (!query) return all.filter(({ special }) => special);
-    return all.filter(({ pokemon }) => matchPokemon(pokemon, query) >= 0).sort((a, b) => Number(b.special !== null) - Number(a.special !== null));
+    return all.filter((entry) => matches(entry, query)).sort((a, b) => Number(b.special !== null) - Number(a.special !== null));
   }, [all, search]);
   const { list: results, counts } = useMemo(
     () =>
@@ -98,7 +106,7 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       <PageHeader title={t.formsTitle} subtitle={t.formsSubtitle} />
-      <button type="button" onClick={() => openPower(kind === 'gmax' ? 'dynamax' : kind || 'mega')} className="mb-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-amber-300 px-4 text-left text-sm font-bold text-slate-950 hover:bg-amber-200 cursor-pointer">
+      <button type="button" onClick={() => openPower(kind === 'gmax' ? 'dynamax' : kind === 'zmove' ? 'zmove' : 'mega')} className="mb-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-amber-300 px-4 text-left text-sm font-bold text-slate-950 hover:bg-amber-200 cursor-pointer">
         <Zap aria-hidden className="h-4 w-4 shrink-0" />
         {t.powers.open}
         <ArrowRight aria-hidden className="h-4 w-4 shrink-0" />
@@ -115,7 +123,7 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
           found={results.length}
           filtered={active.length > 0}
           onClearFilters={clearFilters}
-          countAll={() => all.filter(({ pokemon }) => matchPokemon(pokemon, search) >= 0).length}
+          countAll={() => all.filter((entry) => matches(entry, search)).length}
           lang={lang}
           t={t}
         />
@@ -152,6 +160,7 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
         <PokemonDetailModal
           pokemon={selected}
           startOnSpecial
+          startForm={selectedForm}
           onOpenBuilds={onOpenBuilds}
           onOpenFood={onOpenFood}
           onOpenLegendary={onOpenLegendary}

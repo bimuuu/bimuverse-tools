@@ -4,6 +4,8 @@ import type { PokemonType, SpawnEntry, SpecialForm, SpecialFormEntry } from '../
 import type { Translations } from '../../i18n/translations';
 import { formatBoosts, formatDelta } from '../../utils/battleForms';
 import type { SpecialFormFilter } from '../../utils/specialForms';
+import { getFusedOrigins } from '../../utils/fusions';
+import { getFormText } from '../pokemon/FormPicker';
 import { getBaseStatTotal } from '../../utils/statSummary';
 import { PokemonCard } from '../pokemon/PokemonCard';
 import { BADGE_STYLES } from './SpecialFormBadges';
@@ -75,8 +77,15 @@ export const SpecialFormCard: React.FC<SpecialFormCardProps> = ({
                   kind={form.kind === 'gmax' ? 'gmax' : 'mega'}
                   label={form.label}
                   detail={form.gmaxMove?.name ?? form.item ?? (form.move ? t.requiresMove(form.move) : t.formNoTrigger)}
+                  note={getFusedOrigins(entry.dexId, form.base?.label).length ? t.fusion.fromEither(getFusedOrigins(entry.dexId, form.base?.label).map(({ label }) => getFormText(label, t))) : undefined}
                 >
                   {renderStats(form)}
+                </FormRow>
+              ))}
+              {special.fusions?.map(({ label, total, item, partner }) => (
+                <FormRow key={label} kind="fusion" label={getFormText(label, t)} detail={`${item.name} + ${partner.name}`}>
+                  {total}
+                  {entry.baseStats && <span className="text-emerald-400"> {formatDelta(total - getBaseStatTotal(entry.baseStats))}</span>}
                 </FormRow>
               ))}
               {special.zMoves.map((z) => (

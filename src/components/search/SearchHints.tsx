@@ -5,7 +5,7 @@ import type { Translations } from '../../i18n/translations';
 import { OpenEntryContext } from '../../utils/openItem';
 import { getPageLabels } from '../../utils/pages';
 import { useSearchData } from '../../utils/pokemonDetails';
-import { findElsewhere, getIndex, getKey } from '../../utils/search';
+import { findElsewhere, getIndex, getKey, isForm } from '../../utils/search';
 import { describeEntry } from './SearchEntryLabel';
 import { EmptyBox } from '../EmptyBox';
 
@@ -84,11 +84,11 @@ export const SearchHints: React.FC<SearchHintsProps> = ({ tab, query, onQuery, f
           // A name of this page is typed for the visitor; anything else opens where it belongs.
           return (
             <li key={getKey(entry)} className="min-w-0">
-              <button type="button" onClick={() => (target === tab ? onQuery(name) : openEntry(entry, target))} className={`${BUTTON} w-full`}>
+              <button type="button" onClick={() => (target === tab && !isForm(entry) ? onQuery(name) : openEntry(entry, target))} className={`${BUTTON} w-full`}>
                 {icon}
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-bold leading-tight text-white">{name}</span>
-                  <span className="block text-xs text-amber-100">{target === tab ? h.searchThis : entry.kind === 'page' ? h.openPage : h.inPage(labels[target])}</span>
+                  <span className="block text-xs text-amber-100">{isForm(entry) ? h.openForm : target === tab ? h.searchThis : entry.kind === 'page' ? h.openPage : h.inPage(labels[target])}</span>
                 </span>
                 <ArrowRight className="h-4 w-4 shrink-0 text-amber-300" />
               </button>

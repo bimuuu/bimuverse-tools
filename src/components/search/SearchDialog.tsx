@@ -8,7 +8,7 @@ import { BackToClose } from '../../utils/pageHistory';
 import { useSearchData } from '../../utils/pokemonDetails';
 import { hasThai } from '../../utils/searchName';
 import { PageIcon, describeEntry } from './SearchEntryLabel';
-import { clearRecent, getEntryPage, getIndex, getKey, getPokemonPages, readRecent, saveRecent, search } from '../../utils/search';
+import { clearRecent, getEntryPage, getIndex, getKey, isForm, getPokemonPages, readRecent, saveRecent, search } from '../../utils/search';
 import { LoadError } from '../LoadError';
 import { SearchBox } from '../SearchBox';
 
@@ -47,7 +47,7 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, onG
   const more = counts.text === text ? counts.more : {};
   const [toggled, setToggled] = useState<{ text: string; key: string | null } | null>(null);
   const first = result.groups[0]?.entries[0];
-  const openKey = toggled?.text === text ? toggled.key : text && first?.kind === 'pokemon' ? getKey(first) : null;
+  const openKey = toggled?.text === text ? toggled.key : text && first?.kind === 'pokemon' && !isForm(first) ? getKey(first) : null;
 
   const inputRef = useRef<HTMLInputElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -59,7 +59,7 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, onG
     onOpen(entry, tab);
   };
   const choose = (entry: SearchEntry) => {
-    if (entry.kind === 'pokemon') setToggled({ text, key: openKey === getKey(entry) ? null : getKey(entry) });
+    if (entry.kind === 'pokemon' && !isForm(entry)) setToggled({ text, key: openKey === getKey(entry) ? null : getKey(entry) });
     else open(entry, getEntryPage(entry));
   };
 
@@ -72,7 +72,7 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, onG
       // What was typed last may not be on the screen yet.
       const best = search(index, query.trim()).groups[0]?.entries[0];
       if (!query.trim() || !best) return;
-      if (best.kind === 'pokemon') open(best, getPokemonPages(best.has)[0]);
+      if (best.kind === 'pokemon' && !isForm(best)) open(best, getPokemonPages(best.has)[0]);
       else choose(best);
       return;
     }
@@ -90,7 +90,7 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, onG
   const renderEntry = (entry: SearchEntry) => {
     const key = getKey(entry);
     const isOpen = openKey === key;
-    if (entry.kind === 'pokemon')
+    if (entry.kind === 'pokemon' && !isForm(entry))
       return (
         <li key={key} className={isOpen ? 'rounded-2xl border border-emerald-500/50 bg-emerald-950/20 p-1.5 sm:col-span-2' : ''}>
           <button type="button" aria-expanded={isOpen} onClick={() => choose(entry)} className={ROW}>
