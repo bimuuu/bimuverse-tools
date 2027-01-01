@@ -1,4 +1,4 @@
-import React, { useContext, useMemo, useState } from 'react';
+import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Egg, ShieldCheck } from 'lucide-react';
 import type { BaseStats, BattleData, BreedingSelection, BuildsData, Language, SpawnEntry, TrainerEntry, TrainersDataset } from '../types';
 import { BigSprite } from '../components/BigSprite';
@@ -144,6 +144,12 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
     const next = { ...shown, ...change };
     onChange(guest ? { ...selection, guest: next } : { ...selection, team: team.map((m, i) => (i === memberIndex ? next : m)) });
   };
+  const resultRef = useRef<HTMLDivElement>(null);
+  /** Goes down to the overview once it is drawn, also when it was open already. */
+  const [overviewAsked, setOverviewAsked] = useState(0);
+  useEffect(() => {
+    if (overviewAsked) resultRef.current?.scrollIntoView();
+  }, [overviewAsked]);
   const openSlot = (next: number | null) => {
     onChange({ ...selection, slot: next, guest: undefined });
     if (next === team.length) document.getElementById(PICKER_ID)?.focus();
@@ -173,6 +179,10 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
         team={team.map(slotOf)}
         slot={slot}
         onSlot={openSlot}
+        onOverview={() => {
+          openSlot(null);
+          setOverviewAsked((n) => n + 1);
+        }}
         onRemove={removeAt}
         onClear={() => {
           setCleared(team);
@@ -291,6 +301,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
         />
       )}
 
+      <div ref={resultRef} className="scroll-mt-36 lg:scroll-mt-24">
       {failed ? (
         <LoadError onRetry={retry} t={t} />
       ) : shown && memberIndex !== null ? (
@@ -375,6 +386,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, trainersData, se
           {slot === null && team.length > 0 && <p className="text-xs leading-relaxed text-slate-500">{t.builds.limits}</p>}
         </div>
       )}
+      </div>
     </section>
   );
 };

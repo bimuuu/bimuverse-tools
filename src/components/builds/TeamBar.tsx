@@ -17,7 +17,9 @@ interface TeamBarProps {
   team: TeamSlot[];
   /** Null: the overview is open. Undefined: something outside the team is shown. */
   slot: number | null | undefined;
-  onSlot: (slot: number | null) => void;
+  onSlot: (slot: number) => void;
+  /** Shows what the whole team can do, further down the page. */
+  onOverview: () => void;
   onRemove: (index: number) => void;
   onClear: () => void;
   /** Set right after clearing. */
@@ -37,12 +39,12 @@ export const StepNumber: React.FC<{ n: number }> = ({ n }) => (
   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal-300 text-base font-extrabold text-slate-950">{n}</span>
 );
 
-const button =
-  'inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-3 py-1 text-xs font-semibold transition-colors cursor-pointer';
-const plain = 'border-slate-700 bg-slate-950/60 text-slate-300 hover:border-slate-500 hover:text-white';
-const active = 'border-teal-500/70 bg-teal-500/20 text-teal-100';
+const BUTTON = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-3.5 py-1.5 text-sm font-bold leading-tight cursor-pointer';
+const PLAIN = `${BUTTON} border border-slate-600 bg-slate-800 text-white`;
+/** What to do next with the team. */
+const MAIN = `${BUTTON} min-h-12 font-extrabold text-slate-950`;
 
-export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, onRemove, onClear, onUndoClear, shared, onBackToMine, onKeepShared, onHunt, children, t }) => {
+export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, onOverview, onRemove, onClear, onUndoClear, shared, onBackToMine, onKeepShared, onHunt, children, t }) => {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -56,16 +58,16 @@ export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, onRemove, 
       {shared && (
         <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-100">
           <span className="min-w-0 flex-1 basis-48">{t.builds.sharedTeam}</span>
-          <button type="button" onClick={onBackToMine} className={`${button} ${plain}`}>
+          <button type="button" onClick={onBackToMine} className={`${PLAIN} hover:border-teal-300`}>
             {t.builds.backToMine}
           </button>
-          <button type="button" onClick={onKeepShared} className={`${button} ${plain}`}>
+          <button type="button" onClick={onKeepShared} className={`${PLAIN} hover:border-teal-300`}>
             {t.builds.keepShared}
           </button>
         </div>
       )}
-      <div className="mb-3 flex flex-wrap items-center gap-2">
-        <h2 className="mr-auto flex items-center gap-2.5 text-base font-extrabold text-white">
+      <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <h2 className="flex min-h-11 items-center gap-2.5 text-base font-extrabold text-white">
           <StepNumber n={1} />
           {t.builds.team}
           <span className="text-sm font-semibold text-slate-400">
@@ -73,30 +75,26 @@ export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, onRemove, 
           </span>
         </h2>
         {team.length > 0 && (
-          <button
-            type="button"
-            onClick={onClear}
-            aria-label={t.builds.clearTeam}
-            title={t.builds.clearTeam}
-            className={`${button} ${plain} hover:border-rose-500/60 hover:text-rose-200`}
-          >
-            <Trash2 className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">{t.builds.clearTeam}</span>
-          </button>
+          <div className="grid grid-cols-2 gap-2 sm:flex">
+            <button
+              type="button"
+              onClick={copy}
+              className={copied ? `${BUTTON} border border-emerald-300 bg-emerald-300 text-slate-950` : `${PLAIN} hover:border-sky-300`}
+            >
+              {copied ? <Check className="h-4.5 w-4.5 shrink-0" /> : <Link2 className="h-4.5 w-4.5 shrink-0 text-sky-300" />}
+              <span aria-live="polite">{copied ? t.builds.copied : t.builds.copyLink}</span>
+            </button>
+            <button type="button" onClick={onClear} className={`${PLAIN} hover:border-rose-300`}>
+              <Trash2 className="h-4.5 w-4.5 shrink-0 text-rose-300" />
+              {t.builds.clearTeam}
+            </button>
+          </div>
         )}
-        <button type="button" onClick={copy} disabled={!team.length} aria-label={t.builds.copyLink} title={t.builds.copyLink} className={`${button} ${plain} disabled:cursor-default disabled:opacity-40`}>
-          {copied ? <Check className="h-3.5 w-3.5" /> : <Link2 className="h-3.5 w-3.5" />}
-          <span aria-live="polite" className={copied ? '' : 'hidden sm:inline'}>{copied ? t.builds.copied : t.builds.copyLink}</span>
-        </button>
-        <button type="button" aria-pressed={slot === null} onClick={() => onSlot(null)} className={`${button} ${slot === null ? active : plain}`}>
-          <LayoutGrid className="h-3.5 w-3.5" />
-          {t.builds.overview}
-        </button>
       </div>
       {onUndoClear && (
         <div role="status" className="mb-3 flex items-center justify-between gap-2 rounded-xl border border-slate-700 bg-slate-950/60 py-1.5 pl-3 pr-1.5 text-xs text-slate-200">
           {t.builds.teamCleared}
-          <button type="button" onClick={onUndoClear} className={`${button} ${plain}`}>
+          <button type="button" onClick={onUndoClear} className={`${PLAIN} hover:border-teal-300`}>
             {t.builds.undo}
           </button>
         </div>
@@ -151,14 +149,16 @@ export const TeamBar: React.FC<TeamBarProps> = ({ team, slot, onSlot, onRemove, 
         })}
       </ul>
       {team.length > 0 && (
-        <button
-          type="button"
-          onClick={onHunt}
-          className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-lime-400 px-4 text-sm font-extrabold text-slate-950 hover:bg-lime-300 cursor-pointer sm:w-auto"
-        >
-          <MapIcon className="h-4.5 w-4.5" />
-          {t.hunt.open}
-        </button>
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:flex">
+          <button type="button" onClick={onOverview} className={`${MAIN} bg-teal-300 hover:bg-teal-200`}>
+            <LayoutGrid className="h-5 w-5 shrink-0" />
+            {t.builds.overview}
+          </button>
+          <button type="button" onClick={onHunt} className={`${MAIN} bg-lime-400 hover:bg-lime-300`}>
+            <MapIcon className="h-5 w-5 shrink-0" />
+            {t.hunt.open}
+          </button>
+        </div>
       )}
     </Panel>
   );
