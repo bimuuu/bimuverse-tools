@@ -2,6 +2,13 @@ import { ALL_TYPES } from './typeEffectiveness';
 import { hasThai, matchThai } from './searchName';
 
 const REGIONS: Record<string, string> = { Alola: 'Alolan', Galar: 'Galarian', Hisui: 'Hisuian', Paldea: 'Paldean' };
+/** Whether a form is one of a region, which is found or evolved in the wild. "Galar-Zen" is a state of one. */
+export const isRegional = (label: string): boolean => label in REGIONS || label.startsWith('Paldea-');
+/** Whether the site tells where a form is found; it does for all regional ones but Galarian Yamask. Checked by tests/forms.test.ts. */
+export const isPlaceKnown = (dexId: number, label: string): boolean => isRegional(label) && dexId !== 562;
+/** "Alolan" for "Alola". */
+export const getRegionName = (label: string): string | undefined => (isRegional(label) ? REGIONS[label.split('-')[0]] : undefined);
+
 /** Labels said before the name: "Mega Charizard X", "Dusk Mane Necrozma". */
 const LEADING = /^(Mega|Gigantamax)\b|^(Primal|Ultra|White|Black|Ice|Shadow|Dusk Mane|Dawn Wings|Armored|Origin|Eternamax)$/;
 const THAI_WORDS: Record<string, string> = {

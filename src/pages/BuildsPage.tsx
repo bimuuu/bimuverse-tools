@@ -45,6 +45,7 @@ import { findTrainer, readTrainerId, useTrainers } from '../utils/trainerTeams';
 import { useByDex } from '../utils/byDex';
 import { SetTabs } from '../components/builds/SetTabs';
 import { useWin, WonBar } from '../components/trainer/WinButton';
+import { FusionNote } from '../components/builds/FusionNote';
 import { TickedBar } from '../components/dex/TickedBar';
 import { EmptyBox } from '../components/EmptyBox';
 
@@ -532,6 +533,7 @@ const BuildResult: React.FC<BuildResultProps> = ({
         </div>
 
         <FormChoices evaluated={evaluated} onChange={onFormChange} t={t} />
+        <FusionNote evaluated={evaluated} t={t} />
         {transform?.baseStats && transformFrom && (
           <div className="mb-4 flex flex-col gap-2.5 rounded-2xl border-2 border-violet-400/50 bg-violet-500/15 p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-4">
             <p className="text-sm leading-relaxed text-violet-50">

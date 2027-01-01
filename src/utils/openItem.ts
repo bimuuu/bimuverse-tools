@@ -54,5 +54,8 @@ export const HuntContext = createContext<{
 /** Opens the Raid page on a boss or on crystals of some stars, from anywhere. */
 export const OpenRaidContext = createContext<(selection: RaidSelection) => void>(() => undefined);
 
+/** Opens the details of a Pokémon on one of its special or fused forms, from anywhere. */
+export const OpenFormContext = createContext<(species: { dexId: number; name: string }, label: string) => void>(() => undefined);
+
 /** Opens a Pokémon on the Catching page, from anywhere. */
 export const OpenCatchingContext = createContext<(dexId: number, form?: string) => void>(() => undefined);

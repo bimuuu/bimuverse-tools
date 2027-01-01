@@ -2,6 +2,7 @@ import chances from '../data/place-chances.json';
 import formChances from '../data/form-chances.json';
 import data from '../data/spawn-conditions.json';
 import type { SpawnEntry } from '../types';
+import { getRegionName } from './formNames';
 
 /** Conditions of time and weather, which need no more words. */
 export const PLAIN_CONDITIONS = ['day', 'night', 'dawn', 'dusk', 'morning', 'clear', 'rain', 'storm', 'under', 'floor', 'dig', 'revive', 'uncommon'] as const;
@@ -45,3 +46,10 @@ export function getPlaceChance(dexId: number | null, place: string, form?: strin
 /** src/data/spawn-conditions.json tells what the texts in spawns.json mean, by the text. Undefined for one it does not know. */
 export const getConditions = (entry: SpawnEntry): ConditionGroup[] | undefined => conditions[[entry.condition, ...(entry.conditions ?? [])].join('|')];
 export const getFormConditions = (entry: SpawnEntry): ConditionGroup[] | undefined => (entry.forms ? forms[entry.forms] : []);
+
+const plain = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '');
+/** Where one form is found, by its label ("Alola", "Blue-Striped", "Belle"); undefined when nothing is known. */
+export function getFormPlace(entry: SpawnEntry, label: string): ConditionGroup | undefined {
+  const names = [plain(getRegionName(label) ?? label), `cosplay${plain(label)}`, plain(label).replace(/striped$/, '')];
+  return getFormConditions(entry)?.find(({ name }) => name && names.includes(plain(name)));
+}

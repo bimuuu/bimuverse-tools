@@ -76,7 +76,7 @@ import { toUpgradeFilters, type UpgradeSource } from "./utils/upgrade";
 import { getFaq } from "./utils/faq";
 import type { BasicsTopic } from "./utils/basics";
 import type { PowerId } from "./utils/powers";
-import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenBiomeContext, OpenBiomeGroupContext, OpenCatchingContext, OpenCountersContext, OpenHeldContext, OpenPowerContext, OpenBasicsContext, OpenItemContext, OpenMoveContext, OpenPlaceContext, OpenRaidContext, HuntContext, type CounterFoe } from "./utils/openItem";
+import { OpenAbilityContext, OpenEntryContext, OpenBerryContext, OpenBiomeContext, OpenBiomeGroupContext, OpenCatchingContext, OpenCountersContext, OpenHeldContext, OpenPowerContext, OpenBasicsContext, OpenItemContext, OpenMoveContext, OpenPlaceContext, OpenRaidContext, OpenFormContext, HuntContext, type CounterFoe } from "./utils/openItem";
 import {
   leaveLink,
   pickJourney,
@@ -728,6 +728,15 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
     setWelcome(true);
     handleOpenPage("spawns");
   };
+  const handleOpenForm = ({ dexId, name }: { dexId: number; name: string }, label: string, tab: PageTab = "forms") => {
+    closeDetails();
+    // The page behind the window shows the same Pokémon.
+    setFilters((all) => ({ ...all, [tab]: { q: name } }));
+    if (tab === "forms") setFormsDexId(dexId);
+    else setSpawnDetailId(dexId);
+    setDetailForm(label);
+    handleOpenPage(tab);
+  };
   const handleSearchOpen = (entry: SearchEntry, tab: PageTab) => {
     if (entry.kind === "page") return handleOpenPage(tab);
     if (entry.kind === "faq") {
@@ -758,15 +767,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
       return handleOpenPage(tab);
     }
     const { dexId, name, form } = entry;
-    if (form) {
-      closeDetails();
-      // The page behind the window shows the same Pokémon.
-      setFilters((all) => ({ ...all, [tab]: { q: form.species } }));
-      if (tab === "forms") setFormsDexId(dexId);
-      else setSpawnDetailId(dexId);
-      setDetailForm(form.label);
-      return handleOpenPage(tab);
-    }
+    if (form) return handleOpenForm({ dexId, name: form.species }, form.label, tab);
     if (tab === "legendary") return handleOpenLegendary(dexId);
     if (tab === "catching") return handleOpenCatching(dexId);
     if (tab === "fishing") return handleOpenFishing(dexId);
@@ -828,6 +829,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
       <OpenBiomeContext.Provider value={handleOpenBiome}>
       <OpenBiomeGroupContext.Provider value={handleOpenBiomeGroup}>
       <OpenEntryContext.Provider value={handleSearchOpen}>
+      <OpenFormContext.Provider value={handleOpenForm}>
       <OpenRaidContext.Provider value={handleOpenRaid}>
       <HuntContext.Provider value={huntContext}>
       <OriginContext.Provider value={origin}>
@@ -1295,6 +1297,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
       </OriginContext.Provider>
       </HuntContext.Provider>
       </OpenRaidContext.Provider>
+      </OpenFormContext.Provider>
       </OpenEntryContext.Provider>
       </OpenBiomeGroupContext.Provider>
       </OpenBiomeContext.Provider>

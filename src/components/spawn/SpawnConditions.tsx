@@ -3,7 +3,7 @@ import { ArrowUpDown, Bone, ChevronDown, CircleHelp, CloudLightning, CloudRain, 
 import type { SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { formatShare } from '../../utils/spawnFood';
-import { getConditions, getFormChance, getFormConditions, getPlaceChance, type ConditionGroup, type NamedCondition, type PlainCondition, type SpawnCondition } from '../../utils/spawnConditions';
+import { getConditions, getFormChance, getFormConditions, getFormPlace, getPlaceChance, type ConditionGroup, type NamedCondition, type PlainCondition, type SpawnCondition } from '../../utils/spawnConditions';
 
 const PLAIN: Record<PlainCondition, [LucideIcon, string]> = {
   day: [Sun, 'bg-amber-300 text-slate-950'],
@@ -137,6 +137,25 @@ const Groups: React.FC<{ groups: ConditionGroup[]; label: (name: string) => stri
 const BOX = 'rounded-xl border border-slate-700/80 bg-slate-950/60 p-2.5';
 const TITLE = 'text-[13px] font-bold text-slate-200';
 
+const getFormLabel = (name: string, { spawnConditions: x }: Translations) => (name === 'wild' ? x.wild : name.endsWith('*') ? x.becomes(name.slice(0, -1)) : x.form(name));
+
+/** Where one form is found, for the window that shows it; nothing when that is not known. */
+export const FormPlace: React.FC<{ entry: SpawnEntry; label: string; t: Translations }> = ({ entry, label, t }) => {
+  const group = getFormPlace(entry, label);
+  if (!group) return null;
+  return (
+    <section className="rounded-xl bg-emerald-500/15 p-3">
+      <h3 className="mb-2.5 flex items-center gap-2 text-base font-bold text-white">
+        <MapPin aria-hidden className="h-5 w-5 shrink-0 text-emerald-300" />
+        {t.spawnConditions.findForm}
+      </h3>
+      <div className="flex flex-col gap-2">
+        <Groups groups={[group]} label={(name) => getFormLabel(name, t)} dexId={entry.dexId} forms t={t} />
+      </div>
+    </section>
+  );
+};
+
 /** When and where a Pokémon and its forms appear, as short lines with a picture each. */
 export const SpawnConditions: React.FC<{ entry: SpawnEntry; t: Translations }> = ({ entry, t }) => {
   const x = t.spawnConditions;
@@ -146,7 +165,7 @@ export const SpawnConditions: React.FC<{ entry: SpawnEntry; t: Translations }> =
   // A text without a meaning yet is shown as it is.
   const raw = conditions ? '' : entry.condition;
   const rawForms = forms ? '' : entry.forms;
-  const formLabel = (name: string) => (name === 'wild' ? x.wild : name.endsWith('*') ? x.becomes(name.slice(0, -1)) : x.form(name));
+  const formLabel = (name: string) => getFormLabel(name, t);
   const formGroups = forms ?? [];
   const formTitle = formGroups.some((g) => g.name) ? t.labelForm : x.moreTitle;
   const perSpawn = formGroups.some((g) => g.name && getFormChance(entry.dexId, g.name) !== undefined) && <span className="font-medium text-slate-400"> ({t.hunt.perSpawn})</span>;

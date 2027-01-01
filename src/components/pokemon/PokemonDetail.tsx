@@ -39,6 +39,7 @@ import { LoadError } from '../LoadError';
 import { HowToButton } from '../powers/HowToButton';
 import { HintButton } from '../HintButton';
 import { FusionGuide } from '../forms/FusionGuide';
+import { FormPlace } from '../spawn/SpawnConditions';
 
 const TABS = ['stats', 'moves', 'drops'] as const;
 export type DetailTab = (typeof TABS)[number];
@@ -311,6 +312,7 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
         )
       ) : (
         <>
+          {selected.startsWith('v') && variant.label && <FormPlace entry={pokemon} label={variant.label} t={t} />}
           {fusion && <FusionGuide fusion={fusion} pokemon={{ name: pokemon.name, dexId }} t={t} />}
           {form && (
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">

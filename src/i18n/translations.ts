@@ -125,6 +125,7 @@ export interface Translations {
   labelCondition: string;
   labelForm: string;
   spawnConditions: {
+    findForm: string;
     moreTitle: string;
     plain: Record<PlainCondition, string>;
     /** What the chances on the cards mean. */
@@ -236,6 +237,11 @@ export interface Translations {
     either: (forms: string[]) => string;
     fromEither: (forms: string[]) => string;
     battleOnly: string;
+    howTo: string;
+    needs: (pokemon: string, partner: string, item: string) => string;
+    first: (forms: string[]) => string;
+    canFuse: string;
+    with: (partner: string) => string;
   };
   formsViewSpawn: string;
   formsViewDetail: string;
@@ -655,6 +661,8 @@ export interface Translations {
     /** Under the name of a move. */
     moveNote: string;
     formNote: string;
+    formPlaceNote: string;
+    formStatsNote: string;
     biomeNote: string;
     placeNote: string;
     abilityNote: string;

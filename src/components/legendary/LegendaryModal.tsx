@@ -1,10 +1,12 @@
 import React, { useContext } from 'react';
-import { ArrowRight, BarChart3, Gem, MapPin, Repeat, Sparkles, Star, Target, Utensils } from 'lucide-react';
+import { ArrowRight, BarChart3, Combine, Gem, MapPin, Repeat, Sparkles, Star, Target, Utensils } from 'lucide-react';
 import biomeIds from '../../data/biome-ids.json';
 import type { Language, LegendaryData, LegendaryEntry, LegendarySpawn, SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { AGAIN_STYLES, getLevels, getPlaceId, getStructureBiomes, getWildConditions } from '../../utils/legendary';
-import { OpenBiomeContext, OpenCatchingContext, OpenPlaceContext } from '../../utils/openItem';
+import { getFormName } from '../../utils/formNames';
+import { getFusions } from '../../utils/fusions';
+import { OpenBiomeContext, OpenCatchingContext, OpenFormContext, OpenPlaceContext } from '../../utils/openItem';
 import { getBiomeLook } from '../biomes/biomeLooks';
 import { Modal } from '../Modal';
 import { PlanButtons } from '../pokemon/PlanButtons';
@@ -87,6 +89,8 @@ export const LegendaryModal: React.FC<LegendaryModalProps> = ({ pokemon, entry, 
   const levels = getLevels(entry);
   const openCatching = useContext(OpenCatchingContext);
   const openPlace = useContext(OpenPlaceContext);
+  const openForm = useContext(OpenFormContext);
+  const fusions = getFusions(entry.dexId);
   const { icon: WayIcon, tile } = WAY_LOOKS[entry.way];
   const places = entry.places ?? [];
   const items: [string, number][] = [...(entry.extra ?? []).map((id): [string, number] => [id, 1]), ...(entry.need ?? [])];
@@ -223,6 +227,32 @@ export const LegendaryModal: React.FC<LegendaryModalProps> = ({ pokemon, entry, 
               {l.shinyText(data.items[entry.shinyItem[0]].en, data.items[entry.shinyItem[1]].en)}
             </p>
             <ItemGuide big items={[[entry.shinyItem[0], 1]]} data={data} known={places} lang={lang} t={t} />
+          </section>
+        )}
+
+        {fusions.length > 0 && (
+          <section className="rounded-2xl bg-cyan-500/15 p-3.5 sm:p-4">
+            <h3 className="mb-2.5 flex items-center gap-2 text-base font-extrabold text-white">
+              <Combine aria-hidden className="h-5 w-5 shrink-0 text-cyan-300" />
+              {t.fusion.canFuse}
+            </h3>
+            <ul className="flex flex-col gap-2">
+              {fusions.map(({ label, partner }) => (
+                <li key={label}>
+                  <button
+                    type="button"
+                    onClick={() => openForm({ dexId: entry.dexId, name: pokemon.name }, label)}
+                    className="flex min-h-13 w-full items-center gap-3 rounded-xl bg-slate-950/60 px-3 py-2 text-left hover:bg-slate-800 cursor-pointer"
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-base font-bold leading-tight text-white">{getFormName(pokemon.name, label)}</span>
+                      <span className="mt-0.5 block text-sm text-slate-300">{t.fusion.with(partner.name)}</span>
+                    </span>
+                    <ArrowRight aria-hidden className="h-5 w-5 shrink-0 text-cyan-300" />
+                  </button>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
 

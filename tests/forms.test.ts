@@ -3,10 +3,11 @@ import items from '../public/data/items.json';
 import searchData from '../public/data/search.json';
 import special from '../src/data/special-forms.json';
 import spawns from '../src/data/spawns.json';
-import type { SearchData } from '../src/types';
-import { getFormName } from '../src/utils/formNames';
+import type { SearchData, SpawnEntry } from '../src/types';
+import { getFormName, isPlaceKnown, isRegional } from '../src/utils/formNames';
 import { getFusedOrigins, getFusions } from '../src/utils/fusions';
 import { createIndex, findElsewhere, getEntryPage, search } from '../src/utils/search';
+import { getFormPlace } from '../src/utils/spawnConditions';
 import { countSpecialForms, getSpecialForms, matchSpecialForm } from '../src/utils/specialForms';
 
 const index = createIndex(searchData as unknown as SearchData);
@@ -52,6 +53,18 @@ test('the search knows every form there is, each by a name of its own', () => {
 test('every form with a way to get it has a picture of its own', () => {
   const all = Object.values(special as unknown as Record<string, { name: string; forms: { label: string; sprite?: string; item?: string; move?: string; kind: string }[] }>);
   expect(all.flatMap(({ name, forms }) => forms.filter((f) => !f.sprite && (f.item || f.move || f.kind === 'gmax')).map((f) => `${name} ${f.label}`))).toEqual([]);
+});
+
+test('the window of a form tells where it is found', () => {
+  const entries = new Map((spawns as unknown as SpawnEntry[]).map((s) => [s.dexId, s]));
+  const place = (dexId: number, label: string) => getFormPlace(entries.get(dexId)!, label)?.name;
+  for (const [dexId, label] of (searchData as unknown as SearchData).forms) if (isRegional(label)) expect([dexId, label, Boolean(place(dexId, label))]).toEqual([dexId, label, isPlaceKnown(dexId, label)]);
+  expect(place(52, 'Alola')).toBe('Alolan');
+  expect(place(52, 'Galar')).toBe('Galarian');
+  expect(place(741, 'Pa’u')).toBe("Pa'u");
+  expect(place(550, 'Blue-Striped')).toBe('Blue');
+  expect(place(25, 'Belle')).toBe('Cosplay Belle');
+  for (const [dexId, label] of [[555, 'Zen'], [555, 'Galar-Zen'], [479, 'Heat'], [800, 'Dusk-Mane']] as const) expect(place(dexId, label)).toBeUndefined();
 });
 
 test('names of forms read as they are said', () => {
