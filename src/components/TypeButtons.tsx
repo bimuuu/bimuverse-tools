@@ -32,7 +32,7 @@ export const TypeButtons: React.FC<TypeButtonsProps> = ({ types = ALL_TYPES, sel
           aria-pressed={active}
           disabled={isOff?.(type)}
           onClick={() => onToggle(type)}
-          className={`flex min-h-11 min-w-0 items-center gap-1.5 rounded-xl border-2 px-2 text-left text-xs font-bold leading-tight cursor-pointer disabled:cursor-default disabled:opacity-40 sm:text-[13px] ${stacked ? 'xl:min-h-13 xl:flex-col xl:justify-center xl:gap-1 xl:px-0 xl:text-center xl:text-[11px]' : ''} ${
+          className={`flex min-h-11 min-w-0 items-center gap-1.5 rounded-xl border-2 px-2 text-left text-xs font-bold leading-tight cursor-pointer disabled:cursor-default disabled:opacity-40 sm:text-[13px] ${stacked ? 'xl:min-h-13 xl:flex-col xl:justify-center xl:gap-1 xl:px-0 xl:text-center xl:text-xs' : ''} ${
             active ? `border-white text-slate-950 ${tile}` : 'border-slate-700 bg-slate-800/80 text-white enabled:hover:border-slate-400'
           }`}
         >

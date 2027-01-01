@@ -66,7 +66,7 @@ export const EvPlanner: React.FC<EvPlannerProps> = ({ data, spawns, selection, o
               }}
               compact
             >
-              {plan ? x.clearPlan : t.resetFilters}
+              {plan ? x.clearPlan : t.clearChoice}
             </ClearButton>
           )}
         </div>

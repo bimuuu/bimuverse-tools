@@ -41,7 +41,7 @@ export const TrainingPage: React.FC<TrainingPageProps> = ({ spawns, selection, o
               type="button"
               aria-pressed={active}
               onClick={() => onChange({ ...selection, view: id === 'level' ? id : undefined })}
-              className={`flex min-h-14 items-center gap-2.5 rounded-2xl border-2 px-3 py-2.5 text-left transition-colors cursor-pointer sm:gap-3 sm:px-4 sm:py-3.5 ${
+              className={`flex min-h-14 items-center gap-2.5 rounded-2xl border-2 px-3 py-2.5 max-[359px]:gap-1.5 max-[359px]:px-2 text-left transition-colors cursor-pointer sm:gap-3 sm:px-4 sm:py-3.5 ${
                 active ? 'border-purple-400 bg-purple-400 text-slate-950 shadow-lg shadow-purple-500/20' : 'border-slate-600 bg-slate-800/80 text-white hover:border-purple-400 hover:bg-slate-800'
               }`}
             >

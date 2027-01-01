@@ -115,14 +115,14 @@ export const SpecialFormsPage: React.FC<SpecialFormsPageProps> = ({
       </Panel>
 
       <div className="my-4 flex min-h-8 items-center justify-between gap-3 text-sm font-medium text-slate-300">
-        <span>{t.resultsCount(shown.length, results.length)}</span>
+        <span>{results.length > 0 && t.resultsCount(shown.length, results.length)}</span>
         {(search || active.length > 0) && (
           <ClearButton onClick={resetAll} compact>{t.resetFilters}</ClearButton>
         )}
       </div>
 
       {results.length === 0 ? (
-        <NoResults query={search} title={t.noResults} hint={t.noResultsHint} t={t} />
+        <NoResults query={search} title={t.noResults} hint={t.noResultsHint} />
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map(({ pokemon, special }) => (

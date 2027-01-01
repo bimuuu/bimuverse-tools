@@ -91,7 +91,7 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
       ) : (
         <>
           <div className="my-4 flex min-h-7 items-center justify-between gap-2 text-xs font-medium text-slate-400">
-            <span aria-live="polite">{i.count(shown.length, results.length)}</span>
+            <span aria-live="polite">{results.length > 0 && i.count(shown.length, results.length)}</span>
             {(search || active.length > 0) && (
               <ClearButton
                 onClick={() => {
@@ -106,7 +106,7 @@ export const ItemsPage: React.FC<ItemsPageProps> = ({ spawns, selectedId, onSele
           </div>
 
           {results.length === 0 ? (
-            <NoResults query={search} title={i.noResults} hint={i.noResultsHint} t={t} />
+            <NoResults query={search} title={i.noResults} hint={i.noResultsHint} />
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {shown.map(({ id, item }) => {

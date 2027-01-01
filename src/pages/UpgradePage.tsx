@@ -301,7 +301,7 @@ export const UpgradePage: React.FC<UpgradePageProps> = ({ spawns, source, arrivi
 
       <div className="mb-3 flex min-h-10 items-center justify-between gap-2">
         <h2 className="text-lg font-bold text-white">{wanted ? x.setTitle : x.goalsTitle}</h2>
-        {goal && !pokemon && <ClearButton onClick={() => choose('')}>{x.clear}</ClearButton>}
+        {goal && !pokemon && <ClearButton onClick={() => choose('')}>{t.clearChoice}</ClearButton>}
       </div>
       <div role="group" aria-label={x.goalsTitle} className={`grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3 ${COLUMNS[goals.length]}`}>
         {goals.map((id) => {

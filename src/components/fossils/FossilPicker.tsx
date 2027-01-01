@@ -29,7 +29,7 @@ export const FossilPicker: React.FC<FossilPickerProps> = ({ data, owned, onChang
         >
           {on && <Check aria-hidden strokeWidth={3} className="absolute right-1 top-1 h-4 w-4" />}
           <ItemIcon id={id} className="h-10 w-10" />
-          <span className="flex w-full flex-1 items-center justify-center text-[11px] font-bold leading-tight sm:text-xs">{data.items[id].name}</span>
+          <span className="flex w-full flex-1 items-center justify-center text-xs font-bold leading-tight">{data.items[id].name}</span>
         </button>
       );
     })}

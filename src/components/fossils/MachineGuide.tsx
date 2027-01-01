@@ -79,7 +79,7 @@ export const MachineGuide: React.FC<{ data: FossilsData; lang: Language; t: Tran
                   <ItemIcon id={id} className="h-9 w-9" />
                   <span className="text-lg font-extrabold leading-none tabular-nums text-orange-200">×{count}</span>
                   <span className="w-full break-words text-xs font-bold leading-tight text-white">{items[id].name}</span>
-                  {lang === 'th' && items[id].th && <span className="w-full break-words text-[11px] leading-tight text-slate-300">{items[id].th}</span>}
+                  {lang === 'th' && items[id].th && <span className="w-full break-words text-xs leading-tight text-slate-300">{items[id].th}</span>}
                 </button>
               </li>
             ))}

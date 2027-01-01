@@ -93,6 +93,7 @@ export interface Translations {
   allBiomes: string;
   categoryNames: Record<PokemonCategory, string>;
   resetFilters: string;
+  clearChoice: string;
   activeFilters: string;
   /** Button that shows the filters on phones. */
   filtersButton: string;
@@ -292,7 +293,6 @@ export interface Translations {
     title: string;
     subtitle: string;
     pokemon: string;
-    clear: string;
     none: string;
     find: string;
     typeOf: (type: string) => string;
@@ -465,7 +465,6 @@ export interface Translations {
     title: string;
     subtitle: string;
     pick: string;
-    clear: string;
     acesTitle: string;
     acesHint: string;
     examples: string;
@@ -677,7 +676,6 @@ export interface Translations {
     goalsTitle: string;
     /** Name and what it does. */
     goals: Record<UpgradeGoal, [string, string]>;
-    clear: string;
     raise: string;
     lower: string;
     neutral: string;
@@ -716,7 +714,6 @@ export interface Translations {
     viewPokemon: string;
     viewMachine: string;
     pickTitle: string;
-    clear: string;
     found: (count: number) => string;
     ready: string;
     kinds: Record<"single" | "pair" | "special", [title: string, hint: string]>;
@@ -992,7 +989,6 @@ export interface Translations {
     goalsTitle: string;
     goals: Record<MoveGoal, string>;
     moveType: string;
-    clear: string;
     noMoves: string;
     learners: (count: number) => string;
     neverMisses: string;
@@ -1057,7 +1053,6 @@ export interface Translations {
     seconds: (n: number) => string;
     duration: (seconds: number) => string;
     pick: string;
-    clear: string;
     allFish: (n: number) => string;
     notFished: (name: string) => string;
     seeSpawns: string;
@@ -1335,7 +1330,6 @@ export interface Translations {
     /** Shortcut from a Pokémon's details. */
     open: string;
     pick: string;
-    clear: string;
     empty: string;
     emptyHint: string;
     form: string;
@@ -1534,7 +1528,6 @@ export interface Translations {
     subtitle: string;
     open: string;
     pick: string;
-    clear: string;
     examples: string;
     examplesHint: string;
     normal: (rate: string) => string;
@@ -1586,7 +1579,6 @@ export interface Translations {
     notes: (rate: string) => string[];
   };
   breeding: {
-    clearGoals: string;
     setsTitle: string;
     ownGoals: string;
     owners: string;
@@ -1605,7 +1597,6 @@ export interface Translations {
     open: string;
     openSet: string;
     pick: string;
-    clear: string;
     examples: string;
     examplesHint: string;
     hatchesAs: (name: string) => string;
@@ -1682,7 +1673,6 @@ export interface Translations {
     subtitle: string;
     open: string;
     pick: string;
-    clear: string;
     examples: string;
     examplesHint: string;
     situation: string;
@@ -1990,6 +1980,7 @@ const th: Translations = {
     baby: "เบบี้",
   },
   resetFilters: "ล้างตัวกรอง",
+  clearChoice: "ล้างที่เลือก",
   activeFilters: "ตัวกรองที่ใช้อยู่",
   filtersButton: "ตัวกรอง",
   backToTop: "กลับขึ้นบน",
@@ -2260,7 +2251,6 @@ const th: Translations = {
     title: "ตารางธาตุ",
     subtitle: "ดูว่าธาตุไหนแพ้อะไร และท่าธาตุไหนตีแรง",
     pokemon: "ค้นจากชื่อโปเกม่อน",
-    clear: "ล้างที่เลือก",
     none: "ไม่มี",
     find: "หาตัวในคลัง",
     typeOf: (type) => `ธาตุ${type}`,
@@ -2450,7 +2440,6 @@ const th: Translations = {
     title: "แก้ทาง",
     subtitle: "เลือกตัวที่สู้ไม่ผ่าน แล้วดูว่าใช้ตัวไหนกับท่าอะไรถึงจะชนะ",
     pick: "อยากชนะตัวไหน",
-    clear: "เลือกตัวใหม่",
     acesTitle: "ตัวเด่นของหัวหน้ายิมและแชมเปี้ยน",
     acesHint: "คิดจากท่า ไอเทม และเลเวลที่เทรนเนอร์คนนั้นใช้จริง",
     examples: "ตัวที่คนมักสู้ไม่ผ่าน",
@@ -2742,7 +2731,6 @@ const th: Translations = {
       dynamax: ["Dynamax Level", "ให้ HP เยอะขึ้นตอนร่างใหญ่"],
       gmax: ["Gigantamax", "ให้แปลงร่างพิเศษได้"],
     },
-    clear: "เริ่มใหม่",
     raise: "อยากเพิ่มค่าไหน",
     lower: "ยอมลดค่าไหน",
     neutral: "ไม่เพิ่มไม่ลด",
@@ -2791,7 +2779,6 @@ const th: Translations = {
     viewPokemon: "ชุบได้ตัวไหน",
     viewMachine: "วิธีใช้เครื่อง",
     pickTitle: "มีฟอสซิลชิ้นไหนอยู่ (เลือกได้หลายชิ้น)",
-    clear: "ล้างที่เลือก",
     found: (count) => `ใช้ฟอสซิลที่เลือก ${count} ตัว`,
     ready: "ของครบ",
     kinds: {
@@ -3131,7 +3118,6 @@ const th: Translations = {
     goalsTitle: "อยากได้ท่าแบบไหน",
     goals: { first: "โจมตีก่อน", heal: "ฟื้นเลือด", up: "เพิ่มพลังตัวเอง", down: "ลดพลังศัตรู", sleep: "ทำให้หลับ", par: "ทำให้ชา", brn: "ทำให้ไหม้", psn: "ใส่พิษ", protect: "ป้องกัน", hazard: "วางกับดัก", swap: "สลับตัว", field: "เปลี่ยนอากาศหรือสนาม" },
     moveType: "ธาตุของท่า",
-    clear: "ล้างตัวกรอง",
     noMoves: "ไม่พบท่าที่ตรงกับที่เลือก ลองล้างตัวกรอง",
     learners: (count) => `เรียนได้ ${count.toLocaleString("en-US")} ตัว`,
     neverMisses: "ไม่พลาด",
@@ -3199,7 +3185,6 @@ const th: Translations = {
     seconds: (n) => `~${Math.round(n)} วิ`,
     duration: (s) => (s < 95 ? `${Math.round(s)} วินาที` : s < 5700 ? `${Math.round(s / 60)} นาที` : `${Number((s / 3600).toFixed(s < 36000 ? 1 : 0)).toLocaleString("en-US")} ชม.`),
     pick: "โปเกม่อนที่อยากตก",
-    clear: "ล้างที่เลือก",
     allFish: (n) => `โปเกม่อนที่ตกได้ ${n} ชนิด`,
     notFished: (name) => `${name} ตกปลาไม่ได้`,
     seeSpawns: "ดูที่เกิดแบบอื่น",
@@ -3507,7 +3492,6 @@ const th: Translations = {
     subtitle: "เลือกตัวที่อยากเจอ แล้วดูว่าอาหารไหนเพิ่มโอกาสเกิดได้คุ้มสุด",
     open: "อาหารช่วยหา",
     pick: "โปเกม่อนที่อยากเจอ",
-    clear: "ล้างที่เลือก",
     empty: "เลือกโปเกม่อนที่อยากเจอ",
     emptyHint: "ค้นหาด้านบน หรือลองตัวอย่างเหล่านี้",
     form: "ร่าง",
@@ -3737,7 +3721,6 @@ const th: Translations = {
     subtitle: "เลือกตัวที่อยากได้ แล้วดูว่าวิธีไหนมีโอกาส Shiny สูงสุด",
     open: "หา Shiny",
     pick: "โปเกม่อนที่อยากได้ตัว Shiny",
-    clear: "ล้างที่เลือก",
     examples: "เลือกโปเกม่อนที่อยากได้",
     examplesHint: "ค้นหาด้านบน หรือลองตัวอย่างเหล่านี้",
     normal: (rate) => `โอกาส Shiny ปกติ 1 ใน ${rate}`,
@@ -3807,7 +3790,6 @@ const th: Translations = {
     ],
   },
   breeding: {
-    clearGoals: "ล้างที่เลือก",
     setsTitle: "กดเลือกตามเซ็ตแนะนำ",
     ownGoals: "หรือเลือกเอง",
     owners: "พ่อแม่มาจากผู้เล่น",
@@ -3826,7 +3808,6 @@ const th: Translations = {
     open: "วางแผนผสมพันธุ์",
     openSet: "ผสมพันธุ์ให้ได้เซ็ตนี้",
     pick: "โปเกม่อนที่อยากได้",
-    clear: "ล้าง",
     examples: "เลือกโปเกม่อนเพื่อเริ่ม",
     examplesHint: "พิมพ์ชื่อด้านบน หรือลองกดตัวอย่าง",
     hatchesAs: (name) => `ฟักออกมาเป็น ${name} แล้วค่อยวิวัฒนาการ`,
@@ -3922,7 +3903,6 @@ const th: Translations = {
     subtitle: "เลือกตัวที่อยากจับ แล้วดูว่าใช้บอลไหนดี โอกาสเท่าไร และควรเตรียมกี่ลูก",
     open: "จับอย่างไร",
     pick: "โปเกม่อนที่อยากจับ",
-    clear: "เริ่มใหม่",
     examples: "เลือกโปเกม่อนที่อยากจับ",
     examplesHint: "พิมพ์ชื่อในช่องด้านบน หรือลองกดตัวอย่าง",
     situation: "สถานการณ์",
@@ -4324,7 +4304,8 @@ const en: Translations = {
     paradox: "Paradox",
     baby: "Baby",
   },
-  resetFilters: "Reset",
+  resetFilters: "Clear filters",
+  clearChoice: "Clear",
   activeFilters: "Active Filters",
   filtersButton: "Filters",
   backToTop: "Back to top",
@@ -4589,7 +4570,6 @@ const en: Translations = {
     title: "Type Chart",
     subtitle: "See what a type is weak to, and what a move hits hard",
     pokemon: "Search by Pokémon",
-    clear: "Clear",
     none: "None",
     find: "Find Pokémon",
     typeOf: (type) => `${type} type`,
@@ -4715,7 +4695,7 @@ const en: Translations = {
     uses: { heal: "Heal HP", status: "Cure status", pp: "Restore PP", resist: "Halve type damage", battle: "Boost in battle", ev: "Lower EVs", cook: "Cooking" },
     count: (n) => (n === 1 ? "1 berry" : `${n} berries`),
     noResults: "No berries found",
-    noResultsHint: "Try another word or reset the filters",
+    noResultsHint: "Try another word or clear the filters",
     pickWild: "Pick it from wild plants",
     anyBiome: "Any biome",
     buy: (price) => `Buy for ${price}`,
@@ -4779,7 +4759,6 @@ const en: Translations = {
     title: "Counters",
     subtitle: "Pick the Pokémon you can't beat and see who to send and which move to use",
     pick: "Who do you want to beat?",
-    clear: "Pick another",
     acesTitle: "Star Pokémon of each Gym Leader and Champion",
     acesHint: "Uses the moves, item and level that trainer really has",
     examples: "Often hard to beat",
@@ -5071,7 +5050,6 @@ const en: Translations = {
       dynamax: ["Dynamax Level", "More HP while Dynamaxed"],
       gmax: ["Gigantamax", "Unlock the special form"],
     },
-    clear: "Start over",
     raise: "Which stat should go up?",
     lower: "Which stat can go down?",
     neutral: "No change",
@@ -5120,7 +5098,6 @@ const en: Translations = {
     viewPokemon: "What to revive",
     viewMachine: "Use the machine",
     pickTitle: "Which fossils do you have? Pick one or more",
-    clear: "Clear",
     found: (count) => `${count} Pokémon ${count === 1 ? "uses" : "use"} what you picked`,
     ready: "Ready",
     kinds: {
@@ -5460,7 +5437,6 @@ const en: Translations = {
     goalsTitle: "What should the move do?",
     goals: { first: "Strike first", heal: "Restore HP", up: "Raise own stats", down: "Lower foe's stats", sleep: "Put to sleep", par: "Paralyze", brn: "Burn", psn: "Poison", protect: "Protect", hazard: "Set hazards", swap: "Switch out", field: "Weather or terrain" },
     moveType: "Type of the move",
-    clear: "Clear filters",
     noMoves: "No moves match. Try clearing the filters",
     learners: (count) => `${count.toLocaleString("en-US")} Pokémon can learn it`,
     neverMisses: "Always hits",
@@ -5528,7 +5504,6 @@ const en: Translations = {
     seconds: (n) => `~${Math.round(n)} s`,
     duration: (s) => (s < 95 ? `${Math.round(s)} s` : s < 5700 ? `${Math.round(s / 60)} min` : `${Number((s / 3600).toFixed(s < 36000 ? 1 : 0)).toLocaleString("en-US")} h`),
     pick: "Pokémon to fish for",
-    clear: "Clear",
     allFish: (n) => `All ${n} Pokémon you can fish up`,
     notFished: (name) => `${name} cannot be fished up`,
     seeSpawns: "See other places it spawns",
@@ -5739,7 +5714,7 @@ const en: Translations = {
     needRegion: (region) => `Unlock ${region} first`,
     count: (shown, total) => `Showing ${shown} of ${total}`,
     noResults: "No Pokémon match these filters",
-    noResultsHint: "Try another name or reset the filters",
+    noResultsHint: "Try another name or clear the filters",
     levels: (min, max) => (min === max ? `Lv. ${min}` : `Lv. ${min}-${max}`),
     shiny: (percent) => `${percent}% shiny`,
     raid: "In Raid Dens",
@@ -5836,7 +5811,6 @@ const en: Translations = {
     subtitle: "Pick the Pokémon you want and see which food raises its spawn chance for the least effort",
     open: "Food to find it",
     pick: "Pokémon to find",
-    clear: "Clear",
     empty: "Pick the Pokémon you want to find",
     emptyHint: "Search above, or try one of these",
     form: "Form",
@@ -6052,7 +6026,6 @@ const en: Translations = {
     subtitle: "Choose the Pokémon you want and see which way gives the best shiny chance",
     open: "Shiny hunting",
     pick: "Pokémon to get as a shiny",
-    clear: "Clear",
     examples: "Choose the Pokémon you want",
     examplesHint: "Search above, or try one of these",
     normal: (rate) => `Normal shiny chance: 1 in ${rate}`,
@@ -6122,7 +6095,6 @@ const en: Translations = {
     ],
   },
   breeding: {
-    clearGoals: "Clear choices",
     setsTitle: "Use a recommended set",
     ownGoals: "Or choose yourself",
     owners: "The parents come from",
@@ -6141,7 +6113,6 @@ const en: Translations = {
     open: "Plan the breeding",
     openSet: "Breed for this set",
     pick: "Pokémon you want",
-    clear: "Clear",
     examples: "Choose a Pokémon to start",
     examplesHint: "Type a name above, or try one of these",
     hatchesAs: (name) => `Hatches as ${name}, then evolves`,
@@ -6237,7 +6208,6 @@ const en: Translations = {
     subtitle: "Pick a Pokémon to see which ball to use, your chance, and how many to bring",
     open: "How to catch",
     pick: "Pokémon to catch",
-    clear: "Start over",
     examples: "Choose a Pokémon to catch",
     examplesHint: "Type a name above, or try one of these",
     situation: "Situation",
@@ -6472,7 +6442,7 @@ const en: Translations = {
     search: "Search raid bosses only",
     count: (shown, total) => `${shown} of ${total} Pokémon`,
     noResults: "No boss matches your choice",
-    noResultsHint: "Some Pokémon, such as Mewtwo, are not in Raid Dens. See the legendary page, or reset the filters",
+    noResultsHint: "Some Pokémon, such as Mewtwo, are not in Raid Dens. See the legendary page, or clear the filters",
     kinds: { mega: "Mega", gmax: "Gigantamax" },
     cardChance: (percent) => `${percent}% of these bosses`,
     versions: "Version of the boss",

@@ -136,7 +136,7 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
         <>
           <div className="mb-3 mt-4 flex min-h-10 flex-wrap items-center justify-between gap-x-4 gap-y-2">
             <p role="status" className="text-sm text-slate-300">
-              {t.movesCount(list.length)}
+              {list.length > 0 && t.movesCount(list.length)}
             </p>
             {(query || active.length > 0) && (
               <ClearButton
@@ -145,10 +145,10 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
                   clearFilters();
                 }}
               >
-                {x.clear}
+                {t.resetFilters}
               </ClearButton>
             )}
-            <div className="flex w-full flex-col gap-1.5 md:ml-auto md:w-auto md:flex-row md:items-center md:gap-2.5">
+            <div className={`${list.length ? 'flex' : 'hidden'} w-full flex-col gap-1.5 md:ml-auto md:w-auto md:flex-row md:items-center md:gap-2.5`}>
               <span aria-hidden className="text-sm font-bold text-white">
                 {x.sortLabel}
               </span>
@@ -161,7 +161,7 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
               </div>
             </div>
           </div>
-          {list.length === 0 && <NoResults query={text} title={x.noMoves} t={t} />}
+          {list.length === 0 && <NoResults query={text} title={x.noMoves} />}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {list.slice(0, visible).map(({ id, move, info }) => (
               <MoveCard key={id} id={id} move={move} info={info} withThai={hasThai(text)} onClick={() => onSelect(id)} lang={lang} t={t} />

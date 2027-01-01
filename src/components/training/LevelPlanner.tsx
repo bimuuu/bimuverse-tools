@@ -77,7 +77,7 @@ export const LevelPlanner: React.FC<LevelPlannerProps> = ({ data, spawns, select
         <div className="mt-3 flex min-h-7 flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
           <span>{pokemon ? '' : x.usualGrowth}</span>
           {(selection.dexId || selection.from || selection.to) && (
-            <ClearButton onClick={() => onChange({ view: 'level' })} compact>{t.resetFilters}</ClearButton>
+            <ClearButton onClick={() => onChange({ view: 'level' })} compact>{t.clearChoice}</ClearButton>
           )}
         </div>
       </Panel>

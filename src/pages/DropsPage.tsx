@@ -224,7 +224,7 @@ export const DropsPage: React.FC<DropsPageProps> = ({
       ) : (
         <>
           <div className="my-4 flex min-h-7 items-center justify-between gap-2 text-xs font-medium text-slate-400">
-            <span>{t.drops.count(shown.length, results.length)}</span>
+            <span>{results.length > 0 && t.drops.count(shown.length, results.length)}</span>
             {hasFilters && (
               <ClearButton
                 onClick={() => {
@@ -240,7 +240,7 @@ export const DropsPage: React.FC<DropsPageProps> = ({
           </div>
 
           {results.length === 0 ? (
-            <NoResults query={search} title={t.drops.noItems} hint={t.drops.noItemsHint} t={t} />
+            <NoResults query={search} title={t.drops.noItems} hint={t.drops.noItemsHint} />
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {shown.map((item) => {
@@ -275,7 +275,7 @@ export const DropsPage: React.FC<DropsPageProps> = ({
                         <span className="block text-xs text-slate-300">{best ? t.drops.best : t.drops.ways.job}</span>
                         <span className="block break-words text-base font-extrabold leading-tight text-white">{best ? best.pokemon.name : job.group.text.text[lang].name}</span>
                         {best && (
-                          <span className={`mt-1 inline-block rounded-md border px-1.5 text-[11px] font-semibold ${RARITY_STYLES[best.pokemon.rarity] ?? RARITY_STYLES.Unknown}`}>{t.rarityLabel(best.pokemon.rarity)}</span>
+                          <span className={`mt-1 inline-block rounded-md border px-1.5 text-xs font-semibold ${RARITY_STYLES[best.pokemon.rarity] ?? RARITY_STYLES.Unknown}`}>{t.rarityLabel(best.pokemon.rarity)}</span>
                         )}
                       </span>
                       <span className="shrink-0 text-right text-xs font-medium text-slate-200">

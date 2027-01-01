@@ -121,7 +121,8 @@ export const SpotCard: React.FC<SpotCardProps> = ({ data, spots, spot, onSelect,
                     >
                       <BiomeTile biome={biome} />
                       <span className="min-w-0 flex-1">
-                        <span className="block break-words text-sm font-bold leading-tight text-white">{(lang === 'th' && th) || name}</span>
+                        <span className="block break-words text-sm font-bold leading-tight text-white">{name}</span>
+                        {lang === 'th' && th && <span className="block break-words text-xs text-slate-300">{th}</span>}
                         {s.special && <span className="block text-xs font-medium text-amber-200">{f.needsMore}</span>}
                       </span>
                       <span className="shrink-0 text-sm font-extrabold tabular-nums text-white">{formatShare(s.chance)}</span>

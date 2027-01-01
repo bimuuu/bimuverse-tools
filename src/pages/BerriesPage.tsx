@@ -47,7 +47,7 @@ export const BerriesPage: React.FC<BerriesPageProps> = ({ selectedId, onSelect, 
     if (way === 'shop' && berry.shop) return [b.buy(t.items.price(berry.shop.price)), berry.shop[lang]];
     if (berry.wild === 'any') return [b.pickWild, b.anyBiome];
     if (berry.wild === 'mirage') return [b.pickWild, b.mirage];
-    if (berry.wild) return [b.pickWild, biomesOfBerry(data!, berry).map((x) => (lang === 'th' && x.th) || x.name).join(', ')];
+    if (berry.wild) return [b.pickWild, biomesOfBerry(data!, berry).map((x) => x.name).join(', ')];
     if (berry.shop) return [b.buy(t.items.price(berry.shop.price)), berry.shop[lang]];
     const route = routes!.get(berry.id)!;
     const { a, b: other } = route[route.length - 1];
@@ -86,7 +86,7 @@ export const BerriesPage: React.FC<BerriesPageProps> = ({ selectedId, onSelect, 
       ) : (
         <>
           <div className="my-4 flex min-h-7 items-center justify-between gap-2 text-xs font-medium text-slate-400">
-            <span aria-live="polite">{b.count(results.length)}</span>
+            <span aria-live="polite">{results.length > 0 && b.count(results.length)}</span>
             {(search || active.length > 0) && (
               <ClearButton
                 onClick={() => {
@@ -101,7 +101,7 @@ export const BerriesPage: React.FC<BerriesPageProps> = ({ selectedId, onSelect, 
           </div>
 
           {results.length === 0 ? (
-            <NoResults query={search} title={b.noResults} hint={active.length ? b.noResultsHint : undefined} t={t} />
+            <NoResults query={search} title={b.noResults} hint={active.length ? b.noResultsHint : undefined} />
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {results.map((berry) => {

@@ -39,7 +39,7 @@ export const HuntList: React.FC<HuntListProps> = ({ tiles, onCaught, onRemove, t
             <BigSprite src={sprite} className={`h-16 w-16 sm:h-20 sm:w-20 ${caught ? 'opacity-50' : ''}`} />
             <span className="mt-1.5 flex flex-1 items-center text-xs font-extrabold leading-tight text-white [overflow-wrap:anywhere]">{name}</span>
             <span
-              className={`mt-1.5 inline-flex min-h-6 items-center gap-1 rounded-md px-1.5 text-[11px] font-bold ${
+              className={`mt-1.5 inline-flex min-h-6 items-center gap-1 rounded-md px-1.5 text-xs font-bold ${
                 caught ? 'bg-emerald-300 text-slate-950' : 'bg-slate-950/70 text-slate-100'
               }`}
             >

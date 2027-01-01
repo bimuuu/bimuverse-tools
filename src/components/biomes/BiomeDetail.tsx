@@ -190,7 +190,7 @@ export const BiomeDetail: React.FC<BiomeDetailProps> = ({ card, lookedFor, data,
             {x.tryAt}
             {best.map((b) => (
               <button key={b.id} type="button" onClick={() => openBiome(b.id, dex)} className="min-h-10 rounded-lg border border-green-300/60 bg-slate-950/60 px-2.5 text-xs font-bold text-green-100 hover:border-green-200 cursor-pointer">
-                {(lang === 'th' && b.th) || b.name}
+                {b.name}
               </button>
             ))}
           </span>
@@ -286,7 +286,7 @@ export const BiomeDetail: React.FC<BiomeDetailProps> = ({ card, lookedFor, data,
             {(open.places ? places : places.slice(0, PLACES)).map((id) => (
               <button key={id} type="button" onClick={() => openPlace(id)} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950/50 px-3 text-left text-sm font-semibold text-slate-100 hover:border-teal-300/70 cursor-pointer">
                 <MapPin className="h-4 w-4 shrink-0 text-teal-300" />
-                {(lang === 'th' && data.places[id].th) || data.places[id].en}
+                {data.places[id].en}
               </button>
             ))}
             {places.length > PLACES && (

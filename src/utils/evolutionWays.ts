@@ -14,16 +14,16 @@ export interface WayTexts {
   t: Translations;
 }
 
-export const getBiomeNames = (data: EvolutionData, set: number, lang: Language) =>
-  data.biomeSets[set].map((i) => (lang === 'th' && data.biomes[i].th) || data.biomes[i].name);
+export const getBiomeNames = (data: EvolutionData, set: number) =>
+  data.biomeSets[set].map((i) => data.biomes[i].name);
 
-function shortBiomes(data: EvolutionData, set: number, lang: Language, t: Translations): string {
-  const names = getBiomeNames(data, set, lang);
+function shortBiomes(data: EvolutionData, set: number, t: Translations): string {
+  const names = getBiomeNames(data, set);
   const extra = names.length - FEW_BIOMES;
   return names.slice(0, FEW_BIOMES).join(', ') + (extra > 0 ? t.evolution.moreBiomes(extra) : '');
 }
 
-function describeNeed(need: EvolutionNeed, { data, nameOf, lang, t }: WayTexts): string {
+function describeNeed(need: EvolutionNeed, { data, nameOf, t }: WayTexts): string {
   const n = t.evolution.needs;
   switch (need[0]) {
     case 'friendship':
@@ -31,9 +31,9 @@ function describeNeed(need: EvolutionNeed, { data, nameOf, lang, t }: WayTexts):
     case 'time':
       return n.time[need[1]];
     case 'biomes':
-      return n.biomes(shortBiomes(data, need[1], lang, t));
+      return n.biomes(shortBiomes(data, need[1], t));
     case 'notBiomes':
-      return n.notBiomes(shortBiomes(data, need[1], lang, t));
+      return n.notBiomes(shortBiomes(data, need[1], t));
     case 'move':
       return n.move(data.moves[need[1]], t.evolution.learned(need[2]));
     case 'use':

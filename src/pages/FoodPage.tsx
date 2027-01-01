@@ -93,7 +93,7 @@ export const FoodPage: React.FC<FoodPageProps> = ({ spawns, selection, onChange,
           <PokemonPicker spawns={spawns} label={f.pick} selected={pokemon} onSelect={select} t={t} />
         </div>
         {pokemon && (
-          <ClearButton onClick={() => onChange({})} className="w-fit">{f.clear}</ClearButton>
+          <ClearButton onClick={() => onChange({})} className="w-fit">{t.clearChoice}</ClearButton>
         )}
       </Panel>
 

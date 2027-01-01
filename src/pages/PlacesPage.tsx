@@ -116,14 +116,14 @@ export const PlacesPage: React.FC<PlacesPageProps> = ({ spawns, selectedId, onSe
         <>
           <div className="mb-3 mt-4 flex min-h-10 items-center justify-between gap-2">
             <p role="status" className="text-sm text-slate-300">
-              {x.count(list.length)}
+              {list.length > 0 && x.count(list.length)}
               {want && list.length > 0 && <span className="text-slate-400"> · {x.sorted}</span>}
             </p>
             {(query || area || want) && (
-              <ClearButton onClick={clear} className="shrink-0">{t.movesPage.clear}</ClearButton>
+              <ClearButton onClick={clear} className="shrink-0">{t.resetFilters}</ClearButton>
             )}
           </div>
-          {list.length === 0 && <NoResults query={text} title={x.none} t={t} />}
+          {list.length === 0 && <NoResults query={text} title={x.none} />}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {list.slice(0, visible).map(({ id, place, index, rows }) => {
               const kind = place.kinds[index];
@@ -136,7 +136,7 @@ export const PlacesPage: React.FC<PlacesPageProps> = ({ spawns, selectedId, onSe
                   <CardPicture key={item} picture={<ItemIcon id={item} className="h-14 w-14" />} name={data.items[item].name} note={chance === undefined ? x.lying : formatChance(chance)} />
                 )),
               ].slice(0, 3);
-              const biomes = getPlaceBiomes(data, kind, area).slice(0, 2).map((b) => (lang === 'th' && b.th) || b.en);
+              const biomes = getPlaceBiomes(data, kind, area).slice(0, 2).map((b) => (b.id || lang !== 'th' ? b.en : b.th ?? b.en));
               const more = (kind.biomes?.length ?? 0) - biomes.length;
               return (
                 <AreaCard

@@ -94,7 +94,7 @@ export const GoalPicker: React.FC<GoalPickerProps> = ({ plan, selection, onChang
               onChange({ ivs: undefined, nature: undefined, hidden: undefined, moves: undefined, shiny: undefined, foreign: undefined });
             }}
           >
-            {b.clearGoals}
+            {t.clearChoice}
           </ClearButton>
         )}
       </div>

@@ -145,7 +145,7 @@ export const RidePage: React.FC<RidePageProps> = ({ spawns, selectedDexId, onSel
 
           <div className="mb-3 mt-4 flex min-h-10 flex-wrap items-center justify-between gap-2">
             <p role="status" className="text-sm text-slate-300">
-              {x.count(list.length)}
+              {list.length > 0 && x.count(list.length)}
             </p>
             <div className="flex flex-wrap items-center gap-2">
               {(chosen || query) && (
@@ -155,7 +155,7 @@ export const RidePage: React.FC<RidePageProps> = ({ spawns, selectedDexId, onSel
                     setQuery('');
                   }}
                 >
-                  {t.movesPage.clear}
+                  {t.resetFilters}
                 </ClearButton>
               )}
               <button
@@ -169,7 +169,7 @@ export const RidePage: React.FC<RidePageProps> = ({ spawns, selectedDexId, onSel
               </button>
             </div>
           </div>
-          {list.length === 0 && <NoResults query={text} title={x.none} t={t} />}
+          {list.length === 0 && <NoResults query={text} title={x.none} />}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-6">
             {list.slice(0, visible).map((row) => (
               <RideCard key={row.entry.id} row={row} wanted={wanted} thai={hasThai(text)} onClick={() => onSelect(row.entry.dexId)} t={t} />

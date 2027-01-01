@@ -137,7 +137,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
 
       {/* Count */}
       <div className="my-4 flex min-h-8 items-center justify-between gap-3 text-sm font-medium text-slate-300">
-        <span>{t.resultsCount(shown.length, filtered.length)}</span>
+        <span>{filtered.length > 0 && t.resultsCount(shown.length, filtered.length)}</span>
         {hasFilters && (
           <ClearButton onClick={resetAll} compact>
             {t.resetFilters}
@@ -147,7 +147,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
 
       {/* Cards Grid */}
       {filtered.length === 0 ? (
-        <NoResults query={search} title={t.noResults} hint={hasFilters && !search ? t.noResultsHint : undefined} t={t}>
+        <NoResults query={search} title={t.noResults} hint={hasFilters && !search ? t.noResultsHint : undefined}>
           {hasFilters && (
             <button
               type="button"

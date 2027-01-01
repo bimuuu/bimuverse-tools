@@ -92,7 +92,7 @@ export const SetPicker: React.FC<SetPickerProps> = ({ spawns, team, pokemon, for
         {!pokemon && edit(members.length ? x.editTeam : x.startTeam, onEditTeam, 'sm:ml-auto')}
         {pokemon && (
           <ClearButton onClick={onClear} className="sm:ml-auto">
-            {x.clear}
+            {t.clearChoice}
           </ClearButton>
         )}
       </div>

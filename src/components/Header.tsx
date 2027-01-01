@@ -134,7 +134,7 @@ export const Header: React.FC<HeaderProps> = ({
                   {Icon && <Icon className="hidden h-4 w-4 shrink-0 sm:block lg:hidden xl:block" />}
                   <span className="min-w-0 text-left leading-tight">
                     {current && (
-                      <span className="block text-[10px] font-medium leading-none opacity-80">
+                      <span className="block text-xs font-medium leading-none opacity-80">
                         {t.navGroups[id]}
                       </span>
                     )}

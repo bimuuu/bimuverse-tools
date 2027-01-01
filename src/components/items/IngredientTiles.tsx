@@ -30,7 +30,7 @@ export const IngredientTiles: React.FC<IngredientTilesProps> = ({ items, parts, 
                 <span className="absolute -bottom-1 -right-3 rounded-md bg-slate-950 px-1 text-xs font-extrabold tabular-nums text-white">×{n}</span>
               </span>
               <span className="mt-0.5 w-full break-words text-xs font-semibold leading-tight text-white">{nameOf(id)}</span>
-              {lang === 'th' && items[id].th && !id.startsWith('#') && <span className="w-full break-words text-[11px] leading-tight text-slate-300">{items[id].th}</span>}
+              {lang === 'th' && items[id].th && !id.startsWith('#') && <span className="w-full break-words text-xs leading-tight text-slate-300">{items[id].th}</span>}
             </>
           );
           return (

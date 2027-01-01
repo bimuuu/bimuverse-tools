@@ -45,7 +45,7 @@ const SiteBox: React.FC<{ site: FossilSite; chance: number; data: FossilsData; l
       <div className="mt-2.5 flex flex-wrap gap-1.5">
         {(all ? site.biomes : site.biomes.slice(0, BIOMES)).map((id) => (
           <button key={id} type="button" onClick={() => openBiome(id)} className={CHIP}>
-            {(lang === 'th' && data.biomes[id].th) || data.biomes[id].en}
+            {data.biomes[id].en}
           </button>
         ))}
         {site.biomes.length > BIOMES && (

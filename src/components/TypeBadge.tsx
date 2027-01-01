@@ -47,7 +47,7 @@ export const TypeBadge: React.FC<TypeBadgeProps> = ({
         type="button"
         onClick={() => onClick(type)}
         title={title}
-        className={`relative inline-flex items-center rounded-md border transition-all duration-150 after:absolute after:-inset-x-0.5 after:-inset-y-2 sm:after:hidden cursor-pointer hover:scale-105 hover:brightness-125 active:scale-95 ${color.bg} ${color.text} ${color.border} ${sizeClass}`}
+        className={`relative inline-flex items-center rounded-md border transition-all duration-150 min-h-8 after:absolute after:-inset-x-0.5 after:-inset-y-1.5 sm:after:hidden cursor-pointer hover:scale-105 hover:brightness-125 active:scale-95 ${color.bg} ${color.text} ${color.border} ${sizeClass}`}
       >
         {content}
       </button>

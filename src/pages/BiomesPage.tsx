@@ -92,14 +92,14 @@ export const BiomesPage: React.FC<BiomesPageProps> = ({ spawns, selectedId, onSe
           <div className={`mb-3 flex min-h-10 items-center gap-2 ${group ? 'mt-2 justify-end' : 'mt-4 justify-between'}`}>
             {!group && (
               <p role="status" className="text-sm text-slate-300">
-                {x.count(count)}
+                {count > 0 && x.count(count)}
               </p>
             )}
             {(query || area) && (
-              <ClearButton onClick={() => change(() => { setQuery(''); setArea(''); })} className="shrink-0">{t.movesPage.clear}</ClearButton>
+              <ClearButton onClick={() => change(() => { setQuery(''); setArea(''); })} className="shrink-0">{t.resetFilters}</ClearButton>
             )}
           </div>
-          {list.length === 0 && <NoResults query={text} title={t.noResults} t={t} />}
+          {list.length === 0 && <NoResults query={text} title={t.noResults} />}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {list.slice(0, visible).map(({ index, members }) => {
               const biome = data.biomes[index];

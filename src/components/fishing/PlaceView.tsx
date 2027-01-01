@@ -41,7 +41,7 @@ export const PlaceView: React.FC<FishingViewProps> = ({ data, spawns, byDex, sel
   const listKey = `${place.key}|${water}`;
   const shown = allFor === listKey ? fish : fish.slice(0, SHOWN);
 
-  const biomeName = (i: number) => (lang === 'th' && spawns.biomes[i].th) || spawns.biomes[i].name;
+  const biomeName = (i: number) => spawns.biomes[i].name;
   const nameOf = (p: FishPlace) =>
     p.place.structure !== undefined ? getStructureName(spawns.refs[p.place.structure].id, lang)
     : p.water === 'cave' && p === choices[0] ? x.mostBiomes
@@ -64,7 +64,7 @@ export const PlaceView: React.FC<FishingViewProps> = ({ data, spawns, byDex, sel
                 active={active}
                 accent="sky"
                 onClick={() => onChange({ ...selection, water: w === DEFAULT_WATER ? undefined : w, place: undefined })}
-                className="flex flex-col items-center justify-center gap-1 px-1.5 py-2 text-center sm:flex-row sm:gap-2 sm:text-sm"
+                className="flex flex-col items-center justify-center gap-1 px-1 py-2 text-center max-[359px]:text-xs sm:flex-row sm:gap-2 sm:text-sm"
               >
                 <Icon aria-hidden className={`h-5 w-5 shrink-0 ${active ? '' : 'text-sky-300'}`} />
                 {x.waters[w]}
@@ -96,6 +96,9 @@ export const PlaceView: React.FC<FishingViewProps> = ({ data, spawns, byDex, sel
               <h2 id="fishing-found" className="text-xl font-extrabold text-white">
                 {title}
               </h2>
+              {lang === 'th' && place.place.structure === undefined && nameOf(place) !== x.mostBiomes && spawns.biomes[place.biomes[0]].th && (
+                <p className="text-sm text-slate-300">{spawns.biomes[place.biomes[0]].th}</p>
+              )}
               {place.biomes.length > 1 && nameOf(place) !== x.mostBiomes && <p className="text-[13px] text-slate-300">{x.alsoIn(place.biomes.slice(1).map(biomeName).join(', '))}</p>}
               <p className="mt-0.5 text-sm text-slate-300" aria-live="polite">
                 {x.found(fish.length, x.duration(getBiteSeconds(data, rod.lure)))}

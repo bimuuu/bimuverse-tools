@@ -195,7 +195,7 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, journey, 
           />
 
           <div className="my-4 flex min-h-7 items-center justify-between gap-2 text-xs font-medium text-slate-400">
-            <span>{r.count(results.length, groups.size)}</span>
+            <span>{results.length > 0 && r.count(results.length, groups.size)}</span>
             {hasFilters && (
               <ClearButton
                 onClick={() => {
@@ -210,7 +210,7 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, journey, 
           </div>
 
           {results.length === 0 ? (
-            <NoResults query={search} title={r.noResults} hint={r.noResultsHint} t={t} />
+            <NoResults query={search} title={r.noResults} hint={r.noResultsHint} />
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {results.slice(0, visible).map(({ id, list }) => {

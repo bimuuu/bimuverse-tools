@@ -57,7 +57,7 @@ export const FossilCard: React.FC<FossilCardProps> = ({ row: { entry, recipes },
                 <span className="min-w-0">
                   <span className="block break-words text-xs font-bold leading-tight text-white">{data.items[id].name}</span>
                   {places.length > 0 && (
-                    <span className="mt-0.5 flex gap-1 text-[11px] leading-tight text-orange-100">
+                    <span className="mt-0.5 flex gap-1 text-xs leading-tight text-orange-100">
                       <MapPin aria-hidden className="h-3 w-3 shrink-0" />
                       {places[0]}
                       {places.length > 1 && ` +${places.length - 1}`}

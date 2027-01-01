@@ -13,7 +13,7 @@ export const GymResults: React.FC<{ gyms: StartFight[]; data: StartData; t: Tran
       return (
         <span key={name} className={`flex min-w-0 flex-col items-center gap-1 rounded-xl px-0.5 py-2 ${hard ? 'bg-rose-500/25' : 'bg-slate-800/80'}`}>
           <TrainerEmblem spot={{ region: 'kanto', order: i + 1 }} className="h-9 w-9" />
-          <span aria-hidden className="text-center text-[11px] font-semibold leading-tight text-slate-200">{name}</span>
+          <span aria-hidden className="text-center text-xs font-semibold leading-tight text-slate-200">{name}</span>
           <span aria-hidden className={`text-sm font-extrabold tabular-nums ${hard ? 'text-rose-200' : 'text-white'}`}>
             {fight[1]}/{team}
           </span>

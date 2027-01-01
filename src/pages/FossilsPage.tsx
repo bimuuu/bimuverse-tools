@@ -86,7 +86,7 @@ export const FossilsPage: React.FC<FossilsPageProps> = ({ spawns, selectedDexId,
               <Panel raised>
                 <div className="mb-2.5 flex min-h-10 flex-wrap items-center justify-between gap-2">
                   <h2 className="text-sm font-bold text-white sm:text-base">{x.pickTitle}</h2>
-                  {have && <ClearButton onClick={() => setHave('')}>{x.clear}</ClearButton>}
+                  {have && <ClearButton onClick={() => setHave('')}>{t.clearChoice}</ClearButton>}
                 </div>
                 <FossilPicker data={data} owned={owned} onChange={(ids) => setHave(writeOwned(ids))} t={t} />
               </Panel>

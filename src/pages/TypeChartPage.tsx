@@ -133,7 +133,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({ spawns, onJumpToSp
               type="button"
               aria-pressed={active}
               onClick={() => setModeFilter(id === "offense" ? id : "")}
-              className={`flex min-h-14 items-center gap-2.5 rounded-2xl border-2 px-3 py-2.5 text-left transition-colors cursor-pointer sm:gap-3 sm:px-4 ${
+              className={`flex min-h-14 items-center gap-2.5 rounded-2xl border-2 px-3 py-2.5 max-[359px]:gap-1.5 max-[359px]:px-2 text-left transition-colors cursor-pointer sm:gap-3 sm:px-4 ${
                 active ? "border-sky-400 bg-sky-400 text-slate-950 shadow-lg shadow-sky-500/20" : "border-slate-600 bg-slate-800/80 text-white hover:border-sky-400"
               }`}
             >
@@ -164,7 +164,7 @@ export const TypeChartPage: React.FC<TypeChartPageProps> = ({ spawns, onJumpToSp
             <h2 className="text-sm font-bold text-white">{texts.pick}</h2>
             {types.length > 0 && (
               <ClearButton onClick={() => select([])} compact>
-                {x.clear}
+                {t.clearChoice}
               </ClearButton>
             )}
           </div>

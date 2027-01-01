@@ -112,7 +112,7 @@ export const EvolutionPage: React.FC<EvolutionPageProps> = ({ spawns, selection,
               type="button"
               aria-pressed={active}
               onClick={() => onChange({ ...selection, view, item: undefined })}
-              className={`flex min-h-14 items-center gap-2.5 rounded-2xl border-2 px-3 py-2.5 text-left transition-colors cursor-pointer sm:gap-3 sm:px-4 ${
+              className={`flex min-h-14 items-center gap-2.5 rounded-2xl border-2 px-3 py-2.5 max-[359px]:gap-1.5 max-[359px]:px-2 text-left transition-colors cursor-pointer sm:gap-3 sm:px-4 ${
                 active ? 'border-cyan-400 bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-500/20' : 'border-slate-600 bg-slate-800/80 text-white hover:border-cyan-400'
               }`}
             >
@@ -133,7 +133,7 @@ export const EvolutionPage: React.FC<EvolutionPageProps> = ({ spawns, selection,
           </div>
           {pokemon && (
             <ClearButton onClick={() => onChange({ view: 'pokemon' })} className="w-fit">
-              {t.breeding.clear}
+              {t.clearChoice}
             </ClearButton>
           )}
         </Panel>

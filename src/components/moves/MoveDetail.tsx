@@ -201,7 +201,7 @@ export const MoveDetail: React.FC<MoveDetailProps> = ({ id, data, info, byDex, o
                         })
                       }
                     >
-                      {x.clear}
+                      {t.resetFilters}
                     </ClearButton>
                   </div>
                 )}

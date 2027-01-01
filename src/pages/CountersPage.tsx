@@ -181,7 +181,7 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, trainersData
               />
             </label>
           )}
-          {chosen && <ClearButton onClick={() => choose({})}>{x.clear}</ClearButton>}
+          {chosen && <ClearButton onClick={() => choose({})}>{t.clearChoice}</ClearButton>}
         </div>
         {trainer && (
           <div className="mt-4">

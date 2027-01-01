@@ -92,7 +92,7 @@ export const HelpPage: React.FC<HelpPageProps> = ({ onOpenPage, t }) => {
 
       {list.length === 0 && (
         <div className="mt-4">
-          <NoResults query="" title={x.none} t={t}>
+          <NoResults query="" title={x.none}>
             <ClearButton onClick={clear} className="mt-4">{x.clear}</ClearButton>
           </NoResults>
         </div>

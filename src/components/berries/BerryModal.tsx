@@ -40,8 +40,7 @@ interface BerryModalProps {
 export const BerryModal: React.FC<BerryModalProps> = ({ data, berry, routes, onClose, onOpenBerry, onOpenFood, lang, t }) => {
   const b = t.berries;
   const openItem = useContext(OpenItemContext);
-  const local = (x: { name: string; th?: string }) => (lang === 'th' && x.th) || x.name;
-  const biomes = biomesOfBerry(data, berry).map(local).join(', ');
+  const biomes = biomesOfBerry(data, berry).map((x) => x.name).join(', ');
   const route = routes.get(berry.id)!;
   const crosses = crossesFor(data, routes, berry.id);
   const otherPairs = route.length ? crosses.filter((c) => ![c.a, c.b].every((x) => [route[route.length - 1].a, route[route.length - 1].b].includes(x))) : crosses;

@@ -37,7 +37,7 @@ export const JuiceMaker: React.FC<JuiceMakerProps> = ({ data, rooms, t }) => {
               type="button"
               aria-pressed={active}
               onClick={() => setStat(active && !rooms ? null : id)}
-              className={`flex min-h-12 items-center gap-2 rounded-xl border-2 px-2.5 py-1.5 text-left text-sm font-bold leading-tight cursor-pointer ${
+              className={`flex min-h-12 items-center gap-2 rounded-xl border-2 px-2.5 py-1.5 max-[359px]:gap-1 max-[359px]:px-1.5 max-[359px]:text-xs text-left text-sm font-bold leading-tight cursor-pointer ${
                 active ? 'border-pink-300 bg-pink-300 text-slate-950' : 'border-slate-700 bg-slate-800/80 text-white hover:border-pink-300/70'
               }`}
             >

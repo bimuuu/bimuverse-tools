@@ -103,7 +103,7 @@ export const EvolutionStepCard: React.FC<EvolutionStepCardProps> = ({ step, text
           {biomes.map((set) => (
             <details key={set}>
               <summary className="min-h-10 py-2.5 sm:min-h-7 cursor-pointer sm:py-1 font-semibold hover:text-white">{e.allBiomes(data.biomeSets[set].length)}</summary>
-              <p className="pb-1 text-slate-400">{getBiomeNames(data, set, lang).join(', ')}</p>
+              <p className="pb-1 text-slate-400">{getBiomeNames(data, set).join(', ')}</p>
             </details>
           ))}
           {groups.map((group) => {
@@ -118,7 +118,7 @@ export const EvolutionStepCard: React.FC<EvolutionStepCardProps> = ({ step, text
                       <span className="text-slate-400">
                         {' · '}
                         {describeWay({ by: 'level', ...how, needs: how.needs?.filter(([kind]) => kind !== 'biomes') }, texts)
-                          .concat(how.needs?.flatMap((n) => (n[0] === 'biomes' ? getBiomeNames(data, n[1], lang).join(', ') : [])) ?? [])
+                          .concat(how.needs?.flatMap((n) => (n[0] === 'biomes' ? getBiomeNames(data, n[1]).join(', ') : [])) ?? [])
                           .join(' · ')}
                       </span>
                     </li>
@@ -132,7 +132,7 @@ export const EvolutionStepCard: React.FC<EvolutionStepCardProps> = ({ step, text
               <summary className="min-h-10 py-2.5 sm:min-h-7 cursor-pointer sm:py-1 font-semibold hover:text-white">{e.wildTitle}</summary>
               {wild.map((way) => (
                 <div key={JSON.stringify(way)} className="space-y-1.5 pb-1 text-slate-400">
-                  <p>{e.wildHint(nameOf(...step.from), nameOf(...step.to), getBiomeNames(data, way.wild!, lang).join(', '))}</p>
+                  <p>{e.wildHint(nameOf(...step.from), nameOf(...step.to), getBiomeNames(data, way.wild!).join(', '))}</p>
                   <Way way={way} texts={texts} />
                 </div>
               ))}

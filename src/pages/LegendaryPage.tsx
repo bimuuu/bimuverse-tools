@@ -147,7 +147,7 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
       ) : (
         <>
           <div className="my-4 flex min-h-7 items-center justify-between gap-2 text-xs font-medium text-slate-400">
-            <span>{l.count(Math.min(visibleCount, results.length), results.length)}</span>
+            <span>{results.length > 0 && l.count(Math.min(visibleCount, results.length), results.length)}</span>
             {hasFilters && (
               <ClearButton
                 onClick={() => {
@@ -163,7 +163,7 @@ export const LegendaryPage: React.FC<LegendaryPageProps> = ({ spawns, selectedDe
           </div>
 
           {results.length === 0 ? (
-            <NoResults query={search} title={l.noResults} hint={l.noResultsHint} t={t} />
+            <NoResults query={search} title={l.noResults} hint={l.noResultsHint} />
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {results.slice(0, visibleCount).map((entry) => {

@@ -72,7 +72,7 @@ export const TrainingSpots: React.FC<TrainingSpotsProps> = ({ data, pokemon, sta
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {(all ? spots : spots.slice(0, SHOWN)).map((spot) => {
             const givers = spot.foes.filter((f) => f.ev);
-            const names = biomeNames(spawns, spot, lang);
+            const names = biomeNames(spawns, spot);
             const area = (biomeAreas as Record<string, PlaceArea>)[spawns.biomes[spot.biomes[0]].id.split(':')[1]];
             return (
               <AreaCard
@@ -80,7 +80,7 @@ export const TrainingSpots: React.FC<TrainingSpotsProps> = ({ data, pokemon, sta
                 look={AREA_LOOKS[area]}
                 icon={AREA_ICONS[area][0]}
                 title={names[0]}
-                subtitle={[names.length > 1 && x.moreBiomes(names.length - 1), describe(spawns, spot, t)].filter(Boolean).join(' · ')}
+                subtitle={[lang === 'th' && spawns.biomes[spot.biomes[0]].th, names.length > 1 && x.moreBiomes(names.length - 1), describe(spawns, spot, t)].filter(Boolean).join(' · ')}
                 corner={
                   <span className="block rounded-xl bg-slate-950/70 px-2.5 py-1.5 text-center">
                     <span className="block text-xl font-extrabold leading-none tabular-nums text-white">{percent(spot.share)}</span>
@@ -104,7 +104,7 @@ export const TrainingSpots: React.FC<TrainingSpotsProps> = ({ data, pokemon, sta
 
       {open && spawns && <BackToClose onClose={() => setOpen(null)} />}
       {open && spawns && (
-        <Modal label={biomeNames(spawns, open, lang)[0]} closeLabel={t.closeModal} onClose={() => setOpen(null)}>
+        <Modal label={biomeNames(spawns, open)[0]} closeLabel={t.closeModal} onClose={() => setOpen(null)}>
           <SpotDetails spot={open} spawns={spawns} byDex={byDex} stat={stat} onJumpToPokemon={onJumpToPokemon} lang={lang} t={t} />
         </Modal>
       )}
@@ -112,11 +112,8 @@ export const TrainingSpots: React.FC<TrainingSpotsProps> = ({ data, pokemon, sta
   );
 };
 
-const biomeNames = (spawns: SpawnFoodData, spot: TrainingSpot, lang: Language) =>
-  spot.biomes.map((i) => {
-    const { name, th } = spawns.biomes[i];
-    return (lang === 'th' && th) || name;
-  });
+const biomeNames = (spawns: SpawnFoodData, spot: TrainingSpot) =>
+  spot.biomes.map((i) => spawns.biomes[i].name);
 
 function describe(spawns: SpawnFoodData, { biomes, place, anyTime }: TrainingSpot, t: Translations): string {
   const { dim } = spawns.biomes[biomes[0]];
@@ -133,7 +130,7 @@ const SpotDetails: React.FC<{
   t: Translations;
 }> = ({ spot, spawns, byDex, stat, onJumpToPokemon, lang, t }) => {
   const x = t.training;
-  const names = biomeNames(spawns, spot, lang);
+  const names = biomeNames(spawns, spot);
   const seen = spot.foes.filter((f) => f.chance >= MIN_CHANCE);
   const list = (foes: TrainingFoe[]) => (
     <ul className="grid gap-2 sm:grid-cols-2">
@@ -164,7 +161,7 @@ const SpotDetails: React.FC<{
     <div className="flex flex-col gap-4 text-sm">
       <div className="pr-12">
         <h2 className="text-xl font-extrabold text-white">{names[0]}</h2>
-        <p className="mt-0.5 text-slate-400">{describe(spawns, spot, t)}</p>
+        <p className="mt-0.5 text-slate-400">{[lang === 'th' && spawns.biomes[spot.biomes[0]].th, describe(spawns, spot, t)].filter(Boolean).join(' · ')}</p>
       </div>
       {names.length > 1 && (
         <p className="flex items-start gap-2 rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-2 text-slate-300">

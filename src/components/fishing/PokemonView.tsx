@@ -53,7 +53,7 @@ export const PokemonView: React.FC<PokemonViewProps> = (props) => {
           </div>
           {selection.dexId && (
             <ClearButton onClick={() => onChange({ view: 'pokemon', lure: selection.lure, luck: selection.luck })} className="shrink-0">
-              {x.clear}
+              {t.clearChoice}
             </ClearButton>
           )}
         </div>
@@ -117,7 +117,7 @@ const Answer: React.FC<PokemonViewProps & { pokemon: SpawnEntry; target: SpawnTa
   const withLure = LEVELS.map((n) => seconds(getChanceWith(spawns, target, spot.place, { lure: n, luck }), n));
   const withLuck = LEVELS.map((n) => seconds(getChanceWith(spawns, target, spot.place, { lure, luck: n })));
   const show = (s: number) => (Number.isFinite(s) ? `~${x.duration(s)}` : x.never);
-  const biomeName = (i: number) => (lang === 'th' && spawns.biomes[i].th) || spawns.biomes[i].name;
+  const biomeName = (i: number) => spawns.biomes[i].name;
   const nameOf = (s: FishSpot) => (s.biomes.length > 8 ? (s.place.sky ? x.manyBiomes(s.biomes.length) : x.anyCave) : biomeName(s.biomes[0]));
   // What is said elsewhere on the page is left out here.
   const describe = (s: FishSpot) => describeSpot(spawns, { ...s, place: { ...s.place, lure: 0 } }, lang, t).slice(1);
@@ -134,6 +134,7 @@ const Answer: React.FC<PokemonViewProps & { pokemon: SpawnEntry; target: SpawnTa
                 <MapPin className="mt-0.5 h-6 w-6 shrink-0 text-sky-300" />
                 {nameOf(spot)}
               </p>
+              {lang === 'th' && nameOf(spot) === biomeName(spot.biomes[0]) && spawns.biomes[spot.biomes[0]].th && <p className="text-sm text-slate-300">{spawns.biomes[spot.biomes[0]].th}</p>}
               {spot.biomes.length > 1 && (
                 <details className="mt-1 text-sm text-slate-200">
                   <summary className="inline-flex min-h-10 cursor-pointer items-center text-sky-200 hover:text-sky-100 sm:min-h-0">{x.sameIn(spot.biomes.length)}</summary>

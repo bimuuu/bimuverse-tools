@@ -41,7 +41,7 @@ export const TrainerTiles: React.FC<TrainerTilesProps> = ({ trainers, selectedId
             >
               <TrainerEmblem spot={trainer} className="h-10 w-10" />
               <span className="w-full break-words text-xs font-extrabold leading-tight text-white">{trainer.name}</span>
-              <span className="text-[11px] font-semibold leading-none text-slate-100">Lv. {getTopLevel(trainer)}</span>
+              <span className="text-xs font-semibold leading-none text-slate-100">Lv. {getTopLevel(trainer)}</span>
             </button>
           </li>
         );

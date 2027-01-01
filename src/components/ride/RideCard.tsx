@@ -42,7 +42,7 @@ export const RideCard: React.FC<RideCardProps> = ({ row: { entry, riding, form, 
                 {riding.seats}
               </span>
             )}
-            <RarityBadge rarity={entry.rarity} className="max-[359px]:*:px-1! max-[359px]:*:text-[10px]!" t={t} />
+            <RarityBadge rarity={entry.rarity} className="max-[359px]:*:px-1! max-[359px]:*:text-xs!" t={t} />
           </span>
           <BigSprite src={sprite} className="card-picture relative h-24 w-24 sm:h-28 sm:w-28" />
           <span className="relative mt-3 block w-full break-words text-base font-extrabold leading-tight text-white">{entry.name}</span>

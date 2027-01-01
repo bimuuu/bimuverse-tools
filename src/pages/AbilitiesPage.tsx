@@ -94,7 +94,7 @@ export const AbilitiesPage: React.FC<AbilitiesPageProps> = ({ spawns, selectedId
         <>
           <div className="mb-3 mt-4 flex min-h-10 items-center justify-between gap-2">
             <p role="status" className="text-sm text-slate-300">
-              {x.count(list.length)}
+              {list.length > 0 && x.count(list.length)}
               {!query && <span className="text-slate-400"> · {t.held.order}</span>}
             </p>
             {(query || goal) && (
@@ -104,11 +104,11 @@ export const AbilitiesPage: React.FC<AbilitiesPageProps> = ({ spawns, selectedId
                   clearGoal();
                 }}
               >
-                {t.movesPage.clear}
+                {t.resetFilters}
               </ClearButton>
             )}
           </div>
-          {list.length === 0 && <NoResults query={text} title={x.none} t={t} />}
+          {list.length === 0 && <NoResults query={text} title={x.none} />}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {list.slice(0, visible).map(({ id, ability, info }) => (
               <AbilityCard key={id} id={id} ability={ability} info={info} goal={goal} withThai={hasThai(text)} onClick={() => onSelect(id)} lang={lang} t={t} />

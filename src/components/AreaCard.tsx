@@ -36,7 +36,7 @@ export const AreaCard: React.FC<AreaCardProps> = ({ look, icon: Icon, picture, t
         <span className="relative min-w-0 flex-1">
           <span className="block break-words text-lg font-extrabold leading-tight text-white">{title}</span>
           {subtitle && <span className="mt-0.5 block text-xs font-medium text-slate-100">{subtitle}</span>}
-          {badge && <span className="mt-1 inline-block rounded-md bg-amber-300 px-1.5 py-0.5 text-[11px] font-bold text-slate-950">{badge}</span>}
+          {badge && <span className="mt-1 inline-block rounded-md bg-amber-300 px-1.5 py-0.5 text-xs font-bold text-slate-950">{badge}</span>}
         </span>
         {star ? <span aria-hidden className="w-8 shrink-0" /> : corner && <span className="relative shrink-0">{corner}</span>}
       </span>

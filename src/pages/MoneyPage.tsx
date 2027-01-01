@@ -90,7 +90,7 @@ const Content: React.FC<MoneyPageProps & { data: MoneyData }> = ({ data, trainer
               type="button"
               aria-pressed={active}
               onClick={() => onChange({ ...selection, view: id })}
-              className={`flex min-h-14 items-center gap-2.5 rounded-2xl border-2 px-3 py-2.5 text-left transition-colors cursor-pointer sm:gap-3 sm:px-4 sm:py-3.5 ${
+              className={`flex min-h-14 items-center gap-2.5 rounded-2xl border-2 px-3 py-2.5 max-[359px]:gap-1.5 max-[359px]:px-2 text-left transition-colors cursor-pointer sm:gap-3 sm:px-4 sm:py-3.5 ${
                 active ? 'border-emerald-400 bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20' : 'border-slate-600 bg-slate-800/80 text-white hover:border-emerald-400 hover:bg-slate-800'
               }`}
             >

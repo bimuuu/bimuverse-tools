@@ -111,7 +111,7 @@ export const BreedingPage: React.FC<BreedingPageProps> = ({ spawns, selection, o
           <PokemonPicker spawns={spawns} label={b.pick} selected={pokemon} onSelect={select} t={t} />
         </div>
         {pokemon && (
-          <ClearButton onClick={() => onChange({})} className="shrink-0">{b.clear}</ClearButton>
+          <ClearButton onClick={() => onChange({})} className="shrink-0">{t.clearChoice}</ClearButton>
         )}
       </Panel>
 

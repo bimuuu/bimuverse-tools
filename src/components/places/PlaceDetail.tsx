@@ -152,7 +152,7 @@ export const PlaceDetail: React.FC<PlaceDetailProps> = ({ id, startKind, lookedF
                 : (allBiomes ? biomes : biomes.slice(0, BIOMES)).map((b) =>
                     b.id ? (
                       <button key={b.id} type="button" onClick={() => openBiome(b.id!)} className={CHIP}>
-                        {local(b)}
+                        {b.en}
                       </button>
                     ) : (
                       <span key={b.en}>{local(b)}</span>
@@ -196,7 +196,7 @@ export const PlaceDetail: React.FC<PlaceDetailProps> = ({ id, startKind, lookedF
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {kind.maps.map((p) => (p === id ? <span key={p} className="px-1 py-2 text-xs font-semibold text-slate-200">{x.sameKind}</span> : (
                     <button key={p} type="button" onClick={() => openPlace(p)} className={CHIP}>
-                      {local(data.places[p])}
+                      {data.places[p].en}
                     </button>
                   )))}
                 </div>
@@ -258,7 +258,7 @@ export const PlaceDetail: React.FC<PlaceDetailProps> = ({ id, startKind, lookedF
                       <span className="block text-sm font-semibold leading-tight text-white">{pokemon.name}</span>
                       <span className="block text-xs text-slate-400">{t.rarityLabel(rarity)}</span>
                     </span>
-                    {only && <span className="shrink-0 rounded-md bg-teal-300 px-1.5 py-0.5 text-[11px] font-bold text-slate-950">{x.only}</span>}
+                    {only && <span className="shrink-0 rounded-md bg-teal-300 px-1.5 py-0.5 text-xs font-bold text-slate-950">{x.only}</span>}
                   </button>
                 </li>
               );

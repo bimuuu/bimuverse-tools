@@ -57,12 +57,12 @@ export const SearchHints: React.FC<SearchHintsProps> = ({ tab, query, onQuery, f
 
   const labels = getPageLabels(t);
   if (!hits.length) {
-    if (found || !index) return null;
+    if (found) return null;
     return (
       <div role="status" className={BOX}>
         <p className={TITLE}>
           <SpellCheck2 className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" />
-          {h.nowhere(text)}
+          {index ? h.nowhere(text) : h.notHere(text)}
         </p>
         <button type="button" onClick={() => openEntry({ kind: 'faq', id: 'names' }, 'help')} className={`${BUTTON} mt-2 w-full text-sm font-bold text-white sm:w-auto`}>
           {h.howToFind}
@@ -100,9 +100,10 @@ export const SearchHints: React.FC<SearchHintsProps> = ({ tab, query, onQuery, f
   );
 };
 
-/** In place of the cards. A search that finds nothing is explained by the hints above. */
-export const NoResults: React.FC<{ query: string; title: string; hint?: string; t: Translations; children?: React.ReactNode }> = ({ query, title, hint, t, children }) => (
-  <EmptyBox title={query.trim() ? t.hints.notHere(query.trim()) : title} hint={hint}>
-    {children}
-  </EmptyBox>
-);
+/** In place of the cards. A search that finds nothing is explained by the hints above, so nothing is said twice. */
+export const NoResults: React.FC<{ query: string; title: string; hint?: string; children?: React.ReactNode }> = ({ query, title, hint, children }) =>
+  query.trim() ? null : (
+    <EmptyBox title={title} hint={hint}>
+      {children}
+    </EmptyBox>
+  );

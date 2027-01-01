@@ -72,7 +72,7 @@ export const TypeMatrix: React.FC<{ onClose: () => void; t: Translations }> = ({
               setDef(null);
             }}
           >
-            {t.typeChart.clear}
+            {t.clearChoice}
           </ClearButton>
         )}
       </div>

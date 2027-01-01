@@ -72,7 +72,7 @@ export const ShinyPage: React.FC<ShinyPageProps> = ({ spawns, evolutionData, sel
           <PokemonPicker spawns={spawns} label={s.pick} selected={pokemon} onSelect={choose} t={t} />
         </div>
         {pokemon && (
-          <ClearButton onClick={() => choose(null)} className="shrink-0">{s.clear}</ClearButton>
+          <ClearButton onClick={() => choose(null)} className="shrink-0">{t.clearChoice}</ClearButton>
         )}
       </Panel>
 

@@ -87,7 +87,7 @@ export const PlanCard: React.FC<PlanCardProps> = ({ name, team, trainer, level, 
         {team.slice(0, TEAM_SIZE).map((mon, i) => (
           <li key={i} className={`flex flex-col items-center rounded-xl border bg-slate-950/60 bg-gradient-to-b px-0.5 pb-1.5 pt-1 text-center ${TYPE_LOOKS[mon.type ?? 'normal'].frame} ${TYPE_LOOKS[mon.type ?? 'normal'].band}`}>
             <BigSprite src={mon.sprite} className="h-14 w-14" />
-            <span className="mt-0.5 text-[11px] font-bold leading-tight text-white [overflow-wrap:anywhere]">{mon.name}</span>
+            <span className="mt-0.5 text-xs font-bold leading-tight text-white [overflow-wrap:anywhere]">{mon.name}</span>
           </li>
         ))}
       </ul>

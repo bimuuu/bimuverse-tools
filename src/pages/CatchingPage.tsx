@@ -59,7 +59,7 @@ export const CatchingPage: React.FC<CatchingPageProps> = (props) => {
           <PokemonPicker spawns={spawns} label={c.pick} selected={pokemon} onSelect={select} t={t} />
         </div>
         {pokemon && (
-          <ClearButton onClick={() => onChange({})} className="shrink-0">{c.clear}</ClearButton>
+          <ClearButton onClick={() => onChange({})} className="shrink-0">{t.clearChoice}</ClearButton>
         )}
       </Panel>
 

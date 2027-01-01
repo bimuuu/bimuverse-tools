@@ -145,7 +145,7 @@ export const HeldItemsPage: React.FC<HeldItemsPageProps> = ({ spawns, selectedId
         <>
           <div className="mb-3 mt-4 flex min-h-10 items-center justify-between gap-2">
             <p role="status" className="text-sm text-slate-300">
-              {x.count(list.length)}
+              {list.length > 0 && x.count(list.length)}
               {!query && <span className="text-slate-400"> · {x.order}</span>}
             </p>
             {(query || goal) && (
@@ -157,11 +157,11 @@ export const HeldItemsPage: React.FC<HeldItemsPageProps> = ({ spawns, selectedId
                   })
                 }
               >
-                {t.movesPage.clear}
+                {t.resetFilters}
               </ClearButton>
             )}
           </div>
-          {list.length === 0 && <NoResults query={text} title={x.none} t={t} />}
+          {list.length === 0 && <NoResults query={text} title={x.none} />}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {list.slice(0, visible).map(({ card, at }) => {
               const id = card.items[at];
