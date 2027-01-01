@@ -1,5 +1,5 @@
 import React, { useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { CheckCheck, Map as MapIcon } from 'lucide-react';
+import { BookOpen, CheckCheck, CheckSquare, Map as MapIcon } from 'lucide-react';
 import type { Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { useByDex } from '../utils/byDex';
@@ -43,6 +43,8 @@ interface DexPageProps {
 
 const SHOWS = ['missing', 'evolve', 'caught'] as const;
 const SORTS = ['easy'] as const;
+/** What a tap on a Pokémon does, other than ticking it. */
+const TAPS = ['look'] as const;
 const PAGE_SIZE = 72;
 const RARITIES = ['Common', 'Uncommon', 'Rare', 'Ultra-Rare'];
 /** Those after the last rarity are legendary. */
@@ -65,6 +67,7 @@ export const DexPage: React.FC<DexPageProps> = ({ spawns, detailDexId, onDetailC
   const [gen, setGen] = useFilter('dex', 'gen', GENERATIONS);
   const [types, setTypes] = useTypePair('dex');
   const [sort, setSort] = useFilter('dex', 'sort', SORTS);
+  const [tap, setTap] = useFilter('dex', 'tap', TAPS);
   const [visible, setVisible] = useShownCount('dex', PAGE_SIZE, [search, show, gen, types, sort]);
   const [ticked, setTicked] = useState<{ ids: number[]; on: boolean; text: string; /** Whose line to offer. */ of?: number } | null>(null);
 
@@ -102,11 +105,12 @@ export const DexPage: React.FC<DexPageProps> = ({ spawns, detailDexId, onDetailC
 
   const nameOf = useCallback((dexId: number, form?: string) => `${byDex.get(dexId)?.name ?? ''}${form ? ` (${form.replace(/-/g, ' ')})` : ''}`, [byDex]);
   const toggle = useCallback(
-    (entry: SpawnEntry, on: boolean) => {
+    (entry: SpawnEntry) => {
+      const on = !has.has(entry.dexId!);
       const ids = setCaught([entry.dexId!], on);
       setTicked({ ids, on, text: on ? d.ticked(entry.name) : d.unticked(entry.name), of: on ? entry.dexId! : undefined });
     },
-    [d],
+    [d, has],
   );
   const openEntry = useCallback((entry: SpawnEntry) => (show === 'evolve' ? onOpenEvolution : onDetailChange)(entry.dexId!), [show, onOpenEvolution, onDetailChange]);
   const many = (ids: number[], on: boolean) => {
@@ -192,10 +196,30 @@ export const DexPage: React.FC<DexPageProps> = ({ spawns, detailDexId, onDetailC
         <div role="status" aria-label={t.detailsLoading} className="h-60 animate-pulse rounded-2xl bg-slate-800/60" />
       ) : list.length ? (
         <>
+          {/* Stays in sight below the top of the site, to switch anywhere in the list. */}
+          <div role="group" aria-label={d.tap} className="sticky top-[7.6rem] z-20 -mx-4 mb-3 bg-slate-950 px-4 py-2 sm:-mx-6 sm:px-6 lg:top-[4.6rem]">
+            <div className="grid max-w-md grid-cols-2 gap-1 rounded-xl border border-slate-600 bg-slate-900 p-1">
+              {(['', ...TAPS] as const).map((id) => {
+                const Icon = id ? BookOpen : CheckSquare;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={tap === id}
+                    onClick={() => setTap(id)}
+                    className={`flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-lg px-2 text-sm font-bold leading-tight cursor-pointer ${tap === id ? 'bg-rose-300 text-slate-950' : 'text-white hover:bg-slate-800'}`}
+                  >
+                    <Icon aria-hidden className="h-4.5 w-4.5 shrink-0" />
+                    {id ? d.tapLook : d.tapTick}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
           <ul className="grid auto-rows-fr grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 md:grid-cols-6 lg:grid-cols-8">
             {list.slice(0, visible).map((entry) => {
               const from = show === 'evolve' ? listedReady.get(entry.dexId!)?.from : undefined;
-              return <DexTile key={entry.id} entry={entry} note={from && d.from(nameOf(...from))} openLabel={from ? t.evolution.open : t.detailOpen} onOpen={openEntry} onToggle={toggle} t={t} />;
+              return <DexTile key={entry.id} entry={entry} caught={has.has(entry.dexId!)} note={from && d.from(nameOf(...from))} opens={tap ? (from ? t.evolution.open : t.detailOpen) : undefined} onTap={tap ? openEntry : toggle} t={t} />;
             })}
           </ul>
           <MoreButton left={list.length - visible} onClick={() => setVisible((n) => n + PAGE_SIZE)} accent="rose" className="mt-6" t={t} />

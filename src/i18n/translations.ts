@@ -1392,6 +1392,11 @@ export interface Translations {
     views: Record<"all" | "missing" | "evolve" | "caught", string>;
     sort: string;
     sorts: Record<"number" | "easy", string>;
+    /** What a tap on a Pokémon does. */
+    tap: string;
+    tapTick: string;
+    tapLook: string;
+    look: string;
     caught: string;
     from: (name: string) => string;
     ticked: (name: string) => string;
