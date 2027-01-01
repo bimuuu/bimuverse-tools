@@ -1,5 +1,5 @@
 import { beforeEach, expect, test } from 'vitest';
-import { getAddress, readAddress } from '../src/utils/address';
+import { getAddress, guessPage, isUnknownAddress, readAddress } from '../src/utils/address';
 import { readLanguage, saveLanguage } from '../src/utils/language';
 import { getPagePath, TABS } from '../src/utils/pages';
 import { BASE, Browser } from './browser';
@@ -35,6 +35,30 @@ test('every page has an address of its own in each language, and it leads back',
 
 test('no page is in the way of the files of the site', () => {
   expect(TABS.map((tab) => getPagePath(tab, 'en'))).not.toEqual(expect.arrayContaining([expect.stringMatching(/^(th|data|icons|assets)\//)]));
+});
+
+const isUnknown = (address: string) => isUnknownAddress(new URL(BASE + address, 'https://example.test'));
+
+test('every real address is known', () => {
+  for (const lang of ['en', 'th'] as const) for (const tab of TABS) expect(isUnknown(getPagePath(tab, lang))).toBe(false);
+  for (const address of ['index.html', 'fishing', 'th', '?tab=fishing', '?tab=nothing', 'th/fishing/index.html']) expect(isUnknown(address)).toBe(false);
+});
+
+test.each([
+  ['fishin/', 'fishing'],
+  ['Fishing/', 'fishing'],
+  ['th/trainer/', 'trainers'],
+  ['typechart', 'type-chart'],
+  ['fishing/129/', 'fishing'],
+  ['nothing-like-it/', null],
+  ['en/', null],
+])('a wrong address is noticed, and the page meant is guessed: %s', (address, page) => {
+  expect(isUnknown(address)).toBe(true);
+  expect(guessPage(BASE + address)).toBe(page);
+});
+
+test('a wrong address that names its page after the "?" still opens', () => {
+  expect(isUnknown('old/?tab=builds&team=445')).toBe(false);
 });
 
 test('a link decides the language for new visitors only', () => {

@@ -2281,6 +2281,13 @@ export const en: Translations = {
   feedbackLabel: "Report Issue / Feedback",
   feedbackShort: "Feedback",
   footer: { tagline: "Helps you find, raise and battle in COBBLEVERSE", links: "More on this site" },
+  notFound: {
+    title: "Page not found",
+    hint: "The link may be mistyped, or part of it is missing",
+    guess: "Did you mean",
+    home: "Find a Pokémon",
+    help: "Help and common questions",
+  },
   aboutLabel: "Data sources",
   notesTitle: "Good to know",
 

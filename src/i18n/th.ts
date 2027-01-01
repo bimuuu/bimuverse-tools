@@ -2319,6 +2319,13 @@ export const th: Translations = {
   feedbackLabel: "แจ้งปัญหา / เสนอแนะ",
   feedbackShort: "แจ้งปัญหา",
   footer: { tagline: "ตัวช่วยหา เลี้ยง และสู้ใน COBBLEVERSE", links: "อื่นๆ ในเว็บ" },
+  notFound: {
+    title: "ไม่พบหน้านี้",
+    hint: "ลิงก์อาจพิมพ์ผิด หรือคัดลอกมาไม่ครบ",
+    guess: "กำลังหาหน้านี้อยู่ไหม",
+    home: "ค้นหาโปเกม่อน",
+    help: "ถาม-ตอบ",
+  },
   aboutLabel: "ที่มาข้อมูล",
   notesTitle: "ควรรู้",
 

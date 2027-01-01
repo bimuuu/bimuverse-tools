@@ -41,6 +41,10 @@ export function getPageHtml(home: string, tab: PageTab, lang: Language, t: Trans
   }, home);
 }
 
+/** GitHub Pages shows this file for every address that has none. main.tsx finds that out by itself; this is for chats and search engines. */
+export const getNotFoundHtml = (home: string): string =>
+  home.replace(/(<title>)[^<]*/, '$1Page not found · Bimuverse Tools').replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex" />');
+
 /** Without My page, which is empty for everyone else. Each address also names the same page in the other language. */
 export function getSitemap(): string {
   const entry = (tab: PageTab, lang: Language) => {

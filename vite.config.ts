@@ -6,7 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { en } from "./src/i18n/en";
 import { th } from "./src/i18n/th";
 import { getPagePath, TABS } from "./src/utils/pages";
-import { getPageHtml, getSitemap } from "./src/utils/seo";
+import { getNotFoundHtml, getPageHtml, getSitemap } from "./src/utils/seo";
 
 const TERM_NAMES = "virtual:battle-term-names";
 
@@ -72,6 +72,7 @@ function pageFiles(): Plugin {
             const path = getPagePath(tab, lang);
             if (path) this.emitFile({ type: "asset", fileName: `${path}index.html`, source: getPageHtml(String(home.source), tab, lang, t) });
           }
+        this.emitFile({ type: "asset", fileName: "404.html", source: getNotFoundHtml(String(home.source)) });
         this.emitFile({ type: "asset", fileName: "sitemap.xml", source: getSitemap() });
       },
     },

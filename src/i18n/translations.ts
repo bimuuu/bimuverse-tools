@@ -1685,6 +1685,8 @@ export interface Translations {
   /** Where there is little room. */
   feedbackShort: string;
   footer: { tagline: string; /** For screen readers. */ links: string };
+  /** For an address that the site does not have. */
+  notFound: { title: string; hint: string; guess: string; home: string; help: string };
   aboutLabel: string;
   notesTitle: string;
 

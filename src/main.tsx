@@ -2,6 +2,8 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { isUnknownAddress } from './utils/address';
 import { openBackupLink } from './utils/backup';
 import { readLanguage } from './utils/language';
 import { expandLink } from './utils/shareLink';
@@ -11,13 +13,15 @@ import { loadTexts } from './utils/texts';
 const full = expandLink(window.location);
 if (full) window.history.replaceState(window.history.state, '', window.location.pathname + full);
 openBackupLink();
+// Decided once: the site itself only makes addresses that exist.
+const unknown = isUnknownAddress(window.location);
 
 const root = createRoot(document.getElementById('root')!);
 loadTexts(readLanguage()).then(
   (texts) =>
     root.render(
       <StrictMode>
-        <App firstTexts={texts} />
+        {unknown ? <NotFoundPage {...texts} /> : <App firstTexts={texts} />}
       </StrictMode>
     ),
   // There are no texts to show this with.
