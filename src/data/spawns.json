@@ -313,13 +313,11 @@
       "Cherry Grove"
     ],
     "spawnRaw": "Oak Forest, Birch Forest, Dark Oak Forest, Plains, Cherry Grove",
-    "condition": "Day",
+    "condition": "",
     "forms": "Valencian form: All Jungle biomes",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 45,
       "atk": 30,
@@ -346,13 +344,11 @@
       "Cherry Grove"
     ],
     "spawnRaw": "Oak Forest, Birch Forest, Dark Oak Forest, Plains, Cherry Grove",
-    "condition": "Day",
+    "condition": "",
     "forms": "Valencian form: All Jungle biomes",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/11.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/11.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 50,
       "atk": 20,
@@ -415,13 +411,11 @@
       "All Forest biomes except Grove"
     ],
     "spawnRaw": "Oak Forest, Birch Forest, Dark Oak Forest Jungle, Cherry Grove",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/13.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/13.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 40,
       "atk": 35,
@@ -447,13 +441,11 @@
       "All Forest biomes except Grove"
     ],
     "spawnRaw": "Oak Forest, Birch Forest, Dark Oak Forest Jungle, Cherry Grove",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/14.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/14.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 45,
       "atk": 25,
@@ -741,13 +733,11 @@
       "All Savanna biomes"
     ],
     "spawnRaw": "Desert, Savanna, Deep Dark",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/23.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/23.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 35,
       "atk": 60,
@@ -803,13 +793,11 @@
       "Beach"
     ],
     "spawnRaw": "All Forest biomes except Dark Forest",
-    "condition": "During a storm",
+    "condition": "More common: Storm",
     "forms": "Alolan form spawns in Beach , Cosplay Belle: Sunflower Plains;, Cosplay Libre: Savanna;, Cosplay Phd: Jungle;, Cosplay Pop Star: Cherry Grove;, Cosplay Rock Star: Badlands",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 35,
       "atk": 55,
@@ -833,13 +821,11 @@
       "All Forest biomes except Dark Forest, Pale Garden"
     ],
     "spawnRaw": "Forest biomes",
-    "condition": "During a storm",
+    "condition": "More common: Storm",
     "forms": "Alolan form spawns in Jungle, Desert, Savanna",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/26.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/26.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 60,
       "atk": 90,
@@ -1215,13 +1201,11 @@
       "Cherry Grove"
     ],
     "spawnRaw": "Plains, Cherry Grove, Flower Forest, Sunflower Plains",
-    "condition": "Night",
+    "condition": "More common: Night",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/39.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/39.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 115,
       "atk": 45,
@@ -1248,13 +1232,11 @@
       "Cherry Grove"
     ],
     "spawnRaw": "Plains, Cherry Grove, Flower Forest, Meadow, Sunflower Plains",
-    "condition": "Night",
+    "condition": "More common: Night",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/40.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/40.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 140,
       "atk": 70,
@@ -1581,13 +1563,12 @@
       "All Overworld biomes except Deep Dark"
     ],
     "spawnRaw": "Overworld biomes except Deep Dark",
-    "condition": "Min Y=0, Weather Clear",
+    "condition": "Min Y=0",
     "forms": "Alolan form spawns in Overworld biomes, Max Y=0",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/50.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/50.png",
     "conditions": [
-      "Height / Cave",
-      "Weather Clear"
+      "Height / Cave"
     ],
     "baseStats": {
       "hp": 10,
@@ -1612,13 +1593,12 @@
       "All Overworld biomes except Deep Dark"
     ],
     "spawnRaw": "Overworld biomes except Deep Dark",
-    "condition": "Min Y=0, Weather Clear",
+    "condition": "Min Y=0",
     "forms": "Alolan form spawns in Overworld biomes, Max Y=0",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/51.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/51.png",
     "conditions": [
-      "Height / Cave",
-      "Weather Clear"
+      "Height / Cave"
     ],
     "baseStats": {
       "hp": 35,
@@ -1778,13 +1758,11 @@
       "All Hills biomes"
     ],
     "spawnRaw": "Windswept Hills, Windswept gravelly Hills, Meadow, Stony Peaks, Jungle, Sparse Jungle",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/56.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/56.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 40,
       "atk": 80,
@@ -1809,13 +1787,11 @@
       "All Hills biomes"
     ],
     "spawnRaw": "Windswept Hills, Windswept gravelly Hills, Meadow, Stony Peaks, Jungle, Sparse Jungle",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/57.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/57.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 65,
       "atk": 105,
@@ -2116,13 +2092,11 @@
       "All Hills biomes"
     ],
     "spawnRaw": "All Hills biomes",
-    "condition": "Night",
+    "condition": "More common: Day",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/66.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/66.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 70,
       "atk": 80,
@@ -2146,13 +2120,11 @@
       "All Hills biomes"
     ],
     "spawnRaw": "All Hills biomes",
-    "condition": "Night",
+    "condition": "More common: Day",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/67.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/67.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 80,
       "atk": 100,
@@ -2176,13 +2148,11 @@
       "All Hills biomes"
     ],
     "spawnRaw": "All Hills biomes",
-    "condition": "Night",
+    "condition": "More common: Day",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/68.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/68.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 90,
       "atk": 130,
@@ -2207,13 +2177,11 @@
       "All Jungle biomes"
     ],
     "spawnRaw": "Jungle",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/69.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/69.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 50,
       "atk": 75,
@@ -2238,13 +2206,11 @@
       "All Jungle biomes"
     ],
     "spawnRaw": "Jungle",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/70.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/70.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 65,
       "atk": 90,
@@ -2269,13 +2235,11 @@
       "All Jungle biomes"
     ],
     "spawnRaw": "Jungle",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/71.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/71.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 80,
       "atk": 105,
@@ -2454,12 +2418,11 @@
       "All Savanna biomes"
     ],
     "spawnRaw": "All Plains biomes, All Savanna biomes, Nether Wastes",
-    "condition": "Night, Weather clear",
+    "condition": "Weather clear, More common: Day",
     "forms": "Galarian form spawns in Flower Forest, Meadow, Sunflower Plains, Cherry Grove, Dark Forest",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/77.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/77.png",
     "conditions": [
-      "Night",
       "Weather Clear"
     ],
     "baseStats": {
@@ -2579,13 +2542,11 @@
       "All Overworld biomes except Deep Dark"
     ],
     "spawnRaw": "All Overworld biomes except Deep Dark",
-    "condition": "Near lightining rod, during a storm",
+    "condition": "near: Lightning Rod, More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/81.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/81.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 25,
       "atk": 35,
@@ -2610,13 +2571,11 @@
       "All Overworld biomes except Deep Dark"
     ],
     "spawnRaw": "All Overworld biomes except Deep Dark",
-    "condition": "Near lightining rod, during a storm",
+    "condition": "near: Lightning Rod, More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/82.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/82.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 50,
       "atk": 60,
@@ -2672,13 +2631,11 @@
       "Meadow"
     ],
     "spawnRaw": "Savanna",
-    "condition": "Day",
+    "condition": "More common: Day",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/84.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/84.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 35,
       "atk": 85,
@@ -2705,13 +2662,11 @@
       "Meadow"
     ],
     "spawnRaw": "Savanna",
-    "condition": "Day",
+    "condition": "More common: Day",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/85.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/85.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 60,
       "atk": 110,
@@ -3200,7 +3155,7 @@
     ],
     "spawnRaw": "All Overworld biomes",
     "condition": "Storm",
-    "forms": "Hisuian form spawns during the storm in the same biomes ear apricorns",
+    "forms": "Hisuian: in: same, near: Apricorns, More common: Storm",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/100.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/100.png",
     "conditions": [
@@ -3230,7 +3185,7 @@
     ],
     "spawnRaw": "All Overworld biomes",
     "condition": "Storm",
-    "forms": "Hisuian form spawns during the storm in the same biomes near apricorns",
+    "forms": "Hisuian: in: same, near: Apricorns, More common: Storm",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/101.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/101.png",
     "conditions": [
@@ -3467,13 +3422,11 @@
       "All Overworld biomes"
     ],
     "spawnRaw": "All Overworld biomes, Soul Sand Valley",
-    "condition": "Night",
+    "condition": "More common: Night",
     "forms": "Galarian Region bias spawns in Dark Forest during the night",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/109.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/109.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 40,
       "atk": 65,
@@ -3498,13 +3451,11 @@
       "All Overworld biomes"
     ],
     "spawnRaw": "All Overworld biomes",
-    "condition": "Night",
+    "condition": "More common: Night",
     "forms": "Galarian form spawns in Dark Forest during the night",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/110.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/110.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 65,
       "atk": 90,
@@ -3590,12 +3541,11 @@
       "All Overworld biomes"
     ],
     "spawnRaw": "All Overworld biomes",
-    "condition": "Day, Near a Minecraft Village",
+    "condition": "at: Village, More common: Day",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/113.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/113.png",
     "conditions": [
-      "Day",
       "Structure"
     ],
     "baseStats": {
@@ -3621,13 +3571,11 @@
       "All Jungle biomes"
     ],
     "spawnRaw": "Jungle, Sparse Jungle",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/114.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/114.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 65,
       "atk": 55,
@@ -3892,12 +3840,11 @@
       "All Overworld biomes"
     ],
     "spawnRaw": "All Overworld biomes",
-    "condition": "Day, more common near a minecraft village",
+    "condition": "more: Village",
     "forms": "Galarian form spawns in Frozen River, Jagged Peaks, Snowy Beach, Snowy Plains, Snowy Slopes",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/122.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/122.png",
     "conditions": [
-      "Day",
       "Structure"
     ],
     "baseStats": {
@@ -3962,13 +3909,11 @@
       "All Snowy biomes"
     ],
     "spawnRaw": "Frozen River, Jagged Peaks, Snowy Beach, Snowy Plains, Snowy Slopes",
-    "condition": "Day",
+    "condition": "More common: Day",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/124.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/124.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 65,
       "atk": 50,
@@ -3993,14 +3938,11 @@
       "All Hills biomes"
     ],
     "spawnRaw": "Plains, Sunflower Plains, Meadow, Snowy Plains, Windswept Hills, Windswept Forest, Stony Peaks, Snowy Slopes",
-    "condition": "Day, during a Storm",
+    "condition": "More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/125.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/125.png",
-    "conditions": [
-      "Day",
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 65,
       "atk": 83,
@@ -4087,13 +4029,11 @@
       "Sunflower Plains"
     ],
     "spawnRaw": "Plains, Sunflower Plains",
-    "condition": "Day",
+    "condition": "More common: Day",
     "forms": "Paldean forms spawns in Meadow, Windswept Hills, Jagged Peaks near Lava or Water",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/128.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/128.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 75,
       "atk": 100,
@@ -4152,12 +4092,11 @@
       "All Swamp biomes"
     ],
     "spawnRaw": "All Ocean biomes",
-    "condition": "Day, Also by Fishing",
+    "condition": "fish",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/130.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/130.png",
     "conditions": [
-      "Day",
       "Fishing"
     ],
     "baseStats": {
@@ -4242,12 +4181,11 @@
       "All Overworld biomes except Ocean biomes, Cave biomes"
     ],
     "spawnRaw": "Plains, Forest, Birch Forest, Cherry Grove",
-    "condition": "Day, more common inside Mansion",
+    "condition": "more: Mansion",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/133.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png",
     "conditions": [
-      "Day",
       "Structure"
     ],
     "baseStats": {
@@ -4310,13 +4248,11 @@
       "All Mountain biomes"
     ],
     "spawnRaw": "Plains, Sunflower Plains, Meadow",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/135.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/135.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 65,
       "atk": 65,
@@ -4341,13 +4277,11 @@
       "Desert"
     ],
     "spawnRaw": "Badlands, Eroded Badlands, Wooded Badlands, Desert",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/136.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/136.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 65,
       "atk": 130,
@@ -4936,13 +4870,11 @@
       "All Plains biomes"
     ],
     "spawnRaw": "Plains, Forest, Birch Forest, Meadow",
-    "condition": "Day",
+    "condition": "",
     "forms": "Hisuian region bias spawns in Crimson Forest and Taiga",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/155.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/155.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 39,
       "atk": 52,
@@ -4969,13 +4901,11 @@
       "All Plains biomes"
     ],
     "spawnRaw": "Plains, Forest, Birch Forest, Meadow",
-    "condition": "Day",
+    "condition": "",
     "forms": "Hisuian region bias spawns in Crimson Forest and Taiga",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/156.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/156.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 58,
       "atk": 64,
@@ -5000,13 +4930,11 @@
       "All Plains biomes"
     ],
     "spawnRaw": "Plains, Forest, Birch Forest, Meadow",
-    "condition": "Day",
+    "condition": "",
     "forms": "Hisuian form spawns in Taiga and Crimson Forest",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/157.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/157.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 78,
       "atk": 84,
@@ -5124,13 +5052,11 @@
       "All Forest biomes"
     ],
     "spawnRaw": "Ice Spikes, Snowy Plains, All Taiga biomes, Plasins, Birch Forest, Meadow, River",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/161.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/161.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 35,
       "atk": 46,
@@ -5158,13 +5084,11 @@
       "All Forest biomes"
     ],
     "spawnRaw": "Ice Spikes, Snowy Plains, All Taiga biomes, Plasins, Birch Forest, Meadow, River",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/162.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/162.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 85,
       "atk": 76,
@@ -5493,13 +5417,11 @@
       "Beach"
     ],
     "spawnRaw": "Flower Forest, Birch Forest, Oak Forest",
-    "condition": "Day",
-    "forms": "Alolan Region bias spawns in Beach during thunderstorm",
+    "condition": "",
+    "forms": "Alolan*: in: Beach, More common: Storm",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/172.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/172.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 20,
       "atk": 40,
@@ -5619,11 +5541,14 @@
       "Cherry Grove"
     ],
     "spawnRaw": "Dark Forest, Sunflower Plains, Meadow, Flower Forest, Cherry Grove",
-    "condition": "Time-range: morning",
+    "condition": "Day, Weather clear",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/176.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/176.png",
-    "conditions": [],
+    "conditions": [
+      "Day",
+      "Weather Clear"
+    ],
     "baseStats": {
       "hp": 55,
       "atk": 40,
@@ -5715,13 +5640,11 @@
       "All Plains biomes"
     ],
     "spawnRaw": "Cherry Grove, MeadowPlains, Sunflower Plains",
-    "condition": "Storm",
+    "condition": "More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/179.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/179.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 55,
       "atk": 40,
@@ -5745,13 +5668,11 @@
       "All Plains biomes"
     ],
     "spawnRaw": "Meadow, Plains, Sunflower Plains",
-    "condition": "Storm",
+    "condition": "More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/180.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/180.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 70,
       "atk": 55,
@@ -5775,13 +5696,11 @@
       "All Plains biomes"
     ],
     "spawnRaw": "Meadow, Plains, Sunflower Plains",
-    "condition": "Storm",
+    "condition": "More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/181.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/181.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 90,
       "atk": 75,
@@ -5914,12 +5833,11 @@
       "All Forest biomes except Dark Forest, Pale Garden"
     ],
     "spawnRaw": "Birch Forest, Flower Forest, Oak Forest, Meadow",
-    "condition": "Day, Weather Clear",
+    "condition": "Weather clear",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/185.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/185.png",
     "conditions": [
-      "Day",
       "Weather Clear"
     ],
     "baseStats": {
@@ -5989,12 +5907,11 @@
       "Cherry Grove"
     ],
     "spawnRaw": "Plains, Sunflower Plains",
-    "condition": "Day, Weather clear",
+    "condition": "Weather clear, More common: Day",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/187.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/187.png",
     "conditions": [
-      "Day",
       "Weather Clear"
     ],
     "baseStats": {
@@ -6023,12 +5940,11 @@
       "Cherry Grove"
     ],
     "spawnRaw": "Plains, Sunflower Plains",
-    "condition": "Day, Weather clear",
+    "condition": "Weather clear, More common: Day",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/188.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/188.png",
     "conditions": [
-      "Day",
       "Weather Clear"
     ],
     "baseStats": {
@@ -6057,12 +5973,11 @@
       "Cherry Grove"
     ],
     "spawnRaw": "Plains, Sunflower Plains",
-    "condition": "Day, Weather clear",
+    "condition": "Weather clear, More common: Day",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/189.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/189.png",
     "conditions": [
-      "Day",
       "Weather Clear"
     ],
     "baseStats": {
@@ -6088,13 +6003,11 @@
       "All Jungle biomes"
     ],
     "spawnRaw": "Jungle, Bamboo Jungle, Sparse Jungle",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/190.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/190.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 55,
       "atk": 70,
@@ -6118,13 +6031,11 @@
       "Sunflower Plains"
     ],
     "spawnRaw": "Sunflower Plains",
-    "condition": "Day",
+    "condition": "More common: Day",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/191.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/191.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 30,
       "atk": 30,
@@ -6148,13 +6059,11 @@
       "Sunflower Plains"
     ],
     "spawnRaw": "Sunflower Plains",
-    "condition": "Day",
+    "condition": "More common: Day",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/192.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/192.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 75,
       "atk": 75,
@@ -6377,12 +6286,11 @@
       "All Beach biomes"
     ],
     "spawnRaw": "Snowy Beach, Beach (Day)",
-    "condition": "Also by fishing",
+    "condition": "fish",
     "forms": "Galarian form spawns in, Mushroom Fields",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/199.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/199.png",
     "conditions": [
-      "Day",
       "Fishing"
     ],
     "baseStats": {
@@ -6472,13 +6380,11 @@
       "Overworld Underground"
     ],
     "spawnRaw": "Plains, Sunflower Plains",
-    "condition": "Night",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/202.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/202.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 190,
       "atk": 33,
@@ -6531,13 +6437,11 @@
       "All Taiga biomes"
     ],
     "spawnRaw": "All Taiga biomes",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/204.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/204.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 50,
       "atk": 65,
@@ -6562,13 +6466,11 @@
       "All Taiga biomes"
     ],
     "spawnRaw": "All Taiga biomes",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/205.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/205.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 75,
       "atk": 90,
@@ -6872,13 +6774,11 @@
       "All Taiga biomes"
     ],
     "spawnRaw": "All Taiga biomes",
-    "condition": "Night",
+    "condition": "More common: Night",
     "forms": "Hisuian form spawns in, Meadow, Grove, Snowy Slopes, Jagged Peaks, Frozen Peaks, Stony Peaks",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/215.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/215.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 55,
       "atk": 95,
@@ -7185,13 +7085,11 @@
       "Stony Peaks"
     ],
     "spawnRaw": "Frozen Peaks, Jagged Peaks, Stony Peaks",
-    "condition": "Night",
+    "condition": "More common: Day",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/225.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/225.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 45,
       "atk": 55,
@@ -7378,13 +7276,11 @@
       "All Badlands biomes"
     ],
     "spawnRaw": "Badlands, Savanna",
-    "condition": "Day",
+    "condition": "More common: Day",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/231.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/231.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 90,
       "atk": 60,
@@ -7409,13 +7305,11 @@
       "All Badlands biomes"
     ],
     "spawnRaw": "Badlands, Savanna",
-    "condition": "Day",
+    "condition": "More common: Day",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/232.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/232.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 90,
       "atk": 120,
@@ -7538,13 +7432,11 @@
       "All Hills biomes"
     ],
     "spawnRaw": "Windswept Hills, Windswept Gravelly Hills, Meadow",
-    "condition": "Day",
+    "condition": "More common: Day",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/236.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/236.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 35,
       "atk": 35,
@@ -7598,13 +7490,11 @@
       "All Snowy biomes"
     ],
     "spawnRaw": "Frozen River, Jagged Peaks, Snowy Beach, Snowy Plains, Snowy Slopes",
-    "condition": "Day",
+    "condition": "More common: Day",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/238.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/238.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 45,
       "atk": 30,
@@ -7629,13 +7519,11 @@
       "All Hills biomes"
     ],
     "spawnRaw": "Windswept Hills, Windswept Gravelly Hills, Windswept Forest, Meadow, Plains, Sunflower Plains",
-    "condition": "Storm",
+    "condition": "More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/239.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/239.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 45,
       "atk": 63,
@@ -8199,13 +8087,12 @@
       "Mushroom Fields"
     ],
     "spawnRaw": "Swamp, Mangroove Swamp (Raining), Lush Caves",
-    "condition": "Also by fishing: Jungle",
+    "condition": "fish: Jungle, More common: Rain",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/258.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/258.png",
     "conditions": [
-      "Fishing",
-      "Rain"
+      "Fishing"
     ],
     "baseStats": {
       "hp": 50,
@@ -8237,13 +8124,12 @@
       "Mushroom Fields"
     ],
     "spawnRaw": "Swamp, Mangroove Swamp (Raining), Lush Caves",
-    "condition": "Also by fishing: Jungle",
+    "condition": "fish: Jungle, More common: Rain",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/259.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/259.png",
     "conditions": [
-      "Fishing",
-      "Rain"
+      "Fishing"
     ],
     "baseStats": {
       "hp": 70,
@@ -8275,13 +8161,12 @@
       "Mushroom Fields"
     ],
     "spawnRaw": "Swamp, Mangroove Swamp (Raining), Lush Caves",
-    "condition": "Also by fishing: Jungle",
+    "condition": "fish: Jungle, More common: Rain",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/260.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/260.png",
     "conditions": [
-      "Fishing",
-      "Rain"
+      "Fishing"
     ],
     "baseStats": {
       "hp": 100,
@@ -8552,11 +8437,13 @@
       "All Jungle biomes"
     ],
     "spawnRaw": "Oak Forest, Birch Forest, Dark Forest",
-    "condition": "",
+    "condition": "Night",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/269.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/269.png",
-    "conditions": [],
+    "conditions": [
+      "Night"
+    ],
     "baseStats": {
       "hp": 60,
       "atk": 50,
@@ -9468,13 +9355,11 @@
       "All River biomes"
     ],
     "spawnRaw": "River",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/298.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/298.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 50,
       "atk": 20,
@@ -9498,13 +9383,11 @@
       "All Overworld biomes except Deep Dark"
     ],
     "spawnRaw": "All Overworld biomes except Deep Dark",
-    "condition": "Night",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/299.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/299.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 30,
       "atk": 45,
@@ -9538,13 +9421,11 @@
       "Savanna Plateau"
     ],
     "spawnRaw": "Desert, Badlands, Savanna, Savanna Plateau, Cherry Grove",
-    "condition": "Night",
+    "condition": "More common: Night",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/300.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/300.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 50,
       "atk": 45,
@@ -9578,13 +9459,11 @@
       "Savanna Plateau"
     ],
     "spawnRaw": "Desert, Badlands, Savanna, Savanna Plateau, Cherry Grove",
-    "condition": "Night",
+    "condition": "More common: Night",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/301.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/301.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 70,
       "atk": 65,
@@ -9818,13 +9697,11 @@
       "All Savanna biomes"
     ],
     "spawnRaw": "Plains, Sunflower Plains, Savanna, Savanna Plateau, Windswept Hills",
-    "condition": "Storm",
+    "condition": "More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/309.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/309.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 40,
       "atk": 45,
@@ -9850,13 +9727,11 @@
       "All Savanna biomes"
     ],
     "spawnRaw": "Plains, Sunflower Plains, Savanna, Savanna Plateau, Windswept Hills",
-    "condition": "Storm",
+    "condition": "More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/310.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/310.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 70,
       "atk": 75,
@@ -9880,13 +9755,11 @@
       "All Plains biomes"
     ],
     "spawnRaw": "Plains, Sunflower Plains",
-    "condition": "Storm",
+    "condition": "More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/311.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/311.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 60,
       "atk": 50,
@@ -9910,13 +9783,11 @@
       "All Plains biomes"
     ],
     "spawnRaw": "Plains, Sunflower Plains",
-    "condition": "Storm",
+    "condition": "More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/312.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/312.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 60,
       "atk": 40,
@@ -10402,13 +10273,11 @@
       "Desert"
     ],
     "spawnRaw": "Desert",
-    "condition": "Rain",
+    "condition": "More common: Rain",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/328.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/328.png",
-    "conditions": [
-      "Rain"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 45,
       "atk": 100,
@@ -10557,11 +10426,13 @@
       "All Hills biomes except Grove, Snowy Slopes"
     ],
     "spawnRaw": "Windswept Hills, Windswept Forest, Snowy Slopes, Jagged Peaks, Stony Peaks",
-    "condition": "Y > 190",
+    "condition": "Weather clear, Min Y=190",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/333.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/333.png",
-    "conditions": [],
+    "conditions": [
+      "Weather Clear"
+    ],
     "baseStats": {
       "hp": 45,
       "atk": 40,
@@ -10589,11 +10460,13 @@
       "All Hills biomes except Grove, Snowy Slopes"
     ],
     "spawnRaw": "Windswept Hills, Windswept Forest, Snowy Slopes, Jagged Peaks, Stony Peaks",
-    "condition": "Y > 190",
+    "condition": "Weather clear, Min Y=190",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/334.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/334.png",
-    "conditions": [],
+    "conditions": [
+      "Weather Clear"
+    ],
     "baseStats": {
       "hp": 75,
       "atk": 70,
@@ -11314,13 +11187,11 @@
       "All Jungle biomes"
     ],
     "spawnRaw": "Jungle, Sparse Jungle, Bamboo Jungle",
-    "condition": "Day",
+    "condition": "More common: Day",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/357.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/357.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 99,
       "atk": 68,
@@ -11377,13 +11248,11 @@
       "All Mountain biomes"
     ],
     "spawnRaw": "Snowy Taiga, Grove, Meadow, Grove, Snowy Slopes, Snowy Plains, Jagged Peaks, Frozen Peaks, Stony Peaks, All Taiga biomes",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/359.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/359.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 65,
       "atk": 130,
@@ -11441,14 +11310,11 @@
       "Snowy Taiga"
     ],
     "spawnRaw": "Snowy Plains, Snowy Taiga (Night), Ice Spikes (Day)",
-    "condition": "More common near minecraft igloo (Night)",
+    "condition": "more: Igloo",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/361.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/361.png",
-    "conditions": [
-      "Day",
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 50,
       "atk": 50,
@@ -11474,15 +11340,11 @@
       "Snowy Taiga"
     ],
     "spawnRaw": "Ice Spikes, Frozen Peaks (Day, Weather Clear) Snowy Taiga (Night, MinY=0)",
-    "condition": "Frozen Peaks: Day, Weather Clear; Snowy Taiga: Night, Min Y=0",
+    "condition": "Snowy Taiga: Min Y=0",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/362.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/362.png",
-    "conditions": [
-      "Day",
-      "Night",
-      "Weather Clear"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 80,
       "atk": 80,
@@ -11766,10 +11628,7 @@
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/371.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/371.png",
-    "conditions": [
-      "Day",
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 45,
       "atk": 75,
@@ -12345,12 +12204,11 @@
       "Crimson Forest"
     ],
     "spawnRaw": "Cherry Grove, Stony Peaks, Crimson Forest, Warped Forest",
-    "condition": "Day, Weather Clear",
+    "condition": "Weather clear",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/390.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/390.png",
     "conditions": [
-      "Day",
       "Weather Clear"
     ],
     "baseStats": {
@@ -12378,12 +12236,11 @@
       "Crimson Forest"
     ],
     "spawnRaw": "Cherry Grove,S tony Peaks, Crimson Forest, Warped Forest",
-    "condition": "Day, Weather Clear",
+    "condition": "Weather clear",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/391.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/391.png",
     "conditions": [
-      "Day",
       "Weather Clear"
     ],
     "baseStats": {
@@ -12764,13 +12621,11 @@
       "All Savanna biomes"
     ],
     "spawnRaw": "Desert, Savanna, Savanna Plateau",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/403.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/403.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 45,
       "atk": 65,
@@ -12795,13 +12650,11 @@
       "All Savanna biomes"
     ],
     "spawnRaw": "Desert, Savanna, Savanna Plateau",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/404.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/404.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 60,
       "atk": 85,
@@ -12826,13 +12679,11 @@
       "All Savanna biomes"
     ],
     "spawnRaw": "Desert, Savanna, Savanna Plateau",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/405.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/405.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 80,
       "atk": 120,
@@ -12860,13 +12711,11 @@
       "Cherry Grove"
     ],
     "spawnRaw": "Cherry Grove, Flower Forest, Meadow, Sunflower Plains",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/406.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/406.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 40,
       "atk": 30,
@@ -12894,13 +12743,11 @@
       "Cherry Grove"
     ],
     "spawnRaw": "Cherry Grove, Flower Forest, Meadow, Sunflower Plains",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/407.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/407.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 60,
       "atk": 70,
@@ -13123,11 +12970,14 @@
       "Flower Forest"
     ],
     "spawnRaw": "Birch Forest, Old Growth Birch Forest, Dark Oak Forest, Oak Forest, Flower Forest",
-    "condition": "",
+    "condition": "Night, Weather clear",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/414.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/414.png",
-    "conditions": [],
+    "conditions": [
+      "Night",
+      "Weather Clear"
+    ],
     "baseStats": {
       "hp": 70,
       "atk": 94,
@@ -13153,11 +13003,12 @@
       "All Plains biomes"
     ],
     "spawnRaw": "Birch Forest, Old Growth Birch Forest, Dark Oak Forest, Oak Forest, Flower Forest, plains, Cherry Grove, Sunflwoer Plains",
-    "condition": "Day, More common near beehives",
+    "condition": "Weather clear, Day, more: Beehive",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/415.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/415.png",
     "conditions": [
+      "Weather Clear",
       "Day"
     ],
     "baseStats": {
@@ -13185,11 +13036,12 @@
       "All Plains biomes"
     ],
     "spawnRaw": "Birch Forest, Old Growth Birch Forest, Dark Oak Forest, Oak Forest, Flower Forest, Plains, Cherry Grove, Sunflwoer Plains",
-    "condition": "Day, More common near beehives",
+    "condition": "Weather clear, Day, more: Beehive",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/416.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/416.png",
     "conditions": [
+      "Weather Clear",
       "Day"
     ],
     "baseStats": {
@@ -13215,13 +13067,11 @@
       "All Forest biomes except Dark Forest, Pale Garden"
     ],
     "spawnRaw": "Birch Forest, Old Growth Birch Forest, Oak Forest, Flower Forest",
-    "condition": "Storm",
+    "condition": "More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/417.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/417.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 60,
       "atk": 45,
@@ -13604,13 +13454,11 @@
       "All Forest biomes"
     ],
     "spawnRaw": "Birch Forest, Old Growth Birch Forest, Dark Oak Forest, Oak Forest, Flower Forest, Windswept Hills, Windswept Gravelly Hills, Taiga, Snowy Taiga",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/427.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/427.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 55,
       "atk": 66,
@@ -13636,13 +13484,11 @@
       "All Forest biomes"
     ],
     "spawnRaw": "Birch Forest, Old Growth Birch Forest, Dark Oak Forest, Oak Forest, Flower Forest, Windswept Hills, Windswept Gravelly Hills, Taiga, Snowy Taiga",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/428.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/428.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 65,
       "atk": 76,
@@ -13734,13 +13580,11 @@
       "Snowy Plains"
     ],
     "spawnRaw": "Plains, Sunflower Plains, Meadow, Savanna, Badlands, desert Snowy Plains, Ice Spikes, Frozen Peaks, Snowy Taiga",
-    "condition": "Night",
+    "condition": "More common: Night",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/431.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/431.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 49,
       "atk": 55,
@@ -13767,13 +13611,11 @@
       "Snowy Plains"
     ],
     "spawnRaw": "Plains, Sunflower Plains, Meadow, Savanna, Badlands, desert Snowy Plains, Ice Spikes, Frozen Peaks, Snowy Taiga",
-    "condition": "Night",
+    "condition": "More common: Night",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/432.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/432.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 71,
       "atk": 82,
@@ -13834,13 +13676,11 @@
       "All Forest biomes except Grove"
     ],
     "spawnRaw": "Swamp, Mangrove Swamp",
-    "condition": "Night",
+    "condition": "More common: Night",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/434.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/434.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 63,
       "atk": 63,
@@ -13869,13 +13709,11 @@
       "All Forest biomes except Grove"
     ],
     "spawnRaw": "Swamp, Mangrove Swamp",
-    "condition": "Night",
+    "condition": "More common: Night",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/435.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/435.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 103,
       "atk": 93,
@@ -13903,12 +13741,11 @@
       "Stony Peaks"
     ],
     "spawnRaw": "Jungle, Bamboo Jungle, Sparse Jungle, Jagged Peaks, Frozen Peaks, Stony Peaks (MinY=0)",
-    "condition": "Night, More common inside jungle pyramid, ruins and trial ruins (MinY=48), Stony Peaks: Min Y=0",
+    "condition": "more: Jungle Pyramid, Cobblemon Ruins, Trail Ruins, n: bronzor",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/436.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/436.png",
     "conditions": [
-      "Night",
       "Structure"
     ],
     "baseStats": {
@@ -13938,12 +13775,11 @@
       "Stony Peaks"
     ],
     "spawnRaw": "Jungle, Bamboo Jungle, Sparse Jungle, Jagged Peaks, Frozen Peaks, Stony Peaks (MinY=0)",
-    "condition": "Night, More common inside jungle pyramid, ruins and trial ruins (MinY=48), Stony Peaks: Min Y=0",
+    "condition": "more: Jungle Pyramid, Cobblemon Ruins, Trail Ruins, n: bronzor",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/437.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/437.png",
     "conditions": [
-      "Night",
       "Structure"
     ],
     "baseStats": {
@@ -13969,12 +13805,11 @@
       "All Forest biomes except Dark Forest, Pale Garden"
     ],
     "spawnRaw": "Birch Forest, Old Growth Birch Forest, Oak Forest, Flower Forest",
-    "condition": "Day, Weather Clear",
+    "condition": "Weather clear",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/438.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/438.png",
     "conditions": [
-      "Day",
       "Weather Clear"
     ],
     "baseStats": {
@@ -14129,13 +13964,11 @@
       "Overworld Underground"
     ],
     "spawnRaw": "Badlands, Eroded Badlands, Jagged Peaks, Frozen Peaks, Snowy Slopes, Stony Peaks",
-    "condition": "(Night, Y > 0)",
+    "condition": "Min Y=0",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/443.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/443.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 58,
       "atk": 70,
@@ -14163,13 +13996,11 @@
       "Overworld Underground"
     ],
     "spawnRaw": "Badlands, Eroded Badlands, Jagged Peaks, Frozen Peaks, Snowy Slopes, Stony Peaks",
-    "condition": "(Night, Y > 0)",
+    "condition": "Min Y=0",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/444.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/444.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 68,
       "atk": 90,
@@ -14197,13 +14028,11 @@
       "Overworld Underground"
     ],
     "spawnRaw": "Badlands, Eroded Badlands, Jagged Peaks, Frozen Peaks, Snowy Slopes, Stony Peaks",
-    "condition": "(Night, Y > 0)",
+    "condition": "Min Y=0",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/445.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/445.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 108,
       "atk": 130,
@@ -14314,13 +14143,11 @@
       "Desert"
     ],
     "spawnRaw": "Desert",
-    "condition": "Rain",
+    "condition": "More common: Rain",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/449.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/449.png",
-    "conditions": [
-      "Rain"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 68,
       "atk": 72,
@@ -14344,13 +14171,11 @@
       "Desert"
     ],
     "spawnRaw": "Desert",
-    "condition": "Rain",
+    "condition": "More common: Rain",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/450.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/450.png",
-    "conditions": [
-      "Rain"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 108,
       "atk": 112,
@@ -14377,13 +14202,11 @@
       "All Swamp biomes"
     ],
     "spawnRaw": "Desert, Badlands, Swamp, Mangrove Swamp",
-    "condition": "Night",
+    "condition": "More common: Night",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/451.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/451.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 40,
       "atk": 50,
@@ -14410,13 +14233,11 @@
       "All Swamp biomes"
     ],
     "spawnRaw": "Desert, Badlands, Swamp, Mangrove Swamp",
-    "condition": "Night",
+    "condition": "More common: Night",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/452.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/452.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 70,
       "atk": 90,
@@ -14442,13 +14263,11 @@
       "All Jungle biomes"
     ],
     "spawnRaw": "Swamp, Mangrove Swamp, Jungle, Sparse Jungle, Bamboo Jungle",
-    "condition": "Rain",
+    "condition": "More common: Rain",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/453.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/453.png",
-    "conditions": [
-      "Rain"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 48,
       "atk": 61,
@@ -14503,13 +14322,11 @@
       "All Swamp biomes"
     ],
     "spawnRaw": "Swamp, Mangrove Swamp",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/455.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/455.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 74,
       "atk": 100,
@@ -14695,13 +14512,11 @@
       "All Taiga biomes"
     ],
     "spawnRaw": "Taiga, Snowy Taiga, Old Growth Pine Taiga, Old Growth Spruce Taiga",
-    "condition": "Day",
+    "condition": "More common: Night",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/461.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/461.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 70,
       "atk": 120,
@@ -14727,13 +14542,11 @@
       "Badlands"
     ],
     "spawnRaw": "Desert, Badlands",
-    "condition": "Storm",
+    "condition": "More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/462.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/462.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 70,
       "atk": 70,
@@ -14817,13 +14630,11 @@
       "All Jungle biomes"
     ],
     "spawnRaw": "Jungle, Bamboo Jungle, Sparse Jungle",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/465.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/465.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 100,
       "atk": 100,
@@ -14848,13 +14659,11 @@
       "All Hills biomes"
     ],
     "spawnRaw": "Windswept Hills, Windswept Forest, Windswept Gravelly Hills, Plains, Sunflower Plains",
-    "condition": "Storm",
+    "condition": "More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/466.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/466.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 75,
       "atk": 123,
@@ -14880,12 +14689,11 @@
       "All Hills biomes"
     ],
     "spawnRaw": "Windswept Hills, Windswept Forest, Windswept Gravelly Hills, Nether Wastes, Basalt Deltas",
-    "condition": "Day, Weather Clear",
+    "condition": "Weather clear",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/467.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/467.png",
     "conditions": [
-      "Day",
       "Weather Clear"
     ],
     "baseStats": {
@@ -14986,13 +14794,11 @@
       "Cherry Grove"
     ],
     "spawnRaw": "Jungle, Bamboo Jungle, Sparse Jungle",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/470.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/470.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 65,
       "atk": 110,
@@ -15017,13 +14823,11 @@
       "All Snowy biomes"
     ],
     "spawnRaw": "Snowy Slopes, Ice Spikes, Frozen Peaks, Frozen River, Jagged Peaks, Snowy Beach, Snowy Plains",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/471.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/471.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 65,
       "atk": 60,
@@ -15081,13 +14885,11 @@
       "Ice Spikes"
     ],
     "spawnRaw": "Ice Spikes, Snowy Plains",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/473.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/473.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 110,
       "atk": 130,
@@ -15172,13 +14974,11 @@
       "All Overworld biomes except Deep Dark"
     ],
     "spawnRaw": "All Overworld biomes except Deep Dark",
-    "condition": "Night",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/476.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/476.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 60,
       "atk": 55,
@@ -15236,15 +15036,11 @@
       "All Snowy biomes except Jagged Peaks, Snowy Beach"
     ],
     "spawnRaw": "Ice Spikes, Frozen Peaks (Day, Rain), Snowy Plains, Snowy Slopes, Snowy Taiga, Grove (Night, Y>0)",
-    "condition": "Frozen Peaks: Day, Rain; Grove: Night, Y above 0",
+    "condition": "Grove: Min Y=0",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/478.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/478.png",
-    "conditions": [
-      "Day",
-      "Night",
-      "Rain"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 70,
       "atk": 80,
@@ -15829,14 +15625,11 @@
       "All Plains biomes"
     ],
     "spawnRaw": "Sunflower Plains, Plains, Meadow, Crimson Forest",
-    "condition": "Day Weather Clear",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/498.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/498.png",
-    "conditions": [
-      "Day",
-      "Weather Clear"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 65,
       "atk": 63,
@@ -15862,14 +15655,11 @@
       "All Plains biomes"
     ],
     "spawnRaw": "Sunflower Plains, Plains, Meadow, Crimson Forest",
-    "condition": "Day Weather Clear",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/499.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/499.png",
-    "conditions": [
-      "Day",
-      "Weather Clear"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 90,
       "atk": 93,
@@ -15895,12 +15685,11 @@
       "All Plains biomes"
     ],
     "spawnRaw": "Sunflower Plains, Plains, Meadow, Crimson Forest",
-    "condition": "Day Weather Clear",
+    "condition": "Weather clear",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/500.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/500.png",
     "conditions": [
-      "Day",
       "Weather Clear"
     ],
     "baseStats": {
@@ -16031,13 +15820,11 @@
       "All Plains biomes"
     ],
     "spawnRaw": "Plains, Sunflower Plains, Savanna, Savanna Plateau",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/504.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/504.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 45,
       "atk": 55,
@@ -16062,13 +15849,11 @@
       "All Plains biomes"
     ],
     "spawnRaw": "Plains, Sunflower Plains, Savanna, Savanna Plateau",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/505.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/505.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 60,
       "atk": 85,
@@ -16586,14 +16371,11 @@
       "All Savanna biomes"
     ],
     "spawnRaw": "Savanna, Savanna Plateau",
-    "condition": "Day, Storm",
+    "condition": "More common: Storm, More common: Day",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/522.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/522.png",
-    "conditions": [
-      "Day",
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 45,
       "atk": 60,
@@ -16617,14 +16399,11 @@
       "All Savanna biomes"
     ],
     "spawnRaw": "Savanna, Savanna Plateau",
-    "condition": "Day, Storm",
+    "condition": "More common: Storm, More common: Day",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/523.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/523.png",
-    "conditions": [
-      "Day",
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 75,
       "atk": 100,
@@ -16798,13 +16577,11 @@
       "All Overworld biomes except Deep Dark"
     ],
     "spawnRaw": "All Overworld biomes except Deep Dark",
-    "condition": "Night",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/529.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/529.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 60,
       "atk": 85,
@@ -16829,13 +16606,11 @@
       "All Overworld biomes except Deep Dark"
     ],
     "spawnRaw": "All Overworld biomes except Deep Dark",
-    "condition": "Night",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/530.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/530.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 110,
       "atk": 135,
@@ -17134,13 +16909,11 @@
       "Cherry Grove"
     ],
     "spawnRaw": "Oak Forest, Birch Forest, Flower Forest, Jungle",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/540.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/540.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 45,
       "atk": 53,
@@ -17170,13 +16943,11 @@
       "Cherry Grove"
     ],
     "spawnRaw": "Oak Forest, Birch Forest, Flower Forest, Jungle",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/541.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/541.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 55,
       "atk": 63,
@@ -17206,13 +16977,11 @@
       "Cherry Grove"
     ],
     "spawnRaw": "Oak Forest, Birch Forest, Flower Forest, Jungle",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/542.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/542.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 75,
       "atk": 103,
@@ -17409,13 +17178,11 @@
       "Dappled Forest"
     ],
     "spawnRaw": "Flower Forest, Cherry Grove, Meadow, Sunflower Plains, Plains, Jungle",
-    "condition": "Day",
+    "condition": "More common: Day",
     "forms": "Hisuian region bias spawns in Windswept Hills, Windswept Gravelly Hills, Windswept Forest",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/548.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/548.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 45,
       "atk": 35,
@@ -17446,13 +17213,11 @@
       "Meadow"
     ],
     "spawnRaw": "Flower Forest, Cherry Grove, Meadow, Sunflower Plains, Plains, Jungle",
-    "condition": "Day",
+    "condition": "More common: Day",
     "forms": "Hisuian form spawn in Windswept Hills, Windswept Gravelly Hills, Windswept Forest",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/549.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/549.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 70,
       "atk": 60,
@@ -17514,13 +17279,11 @@
       "Desert"
     ],
     "spawnRaw": "Desert",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/551.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/551.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 50,
       "atk": 72,
@@ -17545,13 +17308,11 @@
       "Desert"
     ],
     "spawnRaw": "Desert",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/552.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/552.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 60,
       "atk": 82,
@@ -17576,13 +17337,11 @@
       "Desert"
     ],
     "spawnRaw": "Desert",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/553.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/553.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 95,
       "atk": 117,
@@ -17609,13 +17368,11 @@
       "Badlands"
     ],
     "spawnRaw": "Desert, Jungle, Badlands, Bamboo Jungle, Nether Wastes, Basalt Deltas",
-    "condition": "Day",
+    "condition": "",
     "forms": "Galarian form spawns in Frozen Peaks, Ice Spikes, Frozen River, Snowy Plains, Snowy Slopes, Jagged Peaks",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/554.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/554.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 70,
       "atk": 90,
@@ -18311,13 +18068,11 @@
       "All End biomes"
     ],
     "spawnRaw": "Lush Caves, The End",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/577.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/577.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 45,
       "atk": 30,
@@ -18342,13 +18097,11 @@
       "All Overworld biomes except Ocean biomes, Deep Dark, Dripstone Caves, Sulfur Caves"
     ],
     "spawnRaw": "Lush Caves, The End",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/578.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/578.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 65,
       "atk": 40,
@@ -18373,13 +18126,11 @@
       "All End biomes"
     ],
     "spawnRaw": "Lush Caves, The End",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/579.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/579.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 110,
       "atk": 65,
@@ -18621,13 +18372,11 @@
       "All Taiga biomes"
     ],
     "spawnRaw": "Taiga, Old Growth Spruce Taiga, Old Growth Pine Taiga, Snowy Taiga",
-    "condition": "Storm",
+    "condition": "More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/587.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/587.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 55,
       "atk": 75,
@@ -18651,13 +18400,11 @@
       "All Swamp biomes"
     ],
     "spawnRaw": "Swamp, Mangrove Swamp",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/588.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/588.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 50,
       "atk": 75,
@@ -18874,13 +18621,11 @@
       "Overworld Underground"
     ],
     "spawnRaw": "Badlands, Jungle, Sparse Jungle, Savanna, Savanna Plateau",
-    "condition": "Storm",
+    "condition": "More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/595.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/595.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 50,
       "atk": 47,
@@ -18909,13 +18654,11 @@
       "Overworld Underground"
     ],
     "spawnRaw": "Badlands, Jungle, Sparse Jungle, Savanna, Savanna Plateau",
-    "condition": "Storm",
+    "condition": "More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/596.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/596.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 70,
       "atk": 77,
@@ -19411,13 +19154,11 @@
       "Frozen Ocean"
     ],
     "spawnRaw": "Frozen Ocean",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/613.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/613.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 55,
       "atk": 70,
@@ -19470,13 +19211,11 @@
       "All Snowy biomes"
     ],
     "spawnRaw": "Frozen River, Jagged Peaks, Snowy Beach, Snowy Plains, Snowy Slopes",
-    "condition": "Rain",
+    "condition": "More common: Rain",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/615.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/615.png",
-    "conditions": [
-      "Rain"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 80,
       "atk": 50,
@@ -19500,13 +19239,11 @@
       "All Swamp biomes"
     ],
     "spawnRaw": "Swamp, Mangrove Swamp",
-    "condition": "Rain",
+    "condition": "More common: Rain",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/616.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/616.png",
-    "conditions": [
-      "Rain"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 50,
       "atk": 40,
@@ -19530,13 +19267,11 @@
       "All Swamp biomes"
     ],
     "spawnRaw": "Swamp, Mangrove Swamp",
-    "condition": "Rain",
+    "condition": "More common: Rain",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/617.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/617.png",
-    "conditions": [
-      "Rain"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 80,
       "atk": 70,
@@ -19565,7 +19300,7 @@
     ],
     "spawnRaw": "Swamp, Mangrove Swamp",
     "condition": "Also by fishing in: Desert",
-    "forms": "Galarian from spawns in Swamp, Mangrove Swamp (Day)",
+    "forms": "Galarian: in: Swamp, Mangrove Swamp",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/618.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/618.png",
     "conditions": [
@@ -19863,11 +19598,13 @@
       "All Hills biomes"
     ],
     "spawnRaw": "Badlands, Meadow, Windswept Hills, Windswept Gravelly Hills, Stony Shore",
-    "condition": "",
+    "condition": "Day",
     "forms": "Hisuian form spawns ins Frozen Peaks, Jagged Peaks, Stony Peaks, Snowy Slopes",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/628.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/628.png",
-    "conditions": [],
+    "conditions": [
+      "Day"
+    ],
     "baseStats": {
       "hp": 100,
       "atk": 123,
@@ -20260,13 +19997,11 @@
       "All Snowy biomes"
     ],
     "spawnRaw": "All Ocean biomes",
-    "condition": "Rain",
+    "condition": "More common: Rain",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/641.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/641.png",
-    "conditions": [
-      "Rain"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 79,
       "atk": 115,
@@ -20299,13 +20034,11 @@
       "Meadow"
     ],
     "spawnRaw": "Windswept Hills, Windswept Savanna",
-    "condition": "Thunderstorm",
+    "condition": "More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/642.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/642.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 79,
       "atk": 115,
@@ -20560,13 +20293,11 @@
       "All Forest biomes except Dark Forest, Pale Garden"
     ],
     "spawnRaw": "Oak Forest, Flower Forest, Birch Forest",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/650.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/650.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 56,
       "atk": 61,
@@ -20590,13 +20321,11 @@
       "All Forest biomes except Dark Forest, Pale Garden"
     ],
     "spawnRaw": "Oak Forest, Flower Forest, Birch Forest",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/651.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/651.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 61,
       "atk": 78,
@@ -20621,13 +20350,11 @@
       "All Forest biomes except Dark Forest, Pale Garden"
     ],
     "spawnRaw": "Oak Forest, Flower Forest, Birch Forest",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/652.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/652.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 88,
       "atk": 107,
@@ -20651,13 +20378,11 @@
       "Desert"
     ],
     "spawnRaw": "Desert",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/653.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/653.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 40,
       "atk": 45,
@@ -20681,13 +20406,11 @@
       "Desert"
     ],
     "spawnRaw": "Desert",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/654.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/654.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 59,
       "atk": 59,
@@ -20712,13 +20435,11 @@
       "Desert"
     ],
     "spawnRaw": "Desert",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/655.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/655.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 75,
       "atk": 69,
@@ -21003,13 +20724,11 @@
       "Flower Forest"
     ],
     "spawnRaw": "Plains, Savanna, Savanna, Cherry Grove, Flower Forest, Meadow, Sunflower Plains",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/664.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/664.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 38,
       "atk": 35,
@@ -21036,13 +20755,11 @@
       "Flower Forest"
     ],
     "spawnRaw": "Plains, Savanna, Savanna, Cherry Grove, Flower Forest, Meadow, Sunflower Plains",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/665.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/665.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 45,
       "atk": 22,
@@ -21077,11 +20794,13 @@
       "Frozen Ocean"
     ],
     "spawnRaw": "Badlands, Cherry Grove, Flower Forest, Meadow, Sunflower Plains, Beach, Desert, All Forest biomes, All Taiga biomes, Mushroom Fields, Frozen Ocean",
-    "condition": "",
+    "condition": "Day",
     "forms": "There are 20+ Forms",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/666.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/666.png",
-    "conditions": [],
+    "conditions": [
+      "Day"
+    ],
     "baseStats": {
       "hp": 80,
       "atk": 52,
@@ -21371,13 +21090,11 @@
       "Cherry Grove"
     ],
     "spawnRaw": "Cherry Grove, Flower Forest, Meadow, Sunflower Plains",
-    "condition": "Day",
+    "condition": "",
     "forms": "There are 9 forms obtainable by giving 9 different dyes.",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/676.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/676.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 75,
       "atk": 80,
@@ -22184,13 +21901,11 @@
       "All Savanna biomes"
     ],
     "spawnRaw": "Savanna, Savanna Plateau",
-    "condition": "Storm",
+    "condition": "More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/702.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/702.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 67,
       "atk": 58,
@@ -22445,11 +22160,13 @@
       "All Overworld biomes"
     ],
     "spawnRaw": "All Overworld biomes",
-    "condition": "Near a Pumpkin or Carved Pumpkin",
+    "condition": "Night, near: Pumpkin, Carved Pumpkin",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/710.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/710.png",
-    "conditions": [],
+    "conditions": [
+      "Night"
+    ],
     "baseStats": {
       "hp": 49,
       "atk": 66,
@@ -22474,11 +22191,13 @@
       "All Overworld biomes"
     ],
     "spawnRaw": "All Overworld biomes",
-    "condition": "Near a Pumpkin or Carved Pumpkin",
+    "condition": "Night, near: Pumpkin, Carved Pumpkin",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/711.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/711.png",
-    "conditions": [],
+    "conditions": [
+      "Night"
+    ],
     "baseStats": {
       "hp": 65,
       "atk": 90,
@@ -22568,13 +22287,11 @@
       "Overworld Underground"
     ],
     "spawnRaw": "Deep Dark, Caves",
-    "condition": "Night",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/714.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/714.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 40,
       "atk": 30,
@@ -22600,13 +22317,11 @@
       "Overworld Underground"
     ],
     "spawnRaw": "Deep Dark, Caves",
-    "condition": "Night",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/715.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/715.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 85,
       "atk": 70,
@@ -22813,13 +22528,11 @@
       "All Forest biomes"
     ],
     "spawnRaw": "Oak Forest, Dark Forest, Birch Forest, Flower Forest",
-    "condition": "Day",
+    "condition": "",
     "forms": "Hisuian region bias spawns in Snowy Taiga",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/722.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/722.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 68,
       "atk": 55,
@@ -22845,13 +22558,11 @@
       "All Forest biomes"
     ],
     "spawnRaw": "Oak Forest, Dark Forest, Birch Forest, Flower Forest",
-    "condition": "Day",
+    "condition": "",
     "forms": "Hisuian region bias spawns in Snowy Taiga",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/723.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/723.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 78,
       "atk": 75,
@@ -22879,13 +22590,11 @@
       "All Forest biomes except Grove"
     ],
     "spawnRaw": "Oak Forest, Dark Forest, Birch Forest, Flower Forest",
-    "condition": "Day",
+    "condition": "",
     "forms": "Hisuian form spawns in , Snowy Taiga",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/724.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/724.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 78,
       "atk": 107,
@@ -23294,13 +23003,11 @@
       "All Badlands biomes"
     ],
     "spawnRaw": "Jungle, Sparse Jungle, Bamboo Jungle, Badlands",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/737.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/737.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 57,
       "atk": 82,
@@ -23326,13 +23033,11 @@
       "All Badlands biomes"
     ],
     "spawnRaw": "Jungle, Sparse Jungle, Bamboo Jungle, Badlands",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/738.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/738.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 77,
       "atk": 70,
@@ -23357,13 +23062,11 @@
       "All Beach biomes"
     ],
     "spawnRaw": "Stony Shore, Beach, Snowy Beach",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/739.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/739.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 47,
       "atk": 82,
@@ -23391,13 +23094,11 @@
       "Snowy Slopes"
     ],
     "spawnRaw": "Frozen Peaks, Jagged Peaks, Snowy Slopes, Stony Peak",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/740.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/740.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 97,
       "atk": 132,
@@ -23820,13 +23521,11 @@
       "All Jungle biomes"
     ],
     "spawnRaw": "Cherry Grove, Flower Forest, Sunflower Plains, Jungle",
-    "condition": "Day",
+    "condition": "More common: Night",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/753.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/753.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 40,
       "atk": 55,
@@ -23854,13 +23553,11 @@
       "Cherry Grove"
     ],
     "spawnRaw": "Cherry Grove, Flower Forest, Sunflower Plains, Jungle",
-    "condition": "Day",
+    "condition": "More common: Night",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/754.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/754.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 70,
       "atk": 105,
@@ -24027,13 +23724,11 @@
       "Bamboo Jungle"
     ],
     "spawnRaw": "Bamboo Forest",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/759.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/759.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 70,
       "atk": 75,
@@ -24058,13 +23753,11 @@
       "Bamboo Jungle"
     ],
     "spawnRaw": "Bamboo Forest",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/760.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/760.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 120,
       "atk": 125,
@@ -24088,13 +23781,11 @@
       "All Jungle biomes"
     ],
     "spawnRaw": "Jungle, Bamboo Jungle, Sparse Jungle",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/761.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/761.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 42,
       "atk": 30,
@@ -24118,13 +23809,11 @@
       "All Jungle biomes"
     ],
     "spawnRaw": "Jungle, Bamboo Jungle, Sparse Jungle",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/762.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/762.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 52,
       "atk": 40,
@@ -24148,13 +23837,11 @@
       "All Jungle biomes"
     ],
     "spawnRaw": "Jungle, Bamboo Jungle, Sparse Jungle",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/763.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/763.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 72,
       "atk": 120,
@@ -24181,12 +23868,11 @@
       "Cherry Grove"
     ],
     "spawnRaw": "Cherry Grove, Flower Forest, Sunflower Plains",
-    "condition": "Day, Weather clear",
+    "condition": "Weather clear",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/764.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/764.png",
     "conditions": [
-      "Day",
       "Weather Clear"
     ],
     "baseStats": {
@@ -24335,13 +24021,11 @@
       "Desert"
     ],
     "spawnRaw": "Beach",
-    "condition": "Day",
+    "condition": "More common: Night",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/769.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/769.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 55,
       "atk": 55,
@@ -24367,13 +24051,11 @@
       "Desert"
     ],
     "spawnRaw": "Beach",
-    "condition": "Day",
+    "condition": "More common: Night",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/770.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/770.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 85,
       "atk": 75,
@@ -24580,13 +24262,11 @@
       "All Hills biomes"
     ],
     "spawnRaw": "Windswept Hills, Windswept Gravelly Hills, Windswept Forest",
-    "condition": "Storm",
+    "condition": "More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/777.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/777.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 65,
       "atk": 98,
@@ -25011,13 +24691,11 @@
       "All End biomes"
     ],
     "spawnRaw": "Savanna, Savanna Plateau, The End",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/791.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/791.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 137,
       "atk": 137,
@@ -25042,13 +24720,11 @@
       "All End biomes"
     ],
     "spawnRaw": "Dark Forest, The End",
-    "condition": "Night",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/792.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/792.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 137,
       "atk": 113,
@@ -25841,13 +25517,11 @@
       "All Forest biomes"
     ],
     "spawnRaw": "Taiga, Old Growth Pine Taiga, Snowy Taiga, Flower Forest, Birch Forest, Dark Oak Forest, Oak Forest",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/819.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/819.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 70,
       "atk": 55,
@@ -25872,13 +25546,11 @@
       "All Forest biomes"
     ],
     "spawnRaw": "Taiga, Old Growth Pine Taiga, Snowy Taiga, Flower Forest, Birch Forest, Dark Oak Forest, Oak Forest",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/820.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/820.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 120,
       "atk": 95,
@@ -26357,13 +26029,11 @@
       "All Overworld biomes except Snowy biomes, Deep Frozen Ocean, Frozen Ocean, Frozen River"
     ],
     "spawnRaw": "All Overworld biomes except Frozen River, Jagged Peaks, Snowy Beach, Snowy Plains, Snowy Slopes",
-    "condition": "Storm",
+    "condition": "More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/835.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/835.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 59,
       "atk": 45,
@@ -26387,13 +26057,11 @@
       "All Overworld biomes except Snowy biomes, Deep Frozen Ocean, Frozen Ocean, Frozen River"
     ],
     "spawnRaw": "All Overworld biomes except Frozen River, Jagged Peaks, Snowy Beach, Snowy Plains, Snowy Slopes",
-    "condition": "Storm",
+    "condition": "More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/836.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/836.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 69,
       "atk": 90,
@@ -26605,13 +26273,11 @@
       "Desert"
     ],
     "spawnRaw": "Desert",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/843.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/843.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 52,
       "atk": 57,
@@ -26635,13 +26301,11 @@
       "Desert"
     ],
     "spawnRaw": "Desert",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/844.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/844.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 72,
       "atk": 107,
@@ -27131,13 +26795,11 @@
       "Pale Garden"
     ],
     "spawnRaw": "Dark Forest, Cherry Grove, Flower Forest, Crimson Forest, Warped Forest",
-    "condition": "Night",
+    "condition": "More common: Night",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/859.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/859.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 45,
       "atk": 45,
@@ -27163,13 +26825,11 @@
       "Dark Forest"
     ],
     "spawnRaw": "Dark Forest, Cherry Grove, Flower Forest, Crimson Forest, Warped Forest",
-    "condition": "Night",
+    "condition": "More common: Night",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/860.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/860.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 65,
       "atk": 60,
@@ -27195,13 +26855,11 @@
       "Dark Forest"
     ],
     "spawnRaw": "Dark Forest, Cherry Grove, Flower Forest, Crimson Forest, Warped Forest",
-    "condition": "Night",
+    "condition": "More common: Night",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/861.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/861.png",
-    "conditions": [
-      "Night"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 95,
       "atk": 120,
@@ -28623,13 +28281,11 @@
       "All Swamp biomes"
     ],
     "spawnRaw": "Meadow, Grove, Snowy Slopes, Jagged Peaks, Frozen Peaks, Stony Peaks",
-    "condition": "During a Thunderstorm",
+    "condition": "More common: Rain",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/905.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/905.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 74,
       "atk": 115,
@@ -28751,13 +28407,11 @@
       "All Badlands biomes"
     ],
     "spawnRaw": "Badlands, Eroded Badlands, Wooded Badlands, Nether Wastes",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/909.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/909.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 67,
       "atk": 45,
@@ -28782,13 +28436,11 @@
       "All Badlands biomes"
     ],
     "spawnRaw": "Badlands, Eroded Badlands, Wooded Badlands, Nether Wastes",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/910.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/910.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 81,
       "atk": 55,
@@ -28814,13 +28466,11 @@
       "All Badlands biomes"
     ],
     "spawnRaw": "Badlands, Eroded Badlands, Wooded Badlands, Nether Wastes",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/911.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/911.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 104,
       "atk": 75,
@@ -29468,13 +29118,11 @@
       "All Badlands biomes"
     ],
     "spawnRaw": "Badlands, Eroded Badland, Wooded Badlands",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/932.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/932.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 55,
       "atk": 55,
@@ -29499,13 +29147,11 @@
       "All Badlands biomes"
     ],
     "spawnRaw": "Badlands, Eroded Badland, Wooded Badlands",
-    "condition": "Day",
+    "condition": "",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/933.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/933.png",
-    "conditions": [
-      "Day"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 60,
       "atk": 60,
@@ -29646,13 +29292,11 @@
       "Mangrove Swamp"
     ],
     "spawnRaw": "Savanna, Savanna Plateau, River",
-    "condition": "Storm",
+    "condition": "More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/938.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/938.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 61,
       "atk": 31,
@@ -29679,13 +29323,11 @@
       "All Savanna biomes"
     ],
     "spawnRaw": "Savanna, Savanna Plateau, River",
-    "condition": "Storm",
+    "condition": "More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/939.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/939.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 109,
       "atk": 64,
@@ -29712,13 +29354,11 @@
       "All Ocean biomes"
     ],
     "spawnRaw": "All Ocean biomes, Beach, Stony Shore, Mushroom Fields",
-    "condition": "Storm",
+    "condition": "More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/940.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/940.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 40,
       "atk": 40,
@@ -29745,13 +29385,11 @@
       "All Ocean biomes"
     ],
     "spawnRaw": "All Ocean biomes, Beach, Stony Shore, Mushroom Fields",
-    "condition": "Storm",
+    "condition": "More common: Storm",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/941.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/941.png",
-    "conditions": [
-      "Storm"
-    ],
+    "conditions": [],
     "baseStats": {
       "hp": 70,
       "atk": 70,
@@ -31168,8 +30806,10 @@
       "All Jungle biomes"
     ],
     "spawnRaw": "Jungle, Sparse Jungle, Bamboo Jungle",
-    "condition": "",
-    "conditions": [],
+    "condition": "Night",
+    "conditions": [
+      "Night"
+    ],
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/986.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/986.png",
@@ -31349,10 +30989,8 @@
       "Desert"
     ],
     "spawnRaw": "Desert",
-    "condition": "Night",
-    "conditions": [
-      "Night"
-    ],
+    "condition": "",
+    "conditions": [],
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/992.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/992.png",
@@ -31414,10 +31052,8 @@
       "Meadow"
     ],
     "spawnRaw": "Windswept Hills, Windswept Gravelly Hills",
-    "condition": "Day",
-    "conditions": [
-      "Day"
-    ],
+    "condition": "",
+    "conditions": [],
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/994.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/994.png",
@@ -31951,12 +31587,11 @@
       "Meadow"
     ],
     "spawnRaw": "Blooming Plateau, Blooming Valley, Lavender Forest, Lavender Valley, Sakura Grove, Sakura Valley, Cherry Grove, Flower Forest, Meadow, Sunflower Plains",
-    "condition": "Day, Weather Clear",
+    "condition": "Weather clear",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1011.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1011.png",
     "conditions": [
-      "Day",
       "Weather Clear"
     ],
     "baseStats": {
@@ -32207,12 +31842,11 @@
       "Cherry Grove"
     ],
     "spawnRaw": "Blooming Plateau, Blooming Valley, Lavender Forest, Lavender Valley, Sakura Grove, Sakura Valley, Cherry Grove, Flower Forest, Sunflower Plains",
-    "condition": "Day, Weather Clear",
+    "condition": "Weather clear",
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1019.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1019.png",
     "conditions": [
-      "Day",
       "Weather Clear"
     ],
     "baseStats": {
@@ -32332,10 +31966,8 @@
       "Snowy Slopes"
     ],
     "spawnRaw": "Lush Caves",
-    "condition": "Night",
-    "conditions": [
-      "Night"
-    ],
+    "condition": "",
+    "conditions": [],
     "forms": "",
     "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1023.png",
     "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1023.png",
