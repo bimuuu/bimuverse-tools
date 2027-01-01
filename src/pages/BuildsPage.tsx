@@ -7,7 +7,7 @@ import type { Translations } from '../i18n/translations';
 import { BuildCard } from '../components/builds/BuildCard';
 import { OpponentPicker } from '../components/builds/OpponentPicker';
 import { MatchSet } from '../components/builds/MatchSet';
-import { FormButtons, FormSelect, getFinalName, SetButtons } from '../components/builds/SetChoices';
+import { FormChoices, getFinalName, SetButtons } from '../components/builds/SetChoices';
 import { MatchupList } from '../components/builds/MatchupList';
 import { PokemonPicker } from '../components/builds/PokemonPicker';
 import { SignaturePowers } from '../components/builds/SignaturePowers';
@@ -23,9 +23,8 @@ import { DEFAULT_LEVEL, evaluateMember, type Evaluated } from '../utils/evaluate
 import { formatDelta, getFoes, type Foe } from '../utils/battleForms';
 import { getSpecialForms, getTransforms } from '../utils/specialForms';
 import { hasLegendaryGuide } from '../utils/legendary';
-import { NATURES } from '../utils/damage';
 import type { UpgradeChoice, UpgradeSource } from '../utils/upgrade';
-import { STATS } from '../utils/breeding';
+import { getSetGoals } from '../utils/breeding';
 import { getBaseStatTotal } from '../utils/statSummary';
 import type { HuntWish } from '../utils/hunt';
 import { OpenCountersContext } from '../utils/openItem';
@@ -424,18 +423,9 @@ const BuildResult: React.FC<BuildResultProps> = ({
   const Mark = look.icon;
   const finalName = (id: string) => getFinalName(spawns, id);
 
-  /** The set as goals: every IV but that of an attack no move uses. */
-  const breed = ({ nature, ability, moves }: Build) => {
-    const used = new Set(moves.map((m) => battle.moves[m.id].category));
-    const eggMoves = moves.filter((m) => m.origin.source === 'egg').map((m) => m.id);
-    onOpenBreeding({
-      dexId: pokemon.dexId!,
-      form: variant.label,
-      ivs: STATS.filter((k) => !(k === 'atk' && !used.has('physical')) && !(k === 'spa' && !used.has('special'))),
-      nature: NATURES[nature.toLowerCase()]?.up && nature.toLowerCase(),
-      hidden: (!transform && ability?.hidden) || undefined,
-      moves: eggMoves.length ? eggMoves : undefined,
-    });
+  const breed = (build: Build) => {
+    const goals = getSetGoals(build, battle);
+    onOpenBreeding({ dexId: pokemon.dexId!, form: variant.label, ...goals, hidden: transform ? undefined : goals.hidden });
   };
 
   let tailoredNote: string | null = null;
@@ -478,10 +468,9 @@ const BuildResult: React.FC<BuildResultProps> = ({
               {t.breeding.openSet}
             </button>
           )}
-          <FormSelect evaluated={evaluated} onChange={onFormChange} t={t} />
         </div>
 
-        <FormButtons evaluated={evaluated} onChange={onFormChange} t={t} />
+        <FormChoices evaluated={evaluated} onChange={onFormChange} t={t} />
         {transform?.baseStats && transformFrom && (
           <p className="mb-3 text-xs leading-relaxed text-violet-200">
             {t.builds.transformNote(

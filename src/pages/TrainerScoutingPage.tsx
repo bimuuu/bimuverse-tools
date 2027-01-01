@@ -154,7 +154,6 @@ export const TrainerScoutingPage: React.FC<TrainerScoutingPageProps> = ({
 
       <Panel raised className="mb-4">
         <RegionModeBar
-          id="trainers-mode"
           region={region}
           mode={mode}
           onRegion={(r) => selectTrainer(findTrainer(trainersData, mode, r))}

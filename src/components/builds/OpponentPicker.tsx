@@ -4,7 +4,8 @@ import type { Region, TrainerEntry, TrainerMode, TrainersDataset } from '../../t
 import type { Translations } from '../../i18n/translations';
 import { getTopLevel, getTrainers } from '../../utils/trainers';
 import { Modal } from '../Modal';
-import { getModeLabels, RegionModeBar } from '../trainer/RegionModeBar';
+import { getModeLabels } from '../trainer/ModePicker';
+import { RegionModeBar } from '../trainer/RegionModeBar';
 import { TrainerEmblem } from '../trainer/TrainerEmblem';
 import { getTrainerLook } from '../trainer/trainerLooks';
 import { TrainerTiles } from '../trainer/TrainerTiles';
@@ -69,7 +70,7 @@ export const OpponentPicker: React.FC<OpponentPickerProps> = ({ trainersData, tr
       {open && (
         <Modal label={t.builds.pickOpponent} closeLabel={t.closeModal} onClose={() => setOpen(false)}>
           <h2 className="mb-4 pr-14 text-xl font-extrabold text-white">{t.builds.pickOpponent}</h2>
-          <RegionModeBar id="builds-mode" region={region} mode={mode} onRegion={setRegion} onMode={setMode} accent="teal" t={t} />
+          <RegionModeBar region={region} mode={mode} onRegion={setRegion} onMode={setMode} accent="teal" t={t} />
           <div className="mt-4">
             <TrainerTiles
               trainers={getTrainers(trainersData, mode, region).filter((x) => x.team.length > 0)}

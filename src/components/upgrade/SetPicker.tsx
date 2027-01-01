@@ -7,7 +7,7 @@ import { getSpecialForms, getTransforms } from '../../utils/specialForms';
 import type { TeamMember } from '../../utils/team';
 import type { BuildOption } from '../../utils/teamAdvisor';
 import { BigSprite } from '../BigSprite';
-import { FormButtons, FormSelect, SetButtons } from '../builds/SetChoices';
+import { FormChoices, SetButtons } from '../builds/SetChoices';
 import { PokemonPicker } from '../builds/PokemonPicker';
 import { TYPE_LOOKS } from '../cardLooks';
 import { ClearButton } from '../ClearButton';
@@ -116,14 +116,13 @@ export const SetPicker: React.FC<SetPickerProps> = ({ spawns, team, pokemon, for
                 ))}
               </div>
             </div>
-            {evaluated && <FormSelect evaluated={evaluated} onChange={onForm} t={t} />}
             {evaluated?.chosen && edit(joins ? x.addAndEdit : x.editSet, onEditSet, 'relative w-full sm:w-auto')}
           </div>
           {!evaluated ? (
             <div role="status" aria-label={t.detailsLoading} className="h-9 w-64 max-w-full animate-pulse rounded-lg bg-slate-800/60" />
           ) : (
             <>
-              <FormButtons evaluated={evaluated} onChange={onForm} t={t} />
+              <FormChoices evaluated={evaluated} onChange={onForm} t={t} />
               {evaluated.chosen ? (
                 <>
                   <p className="mb-2 text-sm font-semibold text-slate-200">{t.builds.setLabel}</p>

@@ -4,7 +4,9 @@ import type { MoneyData } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { getPastureHour } from '../../utils/money';
 import { ItemIcon } from '../items/ItemIcon';
-import { CALC_GRID, Choice, RESULT_BOX, Stepper, Total } from './MoneyParts';
+import { CALC_GRID, RESULT_BOX } from '../CalcParts';
+import { Choice } from '../Choices';
+import { Stepper, Total } from './MoneyParts';
 
 /** What Gimmighoul in a pasture bring in. */
 export const PastureCalculator: React.FC<{ data: MoneyData; t: Translations }> = ({ data, t }) => {
@@ -13,7 +15,7 @@ export const PastureCalculator: React.FC<{ data: MoneyData; t: Translations }> =
   const [mons, setMons] = useState(1);
   const [friendly, setFriendly] = useState(false);
   return (
-    <div className={CALC_GRID}>
+    <div className={`mt-4 ${CALC_GRID}`}>
       <div className="flex min-w-0 flex-col gap-4">
         <section>
           <h3 className="mb-1.5 text-sm font-bold text-white">{m.mons(pasture.slots)}</h3>

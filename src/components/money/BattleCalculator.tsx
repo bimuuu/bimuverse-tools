@@ -1,22 +1,22 @@
 import React, { useRef, useState } from 'react';
-import { ChevronDown, PawPrint, Swords } from 'lucide-react';
+import { PawPrint, Swords } from 'lucide-react';
 import type { MoneyData, Region, TrainerMode, TrainersDataset } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { formatMoney, getBattlePayout, getTrainerPayout } from '../../utils/money';
+import { REGIONS } from '../../utils/journey';
 import { getAce, getTrainers } from '../../utils/trainers';
 import { BigSprite } from '../BigSprite';
-import { FILTER_IDLE } from '../FilterParts';
-import { CALC_GRID, Choice, PhoneTotal, RESULT_BOX, Stepper, Total } from './MoneyParts';
+import { ModePicker } from '../trainer/ModePicker';
+import { CALC_GRID, PhoneBar, RESULT_BOX } from '../CalcParts';
+import { Choice, FILTER_IDLE } from '../Choices';
+import { Stepper, Total } from './MoneyParts';
 
-const REGIONS: Region[] = ['kanto', 'johto', 'hoenn', 'sinnoh'];
-const MODES: TrainerMode[] = ['default', 'tough-gyms', 'hell-mode', 'tough-triples', 'hell-mode-triples'];
 const LEVELS = [10, 25, 50, 75, 100];
 
 /** What winning pays, against wild Pokémon or a trainer of a region. */
 export const BattleCalculator: React.FC<{ data: MoneyData; trainersData: TrainersDataset; t: Translations }> = ({ data, trainersData, t }) => {
   const m = t.money;
   const [mode, setMode] = useState<TrainerMode>('default');
-  const [modesOpen, setModesOpen] = useState(false);
   /** Null: wild Pokémon. */
   const [region, setRegion] = useState<Region | null>(null);
   const [order, setOrder] = useState(1);
@@ -28,17 +28,10 @@ export const BattleCalculator: React.FC<{ data: MoneyData; trainersData: Trainer
   const trainers = region ? getTrainers(trainersData, mode, region).filter((tr) => tr.team.length > 0) : [];
   const trainer = trainers.find((tr) => tr.order === order) ?? trainers[0];
   const ace = trainer && getAce(trainer);
-  const modeNames: Record<TrainerMode, string> = {
-    default: t.modeDefault,
-    'tough-gyms': t.modeToughGyms,
-    'hell-mode': t.modeHellMode,
-    'tough-triples': t.modeToughTriples,
-    'hell-mode-triples': t.modeHellModeTriples,
-  };
   const payout = trainer ? getTrainerPayout(trainer, data.multiplier) : getBattlePayout(Array(count).fill(level), data.multiplier);
 
   return (
-    <div className={CALC_GRID}>
+    <div className={`mt-4 ${CALC_GRID}`}>
       <div className="flex min-w-0 flex-col gap-4">
         <section>
           <h3 className="mb-1.5 text-sm font-bold text-white">{m.opponent}</h3>
@@ -48,7 +41,7 @@ export const BattleCalculator: React.FC<{ data: MoneyData; trainersData: Trainer
             </Choice>
             {REGIONS.map((r) => (
               <Choice key={r} active={region === r} onClick={() => setRegion(r)}>
-                {r[0].toUpperCase() + r.slice(1)}
+                {t.journey.regions[r]}
               </Choice>
             ))}
           </div>
@@ -56,35 +49,7 @@ export const BattleCalculator: React.FC<{ data: MoneyData; trainersData: Trainer
 
         {region ? (
           <>
-            <div>
-              <button
-                type="button"
-                aria-expanded={modesOpen}
-                onClick={() => setModesOpen(!modesOpen)}
-                className="flex min-h-11 w-full items-center justify-between gap-1.5 rounded-xl bg-slate-800/80 px-3 text-left text-sm text-slate-300 hover:text-white cursor-pointer"
-              >
-                <span>
-                  {t.modeLabel}: <span className="font-bold text-white">{modeNames[mode]}</span>
-                </span>
-                <ChevronDown aria-hidden className={`h-4 w-4 shrink-0 transition-transform ${modesOpen ? 'rotate-180' : ''}`} />
-              </button>
-              {modesOpen && (
-                <div role="group" aria-label={t.modeLabel} className="mt-1.5 grid grid-cols-1 gap-1.5 sm:grid-cols-3">
-                  {MODES.map((id) => (
-                    <Choice
-                      key={id}
-                      active={mode === id}
-                      onClick={() => {
-                        setMode(id);
-                        setModesOpen(false);
-                      }}
-                    >
-                      {modeNames[id]}
-                    </Choice>
-                  ))}
-                </div>
-              )}
-            </div>
+            <ModePicker value={mode} onChange={setMode} accent="emerald" folded t={t} />
             <div role="group" aria-label={m.opponent} className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {trainers.map((tr) => {
                 const on = tr === trainer;
@@ -107,7 +72,7 @@ export const BattleCalculator: React.FC<{ data: MoneyData; trainersData: Trainer
                 );
               })}
             </div>
-            <PhoneTotal icon={Swords} label={trainer.name} amount={payout.average} target={resultRef} />
+            <PhoneBar icon={Swords} label={trainer.name} value={formatMoney(payout.average)} target={resultRef} />
           </>
         ) : (
           <>

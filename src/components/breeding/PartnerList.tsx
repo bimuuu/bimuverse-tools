@@ -4,7 +4,8 @@ import type { BattleData, SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
 import { formatBattleTermName } from '../../utils/battleTerms';
 import type { BreedingPlan, Partner } from '../../utils/breeding';
-import { PokemonSprite } from '../TypeBadge';
+import { BigSprite } from '../BigSprite';
+import { MoreButton } from '../MoreButton';
 import { Panel } from '../Panel';
 
 interface PartnerListProps {
@@ -30,8 +31,8 @@ export const PartnerList: React.FC<PartnerListProps> = ({ plan, partners, battle
 
   return (
     <Panel as="section">
-      <h2 className="text-base font-bold text-white">{b.partnersTitle}</h2>
-      <p className="mt-0.5 text-xs leading-relaxed text-slate-400">
+      <h2 className="text-lg font-bold text-white">{b.partnersTitle}</h2>
+      <p className="mt-0.5 text-sm leading-relaxed text-slate-300">
         {b.partnersHint(plan.groups.map(groupName).join(', '))}
         {plan.sameLine && ` ${b.partnersSame(nameOf(plan.entry.dex, plan.entry.form.label))}`}
       </p>
@@ -45,13 +46,13 @@ export const PartnerList: React.FC<PartnerListProps> = ({ plan, partners, battle
                 <button
                   type="button"
                   onClick={() => onOpenSpawn(byDex.get(entry.source)!.name)}
-                  className={`group flex h-full min-h-16 w-full items-center gap-2.5 rounded-xl border bg-slate-950/50 p-2 pr-3 text-left cursor-pointer hover:border-orange-400/60 ${
-                    passes.length ? 'border-orange-400/50' : 'border-slate-800'
+                  className={`group flex h-full min-h-16 w-full items-center gap-2.5 rounded-xl border-2 p-2 pr-3 text-left cursor-pointer hover:border-orange-300 ${
+                    passes.length ? 'border-orange-300/70 bg-orange-300/10' : 'border-slate-700 bg-slate-800/60'
                   }`}
                 >
-                  <PokemonSprite src={entry.form.sprite ?? byDex.get(entry.dex)?.sprite ?? ''} alt="" className="h-12 w-12 shrink-0" />
-                  <span className="min-w-0 flex-1 text-xs leading-snug text-slate-400">
-                    <span className="block text-sm font-bold text-white">{name}</span>
+                  <BigSprite src={entry.form.sprite ?? byDex.get(entry.dex)?.sprite ?? ''} className="h-14 w-14 shrink-0" />
+                  <span className="min-w-0 flex-1 text-[13px] leading-snug text-slate-300">
+                    <span className="block text-base font-bold text-white">{name}</span>
                     <span className="block">
                       {from ? t.builds.foundAs(from, t.rarityLabel(entry.rarity)) : t.rarityLabel(entry.rarity)} · {groups.map(groupName).join(', ')}
                     </span>
@@ -68,15 +69,7 @@ export const PartnerList: React.FC<PartnerListProps> = ({ plan, partners, battle
           })}
         </ul>
       )}
-      {partners.length > shown && (
-        <button
-          type="button"
-          onClick={() => setShown((n) => n + MORE)}
-          className="mt-3 min-h-10 w-full rounded-xl border border-slate-700 bg-slate-800/50 text-xs font-semibold text-slate-200 hover:bg-slate-800 cursor-pointer"
-        >
-          {b.partnersMore(partners.length - shown)}
-        </button>
-      )}
+      <MoreButton left={partners.length - shown} onClick={() => setShown((n) => n + MORE)} accent="orange" className="mt-3" t={t} />
     </Panel>
   );
 };

@@ -2,19 +2,18 @@ import React, { useMemo, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import type { BaseStats, BreedingSelection, Language, MoveInfo, MoveLearner, MovesData, PokemonType, SpawnEntry } from '../../types';
 import type { Translations } from '../../i18n/translations';
+import { applyFilters } from '../../utils/filterCounts';
 import { getThaiEffect } from '../../utils/battleTerms';
 import { countWays, getLearnWays, getMainWay, LEARN_WAYS, type LearnBy } from '../../utils/moves';
 import { useMoveLearners } from '../../utils/pokemonDetails';
 import { hasThai, matchPokemon } from '../../utils/searchName';
-import { ALL_TYPES } from '../../utils/typeEffectiveness';
-import { FilterSelect } from '../FilterSelect';
+import { FilterBar, TypeFilter } from '../FilterParts';
 import { PokemonSprite, TypeBadge } from '../TypeBadge';
 import { LearnWay } from './LearnWay';
 import { MoveNumbers } from './MoveNumbers';
 import { PriorityBadge } from './PriorityBadge';
 import { ClearButton } from '../ClearButton';
 import { LoadError } from '../LoadError';
-import { SearchBox } from '../SearchBox';
 import { MoreButton } from '../MoreButton';
 import { GoToButtons } from '../pokemon/GoToButtons';
 
@@ -50,7 +49,7 @@ export const MoveDetail: React.FC<MoveDetailProps> = ({ id, data, info, byDex, o
   const move = data.moves[id];
   const { data: learners, failed, retry } = useMoveLearners(id);
   const [query, setQuery] = useState('');
-  const [type, setType] = useState('');
+  const [type, setType] = useState<PokemonType | ''>('');
   const [way, setWay] = useState<LearnBy | ''>('');
   const [visible, setVisible] = useState(SHOWN);
   const [openKey, setOpenKey] = useState<string | null>(null);
@@ -81,11 +80,15 @@ export const MoveDetail: React.FC<MoveDetailProps> = ({ id, data, info, byDex, o
         .sort((a, b) => Number(a.ways[0] === 'star') - Number(b.ways[0] === 'star') || (move.stat ? (b.stats?.[move.stat] ?? 0) - (a.stats?.[move.stat] ?? 0) : 0) || a.dex - b.dex),
     [learners, byDex, data, move],
   );
-  const counts = useMemo(() => countWays(rows), [rows]);
-  const main = getMainWay(counts);
-  const others = LEARN_WAYS.filter((w) => w !== main && counts.has(w));
+  const wayCounts = useMemo(() => countWays(rows), [rows]);
+  const main = getMainWay(wayCounts);
+  const others = LEARN_WAYS.filter((w) => w !== main && wayCounts.has(w));
   const text = query.trim();
-  const shown = rows.filter((r) => (!way || r.ways.includes(way)) && (!type || r.types.includes(type as PokemonType)) && (!text || matchPokemon(r.entry, text) >= 0));
+  const { list: shown, counts: left } = applyFilters(
+    rows.filter((r) => !text || matchPokemon(r.entry, text) >= 0),
+    { way, type },
+    (r) => ({ way: r.ways, type: r.types }),
+  );
   const filtered = Boolean(text || type || way);
   const change = (set: () => void) => {
     set();
@@ -120,7 +123,7 @@ export const MoveDetail: React.FC<MoveDetailProps> = ({ id, data, info, byDex, o
           {main && (
             <section aria-label={x.howTitle}>
               <h3 className="mb-2 text-base font-bold text-white">{x.howTitle}</h3>
-              <LearnWay way={main} id={id} move={move} type={info.type} count={counts.get(main)} easiest={main !== 'star'} t={t} />
+              <LearnWay way={main} id={id} move={move} type={info.type} count={wayCounts.get(main)} easiest={main !== 'star'} t={t} />
               {others.length > 0 && (
                 <details className="group mt-2 rounded-xl border border-slate-800">
                   <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3 text-sm font-semibold text-slate-200 hover:text-white [&::-webkit-details-marker]:hidden">
@@ -129,7 +132,7 @@ export const MoveDetail: React.FC<MoveDetailProps> = ({ id, data, info, byDex, o
                   </summary>
                   <div className="grid gap-2 border-t border-slate-800 p-2 sm:grid-cols-2">
                     {others.map((w) => (
-                      <LearnWay key={w} way={w} id={id} move={move} type={info.type} count={counts.get(w)} t={t} />
+                      <LearnWay key={w} way={w} id={id} move={move} type={info.type} count={wayCounts.get(w)} t={t} />
                     ))}
                   </div>
                 </details>
@@ -147,9 +150,9 @@ export const MoveDetail: React.FC<MoveDetailProps> = ({ id, data, info, byDex, o
             </p>
             {rows.length > 6 && (
               <div className="mb-3 flex flex-col gap-3">
-                {counts.size > 1 && (
+                {wayCounts.size > 1 && (
                   <div role="group" aria-label={x.wayLabel} className="flex flex-wrap gap-1.5">
-                    {(['', ...counts.keys()] as (LearnBy | '')[]).map((w) => (
+                    {(['', ...wayCounts.keys()] as (LearnBy | '')[]).map((w) => (
                       <button
                         key={w}
                         type="button"
@@ -159,27 +162,23 @@ export const MoveDetail: React.FC<MoveDetailProps> = ({ id, data, info, byDex, o
                           way === w ? 'border-green-400 bg-green-400/20 text-green-100' : 'border-slate-700 bg-slate-950/60 text-slate-300 hover:border-slate-500 hover:text-white'
                         }`}
                       >
-                        {w ? x.ways[w] : t.moveSources.all} <span className="font-normal text-slate-400">{w ? counts.get(w) : move.count}</span>
+                        {w ? x.ways[w] : t.moveSources.all} <span className="font-normal text-slate-400">{w ? wayCounts.get(w) : move.count}</span>
                       </button>
                     ))}
                   </div>
                 )}
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 [&_select]:h-11">
-                  <div>
-                    <label htmlFor="move-pokemon" className="mb-1 block text-[12px] font-medium text-slate-400">
-                      {x.pokemonLabel}
-                    </label>
-                    <SearchBox value={query} onChange={(value) => change(() => setQuery(value))} placeholder={x.pokemonPlaceholder} id="move-pokemon" small accent="green" t={t} />
-                  </div>
-                  <FilterSelect
-                    id="move-learner-type"
-                    label={x.pokemonType}
-                    value={type}
-                    onChange={(value) => change(() => setType(value))}
-                    options={ALL_TYPES.map((v) => ({ value: v, label: t.typeNames[v] }))}
-                    allLabel={t.moveAllTypes}
-                    accent="emerald"
-                  />
+                <div>
+                  <FilterBar
+                    id="move-learner-filters"
+                    search={query}
+                    onSearch={(value) => change(() => setQuery(value))}
+                    active={type ? [{ label: t.typeNames[type], clear: () => change(() => setType('')) }] : []}
+                    accent="green"
+                    folded
+                    t={t}
+                  >
+                    <TypeFilter value={type} onChange={(value) => change(() => setType(value))} counts={left.type} narrow t={t} />
+                  </FilterBar>
                 </div>
                 {filtered && (
                   <div className="flex items-center justify-between gap-2">

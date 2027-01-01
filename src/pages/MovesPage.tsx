@@ -11,6 +11,7 @@ import { hasThai, matchPokemon } from '../utils/searchName';
 import { useShownCount } from '../utils/shownCount';
 import { ALL_TYPES } from '../utils/typeEffectiveness';
 import { TYPE_LOOKS } from '../components/cardLooks';
+import { ChoiceRow, withAll } from '../components/Choices';
 import { FilterToggle } from '../components/FilterToggle';
 import { Modal } from '../components/Modal';
 import { MoveDetail } from '../components/moves/MoveDetail';
@@ -54,30 +55,6 @@ const GOAL_ICONS: Record<MoveGoal, [LucideIcon, string]> = {
   swap: [ArrowLeftRight, 'text-teal-300'],
   field: [CloudSun, 'text-cyan-300'],
 };
-
-/** A few choices side by side, with one for all of them. */
-function Choice<T extends string>({ label, value, options, names, onChange, t }: { label: string; value: T | ''; options: readonly T[]; names: Record<T, string>; onChange: (value: T | '') => void; t: Translations }) {
-  return (
-    <div role="group" aria-label={label}>
-      <p aria-hidden className="mb-1 text-[12px] font-medium text-slate-400">
-        {label}
-      </p>
-      <div className="grid grid-cols-4 gap-1 rounded-xl border border-slate-700/80 bg-slate-950/90 p-1">
-        {(['', ...options] as (T | '')[]).map((o) => (
-          <button
-            key={o}
-            type="button"
-            aria-pressed={value === o}
-            onClick={() => onChange(o)}
-            className={`min-h-9 rounded-lg px-0.5 text-xs font-semibold cursor-pointer sm:min-h-7 ${value === o ? 'bg-green-400 text-slate-950' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`}
-          >
-            {o ? names[o] : t.moveSources.all}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSelect, onOpenSpawn, onOpenBuilds, onOpenBreeding, lang, t }) => {
   const x = t.movesPage;
@@ -197,8 +174,8 @@ export const MovesPage: React.FC<MovesPageProps> = ({ spawns, selectedId, onSele
             />
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <Choice label={t.moveCategoryLabel} value={category} options={CATEGORIES} names={t.moveCategories} onChange={(value) => change(() => setCategory(value))} t={t} />
-            <Choice label={t.movePriorityLabel} value={order} options={MOVE_ORDERS} names={t.moveOrders} onChange={(value) => change(() => setOrder(value))} t={t} />
+            <ChoiceRow label={t.moveCategoryLabel} value={category} options={withAll(CATEGORIES, t.moveCategories, t.moveSources.all)} onChange={(value) => change(() => setCategory(value))} accent="green" />
+            <ChoiceRow label={t.movePriorityLabel} value={order} options={withAll(MOVE_ORDERS, t.moveOrders, t.moveSources.all)} onChange={(value) => change(() => setOrder(value))} accent="green" />
           </div>
         </div>
       </Panel>

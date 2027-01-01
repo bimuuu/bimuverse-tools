@@ -1,4 +1,5 @@
-import type { BaseStats, BreedingData, BreedingSelection, CandidateEntry, CandidatesData, MoveSource } from '../types';
+import type { BaseStats, BattleData, BreedingData, BreedingSelection, CandidateEntry, CandidatesData, MoveSource } from '../types';
+import type { Build } from './buildAdvisor';
 import { NATURES } from './damage';
 
 // Follows the code of the Cobbreeding mod; see scripts/lib/breeding.mjs for the rules.
@@ -221,6 +222,19 @@ export function getUsefulIvs({ form }: CandidateEntry): (keyof BaseStats)[] {
   const base = form.baseStats;
   if (!base) return STATS;
   return STATS.filter((k) => k !== (base.atk >= base.spa ? 'spa' : 'atk'));
+}
+
+/** A set as goals: every IV but that of an attack no move uses. */
+export function getSetGoals({ nature, ability, moves }: Build, battle: BattleData): Pick<BreedingSelection, 'ivs' | 'nature' | 'hidden' | 'moves'> {
+  const used = new Set(moves.map((m) => battle.moves[m.id].category));
+  const eggMoves = moves.filter((m) => m.origin.source === 'egg').map((m) => m.id);
+  const wanted = nature.toLowerCase();
+  return {
+    ivs: STATS.filter((k) => !(k === 'atk' && !used.has('physical')) && !(k === 'spa' && !used.has('special'))),
+    nature: NATURES[wanted]?.up ? wanted : undefined,
+    hidden: ability?.hidden || undefined,
+    moves: eggMoves.length ? eggMoves : undefined,
+  };
 }
 
 export function readBreeding(params: URLSearchParams): BreedingSelection {

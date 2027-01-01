@@ -22,6 +22,8 @@ import { hasLegendaryGuide } from '../../utils/legendary';
 import { isRaidBoss } from '../../utils/raid';
 import { getPokemonCategories } from '../../utils/pokemonCategories';
 import { BigSprite } from '../BigSprite';
+import { Choice } from '../Choices';
+import { FormPicker, getFormText, ONE_PER_TYPE } from './FormPicker';
 import { TYPE_LOOKS } from '../cardLooks';
 import { CategoryPill } from '../category/CategoryPill';
 import { getCategoryCard } from '../category/categoryLooks';
@@ -73,8 +75,6 @@ const TITLE = 'text-base font-bold text-white';
 const SUMMARY = 'flex min-h-9 cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-slate-200 hover:text-white [&::-webkit-details-marker]:hidden';
 const MAX_STAT = 220;
 const LEVELS = [50, 100] as const;
-/** More variants than this (e.g. Arceus' 18 types) go in a dropdown. */
-const MAX_VARIANT_BUTTONS = 6;
 
 const deltaColor = (delta: number) => (delta > 0 ? 'text-emerald-400' : 'text-rose-400');
 const optionClass = (active: boolean) =>
@@ -203,11 +203,11 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
   ];
 
   const specialOptions = [
-    ...specialForms.map((f, idx) => ({ id: `s${idx}`, label: f.label })),
-    ...(zMoves.length ? [{ id: 'z', label: 'Z-Move' }] : []),
+    ...specialForms.map((f, idx) => ({ id: `s${idx}`, text: f.label, types })),
+    ...(zMoves.length ? [{ id: 'z', text: 'Z-Move', types }] : []),
   ];
-  const variantLabel = (v: PokemonDetailForm) => v.label?.replace(/-/g, ' ') ?? t.normalForm;
-  const variantsInDropdown = variants.length > MAX_VARIANT_BUTTONS;
+  const variantOptions = variants.map((v, idx) => ({ id: `v${idx}`, text: getFormText(v.label, t), types: v.types }));
+  const onePerType = variants.length > ONE_PER_TYPE;
   const loadError = (onRetry: () => void) => (
     <LoadError onRetry={onRetry} t={t} />
   );
@@ -256,45 +256,13 @@ export const PokemonDetail: React.FC<PokemonDetailProps> = ({
         </div>
       </header>
 
-      {(variants.length > 1 || specialOptions.length > 0) && (
-        <div role="group" aria-label={t.battleFormLabel} className="flex flex-wrap gap-2">
-          {variantsInDropdown ? (
-            <select
-              value={selected.startsWith('v') ? selected : ''}
-              onChange={(e) => setSelected(e.target.value)}
-              aria-label={t.battleFormLabel}
-              className={`${optionClass(selected.startsWith('v'))} bg-slate-950`}
-            >
-              {!selected.startsWith('v') && <option value="">{t.normalForm}…</option>}
-              {variants.map((v, idx) => (
-                <option key={v.label ?? ''} value={`v${idx}`} className="bg-slate-900">
-                  {variantLabel(v)}
-                </option>
-              ))}
-            </select>
-          ) : (
-            variants.map((v, idx) => (
-              <button
-                key={v.label ?? ''}
-                type="button"
-                aria-pressed={selected === `v${idx}`}
-                onClick={() => setSelected(`v${idx}`)}
-                className={optionClass(selected === `v${idx}`)}
-              >
-                {variantLabel(v)}
-              </button>
-            ))
-          )}
+      <FormPicker options={onePerType ? variantOptions : [...variantOptions, ...specialOptions]} value={selected} onChange={setSelected} accent="violet" t={t} />
+      {onePerType && specialOptions.length > 0 && (
+        <div className="-mt-2 flex flex-wrap gap-1.5">
           {specialOptions.map((o) => (
-            <button
-              key={o.id}
-              type="button"
-              aria-pressed={selected === o.id}
-              onClick={() => setSelected(o.id)}
-              className={optionClass(selected === o.id)}
-            >
-              {o.label}
-            </button>
+            <Choice key={o.id} active={selected === o.id} accent="violet" onClick={() => setSelected(o.id)}>
+              {o.text}
+            </Choice>
           ))}
         </div>
       )}

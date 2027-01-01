@@ -2,7 +2,7 @@ import React from 'react';
 import { Coins, PiggyBank, ShoppingBasket, Swords, type LucideIcon } from 'lucide-react';
 import type { Language, MoneyCalc, MoneyData, TrainersDataset } from '../../types';
 import type { Translations } from '../../i18n/translations';
-import { FILTER_BUTTON, FILTER_IDLE } from '../FilterParts';
+import { FILTER_BUTTON, FILTER_IDLE } from '../Choices';
 import { Panel } from '../Panel';
 import { BasketCalculator } from './BasketCalculator';
 import { BattleCalculator } from './BattleCalculator';

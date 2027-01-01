@@ -1,17 +1,21 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useRef } from 'react';
+import { Egg } from 'lucide-react';
 import type { BreedingSelection, Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { PageNotes } from '../components/PageNotes';
 import { PokemonPicker } from '../components/builds/PokemonPicker';
 import { ExampleCards } from '../components/pokemon/ExampleCards';
-import { GoalPicker } from '../components/breeding/GoalPicker';
+import { BreedingResult } from '../components/breeding/BreedingResult';
+import { GoalPicker, type GoalSet } from '../components/breeding/GoalPicker';
+import { getFinalName } from '../components/builds/SetChoices';
+import { CALC_GRID, PhoneBar, RESULT_BOX } from '../components/CalcParts';
+import { FormPicker, getFormText } from '../components/pokemon/FormPicker';
 import { PartnerList } from '../components/breeding/PartnerList';
 import { PlanSteps } from '../components/breeding/PlanSteps';
 import { PokemonBanner } from '../components/pokemon/PokemonBanner';
-import { getChances, getPlan, rankPartners } from '../utils/breeding';
-import { useBattleData, useBreeding, useCandidates } from '../utils/pokemonDetails';
-import { formatShare } from '../utils/spawnFood';
-import { triesFor } from '../utils/shiny';
+import { getChances, getPlan, getSetGoals, rankPartners } from '../utils/breeding';
+import { DEFAULT_LEVEL, evaluateMember } from '../utils/evaluateMember';
+import { useBattleData, useBreeding, useBuilds, useCandidates, usePokemonDetails } from '../utils/pokemonDetails';
 import { ClearButton } from '../components/ClearButton';
 import { LoadError } from '../components/LoadError';
 import { PageHeader } from '../components/PageHeader';
@@ -38,6 +42,7 @@ const MANY_EGGS = 300;
 
 export const BreedingPage: React.FC<BreedingPageProps> = ({ spawns, selection, onChange, onOpenSpawn, onOpenRaid, onOpenShiny, onOpenLegendary, lang, t }) => {
   const b = t.breeding;
+  const resultRef = useRef<HTMLElement>(null);
   const breeding = useBreeding();
   const byDex = useByDex(spawns);
   const pokemon = selection.dexId ? byDex.get(selection.dexId) : undefined;
@@ -62,6 +67,27 @@ export const BreedingPage: React.FC<BreedingPageProps> = ({ spawns, selection, o
   );
   const forms = useMemo(() => candidates.data?.list.filter((e) => e.dex === pokemon?.dexId) ?? [], [candidates.data, pokemon]);
 
+  const details = usePokemonDetails(pokemon?.dexId ?? 0);
+  const builds = useBuilds(Boolean(pokemon));
+  const sets = useMemo(() => {
+    if (details.failed || builds.failed) return [];
+    if (!pokemon || !plan || !details.data || !builds.data || !battle.data) return null;
+    const { options } = evaluateMember({ dexId: pokemon.dexId!, form: selection.form }, pokemon, details.data, { level: DEFAULT_LEVEL, battle: battle.data, builds: builds.data });
+    // Eevee can become several Pokémon, so its sets name the evolution too.
+    const severalFinals = new Set(options.map((o) => o.build.borrowedFrom)).size > 1;
+    const found = new Map<string, GoalSet>();
+    for (const { build } of options) {
+      const all = getSetGoals(build, battle.data);
+      const moves = all.moves?.filter((m) => plan.eggMoves.includes(m));
+      const wanted = { ...all, moves: moves?.length ? moves : undefined, hidden: (all.hidden && Boolean(plan.hidden)) || undefined };
+      const role = build.role ? t.builds.roles[build.role] ?? build.role : t.builds.customRole;
+      const name = severalFinals && build.borrowedFrom ? `${getFinalName(spawns, build.borrowedFrom)}: ${role}` : role;
+      const key = name + JSON.stringify(wanted);
+      if (!found.has(key)) found.set(key, { name, goals: wanted });
+    }
+    return [...found.values()];
+  }, [pokemon, plan, selection.form, details.data, details.failed, builds.data, builds.failed, battle.data, spawns, t]);
+
   const nameOf = (dexId: number, form?: string) => {
     const name = byDex.get(dexId)?.name ?? '';
     // "Alola-Bias" is a normal-looking Pokémon that evolves the Alolan way.
@@ -74,19 +100,18 @@ export const BreedingPage: React.FC<BreedingPageProps> = ({ spawns, selection, o
 
   const chance = chances?.chance ?? 1;
   const eggs = Math.max(1, Math.round(1 / chance));
-  const hours = data ? ((eggs * (data.minutes[0] + data.minutes[1])) / 2) / 60 : 0;
   const count = (n: number) => n.toLocaleString('en');
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       <PageHeader title={b.title} subtitle={b.subtitle} />
 
-      <Panel raised className="flex flex-col gap-3 sm:flex-row sm:items-end">
-        <div className="w-full sm:w-80">
+      <Panel raised className="flex items-end gap-2 sm:gap-3">
+        <div className="min-w-0 flex-1 sm:max-w-80">
           <PokemonPicker spawns={spawns} label={b.pick} selected={pokemon} onSelect={select} t={t} />
         </div>
         {pokemon && (
-          <ClearButton onClick={() => onChange({})} className="w-fit">{b.clear}</ClearButton>
+          <ClearButton onClick={() => onChange({})} className="shrink-0">{b.clear}</ClearButton>
         )}
       </Panel>
 
@@ -108,52 +133,16 @@ export const BreedingPage: React.FC<BreedingPageProps> = ({ spawns, selection, o
               sprite={plan.entry.form.sprite ?? pokemon.sprite}
               types={plan.entry.form.types}
               facts={plan.parents.length > 0 && plan.baby.dex !== plan.entry.dex && <span className="w-full">{b.hatchesAs(nameOf(plan.baby.dex, plan.baby.form))}</span>}
-              corner={
-                plan.parents.length > 0 && (
-                  <div className="rounded-xl bg-slate-950/70 px-4 py-3 sm:min-w-72" aria-live="polite">
-                    {chance < 1 ? (
-                      <>
-                        <p className="text-xs text-slate-300">{b.chance}</p>
-                        <p className="text-2xl font-extrabold leading-tight text-orange-200">
-                          {b.oneIn(count(eggs))} <span className="text-sm font-semibold text-slate-300">({formatShare(chance)})</span>
-                        </p>
-                        <p className="mt-1 text-xs text-slate-300">{b.average(count(eggs), b.time(hours))}</p>
-                        <p className="text-xs text-slate-400">{b.most(count(triesFor(chance, 0.9)))}</p>
-                        {chances.parts.length > 1 && (
-                          <p className="mt-1 text-xs text-slate-400">{chances.parts.map((p) => `${b.parts[p.id]} ${formatShare(p.chance)}`).join(' × ')}</p>
-                        )}
-                      </>
-                    ) : (
-                      <>
-                        <p className="text-sm font-bold text-orange-200">{goals.nature || goals.moves || goals.ivs ? b.everyEggGoal : b.everyEgg}</p>
-                        <p className="mt-0.5 text-xs text-slate-300">{b.everyEggHint}</p>
-                      </>
-                    )}
-                  </div>
-                )
-              }
               t={t}
             />
-            {forms.length > 1 && (
-              <div role="group" aria-label={t.battleFormLabel} className="flex flex-wrap gap-2 p-3 sm:px-4">
-                {forms.map((f) => {
-                  const on = f === plan.entry;
-                  return (
-                    <button
-                      key={f.form.label ?? ''}
-                      type="button"
-                      aria-pressed={on}
-                      onClick={() => onChange({ ...selection, form: f.form.label })}
-                      className={`min-h-9 rounded-lg border px-3 text-xs font-semibold cursor-pointer ${
-                        on ? 'border-orange-400/70 bg-orange-400/20 text-orange-100' : 'border-slate-700 bg-slate-950/60 text-slate-300 hover:border-slate-500 hover:text-white'
-                      }`}
-                    >
-                      {f.form.label?.replace(/-/g, ' ') ?? t.normalForm}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
+            <FormPicker
+              options={forms.map((f) => ({ id: f.form.label ?? '', text: getFormText(f.form.label, t), types: f.form.types }))}
+              value={plan.entry.form.label ?? ''}
+              onChange={(id) => onChange({ ...selection, form: id || undefined })}
+              accent="orange"
+              className="p-3 sm:px-4"
+              t={t}
+            />
           </Panel>
 
           {plan.parents.length === 0 ? (
@@ -162,10 +151,18 @@ export const BreedingPage: React.FC<BreedingPageProps> = ({ spawns, selection, o
             </EmptyBox>
           ) : (
             <>
-              <GoalPicker key={pokemon.dexId} plan={plan} selection={goals} onChange={(change) => onChange({ ...goals, ...change })} battle={battle.data} t={t} />
-              {eggs > MANY_EGGS && chances.parts.length > 1 && (
-                <p className="rounded-xl border border-amber-400/40 bg-amber-400/10 px-3 py-2.5 text-sm text-amber-100">{b.tooMany}</p>
-              )}
+              <Panel as="section" className="sm:p-5">
+                <div className={CALC_GRID}>
+                  <div className="min-w-0">
+                    <GoalPicker key={pokemon.dexId} plan={plan} selection={goals} onChange={(change) => onChange({ ...goals, ...change })} sets={sets} battle={battle.data} t={t} />
+                    {eggs > MANY_EGGS && chances.parts.length > 1 && <p className="mt-3 rounded-xl bg-amber-300/15 px-3 py-2.5 text-sm font-semibold text-amber-100">{b.tooMany}</p>}
+                    <PhoneBar icon={Egg} label={chance < 1 ? b.average : b.everyEggShort} value={b.eggs(count(eggs))} target={resultRef} accent="orange" />
+                  </div>
+                  <section ref={resultRef} aria-label={b.average} className={RESULT_BOX}>
+                    <BreedingResult data={data} plan={plan} goals={goals} chances={chances} eggs={eggs} byDex={byDex} nameOf={nameOf} t={t} />
+                  </section>
+                </div>
+              </Panel>
               <PlanSteps
                 data={data}
                 candidates={candidates.data}

@@ -17,6 +17,7 @@ import { ItemIcon } from '../components/items/ItemIcon';
 import { OpenItemButton } from '../components/items/OpenItemButton';
 import { WayDetails, type WayTexts } from '../components/items/WayDetails';
 import { LoadError } from '../components/LoadError';
+import { NaturePicker, type NatureUp } from '../components/NaturePicker';
 import { PageHeader } from '../components/PageHeader';
 import { Panel } from '../components/Panel';
 import { TypeButtons } from '../components/TypeButtons';
@@ -141,27 +142,21 @@ export const UpgradePage: React.FC<UpgradePageProps> = ({ spawns, source, arrivi
   const answer = getUpgrade({ goal, up, down, stat, zero: zero === '0', wish, type, urshifu: who === 'urshifu' });
   const texts: WayTexts | null = items.data && { data: items.data, pokemonOf: (dex) => byDex.get(dex), lang, t };
   const statName = (s: string) => t.training.stats[s as keyof typeof t.training.stats];
-  const statOptions = NATURE_STATS.map((id) => ({ id: id as string, label: statName(id) }));
 
   const choices = () => {
     switch (goal) {
       case 'nature':
         return (
-          <>
-            <Options
-              title={x.raise}
-              options={[...statOptions, { id: 'none', label: x.neutral }]}
-              value={up}
-              onChange={(id) => {
-                setUp(id as typeof up);
-                if (id === down || id === 'none') setDown('');
-              }}
-              className="grid-cols-2 min-[400px]:grid-cols-3 sm:grid-cols-6"
-            />
-            {up && up !== 'none' && (
-              <Options title={x.lower} options={statOptions.map((o) => ({ ...o, off: o.id === up }))} value={down} onChange={(id) => setDown(id as typeof down)} className="grid-cols-2 min-[400px]:grid-cols-3 sm:grid-cols-5" />
-            )}
-          </>
+          <NaturePicker
+            up={up as NatureUp}
+            down={down}
+            onChange={(nextUp, nextDown) => {
+              setUp(nextUp);
+              setDown(nextDown);
+            }}
+            neutral
+            t={t}
+          />
         );
       case 'iv':
         return (

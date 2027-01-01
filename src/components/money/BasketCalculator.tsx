@@ -12,7 +12,8 @@ import { TileFilter } from '../FilterParts';
 import { ItemIcon } from '../items/ItemIcon';
 import { LoadError } from '../LoadError';
 import { SearchBox } from '../SearchBox';
-import { CALC_GRID, ItemTile, MoreItems, PhoneTotal, RESULT_BOX, Stepper, Total } from './MoneyParts';
+import { CALC_GRID, PhoneBar, RESULT_BOX } from '../CalcParts';
+import { ItemTile, MoreItems, Stepper, Total } from './MoneyParts';
 
 const FOUND = 12;
 const KIND_LOOKS = { ...ITEM_LOOKS, popular: { icon: Star, tile: 'bg-emerald-300' } };
@@ -48,7 +49,7 @@ const Content: React.FC<BasketCalculatorProps & { data: ItemFinderData }> = ({ d
   const kinds = visits.reduce((n, visit) => n + visit.rows.length, 0);
 
   return (
-    <div className={CALC_GRID}>
+    <div className={`mt-4 ${CALC_GRID}`}>
       <div className="flex min-w-0 flex-col gap-3">
         <SearchBox
           value={query}
@@ -99,7 +100,7 @@ const Content: React.FC<BasketCalculatorProps & { data: ItemFinderData }> = ({ d
         {found.length > shown.length && (
           <MoreItems onClick={() => setAllShown(true)}>{t.money.moreItems(found.length - shown.length)}</MoreItems>
         )}
-        {kinds > 0 && <PhoneTotal icon={ShoppingBasket} label={b.see(kinds)} amount={total} target={listRef} />}
+        {kinds > 0 && <PhoneBar icon={ShoppingBasket} label={b.see(kinds)} value={formatMoney(total)} target={listRef} />}
       </div>
 
       <section ref={listRef} aria-labelledby="basket-title" className={`${RESULT_BOX} lg:flex lg:max-h-[calc(100vh-7rem)] lg:flex-col`}>

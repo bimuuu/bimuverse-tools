@@ -12,7 +12,7 @@ import type { TeamMember } from '../utils/team';
 import type { Candidate, RarityLimit } from '../utils/teamAdvisor';
 import { getTrainers } from '../utils/trainers';
 import { BigSprite } from '../components/BigSprite';
-import { FormButtons, FormSelect } from '../components/builds/SetChoices';
+import { FormChoices } from '../components/builds/SetChoices';
 import { PokemonPicker } from '../components/builds/PokemonPicker';
 import { TYPE_LOOKS } from '../components/cardLooks';
 import { ClearButton } from '../components/ClearButton';
@@ -229,10 +229,7 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, trainersData
           </div>
         )}
         {evaluatedFoe && (
-          <div className="mt-4 [&>div:last-child]:mb-0">
-            <FormSelect evaluated={evaluatedFoe} onChange={(next) => (setForm(next ?? ''), setShow(''))} t={t} />
-            <FormButtons evaluated={evaluatedFoe} onChange={(next) => (setForm(next ?? ''), setShow(''))} t={t} />
-          </div>
+          <FormChoices evaluated={evaluatedFoe} onChange={(next) => (setForm(next ?? ''), setShow(''))} className="mt-4" t={t} />
         )}
       </Panel>
 
@@ -241,7 +238,7 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, trainersData
           <section className="mt-6">
             <h2 className="text-lg font-bold text-white">{x.acesTitle}</h2>
             <p className="mb-3 mt-0.5 text-sm text-slate-300">{x.acesHint}</p>
-            <RegionModeBar id="counters-mode" region={region} mode={mode} onRegion={setRegion} onMode={setMode} accent="amber" t={t} />
+            <RegionModeBar region={region} mode={mode} onRegion={setRegion} onMode={setMode} accent="amber" t={t} />
             <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
               {trainers.filter((tr) => tr.team.length).map((tr) => {
                 const ace = tr.team[getAceSlot(tr)];

@@ -3,22 +3,11 @@ import { X, type LucideIcon } from 'lucide-react';
 import type { PokemonType } from '../types';
 import type { Translations } from '../i18n/translations';
 import { GENERATIONS, isDeadEnd, type Generation } from '../utils/filterCounts';
+import { ACCENTS, type Accent } from './accents';
+import { FILTER_BUTTON, FILTER_IDLE } from './Choices';
 import { FilterToggle } from './FilterToggle';
 import { TypeButtons } from './TypeButtons';
 import { SearchBox } from './SearchBox';
-
-/** Shape of a filter button; the page gives the colours of the chosen one. */
-export const FILTER_BUTTON = 'min-h-11 min-w-0 rounded-xl border-2 text-[13px] font-bold leading-tight cursor-pointer disabled:cursor-default disabled:opacity-40';
-export const FILTER_IDLE = 'border-slate-700 bg-slate-800/80 text-white enabled:hover:border-slate-400';
-
-/** Colours of what is chosen. */
-const ACTIVE = {
-  emerald: 'border-emerald-300 bg-emerald-300',
-  violet: 'border-violet-300 bg-violet-300',
-  amber: 'border-amber-300 bg-amber-300',
-  blue: 'border-blue-300 bg-blue-300',
-};
-type Accent = keyof typeof ACTIVE;
 
 export const FilterGroup: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <div>
@@ -81,15 +70,18 @@ interface ChoiceProps<T extends string> {
   t: Translations;
 }
 
-export const TypeFilter: React.FC<ChoiceProps<PokemonType>> = ({ value, onChange, counts, t }) => (
+const TYPE_COLUMNS = 'grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-9 xl:grid-cols-[repeat(18,minmax(0,1fr))]';
+
+/** `narrow` is for a window, which does not get as wide as the page. */
+export const TypeFilter: React.FC<ChoiceProps<PokemonType> & { narrow?: boolean }> = ({ value, onChange, counts, narrow, t }) => (
   <FilterGroup title={t.filterType}>
     <TypeButtons
       selected={value ? [value] : []}
       onToggle={(type) => onChange(value === type ? '' : type)}
       isOff={(type) => isDeadEnd(value, counts, type)}
       label={t.filterType}
-      stacked
-      className="grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-9 xl:grid-cols-[repeat(18,minmax(0,1fr))]"
+      stacked={!narrow}
+      className={narrow ? 'grid-cols-3 md:grid-cols-6' : TYPE_COLUMNS}
       t={t}
     />
   </FilterGroup>
@@ -106,7 +98,7 @@ export const GenFilter: React.FC<ChoiceProps<Generation> & { accent: Accent }> =
           aria-label={t.genOption(Number(id))}
           disabled={isDeadEnd(value, counts, id)}
           onClick={() => onChange(value === id ? '' : id)}
-          className={`${FILTER_BUTTON} ${value === id ? `text-slate-950 ${ACTIVE[accent]}` : FILTER_IDLE}`}
+          className={`${FILTER_BUTTON} ${value === id ? `text-slate-950 ${ACCENTS[accent].active}` : FILTER_IDLE}`}
         >
           {id}
         </button>
@@ -125,29 +117,31 @@ interface FilterBarProps {
   /** Filters in use, in words. */
   active: { label: string; clear: () => void }[];
   accent: Accent;
+  /** Folds the buttons away on every screen, for a list inside a window. */
+  folded?: boolean;
   /** The buttons. */
   children: React.ReactNode;
   t: Translations;
 }
 
 /** Search box with the filter buttons below. Phones fold the buttons away and show what is chosen instead. */
-export const FilterBar: React.FC<FilterBarProps> = ({ id, search, onSearch, placeholder, active, accent, children, t }) => {
+export const FilterBar: React.FC<FilterBarProps> = ({ id, search, onSearch, placeholder, active, accent, folded, children, t }) => {
   const [open, setOpen] = useState(false);
   return (
     <>
       <div className="flex items-center gap-2">
-        <SearchBox value={search} onChange={onSearch} placeholder={placeholder ?? t.searchPlaceholder} accent={accent} className="min-w-0 flex-1" t={t} />
-        <FilterToggle open={open} onToggle={() => setOpen(!open)} count={active.length} controls={id} t={t} />
+        <SearchBox value={search} onChange={onSearch} placeholder={placeholder ?? t.searchPlaceholder} accent={accent} small={folded} className="min-w-0 flex-1" t={t} />
+        <FilterToggle open={open} onToggle={() => setOpen(!open)} count={active.length} controls={id} always={folded} t={t} />
       </div>
 
       {!open && active.length > 0 && (
-        <div role="group" aria-label={t.activeFilters} className="mt-3 flex flex-wrap gap-2 sm:hidden">
+        <div role="group" aria-label={t.activeFilters} className={`mt-3 flex flex-wrap gap-2 ${folded ? '' : 'sm:hidden'}`}>
           {active.map(({ label, clear }) => (
             <button
               key={label}
               type="button"
               onClick={clear}
-              className={`inline-flex min-h-10 items-center gap-1.5 rounded-xl border-2 px-3 text-sm font-bold text-slate-950 cursor-pointer ${ACTIVE[accent]}`}
+              className={`inline-flex min-h-10 items-center gap-1.5 rounded-xl border-2 px-3 text-sm font-bold text-slate-950 cursor-pointer ${ACCENTS[accent].active}`}
             >
               {label}
               <X aria-hidden className="h-4 w-4 shrink-0" />
@@ -156,7 +150,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({ id, search, onSearch, plac
         </div>
       )}
 
-      <div id={id} className={`mt-4 flex-col gap-3 sm:flex ${open ? 'flex' : 'hidden'}`}>
+      <div id={id} className={`mt-4 flex-col gap-3 ${folded ? '' : 'sm:flex'} ${open ? 'flex' : 'hidden'}`}>
         {children}
       </div>
     </>

@@ -8,6 +8,7 @@ import { ExampleCards } from '../components/pokemon/ExampleCards';
 import { BallCard } from '../components/catching/BallCard';
 import { BallTable } from '../components/catching/BallTable';
 import { SituationPicker } from '../components/catching/SituationPicker';
+import { FormPicker, getFormText } from '../components/pokemon/FormPicker';
 import { PokemonBanner } from '../components/pokemon/PokemonBanner';
 import { getAdvice, getConditions, getTarget, getTips, isOutleveled, rankBalls } from '../utils/catching';
 import { useCatching, usePokemonDetails } from '../utils/pokemonDetails';
@@ -26,8 +27,6 @@ interface CatchingPageProps {
   t: Translations;
 }
 
-/** More than this go into a list. */
-const FEW_FORMS = 6;
 const EXAMPLES = [143, 149, 94, 144, 25, 448];
 
 export const CatchingPage: React.FC<CatchingPageProps> = (props) => {
@@ -104,37 +103,15 @@ const Content: React.FC<CatchingPageProps & { pokemon: SpawnEntry; dexId: number
           className="-mx-4 -mt-4 rounded-t-2xl"
           t={t}
         />
-        {forms.length > 1 && forms.length <= FEW_FORMS && (
-          <div role="group" aria-label={t.battleFormLabel} className="mt-3 flex flex-wrap gap-1.5">
-            {forms.map((f) => (
-              <button
-                key={f.label ?? ''}
-                type="button"
-                aria-pressed={f === form}
-                onClick={() => onChange({ ...selection, form: f.label })}
-                className={`min-h-10 rounded-lg border px-3 text-xs font-semibold cursor-pointer sm:min-h-9 ${
-                  f === form ? 'border-red-400 bg-red-400/15 text-red-100' : 'border-slate-700 bg-slate-950/60 text-slate-300 hover:border-slate-500 hover:text-white'
-                }`}
-              >
-                {f.label?.replace(/-/g, ' ') ?? t.normalForm}
-              </button>
-            ))}
-          </div>
-        )}
-        {forms.length > FEW_FORMS && (
-          <select
-            aria-label={t.battleFormLabel}
-            value={form.label ?? ''}
-            onChange={(e) => onChange({ ...selection, form: e.target.value || undefined })}
-            className="mt-3 min-h-10 w-full rounded-xl border border-slate-700/80 bg-slate-950/90 px-3 text-sm text-white outline-none focus:border-red-400"
-          >
-            {forms.map((f) => (
-              <option key={f.label ?? ''} value={f.label ?? ''}>
-                {f.label?.replace(/-/g, ' ') ?? t.normalForm}
-              </option>
-            ))}
-          </select>
-        )}
+        <FormPicker
+          options={forms.map((f) => ({ id: f.label ?? '', text: getFormText(f.label, t), types: f.types }))}
+          value={form.label ?? ''}
+          onChange={(id) => onChange({ ...selection, form: id || undefined })}
+          accent="red"
+          className="mt-3"
+          typeColumns="grid-cols-3 md:grid-cols-6 lg:grid-cols-3"
+          t={t}
+        />
         <SituationPicker selection={situation} onChange={onChange} conditions={possible} meal={data.meal} t={t} />
         <div aria-live="polite" className="sticky bottom-0 z-10 -mx-4 -mb-4 mt-4 flex items-center justify-between gap-3 rounded-b-2xl border-t border-red-400/40 bg-slate-900 px-4 py-2.5 lg:hidden">
           <span className="min-w-0">

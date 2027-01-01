@@ -73,7 +73,6 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({ trainersData, selectio
 
       <Panel raised>
         <RegionModeBar
-          id="journey-mode"
           region={region}
           mode={mode}
           onRegion={(r) => show({ region: r })}

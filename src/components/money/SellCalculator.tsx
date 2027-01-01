@@ -8,7 +8,9 @@ import { TileFilter } from '../FilterParts';
 import { ItemIcon } from '../items/ItemIcon';
 import { OpenItemButton } from '../items/OpenItemButton';
 import { SearchBox } from '../SearchBox';
-import { CALC_GRID, Choice, ItemTile, MoreItems, PhoneTotal, RESULT_BOX, Stepper, Total } from './MoneyParts';
+import { CALC_GRID, PhoneBar, RESULT_BOX } from '../CalcParts';
+import { Choice } from '../Choices';
+import { ItemTile, MoreItems, Stepper, Total } from './MoneyParts';
 
 const MAX_COUNT = 99999;
 const AMOUNTS = [1, 16, 64];
@@ -53,7 +55,7 @@ export const SellCalculator: React.FC<SellCalculatorProps> = ({ data, sell, onSe
   const shown = allShown ? found : found.slice(0, FOUND);
 
   return (
-    <div className={CALC_GRID}>
+    <div className={`mt-4 ${CALC_GRID}`}>
       <div className="flex min-w-0 flex-col gap-3">
         <SearchBox
           value={query}
@@ -99,7 +101,7 @@ export const SellCalculator: React.FC<SellCalculatorProps> = ({ data, sell, onSe
           <p className="rounded-xl bg-slate-800/60 px-4 py-6 text-center text-sm text-slate-300">{m.itemNotFound}</p>
         )}
         {found.length > shown.length && <MoreItems onClick={() => setAllShown(true)}>{m.moreItems(found.length - shown.length)}</MoreItems>}
-        <PhoneTotal icon={Coins} label={`${item.name} ×${formatMoney(amount)}`} amount={sale.total} target={resultRef} />
+        <PhoneBar icon={Coins} label={`${item.name} ×${formatMoney(amount)}`} value={formatMoney(sale.total)} target={resultRef} />
       </div>
 
       <section ref={resultRef} aria-label={m.total} className={`${RESULT_BOX} flex flex-col gap-4`}>

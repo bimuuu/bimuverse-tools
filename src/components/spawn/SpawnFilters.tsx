@@ -6,7 +6,8 @@ import type { PokemonCategory } from '../../types';
 import { isDeadEnd } from '../../utils/filterCounts';
 import { SPAWN_RARITIES, type SpawnFilterCounts, type SpawnFilterValues, type SpawnRarity } from '../../utils/spawnFilters';
 import { CATEGORY_LOOKS } from '../category/categoryLooks';
-import { FILTER_BUTTON, FILTER_IDLE, FilterGroup, GenFilter, TileFilter, TypeFilter } from '../FilterParts';
+import { FILTER_BUTTON, FILTER_IDLE } from '../Choices';
+import { FilterGroup, GenFilter, TileFilter, TypeFilter } from '../FilterParts';
 
 interface SpawnFiltersProps {
   chosen: SpawnFilterValues;
