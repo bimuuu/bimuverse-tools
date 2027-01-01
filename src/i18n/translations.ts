@@ -628,6 +628,8 @@ export interface Translations {
     stats: Record<RideStat, string>;
     easy: string;
     group: string;
+    starters: string;
+    startersHint: string;
     searchPlaceholder: string;
     count: (count: number) => string;
     none: string;
@@ -1651,6 +1653,11 @@ export interface Translations {
     stars: string;
     crystal: string;
     startHint: string;
+    forYou: string;
+    forYouText: (cap: number, stars: number) => string;
+    forYouNote: string;
+    noProgress: string;
+    setProgress: string;
     fight: string;
     chooseType: string;
     sevenHint: string;
@@ -2548,6 +2555,8 @@ const th: Translations = {
     stats: { speed: "ความเร็ว", accel: "อัตราเร่ง", skill: "การควบคุม", jump: "กระโดด" },
     easy: "หาง่าย",
     group: "นั่งได้หลายคน",
+    starters: "ตัวแนะนำให้เริ่ม",
+    startersHint: "ตัวที่เร็วที่สุดในกลุ่มที่หาไม่ยาก กดเพื่อดูรายละเอียด",
     searchPlaceholder: "ค้นหาโปเกม่อนที่ขี่ได้",
     count: (count) => `ขี่ได้ ${count} ตัว`,
     none: "ไม่มีตัวที่ตรงกับที่เลือก ลองเลือกให้น้อยลง",
@@ -3833,6 +3842,11 @@ const th: Translations = {
     stars: "คริสตัลกี่ดาว",
     crystal: "ธาตุของคริสตัล",
     startHint: "เลือกดาวและธาตุของคริสตัลที่เจอ เพื่อดูวิธีสู้และของรางวัล หรือค้นหาตัวที่อยากได้ด้านล่าง",
+    forYou: "แนะนำ",
+    forYouText: (cap, stars) => `ตอนนี้ใช้ได้ถึง Lv. ${cap} แนะนำ ${stars} ดาว`,
+    forYouNote: "เทียบจากเลเวลเท่านั้น ดาวสูงบอสเลือดเยอะ ควรมีเพื่อนช่วย",
+    noProgress: "อยากรู้ว่าควรลงกี่ดาว บอกก่อนว่าชนะยิมไหนมาแล้ว",
+    setProgress: "เลือกยิมที่ชนะ",
     fight: "วิธีสู้",
     chooseType: "เลือกธาตุของคริสตัลด้านบน แล้วจะบอกว่าควรใช้ท่าธาตุอะไร",
     sevenHint: "7★ ส่วนใหญ่เป็น Mega, Gigantamax และตัวในตำนาน ซึ่งใช้ธาตุของตัวเอง กดที่บอสด้านล่างเพื่อดูว่าแพ้ธาตุอะไร",
@@ -4734,6 +4748,8 @@ const en: Translations = {
     stats: { speed: "Speed", accel: "Acceleration", skill: "Skill", jump: "Jump" },
     easy: "Easy to find",
     group: "Several seats",
+    starters: "Good ones to start with",
+    startersHint: "The fastest of those that are not hard to find. Select one for details",
     searchPlaceholder: "Search Pokémon to ride",
     count: (count) => `${count} Pokémon to ride`,
     none: "No Pokémon matches. Try choosing less",
@@ -6005,6 +6021,11 @@ const en: Translations = {
     stars: "Stars of the crystal",
     crystal: "Type of the crystal",
     startHint: "Choose the stars and type of the crystal you found to see how to fight it and what it gives, or search below for the Pokémon you want",
+    forYou: "For you",
+    forYouText: (cap, stars) => `You can use up to Lv. ${cap}: try ${stars} ${stars === 1 ? "star" : "stars"}`,
+    forYouNote: "Based on levels only. Bosses with many stars have a lot of HP, so bring friends",
+    noProgress: "Not sure how many stars to try? Tell us which gyms you have beaten",
+    setProgress: "Choose beaten gyms",
     fight: "How to fight",
     chooseType: "Choose the type of the crystal above to see which attacks to use",
     sevenHint: "Most 7★ bosses are Mega, Gigantamax or legendary and keep their own types. Open a boss below to see its weaknesses",

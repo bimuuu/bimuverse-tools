@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { BarChart3, Gem, Gift, Star, Swords, X } from 'lucide-react';
+import { BarChart3, Flag, Gem, Gift, Star, Swords, X } from 'lucide-react';
 import type { Language, PokemonType, RaidBoss, RaidSelection, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
-import { useRaid } from '../utils/pokemonDetails';
-import { KIND_STYLES, RAID_STARS, fits, formatPercent } from '../utils/raid';
+import { getLevelCap, type JourneySelection } from '../utils/journey';
+import { useJourney, useRaid } from '../utils/pokemonDetails';
+import { KIND_STYLES, RAID_STARS, fits, formatPercent, getTierFor } from '../utils/raid';
 import { matchPokemon } from '../utils/searchName';
 import { PageNotes } from '../components/PageNotes';
 import { TypeButtons } from '../components/TypeButtons';
@@ -27,6 +28,8 @@ import { useByDex } from '../utils/byDex';
 interface RaidPageProps {
   spawns: SpawnEntry[];
   selection: RaidSelection;
+  journey: JourneySelection;
+  onOpenJourney: () => void;
   onChange: (selection: RaidSelection) => void;
   onJumpToSpawnType: (type: PokemonType) => void;
   onOpenBuilds: (dexId: number, form?: string) => void;
@@ -39,10 +42,13 @@ interface RaidPageProps {
 
 const PAGE_SIZE = 30;
 
-export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange, onJumpToSpawnType, onOpenBuilds, onOpenFood, onOpenShiny, onOpenLegendary, lang, t }) => {
+export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, journey, onOpenJourney, onChange, onJumpToSpawnType, onOpenBuilds, onOpenFood, onOpenShiny, onOpenLegendary, lang, t }) => {
   const r = t.raid;
   const { tier, type, dexId } = selection;
   const { data, failed, retry } = useRaid();
+  const { data: path } = useJourney();
+  const cap = path && getLevelCap(path, journey);
+  const fitting = data && cap ? getTierFor(data, cap) : undefined;
   const [search, setSearch] = useFilter('raid', 'q');
   const [visible, setVisible] = useShownCount('raid', PAGE_SIZE, [search, tier, type]);
   const [statsId, setStatsId] = useState<number | null>(null);
@@ -100,7 +106,7 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange,
                     aria-pressed={tier === n}
                     // The crystals of 7 stars are not chosen by type: their bosses keep their own.
                     onClick={() => onChange({ type: n === 7 ? undefined : type, tier: tier === n ? undefined : n })}
-                    className={`flex min-h-13 flex-col items-center justify-center rounded-xl border-2 leading-tight cursor-pointer ${
+                    className={`flex min-h-13 flex-col items-center justify-center overflow-hidden rounded-xl border-2 leading-tight cursor-pointer ${
                       tier === n ? 'border-rose-300 bg-rose-300 text-slate-950' : 'border-slate-700 bg-slate-800/80 text-white hover:border-rose-300/70'
                     }`}
                   >
@@ -109,9 +115,28 @@ export const RaidPage: React.FC<RaidPageProps> = ({ spawns, selection, onChange,
                       <Star aria-label="★" className={`h-4 w-4 ${tier === n ? 'fill-slate-950 text-slate-950' : 'fill-amber-300 text-amber-300'}`} />
                     </span>
                     <span className={`text-xs font-semibold ${tier === n ? '' : 'text-slate-300'}`}>Lv. {data.tiers[n - 1].level}</span>
+                    {fitting && <span className={`mt-1 w-full px-0.5 py-0.5 text-center text-xs font-extrabold text-slate-950 ${n === fitting ? 'bg-emerald-300' : 'invisible'}`}>{r.forYou}</span>}
                   </button>
                 ))}
               </div>
+              {path && !tier && !type && (
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-xl bg-slate-800/80 px-3 py-2.5">
+                  {cap && fitting ? (
+                    <p className="text-[15px] font-bold leading-snug text-white">
+                      {r.forYouText(cap, fitting)}
+                      <span className="block text-[13px] font-medium text-slate-300">{r.forYouNote}</span>
+                    </p>
+                  ) : (
+                    <>
+                      <p className="min-w-0 text-sm font-semibold leading-snug text-slate-100">{r.noProgress}</p>
+                      <button type="button" onClick={onOpenJourney} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-300 px-3.5 text-sm font-bold text-slate-950 hover:bg-emerald-200 cursor-pointer">
+                        <Flag aria-hidden className="h-4 w-4 shrink-0" />
+                        {r.setProgress}
+                      </button>
+                    </>
+                  )}
+                </div>
+              )}
             </div>
             {(tier !== 7 || type) && (
               <div>

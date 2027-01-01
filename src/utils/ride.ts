@@ -46,6 +46,26 @@ export function getSortSpeed(riding: Riding, ways: RideWay[]): number {
   return ways.length ? Math.min(...ways.map((way) => getSpeed(riding, way))) : Math.max(...getWays(riding).map((way) => getSpeed(riding, way)));
 }
 
+export interface RideStarter {
+  need: RideWay | 'group';
+  row: RideRow;
+}
+
+/** The fastest one that is easy to find for each need, a different Pokémon every time. */
+export function getRideStarters(rows: RideRow[]): RideStarter[] {
+  const easy = rows.filter((row) => isEasy(row.entry));
+  const taken = new Set<RideRow>();
+  return ([...RIDE_WAYS, 'group'] as const).flatMap((need): RideStarter[] => {
+    const speed = ({ riding }: RideRow) => (need === 'group' ? getSortSpeed(riding, []) : getSpeed(riding, need));
+    const [row] = easy
+      .filter((r) => !taken.has(r) && (need === 'group' ? r.riding.seats > 1 : r.riding.ways[need]))
+      .sort((a, b) => speed(b) - speed(a) || a.entry.dexId! - b.entry.dexId!);
+    if (!row) return [];
+    taken.add(row);
+    return [{ need, row }];
+  });
+}
+
 /** How many points an Aprijuice can add to a stat. The game takes the widest range among the ways. */
 export const getRoom = (riding: Riding, stat: RideStat): number =>
   Math.max(...getWays(riding).map((way) => {

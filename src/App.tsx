@@ -1074,6 +1074,8 @@ const App: React.FC = () => {
         ) : activeTab === "raid" ? (
           <RaidPage
             selection={raid}
+            journey={journey}
+            onOpenJourney={() => handleOpenPage("journey")}
             onChange={setRaid}
             onJumpToSpawnType={handleJumpToSpawnType}
             onOpenBuilds={handleBuildPokemon}

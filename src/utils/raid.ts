@@ -15,6 +15,9 @@ export const isRaidBoss = (dexId: number): boolean => !absent.has(dexId);
 
 export const RAID_STARS = [1, 2, 3, 4, 5, 6, 7];
 
+/** Most stars whose bosses are not above the level. */
+export const getTierFor = (data: RaidData, level: number): number => Math.max(1, data.tiers.filter((tier) => tier.level <= level).length);
+
 export const KIND_STYLES: Record<'mega' | 'gmax', string> = {
   mega: 'border-violet-500/50 bg-violet-500/15 text-violet-200',
   gmax: 'border-rose-500/50 bg-rose-500/15 text-rose-200',

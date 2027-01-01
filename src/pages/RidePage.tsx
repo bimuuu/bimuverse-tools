@@ -4,7 +4,7 @@ import type { Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { useFilter } from '../utils/pageFilters';
 import { useRide } from '../utils/pokemonDetails';
-import { getRarityRank, getRideRows, getSortSpeed, isEasy, readWays, RIDE_WAYS, toggleWay, WAY_CHOICES } from '../utils/ride';
+import { getRarityRank, getRideRows, getRideStarters, getSortSpeed, isEasy, readWays, RIDE_WAYS, toggleWay, WAY_CHOICES } from '../utils/ride';
 import { useShownCount } from '../utils/shownCount';
 import { hasThai, matchPokemon } from '../utils/searchName';
 import { ClearButton } from '../components/ClearButton';
@@ -16,6 +16,7 @@ import { Panel } from '../components/Panel';
 import { JuiceMaker } from '../components/ride/JuiceMaker';
 import { RideCard } from '../components/ride/RideCard';
 import { RideDetail } from '../components/ride/RideDetail';
+import { RideStarters } from '../components/ride/RideStarters';
 import { WAY_LOOKS } from '../components/ride/rideLooks';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
 import { SearchBox } from '../components/SearchBox';
@@ -48,6 +49,7 @@ export const RidePage: React.FC<RidePageProps> = ({ spawns, selectedDexId, onSel
   const chosen = Boolean(way || easy || group);
 
   const rows = useMemo(() => (data ? getRideRows(data, spawns) : []), [data, spawns]);
+  const starters = useMemo(() => getRideStarters(rows), [rows]);
   const list = useMemo(
     () =>
       rows
@@ -134,6 +136,7 @@ export const RidePage: React.FC<RidePageProps> = ({ spawns, selectedDexId, onSel
         <div role="status" aria-label={t.detailsLoading} className="mt-4 h-96 animate-pulse rounded-2xl bg-slate-800/60" />
       ) : (
         <>
+          {!chosen && !query && !sort && <RideStarters starters={starters} onSelect={onSelect} t={t} />}
           <Panel as="section" border="border-2 border-pink-400/50" className="mt-4">
             <h2 className="text-lg font-bold text-white">{x.juiceTitle}</h2>
             <p className="mb-3 mt-0.5 text-sm text-slate-300">{x.juiceHint}</p>

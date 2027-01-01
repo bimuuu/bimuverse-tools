@@ -41,4 +41,7 @@ export function countSlots(who: AbilityOwner[]): Record<AbilitySlot, number> {
   const count = (slot: AbilitySlot) => new Set(who.filter((o) => getSlot(o) === slot).map(([dex]) => dex)).size;
   return { normal: count('normal'), hidden: count('hidden'), special: count('special') };
 }
+/** Most used in the recommended sets first. */
+export const byUse = (a: AbilitiesData['abilities'][string], b: AbilitiesData['abilities'][string]): number => (b.used ?? 0) - (a.used ?? 0);
+
 export const countOwners = (who: AbilityOwner[]): number => new Set(who.map(([dex]) => dex)).size;

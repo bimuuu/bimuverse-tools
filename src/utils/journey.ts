@@ -1,4 +1,4 @@
-import type { Region, TrainerMode } from '../types';
+import type { JourneyData, Region, TrainerMode } from '../types';
 
 export const REGIONS: Region[] = ['kanto', 'johto', 'hoenn', 'sinnoh'];
 export const MODES: TrainerMode[] = ['default', 'tough-gyms', 'hell-mode', 'tough-triples', 'hell-mode-triples'];
@@ -24,6 +24,12 @@ export function withProgress(journey: JourneySelection, region: Region, count: n
   const at = REGIONS.indexOf(region);
   const before = Object.fromEntries(REGIONS.slice(0, at).map((r) => [r, total]));
   return { ...journey, region: (count >= total && REGIONS[at + 1]) || region, beaten: { ...journey.beaten, ...before, [region]: count } };
+}
+
+/** Highest level of use so far: the cap of the furthest trainer that is next, or 100 once a region is done. Null without progress. */
+export function getLevelCap({ regions }: JourneyData, { mode, beaten }: JourneySelection): number | null {
+  const caps = regions.flatMap(({ id, caps }) => (beaten[id] ? [caps[mode][beaten[id]] ?? 100] : []));
+  return caps.length ? Math.max(...caps) : null;
 }
 
 const KEY = 'bimuverse-journey';

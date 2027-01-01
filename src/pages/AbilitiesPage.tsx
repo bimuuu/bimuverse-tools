@@ -1,7 +1,7 @@
 import React, { useDeferredValue, useMemo } from 'react';
 import type { AbilityGoal, BreedingSelection, Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
-import { ABILITY_GOALS, countOwners } from '../utils/abilities';
+import { ABILITY_GOALS, byUse, countOwners } from '../utils/abilities';
 import { applyFilters } from '../utils/filterCounts';
 import { useFilter } from '../utils/pageFilters';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
@@ -53,7 +53,7 @@ export const AbilitiesPage: React.FC<AbilitiesPageProps> = ({ spawns, selectedId
     const found = Object.entries(abilities.data.abilities)
       .map(([id, ability]) => ({ id, ability, info: infos[id], count: countOwners(ability.who), rank: text ? matchPokemon({ name: infos[id].name, th: ability.th }, text) : 0 }))
       .filter((a) => a.rank >= 0)
-      .sort((a, b) => a.rank - b.rank || b.count - a.count || a.info.name.localeCompare(b.info.name));
+      .sort((a, b) => a.rank - b.rank || byUse(a.ability, b.ability) || b.count - a.count || a.info.name.localeCompare(b.info.name));
     return applyFilters(found, { goal }, ({ ability }) => ({ goal: ability.goals ?? [] }));
   }, [abilities.data, battle.data, goal, text]);
 
@@ -95,6 +95,7 @@ export const AbilitiesPage: React.FC<AbilitiesPageProps> = ({ spawns, selectedId
           <div className="mb-3 mt-4 flex min-h-10 items-center justify-between gap-2">
             <p role="status" className="text-sm text-slate-300">
               {x.count(list.length)}
+              {!query && <span className="text-slate-400"> · {t.held.order}</span>}
             </p>
             {(query || goal) && (
               <ClearButton
