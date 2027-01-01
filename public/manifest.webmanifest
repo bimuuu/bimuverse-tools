@@ -1,0 +1,16 @@
+{
+  "id": "/bimuverse-tools/",
+  "name": "Bimuverse Tools for COBBLEVERSE",
+  "short_name": "Bimuverse",
+  "description": "Find where Pokémon spawn, how to get legendaries and items, and how to beat raids and trainers in COBBLEVERSE. In English and Thai.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

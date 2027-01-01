@@ -38,6 +38,7 @@ export const FAQ: FaqEntry[] = [
   { id: 'legend', group: 'read', pages: ['legendary'], words: ['legendary spawn', 'legendary chance', 'ตำนานเกิดที่ไหน', 'ตัวในตำนานไม่เกิด'] },
   { id: 'groups', group: 'read', pages: ['biomes'], words: ['all forest biomes', 'all biomes', 'biome group', 'กลุ่มไบโอม'] },
   { id: 'saved', group: 'site', pages: ['plans', 'builds', 'journey'], words: ['save', 'saved', 'lost', 'progress', 'new device', 'other device', 'sync', 'login', 'account', 'บันทึก', 'เซฟ', 'ข้อมูลหาย', 'ทีมหาย', 'เปลี่ยนเครื่อง', 'ล็อกอิน'] },
+  { id: 'install', group: 'site', pages: ['plans'], words: ['install', 'app', 'home screen', 'phone', 'mobile', 'download', 'android', 'iphone', 'ติดตั้ง', 'แอป', 'แอพ', 'หน้าจอโฮม', 'มือถือ', 'ดาวน์โหลด', 'ไอโฟน', 'แอนดรอยด์'] },
   { id: 'share', group: 'site', pages: ['builds', 'hunt'], words: ['share', 'send', 'copy link', 'link', 'แชร์', 'ส่งให้เพื่อน', 'ลิงก์', 'ลิ้ง'] },
   { id: 'server', group: 'site', pages: ['about'], words: ['server', 'version', 'different', 'เซิร์ฟเวอร์', 'เซิฟ', 'เวอร์ชัน', 'ไม่เหมือนในเกม'] },
   { id: 'wrong', group: 'site', pages: [], feedback: true, words: ['wrong', 'bug', 'report', 'mistake', 'feedback', 'ข้อมูลผิด', 'แจ้งปัญหา', 'แจ้งข้อผิดพลาด', 'บั๊ก', 'เสนอแนะ'] },

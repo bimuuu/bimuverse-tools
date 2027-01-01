@@ -1010,6 +1010,7 @@ export const en: Translations = {
       legend: ["Why do many legendaries have no spawn %?", "They don't spawn at random. You go to a certain place or use an item to summon them. The Legendary page shows each step"],
       groups: ["What does “All Forest biomes” mean?", "Any biome in that group works. Press the name on the card to see which ones they are"],
       saved: ["Can I lose my team and progress?", "They are kept in this browser. You won't see them on another device or after clearing browser data. To keep several teams, press “Save this plan” on the Builds page. To take everything to another device, press “Back up or move” on My page"],
+      install: ["Can I open this site like an app on my phone?", "Yes. On Android, open the Chrome menu and choose “Add to Home screen” or “Install app”. On iPhone, press Share in Safari and choose “Add to Home Screen”. It still needs the internet. On iPhone the app may start without your saved data: copy it with “Back up or move” on My page, then paste it in the app"],
       share: ["How do I send my team or plan to a friend?", "On the Builds page press “Copy team link”. On the Hunt plan page press “Copy plan link”. What your friend has saved is kept"],
       server: ["Why is my server different from this site?", "The site follows the original COBBLEVERSE. A server that changes settings or adds mods can differ"],
       wrong: ["I found a mistake or have an idea. Where do I send it?", "Press the button below and say which page it is on and what it should be. You need a GitHub account"],
