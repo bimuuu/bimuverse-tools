@@ -33,6 +33,7 @@ import {
   Target,
   Trees,
   UserRound,
+  WalletCards,
   Utensils,
   Wand2,
   Zap,
@@ -106,6 +107,7 @@ export const MENU: { id: NavGroup; pages: MenuPage[] }[] = [
       { id: "food", icon: Utensils, activeClass: "bg-pink-400" },
       { id: "berries", icon: Cherry, activeClass: "bg-blue-400" },
       { id: "money", icon: Coins, activeClass: "bg-emerald-400" },
+      { id: "cards", icon: WalletCards, activeClass: "bg-violet-300" },
     ],
   },
 ];

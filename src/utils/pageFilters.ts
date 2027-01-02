@@ -12,6 +12,7 @@ const FILTERS: Partial<Record<PageTab, string[]>> = {
   powers: ['power'],
   basics: ['topic'],
   tools: ['view'],
+  cards: ['view'],
   legendary: ['q', 'way', 'region'],
   shiny: ['way', 'again'],
   raid: ['q'],

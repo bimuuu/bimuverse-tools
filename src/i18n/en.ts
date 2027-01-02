@@ -25,6 +25,7 @@ export const en: Translations = {
   navUpgrade: "Upgrade",
   navPowers: "Powers",
   navBasics: "Basics",
+  navCards: "Cards",
   navTools: "Keys & tools",
   navDex: "Pokédex",
   navHunt: "Hunt plan",
@@ -176,6 +177,10 @@ export const en: Translations = {
     money: {
       title: "How to earn CobbleDollars",
       description: "See what earns CobbleDollars in COBBLEVERSE, how much each way pays, and how long it takes to afford something.",
+    },
+    cards: {
+      title: "Pokémon cards: drop rates and how to use them",
+      description: "The chance of cards and booster packs in Cobblemon Cards, an add-on for COBBLEVERSE, what is in a pack, and how to use binders and card dust.",
     },
     tools: {
       title: "Keys, Waystones and backpacks",
@@ -1995,6 +2000,69 @@ export const en: Translations = {
     gacha: "Also in the gacha machine of the Doctors add-on",
     placeOf: (name, biomes) => `${name} is in ${biomes}`,
     notes: "Good to know",
+  },
+  cards: {
+    title: "Pokémon cards",
+    subtitle: "How likely cards and packs are, and what to do with them",
+    addon: "Add-on: Cobblemon Cards",
+    addonText: "Does not come with COBBLEVERSE. This page is for games and servers that have it",
+    show: "Show",
+    views: { find: "Get cards", use: "Use them" },
+    sources: {
+      drop: { name: "Catch or beat a Pokémon", text: "You get a card of that Pokémon. Those a trainer uses count too" },
+      trainer: { name: "Beat a trainer", text: "You get a pack: normal, or of one Gen" },
+      chest: { name: "Open a chest in a structure", text: "You get a pack: normal, or of one Gen" },
+      raid: { name: "Win a raid", text: "1–2★ give a normal pack, 3–4★ one of a Gen, and 5–7★ one of a type" },
+      gacha: { name: "Gacha machine", text: "Gacha is another add-on. Better capsules give packs of one type" },
+    },
+    oneIn: (n, source) => `about 1 in ${n} ${{ drop: "Pokémon", trainer: "wins", chest: "chests" }[source]}`,
+    steps: { raid: "for a pack, by stars", gacha: "for a pack, by capsule" },
+    capsules: ["Poké", "Great", "Ultra", "Master", "Cherish"],
+    rarities: { common: "Common", uncommon: "Uncommon", rare: "Rare", epic: "Epic", legendary: "Legendary", mythic: "Mythic" },
+    packTitle: "What is in a pack",
+    packText: "5 cards. In a Gen or type pack, all are Pokémon of that Gen or type",
+    count: (n) => (n === 1 ? "1 card" : `${n} cards`),
+    lucky: (percent) => `${percent}% of packs are a God Pack`,
+    luckyText: "All 5 cards are Shiny, and each is Epic or Legendary, half and half",
+    mythic: "Mythic never drops and is not in packs",
+    mythicText: "You make it yourself from card dust",
+    dust: { gives: "Dust you get for a card", costs: "Dust you need for a card" },
+    guides: {
+      binder: {
+        name: "Binder",
+        short: "Wear it to get the bonuses of your cards",
+        steps: ["Put cards in it, press H and put it in the Binder slot", "Each card has a bonus, such as speed, health, or more spawns of a type. Rarer cards give more", "Leather holds 12 cards, Iron 24, Gold 36, Diamond 72 and Netherite 120", "Netherite is made at a Smithing Table, from a Diamond Binder"],
+      },
+      grade: {
+        name: "Grading Station",
+        short: "A grade makes the bonus of a card bigger",
+        steps: ["Put a Data Monitor on top, then right-click the station with a card. It costs 5 Cobblecard Dust", "You get a grade from 1 to 10, all equally likely. Each adds 3% to the bonus", "Grade 9 and 10 have a 50% chance of a second bonus: Exp., catching or Shiny", "A Card Restorer raises the grade for more dust. From 9 to 10 costs 50"],
+      },
+      recycle: {
+        name: "Card Recycler",
+        short: "Turn spare cards into Cobblecard Dust",
+        steps: ["Put in cards you don't need. Shiny cards give more", "An unopened pack gives 5"],
+      },
+      make: {
+        name: "Instant Dex",
+        short: "Make a card of the Pokémon you want",
+        steps: ["Right-click with a Card Structure Disk to fill it with dust. Sneak to put in whole stacks", "Keep the disk on you and right-click 5 wild Pokémon of the same kind with the Instant Dex", "If the fifth is Shiny, so is the card"],
+      },
+      show: {
+        name: "Show your collection",
+        short: "For looks, without bonuses",
+        steps: ["A Collection Album or Card Cabinet holds 12,000 cards", "The Card Dex ticks the cards you have found", "A Holo Projector shows a card in the air"],
+      },
+    },
+    notes: {
+      find: [
+        "Rarity of a caught card: it follows the Pokémon. Legendary Pokémon give a Legendary card 96% of the time, and common ones mostly a Common card",
+        "More cards: cards with the Card Drop Chance bonus add to the 1%, in a Binder you wear or hold",
+        "Shiny cards: a Shiny Pokémon gives a Shiny card. In a pack, 1 card in 64 is Shiny",
+        "Servers: a server can change these chances",
+      ],
+      use: ["Graded cards: a card can be graded only once. After that, use the Card Restorer", "Servers: a server can change these numbers"],
+    },
   },
   tools: {
     title: "Keys & tools",

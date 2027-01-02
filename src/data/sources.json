@@ -117,6 +117,11 @@
       "version": "1.8.3",
       "added": true
     },
+    "cards": {
+      "file": "cobblemon-cards-fabric-2.1.0.jar",
+      "version": "2.1.0",
+      "added": true
+    },
     "cobbledollars": {
       "file": "CobbleDollars-fabric-2.0.0+Beta-5.1+1.21.1.jar",
       "version": "2.0.0+Beta-5.1",

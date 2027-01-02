@@ -58,6 +58,13 @@ export const ADDED_SOURCES: SourceText[] = [
     pages: ['items', 'money', 'breeding', 'evolution'],
   },
   {
+    name: 'Cobblemon Cards',
+    files: ['cards'],
+    url: 'https://modrinth.com/mod/cobblemon-cards',
+    text: { en: 'Everything on the Cards page, with the settings the mod comes with.', th: 'ทุกอย่างในหน้าการ์ด ตามค่าเริ่มต้นของม็อด' },
+    pages: ['cards'],
+  },
+  {
     name: 'CobbledGacha + Doctors Cobbleverse Gacha',
     files: ['gacha', 'doctorsGacha'],
     url: 'https://modrinth.com/mod/cobbledgacha',
@@ -204,6 +211,7 @@ export const PICTURE_SOURCES: { name: string; file: SourceId; license: string; l
   { name: 'CobbleCuisine', file: 'cuisine', license: 'MIT', licenseUrl: 'https://opensource.org/license/mit' },
   { name: 'Cobblemon Raid Dens', file: 'raidDens', license: 'MIT', licenseUrl: 'https://opensource.org/license/mit' },
   { name: 'Cobblenav', file: 'nav', license: 'MPL 2.0', licenseUrl: 'https://www.mozilla.org/MPL/2.0/' },
+  { name: 'Cobblemon Cards', file: 'cards', license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/' },
   { name: 'TMCraft', file: 'tmcraft', license: 'GPL 3.0', licenseUrl: 'https://www.gnu.org/licenses/gpl-3.0.html' },
 ];
 

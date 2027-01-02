@@ -25,6 +25,7 @@ import {
   SpecialFormsPage,
   PowersPage,
   ToolsPage,
+  CardsPage,
   BasicsPage,
   LegendaryPage,
   ShinyPage,
@@ -933,6 +934,8 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
           <BasicsPage lang={lang} t={t} />
         ) : activeTab === "tools" ? (
           <ToolsPage lang={lang} t={t} />
+        ) : activeTab === "cards" ? (
+          <CardsPage lang={lang} t={t} />
         ) : activeTab === "powers" ? (
           <PowersPage
             team={builds.shared ? loadTeam() : builds.team}

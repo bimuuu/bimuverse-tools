@@ -1,4 +1,5 @@
 import type { FormMoment, FormNote } from '../utils/formWays';
+import type { CardGuideId, CardRarity, CardSource } from '../utils/cards';
 import type { KeyGroup, KeyId, MouseKeyId, ToolId } from '../utils/tools';
 import type { ItemWayKind } from '../utils/itemFinder';
 import type { BasicsId, BasicsTopic } from "../utils/basics";
@@ -72,6 +73,7 @@ export interface Translations {
   navUpgrade: string;
   navPowers: string;
   navBasics: string;
+  navCards: string;
   navTools: string;
   navDex: string;
   navHunt: string;
@@ -1432,6 +1434,32 @@ export interface Translations {
     gacha: string;
     placeOf: (name: string, biomes: string) => string;
     notes: string;
+  };
+  /** The Cobblemon Cards add-on. */
+  cards: {
+    title: string;
+    subtitle: string;
+    addon: string;
+    addonText: string;
+    show: string;
+    views: Record<"find" | "use", string>;
+    sources: Record<CardSource, { name: string; text: string }>;
+    /** Under a chance: about one in so many. */
+    oneIn: (n: number, source: "drop" | "trainer" | "chest") => string;
+    steps: Record<"raid" | "gacha", string>;
+    /** Of the gacha machines, in order. */
+    capsules: string[];
+    rarities: Record<CardRarity, string>;
+    packTitle: string;
+    packText: string;
+    count: (n: number) => string;
+    lucky: (percent: number) => string;
+    luckyText: string;
+    mythic: string;
+    mythicText: string;
+    dust: Record<"gives" | "costs", string>;
+    guides: Record<CardGuideId, { name: string; short: string; steps: string[] }>;
+    notes: Record<"find" | "use", string[]>;
   };
   /** Keys and handy things of the modpack. */
   tools: {

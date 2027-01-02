@@ -1,0 +1,359 @@
+{
+ "chances": {
+  "drop": 1,
+  "trainer": 5,
+  "chest": 2,
+  "raid": [
+   5,
+   8,
+   15,
+   20,
+   30,
+   40,
+   50
+  ],
+  "gacha": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "lucky": 1
+ },
+ "names": {
+  "booster_pack": "Booster Pack",
+  "leather_binder": "Leather Binder",
+  "iron_binder": "Iron Binder",
+  "gold_binder": "Gold Binder",
+  "diamond_binder": "Diamond Binder",
+  "netherite_binder": "Netherite Binder",
+  "master_album": "Collection Album",
+  "card_dust": "Cobblecard Dust",
+  "card_dust_pouch": "Card Dust Pouch",
+  "card_dust_sack": "Card Dust Sack",
+  "card_structure_disk": "Card Structure Disk",
+  "instant_dex": "Instant Dex",
+  "card_recycler": "Card Recycler",
+  "card_restorer": "Card Restorer",
+  "card_cabinet": "Card Cabinet",
+  "card_dex": "Card Dex",
+  "grading_station": "Grading Station",
+  "holo_projector": "Holo Projector"
+ },
+ "recipes": {
+  "leather_binder": {
+   "parts": [
+    [
+     "minecraft:leather",
+     6
+    ],
+    [
+     "minecraft:string",
+     2
+    ],
+    [
+     "minecraft:book",
+     1
+    ]
+   ],
+   "grid": [
+    "010",
+    "020",
+    "010"
+   ]
+  },
+  "iron_binder": {
+   "parts": [
+    [
+     "minecraft:iron_ingot",
+     8
+    ],
+    [
+     "cobblemon-cards:leather_binder",
+     1
+    ]
+   ],
+   "grid": [
+    "000",
+    "010",
+    "000"
+   ]
+  },
+  "gold_binder": {
+   "parts": [
+    [
+     "minecraft:gold_ingot",
+     8
+    ],
+    [
+     "cobblemon-cards:iron_binder",
+     1
+    ]
+   ],
+   "grid": [
+    "000",
+    "010",
+    "000"
+   ]
+  },
+  "diamond_binder": {
+   "parts": [
+    [
+     "minecraft:diamond",
+     8
+    ],
+    [
+     "cobblemon-cards:gold_binder",
+     1
+    ]
+   ],
+   "grid": [
+    "000",
+    "010",
+    "000"
+   ]
+  },
+  "master_album": {
+   "parts": [
+    [
+     "minecraft:glass",
+     8
+    ],
+    [
+     "cobblemon-cards:leather_binder",
+     1
+    ]
+   ],
+   "grid": [
+    "000",
+    "010",
+    "000"
+   ]
+  },
+  "card_dust_pouch": {
+   "parts": [
+    [
+     "cobblemon-cards:card_dust",
+     9
+    ]
+   ],
+   "grid": [
+    "000",
+    "000",
+    "000"
+   ]
+  },
+  "card_dust_sack": {
+   "parts": [
+    [
+     "cobblemon-cards:card_dust_pouch",
+     9
+    ]
+   ],
+   "grid": [
+    "000",
+    "000",
+    "000"
+   ]
+  },
+  "card_structure_disk": {
+   "parts": [
+    [
+     "minecraft:iron_ingot",
+     4
+    ],
+    [
+     "minecraft:gold_ingot",
+     1
+    ],
+    [
+     "minecraft:redstone",
+     2
+    ],
+    [
+     "cobblemon-cards:card_dust_pouch",
+     1
+    ],
+    [
+     "minecraft:iron_block",
+     1
+    ]
+   ],
+   "grid": [
+    "010",
+    "232",
+    "040"
+   ]
+  },
+  "instant_dex": {
+   "parts": [
+    [
+     "minecraft:redstone",
+     2
+    ],
+    [
+     "minecraft:iron_ingot",
+     2
+    ],
+    [
+     "minecraft:chain",
+     1
+    ],
+    [
+     "cobblemon-cards:card_dust_sack",
+     1
+    ],
+    [
+     "minecraft:ink_sac",
+     1
+    ],
+    [
+     "#minecraft:planks",
+     2
+    ]
+   ],
+   "grid": [
+    "010",
+    "234",
+    "515"
+   ]
+  },
+  "card_recycler": {
+   "parts": [
+    [
+     "minecraft:iron_ingot",
+     4
+    ],
+    [
+     "minecraft:redstone_lamp",
+     1
+    ],
+    [
+     "minecraft:copper_ingot",
+     2
+    ],
+    [
+     "cobblemon:upgrade",
+     1
+    ],
+    [
+     "minecraft:redstone_torch",
+     1
+    ]
+   ],
+   "grid": [
+    "010",
+    "232",
+    "040"
+   ]
+  },
+  "card_restorer": {
+   "parts": [
+    [
+     "minecraft:iron_ingot",
+     4
+    ],
+    [
+     "minecraft:redstone_lamp",
+     1
+    ],
+    [
+     "minecraft:copper_ingot",
+     2
+    ],
+    [
+     "cobblemon:upgrade",
+     1
+    ],
+    [
+     "minecraft:diamond",
+     1
+    ]
+   ],
+   "grid": [
+    "010",
+    "232",
+    "040"
+   ]
+  },
+  "card_cabinet": {
+   "parts": [
+    [
+     "minecraft:oak_planks",
+     6
+    ],
+    [
+     "minecraft:chest",
+     2
+    ],
+    [
+     "cobblemon-cards:master_album",
+     1
+    ]
+   ],
+   "grid": [
+    "000",
+    "121",
+    "000"
+   ]
+  },
+  "card_dex": {
+   "parts": [
+    [
+     "cobblemon-cards:card_dust",
+     4
+    ],
+    [
+     "minecraft:book",
+     1
+    ]
+   ],
+   "grid": [
+    " 0 ",
+    "010",
+    " 0 "
+   ]
+  },
+  "grading_station": {
+   "parts": [
+    [
+     "minecraft:glass",
+     5
+    ],
+    [
+     "minecraft:spyglass",
+     1
+    ],
+    [
+     "minecraft:iron_block",
+     2
+    ],
+    [
+     "cobblemon-cards:card_dust_pouch",
+     1
+    ]
+   ],
+   "grid": [
+    "000",
+    "010",
+    "232"
+   ]
+  },
+  "holo_projector": {
+   "parts": [
+    [
+     "minecraft:iron_block",
+     2
+    ],
+    [
+     "cobblemon-cards:card_dust_pouch",
+     1
+    ]
+   ],
+   "grid": [
+    "010"
+   ]
+  }
+ }
+}

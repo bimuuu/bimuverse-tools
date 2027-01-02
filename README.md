@@ -68,6 +68,7 @@ Use the search button to find any Pokémon, move, ability, item, place, trainer 
 | Food | Choose meals, Poké Snacks and bait that raise the chance of a spawn |
 | Berries | See where to find each of the 70 berries, which two to cross for the rest, and how to grow them faster |
 | Money | See what earns CobbleDollars, how much each way pays, and how long it takes to afford something |
+| Cards | For the Cobblemon Cards add-on: see the chance of cards and packs, what is in a pack, and how to use binders, grading and card dust |
 
 ### Your own page
 
