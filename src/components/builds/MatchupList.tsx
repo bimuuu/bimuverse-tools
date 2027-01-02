@@ -1,5 +1,5 @@
 import React, { useContext, useMemo, useRef, useState } from 'react';
-import { Gauge, Shield, ShieldCheck, Swords, type LucideIcon } from 'lucide-react';
+import { ArrowRight, ChevronDown, Gauge, Shield, ShieldCheck, Swords, type LucideIcon } from 'lucide-react';
 import type { BattleData } from '../../types';
 import { BigSprite } from '../BigSprite';
 import { TYPE_LOOKS } from '../cardLooks';
@@ -95,6 +95,8 @@ export const MatchupList: React.FC<MatchupListProps> = ({
     if (!opened.length) setRowHeight((list.current?.firstElementChild as HTMLElement | null)?.offsetHeight ?? 0);
     setOpened((now) => (now.includes(slot) ? now.filter((s) => s !== slot) : [...now, slot]));
   };
+  /** Foes whose card is unfolded on a phone. Wider screens always show everything. */
+  const [unfolded, setUnfolded] = useState<number[]>([]);
   const unhandled = senders ? matchups.filter((m) => m.verdict === 'avoid').map((m) => m.foe.mon.species) : [];
 
   const formIndex = ({ mon, form }: Foe) => (form ? mon.forms!.indexOf(form) : NORMAL_FORM);
@@ -120,6 +122,7 @@ export const MatchupList: React.FC<MatchupListProps> = ({
           <h2 className="text-lg font-extrabold text-white">{senders ? t.builds.teamMatchups(trainerName) : t.builds.matchups(trainerName)}</h2>
           {size > 1 && <p className="mt-0.5 text-sm font-semibold text-violet-200">{t.builds.sizeNote(size)}</p>}
           {withForms.length > 0 && <p className="mt-0.5 text-sm text-slate-300">{t.builds.matchupsHint}</p>}
+          <p className="mt-0.5 text-sm text-slate-300 md:hidden">{t.builds.matchupsTap}</p>
         </div>
         <div className="flex flex-wrap gap-1.5 text-sm font-bold">
           {VERDICTS.filter((v) => matchups.some((m) => m.verdict === v)).map((v) => (
@@ -171,9 +174,37 @@ export const MatchupList: React.FC<MatchupListProps> = ({
           const first = opener && opener.damage.max > 0 ? opener : null;
           const sender = senders?.[idx];
           const plan = plans?.[idx];
+          const whole = unfolded.includes(foe.slot);
           return (
             <li key={foe.slot} className={`flex flex-col overflow-hidden rounded-2xl border-2 bg-slate-900 shadow-lg ${look.frame}`}>
-              <div className={`relative flex items-center gap-3 overflow-hidden bg-gradient-to-r p-3 ${look.band}`}>
+              <button
+                type="button"
+                aria-expanded={whole}
+                onClick={() => setUnfolded((now) => (whole ? now.filter((x) => x !== foe.slot) : [...now, foe.slot]))}
+                className={`flex items-center gap-2 bg-gradient-to-r p-2.5 text-left cursor-pointer md:hidden ${look.band}`}
+              >
+                <span className="w-18 shrink-0 text-center max-[359px]:w-16">
+                  <BigSprite src={mon.sprite} className="mx-auto h-14 w-14" />
+                  <span className="mt-0.5 block break-words text-xs font-bold leading-tight text-white">{mon.species}</span>
+                </span>
+                {sender && <ArrowRight aria-hidden className="h-4 w-4 shrink-0 text-slate-200 max-[359px]:hidden" />}
+                {sender && <BigSprite src={sender.sprite} className="h-14 w-14 shrink-0 max-[359px]:h-11 max-[359px]:w-11" />}
+                <span className="min-w-0 flex-1 text-sm leading-tight text-slate-100">
+                  {sender && <strong className="block break-words text-base font-extrabold leading-tight text-white max-[359px]:text-sm">{sender.name}</strong>}
+                  <span className="mt-0.5 block break-words">
+                    {usable ? (
+                      <>
+                        {t.builds.use} <strong className="font-bold text-teal-200">{battle.moves[usable.id].name}</strong>
+                      </>
+                    ) : (
+                      t.builds.nothingWorks
+                    )}
+                  </span>
+                  <span className={`mt-1 inline-block rounded-md px-2 py-0.5 text-xs font-bold ${VERDICT_BADGES[verdict]}`}>{t.builds.verdicts[verdict]}</span>
+                </span>
+                <ChevronDown aria-hidden className={`h-5 w-5 shrink-0 text-white max-[359px]:h-4 max-[359px]:w-4 transition-transform ${whole ? 'rotate-180' : ''}`} />
+              </button>
+              <div className={`relative flex items-center gap-3 overflow-hidden bg-gradient-to-r p-3 max-md:hidden ${look.band}`}>
                 <Mark aria-hidden className={`absolute -bottom-6 -right-4 h-28 w-28 opacity-15 ${look.mark}`} />
                 <div className="relative shrink-0 rounded-xl bg-slate-950/50 p-1.5">
                   <BigSprite src={mon.sprite} className="h-20 w-20" />
@@ -194,7 +225,7 @@ export const MatchupList: React.FC<MatchupListProps> = ({
               </div>
 
               {/* The answer, bigger than everything that explains it. */}
-              <div className="flex items-center gap-3 border-b border-slate-800 bg-slate-950/50 px-3 py-2.5">
+              <div className="flex items-center gap-3 border-b border-slate-800 bg-slate-950/50 px-3 py-2.5 max-md:hidden">
                 {sender && <BigSprite src={sender.sprite} className="h-14 w-14 shrink-0" />}
                 <div className="min-w-0 text-sm leading-snug text-slate-300">
                   {sender && (
@@ -213,7 +244,16 @@ export const MatchupList: React.FC<MatchupListProps> = ({
                 </div>
               </div>
 
-              <div className="flex flex-1 flex-col gap-2.5 p-3">
+              <div className={`flex flex-1 flex-col gap-2.5 p-3 ${whole ? '' : 'max-md:hidden'}`}>
+                <div className="flex flex-wrap items-center gap-1.5 md:hidden">
+                  <span className="mr-1 text-sm font-bold text-white">Lv. {mon.level}</span>
+                  {mon.types.map((type) => (
+                    <TypeBadge key={type} type={type} label={t.typeNames[type]} />
+                  ))}
+                </div>
+                <div className="md:hidden">
+                  <PartnerWarning move={usable?.id} foe={foe} t={t} />
+                </div>
                 {usable && (
                   <Fact icon={Swords} color="text-emerald-300" title={sayBeats(usable.hits, t)}>
                     {t.builds.ofHp(Math.round(usable.damage.min), Math.round(usable.damage.max))}

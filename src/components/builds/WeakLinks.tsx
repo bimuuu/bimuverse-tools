@@ -10,6 +10,8 @@ import type { TeamSlot } from './TeamBar';
 interface WeakLinksProps {
   /** Members worth replacing, see getWeakLinks. */
   weak: (TeamSlot & { matchups: Matchup[] })[];
+  /** Position of the one a replacement is being looked for, or -1. */
+  leaving: number;
   trainerName: string;
   /** By position in `weak`. */
   onReplace: (index: number) => void;
@@ -17,7 +19,7 @@ interface WeakLinksProps {
 }
 
 /** Who on the team does badly against this trainer. */
-export const WeakLinks: React.FC<WeakLinksProps> = ({ weak, trainerName, onReplace, t }) => {
+export const WeakLinks: React.FC<WeakLinksProps> = ({ weak, leaving, trainerName, onReplace, t }) => {
   const b = t.builds;
   if (!weak.length)
     return (
@@ -58,7 +60,8 @@ export const WeakLinks: React.FC<WeakLinksProps> = ({ weak, trainerName, onRepla
                   type="button"
                   onClick={() => onReplace(i)}
                   aria-label={`${b.replace}: ${name}`}
-                  className="mt-auto inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-teal-300 px-3 text-sm font-bold text-slate-950 hover:bg-teal-200 cursor-pointer"
+                  aria-pressed={i === leaving}
+                  className={`mt-auto inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 text-sm font-bold text-slate-950 cursor-pointer ${i === leaving ? 'bg-white' : 'bg-teal-300 hover:bg-teal-200'}`}
                 >
                   <ArrowLeftRight aria-hidden className="h-4.5 w-4.5 shrink-0" />
                   {b.replace}

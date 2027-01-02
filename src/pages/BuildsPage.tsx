@@ -219,7 +219,6 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
   const findReplacement = ({ dexId, form }: TeamMember) => {
     openSlot(null);
     setLeaving({ dexId, form });
-    setSuggesting(true);
     setReplaceAsked((n) => n + 1);
   };
   const openSet = (next: number | null) => {
@@ -251,6 +250,40 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
 
   const failed = noTrainer || (needsData && (battle.failed || builds.failed || details.failed.size > 0));
   const retry = () => noTrainer ? window.location.reload() : [battle, builds, details].forEach((x) => x.retry());
+
+  const replacing = leavingIndex >= 0 ? { ...slotOf(team[leavingIndex]), dexId: team[leavingIndex].dexId } : undefined;
+  /** Next to who leaves while a replacement is looked for, at the end otherwise. */
+  const suggestions = (
+    <div ref={suggestionsRef} className="scroll-mt-36 lg:scroll-mt-24">
+      <Suggestions
+        team={staying}
+        replacing={replacing}
+        onCancelReplace={() => setLeaving(null)}
+        trainer={trainer}
+        foes={foes}
+        level={level}
+        levelMovesOnly={levelMovesOnly}
+        spawns={spawns}
+        battle={fielded ? battle.data : null}
+        builds={fielded ? builds.data : null}
+        wanted={suggesting || Boolean(replacing)}
+        onWanted={() => setSuggesting(true)}
+        onAdd={(dexId, form) => {
+          const member = { dexId, form };
+          if (leavingIndex >= 0) {
+            join({ ...selection, team: team.map((m, i) => (i === leavingIndex ? member : m)), slot: null, guest: undefined }, member, team[leavingIndex]);
+            setLeaving(null);
+            showResult();
+            return;
+          }
+          const next = placeMember(selection, member);
+          if (next.guest) setPending(next.guest);
+          else join({ ...next, slot: null }, member);
+        }}
+        t={t}
+      />
+    </div>
+  );
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
@@ -413,17 +446,20 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
               t={t}
             />
           )}
+          {slot === null && trainer && Boolean(fielded?.length) && (
+            <WeakLinks
+              weak={weak.map((f) => ({ ...slotOf(f.member), matchups: f.matchups }))}
+              leaving={weak.findIndex((f) => f.member === team[leavingIndex])}
+              trainerName={trainer.name}
+              onReplace={(i) => findReplacement(weak[i].member)}
+              t={t}
+            />
+          )}
+          {slot === null && replacing && suggestions}
           {slot === null && team.length > 0 && (
             fielded && battle.data && builds.data ? (
               fielded.length > 0 && (
                 trainer ? (
-                  <>
-                  <WeakLinks
-                    weak={weak.map((f) => ({ ...slotOf(f.member), matchups: f.matchups }))}
-                    trainerName={trainer.name}
-                    onReplace={(i) => findReplacement(weak[i].member)}
-                    t={t}
-                  />
                   <MatchupList
                     key={trainer.id}
                     {...sending!}
@@ -436,7 +472,6 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
                     battle={battle.data}
                     t={t}
                   />
-                  </>
                 ) : (
                   <TeamTypesCard types={getTeamTypes(fielded, builds.data)} teamSize={fielded.length} t={t} />
                 )
@@ -445,37 +480,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
               <div role="status" aria-label={t.detailsLoading} className="h-64 animate-pulse rounded-2xl bg-slate-800/60" />
             )
           )}
-          {slot === null && (team.length > 0 || trainer) && (
-            <div ref={suggestionsRef} className="scroll-mt-36 lg:scroll-mt-24">
-            <Suggestions
-              team={staying}
-              replacing={leavingIndex >= 0 ? { ...slotOf(team[leavingIndex]), dexId: team[leavingIndex].dexId } : undefined}
-              onCancelReplace={() => setLeaving(null)}
-              trainer={trainer}
-              foes={foes}
-              level={level}
-              levelMovesOnly={levelMovesOnly}
-              spawns={spawns}
-              battle={fielded ? battle.data : null}
-              builds={fielded ? builds.data : null}
-              wanted={suggesting}
-              onWanted={() => setSuggesting(true)}
-              onAdd={(dexId, form) => {
-                const member = { dexId, form };
-                if (leavingIndex >= 0) {
-                  join({ ...selection, team: team.map((m, i) => (i === leavingIndex ? member : m)), slot: null, guest: undefined }, member, team[leavingIndex]);
-                  setLeaving(null);
-                  showResult();
-                  return;
-                }
-                const next = placeMember(selection, member);
-                if (next.guest) setPending(next.guest);
-                else join({ ...next, slot: null }, member);
-              }}
-              t={t}
-            />
-            </div>
-          )}
+          {slot === null && !replacing && (team.length > 0 || trainer) && suggestions}
           {slot === null && team.length > 0 && <p className="text-xs leading-relaxed text-slate-500">{t.builds.limits}</p>}
         </div>
       )}

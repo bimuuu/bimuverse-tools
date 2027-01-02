@@ -1791,6 +1791,8 @@ export interface Translations {
     neutralMove: string;
     matchups: (name: string) => string;
     matchupsHint: string;
+    /** On phones, where the cards are folded. */
+    matchupsTap: string;
     verdicts: Record<"good" | "even" | "avoid", string>;
     faster: string;
     slower: string;
