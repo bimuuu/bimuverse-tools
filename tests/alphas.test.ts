@@ -1,11 +1,14 @@
 import { expect, test } from 'vitest';
 import type { AlphasData, SpawnEntry } from '../src/types';
 import alphasJson from '../public/data/alphas.json';
+import keys from '../src/data/alpha-keys.json';
 import spawnsJson from '../src/data/spawns.json';
 import { en } from '../src/i18n/en';
 import { th } from '../src/i18n/th';
 import { ALPHA_LEVELS, BOOST_SHARE, getAlphaLevel, getAlphas, getBoosts, getTier, getTypeChance, LEVEL_RANGE, matchAlpha, readBiome } from '../src/utils/alphas';
+import { findAlphaKey, getAlphaKey } from '../src/utils/alphaKeys';
 import { PLACE_AREAS } from '../src/utils/places';
+import { getPokemonPages } from '../src/utils/search';
 import { ALL_TYPES } from '../src/utils/typeEffectiveness';
 
 const data = alphasJson as unknown as AlphasData;
@@ -65,4 +68,16 @@ test.each([['en', en], ['th', th]] as const)('the texts in %s say the same numbe
   expect(x.facts.level[1]).toContain(String(ALPHA_LEVELS[0][1]));
   expect(x.facts.level[1]).toContain(String(ALPHA_LEVELS[ALPHA_LEVELS.length - 1][1]));
   expect(x.notes.find.join()).toContain(String(LEVEL_RANGE));
+});
+
+test('other pages link to an Alpha only where there is one', () => {
+  expect(new Set(alphas.map(({ key }) => key))).toEqual(new Set(keys));
+  expect(getAlphaKey(26, 'Alola')).toBe('26-Alola');
+  // Cosmetic forms share one; a regional form without an Alpha has none.
+  expect(getAlphaKey(423, 'East')).toBe('423');
+  expect(getAlphaKey(143, 'Galar')).toBeUndefined();
+  expect(findAlphaKey(157)).toBeDefined();
+  const { dexId } = spawns.find((s) => s.dexId && !findAlphaKey(s.dexId))!;
+  expect(getPokemonPages({ dexId: dexId!, has: 0 })).not.toContain('alphas');
+  expect(getPokemonPages({ dexId: 143, has: 0 })).toContain('alphas');
 });

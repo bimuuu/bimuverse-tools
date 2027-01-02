@@ -1,8 +1,8 @@
 import React, { useContext } from 'react';
-import { Clock, Crown, FlaskRound, Monitor, ScanSearch, Sparkles, type LucideIcon } from 'lucide-react';
+import { ChevronRight, Clock, FlaskRound, Monitor, PawPrint, ScanSearch, Sparkles, type LucideIcon } from 'lucide-react';
 import type { FossilsData, Language } from '../../types';
 import type { Translations } from '../../i18n/translations';
-import { OpenItemContext } from '../../utils/openItem';
+import { OpenAlphasContext, OpenItemContext } from '../../utils/openItem';
 import { ItemIcon } from '../items/ItemIcon';
 import { Panel } from '../Panel';
 
@@ -41,11 +41,11 @@ const Blocks: React.FC<{ data: FossilsData }> = ({ data }) => {
 export const MachineGuide: React.FC<{ data: FossilsData; lang: Language; t: Translations }> = ({ data, lang, t }) => {
   const x = t.fossilsPage;
   const openItem = useContext(OpenItemContext);
+  const openAlphas = useContext(OpenAlphasContext);
   const { machine, materials, items } = data;
   const facts: [LucideIcon, string, string, string][] = [
     [Clock, 'text-sky-300', x.minutes(machine.minutes), x.minutesNote],
     [Sparkles, 'text-yellow-300', x.oneIn(machine.shiny), 'Shiny'],
-    [Crown, 'text-rose-300', x.oneIn(machine.alpha), 'Alpha'],
   ];
   return (
     <>
@@ -57,6 +57,17 @@ export const MachineGuide: React.FC<{ data: FossilsData; lang: Language; t: Tran
             <dt className="mt-0.5 text-xs font-semibold text-slate-300 sm:text-sm">{label}</dt>
           </div>
         ))}
+        <div className="relative flex flex-col items-center rounded-2xl border border-violet-300/60 bg-violet-400/15 px-1 py-3 text-center hover:border-violet-300">
+          <PawPrint aria-hidden className="h-6 w-6 text-violet-300" />
+          <dd className="mt-1.5 text-lg font-extrabold leading-tight tabular-nums text-white sm:text-2xl">{x.oneIn(machine.alpha)}</dd>
+          <dt className="mt-0.5 text-xs font-semibold sm:text-sm">
+            {/* The whole box can be pressed. */}
+            <button type="button" aria-label={t.alphas.about} title={t.alphas.about} onClick={() => openAlphas()} className="inline-flex items-center gap-0.5 font-bold text-violet-100 after:absolute after:inset-0 after:rounded-2xl cursor-pointer">
+              Alpha
+              <ChevronRight aria-hidden className="h-4 w-4" />
+            </button>
+          </dt>
+        </div>
       </dl>
       <ol className="mt-4 grid gap-4 lg:grid-cols-2">
         <Step number={1} title={x.steps.build[0]} hint={x.steps.build[1]}>

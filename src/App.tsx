@@ -78,7 +78,8 @@ import { toUpgradeFilters, type UpgradeSource } from "./utils/upgrade";
 import { getFaq } from "./utils/faq";
 import type { BasicsTopic } from "./utils/basics";
 import type { PowerId } from "./utils/powers";
-import { OpenAbilityContext, OpenEntryContext, OpenBasketContext, OpenBerryContext, OpenBiomeContext, OpenBiomeGroupContext, OpenCatchingContext, OpenCountersContext, OpenHeldContext, OpenPowerContext, OpenBasicsContext, OpenItemContext, OpenMoveContext, OpenPlaceContext, OpenRaidContext, OpenFormContext, HuntContext, type CounterFoe } from "./utils/openItem";
+import { findAlphaKey } from "./utils/alphaKeys";
+import { OpenAbilityContext, OpenAlphasContext, OpenEntryContext, OpenBasketContext, OpenBerryContext, OpenBiomeContext, OpenBiomeGroupContext, OpenCatchingContext, OpenCountersContext, OpenHeldContext, OpenPowerContext, OpenBasicsContext, OpenItemContext, OpenMoveContext, OpenPlaceContext, OpenRaidContext, OpenFormContext, HuntContext, type CounterFoe } from "./utils/openItem";
 import {
   leaveLink,
   pickJourney,
@@ -612,6 +613,14 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
     window.scrollTo({ top: 0 });
   };
 
+  const handleOpenAlphas = ({ key, view }: { key?: string; view?: "fight" } = {}) => {
+    closeDetails();
+    setAlphaKey(key ?? null);
+    setFilters((all) => ({ ...all, alphas: (view ? { view } : {}) as Record<string, string> }));
+    setActiveTab("alphas");
+    window.scrollTo({ top: 0 });
+  };
+
   const handleOpenFossil = (dexId: number) => {
     closeDetails();
     setFossilId(dexId);
@@ -789,6 +798,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
     if (tab === "fishing") return handleOpenFishing(dexId);
     if (tab === "ride") return handleOpenRide(dexId);
     if (tab === "fossils") return handleOpenFossil(dexId);
+    if (tab === "alphas") return handleOpenAlphas({ key: findAlphaKey(dexId) });
     if (tab === "builds") return handleBuildPokemon(dexId);
     if (tab === "counters") return handleOpenCounters({ dexId });
     if (tab === "evolution") return handleOpenEvolution(dexId);
@@ -848,6 +858,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
       <OpenEntryContext.Provider value={handleSearchOpen}>
       <OpenFormContext.Provider value={handleOpenForm}>
       <OpenRaidContext.Provider value={handleOpenRaid}>
+      <OpenAlphasContext.Provider value={handleOpenAlphas}>
       <HuntContext.Provider value={huntContext}>
       <OriginContext.Provider value={origin}>
       <main className="flex-1 pb-12">
@@ -1311,6 +1322,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
       </main>
       </OriginContext.Provider>
       </HuntContext.Provider>
+      </OpenAlphasContext.Provider>
       </OpenRaidContext.Provider>
       </OpenFormContext.Provider>
       </OpenEntryContext.Provider>

@@ -54,6 +54,9 @@ export const HuntContext = createContext<{
   open: (wishes?: HuntWish[]) => void;
 }>({ count: 0, full: false, has: () => false, toggle: () => undefined, open: () => undefined });
 
+/** Opens the Alphas page: on one of them (see alphaKeys.ts), or on its level and rewards. */
+export const OpenAlphasContext = createContext<(target?: { key?: string; view?: 'fight' }) => void>(() => undefined);
+
 /** Opens the Raid page on a boss or on crystals of some stars, from anywhere. */
 export const OpenRaidContext = createContext<(selection: RaidSelection) => void>(() => undefined);
 

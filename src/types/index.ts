@@ -52,7 +52,7 @@ export interface AlphasData {
 export type PageTab = 'spawns' | 'dex' | 'hunt' | 'forms' | 'powers' | 'basics' | 'legendary' | 'builds' | 'plans' | 'counters' | 'drops' | 'food' | 'items' | 'biomes' | 'places' | 'berries' | 'money' | 'cards' | 'tools' | 'shiny' | 'breeding' | 'evolution' | 'upgrade' | 'catching' | 'fishing' | 'ride' | 'fossils' | 'alphas' | 'moves' | 'abilities' | 'held' | 'start' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'help' | 'about';
 
 export type FaqGroup = 'find' | 'read' | 'site';
-export type FaqId = 'new' | 'missing' | 'where' | 'names' | 'many' | 'item' | 'powers' | 'bag' | 'weak' | 'next' | 'percent' | 'keys' | 'pokenav' | 'tera' | 'forms' | 'legend' | 'groups' | 'saved' | 'install' | 'share' | 'server' | 'wrong';
+export type FaqId = 'new' | 'missing' | 'where' | 'names' | 'many' | 'item' | 'powers' | 'bag' | 'weak' | 'next' | 'percent' | 'keys' | 'pokenav' | 'tera' | 'forms' | 'legend' | 'alpha' | 'groups' | 'saved' | 'install' | 'share' | 'server' | 'wrong';
 
 export type PokemonType =
   | 'normal'

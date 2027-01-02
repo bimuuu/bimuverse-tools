@@ -72,7 +72,7 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, onG
       // What was typed last may not be on the screen yet.
       const best = search(index, query.trim()).groups[0]?.entries[0];
       if (!query.trim() || !best) return;
-      if (best.kind === 'pokemon' && !isForm(best)) open(best, getPokemonPages(best.has)[0]);
+      if (best.kind === 'pokemon' && !isForm(best)) open(best, getPokemonPages(best)[0]);
       else choose(best);
       return;
     }
@@ -104,7 +104,7 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ onClose, onOpen, onG
           </button>
           {isOpen && (
             <div className="mt-1.5 grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-              {getPokemonPages(entry.has).map((tab) => (
+              {getPokemonPages(entry).map((tab) => (
                 <button
                   key={tab}
                   type="button"

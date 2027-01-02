@@ -1,4 +1,5 @@
 import type { PageTab, SearchData, SearchEntry, SearchKind } from '../types';
+import { findAlphaKey } from './alphaKeys';
 import { FAQ } from './faq';
 import type { BaitGroup, Water } from './fishing';
 import { getFormName, matchForm } from './formNames';
@@ -144,12 +145,13 @@ export function getIndex(data: SearchData): SearchIndex {
 }
 
 /** Pages about a Pokémon that have something to show for it. */
-export function getPokemonPages(has: number): PageTab[] {
+export function getPokemonPages({ dexId, has }: { dexId: number; has: number }): PageTab[] {
   const pages: [PageTab, boolean][] = [
     ['legendary', Boolean(has & HAS.legendary)],
     ['spawns', !(has & HAS.legendary)],
     ['fossils', Boolean(has & HAS.fossils)],
     ['catching', true],
+    ['alphas', Boolean(findAlphaKey(dexId))],
     ['fishing', Boolean(has & HAS.fishing)],
     ['ride', Boolean(has & HAS.ride)],
     ['builds', Boolean(has & HAS.builds)],
@@ -379,7 +381,7 @@ export function getEntryPage(entry: SearchEntry, from?: PageTab): PageTab {
   switch (entry.kind) {
     case 'pokemon':
       if (entry.form) return entry.form.special ? 'forms' : 'spawns';
-      return getPokemonPages(entry.has).find((tab) => tab !== from) ?? 'spawns';
+      return getPokemonPages(entry).find((tab) => tab !== from) ?? 'spawns';
     case 'item':
       return entry.berry ? 'berries' : 'items';
     case 'move':

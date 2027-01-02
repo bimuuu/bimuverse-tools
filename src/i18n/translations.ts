@@ -701,7 +701,7 @@ export interface Translations {
     abilityNote: string;
     fishWater: string;
     fishBait: string;
-    actions: Record<"counters" | "raid" | "legendary" | "spawns" | "catching" | "fishing" | "ride" | "fossils" | "builds" | "evolution" | "drops" | "shiny", string>;
+    actions: Record<"counters" | "raid" | "legendary" | "spawns" | "catching" | "fishing" | "ride" | "fossils" | "alphas" | "builds" | "evolution" | "drops" | "shiny", string>;
     more: (count: number) => string;
     found: (count: number) => string;
     close: (text: string) => string;
@@ -864,6 +864,9 @@ export interface Translations {
     toLevel: string;
   };
   alphas: {
+    /** On buttons that lead here: for one Pokémon, and for Alphas in general. */
+    open: string;
+    about: string;
     title: string;
     subtitle: string;
     show: string;
