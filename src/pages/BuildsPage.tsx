@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Egg } from 'lucide-react';
+import { ArrowLeftRight, Egg } from 'lucide-react';
 import type { BaseStats, BattleData, BreedingSelection, BuildsData, Language, SpawnEntry, TrainerEntry } from '../types';
 import { BigSprite } from '../components/BigSprite';
 import { ExampleCards } from '../components/pokemon/ExampleCards';
@@ -15,6 +15,7 @@ import { Suggestions } from '../components/builds/Suggestions';
 import { SwapWindow } from '../components/builds/SwapWindow';
 import { TeamBar } from '../components/builds/TeamBar';
 import { TeamTypesCard } from '../components/builds/TeamTypesCard';
+import { WeakLinks } from '../components/builds/WeakLinks';
 import { PlanBar } from '../components/plans/PlanBar';
 import { TYPE_LOOKS } from '../components/cardLooks';
 import { TypeBadge } from '../components/TypeBadge';
@@ -36,7 +37,7 @@ import type { JourneySelection } from '../utils/journey';
 import { useLevelMovesOnly } from '../utils/moveChoice';
 import { loadTeam, placeMember, readPlanLink, TEAM_SIZE, type BuildsSelection, type TeamMember } from '../utils/team';
 import { getPlanName } from '../utils/plans';
-import { assignFoes, getSwaps, getTeamTypes } from '../utils/teamAdvisor';
+import { assignFoes, getSwaps, getTeamTypes, getWeakLinks } from '../utils/teamAdvisor';
 import { LoadError } from '../components/LoadError';
 import { getFormPower } from '../utils/powers';
 import { HowToButton } from '../components/powers/HowToButton';
@@ -132,6 +133,12 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
     );
   }, [evaluated, team.length]);
 
+  /** The member a replacement is looked for. */
+  const [leaving, setLeaving] = useState<Pick<TeamMember, 'dexId' | 'form'> | null>(null);
+  const leavingIndex = leaving ? team.findIndex((m) => m.dexId === leaving.dexId && m.form === leaving.form) : -1;
+  const staying = useMemo(() => fielded?.filter((f) => f.member !== team[leavingIndex]) ?? [], [fielded, team, leavingIndex]);
+  const weak = useMemo(() => (trainer && fielded ? getWeakLinks(fielded).map((i) => fielded[i]) : []), [trainer, fielded]);
+
   const swaps = useMemo(() => {
     if (!newcomer || !builds.data || evaluated.some((e) => !e)) return null;
     const all = evaluated.map((e) => (e?.chosen ? { types: e.form.types, build: e.chosen.build, matchups: e.chosen.matchups } : null));
@@ -199,21 +206,35 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
     return () => window.clearTimeout(timer);
   }, []);
   const openSlot = (next: number | null) => {
+    setLeaving(null);
     onChange({ ...selection, slot: next, guest: undefined });
     if (next === team.length) document.getElementById(PICKER_ID)?.focus();
+  };
+  const suggestionsRef = useRef<HTMLDivElement>(null);
+  const [replaceAsked, setReplaceAsked] = useState(0);
+  useEffect(() => {
+    if (replaceAsked) suggestionsRef.current?.scrollIntoView();
+  }, [replaceAsked]);
+  /** Opens the suggestions, which are part of the overview. */
+  const findReplacement = ({ dexId, form }: TeamMember) => {
+    openSlot(null);
+    setLeaving({ dexId, form });
+    setSuggesting(true);
+    setReplaceAsked((n) => n + 1);
   };
   const openSet = (next: number | null) => {
     openSlot(next);
     showResult();
   };
   /** Who just joined, until the team changes again: says where the moves are. */
-  const [joined, setJoined] = useState<{ team: TeamMember[]; member: TeamMember } | null>(null);
-  const join = (next: BuildsSelection, member: TeamMember) => {
+  const [joined, setJoined] = useState<{ team: TeamMember[]; member: TeamMember; replaced?: { member: TeamMember; before: TeamMember[] } } | null>(null);
+  const join = (next: BuildsSelection, member: TeamMember, replaced?: TeamMember) => {
     win.forget();
-    setJoined(next.team === team ? null : { team: next.team, member });
+    setJoined(next.team === team ? null : { team: next.team, member, replaced: replaced && { member: replaced, before: team } });
     onChange(next);
   };
   const newest = joined?.team === team ? joined.member : null;
+  const replaced = newest && joined?.replaced;
   /** Keeps showing the same Pokémon, unless it is the one removed. A waiting guest takes the free place. */
   const removeAt = (index: number) => {
     const { slot: open } = selection;
@@ -336,10 +357,11 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
 
       {newest && !asking && (
         <TickedBar
-          text={t.builds.joined(nameOf(newest))}
+          text={replaced ? t.builds.replaced(nameOf(newest), nameOf(replaced.member)) : t.builds.joined(nameOf(newest))}
           line={[]}
           onLine={() => undefined}
-          action={{
+          onUndo={replaced ? () => onChange({ ...selection, team: replaced.before }) : undefined}
+          action={replaced ? undefined : {
             label: t.builds.seeMoves,
             onClick: () => {
               setJoined(null);
@@ -363,6 +385,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
             onOpenBreeding={onOpenBreeding}
             onOpenTraining={onOpenTraining}
             onOpenUpgrade={onOpenUpgrade}
+            onReplace={guest ? undefined : () => findReplacement(shown)}
             onFormChange={(form) => updateShown({ form, set: undefined })}
             onSetChange={(set) => updateShown({ set: toKeptSet(evaluated[memberIndex]!.options, set) })}
             level={level}
@@ -394,6 +417,13 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
             fielded && battle.data && builds.data ? (
               fielded.length > 0 && (
                 trainer ? (
+                  <>
+                  <WeakLinks
+                    weak={weak.map((f) => ({ ...slotOf(f.member), matchups: f.matchups }))}
+                    trainerName={trainer.name}
+                    onReplace={(i) => findReplacement(weak[i].member)}
+                    t={t}
+                  />
                   <MatchupList
                     key={trainer.id}
                     {...sending!}
@@ -406,6 +436,7 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
                     battle={battle.data}
                     t={t}
                   />
+                  </>
                 ) : (
                   <TeamTypesCard types={getTeamTypes(fielded, builds.data)} teamSize={fielded.length} t={t} />
                 )
@@ -415,8 +446,11 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
             )
           )}
           {slot === null && (team.length > 0 || trainer) && (
+            <div ref={suggestionsRef} className="scroll-mt-36 lg:scroll-mt-24">
             <Suggestions
-              team={fielded ?? []}
+              team={staying}
+              replacing={leavingIndex >= 0 ? { ...slotOf(team[leavingIndex]), dexId: team[leavingIndex].dexId } : undefined}
+              onCancelReplace={() => setLeaving(null)}
               trainer={trainer}
               foes={foes}
               level={level}
@@ -428,12 +462,19 @@ export const BuildsPage: React.FC<BuildsPageProps> = ({ spawns, selection, onCha
               onWanted={() => setSuggesting(true)}
               onAdd={(dexId, form) => {
                 const member = { dexId, form };
+                if (leavingIndex >= 0) {
+                  join({ ...selection, team: team.map((m, i) => (i === leavingIndex ? member : m)), slot: null, guest: undefined }, member, team[leavingIndex]);
+                  setLeaving(null);
+                  showResult();
+                  return;
+                }
                 const next = placeMember(selection, member);
                 if (next.guest) setPending(next.guest);
                 else join({ ...next, slot: null }, member);
               }}
               t={t}
             />
+            </div>
           )}
           {slot === null && team.length > 0 && <p className="text-xs leading-relaxed text-slate-500">{t.builds.limits}</p>}
         </div>
@@ -462,6 +503,8 @@ interface BuildResultProps {
   onOpenBreeding: (selection: BreedingSelection) => void;
   onOpenTraining: (evs: Partial<BaseStats>, dexId: number) => void;
   onOpenUpgrade: (choice: Partial<UpgradeChoice>, source: UpgradeSource) => void;
+  /** Left out for a Pokémon outside the team. */
+  onReplace?: () => void;
   onFormChange: (form: string | undefined) => void;
   onSetChange: (index: number) => void;
   level: number;
@@ -480,6 +523,7 @@ const BuildResult: React.FC<BuildResultProps> = ({
   onOpenBreeding,
   onOpenTraining,
   onOpenUpgrade,
+  onReplace,
   onFormChange,
   onSetChange,
   level,
@@ -538,6 +582,16 @@ const BuildResult: React.FC<BuildResultProps> = ({
               ))}
             </div>
           </div>
+          {onReplace && (
+            <button
+              type="button"
+              onClick={onReplace}
+              className="relative inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-teal-300 px-3 text-sm font-bold text-slate-950 hover:bg-teal-200 cursor-pointer"
+            >
+              <ArrowLeftRight aria-hidden className="h-4 w-4 shrink-0" />
+              {t.builds.replace}
+            </button>
+          )}
           {current && !hasLegendaryGuide(pokemon) && (
             <button
               type="button"

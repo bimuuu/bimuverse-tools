@@ -89,6 +89,25 @@ export function getSwaps(team: (Fielded & { matchups: Matchup[] } | null)[], new
   });
 }
 
+const RANK = { avoid: 0, even: 1, good: 2 } as const;
+
+/** Positions of the members worth replacing, the worst first: at a disadvantage against half the foes or more, and no foe is handled worse without them. */
+export function getWeakLinks(team: { matchups: Pick<Matchup, 'verdict'>[] }[]): number[] {
+  const count = (i: number, verdict: Matchup['verdict']) => team[i].matchups.filter((m) => m.verdict === verdict).length;
+  let kept = team.map((_, i) => i).filter((i) => team[i].matchups.length);
+  const weak: number[] = [];
+  for (;;) {
+    const [worst] = kept
+      .filter((i) => count(i, 'avoid') * 2 >= team[i].matchups.length && count(i, 'avoid') > count(i, 'good'))
+      .filter((i) => team[i].matchups.every(({ verdict }, foe) => verdict === 'avoid' || kept.some((j) => j !== i && RANK[team[j].matchups[foe].verdict] >= RANK[verdict])))
+      .sort((a, b) => count(a, 'good') - count(b, 'good') || count(b, 'avoid') - count(a, 'avoid'));
+    if (worst === undefined) return weak;
+    weak.push(worst);
+    // Two that cover for each other are not both taken out.
+    kept = kept.filter((i) => i !== worst);
+  }
+}
+
 // ---- Suggestions ----
 
 export const RARITY_LIMITS = ['Common', 'Uncommon', 'Rare', 'Ultra-Rare', 'special'] as const;
@@ -180,23 +199,27 @@ export interface Suggestion extends Candidate {
 }
 
 const MAX_SUGGESTIONS = 6;
+/** How often others can be asked for. */
+const MAX_ROUNDS = 5;
 /** Abilities that hold back otherwise high stats. */
 export const HANDICAPS = new Set(['truant', 'slowstart', 'defeatist']);
 
-/** The Pokémon that best fill the team's gaps: one per evolution line, and no more than two sharing a type. */
+/** The Pokémon that best fill the team's gaps, the best ones in the first round. One per evolution line, and in a round no more than two sharing a type. */
 export function rankCandidates(
   candidates: Candidate[],
   team: (Fielded & { dexId: number; matchups: Matchup[] })[],
   limit: RarityLimit,
   builds: BuildsData,
-): Suggestion[] {
+  /** Leaves the team, so it is not suggested again. */
+  leaving?: number,
+): Suggestion[][] {
   const types = getTeamTypes(team, builds);
   const current = assignFoes(team.map((m) => m.matchups)).map((a) => a.matchup.verdict);
   const weakTo = new Set(
     ALL_TYPES.filter((type) => team.some((mon) => getDefenceMultiplier(type, mon.types, abilityOf(mon)) > 1)),
   );
   const roots = new Map(candidates.map((c) => [c.entry.dex, c.entry.root]));
-  const usedRoots = new Set(team.map((m) => roots.get(m.dexId) ?? m.dexId));
+  const usedRoots = new Set([...team.map((m) => m.dexId), ...(leaving ? [leaving] : [])].map((dexId) => roots.get(dexId) ?? dexId));
   const maxRarity = RARITY_LIMITS.indexOf(limit);
 
   const scored = candidates.flatMap((c) => {
@@ -232,14 +255,19 @@ export function rankCandidates(
   });
   scored.sort((a, b) => b.score - a.score);
 
-  const result: Suggestion[] = [];
-  const typeCounts = new Map<PokemonType, number>();
-  for (const { score: _score, ...suggestion } of scored) {
-    if (usedRoots.has(suggestion.entry.root) || suggestion.types.some((type) => (typeCounts.get(type) ?? 0) >= 2)) continue;
-    usedRoots.add(suggestion.entry.root);
-    for (const type of suggestion.types) typeCounts.set(type, (typeCounts.get(type) ?? 0) + 1);
-    result.push(suggestion);
-    if (result.length === MAX_SUGGESTIONS) break;
+  const rounds: Suggestion[][] = [];
+  while (rounds.length < MAX_ROUNDS) {
+    const round: Suggestion[] = [];
+    const typeCounts = new Map<PokemonType, number>();
+    for (const { score: _score, ...suggestion } of scored) {
+      if (usedRoots.has(suggestion.entry.root) || suggestion.types.some((type) => (typeCounts.get(type) ?? 0) >= 2)) continue;
+      usedRoots.add(suggestion.entry.root);
+      for (const type of suggestion.types) typeCounts.set(type, (typeCounts.get(type) ?? 0) + 1);
+      round.push(suggestion);
+      if (round.length === MAX_SUGGESTIONS) break;
+    }
+    if (!round.length) break;
+    rounds.push(round);
   }
-  return result;
+  return rounds;
 }

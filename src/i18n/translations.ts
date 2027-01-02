@@ -1708,6 +1708,23 @@ export interface Translations {
     suggestLoading: string;
     suggestNone: string;
     suggestSpare: string;
+    /** Opens the search for someone to take this place. */
+    replace: string;
+    replaceTitle: (name: string) => string;
+    replaceHint: (others: number) => string;
+    replaceSpare: string;
+    replaceCancel: string;
+    /** On a suggested Pokémon. */
+    replaceWith: string;
+    replaced: (name: string, old: string) => string;
+    otherOnes: string;
+    bestOnes: string;
+    previousOnes: string;
+    weakTitle: (count: number) => string;
+    weakHint: (trainer: string) => string;
+    weakNone: (trainer: string) => string;
+    weakCounts: (wins: number, losses: number, total: number) => string;
+    weakNeedsFoe: string;
     rarityLimits: Record<RarityLimit, string>;
     foundAs: (name: string, rarity: string) => string;
     /** Over the foes nobody on the team is favoured against. */

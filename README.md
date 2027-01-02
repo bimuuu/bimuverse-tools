@@ -49,7 +49,7 @@ Use the search button to find any Pokémon, move, ability, item, place, trainer 
 
 | Page | What it helps with |
 | --- | --- |
-| Builds | Get moves, items and EVs for a team of six, adjusted to the trainer you face |
+| Builds | Get moves, items and EVs for a team of six, adjusted to the trainer you face, and see who to replace |
 | Counters | Pick a Pokémon you can't beat, or one a Gym Leader has, and see who to send from your team, who else beats it, and which move to use |
 | Trainers | Scout the teams of gym leaders, the Elite Four and champions in five modes |
 | Raids | Check Raid Den bosses, their weaknesses and the loot by star level |

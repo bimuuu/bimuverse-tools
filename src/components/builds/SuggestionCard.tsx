@@ -1,13 +1,11 @@
 import React from 'react';
-import { Check, Minus, Plus, ShieldCheck, Swords, X, type LucideIcon } from 'lucide-react';
+import { ArrowLeftRight, Plus, ShieldCheck, Swords } from 'lucide-react';
 import type { BattleData } from '../../types';
 import type { Translations } from '../../i18n/translations';
-import { applyForm } from '../../utils/battleForms';
-import type { Verdict } from '../../utils/buildAdvisor';
 import type { Suggestion } from '../../utils/teamAdvisor';
 import { BigSprite } from '../BigSprite';
 import { TYPE_LOOKS } from '../cardLooks';
-import { VERDICT_BADGES } from '../counters/counterText';
+import { FoeVerdicts } from './FoeVerdicts';
 import { PartnerWarning } from './PartnerWarning';
 import { HuntButton } from '../hunt/HuntButton';
 import { TypeBadge } from '../TypeBadge';
@@ -21,22 +19,21 @@ interface SuggestionCardProps {
   note: string;
   /** Without a team there is no gap to fill. */
   hasTeam: boolean;
+  /** Name of the member it takes the place of. */
+  replaces?: string;
   onAdd: () => void;
   battle: BattleData;
   t: Translations;
 }
 
-const VERDICT_FRAMES: Record<Verdict, { icon: LucideIcon; box: string }> = {
-  good: { icon: Check, box: 'border-emerald-400 bg-emerald-400/15' },
-  even: { icon: Minus, box: 'border-amber-300 bg-amber-300/10' },
-  avoid: { icon: X, box: 'border-rose-400 bg-rose-400/10' },
-};
 /** Foes named one by one; the row of pictures shows them all. */
 const MAX_GAPS = 2;
 
 /** A Pokémon to add: which gap of the team it fills, then how it does against every foe. */
-export const SuggestionCard: React.FC<SuggestionCardProps> = ({ suggestion, name, sprite, note, hasTeam, onAdd, battle, t }) => {
+export const SuggestionCard: React.FC<SuggestionCardProps> = ({ suggestion, name, sprite, note, hasTeam, replaces, onAdd, battle, t }) => {
   const b = t.builds;
+  const addLabel = replaces ? b.replaceWith : b.addToTeam;
+  const AddIcon = replaces ? ArrowLeftRight : Plus;
   const { entry, types, matchups, beats, resists, covers, special } = suggestion;
   const look = TYPE_LOOKS[types[0] ?? 'normal'];
   const Mark = look.icon;
@@ -84,21 +81,7 @@ export const SuggestionCard: React.FC<SuggestionCardProps> = ({ suggestion, name
             )}
             <div>
               <p className="mb-1.5 text-sm font-bold text-white">{b.reasonWins(matchups.filter((m) => m.verdict === 'good').length, matchups.length)}</p>
-              <ul className="grid grid-cols-6 gap-1.5">
-                {matchups.map((m) => {
-                  const { icon: Icon, box } = VERDICT_FRAMES[m.verdict];
-                  const label = `${m.foe.mon.species}: ${b.verdicts[m.verdict]}`;
-                  return (
-                    <li key={m.foe.slot} title={label} className={`relative flex aspect-square min-w-0 items-center justify-center rounded-lg border-2 ${box}`}>
-                      <BigSprite src={applyForm(m.foe.mon, m.foe.form).sprite} className="h-4/5 w-4/5" />
-                      <span aria-hidden className={`absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full ${VERDICT_BADGES[m.verdict]}`}>
-                        <Icon className="h-3 w-3" strokeWidth={3.5} />
-                      </span>
-                      <span className="sr-only">{label}</span>
-                    </li>
-                  );
-                })}
-              </ul>
+              <FoeVerdicts matchups={matchups} t={t} />
             </div>
           </>
         ) : resists.length || covers.length ? (
@@ -117,11 +100,11 @@ export const SuggestionCard: React.FC<SuggestionCardProps> = ({ suggestion, name
           <button
             type="button"
             onClick={onAdd}
-            aria-label={`${b.addToTeam}: ${name}`}
+            aria-label={`${addLabel}: ${name}`}
             className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-teal-300 px-3 text-sm font-bold text-slate-950 hover:bg-teal-200 cursor-pointer"
           >
-            <Plus aria-hidden className="h-4.5 w-4.5 shrink-0" strokeWidth={2.5} />
-            {b.addToTeam}
+            <AddIcon aria-hidden className="h-4.5 w-4.5 shrink-0" strokeWidth={2.5} />
+            {addLabel}
           </button>
           {!special && (
             <HuntButton wish={wish} name={name} className="px-3" t={t} />
