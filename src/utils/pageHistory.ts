@@ -194,7 +194,7 @@ const subscribe = (listener: () => void) => {
 export const useOrigin = () => useSyncExternalStore(subscribe, () => entry().from) as PageTab | undefined;
 
 /** Pages whose address names the window that is open. */
-const WINDOW_PAGES = ['spawns', 'forms', 'legendary', 'raid', 'drops', 'items', 'places', 'biomes', 'berries', 'moves', 'abilities', 'held', 'ride', 'fossils', 'start'];
+const WINDOW_PAGES = ['spawns', 'forms', 'legendary', 'raid', 'drops', 'items', 'places', 'biomes', 'berries', 'moves', 'abilities', 'held', 'ride', 'fossils', 'alphas', 'start'];
 
 /** Whether the window on top is the one in the address of a page that a link opened. */
 export const useWindowFromLink = () =>

@@ -18,6 +18,7 @@ const KEYWORDS: Record<PageTab, string[]> = {
   catching: ['catch', 'catching', 'capture', 'poke ball', 'pokeball', 'balls', 'catch rate', 'จับ', 'จับโปเกม่อน', 'บอล', 'โปเกบอล', 'โอกาสจับ'],
   fishing: ['fishing', 'fish', 'rod', 'rods', 'poke rod', 'bait', 'baits', 'lure', 'luck of the sea', 'water', 'ตกปลา', 'เบ็ด', 'เหยื่อ', 'เบ็ดตกปลา'],
   ride: ['ride', 'riding', 'mount', 'mounts', 'rideable', 'flying', 'swim', 'aprijuice', 'ขี่', 'ขี่โปเกม่อน', 'ขี่โปเกมอน', 'บิน', 'พาหนะ', 'ว่ายน้ำ'],
+  alphas: ['alpha', 'alphas', 'alpha pokemon', 'alpha spawn', 'alpha level', 'alpha rewards', 'herd', 'herd leader', 'giant pokemon', 'big pokemon', 'red eyes', 'อัลฟ่า', 'อัลฟา', 'จ่าฝูง', 'ฝูง', 'ตัวใหญ่', 'ตาแดง'],
   fossils: ['fossil', 'fossils', 'revive fossil', 'resurrection machine', 'restoration tank', 'fossil analyzer', 'amber', 'ฟอสซิล', 'ชุบฟอสซิล', 'ชุบชีวิต', 'เครื่องชุบ', 'ฟื้นคืนชีพ'],
   legendary: ['legendary', 'legendaries', 'mythical', 'summon', 'altar', 'ultra beast', 'ในตำนาน', 'ตัวในตำนาน', 'ตำนาน', 'อัญเชิญ', 'แท่น'],
   shiny: ['shiny', 'shinies', 'shiny hunting', 'ชายนี่', 'ไชนี่', 'สีพิเศษ', 'หาshiny'],

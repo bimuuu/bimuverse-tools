@@ -7,7 +7,7 @@ import { formatShare } from '../../utils/spawnFood';
 import { BiomeTile, getBiomeLook } from '../biomes/biomeLooks';
 import { Panel } from '../Panel';
 
-export const placeName = (data: SpawnPool, ref: number, lang: Language) => {
+export const placeName = (data: { refs: Pick<SpawnPool['refs'][number], 'id' | 'kind' | 'name' | 'th'>[] }, ref: number, lang: Language) => {
   const { id, kind, name, th } = data.refs[ref];
   if (kind === 'structure') return getStructureName(id, lang);
   const own = BLOCK_GROUPS[id];

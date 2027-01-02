@@ -1,0 +1,175 @@
+import React, { useDeferredValue, useMemo } from 'react';
+import { Eye, PackageOpen, Search, Swords, TrendingUp, Users, type LucideIcon } from 'lucide-react';
+import type { Language, PageTab, SpawnEntry } from '../types';
+import type { Translations } from '../i18n/translations';
+import { getAlphas, matchAlpha } from '../utils/alphas';
+import { parseTypePair, useFilter } from '../utils/pageFilters';
+import { useAlphas } from '../utils/pokemonDetails';
+import { PLACE_AREAS } from '../utils/places';
+import { hasThai } from '../utils/searchName';
+import { useShownCount } from '../utils/shownCount';
+import { AlphaCard } from '../components/alphas/AlphaCard';
+import { AlphaDetail } from '../components/alphas/AlphaDetail';
+import { FightGuide } from '../components/alphas/FightGuide';
+import { OtherWays } from '../components/alphas/OtherWays';
+import { Choice } from '../components/Choices';
+import { ClearButton } from '../components/ClearButton';
+import { AREA_ICONS, IconChoices } from '../components/IconChoices';
+import { LoadError } from '../components/LoadError';
+import { Modal } from '../components/Modal';
+import { MoreButton } from '../components/MoreButton';
+import { PageHeader } from '../components/PageHeader';
+import { PageNotes } from '../components/PageNotes';
+import { Panel } from '../components/Panel';
+import { NoResults, SearchHints } from '../components/search/SearchHints';
+import { SearchBox } from '../components/SearchBox';
+import { TypeButtons } from '../components/TypeButtons';
+
+interface AlphasPageProps {
+  spawns: SpawnEntry[];
+  /** Alpha whose window is open: "26" or "26-Alola". */
+  selectedKey: string | null;
+  onSelect: (key: string | null) => void;
+  onOpenSpawn: (name: string) => void;
+  onOpenPage: (tab: PageTab) => void;
+  lang: Language;
+  t: Translations;
+}
+
+const VIEWS = ['ways', 'fight'] as const;
+const VIEW_ICONS: Record<'find' | (typeof VIEWS)[number], LucideIcon> = { find: Search, ways: PackageOpen, fight: Swords };
+const SHOWN = 24;
+
+/** Alphas: where one leads a herd, other ways to get one, and what to expect of the fight. */
+export const AlphasPage: React.FC<AlphasPageProps> = ({ spawns, selectedKey, onSelect, onOpenSpawn, onOpenPage, lang, t }) => {
+  const x = t.alphas;
+  const { data, failed, retry } = useAlphas();
+  const [view, setView] = useFilter('alphas', 'view', VIEWS);
+  const [query, setQuery] = useFilter('alphas', 'q');
+  const [area, setArea] = useFilter('alphas', 'area', PLACE_AREAS);
+  const [typeText, setType] = useFilter('alphas', 'type');
+  const [visible, setVisible] = useShownCount('alphas', SHOWN);
+  const type = parseTypePair(typeText)[0];
+  const text = useDeferredValue(query).trim();
+
+  const alphas = useMemo(() => (data ? getAlphas(data, spawns) : []), [data, spawns]);
+  const found = useMemo(
+    () =>
+      alphas
+        .map((alpha) => ({ alpha, rank: text ? matchAlpha(alpha, text) : 0 }))
+        .filter(({ rank }) => rank >= 0)
+        .sort((a, b) => a.rank - b.rank)
+        .map(({ alpha }) => alpha),
+    [alphas, text],
+  );
+  const inArea = useMemo(() => found.filter(({ row }) => !area || row.areas.includes(area)), [found, area]);
+  const list = useMemo(() => inArea.filter(({ row }) => !type || row.types.includes(type)), [inArea, type]);
+  const types = useMemo(() => new Set(inArea.flatMap(({ row }) => row.types)), [inArea]);
+  const selected = alphas.find(({ key }) => key === selectedKey);
+
+  const change = (set: () => void) => {
+    set();
+    setVisible(SHOWN);
+  };
+  const clearChoices = () =>
+    change(() => {
+      setArea('');
+      setType('');
+    });
+
+  const facts: [LucideIcon, string, string, string][] = [
+    [Eye, 'text-rose-300', ...x.facts.look],
+    [Users, 'text-sky-300', ...x.facts.herd],
+    [Search, 'text-emerald-300', `${data?.share ?? 0.3}%`, x.facts.share],
+    [TrendingUp, 'text-amber-300', ...x.facts.level],
+  ];
+
+  return (
+    <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      <PageHeader title={x.title} subtitle={x.subtitle} className="mb-4" />
+      <div role="group" aria-label={x.show} className="grid grid-cols-3 gap-2 lg:max-w-2xl">
+        {(['', ...VIEWS] as const).map((id) => {
+          const Icon = VIEW_ICONS[id || 'find'];
+          return (
+            <Choice key={id} active={view === id} accent="violet" onClick={() => setView(id)} className="flex min-h-14 flex-col items-center justify-center gap-1 px-1 py-1.5 sm:flex-row sm:gap-2.5 sm:text-base">
+              <Icon aria-hidden className="h-5 w-5 shrink-0" />
+              {x.views[id || 'find']}
+            </Choice>
+          );
+        })}
+      </div>
+
+      {failed ? (
+        <LoadError onRetry={retry} className="mt-4" t={t} />
+      ) : !data ? (
+        <div role="status" aria-label={t.detailsLoading} className="mt-4 h-96 animate-pulse rounded-2xl bg-slate-800/60" />
+      ) : view === 'ways' ? (
+        <OtherWays data={data} onOpenPage={onOpenPage} t={t} />
+      ) : view === 'fight' ? (
+        <FightGuide data={data} t={t} />
+      ) : (
+        <>
+          <ul className="mt-4 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+            {facts.map(([Icon, color, title, hint]) => (
+              <li key={hint} className="flex min-w-0 flex-col gap-1 rounded-2xl border border-slate-800 bg-slate-900/75 p-3 sm:flex-row sm:items-center sm:gap-3">
+                <Icon aria-hidden className={`h-6 w-6 shrink-0 sm:h-8 sm:w-8 ${color}`} />
+                <span className="min-w-0">
+                  <span className="block text-base font-extrabold leading-tight text-white">{title}</span>
+                  <span className="mt-0.5 block text-xs font-medium leading-snug text-slate-300">{hint}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <Panel raised className="mt-4">
+            <SearchBox value={query} onChange={(value) => change(() => setQuery(value))} placeholder={x.searchPlaceholder} accent="violet" t={t} />
+            <SearchHints
+              tab="alphas"
+              query={query}
+              onQuery={(name) => change(() => setQuery(name))}
+              found={list.length}
+              filtered={Boolean(area || type)}
+              onClearFilters={clearChoices}
+              countAll={() => found.length}
+              lang={lang}
+              t={t}
+            />
+            <IconChoices ids={PLACE_AREAS} icons={AREA_ICONS} labels={t.placesPage.areas} value={area} onChange={(id) => change(() => setArea(id))} title={t.placesPage.areaTitle} />
+            <h2 className="mb-2 mt-4 text-sm font-bold text-white">{t.filterType}</h2>
+            <TypeButtons selected={type ? [type] : []} onToggle={(id) => change(() => setType(id === type ? '' : id))} isOff={(id) => id !== type && !types.has(id)} label={t.filterType} t={t} />
+          </Panel>
+
+          <div className="mb-3 mt-4 flex min-h-10 flex-wrap items-center justify-between gap-2">
+            <p role="status" className="text-sm text-slate-300">
+              {list.length > 0 && x.count(list.length)}
+            </p>
+            {(area || type || query) && (
+              <ClearButton
+                onClick={() => {
+                  clearChoices();
+                  setQuery('');
+                }}
+              >
+                {t.resetFilters}
+              </ClearButton>
+            )}
+          </div>
+          {list.length === 0 && <NoResults query={text} title={x.none} />}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-6">
+            {list.slice(0, visible).map((alpha) => (
+              <AlphaCard key={alpha.key} alpha={alpha} thai={hasThai(text)} onClick={() => onSelect(alpha.key)} t={t} />
+            ))}
+          </div>
+          <MoreButton left={list.length - visible} onClick={() => setVisible(visible + SHOWN * 2)} accent="violet" t={t} />
+        </>
+      )}
+      <PageNotes notes={x.notes[view || 'find']} className="mt-6" t={t} />
+
+      {data && selected && (
+        <Modal key={selected.key} label={selected.name} closeLabel={t.closeModal} onClose={() => onSelect(null)}>
+          <AlphaDetail alpha={selected} data={data} spawns={spawns} onOpenSpawn={onOpenSpawn} lang={lang} t={t} />
+        </Modal>
+      )}
+    </section>
+  );
+};

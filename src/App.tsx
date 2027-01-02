@@ -53,6 +53,7 @@ import {
   HeldItemsPage,
   RidePage,
   FossilsPage,
+  AlphasPage,
   BiomesPage,
   PlacesPage,
   AboutPage,
@@ -119,6 +120,8 @@ const readTab = (params: URLSearchParams): PageTab =>
 /** Pokémon that is open on a page. */
 const readDex = (params: URLSearchParams, tab: PageTab): number | null =>
   readTab(params) === tab ? Number(params.get("pokemon")) || null : null;
+
+const readAlpha = (params: URLSearchParams): string | null => (readTab(params) === "alphas" ? params.get("pokemon") : null);
 
 /** The form a details window is open on, for the two pages that can be told one. */
 const readDetailForm = (params: URLSearchParams): string | undefined =>
@@ -276,6 +279,8 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
 
   // Pokémon whose window is open on the fossils page
   const [fossilId, setFossilId] = useState(() => readDex(initial, "fossils"));
+  /** "26" or "26-Alola". */
+  const [alphaKey, setAlphaKey] = useState(() => readAlpha(initial));
 
   // Starter whose window is open on the first day page
   const [starterId, setStarterId] = useState(() => readDex(initial, "start"));
@@ -326,6 +331,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
         if (tab === "fishing") setFishing(readFishing(params));
         if (tab === "ride") setRideId(readDex(params, tab));
         if (tab === "fossils") setFossilId(readDex(params, tab));
+        if (tab === "alphas") setAlphaKey(readAlpha(params));
         if (tab === "start") setStarterId(readDex(params, tab));
         if (tab === "journey") setJourney(readJourney(params));
         if (tab === "raid") setRaid(readRaid(params));
@@ -386,6 +392,9 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
     if (activeTab === "ride" && rideId) {
       params.set("pokemon", String(rideId));
     }
+    if (activeTab === "alphas" && alphaKey) {
+      params.set("pokemon", alphaKey);
+    }
     if (activeTab === "fossils" && fossilId) {
       params.set("pokemon", String(fossilId));
     }
@@ -443,7 +452,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
       params.set("trainer", trainerId || shownTrainerId);
     }
     syncAddress(getAddress(activeTab, lang, params));
-  }, [activeTab, lang, filters, spawnDetailId, dexDetailId, formsDexId, detailForm, legendaryId, shinyId, breeding, evolution, catching, fishing, rideId, fossilId, starterId, journey, raid, builds, hunt, drops, food, itemId, placeId, biomeId, berryId, moveId, abilityId, heldId, money, training, trainerId, shownTrainerId]);
+  }, [activeTab, lang, filters, spawnDetailId, dexDetailId, formsDexId, detailForm, legendaryId, shinyId, breeding, evolution, catching, fishing, rideId, fossilId, alphaKey, starterId, journey, raid, builds, hunt, drops, food, itemId, placeId, biomeId, berryId, moveId, abilityId, heldId, money, training, trainerId, shownTrainerId]);
 
   const handleJumpToSpawnType = (type: PokemonType) => {
     setFilters((all) => ({ ...all, spawns: { type } }));
@@ -476,6 +485,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
     setLegendaryId(null);
     setRideId(null);
     setFossilId(null);
+    setAlphaKey(null);
     setRaid((current) => ({ ...current, dexId: undefined }));
   };
   const handleBuildPokemon = (dexId: number, form?: string) => {
@@ -1135,6 +1145,8 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
           />
         ) : activeTab === "fossils" ? (
           <FossilsPage selectedDexId={fossilId} onSelect={setFossilId} onOpenSpawn={handleJumpToPokemon} onOpenLegendary={handleOpenLegendary} lang={lang} t={t} />
+        ) : activeTab === "alphas" ? (
+          <AlphasPage selectedKey={alphaKey} onSelect={setAlphaKey} onOpenSpawn={handleJumpToPokemon} onOpenPage={handleOpenPage} lang={lang} t={t} />
         ) : activeTab === "moves" ? (
           <MovesPage
             selectedId={moveId}

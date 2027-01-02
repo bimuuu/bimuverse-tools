@@ -5,7 +5,7 @@ import type { Translations } from '../../i18n/translations';
 import { formatShare } from '../../utils/spawnFood';
 import { getConditions, getFormChance, getFormConditions, getFormPlace, getPlaceChance, type ConditionGroup, type NamedCondition, type PlainCondition, type SpawnCondition } from '../../utils/spawnConditions';
 
-const PLAIN: Record<PlainCondition, [LucideIcon, string]> = {
+export const PLAIN: Record<PlainCondition, [LucideIcon, string]> = {
   day: [Sun, 'bg-amber-300 text-slate-950'],
   night: [Moon, 'bg-indigo-400 text-slate-950'],
   dawn: [Sunrise, 'bg-orange-300 text-slate-950'],
@@ -39,7 +39,7 @@ const OPEN_GROUPS = 2;
 
 const isPlain = (item: SpawnCondition): item is [PlainCondition] => item[0] in PLAIN;
 
-const Row: React.FC<{ icon: LucideIcon; color: string; label?: string; children: React.ReactNode }> = ({ icon: Icon, color, label, children }) => (
+export const Row: React.FC<{ icon: LucideIcon; color: string; label?: string; children: React.ReactNode }> = ({ icon: Icon, color, label, children }) => (
   <p className="flex items-start gap-2 text-[13px] leading-snug">
     <Icon aria-hidden className={`mt-px h-4 w-4 shrink-0 ${color}`} />
     <span className="min-w-0 break-words font-semibold text-white">

@@ -32,6 +32,7 @@ Use the search button to find any Pokémon, move, ability, item, place, trainer 
 | Fishing | See what bites in each kind of water, and which enchantments and bait bring the Pokémon you want |
 | Fossils | Pick the fossils you have to see what they revive into, where to dig for the rest, and how to run the Resurrection Machine |
 | Legendary | Follow the steps to get each legendary: structures, items and summoning |
+| Alphas | Find where an Alpha Pokémon leads a herd and who comes with it, other ways to get one, how strong it gets, and what you win by beating it |
 | Shiny | Compare the ways to get a shiny and the chance of each |
 
 ### Raise

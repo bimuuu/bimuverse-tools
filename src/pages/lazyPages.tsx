@@ -57,6 +57,7 @@ export const UpgradePage = lazyPage('upgrade', () => import('./UpgradePage').the
 export const CatchingPage = lazyPage('catching', () => import('./CatchingPage').then((m) => m.CatchingPage), loadSpawns);
 export const FishingPage = lazyPage('fishing', () => import('./FishingPage').then((m) => m.FishingPage), loadSpawns);
 export const RidePage = lazyPage('ride', () => import('./RidePage').then((m) => m.RidePage), loadSpawns);
+export const AlphasPage = lazyPage('alphas', () => import('./AlphasPage').then((m) => m.AlphasPage), loadSpawns);
 export const FossilsPage = lazyPage('fossils', () => import('./FossilsPage').then((m) => m.FossilsPage), loadSpawns);
 export const StartPage = lazyPage('start', () => import('./StartPage').then((m) => m.StartPage), loadSpawns);
 export const JourneyPage = lazyPage('journey', () => import('./JourneyPage').then((m) => m.JourneyPage), withTrainers('journey', loadNothing));

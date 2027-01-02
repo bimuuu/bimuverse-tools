@@ -4,7 +4,52 @@ export type Language = 'th' | 'en';
 /** Menus of the header. */
 export type NavGroup = 'explore' | 'catch' | 'raise' | 'battle' | 'items';
 
-export type PageTab = 'spawns' | 'dex' | 'hunt' | 'forms' | 'powers' | 'basics' | 'legendary' | 'builds' | 'plans' | 'counters' | 'drops' | 'food' | 'items' | 'biomes' | 'places' | 'berries' | 'money' | 'cards' | 'tools' | 'shiny' | 'breeding' | 'evolution' | 'upgrade' | 'catching' | 'fishing' | 'ride' | 'fossils' | 'moves' | 'abilities' | 'held' | 'start' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'help' | 'about';
+/** One place where an Alpha leads a herd. `biomes`: "*" nearly everywhere in the Overworld, "*forest" a group, "*forest-grove,dark_forest" a group without some, or one biome; empty when `in` says enough. */
+export interface AlphaSpot {
+  biomes: string[];
+  position?: 'surface' | 'submerged' | 'seafloor';
+  lava?: 1;
+  cave?: 1;
+  /** Highest Y. */
+  below?: number;
+  time?: 'day' | 'night' | 'dusk' | 'dawn';
+  rain?: 0 | 1;
+  thunder?: 1;
+  moon?: number[];
+  slime?: 1;
+  /** Structures and blocks nearby, one of which is enough; indexes in `refs`. */
+  in?: number[];
+  near?: number[];
+}
+export interface AlphaRow {
+  dex: number;
+  label?: string;
+  sprite?: string;
+  types: PokemonType[];
+  held?: string[];
+  /** Other Pokémon of the herd. */
+  mates: number[];
+  areas: PlaceArea[];
+  spots: AlphaSpot[];
+}
+export type AlphaReward = [item: string, chance: number, min: number, max: number];
+/** public/data/alphas.json */
+export interface AlphasData {
+  /** Percent of the spawns that are a herd with an Alpha. */
+  share: number;
+  /** Other ways: 1 in so many; the bait with its chance. */
+  ways: { fossil: number; monitor: number; honey: number; bait: [item: string, chance: number] };
+  rows: AlphaRow[];
+  refs: Pick<SpawnPool['refs'][number], 'id' | 'kind' | 'name' | 'th'>[];
+  items: Record<string, { name: string; th?: string }>;
+  /** For each level tier, the tables that each give one thing. */
+  tiers: AlphaReward[][][];
+  gems: Record<PokemonType, [low: AlphaReward[], high: AlphaReward[]]>;
+  groups: { id: string; name: string; th: string }[];
+  biomes: Record<string, { name: string; th?: string; hoenn?: 1 }>;
+}
+
+export type PageTab = 'spawns' | 'dex' | 'hunt' | 'forms' | 'powers' | 'basics' | 'legendary' | 'builds' | 'plans' | 'counters' | 'drops' | 'food' | 'items' | 'biomes' | 'places' | 'berries' | 'money' | 'cards' | 'tools' | 'shiny' | 'breeding' | 'evolution' | 'upgrade' | 'catching' | 'fishing' | 'ride' | 'fossils' | 'alphas' | 'moves' | 'abilities' | 'held' | 'start' | 'journey' | 'raid' | 'trainers' | 'training' | 'type-chart' | 'help' | 'about';
 
 export type FaqGroup = 'find' | 'read' | 'site';
 export type FaqId = 'new' | 'missing' | 'where' | 'names' | 'many' | 'item' | 'powers' | 'bag' | 'weak' | 'next' | 'percent' | 'keys' | 'pokenav' | 'tera' | 'forms' | 'legend' | 'groups' | 'saved' | 'install' | 'share' | 'server' | 'wrong';

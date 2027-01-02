@@ -23,6 +23,7 @@ import {
   MapPin,
   Package,
   PackageSearch,
+  PawPrint,
   Sparkles,
   Rocket,
   ShieldCheck,
@@ -72,6 +73,7 @@ export const MENU: { id: NavGroup; pages: MenuPage[] }[] = [
       { id: "fossils", icon: Bone, activeClass: "bg-orange-200" },
       { id: "legendary", icon: Crown, activeClass: "bg-fuchsia-400" },
       { id: "shiny", icon: Star, activeClass: "bg-yellow-300" },
+      { id: "alphas", icon: PawPrint, activeClass: "bg-violet-400" },
     ],
   },
   {
