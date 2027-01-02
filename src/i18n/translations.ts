@@ -549,6 +549,9 @@ export interface Translations {
     lastsLong: string;
     against: (foe: string) => string;
     ofTrainer: (trainer: string, pokemon: string) => string;
+    /** The wild Alpha of this Pokémon instead of an ordinary one. */
+    alpha: string;
+    alphaHint: string;
     fightTitle: string;
     ifSet: (role: string) => string;
     setTitle: string;
@@ -871,7 +874,7 @@ export interface Translations {
     subtitle: string;
     show: string;
     views: Record<"find" | "ways" | "fight", string>;
-    facts: { look: [title: string, text: string]; herd: [title: string, text: string]; share: string; level: [title: string, text: string] };
+    facts: { look: [title: string, text: string]; herd: [title: string, text: string]; share: (percent: number) => [title: string, text: string]; level: [title: string, text: string] };
     searchPlaceholder: string;
     count: (count: number) => string;
     none: string;

@@ -1,7 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Users } from 'lucide-react';
+import { ArrowRight, Check, PawPrint, Users } from 'lucide-react';
 import type { Language, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
+import { getAlphaKey } from '../utils/alphaKeys';
+import { getAlphaLevel } from '../utils/alphas';
 import { applyForm, NORMAL_FORM } from '../utils/battleForms';
 import { countWins, findCounters, getAceSlot, getSetFoes, getTrainerFoe, rankCounters, sortCounters, summarizeFoe, type Counter } from '../utils/counters';
 import { DEFAULT_LEVEL, evaluateMember } from '../utils/evaluateMember';
@@ -15,6 +17,7 @@ import { useBattleData, useBuilds, useCandidates, useTeamDetails } from '../util
 import type { TeamMember } from '../utils/team';
 import { useRarityLimit } from '../utils/rarityChoice';
 import { RARITY_LIMITS, type Candidate } from '../utils/teamAdvisor';
+import { getSpecialForms, getTransforms } from '../utils/specialForms';
 import { getTrainers } from '../utils/trainers';
 import { findTrainer, readTrainerId, useTrainers } from '../utils/trainerTeams';
 import { BigSprite } from '../components/BigSprite';
@@ -63,6 +66,7 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, team, journe
   const x = t.counters;
   const [pokemon, setPokemon] = useFilter('counters', 'pokemon');
   const [form, setForm] = useFilter('counters', 'form');
+  const [alpha, setAlpha] = useFilter('counters', 'alpha', ['1']);
   const [levelText, setLevelText] = useFilter('counters', 'level');
   const [trainerId, setTrainerId] = useFilter('counters', 'trainer');
   const [slot, setSlot] = useFilter('counters', 'slot');
@@ -93,7 +97,6 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, team, journe
   const chosenLevel = linked >= 1 && linked <= 100 ? linked : undefined;
   const { cap, loading: capLoading } = useLevelCap(journey);
   const wildLevel = chosenLevel ?? cap ?? DEFAULT_LEVEL;
-  const levelWaiting = capLoading && !chosenLevel;
 
   const ids = useMemo(() => (chosen ? [...team.map((m) => m.dexId), ...(wild ? [wild.dexId!] : [])] : []), [chosen, team, wild]);
   const details = useTeamDetails(ids);
@@ -101,21 +104,29 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, team, journe
   const builds = useBuilds(chosen);
   const candidates = useCandidates(chosen);
 
+  /** Forms of a battle, such as Mega, are never met as a wild Alpha. */
+  const canBeAlpha = Boolean(wild && getAlphaKey(wild.dexId!, form) && !getTransforms(getSpecialForms(wild.dexId)).some((f) => f.label === form));
+  const isAlpha = canBeAlpha && Boolean(alpha);
+  const levelWaiting = (capLoading && !chosenLevel) || (isAlpha && !candidates.data);
+  const evolvesAt = isAlpha ? candidates.data?.list.find((p) => p.dex === wild!.dexId && (p.form.label ?? '') === form)?.minLevel : undefined;
+  const foeLevel = isAlpha ? getAlphaLevel(wildLevel, evolvesAt) : wildLevel;
+
   const wildDetails = wild && details.found.get(wild.dexId!);
   const evaluatedFoe = useMemo(
     () =>
       wild && wildDetails && !levelWaiting && battle.data && builds.data
-        ? evaluateMember({ dexId: wild.dexId!, form: form || undefined }, wild, wildDetails, { level: wildLevel, battle: battle.data, builds: builds.data })
+        ? evaluateMember({ dexId: wild.dexId!, form: form || undefined }, wild, wildDetails, { level: foeLevel, battle: battle.data, builds: builds.data })
         : null,
-    [wild, wildDetails, form, wildLevel, levelWaiting, battle.data, builds.data],
+    [wild, wildDetails, form, foeLevel, levelWaiting, battle.data, builds.data],
   );
   const foes = useMemo(() => {
     if (trainer) return getTrainerFoe(trainer, slot && trainer.team[Number(slot)] ? Number(slot) : getAceSlot(trainer), form ? Number(form) : undefined);
-    return evaluatedFoe && battle.data && builds.data ? getSetFoes(evaluatedFoe, wildLevel, battle.data, builds.data) : null;
-  }, [trainer, slot, form, evaluatedFoe, wildLevel, battle.data, builds.data]);
+    return evaluatedFoe && battle.data && builds.data ? getSetFoes(evaluatedFoe, foeLevel, battle.data, builds.data) : null;
+  }, [trainer, slot, form, evaluatedFoe, foeLevel, battle.data, builds.data]);
   const mon = foes?.[0] && applyForm(foes[0].mon, foes[0].form);
-  const level = mon?.level ?? wildLevel;
-  const foeName = trainer ? (mon?.species ?? '') : wild ? nameForm(wild.name, evaluatedFoe?.form.label ?? evaluatedFoe?.transform?.label) : '';
+  /** Of the player's side. */
+  const level = (trainer && mon?.level) || wildLevel;
+  const foeName = trainer ? (mon?.species ?? '') : wild ? (isAlpha ? 'Alpha ' : '') + nameForm(wild.name, evaluatedFoe?.form.label ?? evaluatedFoe?.transform?.label) : '';
   const summary = useMemo(() => {
     if (!mon || !foes || !battle.data) return null;
     const abilities = trainer ? [mon.ability] : [...(evaluatedFoe?.form.abilities ?? []), ...(evaluatedFoe?.form.hidden ?? [])];
@@ -139,7 +150,7 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, team, journe
   }, [foes, team, details.found, byDex, level, levelMovesOnly, battle.data, builds.data]);
 
   // Everything the answers depend on.
-  const key = foes?.length ? (trainer ? `${trainer.id}/${foes[0].slot}/${foes[0].form?.kind ?? ''}` : `${pokemon}.${form}/${wildLevel}`) + (levelMovesOnly ? '/level-only' : '') : '';
+  const key = foes?.length ? (trainer ? `${trainer.id}/${foes[0].slot}/${foes[0].form?.kind ?? ''}` : `${pokemon}.${form}/${wildLevel}/${foeLevel}`) + (levelMovesOnly ? '/level-only' : '') : '';
   const [answers, setAnswers] = useState<{ key: string; list: Candidate[] } | null>(null);
   useEffect(() => {
     if (!key || !foes || !candidates.data || !battle.data || !builds.data) return;
@@ -158,6 +169,7 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, team, journe
     setTyped(null); // phones keep the cursor in the box, so leaving it is not noticed
     setTrainerId(next.trainer ?? '');
     setForm('');
+    setAlpha('');
     setSlot('');
     setShow('');
     setCount(SHOWN);
@@ -253,6 +265,34 @@ export const CountersPage: React.FC<CountersPageProps> = ({ spawns, team, journe
         )}
         {evaluatedFoe && (
           <FormChoices evaluated={evaluatedFoe} onChange={(next) => (setForm(next ?? ''), setShow(''))} className="mt-4" t={t} />
+        )}
+        {canBeAlpha && (
+          <div className={`mt-4 rounded-2xl border-2 p-3 ${isAlpha ? 'border-violet-300/60 bg-violet-400/15' : 'border-slate-700 bg-slate-950/50'}`}>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              <button
+                type="button"
+                aria-pressed={isAlpha}
+                onClick={() => (setAlpha(isAlpha ? '' : '1'), setShow(''), setCount(SHOWN))}
+                className={`inline-flex min-h-11 items-center gap-2 rounded-xl border-2 px-3 text-sm font-bold cursor-pointer max-sm:w-full ${isAlpha ? 'border-violet-300 bg-violet-300 text-slate-950' : 'border-slate-700 bg-slate-800 text-white hover:border-violet-300/70'}`}
+              >
+                <PawPrint aria-hidden className={`h-5 w-5 shrink-0 ${isAlpha ? '' : 'text-violet-300'}`} />
+                {x.alpha}
+                {isAlpha && <Check aria-hidden className="ml-auto h-5 w-5 shrink-0" />}
+              </button>
+              {isAlpha && !levelWaiting && (
+                <p role="status" className="flex flex-wrap items-baseline gap-x-2 text-sm font-semibold text-slate-200">
+                  <span>
+                    {t.alphas.yours} <strong className="whitespace-nowrap text-xl font-extrabold tabular-nums text-white">Lv. {wildLevel}</strong>
+                  </span>
+                  <span className="whitespace-nowrap">
+                    <ArrowRight aria-hidden className="mr-2 inline h-4 w-4 text-violet-300" />
+                    {t.alphas.its} <strong className="text-xl font-extrabold tabular-nums text-violet-200">Lv. {foeLevel}</strong>
+                  </span>
+                </p>
+              )}
+            </div>
+            {isAlpha && <p className="mt-2.5 text-sm leading-snug text-violet-50">{x.alphaHint}</p>}
+          </div>
         )}
       </Panel>
 

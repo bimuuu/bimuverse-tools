@@ -17,7 +17,8 @@ const TIERS = [30, 50, 65, MAX_LEVEL];
 export const TYPE_REWARD = 0.5;
 
 export const getLevelsAbove = (party: number): number => ALPHA_LEVELS.find(([upTo]) => party <= upTo)![1];
-export const getAlphaLevel = (party: number): number => Math.min(MAX_LEVEL, party + getLevelsAbove(party));
+/** `least` is the level at which it can have evolved, which it is never below. */
+export const getAlphaLevel = (party: number, least = 1): number => Math.min(MAX_LEVEL, Math.max(least, party + getLevelsAbove(party)));
 /** Boosts it starts a battle with, spread at random over the five stats other than HP. */
 export const getBoosts = (level: number): number => Math.floor(level / 10) + 1;
 export const getTier = (level: number): number => TIERS.findIndex((upTo) => level <= upTo);

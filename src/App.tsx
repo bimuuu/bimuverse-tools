@@ -656,7 +656,7 @@ const App: React.FC<{ firstTexts: Texts }> = ({ firstTexts }) => {
   const handleOpenCounters = (foe: CounterFoe) => {
     closeDetails();
     const choice: Record<string, string> =
-      "dexId" in foe ? { pokemon: String(foe.dexId), form: foe.form ?? "" } : { trainer: foe.trainerId, slot: String(foe.slot ?? ""), form: String(foe.form ?? "") };
+      "dexId" in foe ? { pokemon: String(foe.dexId), form: foe.form ?? "", alpha: foe.alpha ? "1" : "" } : { trainer: foe.trainerId, slot: String(foe.slot ?? ""), form: String(foe.form ?? "") };
     setFilters((all) => ({ ...all, counters: choice }));
     setActiveTab("counters");
     window.scrollTo({ top: 0 });

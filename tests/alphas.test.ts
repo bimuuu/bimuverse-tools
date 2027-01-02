@@ -17,7 +17,9 @@ const spawns = spawnsJson as unknown as SpawnEntry[];
 const alphas = getAlphas(data, spawns);
 
 test('the level and boosts of an Alpha follow the highest level in the party', () => {
-  expect([1, 20, 21, 30, 31, 45, 46, 65, 66, 80, 100].map(getAlphaLevel)).toEqual([5, 24, 29, 38, 43, 57, 62, 81, 86, 100, 100]);
+  expect([1, 20, 21, 30, 31, 45, 46, 65, 66, 80, 100].map((party) => getAlphaLevel(party))).toEqual([5, 24, 29, 38, 43, 57, 62, 81, 86, 100, 100]);
+  // A Dragonite is never below the level it evolves at.
+  expect([getAlphaLevel(20, 55), getAlphaLevel(60, 55)]).toEqual([55, 76]);
   expect([5, 20, 50, 100].map(getBoosts)).toEqual([1, 3, 6, 11]);
   expect([1, 30, 31, 50, 51, 65, 66, 100].map(getTier)).toEqual([0, 0, 1, 1, 2, 2, 3, 3]);
   expect(getTypeChance(0.75, 2)).toBeCloseTo(0.375);
@@ -71,8 +73,8 @@ test('an Alpha is found by its name, its form and in Thai', () => {
 test.each([['en', en], ['th', th]] as const)('the texts in %s say the same numbers', (_, t) => {
   const x = t.alphas;
   expect(x.boostText).toContain(`${BOOST_SHARE * 100}%`);
-  expect(x.facts.level[1]).toContain(String(ALPHA_LEVELS[0][1]));
-  expect(x.facts.level[1]).toContain(String(ALPHA_LEVELS[ALPHA_LEVELS.length - 1][1]));
+  expect(x.facts.level[0]).toContain(String(ALPHA_LEVELS[0][1]));
+  expect(x.facts.level[0]).toContain(String(ALPHA_LEVELS[ALPHA_LEVELS.length - 1][1]));
   expect(x.notes.find.join()).toContain(String(LEVEL_RANGE));
 });
 

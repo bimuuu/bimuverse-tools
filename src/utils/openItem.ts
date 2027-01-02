@@ -8,7 +8,7 @@ import type { PowerId } from './powers';
 export const OpenEntryContext = createContext<(entry: SearchEntry, tab: PageTab) => void>(() => undefined);
 
 /** `slot` is the position in the trainer's team; left out: its star. `form` is an index into its battle forms or NORMAL_FORM; left out: the first. */
-export type CounterFoe = { dexId: number; form?: string } | { trainerId: string; slot?: number; form?: number };
+export type CounterFoe = { dexId: number; form?: string; /** A wild Alpha, which is above the player's level. */ alpha?: boolean } | { trainerId: string; slot?: number; form?: number };
 /** Who to send against a Pokémon, or against one of a trainer's team. */
 export const OpenCountersContext = createContext<(foe: CounterFoe) => void>(() => undefined);
 

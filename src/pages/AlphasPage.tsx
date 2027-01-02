@@ -3,7 +3,7 @@ import { Eye, PackageOpen, Search, Swords, TrendingUp, Users, type LucideIcon } 
 import type { Language, PageTab, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
 import { ALPHA_CATEGORIES, getAlphas, matchAlpha } from '../utils/alphas';
-import { applyFilters, isDeadEnd } from '../utils/filterCounts';
+import { applyFilters } from '../utils/filterCounts';
 import { parseTypePair, useFilter } from '../utils/pageFilters';
 import { getCategoryChoices } from '../utils/pokemonCategories';
 import { useAlphas } from '../utils/pokemonDetails';
@@ -17,7 +17,7 @@ import { OtherWays } from '../components/alphas/OtherWays';
 import { CATEGORY_TILES } from '../components/category/categoryLooks';
 import { Choice } from '../components/Choices';
 import { ClearButton } from '../components/ClearButton';
-import { TileFilter } from '../components/FilterParts';
+import { FilterBar, getResultsId, TileFilter, TypeFilter } from '../components/FilterParts';
 import { AREA_ICONS, IconChoices } from '../components/IconChoices';
 import { LoadError } from '../components/LoadError';
 import { Modal } from '../components/Modal';
@@ -26,8 +26,6 @@ import { PageHeader } from '../components/PageHeader';
 import { PageNotes } from '../components/PageNotes';
 import { Panel } from '../components/Panel';
 import { NoResults, SearchHints } from '../components/search/SearchHints';
-import { SearchBox } from '../components/SearchBox';
-import { TypeButtons } from '../components/TypeButtons';
 
 interface AlphasPageProps {
   spawns: SpawnEntry[];
@@ -43,6 +41,7 @@ interface AlphasPageProps {
 const VIEWS = ['ways', 'fight'] as const;
 const VIEW_ICONS: Record<'find' | (typeof VIEWS)[number], LucideIcon> = { find: Search, ways: PackageOpen, fight: Swords };
 const SHOWN = 24;
+const FILTERS_ID = 'alpha-filters';
 
 /** Alphas: where one leads a herd, other ways to get one, and what to expect of the fight. */
 export const AlphasPage: React.FC<AlphasPageProps> = ({ spawns, selectedKey, onSelect, onOpenSpawn, onOpenPage, lang, t }) => {
@@ -85,10 +84,17 @@ export const AlphasPage: React.FC<AlphasPageProps> = ({ spawns, selectedKey, onS
       setType('');
     });
 
+  /** In words, to take them off while the buttons are folded away. */
+  const active = [
+    category && { label: t.categoryNames[category], clear: () => change(() => setCategory('')) },
+    area && { label: t.placesPage.areas[area], clear: () => change(() => setArea('')) },
+    type && { label: t.typeNames[type], clear: () => change(() => setType('')) },
+  ].filter((one) => one !== '');
+
   const facts: [LucideIcon, string, string, string][] = [
     [Eye, 'text-rose-300', ...x.facts.look],
     [Users, 'text-sky-300', ...x.facts.herd],
-    [Search, 'text-emerald-300', `${data?.share ?? 0.3}%`, x.facts.share],
+    [Search, 'text-emerald-300', ...x.facts.share(data?.share ?? 0.3)],
     [TrendingUp, 'text-amber-300', ...x.facts.level],
   ];
 
@@ -117,20 +123,35 @@ export const AlphasPage: React.FC<AlphasPageProps> = ({ spawns, selectedKey, onS
         <FightGuide data={data} t={t} />
       ) : (
         <>
-          <ul className="mt-4 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+          <ul className="mt-4 grid grid-cols-2 gap-1.5 sm:gap-3 lg:grid-cols-4">
             {facts.map(([Icon, color, title, hint]) => (
-              <li key={hint} className="flex min-w-0 flex-col gap-1 rounded-2xl border border-slate-800 bg-slate-900/75 p-3 sm:flex-row sm:items-center sm:gap-3">
-                <Icon aria-hidden className={`h-6 w-6 shrink-0 sm:h-8 sm:w-8 ${color}`} />
+              <li key={hint} className="flex min-w-0 items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/75 px-2.5 py-2 sm:gap-3 sm:rounded-2xl sm:p-3">
+                <Icon aria-hidden className={`h-5 w-5 shrink-0 sm:h-8 sm:w-8 ${color}`} />
                 <span className="min-w-0">
-                  <span className="block text-base font-extrabold leading-tight text-white">{title}</span>
-                  <span className="mt-0.5 block text-xs font-medium leading-snug text-slate-300">{hint}</span>
+                  <span className="block text-[13px] font-extrabold leading-tight text-white sm:text-base">{title}</span>
+                  <span className="mt-0.5 hidden text-xs font-medium leading-snug text-slate-300 sm:block">{hint}</span>
                 </span>
               </li>
             ))}
           </ul>
 
           <Panel raised className="mt-4">
-            <SearchBox value={query} onChange={(value) => change(() => setQuery(value))} placeholder={x.searchPlaceholder} accent="violet" t={t} />
+            <FilterBar id={FILTERS_ID} search={query} onSearch={(value) => change(() => setQuery(value))} placeholder={x.searchPlaceholder} active={active} accent="violet" found={list.length} t={t}>
+              <TileFilter
+                title={t.filterCategory}
+                ids={ALPHA_CATEGORIES}
+                labels={t.categoryNames}
+                looks={CATEGORY_TILES}
+                value={category}
+                onChange={(id) => change(() => setCategory(id))}
+                counts={counts.category}
+                className="grid-cols-2 max-sm:[&>:last-child]:col-span-2 sm:grid-cols-3"
+              />
+              <div className="[&>h2]:mt-0">
+                <IconChoices ids={PLACE_AREAS} icons={AREA_ICONS} labels={t.placesPage.areas} value={area} onChange={(id) => change(() => setArea(id))} title={t.placesPage.areaTitle} />
+              </div>
+              <TypeFilter value={type} onChange={(id) => change(() => setType(id))} counts={counts.type} narrow t={t} />
+            </FilterBar>
             <SearchHints
               tab="alphas"
               query={query}
@@ -142,24 +163,9 @@ export const AlphasPage: React.FC<AlphasPageProps> = ({ spawns, selectedKey, onS
               lang={lang}
               t={t}
             />
-            <div className="mt-4">
-              <TileFilter
-                title={t.filterCategory}
-                ids={ALPHA_CATEGORIES}
-                labels={t.categoryNames}
-                looks={CATEGORY_TILES}
-                value={category}
-                onChange={(id) => change(() => setCategory(id))}
-                counts={counts.category}
-                className="grid-cols-2 max-sm:[&>:last-child]:col-span-2 sm:grid-cols-3"
-              />
-            </div>
-            <IconChoices ids={PLACE_AREAS} icons={AREA_ICONS} labels={t.placesPage.areas} value={area} onChange={(id) => change(() => setArea(id))} title={t.placesPage.areaTitle} />
-            <h2 className="mb-2 mt-4 text-sm font-bold text-white">{t.filterType}</h2>
-            <TypeButtons selected={type ? [type] : []} onToggle={(id) => change(() => setType(id === type ? '' : id))} isOff={(id) => isDeadEnd(type, counts.type, id)} label={t.filterType} t={t} />
           </Panel>
 
-          <div className="mb-3 mt-4 flex min-h-10 flex-wrap items-center justify-between gap-2">
+          <div id={getResultsId(FILTERS_ID)} tabIndex={-1} className="mb-3 mt-4 flex min-h-10 scroll-mt-32 flex-wrap items-center justify-between gap-2 outline-none">
             <p role="status" className="text-sm text-slate-300">
               {list.length > 0 && x.count(list.length)}
             </p>

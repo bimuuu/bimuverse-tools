@@ -34,7 +34,7 @@ export const AlphaDetail: React.FC<AlphaDetailProps> = ({ alpha: { row, entry, n
 
       <button
         type="button"
-        onClick={() => openCounters({ dexId: row.dex, ...(row.label && { form: row.label }) })}
+        onClick={() => openCounters({ dexId: row.dex, alpha: true, ...(row.label && { form: row.label }) })}
         className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-violet-300 px-4 text-base font-extrabold text-slate-950 hover:bg-violet-200 cursor-pointer"
       >
         <Swords aria-hidden className="h-5 w-5" />
