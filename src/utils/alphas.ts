@@ -1,5 +1,6 @@
 import type { AlphaReward, AlphaRow, AlphasData, PokemonType, SpawnEntry } from '../types';
 import { getFormName, matchForm } from './formNames';
+import type { CategoryChoice } from './pokemonCategories';
 import { matchPokemon } from './searchName';
 
 // Fixed in the code of Cobblemon 1.8.4: AlphaLevelMatchingSensor for the level, "alphaboost" of its battle engine for the boosts.
@@ -42,6 +43,9 @@ export function getAlphas(data: AlphasData, spawns: SpawnEntry[]): AlphaEntry[] 
     return [{ key: label ? `${row.dex}-${label}` : String(row.dex), row, entry, name: label ? getFormName(entry.name, label) : entry.name, sprite: row.sprite ?? entry.sprite }];
   });
 }
+
+/** The only categories that lead herds. */
+export const ALPHA_CATEGORIES = ['starter', 'pseudo-legendary', 'ordinary'] as const satisfies readonly CategoryChoice[];
 
 /** -1: not what the text asks for. */
 export function matchAlpha({ row, entry }: AlphaEntry, text: string): number {

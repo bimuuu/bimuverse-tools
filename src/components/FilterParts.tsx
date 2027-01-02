@@ -50,7 +50,7 @@ export function TileFilter<T extends string>({ title, ids, labels, looks, value,
               onClick={() => onChange(on ? '' : id)}
               className={`flex items-center gap-1.5 px-1.5 pr-2 text-left max-[400px]:gap-1 max-[400px]:px-1 max-[400px]:text-xs ${FILTER_BUTTON} ${on ? `border-white text-slate-950 ${tile}` : FILTER_IDLE}`}
             >
-              <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-slate-950 max-[400px]:h-6 max-[400px]:w-6 ${on ? 'bg-slate-950/15' : tile}`}>
+              <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-slate-950 max-[400px]:h-6 max-[400px]:w-6 max-[359px]:hidden ${on ? 'bg-slate-950/15' : tile}`}>
                 <Icon aria-hidden className="h-4 w-4" />
               </span>
               <span className="min-w-0 flex-1">{labels[id]}</span>

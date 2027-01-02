@@ -6,7 +6,7 @@ import type {
   SpawnEntry,
 } from "../types";
 import type { Translations } from "../i18n/translations";
-import { ALL_CATEGORIES } from "../utils/pokemonCategories";
+import { CATEGORY_CHOICES } from "../utils/pokemonCategories";
 import { GENERATIONS } from "../utils/filterCounts";
 import { SPAWN_RARITIES, filterSpawns, type SpawnFilterValues } from "../utils/spawnFilters";
 import { getEvolutionChain, hasEvolution } from "../utils/evolution";
@@ -66,7 +66,7 @@ export const SpawnLookupPage: React.FC<SpawnLookupPageProps> = ({
   const [selectedRarity, setSelectedRarity] = useFilter("spawns", "rarity", SPAWN_RARITIES);
   const [selectedGen, setSelectedGen] = useFilter("spawns", "gen", GENERATIONS);
   const [selectedTypes, setSelectedTypes] = useTypePair("spawns");
-  const [selectedCategory, setSelectedCategory] = useFilter("spawns", "category", ALL_CATEGORIES);
+  const [selectedCategory, setSelectedCategory] = useFilter("spawns", "category", CATEGORY_CHOICES);
   const [detailOnSpecial, setDetailOnSpecial] = useState(false);
   const [visibleCount, setVisibleCount] = useShownCount("spawns", PAGE_SIZE, [search, selectedRarity, selectedGen, selectedTypes, selectedCategory]);
 

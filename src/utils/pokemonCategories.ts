@@ -12,6 +12,10 @@ export const ALL_CATEGORIES: PokemonCategory[] = [
   'baby',
 ];
 
+/** In a filter, Pokémon of no category can be asked for too. */
+export type CategoryChoice = PokemonCategory | 'ordinary';
+export const CATEGORY_CHOICES: CategoryChoice[] = [...ALL_CATEGORIES, 'ordinary'];
+
 const rawMap = categoriesData as Record<PokemonCategory, string[]>;
 
 const categorySets: Record<PokemonCategory, Set<string>> = {
@@ -132,4 +136,10 @@ export function getPokemonCategories(
     }
   }
   return result;
+}
+
+/** What the filter finds it by. */
+export function getCategoryChoices(name: string, dexId?: number | null): CategoryChoice[] {
+  const own = getPokemonCategories(name, dexId);
+  return own.length ? own : ['ordinary'];
 }

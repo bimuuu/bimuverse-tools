@@ -222,6 +222,7 @@ export const en: Translations = {
     "ultra-beast": "Ultra Beast",
     paradox: "Paradox",
     baby: "Baby",
+    ordinary: "Ordinary",
   },
   resetFilters: "Clear filters",
   clearChoice: "Clear",
@@ -1402,6 +1403,7 @@ export const en: Translations = {
       find: [
         "Areas on the cards: The ones where it comes in many of the biomes. Open a card to see every spot",
         "Look from afar: It takes its level from you within 32 blocks, so put a strong Pokémon away first if you want a weaker one",
+        "Which kinds lead a herd: Ordinary Pokémon, starters and pseudo-legendaries. Legendary, mythical and Paradox Pokémon and Ultra Beasts never do",
         "Alphas hit back: Attack one yourself and it fights you",
       ],
       ways: ["The chance: For each try, such as one fossil or one bite", "Servers: A server can change these numbers"],

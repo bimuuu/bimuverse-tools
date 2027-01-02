@@ -5,9 +5,10 @@ import keys from '../src/data/alpha-keys.json';
 import spawnsJson from '../src/data/spawns.json';
 import { en } from '../src/i18n/en';
 import { th } from '../src/i18n/th';
-import { ALPHA_LEVELS, BOOST_SHARE, getAlphaLevel, getAlphas, getBoosts, getTier, getTypeChance, LEVEL_RANGE, matchAlpha, readBiome } from '../src/utils/alphas';
+import { ALPHA_CATEGORIES, ALPHA_LEVELS, BOOST_SHARE, getAlphaLevel, getAlphas, getBoosts, getTier, getTypeChance, LEVEL_RANGE, matchAlpha, readBiome } from '../src/utils/alphas';
 import { findAlphaKey, getAlphaKey } from '../src/utils/alphaKeys';
 import { PLACE_AREAS } from '../src/utils/places';
+import { getCategoryChoices } from '../src/utils/pokemonCategories';
 import { getPokemonPages } from '../src/utils/search';
 import { ALL_TYPES } from '../src/utils/typeEffectiveness';
 
@@ -43,6 +44,11 @@ test('every Alpha has a name, a place and names for all of it', () => {
       }
     }
   }
+});
+
+test('the category buttons find every Alpha', () => {
+  const found = new Set(alphas.flatMap(({ entry }) => getCategoryChoices(entry.name, entry.dexId)));
+  expect([...found].sort()).toEqual([...ALPHA_CATEGORIES].sort());
 });
 
 test('rewards have names and chances that add up', () => {

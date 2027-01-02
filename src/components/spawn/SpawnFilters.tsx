@@ -1,11 +1,9 @@
 import React from 'react';
-import type { LucideIcon } from 'lucide-react';
 import type { Translations } from '../../i18n/translations';
-import { ALL_CATEGORIES } from '../../utils/pokemonCategories';
-import type { PokemonCategory } from '../../types';
+import { CATEGORY_CHOICES } from '../../utils/pokemonCategories';
 import { isDeadEnd } from '../../utils/filterCounts';
 import { SPAWN_RARITIES, type SpawnFilterCounts, type SpawnFilterValues, type SpawnRarity } from '../../utils/spawnFilters';
-import { CATEGORY_LOOKS } from '../category/categoryLooks';
+import { CATEGORY_TILES } from '../category/categoryLooks';
 import { FILTER_BUTTON, FILTER_IDLE } from '../Choices';
 import { FilterGroup, GenFilter, TileFilter, TypePairFilter } from '../FilterParts';
 
@@ -16,8 +14,6 @@ interface SpawnFiltersProps {
   counts: SpawnFilterCounts;
   t: Translations;
 }
-
-const CATEGORY_TILES = Object.fromEntries(ALL_CATEGORIES.map((id) => [id, { icon: CATEGORY_LOOKS[id].icon, tile: CATEGORY_LOOKS[id].pill }])) as Record<PokemonCategory, { icon: LucideIcon; tile: string }>;
 
 const RARITY_ACTIVE: Record<SpawnRarity, string> = {
   Common: 'border-slate-200 bg-slate-200',
@@ -32,13 +28,13 @@ export const SpawnFilters: React.FC<SpawnFiltersProps> = ({ chosen, onChoose, co
     <TypePairFilter value={chosen.type} onChange={(value) => onChoose('type', value)} counts={counts.type} t={t} />
     <TileFilter
       title={t.filterCategory}
-      ids={ALL_CATEGORIES}
+      ids={CATEGORY_CHOICES}
       labels={t.categoryNames}
       looks={CATEGORY_TILES}
       value={chosen.category}
       onChange={(value) => onChoose('category', value)}
       counts={counts.category}
-      className="grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-8"
+      className="grid-cols-2 sm:grid-cols-3 max-sm:[&>:last-child]:col-span-2"
     />
     <div className="grid gap-3 lg:grid-cols-[3fr_2fr] lg:gap-5">
       <FilterGroup title={t.filterRarity}>

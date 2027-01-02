@@ -106,7 +106,7 @@ export interface Translations {
   rarityLabel: (rarity: string) => string;
   genOption: (gen: number) => string;
   allBiomes: string;
-  categoryNames: Record<PokemonCategory, string>;
+  categoryNames: Record<PokemonCategory | "ordinary", string>;
   resetFilters: string;
   clearChoice: string;
   activeFilters: string;

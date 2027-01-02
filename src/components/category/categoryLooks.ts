@@ -1,5 +1,6 @@
-import { Atom, Baby, Bone, Crown, Hourglass, Mountain, Sparkles, Sprout, type LucideIcon } from 'lucide-react';
+import { Atom, Baby, Bone, Crown, Hourglass, Mountain, PawPrint, Sparkles, Sprout, type LucideIcon } from 'lucide-react';
 import type { PokemonCategory } from '../../types';
+import { ALL_CATEGORIES, type CategoryChoice } from '../../utils/pokemonCategories';
 
 export interface CategoryLook {
   icon: LucideIcon;
@@ -59,6 +60,12 @@ export const CATEGORY_LOOKS: Record<PokemonCategory, CategoryLook> = {
   starter: { icon: Sprout, pill: 'bg-emerald-300 text-slate-950' },
   baby: { icon: Baby, pill: 'bg-pink-200 text-slate-950' },
 };
+
+/** For the buttons of a filter. */
+export const CATEGORY_TILES = {
+  ...Object.fromEntries(ALL_CATEGORIES.map((id) => [id, { icon: CATEGORY_LOOKS[id].icon, tile: CATEGORY_LOOKS[id].pill }])),
+  ordinary: { icon: PawPrint, tile: 'bg-slate-200 text-slate-950' },
+} as Record<CategoryChoice, { icon: LucideIcon; tile: string }>;
 
 /** Look of the whole card, for the kinds that have one. */
 export const getCategoryCard = (categories: PokemonCategory[]): (CategoryLook & { card: NonNullable<CategoryLook['card']> }) | undefined => {

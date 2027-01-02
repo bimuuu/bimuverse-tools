@@ -2,8 +2,10 @@ import React, { useDeferredValue, useMemo } from 'react';
 import { Eye, PackageOpen, Search, Swords, TrendingUp, Users, type LucideIcon } from 'lucide-react';
 import type { Language, PageTab, SpawnEntry } from '../types';
 import type { Translations } from '../i18n/translations';
-import { getAlphas, matchAlpha } from '../utils/alphas';
+import { ALPHA_CATEGORIES, getAlphas, matchAlpha } from '../utils/alphas';
+import { applyFilters, isDeadEnd } from '../utils/filterCounts';
 import { parseTypePair, useFilter } from '../utils/pageFilters';
+import { getCategoryChoices } from '../utils/pokemonCategories';
 import { useAlphas } from '../utils/pokemonDetails';
 import { PLACE_AREAS } from '../utils/places';
 import { hasThai } from '../utils/searchName';
@@ -12,8 +14,10 @@ import { AlphaCard } from '../components/alphas/AlphaCard';
 import { AlphaDetail } from '../components/alphas/AlphaDetail';
 import { FightGuide } from '../components/alphas/FightGuide';
 import { OtherWays } from '../components/alphas/OtherWays';
+import { CATEGORY_TILES } from '../components/category/categoryLooks';
 import { Choice } from '../components/Choices';
 import { ClearButton } from '../components/ClearButton';
+import { TileFilter } from '../components/FilterParts';
 import { AREA_ICONS, IconChoices } from '../components/IconChoices';
 import { LoadError } from '../components/LoadError';
 import { Modal } from '../components/Modal';
@@ -46,10 +50,11 @@ export const AlphasPage: React.FC<AlphasPageProps> = ({ spawns, selectedKey, onS
   const { data, failed, retry } = useAlphas();
   const [view, setView] = useFilter('alphas', 'view', VIEWS);
   const [query, setQuery] = useFilter('alphas', 'q');
+  const [category, setCategory] = useFilter('alphas', 'category', ALPHA_CATEGORIES);
   const [area, setArea] = useFilter('alphas', 'area', PLACE_AREAS);
   const [typeText, setType] = useFilter('alphas', 'type');
   const [visible, setVisible] = useShownCount('alphas', SHOWN);
-  const type = parseTypePair(typeText)[0];
+  const type = parseTypePair(typeText)[0] ?? '';
   const text = useDeferredValue(query).trim();
 
   const alphas = useMemo(() => (data ? getAlphas(data, spawns) : []), [data, spawns]);
@@ -62,9 +67,11 @@ export const AlphasPage: React.FC<AlphasPageProps> = ({ spawns, selectedKey, onS
         .map(({ alpha }) => alpha),
     [alphas, text],
   );
-  const inArea = useMemo(() => found.filter(({ row }) => !area || row.areas.includes(area)), [found, area]);
-  const list = useMemo(() => inArea.filter(({ row }) => !type || row.types.includes(type)), [inArea, type]);
-  const types = useMemo(() => new Set(inArea.flatMap(({ row }) => row.types)), [inArea]);
+  const { list, counts } = useMemo(
+    () => applyFilters(found, { category, area, type }, ({ row, entry }) => ({ category: getCategoryChoices(entry.name, row.dex), area: row.areas, type: row.types })),
+    [found, category, area, type],
+  );
+  const chosen = Boolean(category || area || type);
   const selected = alphas.find(({ key }) => key === selectedKey);
 
   const change = (set: () => void) => {
@@ -73,6 +80,7 @@ export const AlphasPage: React.FC<AlphasPageProps> = ({ spawns, selectedKey, onS
   };
   const clearChoices = () =>
     change(() => {
+      setCategory('');
       setArea('');
       setType('');
     });
@@ -128,22 +136,34 @@ export const AlphasPage: React.FC<AlphasPageProps> = ({ spawns, selectedKey, onS
               query={query}
               onQuery={(name) => change(() => setQuery(name))}
               found={list.length}
-              filtered={Boolean(area || type)}
+              filtered={chosen}
               onClearFilters={clearChoices}
               countAll={() => found.length}
               lang={lang}
               t={t}
             />
+            <div className="mt-4">
+              <TileFilter
+                title={t.filterCategory}
+                ids={ALPHA_CATEGORIES}
+                labels={t.categoryNames}
+                looks={CATEGORY_TILES}
+                value={category}
+                onChange={(id) => change(() => setCategory(id))}
+                counts={counts.category}
+                className="grid-cols-2 max-sm:[&>:last-child]:col-span-2 sm:grid-cols-3"
+              />
+            </div>
             <IconChoices ids={PLACE_AREAS} icons={AREA_ICONS} labels={t.placesPage.areas} value={area} onChange={(id) => change(() => setArea(id))} title={t.placesPage.areaTitle} />
             <h2 className="mb-2 mt-4 text-sm font-bold text-white">{t.filterType}</h2>
-            <TypeButtons selected={type ? [type] : []} onToggle={(id) => change(() => setType(id === type ? '' : id))} isOff={(id) => id !== type && !types.has(id)} label={t.filterType} t={t} />
+            <TypeButtons selected={type ? [type] : []} onToggle={(id) => change(() => setType(id === type ? '' : id))} isOff={(id) => isDeadEnd(type, counts.type, id)} label={t.filterType} t={t} />
           </Panel>
 
           <div className="mb-3 mt-4 flex min-h-10 flex-wrap items-center justify-between gap-2">
             <p role="status" className="text-sm text-slate-300">
               {list.length > 0 && x.count(list.length)}
             </p>
-            {(area || type || query) && (
+            {(chosen || query) && (
               <ClearButton
                 onClick={() => {
                   clearChoices();
